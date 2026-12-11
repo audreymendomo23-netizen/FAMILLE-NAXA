@@ -1,0 +1,1623 @@
+{
+  "source": {
+    "pmcid": "PMC13850856",
+    "doi": "10.1111/jbg.70070",
+    "url": "https://doi.org/10.1111/jbg.70070",
+    "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+    "authors": [
+      "Maxman Gomo",
+      "Luiz F. Brito",
+      "Artur O. Rocha",
+      "Carina Visser"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+    "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+  },
+  "fragments": [
+    {
+      "id": "10.1111/jbg.70070:0177dd3ae9b51dc0664194dbe9cb86d225cd69e774670732654a12c58a38b609",
+      "text": "Variance components were estimated using the pedigree‐based numerator relationship matrix with the Average Information Restricted Maximum Likelihood (AI‐REML) algorithm implemented in BLUPF90+ software (Misztal 2008; Misztal et al. 2020). Convergence was assessed using the convergence indicators implemented in BLUPF90+ software. The convergence criterion was set to 10−20 for single‐trait models without maternal effects and 10−18 for single‐trait models including maternal effects. The default criterion of 10−12 was used for the bivariate analyses. All reported analyses satisfied their specified convergence criteria, except for the NC analyses identified in Table 3. Heritabilities for all growth and reproductive traits were estimated using variance components from univariate animal models, whereas genetic and phenotypic correlations between traits were estimated using (co)variance components from two‐trait animal models. The fixed effects for growth and reproductive traits included CG and sex for BW and all ADG traits, whereas WW, YW and FW included CG, sex and age at measurement fitted as a linear covariate. CG and age at measurement were fitted as fixed effects for MW, whereas AFC ",
+      "textSha256": "0177dd3ae9b51dc0664194dbe9cb86d225cd69e774670732654a12c58a38b609",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:0181f2968f6bfab65cdc6986f2d6b19ee1d9a54c32506ea9003cbcd909ae2131",
+      "text": "Direct response was estimated as the change observed when a trait is selected directly, whereas correlated response was the change in other traits that occurs indirectly when selection was applied to WW (Table 7). When expressed as a percentage of the trait mean, the largest expected direct response was observed for ADG_WW (10.0%), followed by WW (7.3%), BW and FW (5.4%), MW (5.3%) and YW (3.7%), while the smallest response was observed for ADG_FW (0.5%). Selection for WW produced substantial correlated responses in YW (+10.19 kg), FW (+16.26 kg), ADG_WW (+0.05 kg/day) and ADG_FW (+0.01 kg/day), with relative efficiencies of 145.5%, 116.6%, 111.1% and 355.5%, respectively. For reproductive traits, AFC reduced from +6.01 to −0.61 days, and ICP from +14.79 to +2.29 days, albeit with low or negative relative efficiency.",
+      "textSha256": "0181f2968f6bfab65cdc6986f2d6b19ee1d9a54c32506ea9003cbcd909ae2131",
+      "section": "Expected Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:0499c9d06d0b27f77ffbbb842721d760001dfa6e51d8f8dec416c7f167209d07",
+      "text": "Age at first calving and ICP are key indicators of reproductive efficiency in beef herds, directly affecting lifetime productivity and herd turnover. One way to improve lifetime efficiency in beef cows is by reducing AFC, as earlier‐calving animals enter the breeding herd sooner and can produce an additional calf over their productive lifespan (Coetseer et al. 1980). This is consistent with evidence showing higher lifetime production efficiency in cows calving first at 2 years compared with those calving at 3 years of age or later (Nuñez‐Dominguez et al. 1991; Espinosa et al. 2016). Previously reported heritability estimates of AFC and ICP in indigenous cattle (Van der Westhuizen et al. 2001; Wasike et al. 2009; Kgari et al. 2025) were generally lower than those reported for commercial breeds (Brzáková et al. 2020; Márton et al. 2024), reflecting the strong dependence of reproductive performance on management and nutrition.",
+      "textSha256": "0499c9d06d0b27f77ffbbb842721d760001dfa6e51d8f8dec416c7f167209d07",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:16c7734017a7191789eb0d9be5edbd2281c651a47fb2b277af45bc8668abd54e",
+      "text": " for repeated measures and environmental effects would reduce sampling variance and provide more reliable estimates.",
+      "textSha256": "16c7734017a7191789eb0d9be5edbd2281c651a47fb2b277af45bc8668abd54e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:1d8c25725212851a2f5e130515468c719b689f88e403a609263316b7847e9b12",
+      "text": "Average accuracies varied across traits and animal groups described in Table 4, with the lowest values observed when all animals in the evaluation were included, higher values when only animals with phenotypic records were considered, and the highest for most traits when sires or dams with recorded progeny were included. For BW and WW, average individual accuracies were estimated from EBVs obtained under Model 2. Table 5 shows that individual accuracies increased for both direct and maternal BW and WW when only sires or dams with recorded progeny were considered. Accuracies were higher for growth traits than reproductive traits, with WW generally showing the highest values and AFC the lowest. There was no substantial influence of sex groups on average accuracy.",
+      "textSha256": "1d8c25725212851a2f5e130515468c719b689f88e403a609263316b7847e9b12",
+      "section": "Individual EBV Accuracies",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:2084eb97af0c27a3684d212777e045a59ca29a06def2deca9be40bdcb0b235d6",
+      "text": "For bivariate models used to estimate correlations between traits, the assumption was that a∼N0,A⊗G and e∼N0,I⊗R, where G and R represent the genetic and residual covariance matrices, respectively. Phenotypic and genetic correlations were derived from these covariances using the Pearson correlation coefficient. Heritabilities were classified as low (0.05–0.19), moderate (0.20–0.40), or high (≥ 0.40) and genetic correlations interpreted as weak (< 0.30), moderate (0.30–0.60), or strong (≥ 0.60) (Ojo et al. 2025). Numbers of pairwise records were quantified as the number of animals with simultaneous phenotypic observations per trait pair to inform genetic and phenotypic correlation estimation (Table S3). For pre‐weaning traits (BW and WW), best model selection was based on the lowest Akaike's Information Criterion (AIC) (Akaike 1974): AIC = −2logL + 2p, where logL is the maximized REML log‐likelihood and p the number of (co)variance parameters estimated (Burnham and Anderson 2002).",
+      "textSha256": "2084eb97af0c27a3684d212777e045a59ca29a06def2deca9be40bdcb0b235d6",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:279935563e4bd0c2b9378abbb78104a97a8599e178d278083bc247953dfe1bff",
+      "text": "A limitation of this study was that dam age could not be included in the final model due to data structure constraints, as the number of dams with recorded age was insufficient, and its inclusion would have substantially reduced the number of usable records across traits. In addition, the present dataset provides the most comprehensive basis currently available for estimating genetic parameters in Mashona cattle. Nevertheless, larger datasets with stronger connectivity among dams, herds and contemporary groups will be required to improve the separation and precision of direct genetic, maternal genetic and maternal permanent environmental effects. Genomic information, as it becomes available in this population, may further improve relationship information and the precision of future (co)variance components and genetic parameter estimates.",
+      "textSha256": "279935563e4bd0c2b9378abbb78104a97a8599e178d278083bc247953dfe1bff",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:2960cdc60217dada400bdb6a6c299f386af57d5eaaf7dc6c3950b51dc53888ee",
+      "text": "When compared to other small‐framed breeds, our heritability estimates are comparable with values reported for other Southern African indigenous breeds such as Nguni (BW: 0.31–0.36; WW: 0.29–0.32; Van Niekerk 2003; Norris et al. 2004), Tuli (BW: 0.31; WW: 0.20; Raphaka and Dzama 2010) and Tswana (BW: 0.12–0.45; WW: 0.20–0.36; Raphaka and Dzama 2010; Keoletile and Mulugeta 2022), indicating that heritability estimates for registered Mashona cattle are within the expected range for regional beef cattle breeds. The additive and phenotypic variance estimates for ADG traits in the present study, although low in absolute magnitude, were comparable to those reported in indigenous African cattle such as Tswana cattle, for pre‐weaning ADG (0.0015 and 0.0094) and post‐weaning ADG (0.0064 and 0.021; Raphaka and Dzama 2010).",
+      "textSha256": "2960cdc60217dada400bdb6a6c299f386af57d5eaaf7dc6c3950b51dc53888ee",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:31dccbca6bc56f02f401b00114ce36342f985aa8535f60e5b722caf5051fd0ec",
+      "text": "Considering the heritability and additive genetic variance estimates, selection for growth traits in Mashona cattle is expected to result in satisfactory genetic progress, whereas improvement of reproductive traits is expected to be slower because of their low heritability. In addition, selection can be implemented at younger ages due to the strong genetic correlations observed between early and later growth traits. Furthermore, WW can be used as an indicator trait for improving growth and average daily gain because it is measured early, widely recorded, moderately heritable, and strongly genetically correlated with most growth traits. However, because WW is strongly and positively genetically correlated with MW, selection for increased WW may lead to heavier mature cows. Selection for ADG_WW may also provide an effective strategy for improving growth rate due to its moderate heritability and favourable genetic correlations with growth traits. Finally, maternal genetic effects should be accounted for in genetic evaluations to ensure accurate estimation of genetic parameters and effective selection response. The estimates reported in this study provide baseline values that can be re",
+      "textSha256": "31dccbca6bc56f02f401b00114ce36342f985aa8535f60e5b722caf5051fd0ec",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:3250fff62f8817ce2acb3bf18bb3b3a8d5bce608c25e4a98d8e6329961bbbf3e",
+      "text": "Direct and maternal genetic effects were partitioned for BW and WW, and mean EBVs for each effect were plotted against birth year (Figure S1a,b). Mean annual EBV trends for BW from 2000 to 2025 showed fluctuating direct and maternal trends, with changes occurring in opposite directions such that decreases in one mirrored an increase in the other. For WW, direct genetic effects increased steadily to approximately +5 kg by 2006, while maternal effects declined antagonistically to −3 kg during the same period (Figure 1b). YW also showed a steady increase from 1975 to 2005, followed by year‐to‐year variability (Figure 1c). FW followed a trajectory similar to early growth traits until the mid‐1990s; however, recent trends (2010–2023) show a declining pattern. In contrast, ADG traits across growth intervals (except ADG_YW), as well as reproductive traits (AFC and ICP), showed no consistent directional change over the study period.",
+      "textSha256": "3250fff62f8817ce2acb3bf18bb3b3a8d5bce608c25e4a98d8e6329961bbbf3e",
+      "section": "Genetic Trends",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:3c5edbea6694d886f9fc2c394445084720ecb51b881f83bdd76dfe11014e9b74",
+      "text": "Mashona cattle are a small‐framed indigenous Sanga breed of Zimbabwe, known for their adaptation to local environments, tolerance to heat and endemic diseases, and suitability for low‐input production systems (Khombe 2002). Early genetic parameter estimation analyses in this breed reported moderate to high heritability estimates for growth traits, with estimates of 0.44 ± 0.11 for birth weight, 0.38 ± 0.11 for weaning weight and 0.39 ± 0.11 for 18‐month weight (Tawonezvi 1989b). Mashona cows are recognized for good mothering ability and have been identified as suitable maternal lines in crossbreeding programs (Khombe et al. 1995; Khombe 2002). However, to remain competitive under commercial production conditions, improvement in maternal genetic merit is essential. Models incorporating maternal effects reported direct heritabilities for weaning weight in the range of 0.24–0.28 and maternal heritability estimates of 0.11–0.39, depending on model structure (Khombe et al. 1995). Negative direct‐maternal genetic correlations ranging from −0.282 to −0.269 have previously been reported in Mashona cattle (Khombe et al. 1995). However, the magnitude and consistency of direct‐maternal geneti",
+      "textSha256": "3c5edbea6694d886f9fc2c394445084720ecb51b881f83bdd76dfe11014e9b74",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:3d49f171b75aa2377444513bd781088a565273ebf86ac5c0253842b9de067406",
+      "text": "High genetic correlations were observed between BW, WW, YW and MW, suggesting that calves born heavier tend to remain heavier as adults. The strong genetic correlation between BW and MW suggests that if a breeding program aims to reduce feed intake and methane emissions, selection for lower BW could help limit MW, as smaller animals require less maintenance feed and may emit less enteric methane (Ryan et al. 2025; Silva et al. 2025; Crowley et al. 2026). However, because methane production is influenced by multiple genetic, physiological and environmental factors, a comprehensive breeding strategy would be needed to achieve meaningful reductions (Silva et al. 2025). An additional benefit of this correlation is that selecting for lower BW to reduce calving difficulties also indirectly produces smaller mature cows, which are better suited for extensive farming systems because they require less feed to maintain productivity (Walker et al. 2015). Such selection should be carefully balanced with breeding objectives aimed at maintaining adequate growth performance and meat production.",
+      "textSha256": "3d49f171b75aa2377444513bd781088a565273ebf86ac5c0253842b9de067406",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:3fbc1f743b772df5dccf189bc69a506cf10f5075c7ed6eb85c36205247770222",
+      "text": "and ICP included CG only. Maternal additive genetic effects and the direct‐maternal additive genetic covariance were fitted only for BW and WW, and no maternal effects were included for later growth traits or ADGs. The general univariate animal (1) and animal‐maternal (2) models were: (1) y=Xb+Za+e (2) y=Xb+Za+Zm+e where y was a vector (n × 1) of phenotypic records from n animals, b was a vector (p × 1) of fixed effects p, a was a vector (q × 1) of q random direct additive genetic effects, m was a vector of maternal additive genetic effects, e was a vector (n × 1) of random residual effects, whereas X n × p and Z n × q were incidence matrices associating b , a and m to the phenotypic observations, respectively. In the univariate models, we assumed that the additive genetic effects, a∼N0Aσa2, m∼N0Aσm2, and the residuals, e∼N0Iσe2, where A is the additive genetic relationship matrix, I is an identity matrix, σa2 is the direct additive genetic variance, σm2 is the maternal additive genetic variance and σe2 is the residual variance.",
+      "textSha256": "3fbc1f743b772df5dccf189bc69a506cf10f5075c7ed6eb85c36205247770222",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:4e8ab1b44b66d9f87649d319ab8047f9ad5d7c75b123555580d668c00a245359",
+      "text": "fined as additional phenotypic and genomic data become available and as the Mashona cattle population expands.",
+      "textSha256": "4e8ab1b44b66d9f87649d319ab8047f9ad5d7c75b123555580d668c00a245359",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:563d2c2e1c12ead2c00034cc2118137ba3704dc874b7b261431b0486a23cc56e",
+      "text": "The moderate negative genetic correlation between ICP and MW (−0.46 ± 0.27) suggests that animals genetically predisposed to larger mature size and faster late growth rates tend to have shorter intervals between successive calvings (Inoue et al. 2020). Conversely, the moderate positive genetic correlation between ICP and ADG_YW (0.55 ± 0.25) suggests that animals associated with faster early post‐weaning growth may be linked to longer calving intervals; however, this relationship contrasts with findings reported in some breeds (Houghton et al. 1990; Abreu et al. 2018). Large standard errors for genetic correlations between AFC and some growth and ADG traits suggest either insufficient pairwise records or strong environmental effects, which contribute to the low heritability estimate of AFC. Because AFC and ICP are expressed later in life, records for these traits are often limited compared to growth traits, and the low additive genetic variance further complicates estimation of their correlation with growth traits in small populations such as Mashona cattle. Increasing the dataset size, improving the completeness of reproductive records, and applying multi‐trait models that account",
+      "textSha256": "563d2c2e1c12ead2c00034cc2118137ba3704dc874b7b261431b0486a23cc56e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:59ec6d0c4a2543cde2ab93f1f2321af9f06e3b47eff5f0e8c277d4b835442449",
+      "text": "Maxman Gomo: conceptualization, formal analyses, investigation, methodology, writing – original draft, writing – review and editing. Luiz F. Brito: conceptualization, methodology, writing – review and editing, supervision. Artur O. Rocha: formal analyses, writing – review and editing. Carina Visser: conceptualization, data curation, methodology, writing – review and editing, supervision.",
+      "textSha256": "59ec6d0c4a2543cde2ab93f1f2321af9f06e3b47eff5f0e8c277d4b835442449",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:5b3619400c045a4e8ddc5f1a1c837260ae11f8f58a2c87bbcd0501f03d42707e",
+      "text": "arable amounts of progeny information, with the dams' own performance records contributing additional information that reduces the expected advantage of sires. Higher accuracy for growth traits reflects better recording, but improving accuracy for fertility traits will require more records, stronger pedigree connectivity and the use of genomic information.",
+      "textSha256": "5b3619400c045a4e8ddc5f1a1c837260ae11f8f58a2c87bbcd0501f03d42707e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:6411b841bb2ab2e9a415333861bfee66faec97df2418db86d8758df97ecee600",
+      "text": "For each trait, the expected direct and correlated responses to selection were estimated based on Falconer and Mackay (1996). Estimates were based on selection intensities proposed by Falconer and Mackay (1996), assuming retention of 10% of males (i m = 1.75) and 50% of females (i f = 0.80), resulting in a mean selection intensity of 1.275 applied in all estimations. The direct response to selection was calculated as follows: Rx=ix×hx2×σPx where i x is the selection intensity applied to trait x, hx2 is the heritability, and σPx is the phenotypic standard deviation. All direct responses were standardized by expressing them relative to the trait mean (as a percentage of the mean) to enable cross‐trait comparison of selection efficiency. The correlated response to selection of weaning weight was estimated as: CRx,y=iy×hx×hy×rg×σPx with efficiency Ex relative to the direct response of that trait as: Ex%=rghyhx×100 where y is the trait under selection, x is the indirectly selected trait, R x and CR x,y are the direct and correlated responses, i x and i y are the selection intensity applied to trait x and y, respectively, h x and h y are the square root of the heritability for traits x a",
+      "textSha256": "6411b841bb2ab2e9a415333861bfee66faec97df2418db86d8758df97ecee600",
+      "section": "Genetic Trends and Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:64a718eaae0f695e5a1af6068758944591d41548c85d5eaa603f5a1834f956e1",
+      "text": "Genetic parameters are population‐, trait‐ and environment‐specific as they depend on sample sizes, locations, selection history and breeding objectives, and therefore cannot be generalized across breeds or production systems (Gathura et al. 2020). This is particularly relevant for indigenous cattle populations, which are often underrepresented in genetic evaluations due to limited pedigree structure and incomplete performance recording (Mwai et al. 2015). Consequently, available estimates for African indigenous breeds, including Mashona cattle, are often based on limited datasets and show low accuracies (Tawonezvi 1989b; Khombe et al. 1994, 1995).",
+      "textSha256": "64a718eaae0f695e5a1af6068758944591d41548c85d5eaa603f5a1834f956e1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:664e94bb28770955f055cf2da79a05d519d394082edd60456f023c821c9119d2",
+      "text": "ement in days. The age at measurement was calculated by subtracting the birth date from the observation dates (in days) for all growth traits. ADG traits were derived only from animals with body weight records at successive growth stages, resulting in fewer ADG records than individual body weight records.",
+      "textSha256": "664e94bb28770955f055cf2da79a05d519d394082edd60456f023c821c9119d2",
+      "section": "Data Management and Quality Control",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:6b100a304888c855b10318860390498a2154143e3a7d5a18f999ff89fa24c60d",
+      "text": "Since 1995, Mashona cattle populations have undergone major demographic and management changes including prolonged droughts, altered herd structures, crossbreeding pressure, and over three decades of artificial selection, all of which may have impacted their genetic parameters (Khombe 2002; Mavedzenge et al. 2006). Reproductive traits such as age at first calving and inter‐calving period were not included in earlier genetic evaluations, and genetic trends for these traits have not been recently reported in Mashona cattle using contemporary datasets. In addition, these studies did not evaluate post‐weaning traits such as yearling, mature and final weights, and for evaluated traits, estimates were often based on small sample sizes drawn mainly from a limited number of commercial herds, government research stations, and specific sire or calf groups in Zimbabwe (Tawonezvi 1989b; Khombe et al. 1994, 1995).",
+      "textSha256": "6b100a304888c855b10318860390498a2154143e3a7d5a18f999ff89fa24c60d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:7036dfa0557f4c961eca5c3ad61ee25ca2fa5bf0a64fb2be084505e513a09005",
+      "text": "Contemporary group significantly affected (p < 0.001) growth, ADG and reproductive traits, confirming the substantial contribution of shared environmental effects to phenotypic variance in beef cattle (Meyer et al. 1993; Koots et al. 1994). Sex influenced all growth and ADG traits, except MW, with males generally heavier than females, consistent with reports in other beef breeds (Taylor 2006; Mpofu et al. 2022). Mature cow weight was recorded in cows only, which explains the absence of a sex effect on MW. Age at measurement significantly influenced growth traits, supporting the necessity of age adjustment in genetic evaluations to avoid confounding environmental and additive genetic variance (Koots et al. 1994). Reproductive traits were predominantly influenced by the contemporary group, consistent with documented environmental effects on fertility performance (Haile‐Mariam et al. 2008; Berry and Evans 2014).",
+      "textSha256": "7036dfa0557f4c961eca5c3ad61ee25ca2fa5bf0a64fb2be084505e513a09005",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:70afdc26c9afbaada1727ee6919bf0ddcaae9c6ace87f9594ae7ecb5646bd04b",
+      "text": "rporation of genomic selection in Mashona breeding programs would greatly benefit these types of traits with low heritability estimates after large reference populations are developed.",
+      "textSha256": "70afdc26c9afbaada1727ee6919bf0ddcaae9c6ace87f9594ae7ecb5646bd04b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:7624fed5570a5a317499aa9c6b663b00c2d07db6789d01ffe7973377c37714eb",
+      "text": "The 1991/1992 and early‐2000s droughts, together with the post‐2000 land reform period (Mavedzenge et al. 2006), and the temporary closure of the Mashona Cattle Society between 2000 and 2010 (Mashona Cattle Society of Zimbabwe 2026), likely contributed to the observed genetic trends through changes in population structure and recording continuity. These events reduced herd stability, increased animal losses, and disrupted pedigree and performance recording, which in turn lowered genetic connectedness across years and herds. As a result, the abrupt fluctuations and weak or inconsistent trends observed in Figure 1a–j likely reflect these structural and recording disruptions rather than true genetic change alone.",
+      "textSha256": "7624fed5570a5a317499aa9c6b663b00c2d07db6789d01ffe7973377c37714eb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:76c487cbc4581e5ff7a40a76ca34178193761df09b463e9eac01b081df898fa0",
+      "text": "Genetic and phenotypic correlations among growth and ADG traits are presented in Table 3. For BW and WW, genetic and phenotypic correlations were estimated only under Model 2. The genetic correlation between direct and maternal effects was −0.91 for BW and −0.71 for WW. Genetic correlations among growth traits were predominantly strong (≥ 0.60). WW showed strong correlations with YW (0.97 ± 0.02), FW (0.92 ± 0.04), MW (0.72 ± 0.09) and ADG_WW (0.98 ± 0.00). BW was strongly correlated with WW (0.66 ± 0.09), YW (0.74 ± 0.08) and MW (0.93 ± 0.10). ADG_YW had a weak and negative correlation with WW (−0.13 ± 0.15). Reproductive traits presented weak correlations, with AFC (−0.03 ± 0.76 with WW) and ICP (0.08 ± 0.16 with WW), while MW showed a moderate negative correlation with ICP (−0.46 ± 0.27). Phenotypic correlations were generally lower than genetic correlations, but they followed a similar pattern.",
+      "textSha256": "76c487cbc4581e5ff7a40a76ca34178193761df09b463e9eac01b081df898fa0",
+      "section": "Genetic and Phenotypic Correlation Estimates",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:78192c0a6f34aa9b9d09637f3e29aa0315cf2973d9a210376c9b7e8dadb56271",
+      "text": "Average daily gain in Mashona cattle was high during early growth phases but slowed with increased variability in later stages, a pattern widely reported in other small‐framed indigenous beef breeds (Tawonezvi 1989a; Keoletile and Mulugeta 2022; Mpofu et al. 2022). The pre‐weaning ADG values in the present study align with those of Nguni calves in South Africa (0.438–0.503 kg/day), which varied significantly across ecological zones and seasons of birth, reflecting the impact of climate, forage availability and management on ADG rather than genetic potential alone (Mpofu et al. 2017, 2022). For example, under commercial farming systems in South Africa, Nguni cattle achieved a substantially higher ADG of 0.85 ± 0.05 kg/day, illustrating the strong influence of nutrition and environment on growth rate traits (Slayi and Jaja 2025). The observed maximum average daily gain of 1.67 kg/day for ADG_FW suggests that Mashona cattle possess the potential for faster growth in favourable conditions. Mean AFC and ICP in Mashona cattle were comparable to South African and Mozambican Nguni cattle, with AFC ranging from 1029 to 1085 days (Maciel et al. 2013, 2016), and ICP from 405 to 422 days (Maci",
+      "textSha256": "78192c0a6f34aa9b9d09637f3e29aa0315cf2973d9a210376c9b7e8dadb56271",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:78912ae821c4e192c6718d18aff93702ca4495a540b36be9587c51c3859b035a",
+      "text": "Average accuracies were summarized for six different groups based on sex and the availability of own and/or offspring records as presented in Table 4. Genetic trends were estimated by regressing the mean EBVs per birth year for animals born between 1975 and 2025. The regression slope represented the annual genetic change, and standard errors were calculated to evaluate the precision of the estimates. All animals with EBVs were used to estimate genetic trends.",
+      "textSha256": "78912ae821c4e192c6718d18aff93702ca4495a540b36be9587c51c3859b035a",
+      "section": "Genetic Trends and Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:7a0db27f70b949fcf5b53099dc5f5fea5e08d3ed8b8bd112e651f71f8507edd2",
+      "text": "Table 1 presents the summary statistics of growth and reproductive traits, indicating that WW had the highest number of records (7034), whereas ADG_WW had the lowest (865). Mean body weights increased from BW (27.07 ± 3.80 kg) to MW (363.53 ± 50.13 kg), while mean ADG was highest for ADG_FW (0.43 ± 0.24) and lowest for ADG_YW (0.15 ± 0.15). The mean AFC and ICP were 1073.18 ± 152.19 days and 496.11 ± 113.04 days, respectively. The CV ranged from 13.79% for MW to 96.90% for ADG_YW among growth traits and were 14.18% for AFC and 22.79% for ICP.",
+      "textSha256": "7a0db27f70b949fcf5b53099dc5f5fea5e08d3ed8b8bd112e651f71f8507edd2",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:7e352a28ee8c580752765a5c0f60d0052d34b266ff9013a1bd7d493e0ce57bb8",
+      "text": "The positive genetic trends for direct weaning and yearling weights indicate that selection may have effectively increased individual growth potential, consistent with the strong correlation between these traits. Historical breeding practices in Zimbabwe have sometimes favoured lighter adult cows to allow higher stocking rates and maximize total output per unit area (Tawonezvi et al. 1988). The divergence between rising direct weaning weights and declining maternal weaning effects suggests that these gains are driven primarily by offspring's own genes rather than maternal performance, highlighting the need to include maternal effects when evaluating Mashona cows as maternal lines. High negative correlations between direct and maternal genetic effects are well‐documented in beef cattle; for example, Meyer (1992) and Lopez et al. (2020) noted that ignoring this antagonism can lead to biased heritability estimates and inefficient selection strategies. In the present study, the significant decline in maternal genetic effects over time (−0.10 ± 0.02; p < 0.001) indicates a reduction in maternal contribution to pre‐weaning growth. This contrasts with the positive trend observed for the d",
+      "textSha256": "7e352a28ee8c580752765a5c0f60d0052d34b266ff9013a1bd7d493e0ce57bb8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:80afbbf23aecbdf9dd79b5df96bb3815186d29e37b1ae77b1c2b7c4cb639afbe",
+      "text": "c antagonism remain poorly quantified. Previous estimates have also reported a weak genetic association between birth weight and weaning weight (0.42 ± 0.18), contrasted by a very strong correlation between pre‐weaning gain and weaning weight (0.98 ± 0.01) and a moderate to strong correlation between 18‐month weight and weaning weight (0.67 ± 0.12; Tawonezvi 1989b).",
+      "textSha256": "80afbbf23aecbdf9dd79b5df96bb3815186d29e37b1ae77b1c2b7c4cb639afbe",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:85687f5d0da505abcb083114713814ab113113e2a7c1b28b8586409581522f01",
+      "text": "E x values greater than 100% suggest that indirect selection via WW may be more effective than direct selection for the trait; values below 100% suggest reduced effectiveness of indirect selection, and negative values suggest that selection on WW results in a response in the opposite direction.",
+      "textSha256": "85687f5d0da505abcb083114713814ab113113e2a7c1b28b8586409581522f01",
+      "section": "Genetic Trends and Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:89b6e552022d7b2d6d76941406330698f326d8480912358f4f8f01ec0c622433",
+      "text": "nd y, rg is the genetic correlation between traits x and y and σP is the phenotypic standard deviation.",
+      "textSha256": "89b6e552022d7b2d6d76941406330698f326d8480912358f4f8f01ec0c622433",
+      "section": "Genetic Trends and Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:8cbf4d0dcc6e9666e5467e7ac76bfc3f00e7342bfdd4e78593c9b594d31f6914",
+      "text": "Accordingly, the low heritabilities for AFC and ICP observed in this study indicate strong environmental influences for these traits. These estimates are consistent with heritability values ranging from 0.04 to 0.15 reported for South African Brahman (Kgari et al. 2025) and Kenyan Boran cattle (Wasike et al. 2009), as well as the range of 0.02 to 0.09 from other tropical beef cattle breeds (Martínez et al. 2016; Gathura et al. 2020). Low heritabilities for AFC and ICP in Mashona cattle indicate that while these traits could respond to selection, the expected genetic progress is likely minimal. Furthermore, the high proportion of residual variance relative to additive genetic variances highlights the difficulty of partitioning additive genetic from environmental effects for reproductive traits and the challenges of improving fertility through phenotypic selection (Wasike et al. 2009). Genomic selection and genome‐wide association studies have demonstrated that incorporating SNP‐derived genomic information into breeding programs can improve prediction accuracy and achieve genetic gains in traits with low heritability such as reproductive performance (Terakado et al. 2021; de Carvalho",
+      "textSha256": "8cbf4d0dcc6e9666e5467e7ac76bfc3f00e7342bfdd4e78593c9b594d31f6914",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:8d65a1dc559df8e1b7b891a5e80fd1e5ea09fbe91cfa91463724bc923a4c8951",
+      "text": "The observed low CVs for growth and reproductive traits (13%–23%) indicate low phenotypic variability and suggest consistent performance under the current management system. In contrast, the high variability in ADG traits (32.99%–96.90%) likely reflects stronger genotype‐by‐environment interactions, suggesting that genetic progress for ADG may be less predictable and may require larger sample sizes (Silva‐Neto et al. 2023). CVs for growth traits were consistent with previous reports in Zimbabwean Nguni and Tuli, ranging from 12% to 15% for BW (Magwaba et al. 2019), WW (Assan 2011) and FW (Assan 2013). Mean BW, WW and YW observed in the current registered Mashona population are consistent with earlier reports for Mashona cattle in Zimbabwe (Buvanendran 1990; Khombe et al. 1995), confirming the breed's classification as small‐framed. Compared with other small‐framed breeds, Mashona cattle showed similar growth performance to Zimbabwean Nguni cattle (BW = 27.18 kg, WW = 177.18 kg, YW = 173.02 kg, FW = 253.81 kg) (Assan 2006, 2014) but had lower birth weights than Zimbabwean Tuli cattle (28.16–30.89 kg; Magwaba et al. 2019).",
+      "textSha256": "8d65a1dc559df8e1b7b891a5e80fd1e5ea09fbe91cfa91463724bc923a4c8951",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:970f39f39f39d8769b0e8c30fa5e7ba0a920972fe315ecbf75c49b378dcf512d",
+      "text": "ed in the downstream analyses (Table S2). CG and sex significantly affected BW and all ADG traits, while WW, YW and FW were additionally influenced by age at measurement. MW was affected by CG and age at measurement, whereas AFC and ICP were influenced by CG only.",
+      "textSha256": "970f39f39f39d8769b0e8c30fa5e7ba0a920972fe315ecbf75c49b378dcf512d",
+      "section": "Statistical Analyses of Non‐Genetic Factors",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:988b45a46667dbf17e92f8ccf9b05cf0c6b6593a493e5ef22040b4732742517b",
+      "text": "Preliminary analyses were conducted using analysis of variance (ANOVA) via the lm function in R (R Core Team 2024) to assess the influence of non‐genetic factors such as herd, calving season, calving year, sex (male or female) and age at measurement on growth and reproductive traits. Age at measurement and dam age were included as linear covariates, while all other factors were treated as categorical fixed effects. The calving year was set according to BREEDPLAN and ZHB guidelines and generally corresponds to the calf's year of birth; however, for herds with calving seasons spanning two calendar years (e.g., from November to March), the calving year was defined to encompass the entire continuous calving period across both calendar years (BREEDPLAN 2025; Zimbabwe Herd Book 2025). Contemporary groups (CG) were defined as animals belonging to the same herd, year of birth and season of birth (hot‐dry: September–October, rainy: November–March, post‐rainy: April–May and cool‐dry: June–August) for all traits (Mavhura et al. 2015; Manjowe et al. 2020). The CGs with fewer than 3 observations were excluded from further analyses. Only statistically significant (p < 0.05) variables were includ",
+      "textSha256": "988b45a46667dbf17e92f8ccf9b05cf0c6b6593a493e5ef22040b4732742517b",
+      "section": "Statistical Analyses of Non‐Genetic Factors",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:9c1a0b9c19db86effb1fd2729ff51e6ae554a731dc3a573a0f46c94c88aa026e",
+      "text": "The objective of the present study was to estimate genetic parameters, (co)variance, direct and correlated response to selection and evaluate the genetic trends for growth and reproductive traits in registered Mashona cattle of Zimbabwe, accounting for direct and maternal genetic effects. To the best of our knowledge, published genetic parameter estimates for growth traits in Mashona cattle were generated in the 1990s; therefore, this study represents the first evaluation in the 21st century and the first to include reproductive traits in the breed analyses. Availability of such information will be beneficial to the beef industry for managing breeding programs and making management decisions.",
+      "textSha256": "9c1a0b9c19db86effb1fd2729ff51e6ae554a731dc3a573a0f46c94c88aa026e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:9ce92271882ba47f5ea706316859ca72ded4bbcbb9ab67c9178a5b1f1b3598d4",
+      "text": "The traits evaluated in this study were recorded according to BREEDPLAN (https://breedplan.une.edu.au), namely birth weight (BW, in kg), measured as liveweight at birth or within 24 h; 200‐day weight (WW, in kg), recorded at approximately 200 days of age (80–300 days); 400‐day weight (YW, in kg), recorded at approximately 400 days of age (301–500 days); 600‐day weight (FW, in kg), recorded at approximately 600 days of age (501–900 days); and mature cow weight (MW, in kg), measured at first calving within 2 weeks of the calf's 200‐day weight measurement. Average daily gain (ADG, in kg) was calculated for each growth interval as the difference between two consecutive weights divided by the corresponding age difference (in days) at those weights (Dzakuma et al. 2004). For example, ADG for the periods birth to weaning (ADG_WW, in kg), weaning to yearling (ADG_YW, in kg) and yearling to final weight (ADG_FW, in kg) were calculated using the formula: ADGt1,t2=Wt2−Wt1Aget2−Aget1 where t 1 and t 2 denote two weight traits measured at successive growth stages (BW, WW, YW or FW), with t 1 < t 2. W 1 and W 2 are the corresponding body weights, and Age1 and Age2 are the animal's ages at measur",
+      "textSha256": "9ce92271882ba47f5ea706316859ca72ded4bbcbb9ab67c9178a5b1f1b3598d4",
+      "section": "Data Management and Quality Control",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:9d8d6fdc2d5646b81fec7efe69c02352500e84b27d412b1273e6e97cbb9a9298",
+      "text": "Ethical approval (NAS287/2024) for the use of secondary data was obtained from the Faculty of Natural and Agricultural Sciences, University of Pretoria (Pretoria, South Africa). The Mashona Cattle Society of Zimbabwe (www.mashonacattlezim.co.zw; Harare, Zimbabwe) and the Zimbabwe Herd Book (ZHB, https://zimherdbook.co.zw; Harare, Zimbabwe) provided formal consent to conduct the study. We investigated growth and reproductive traits using phenotypic records collected between 1960 and 2025 from 15,020 Mashona cattle across 16 herds located in different provinces of Zimbabwe, reared extensively in pastures with minimal mineral supplementation.",
+      "textSha256": "9d8d6fdc2d5646b81fec7efe69c02352500e84b27d412b1273e6e97cbb9a9298",
+      "section": "Data Management and Quality Control",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:9fcd8c3d2c0af057b69e8acba1e93049705e0628a972980ae911eef1c93a213b",
+      "text": "The small SEs associated with both direct and maternal effects indicate reliable estimates for BW and WW. Maternal effects contributed substantially to phenotypic variation in both traits, with a larger maternal heritability estimate for WW than for BW, suggesting that maternal influences remained important throughout the pre‐weaning period (Willham 1980; Feng et al. 2025). Our model may have overestimated maternal heritability for WW because the available records were insufficient to partition maternal genetic effects from maternal permanent environmental effects due to small progeny groups per dam or a low number of dams with both offspring and grand‐offspring records (Gerstmayr 1992). The heritability for pre‐weaning growth rate was moderate, consistent with estimates for Tswana cattle (0.24–0.37; Raphaka and Dzama 2010), and declined sharply thereafter, reflecting reduced additive genetic variance with age and the cumulative influence of the animal's own genetics and environmental factors.",
+      "textSha256": "9fcd8c3d2c0af057b69e8acba1e93049705e0628a972980ae911eef1c93a213b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:a0777913ce9ff3b9a2e3df6ec1d2e4794a749853b5e415b462bfea4fa710cd29",
+      "text": "Consistent with Meyer (1992), fitting maternal additive genetic effects for BW and WW improved model fit, confirming that ignoring maternal effects can inflate direct heritability estimates and compromise inference on true genetic potential. Moderate to high direct additive heritability estimates for BW and WW were comparable but slightly lower than those previously reported for Mashona cattle by Tawonezvi (1989b; BW = 0.44, YW = 0.39), likely due to differences in model structure, inclusion of maternal effects in the current analyses and sample size and composition. These estimates indicate that the calf's own genotype strongly influences pre‐weaning weights, a pattern previously observed in other beef breeds (Lopez et al. 2020).",
+      "textSha256": "a0777913ce9ff3b9a2e3df6ec1d2e4794a749853b5e415b462bfea4fa710cd29",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:a658bc9c6d14dfd8417dbdf816c3abda38087449276693a5e4e3470099d26c77",
+      "text": "irect effect of weaning weight (+0.18 ± 0.03; p < 0.001), suggesting a divergence between selection emphasis on individual growth performance and maternal ability in the population. Selection for increased YW often increases mature cow size, which is important if the breeding objective is not to improve reproductive efficiency, but may negatively affect reproductive efficiency if not managed through balanced selection indices (Hazel et al. 1994).",
+      "textSha256": "a658bc9c6d14dfd8417dbdf816c3abda38087449276693a5e4e3470099d26c77",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:adda04b5e99dd122daf929496b91bb46a9ca539a55751751df34be1e2f1e6c24",
+      "text": "Selection for weaning weight, widely used in Zimbabwean beef cattle to improve early growth rate, may have unintended consequences. Research indicates a strong positive genetic correlation between mature weight and weaning weight, whereas mature cow weight is unfavourably correlated with female fertility, stayability and lifetime productivity (Stewart and Martin 1981; Berry and Evans 2014; Snelling et al. 2019). Consequently, selection for improved calf growth that leads to increased mature cow weight may inadvertently reduce overall cow productivity. Therefore, it is important to evaluate the genetic correlation between growth and reproductive traits, as well as the correlated response of other traits to selection for weaning weight in the registered Zimbabwean Mashona cattle population. In this context, the present study aimed to estimate genetic parameters for growth and reproductive traits in registered Mashona cattle of Zimbabwe, as well as to evaluate individual estimated breeding value accuracies, genetic trends and expected selection response when directly selecting for weaning weight.",
+      "textSha256": "adda04b5e99dd122daf929496b91bb46a9ca539a55751751df34be1e2f1e6c24",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:af03fa6294bbdfd4ca13ee656cce06118d0486aa5e5ecd781f9073941a5d91ce",
+      "text": "Growth and reproductive performance traits are central to the biological efficiency and economic sustainability of beef cattle production systems. Growth is commonly characterized by easily measurable traits such as body weight and weight gain at different ages including birth, weaning and post‐weaning. Additionally, they are closely associated with mature size, reproductive efficiency and overall farm profitability (Moorey and Biase 2020; Pardo et al. 2020; Souza et al. 2022). Accurate estimation of genetic parameters for these traits is fundamental for the design, implementation and evaluation of effective breeding programs.",
+      "textSha256": "af03fa6294bbdfd4ca13ee656cce06118d0486aa5e5ecd781f9073941a5d91ce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:b1beeb3bd6c7083d3622c916503dae214e578f8f24f5aa2537c62f134dc17487",
+      "text": "Pedigree structure was assessed by counting sires and dams with recorded offspring and grand offspring to inform the precision of the estimated variance components (Table 4). The data set did not provide adequate information to allow for partitioning of genetic variance into direct additive, maternal additive and maternal permanent environment; as a result, maternal permanent environment effects were excluded, but the direct‐maternal additive genetic covariance was kept in the analyses. Maternal genetic effects were not included for AFC and ICP because preliminary model fitting indicated negligible and unstable maternal variance with large standard errors. Estimated breeding values (EBVs) were predicted using Best Linear Unbiased Prediction (BLUP) models that incorporated the A matrix. Variance components from univariate models were used to estimate heritabilities for Model 1 as follows: ha2=σa2σp2,where=σp2=σa2+σe2, were σa2 is the additive genetic variance and σe2 is the residual variance.",
+      "textSha256": "b1beeb3bd6c7083d3622c916503dae214e578f8f24f5aa2537c62f134dc17487",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:b36f716f1219e20c846d66651a52e9466debee2cc6262a71b9fcd0dc70023243",
+      "text": "Regression analyses of EBV against birth year were presented in Figure 1a–j. Positive and significant genetic trends (p < 0.05) were observed only for WW, YW and ADG_FW (Table 6) with estimated annual genetic gain of 0.18 kg, 0.12 kg and 0.14 g, respectively. For BW, MW, FW, ADG_WW, ADG_YW, AFC and ICP, no significant differences were observed across birth years (p ≥ 0.05).",
+      "textSha256": "b36f716f1219e20c846d66651a52e9466debee2cc6262a71b9fcd0dc70023243",
+      "section": "Genetic Trends",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:b65217496c05a8f1332977686222c8e632e6c43bfc15998bf61bb73d2ab406e5",
+      "text": "For Model 2 (BW and WW), total heritability (hT2) and maternal heritability hm2 were estimated following Willham (1972) and Meyer (1992): σp2=σa2+σm2+σam+σe2, ha2=σa2σp2, hm2=σm2σp2, hT2=σa2+0.5σm2+1.5σamσp2,",
+      "textSha256": "b65217496c05a8f1332977686222c8e632e6c43bfc15998bf61bb73d2ab406e5",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:b775a2a54717575f41bc60885710266600a4a6e247244b7e863634131dc54ebb",
+      "text": "This work was supported by the Livestock Registering Federation (LRF) Dr. Michael Bradfield Bursary.",
+      "textSha256": "b775a2a54717575f41bc60885710266600a4a6e247244b7e863634131dc54ebb",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:bafb4124d5947e458a22876eacb7cd1900522ad63558ab947bbe3e14f437e4fa",
+      "text": "Individual EBV accuracies were assessed using solutions from univariate models based on the prediction error variance (PEV) and the additive genetic variance previously defined, following Misztal and Wiggans (1988): Accuracy=1−PEVσa2",
+      "textSha256": "bafb4124d5947e458a22876eacb7cd1900522ad63558ab947bbe3e14f437e4fa",
+      "section": "Genetic Trends and Selection Response",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:bb904e9b4a39b461af6eef4eae8650097fd72ab6147b795b6320df6ab169fbfd",
+      "text": "Growth traits measured at a younger age, especially weaning weight, are widely used as selection criteria due to their moderate to high heritability, are easy to measure, and can serve as reliable indicators of an animal's genetic potential for post‐weaning growth (Boligon et al. 2019). However, genetic improvement in growth may generate correlated responses in other traits, particularly reproductive performance, due to underlying genetic correlations and maternal effects acting during the pre‐weaning phase (Mercadante et al. 2003). Pre‐weaning growth traits are influenced by direct additive genetic effects, maternal genetic effects and permanent environmental effects (Willham 1972), and accounting for these components is essential to avoid biased genetic parameter estimates and improve the accuracy of breeding value prediction (Gathura et al. 2020).",
+      "textSha256": "bb904e9b4a39b461af6eef4eae8650097fd72ab6147b795b6320df6ab169fbfd",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:c172755b2fca98312cdc8668d94c85347c43b6d2cb89f5b38f01eae7f34ec7d6",
+      "text": "ly associated with reduced maternal genetic effects for early growth, demonstrating antagonism between direct and maternal components (Willham 1972). As a result, the total heritability (0.16 ± 0.02 for BW; 0.23 ± 0.03 for WW), which incorporates direct additive genetic effects, maternal genetic effects, and their covariances, was lower than direct heritability, highlighting the antagonistic influence of maternal effects on the overall genetic potential of a calf (Lopez et al. 2020). This has important implications for selection response in growth performance, as selection for additive genetic effects alone may only increase the average EBV for direct effects while potentially reducing the contribution of maternal effects in the long term. Nevertheless, the strong negative direct‐maternal correlation estimated for BW should be interpreted with caution, as estimates of this magnitude may partially reflect confounding effects between direct and maternal genetic effects arising from limitations of the data structure, rather than biological antagonism alone.",
+      "textSha256": "c172755b2fca98312cdc8668d94c85347c43b6d2cb89f5b38f01eae7f34ec7d6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:dfe1277fe056076db29df50ac89d4dae1c603a99e679e1934857de21d7a1792c",
+      "text": "Age at first calving (AFC) was calculated in days as the age at which a heifer gave birth to her first calf, determined as the difference between the dam's birth date and the birth date of her first calf. Inter‐calving period (ICP) was calculated in days as the interval between two consecutive calving events for the same cow, defined as the difference between the birth dates of the first and second calves. Quality control procedures were implemented based on Brzáková et al. (2020) and Twomey and Cromie (2023) to retain AFC records between 600 and 1380 days, and ICP records between 290 and 800 days. Outliers in growth and reproductive traits were filtered using the interquartile range (IQR) method proposed by Tukey (1977), where Q 1 and Q 3 represent the first and third quartiles, respectively, and the difference between Q 3 and Q 1 defines the interquartile range. Observations below Q 1 − 3.5 × IQR or above Q 3 + 3.5 × IQR were considered outliers (Rocha et al. 2026) and excluded from subsequent analyses (for additional details, see Table S1). All data processing, filtering and model‐fitting were performed in R version 4.4.1 (R Core Team 2024).",
+      "textSha256": "dfe1277fe056076db29df50ac89d4dae1c603a99e679e1934857de21d7a1792c",
+      "section": "Data Management and Quality Control",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:e35cc8ec8969fee55bb9b67b91dbced5d00a51e673feeb9f1ec82ae1c05b158e",
+      "text": "The strong genetic correlation between WW with both YW and MW indicates that early growth contributes to both intermediate and later body weights, whereas the stronger genetic correlations between post‐weaning traits (i.e., ADG_FW) with YW, FW and MW suggest that FW and MW are primarily shaped by growth after weaning rather than by early growth alone (Willham 1972). Phenotypic correlations among growth and ADG traits generally mirrored genetic correlations but were lower in magnitude, reflecting substantial environmental and non‐additive effects that can obscure true genetic relationships (Falconer and Mackay 1996).",
+      "textSha256": "e35cc8ec8969fee55bb9b67b91dbced5d00a51e673feeb9f1ec82ae1c05b158e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:e418f29fc2ae0221852a82d0b178699a292eff22a605683098d6097c31f23d77",
+      "text": "Across all traits, phenotypic variance was largely influenced by higher residual variance than additive genetic variance, which was very small for later ADG intervals and reproductive traits (Table 2). Additive maternal genetic variance was observed for BW (0.96 ± 0.40) and WW (82.69 ± 14.44), contributing 27.3% and 43.6% of the phenotypic variance, rezadditive maternal effects, provided the best fit based on AIC. BW showed moderate direct heritability (ha2 = 0.38 ± 0.05) and low maternal heritability (hm2 = 0.10 ± 0.03), whereas WW exhibited high direct heritability (ha2 = 0.45 ± 0.03) and moderate maternal heritability (hm2 = 0.20 ± 0.02). Total heritability was low for BW (0.16 ± 0.02) and moderate for WW (0.23 ± 0.03). The pre‐weaning growth rate trait ADG_WW (0.33 ± 0.11) and post‐weaning growth traits YW (0.20 ± 0.03), FW (0.28 ± 0.04) and MW (0.37 ± 0.08) showed moderate heritability, whereas ADG_YW (0.06 ± 0.02) and ADG_FW (0.01 ± 0.02) were low. Reproductive traits had low heritability, with AFC at 0.04 ± 0.03 and ICP at 0.12 ± 0.04.",
+      "textSha256": "e418f29fc2ae0221852a82d0b178699a292eff22a605683098d6097c31f23d77",
+      "section": "Genetic Parameters and Variance Components",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:ecee7a762d678cb1ec784caab6936ab59ca88be935be9254263227575bbc2f11",
+      "text": "The pattern of individual EBV accuracies reflects both the trait's genetic architecture and the structure of the Mashona cattle dataset. Accuracies were lowest when all animals were included, increased when analyses were restricted to animals with phenotypic records, and were highest for sires and dams with recorded progeny, showing that EBV accuracy improves as more information (e.g., performance records and genotypes) becomes available (Pinto et al. 2025). The lower accuracies observed for sires relative to animals with phenotypic records are consistent with theoretical expectations, as a substantial proportion of sires either lack progeny information or do not have both their own and progeny records (e.g., MW and ICP, where no sires had both their own and offspring records), thereby limiting the information contributing to their evaluations. Lower accuracies for reproductive and several ADG traits are consistent with their low heritabilities and smaller number of informative records, a pattern widely reported for functional and reproductive traits (Lee et al. 2015; Pinto et al. 2025; Rocha et al. 2025, 2026). The similar accuracies observed for sires and dams likely reflect comp",
+      "textSha256": "ecee7a762d678cb1ec784caab6936ab59ca88be935be9254263227575bbc2f11",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:f04d087821cbd0418c449191521b96f836a45ea922668bfe9d2d04c749475b8b",
+      "text": "The larger expected direct response observed for ADG_WW, when expressed as a proportion of the trait mean, suggests substantial potential for genetic improvement in pre‐weaning growth compared with the other traits evaluated. High relative efficiency (E x > 100%) for growth traits when selection is indirect on WW suggests that selection on WW may drive faster genetic improvement for BW, YW, ADG_WW and ADG_FW, while low or negative efficiencies for reproductive traits indicate limited or unfavourable correlated responses (Falconer and Mackay 1996). Direct selection on AFC and ICP had minimal impact, and although correlated responses reduced the period slightly, low genetic correlation with large standard errors between WW and both AFC and ICP suggest that these estimates may be unreliable and should therefore be interpreted with caution. It is also important to note that, although the heritability estimates for AFC (0.04 ± 0.03) and ICP (0.12 ± 0.04) were low, the magnitude of correlated responses was sufficiently large to warrant consideration in selection programs. For this reason, reproductive traits should be considered in Mashona cattle selection programs. In addition, the inco",
+      "textSha256": "f04d087821cbd0418c449191521b96f836a45ea922668bfe9d2d04c749475b8b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:f15cf3944a5665ec29aaf3c1c0a3f28e09ee487f4e8183605f6cc829149d50bc",
+      "text": "Maternal genetic effects including pre‐ and post‐natal environment, contributed significantly to pre‐weaning growth and should be accounted for in genetic evaluations to avoid overestimation of genetic parameters (Oyieng et al. 2022). Maternal heritability increased from 0.10 ± 0.02 for BW to 0.20 ± 0.05 for WW, indicating that the dam's genetic contribution becomes more influential as the calf approaches weaning. The results suggest that achieving higher BW and WW in Mashona calves depends not only on the calf's genotype, but also on the ability of the dam's genetic potential to provide a conducive environment to support pre‐weaning growth, as previously reported (Khombe et al. 1995; Khombe 2002). Maternal heritability for WW was lower than the 0.39 previously reported by Khombe et al. (1995), while the direct‐maternal correlation was strongly negative (−0.71), exceeding the range of −0.56 to −0.40 reported for Bonsmara (Maiwashe et al. 2002), Afrikaner (Beffa et al. 2009) and Nguni (Nesengani et al. 2018). Strong negative direct‐maternal correlation for BW (−0.91) and WW (−0.71), as well as negative covariances, indicate that alleles increasing the calf's own growth are genetical",
+      "textSha256": "f15cf3944a5665ec29aaf3c1c0a3f28e09ee487f4e8183605f6cc829149d50bc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70070:f47e2a7f3b36e38866e6b554c44d8ca6b5cc55c470272d21961ac3aebea16bb3",
+      "text": "Reproductive traits such as age at first calving and inter‐calving period are determinants of lifetime productivity, cow longevity and herd efficiency (Walmsley et al. 2017). Age at first calving influences the length of the productive life of a cow and the rate at which genetic gain can be realized, while inter‐calving period directly affects the generation interval as well as the number of calves produced over a cow's lifetime (Do et al. 2013). Although these traits are often characterized by low heritability estimates, they have substantial economic importance and are strongly influenced by management and environmental conditions (Jamrozik et al. 2012).",
+      "textSha256": "f47e2a7f3b36e38866e6b554c44d8ca6b5cc55c470272d21961ac3aebea16bb3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850856",
+        "doi": "10.1111/jbg.70070",
+        "url": "https://doi.org/10.1111/jbg.70070",
+        "title": "Estimation of Genetic Parameters and Genetic Trends for Growth and Reproductive Traits in Mashona Cattle",
+        "authors": [
+          "Maxman Gomo",
+          "Luiz F. Brito",
+          "Artur O. Rocha",
+          "Carina Visser"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fe4a1103bf6976fe8de745483e434b720751303a4bed42a1d7f90f9ddf3fc2ec",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850856&retmode=xml",
+        "retrievalSha256": "7e8801d17ced2686fc5e5f087913bc4171182240e6a1b17d779efcb70b136486"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

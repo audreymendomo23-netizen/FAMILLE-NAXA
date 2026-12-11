@@ -1,0 +1,1888 @@
+{
+  "source": {
+    "pmcid": "PMC13808640",
+    "doi": "10.3390/v18111193",
+    "url": "https://doi.org/10.3390/v18111193",
+    "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+    "authors": [
+      "Temirlan Sabyrzhan",
+      "Sardor Nuralibekov",
+      "Aida Abdybekova",
+      "Marat Kumar",
+      "Kobey Karamendin",
+      "Yermukhammet Kassymbekov",
+      "Symbat Suleimenova",
+      "Yelizaveta Khan",
+      "Meruyert Yessentureyeva",
+      "Ainur Zhaksylykova",
+      "Erzhan Kidiraliyev",
+      "Aidyn Kydyrmanov"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+    "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/v18111193:018dd50bd1b6a034dd13a45fa0199e23b43078056a60cf718293188765def5e5",
+      "text": "Sensitivity analyses were performed using the broader 21-bin screening matrix and an intermediate 15-bin matrix, in addition to the primary eight-bin fish-focused matrix. Alpha-diversity metrics were also compared between the 21-bin and eight-bin matrices to assess the influence of taxonomic filtering. Given the limited number of pooled libraries, mixed taxonomic resolution, and confounding between host species, sampling location, and tissue type, the statistical analyses were considered exploratory and were not used to infer independent host effects.",
+      "textSha256": "018dd50bd1b6a034dd13a45fa0199e23b43078056a60cf718293188765def5e5",
+      "section": "2.5. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:0507a539593058372f99d3a85ca6edee1a6aa766f49d04f323e47ca5f85445fb",
+      "text": "Sequences showing similarity to piscine orthoreovirus 3 (PRV-3) were detected in two rainbow trout libraries from the Almaty region (11_ALM_VR and 12_ALM_VR) (Figure 5). These libraries contained 24,129 and 672,386 Orthoreovirus-like read assignments, respectively, accounting for most of the Orthoreovirus-like assignments identified in the dataset. PRV-3 is a segmented double-stranded RNA virus belonging to the genus Orthoreovirus, family Spinareoviridae. To investigate the phylogenetic relationships of the detected sequences, the assembled contigs were compared with reference sequences of PRV-3 and related piscine orthoreoviruses.",
+      "textSha256": "0507a539593058372f99d3a85ca6edee1a6aa766f49d04f323e47ca5f85445fb",
+      "section": "3.6. Phylogenetic Analysis of PRV-3-like Sequences",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:0643d0e7a62db434a54a30be891650c1ee7c127caf943d34d9218d347fdab139",
+      "text": "A BLASTN analysis of the 2356-nt partial L1 region sequence (GenBank accession number PZ439297.1) revealed a high degree of nucleotide similarity with published sequences of the third strain of piscine orthoreovirus (PRV-3). The closest match outside of this group was the PRV-3 DK/95-8109 isolate (MW012882.1) from Denmark, which showed 99.96% nucleotide identity and 100% query coverage. Additional PRV-3 references showed nucleotide identities ranging from 98.55% to 99.75%, with query coverage of 99–100%.",
+      "textSha256": "0643d0e7a62db434a54a30be891650c1ee7c127caf943d34d9218d347fdab139",
+      "section": "3.6. Phylogenetic Analysis of PRV-3-like Sequences",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:14801af218b575bfa841252156adb2023dde8673f094b6336de653aaec582f0b",
+      "text": "Alpha diversity was sensitive to taxonomic filtering. Comparison with the broader 21-bin screening matrix showed reductions in observed richness, Shannon diversity, and Simpson diversity in nine of the ten libraries (Table S1). The two Almaty rainbow trout libraries (11_ALM_VR and 12_ALM_VR) retained five and four taxonomic bins, respectively, but exhibited low Shannon diversity (0.057 and 0.108), consistent with uneven distributions of assignments among the retained bins. Given the mixed taxonomic resolution, limited replication, and variation in assignment support, these indices were interpreted as descriptive measures of candidate viral taxonomic diversity rather than estimates of total fish virome diversity.",
+      "textSha256": "14801af218b575bfa841252156adb2023dde8673f094b6336de653aaec582f0b",
+      "section": "3.4. Alpha Diversity",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:218d8667485cc7268fba8c6799e5bbd2bd378e74e41087b7e4d7229a1013ddcc",
+      "text": "Sequencing of the ten pooled fish tissue libraries generated 19,612,524 raw paired-end read pairs, ranging from 1,437,948 to 2,516,126 read pairs per library (Table 1). Following adapter trimming and quality filtering with fastp, 18,723,396 read pairs were retained, corresponding to 94.88–96.79% of the raw read pairs per library. Post-trimming Q30 values ranged from 90.27% to 92.33%. De novo assembly produced 6312–7046 contigs per library, with N50 values ranging from 285 to 501 nt.",
+      "textSha256": "218d8667485cc7268fba8c6799e5bbd2bd378e74e41087b7e4d7229a1013ddcc",
+      "section": "3.1. Sequencing Output",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:26ab11f5acbde145df90a7f75713080aa94834b59ee890e79e8f8a7fa6726182",
+      "text": "Alpha diversity was assessed using the eight-bin fish-focused taxonomic matrix across ten pooled libraries. Observed taxonomic-bin richness, Shannon diversity (H), and Simpson diversity (1 − D) were calculated from assignment-weighted abundances. Beta diversity was assessed using Bray–Curtis dissimilarities calculated from within-library relative abundances and visualised by principal coordinate analysis (PCoA).",
+      "textSha256": "26ab11f5acbde145df90a7f75713080aa94834b59ee890e79e8f8a7fa6726182",
+      "section": "2.5. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:28e8e5ea7f838f0a473d9d8ab2f163241d4413059d28b86ecb1e0363275621a0",
+      "text": "Previous investigations have documented the emergence and geographical spread of PRV-3 in salmonid populations [22], while comparative genomic analyses have highlighted reassortment and natural selection as important processes in piscine orthoreovirus evolution [17]. However, similarity within a partial genomic region cannot establish the geographical origin, introduction history, or transmission route of the sequence detected in Kazakhstan. Although movement of fish or eggs may contribute to the dissemination of aquatic viruses, no movement or trade data were available for the sampled facilities. Broader geographical sampling, including aquaculture facilities, hatcheries, and wild fish populations, together with sequencing of additional genomic segments, would help clarify the distribution and evolutionary relationships of PRV-3-like viruses in Kazakhstan.",
+      "textSha256": "28e8e5ea7f838f0a473d9d8ab2f163241d4413059d28b86ecb1e0363275621a0",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:29cb16c7a1f896f6ead79b517f3998349e21ebabc6b23b2213731449de47516b",
+      "text": "The principal finding was the identification of a PRV-3-like orthoreovirus sequence in rainbow trout from the Almaty region, supported by nucleotide sequence comparison and phylogenetic analysis. Although its clinical significance remains uncertain, this finding identifies PRV-3-like viruses as a priority for further investigation. Expanded sampling, targeted molecular diagnostics, and genomic characterization will be essential to clarify their distribution and potential relevance to fish health in Kazakhstan’s aquaculture systems.",
+      "textSha256": "29cb16c7a1f896f6ead79b517f3998349e21ebabc6b23b2213731449de47516b",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:2b1b2866e81d3e3e4878d7d81b1d65e70d55727ab5d4c3e8301ab1ccc2869675",
+      "text": "Alpha diversity varied among the ten pooled fish libraries based on the eight-bin fish-focused taxonomic matrix (Table 2 and Figure 3). Observed richness ranged from one to two bins in sturgeon libraries, with Shannon diversity values ranging from 0 to 0.295. Rainbow trout libraries showed greater variation in observed richness, ranging from one to five bins, although Shannon diversity remained low (0–0.182). The single grass carp library contained two detected bins (Shannon index: 0.213), whereas the silver carp library contained one bin, with Shannon and Simpson diversity values of zero.",
+      "textSha256": "2b1b2866e81d3e3e4878d7d81b1d65e70d55727ab5d4c3e8301ab1ccc2869675",
+      "section": "3.4. Alpha Diversity",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:331d03563da50655de33a2595db0bf5fcd73bf6486a2cb3a0edd88a73ba141e0",
+      "text": "Bacterial community composition in a subset of the fish samples was previously characterised using 16S rRNA gene sequencing by Suleimenova et al. [12]. The earlier study included sample groups corresponding to sturgeon internal organs from Karaganda (7_KRG_VR), rainbow trout internal organs from Aktobe (9_AKT_VR), and rainbow trout ulcerated tissues from Aktobe (10_AKT_VR) and Almaty (11_ALM_VR). The present study focuses on viral metagenomic characterisation of these and additional fish samples. Previously published bacterial findings were considered as contextual information rather than new results.",
+      "textSha256": "331d03563da50655de33a2595db0bf5fcd73bf6486a2cb3a0edd88a73ba141e0",
+      "section": "2.1. Sample Collection",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:345d81a9985b78c78f8df9bef5105e277cfd41e548d831c979f9dfdfaad2b165",
+      "text": "In Kazakhstan, metagenomic investigations have begun to provide information on viral diversity in aquatic environments. Environmental virome studies have characterised viral communities in freshwater samples from the Ile–Balkhash region and coastal waters of the North Caspian Sea [8,9]. Additional studies have reported diverse virus-associated sequences in Artemia cysts collected from saline lakes and RNA-virus-associated communities in the freshwater amphipod Gammarus lacustris [10,11]. Previous bacterial 16S rRNA gene sequencing of farmed rainbow trout and sturgeon from Kazakhstan characterised microbial communities in internal organs and ulcerated tissues, including samples also examined in the present study [12]. Other investigations have examined bacterial community composition and opportunistic infections in sturgeon recirculating aquaculture systems [13], as well as bacterial taxonomic diversity in freshwater fish from six major hydrographic basins of Kazakhstan [14]. Although these studies have expanded knowledge of aquatic microbial and viral diversity in the region, the viral communities associated with commercially farmed fish in Kazakhstan remain poorly characterised.",
+      "textSha256": "345d81a9985b78c78f8df9bef5105e277cfd41e548d831c979f9dfdfaad2b165",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:45abb94d7de487326da1c202255891e554c835eb8f661c5a7e2e423397420b0d",
+      "text": "Alpha-diversity estimates were similarly influenced by taxonomic filtering. The broader 21-bin matrix produced higher observed richness, Shannon diversity, and Simpson diversity values than the eight-bin fish-focused matrix in nine of the ten libraries. These reductions resulted from the exclusion of taxonomic categories and should not be interpreted as biological changes in viral diversity. Within the restricted matrix, the Almaty rainbow trout libraries retained four to five candidate viral bins but exhibited low Shannon diversity, consistent with the strong numerical dominance of Orthoreovirus-like assignments. Because the retained categories represented different taxonomic ranks and varied in sequence support, these indices are best regarded as descriptive measures of candidate viral taxonomic composition rather than comprehensive estimates of virome diversity.",
+      "textSha256": "45abb94d7de487326da1c202255891e554c835eb8f661c5a7e2e423397420b0d",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:478fe23bf6de0142ca3847598de3af880be65f3e241ee81e8ad501de5f1a1368",
+      "text": "Despite these limitations, the study provides a starting point for molecular surveillance of fish-associated viruses in Kazakhstan’s aquaculture systems. The detection of a partial L1-region sequence closely related to PRV-3 in rainbow trout from Almaty warrants targeted molecular confirmation and further genomic characterization. Future studies should incorporate independently sampled fish, balanced representation of host species and sampling locations, standardized tissue collection, and detailed clinical and environmental metadata. Combining RT-qPCR, genomic sequencing, and histopathological examination would help clarify the distribution and potential clinical significance of PRV-3-like viruses while improving the interpretation of other candidate viral assignments.",
+      "textSha256": "478fe23bf6de0142ca3847598de3af880be65f3e241ee81e8ad501de5f1a1368",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:52b5b85b439266fa0619516f7696a33c9f7697b0badcfff53c79a7b5c00fff4a",
+      "text": "The eight-bin fish-focused matrix excluded 13 environmental, microbiome-associated, insufficiently supported, or potentially artefactual taxonomic categories from the broader 21-bin screening matrix (Figure S1). The number of detected bins ranged from 1 to 10 per library in the broad matrix and from 1 to 5 in the restricted matrix. Orthoreovirus-like assignments remained prominent in the Almaty rainbow trout libraries after filtering. Some libraries contained few assignments within the retained bins; therefore, high relative abundances and normalized heatmap values were interpreted alongside absolute assignment counts. The distribution of shared candidate viral taxonomic bins among fish host groups was also examined using UpSet plots (Figure S2), which illustrated changes in the observed intersections following taxonomic filtering.",
+      "textSha256": "52b5b85b439266fa0619516f7696a33c9f7697b0badcfff53c79a7b5c00fff4a",
+      "section": "3.3. Viral Taxonomic Composition Across Fish Libraries",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:62cef65abb53d9251adfd5caa7ab3fbd48e2dbc3ad79f5fc66c3370ea34870f3",
+      "text": "Fish tissue samples were collected from aquaculture facilities in five regions of Kazakhstan: Turkestan, Karaganda, Atyrau, Aktobe, and Almaty. Ten pooled tissue samples were analysed, representing silver carp (Hypophthalmichthys molitrix; n = 1), grass carp (Ctenopharyngodon idella; n = 1), sturgeon (Acipenser spp.; n = 4), and rainbow trout (Oncorhynchus mykiss; n = 4). Four samples originated from Shardara in the Turkestan region, while the remaining sturgeon samples were collected in Karaganda and Atyrau and the rainbow trout samples in Aktobe and Almaty.",
+      "textSha256": "62cef65abb53d9251adfd5caa7ab3fbd48e2dbc3ad79f5fc66c3370ea34870f3",
+      "section": "2.1. Sample Collection",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:6494b5976c87aff12e82f6ec3cdf346bc1891d514bdbae51fe806607b5084db0",
+      "text": "Environmental conditions may also influence PRV-3 replication and disease development. Experimental studies have shown that decreased water temperature can enhance PRV-3 replication in rainbow trout and may increase the severity of associated cardiac pathology [23]. Seasonal temperature variation, water sources, stocking density, farm-management practices, and concurrent infections may therefore be relevant to future investigations. However, these factors were not systematically recorded in the present study, preventing assessment of their contribution to the observed viral profiles. Longitudinal studies incorporating environmental measurements, clinical observations, and targeted pathogen screening would provide a stronger basis for investigating these relationships under Kazakhstan aquaculture conditions.",
+      "textSha256": "6494b5976c87aff12e82f6ec3cdf346bc1891d514bdbae51fe806607b5084db0",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:65ebf72f12cbdb71144a42bc18d52c17c298eb7a16251a2caa317fecc9626705",
+      "text": "Exploratory analysis of beta diversity identified differences in candidate viral taxonomic composition between the sampled sturgeon and rainbow trout libraries. The eight-bin matrix yielded a PERMANOVA R2 of 0.455 and an exact p-value of 0.0286, while PERMDISP did not identify a significant difference in multivariate dispersion. Nevertheless, these findings cannot be interpreted as evidence of an independent host-species effect because host species, geographical location, and tissue type were confounded. The two fish groups were sampled from different combinations of locations and tissues, making it impossible to separate host-related variation from environmental or sampling effects. Metatranscriptomic studies of salmonids have demonstrated the value of combining untargeted sequencing with targeted molecular surveillance [24]. Future investigations in Kazakhstan should therefore include independently sampled fish from multiple host species at shared locations, with standardized tissue collection and appropriate replication.",
+      "textSha256": "65ebf72f12cbdb71144a42bc18d52c17c298eb7a16251a2caa317fecc9626705",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:6803c7b9a47d71d52d860c7f0da42c57c609b59145cada59516d34af501ec91b",
+      "text": "Following tissue homogenization, samples were passed through a 0.45 µm filter to remove larger cellular debris and particulate material. The filtrates were subsequently treated with RNase-free DNase I (Thermo Fisher Scientific, Waltham, MA, USA, cat. no. EN0521) and RNase T1 (Fermentas, Burlington, Ontario (ON), Canada, cat. no. EN0541) to reduce accessible DNA and single-stranded RNA, respectively. Each 150 µL reaction contained 7 µL of DNase I, 0.1 µL of RNase T1, and 18 µL of reaction buffer, with the remaining volume consisting of the filtered sample. The mixtures were incubated at 37 °C for 30 min, followed by 65 °C for 5 min and a hold at 4 °C. Nucleic acids were then extracted using the QIAamp Viral RNA Mini Kit (Qiagen, Hilden, Germany) according to the manufacturer’s instructions. The pretreatment was intended to enrich for nuclease-protected viral nucleic acids, although complete removal of host-derived nucleic acids and bacterial material could not be ensured. RNA concentrations were measured using the Qubit RNA HS Assay Kit (Thermo Fisher Scientific, Waltham, MA, USA).",
+      "textSha256": "6803c7b9a47d71d52d860c7f0da42c57c609b59145cada59516d34af501ec91b",
+      "section": "2.2. Nucleic Acid Extraction and Sequencing",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:76402031176b01eaec8e63fa1c1f25cefb590de1053747c39675ca71fbf8cf23",
+      "text": "This study provides an initial metagenomic survey of candidate virus-associated sequences in aquaculture fish from Kazakhstan. The ten pooled tissue libraries revealed variation in candidate viral taxonomic profiles across fish groups and sampling locations, with the most prominent finding being an Orthoreovirus-like sequence signal in rainbow trout from the Almaty region. Sequence comparison and phylogenetic analysis supported a close relationship between the recovered partial L1-region sequence and piscine orthoreovirus genotype 3 (PRV-3). However, the observed taxonomic patterns were influenced by filtering decisions and the uneven representation of host species, geographical locations, and tissue types. The findings should therefore be interpreted as preliminary evidence of virus-associated sequence diversity rather than estimates of infection prevalence or complete fish virome composition.",
+      "textSha256": "76402031176b01eaec8e63fa1c1f25cefb590de1053747c39675ca71fbf8cf23",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:7a25d3eff263c67c733eaa544b38461c68e3e496f3c999b2c0d15ba7667518cf",
+      "text": "Phylogenetic relationships were inferred using the maximum likelihood method in IQ-TREE v3.1.3. The optimal nucleotide substitution model was selected using ModelFinder according to the Bayesian Information Criterion (BIC), identifying TIM2+I+G4 as the best fit. Branch support was assessed using 1000 ultrafast bootstrap replicates (UFBoot), with bootstrap refinement via nearest-neighbour interchange (BNNI), as well as 1000 Shimodaira–Hasegawa approximate likelihood ratio test (SH-aLRT) replicates. The analyses were performed without partitioning by codon position, using a random seed of 20261015. The resulting phylogenetic tree was treated as unrooted.",
+      "textSha256": "7a25d3eff263c67c733eaa544b38461c68e3e496f3c999b2c0d15ba7667518cf",
+      "section": "2.4. Phylogenetic and Genome Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:7c62985ba208702af2b9842881594a031a31846f4b0d336f0860ddfe299927b1",
+      "text": "The relative composition of the eight retained candidate viral taxonomic bins varied among the ten pooled fish libraries (Figure 1 and Figure 2). Silver carp and grass carp were each represented by one pooled library (n = 1), whereas sturgeon and rainbow trout were each represented by four pooled libraries (n = 4). Orthoreovirus-like assignments were prominent in the rainbow trout libraries from Almaty (11_ALM_VR and 12_ALM_VR), whereas the sturgeon libraries showed more heterogeneous profiles. Circovirus-like assignments were detected across several sturgeon libraries, with Parvoviridae- and Reoviridae-related assignments particularly prominent in 5_SH_VR and 7_KRG_VR, respectively.",
+      "textSha256": "7c62985ba208702af2b9842881594a031a31846f4b0d336f0860ddfe299927b1",
+      "section": "3.3. Viral Taxonomic Composition Across Fish Libraries",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:7e67b6b4c948c3bc7042cb3850ed2b3db63ba9964f56959715fbc97816bfd65f",
+      "text": "The reference amino acid sequences were aligned using MAFFT v7.505 with the L-INS-i algorithm (---localpair --maxiterate 1000 --thread 4). The resulting protein alignment was then back-translated into a codon-aware nucleotide alignment in order to preserve the reading frame. Alignment trimming retained complete codon columns with at least 90% non-gap amino acid positions, resulting in an alignment of 1282 codons (3846 nucleotide columns).",
+      "textSha256": "7e67b6b4c948c3bc7042cb3850ed2b3db63ba9964f56959715fbc97816bfd65f",
+      "section": "2.4. Phylogenetic and Genome Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:8501f37907357991d7b8e0ea672a8c673d217a9a43e9c31364b3033c7260fba4",
+      "text": "PRV-3 was first recognized through the detection of PRV-related sequences in rainbow trout affected by an HSMI-like disease in Norway [15]. Subsequent molecular and antigenic characterization established its genetic distinction from PRV-1 and PRV-2 [16]. In the present study, Orthoreovirus-like assignments were concentrated in two rainbow trout libraries from Almaty, representing eye tissue (11_ALM_VR) and pooled internal organs (12_ALM_VR). Together, these libraries accounted for about 99.9% of assignments in this taxonomic bin. Although the signal was detected in different tissue types from the same geographical region, the pooled sampling design prevented determination of the number or proportion of individual fish contributing to these detections.",
+      "textSha256": "8501f37907357991d7b8e0ea672a8c673d217a9a43e9c31364b3033c7260fba4",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:86b1747eba2346e92af364acec9ef1dd70c312afbabfe839587504054c68b374",
+      "text": "Previous investigations of bacterial communities in farmed rainbow trout and sturgeon in Kazakhstan included biological material partially overlapping with the present study [12]. Although these findings provide additional context for microbial diversity in the investigated aquaculture systems, bacterial communities were not reanalysed here, and relationships between bacterial and viral profiles were not assessed. A broader investigation of freshwater fish from different hydrographic basins of Kazakhstan has also documented variation in bacterial taxonomic profiles across aquatic ecosystems [14]. Future studies integrating bacterial and viral metagenomic analyses using matched biological samples could provide further insight into microbial-community composition and its potential relationships with fish health.",
+      "textSha256": "86b1747eba2346e92af364acec9ef1dd70c312afbabfe839587504054c68b374",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:87cb34b009f5a7c0dd6070d6a44b83378a0ea1714832f96bb63b3ea727ff1bbb",
+      "text": "Metagenomic assignment counts also require cautious interpretation. Differences among libraries may reflect sequencing depth, sample preparation, amplification, library composition, reference-sequence similarity, and bioinformatic processing rather than differences in viral abundance [5,7,21]. Although nuclease treatment and RNA-enriched library preparation were used, complete removal of non-viral nucleic acids could not be ensured. Furthermore, amplification during library preparation may have affected the relationship between the initial quantity of viral nucleic acid and the resulting sequencing reads. Accordingly, the high number of Orthoreovirus-like assignments in the Almaty libraries should not be interpreted as a direct measurement of viral load or infection intensity. Quantitative comparisons would require validated molecular assays applied to independently collected samples.",
+      "textSha256": "87cb34b009f5a7c0dd6070d6a44b83378a0ea1714832f96bb63b3ea727ff1bbb",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:8eca64b83ed1b32289e3c34ba4b9c741890a70ac7022b060a2bc17f670cc7c06",
+      "text": "Exploratory PERMANOVA comparing the four sturgeon and four rainbow trout libraries yielded a pseudo-F value of 5.008, an R2 of 0.455, and an exact p-value of 0.0286 based on 70 balanced label allocations (Table 3). PERMDISP analysis yielded an F-value of 0.00177 and an exact p-value of 0.80, providing no statistically significant evidence of differences in multivariate dispersion between the two groups.",
+      "textSha256": "8eca64b83ed1b32289e3c34ba4b9c741890a70ac7022b060a2bc17f670cc7c06",
+      "section": "3.5. Beta Diversity and Variation in Viral Taxonomic Composition",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:8ff4088b6b48a81f50dc84f580cb65ad9d1dbb5baee6c17cf1d62469ddb805cf",
+      "text": "The analysed material comprised seven internal-organ pools, one skin pool, one ulcerated-tissue pool, and one pool containing eye tissue. The internal-organ sample included liver, spleen, kidney, and gill tissues. Samples were pooled according to host group and sampling site. All ten pooled samples underwent viral metagenomic sequencing.",
+      "textSha256": "8ff4088b6b48a81f50dc84f580cb65ad9d1dbb5baee6c17cf1d62469ddb805cf",
+      "section": "2.1. Sample Collection",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:926fb5964e055867547ef8065c8349b69f7a81c0bc1f26c7d99613342b1c999c",
+      "text": "The observed differences in viral taxonomic composition were also sensitive to filtering. Although the broad 21-bin and restricted eight-bin matrices both produced exact PERMANOVA p-values of 0.0286, the intermediate 15-bin matrix yielded a p-value of 0.0571. The proportion of variation explained by the group comparison was also highest in the eight-bin matrix. These findings illustrate how the inclusion or exclusion of uncertain taxonomic assignments can influence ecological interpretations of metagenomic data. The restricted matrix provided a more focused assessment of candidate fish-associated viral categories, but the resulting patterns remained dependent on the selected filtering criteria. Reporting multiple filtering scenarios therefore helps demonstrate the sensitivity of the analysis rather than establishing one taxonomic representation as a definitive description of the fish virome.",
+      "textSha256": "926fb5964e055867547ef8065c8349b69f7a81c0bc1f26c7d99613342b1c999c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:960d580d89249c69ed738d3a8a2f8449893940a61a28204d3fac8b8967bac45e",
+      "text": "sed investigations would be necessary to evaluate the clinical significance of these detections.",
+      "textSha256": "960d580d89249c69ed738d3a8a2f8449893940a61a28204d3fac8b8967bac45e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:9abc6315573fec4e88941af302ba40371cbb4b1deaedfe8f1efb2736b9409300",
+      "text": "The initial screening identified 21 broad taxonomic bins. An adjudication table was used to document the exclusion of environmental, microbiome-associated, insufficiently supported, and potentially artefactual assignments. Thirteen bins were excluded, leaving eight candidate virus-associated bins of mixed taxonomic resolution for the primary analysis. A broader dataset comprising 15 bins was retained for sensitivity analysis to assess the influence of taxonomic filtering.",
+      "textSha256": "9abc6315573fec4e88941af302ba40371cbb4b1deaedfe8f1efb2736b9409300",
+      "section": "2.3. Bioinformatic Processing, Taxonomic Classification and Filtering",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:a63816849b078dade996e31e03cb8a1ff704c6e03fc148ba3a1b8d61d289a413",
+      "text": "A total of ten sequencing libraries were prepared from pooled fish tissue samples using the QIAseq Single Cell RNA Library Kit (Qiagen, Hilden, Germany), adapted for the extracted nucleic acids. Library preparation involved reverse transcription into complementary DNA (cDNA), amplification, and subsequent library construction according to the manufacturer’s instructions. The libraries were purified using magnetic beads, and their concentrations were quantified using a Qubit fluorometer (Thermo Fisher Scientific, Waltham, MA, USA). Library quality and fragment-size distributions were assessed using an Agilent 2100 Bioanalyzer (Agilent Technologies, Santa Clara, CA, USA). Sequencing was performed on an Illumina MiSeq platform (Illumina, San Diego, CA, USA) using the MiSeq Reagent Kit v3 (Illumina, San Diego, CA, USA) to generate 2 × 300 bp paired-end reads.",
+      "textSha256": "a63816849b078dade996e31e03cb8a1ff704c6e03fc148ba3a1b8d61d289a413",
+      "section": "2.2. Nucleic Acid Extraction and Sequencing",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:aa1beacaee03d1fd771dfb79d767a2456db366514ead4e9435192f46a79b880b",
+      "text": "These sequencing and assembly statistics describe the initial data-processing stages and do not represent the proportion of reads assigned to viruses or retained after host-sequence subtraction. In the downstream eight-bin candidate viral taxonomic matrix, assignment counts ranged from 2 to 687,638 across libraries. Given this variation, relative abundances within the filtered matrix were used to describe the distribution of virus-associated assignments rather than to estimate or compare viral loads between samples.",
+      "textSha256": "aa1beacaee03d1fd771dfb79d767a2456db366514ead4e9435192f46a79b880b",
+      "section": "3.1. Sequencing Output",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:af4a152fb9c6fd114418d69db2aa7c7f37b7fd091be6a326a6e9443f00771e6e",
+      "text": "Maximum-likelihood phylogenetic analysis placed the Kazakhstan sequence (PZ439297.1) within a cluster of PRV-3 reference sequences from Denmark and Chile (see Figure 5). The Kazakhstan sequence formed a sister grouping with the Danish isolate DK/95-8109 (MW012882.1), which was supported by SH-aLRT and ultrafast bootstrap values of 92.9% and 95%, respectively. The broader phylogenetic grouping included additional Danish isolates (DK/PRV315 and DK/PRV317) and the Chilean isolate ADLPRV3, with internal node support values ranging from 72.5/76 to 77.2/85. The Norwegian isolate NOR/060214 (MG253809.1) formed a separate basal branch relative to this cluster, with support values of 91.6/98. Together, these results support the identification of the Kazakhstan sequence as PRV-3 and demonstrate its close genetic relationship to previously characterised Danish PRV-3 strains, based on the partial L1 region.",
+      "textSha256": "af4a152fb9c6fd114418d69db2aa7c7f37b7fd091be6a326a6e9443f00771e6e",
+      "section": "3.6. Phylogenetic Analysis of PRV-3-like Sequences",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:b0abed4da385ceae04210454ddbccf094add1db6793714d7f68ae5caeed450c7",
+      "text": "The number of individual fish contributing to each pool and environmental parameters were not recorded in the available sample metadata. Sample characteristics and sequencing statistics are presented in Table 1.",
+      "textSha256": "b0abed4da385ceae04210454ddbccf094add1db6793714d7f68ae5caeed450c7",
+      "section": "2.1. Sample Collection",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:b2a17e08c07185409d83a0a0705a27d3a6b0abc258ebcd39edc5baa0dcccf59c",
+      "text": "This study provides preliminary insights into the viral sequence profiles of commercially important aquaculture fish in Kazakhstan. Variation in candidate viral taxonomic composition was observed among the investigated libraries, although differences between sturgeon and rainbow trout could not be attributed solely to host species. Taxonomic filtering also influenced the observed diversity patterns, highlighting the importance of careful interpretation of metagenomic assignments.",
+      "textSha256": "b2a17e08c07185409d83a0a0705a27d3a6b0abc258ebcd39edc5baa0dcccf59c",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:b77496ce8722d1ace3e37b18c7d429157c375c37be941aa4f6a7cb5252e74875",
+      "text": "Exploratory differences in candidate viral taxonomic composition between sturgeon (n = 4) and rainbow trout (n = 4) libraries were evaluated using permutational multivariate analysis of variance (PERMANOVA), implemented with the “adonis2” function in the R package “vegan”. Pseudo-F statistics and R2 values were calculated, and exact permutation p -values were obtained by enumerating all 70 balanced label allocations. Homogeneity of multivariate dispersion was assessed using the ‘betadisper’ function in ‘vegan’. Silver carp and grass carp libraries (n = 1 each) were included in descriptive analyses but excluded from the formal group comparison.",
+      "textSha256": "b77496ce8722d1ace3e37b18c7d429157c375c37be941aa4f6a7cb5252e74875",
+      "section": "2.5. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:b7a9bc8a23a6403e9b648366f22de0f4e449bd0ca86dce30a5fc560549896086",
+      "text": "Bioinformatic analyses were performed on a local Linux-based computational system using the LazyPipe workflow (v3.1). Raw paired-end FASTQ reads from the ten pooled fish libraries were subjected to adapter trimming and quality filtering using fastp (v0.23.2) with the parameters -q 15 -u 40 -l 30. Quality-filtered reads were subsequently processed for host-sequence subtraction and removal of redundant reads. De novo assembly was performed using MEGAHIT (v1.2.9) to generate contigs for downstream viral identification. Sequencing quality and assembly statistics, including read retention, contig numbers, and N50 lengths, were recorded for each library.",
+      "textSha256": "b7a9bc8a23a6403e9b648366f22de0f4e449bd0ca86dce30a5fc560549896086",
+      "section": "2.3. Bioinformatic Processing, Taxonomic Classification and Filtering",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:c0d342b784e20f7e4d7de95391a0b434a3949169b47ff5d2fed66f1383206697",
+      "text": "Several commercially important fish species are susceptible to genetically diverse RNA viruses. Grass carp (Ctenopharyngodon idella), for example, are susceptible to reoviruses associated with haemorrhagic disease and high mortality in aquaculture [6]. Nevertheless, interpreting fish viromes remains challenging because viral sequences detected in fish tissues may originate from viruses infecting the fish, associated microorganisms, parasites, diet, or environmental sources. Differences in sampling, sequencing depth, bioinformatic workflows, and reference databases can also influence the observed viral profiles [5,7]. Consequently, metagenomic detection alone does not establish active infection, pathogenicity, or transmission.",
+      "textSha256": "c0d342b784e20f7e4d7de95391a0b434a3949169b47ff5d2fed66f1383206697",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:c471edaada2e97be8bfca3b74a63f91dff75a75df7aa6936e1ce5873f6f17401",
+      "text": "Beyond the prominent Orthoreovirus-like signal, the eight-bin fish-focused matrix contained Circovirus-like, Novirhabdovirus-like, Iridoviridae-, Parvoviridae-, and Reoviridae-related assignments, together with other less-resolved candidate categories. These assignments varied in abundance, sequence support, and taxonomic resolution. In libraries containing very few retained assignments, high relative abundance may arise from a small denominator rather than substantial representation of a particular virus. Moreover, sequences assigned at the genus or family level may originate from viruses associated with fish, parasites, microorganisms, dietary material, or the surrounding environment. Metagenomic detection alone therefore cannot establish the natural host or pathogenic significance of these sequences [7,21]. Further sequence examination, genomic reconstruction, and independent molecular confirmation would be needed before assigning biological significance to the less-characterized viral categories.",
+      "textSha256": "c471edaada2e97be8bfca3b74a63f91dff75a75df7aa6936e1ce5873f6f17401",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:cf1473843badda7b0ec1387145c4fef7a1bad3a18714205d3249595438438aa0",
+      "text": "For the Kazakhstan sequence (GenBank accession number PZ439297.1), 2340 nucleotides corresponding to complete codons were retained from the original 2356-nt partial L1 region sequence. Fourteen nucleotides preceding the annotated coding sequence and two nucleotides comprising an incomplete terminal codon were excluded. The resulting coding fragment was incorporated into the existing codon-aware alignment based on a unique, exact, reading-frame-preserving match. Regions not covered by the Kazakhstan sequence were represented as gaps without reference-guided extension or sequence imputation.",
+      "textSha256": "cf1473843badda7b0ec1387145c4fef7a1bad3a18714205d3249595438438aa0",
+      "section": "2.4. Phylogenetic and Genome Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:d1e346e6e35467e9003c9998eaee9a0aa9b0bf99585259a568d8a7cedf073c05",
+      "text": "An additional challenge was the interpretation of poorly resolved or unclassified viral assignments in the initial screening dataset. Thirteen taxonomic categories were excluded from the fish-focused matrix because they were environmental or microbiome-associated, insufficiently supported, or potentially artefactual. Although this filtering reduced the contribution of uncertain assignments, it also influenced the observed diversity and community-composition patterns. Incomplete reference databases and the considerable genetic divergence of many aquatic viruses remain important limitations of sequence-based metagenomic identification [21]. Incorporating translated protein similarity searches, conserved-domain analysis, more complete genome reconstruction, and careful assessment of alignment support could improve the characterization of candidate viral sequences. Nevertheless, even well-supported taxonomic assignments may not establish whether the corresponding virus infects the sampled fish.",
+      "textSha256": "d1e346e6e35467e9003c9998eaee9a0aa9b0bf99585259a568d8a7cedf073c05",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:d3f738c275666ebb551e05cbf7ef6b459bf49746d9bf4593e9614491cbb4db76",
+      "text": "Aquaculture now accounts for more than half of aquatic animal production for human consumption and continues to expand [1]. However, the expansion and intensification of fish farming may facilitate the emergence and spread of viral pathogens. Understanding the viral communities, or viromes, associated with farmed fish is therefore increasingly important for aquaculture biosecurity and fish health [2].",
+      "textSha256": "d3f738c275666ebb551e05cbf7ef6b459bf49746d9bf4593e9614491cbb4db76",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:d748cc469e0da2a7143eae729b9656e7026e35702ff49522bf7808eed013f56b",
+      "text": "Advances in high-throughput sequencing and metatranscriptomics have substantially expanded our understanding of fish-associated viral diversity, revealing numerous previously unrecognised RNA viruses [3]. Studies of apparently healthy market fish and marine fish species have identified diverse viral communities, including highly divergent viruses that may escape detection by conventional diagnostic methods [4,5].",
+      "textSha256": "d748cc469e0da2a7143eae729b9656e7026e35702ff49522bf7808eed013f56b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:d94730601368dc07aec768920b22202ebefebf7792c25bc0812bf689d3072043",
+      "text": "Molecular analysis provided strong evidence of similarity to previously characterized PRV-3 sequences. The 2356-nt partial L1-region sequence deposited under GenBank accession PZ439297.1 showed 99.96% nucleotide identity to PRV-3 isolate DK/95-8109 (MW012882.1), with 100% query coverage. The Kazakhstan sequence also clustered with selected PRV-3 references in the maximum-likelihood phylogenetic analysis, with bootstrap support of 88%. These findings support its identification as a PRV-3-like sequence and indicate a close genetic relationship within the analyzed L1 region. However, piscine orthoreoviruses possess segmented double-stranded RNA genomes, and genomic reassortment can influence evolutionary relationships among segments [16,17,18]. The recovery of a partial L1 sequence is therefore insufficient for comprehensive lineage characterization or assessment of reassortment. Additional genomic segments would be required to establish genome-wide relationships with previously reported PRV-3 isolates.",
+      "textSha256": "d94730601368dc07aec768920b22202ebefebf7792c25bc0812bf689d3072043",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:e5a39d644a63e64fe9f0cea21b0759538929e9f169829e14a23d4af02e3cca3d",
+      "text": "Sensitivity analysis indicated that the PERMANOVA results depended on the taxonomic filtering strategy. The broad 21-bin matrix yielded an R2 of 0.373 (exact p = 0.0286), whereas the intermediate 15-bin matrix yielded an R2 of 0.368 (exact p = 0.0571). The eight-bin matrix showed the highest proportion of variation explained by the host-group comparison (R2 = 0.455). Because host species, geographic location, and tissue type were not independently represented, these findings were interpreted as exploratory differences associated with the sampled host groups rather than evidence of an independent host effect.",
+      "textSha256": "e5a39d644a63e64fe9f0cea21b0759538929e9f169829e14a23d4af02e3cca3d",
+      "section": "3.5. Beta Diversity and Variation in Viral Taxonomic Composition",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:e720f907dd0effc397870949a32b01f62f0fe446ef2e48844469674edbb08aae",
+      "text": "Taxonomic annotation involved screening assembled contigs against a viral nucleotide database using Minimap2 (v2.24), followed by BLASTN (BLAST+ v2.13.0) searches against a local viral RefSeq database. Candidate assignments were evaluated using minimum thresholds of 70% nucleotide identity, 20% query coverage, and 200 nt alignment length, with an E-value ≤ 1 × 10−10. Taxonomic assignments were reviewed using alignment statistics, reference accession information, and sequence annotations.",
+      "textSha256": "e720f907dd0effc397870949a32b01f62f0fe446ef2e48844469674edbb08aae",
+      "section": "2.3. Bioinformatic Processing, Taxonomic Classification and Filtering",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:e89897d1a7629b426a64b8d9f73da34f34c28ac66c65fe885eb7b86f5d5c25df",
+      "text": "In this study, we conducted an exploratory survey of RNA-enriched, virus-associated sequence assignments from ten pooled tissue libraries representing four commercially important fish groups: silver carp (Hypophthalmichthys molitrix), grass carp (Ctenopharyngodon idella), sturgeon (Acipenser spp.), and rainbow trout (Oncorhynchus mykiss), collected from aquaculture facilities in Kazakhstan. We characterised candidate viral taxonomic groups, assessed the influence of taxonomic filtering on the observed profiles, and explored differences in viral composition between sturgeon and rainbow trout libraries. Given the pooled sampling design and differences in sampling locations and tissue types, these comparisons were interpreted as exploratory rather than evidence of independent host-specific effects.",
+      "textSha256": "e89897d1a7629b426a64b8d9f73da34f34c28ac66c65fe885eb7b86f5d5c25df",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:e8da90d8b76b800ce3957115ee976b549c6bb0a184d958c49a4424cf7aa75024",
+      "text": "Variation was also observed among the rainbow trout libraries, including Iridoviridae-related assignments in 10_AKT_VR and Novirhabdovirus-like assignments in the Almaty libraries (Figure 2). The single silver carp and grass carp libraries provided only descriptive observations. Because host species, geographic location, and tissue type were confounded, the observed differences could not be attributed independently to host species.",
+      "textSha256": "e8da90d8b76b800ce3957115ee976b549c6bb0a184d958c49a4424cf7aa75024",
+      "section": "3.3. Viral Taxonomic Composition Across Fish Libraries",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:f381662955b0441150e257e96b4c630a95d040a3c6466df9b972792d18efdd03",
+      "text": "Principal coordinate analysis (PCoA) based on Bray–Curtis dissimilarities calculated from the eight-bin filtered relative abundance matrix showed differences in candidate viral taxonomic composition among the pooled fish libraries (Figure 4). The first two axes explained 59.3% and 24.9% of the variation represented by the positive PCoA axes, respectively. Sturgeon and rainbow trout libraries showed distinct distribution patterns, although some overlap was observed. The silver carp and grass carp libraries were included as descriptive reference points but were excluded from the formal comparison because each host group was represented by a single pooled library.",
+      "textSha256": "f381662955b0441150e257e96b4c630a95d040a3c6466df9b972792d18efdd03",
+      "section": "3.5. Beta Diversity and Variation in Viral Taxonomic Composition",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:f3d3b7dfc0b4167cd61511d9f8cc4e7b81e7c2f1c652ae33fc74a0c71ea2552c",
+      "text": "Several limitations should be considered when interpreting these findings. The study included only ten pooled libraries, and the number of individual fish contributing to each pool was unavailable. Silver carp and grass carp were represented by one library each, while sturgeon and rainbow trout were represented by four libraries each. Differences in sampling locations and tissue types further limited comparisons among host groups. Taxonomic assignments were based primarily on sequence similarity, and the retained categories differed in taxonomic resolution and assignment support. Independent molecular confirmation was not performed, and environmental and clinical metadata were limited. Consequently, the observed assignment counts, diversity indices, and group differences cannot be used to estimate individual-level infection prevalence, absolute viral abundance, or disease risk.",
+      "textSha256": "f3d3b7dfc0b4167cd61511d9f8cc4e7b81e7c2f1c652ae33fc74a0c71ea2552c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:f4574e0a4d453b421068f8d6c959e46cfaa4a30f76c9ffb1ce509700bd3a3ef5",
+      "text": "The potential clinical relevance of this finding warrants consideration because PRV-3 has been associated with cardiac inflammation and other pathological changes in salmonids. Experimental infection studies have demonstrated that PRV-3 can induce heart inflammation in rainbow trout [19], while surveillance of wild brown trout has identified PRV-3 alongside other infectious conditions [20]. Nevertheless, the relationship between PRV detection and clinical disease is complex, and the presence of viral RNA does not necessarily indicate associated pathological changes [18]. In the present study, no independent molecular confirmation, histopathological examination, or tissue-localization analysis was available to establish active infection or a causal relationship with disease. The prominent PRV-3-like signal originated from eye and internal-organ libraries collected in Almaty, whereas the ulcerated-tissue library was obtained from Aktobe and did not show a comparable Orthoreovirus-like signal. Consequently, the available evidence does not support an association between the detected PRV-3-like sequence and the ulcerated tissue. Targeted RT-qPCR, histopathology, and additional tissue-ba",
+      "textSha256": "f4574e0a4d453b421068f8d6c959e46cfaa4a30f76c9ffb1ce509700bd3a3ef5",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:f4874e15a93c4a9f93a40afdbecef93c39e77e5ccaf15bfeae12b3e4ab2734ef",
+      "text": "Orthoreovirus-associated contigs were analysed using a custom Nextflow workflow that integrated standard bioinformatic tools and Python (3.13) scripts (https://github.com/shippu-13/virus-pipeline, accessed on 1 April 2026). The contigs were compared with reference sequences of piscine orthoreoviruses using BLASTN with an E-value of ≤1 × 10−10, and were then assigned to the corresponding genomic segments based on their best-scoring matches. Reference sequences representing PRV-1, PRV-3 and related orthoreoviruses were retrieved from the NCBI GenBank database.",
+      "textSha256": "f4874e15a93c4a9f93a40afdbecef93c39e77e5ccaf15bfeae12b3e4ab2734ef",
+      "section": "2.4. Phylogenetic and Genome Analysis",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v18111193:f9e9563d0338297c37103056bc02cfe98db9fadbfcabf8bcfd6dee80776f2d88",
+      "text": "Orthoreovirus-like sequences represented the predominant viral signal in the eight-bin candidate taxonomic dataset, accounting for 697,440 assignments across the ten pooled libraries. Most of these assignments originated from two rainbow trout libraries collected in the Almaty region: 11_ALM_VR (24,129 assignments) and 12_ALM_VR (672,386 assignments). Together, these libraries accounted for 99.87% of all Orthoreovirus-like assignments. Sequence comparisons indicated similarity to piscine orthoreovirus 3 (PRV-3). The marked concentration of these assignments in the two Almaty libraries was consistent with a prominent PRV-3-like sequence signal but does not establish active infection or provide a direct measure of viral load.",
+      "textSha256": "f9e9563d0338297c37103056bc02cfe98db9fadbfcabf8bcfd6dee80776f2d88",
+      "section": "3.2. Dominant Viral Signal: Orthoreovirus",
+      "source": {
+        "pmcid": "PMC13808640",
+        "doi": "10.3390/v18111193",
+        "url": "https://doi.org/10.3390/v18111193",
+        "title": "Viral Profiles in Aquaculture Fish from Kazakhstan: A Metagenomic Survey",
+        "authors": [
+          "Temirlan Sabyrzhan",
+          "Sardor Nuralibekov",
+          "Aida Abdybekova",
+          "Marat Kumar",
+          "Kobey Karamendin",
+          "Yermukhammet Kassymbekov",
+          "Symbat Suleimenova",
+          "Yelizaveta Khan",
+          "Meruyert Yessentureyeva",
+          "Ainur Zhaksylykova",
+          "Erzhan Kidiraliyev",
+          "Aidyn Kydyrmanov"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13808640/fullTextXML",
+        "retrievalSha256": "2f90e9cabb221c1a352ad8d1e53e050f26ba936fef15cb42e8a2be0036176ed7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

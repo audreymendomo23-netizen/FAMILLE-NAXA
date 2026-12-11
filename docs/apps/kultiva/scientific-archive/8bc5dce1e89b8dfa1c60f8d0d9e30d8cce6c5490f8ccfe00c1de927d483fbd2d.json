@@ -1,0 +1,1284 @@
+{
+  "source": {
+    "pmcid": "PMC13809955",
+    "doi": "10.3389/fcell.2026.1925369",
+    "url": "https://doi.org/10.3389/fcell.2026.1925369",
+    "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+    "authors": [
+      "Karnjanapond Sornchai",
+      "Danurut Saensong",
+      "Thitipong Panthum",
+      "Narongrit Muangmai",
+      "Prateep Duengkae",
+      "Xiaojuan Cao",
+      "Jian Gao",
+      "Worapong Singchat",
+      "Kornsorn Srikulnath"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+    "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fcell.2026.1925369:00206827c1a26c5c036578b33ac7541bc45eb5117dad37d82c43eec3ef25aeb1",
+      "text": "Endoreplication is an evolutionarily conserved cellular process that, in some hybrid lineages, may provide a route for overcoming meiotic incompatibility. By modifying the canonical cell cycle, premeiotic genome doubling can permit chromosome pairing in systems where meiosis would otherwise arrest. This mechanism appears to be particularly important in teleost hybrids, where premeiotic endoreplication doubles the chromosome complement, enables stable bivalent pairing, and may support the formation of putative unreduced gametes with reproductive potential in some hybrid systems. At an evolutionary scale, ancient whole-genome duplications and contemporary cellular or germline genome-doubling events are distinct processes and should not be interpreted as a single mechanistic continuum. Current evidence indicates that harnessing and precisely regulating the molecular mechanisms that control endoreplication, through targeted manipulation of key cell-cycle regulators such as CDK1 and CDC25, could provide new opportunities for controlling ploidy and reproductive output in aquaculture and experimental systems. Likewise, chromosome-engineering strategies may support triploid production whil",
+      "textSha256": "00206827c1a26c5c036578b33ac7541bc45eb5117dad37d82c43eec3ef25aeb1",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:00852cf5015f97cf8a0ba1bc3ea9b1e920e80f487f2cb86d5ec56dba599b02cf",
+      "text": "The comparative biology of polyploid cells across diverse taxa reveals that endoreplication is a fundamentally conserved mechanism that enables organisms to achieve specialized physiological and developmental objectives. Endoreplication is widely observed across diverse animal taxa, where it supports growth and tissue specialization. In plant species such as maize, endoreduplication serves as a critical driver of cellular growth during seed development, where it facilitates the rapid accumulation of biomass and nutrients (Edgar and Orr-Weaver, 2001). Similarly, Arabidopsis trichomes, which are specialized epidermal cells that protect the plant from biotic stress, undergo multiple rounds of genome duplication required for their characteristic morphogenesis and branching patterns (Wang et al., 2019; Han et al., 2022). In invertebrates such as D. melanogaster, endocycles are employed throughout larval development to sustain exceptionally high biosynthetic activity. For example, salivary gland cells undergo nine rounds of reduplication to generate giant polytene chromosomes, which provide the elevated gene dosage required for rapid growth (Edgar et al., 2014). In Drosophila melanogaste",
+      "textSha256": "00852cf5015f97cf8a0ba1bc3ea9b1e920e80f487f2cb86d5ec56dba599b02cf",
+      "section": "Comparative biology of polyploid cells",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:03047e8c9595eff7ca97993c9bb6fd23eecff17b5d737683763769b7290743ac",
+      "text": "In hybrid Clarias, the available evidence directly demonstrates cytological genome doubling only in female germ cells and the formation of putative diploid oocytes (Figure 1); comparable PMER-derived sperm has not been demonstrated. If the reproductive competence of such diploid oocytes is confirmed, they could have potential value for chromosome-manipulation approaches in aquaculture (Na-Nakorn et al., 2004). At present, however, stable tetraploid broodstock has not been established from the Clarias PMER system, and such breeding applications remain a future possibility.",
+      "textSha256": "03047e8c9595eff7ca97993c9bb6fd23eecff17b5d737683763769b7290743ac",
+      "section": "Case study: premeiotic endoreplication in hybrid catfish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:13924f7c3f8f7a8866b3ad69bd744b3ad7581af2510035cfa2248e0bb1e3387a",
+      "text": "d tissue specialization but also occurs in pathological contexts. Cancer cells exploit endoreplication to meet elevated metabolic demands and survive therapeutic stress. Polyploid giant cancer cells (PGCCs), which frequently emerge in response to genotoxic treatments such as radiation or chemotherapy, use their increased genomic redundancy to buffer against DNA damage and resist therapy-induced apoptosis (Fox and Duronio, 2013). These cells undergo significant metabolic reprogramming that enables them to survive and thrive in the nutrient-deprived and hypoxic microenvironments of advanced tumors (Was et al., 2022). By entering an endoreplicative state, cancer cells acquire enhanced lineage plasticity and stress resilience, which ultimately contributes to tumor progression, metastasis, and the emergence of drug resistance (Zhang et al., 2014). Understanding how cancer cells hijack these developmental pathways remains a major Frontier in oncology, as therapeutic strategies that target the molecular regulators of pathological endoreplication could provide new avenues for sensitizing tumors to conventional therapies. Although pathological endoreplication exploits these conserved cell c",
+      "textSha256": "13924f7c3f8f7a8866b3ad69bd744b3ad7581af2510035cfa2248e0bb1e3387a",
+      "section": "Comparative biology of polyploid cells",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:1fdba6ba11f1ffcdca3d7dfe610906068f178de9e2956afc2be2e5ecd27b4ae9",
+      "text": " with the formation of putative diploid oocytes with reproductive potential, although direct linkage of individual PMER-derived oocytes to offspring genotypes has not yet been demonstrated (Dedukh et al., 2024). By contrast, non-endoreplicated germ cells that fail to progress are presumed to be eliminated through apoptosis at the pachytene checkpoint because of chromosome asynapsis, although their precise fate in the Clarias system has not yet been directly characterized and therefore warrants further investigation. Likewise, it remains unknown whether the stage-specific frequency of PMER is reproducible across individuals and generations, including F2 and backcross hybrids. Such generational data would help determine whether PMER represents a stochastic developmental event or a programmed and heritable adaptive response. Addressing this question will require systematic cytological analyses across multiple generations, which should be regarded as a major priority for future research on this hybrid system. A comparison of PMER characteristics across three reported fish systems is presented in Table 3. A comparable mechanism has also been documented in hybrid females of spined loache",
+      "textSha256": "1fdba6ba11f1ffcdca3d7dfe610906068f178de9e2956afc2be2e5ecd27b4ae9",
+      "section": "Case study: premeiotic endoreplication in hybrid catfish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:265338b50002590842c726557b11ae9f695fadc0a15c08975c07a84a912b2bb9",
+      "text": "The switch from the canonical mitotic cycle to endoreplication, which is termed the endo-switch, allows cells to bypass division while completing genome doubling (Edgar and Orr-Weaver, 2001). A representative fish model that supports this endo-switch mechanism is the dojo loach (Misgurnus anguillicaudatus), in which germ cells undergo premeiotic endomitosis prior to meiosis, which results in chromosome doubling and the formation of unreduced diploid gametes. Cytogenetic analyses further demonstrated that the duplicated chromosomes pair as sister chromosomes during meiosis, which restores meiotic progression and enables fertility in clonal hybrid lineages (Itono et al., 2006; Kuroda et al., 2018). Similar reproductive adaptations have also been observed in hybrid spined loaches of the genus Cobitis, where premeiotic genome endoreplication enables proper chromosome pairing and bypasses hybrid sterility, which allows the production of clonal unreduced gametes in gynogenetic female hybrids (Dedukh et al., 2021). A similar cytological outcome has been reported in hybrid catfish (Clarias macrocephalus × Clarias gariepinus), where Dedukh et al. (2024) observed premeiotic genome doubling i",
+      "textSha256": "265338b50002590842c726557b11ae9f695fadc0a15c08975c07a84a912b2bb9",
+      "section": "Molecular architecture of the endo-switch: orchestrating genome doubling to achieve hybrid fertility",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:2b65089466c46fd7e5cd07d878a08a81d5b24cf4beed2d35fadd018b0de7ac83",
+      "text": " in the establishment of stable polyploid lineages (Dedukh et al., 2024). In hybrid systems such as Clarias catfish and Cobitis loaches, genome-doubling mechanisms can improve chromosome pairing and meiotic progression, but reproductive outcomes are system-specific; in hybrid Clarias, direct linkage of PMER-derived oocytes to offspring genotypes has not yet been demonstrated (Juchno et al., 2014; Dedukh et al., 2024). By circumventing the comparatively slow speciation and accumulation of reproductive barriers through conventional evolutionary processes, endoreplication-associated mechanisms may substantially contribute to the remarkable species richness and genomic plasticity that characterize the evolution of teleost fish.",
+      "textSha256": "2b65089466c46fd7e5cd07d878a08a81d5b24cf4beed2d35fadd018b0de7ac83",
+      "section": "Natural polyploidy and speciation in fish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:2dea269a5b64a550e77998c06aa055a77796b4d5d1e04ba1a403b38badac30cb",
+      "text": "chanism of rapid speciation, through which a single mutational event or hybridization event can establish an immediate and robust reproductive barrier between a newly formed polyploid lineage and its diploid progenitors (Hörandl, 2022). This reproductive isolation arises primarily from altered meiotic chromosome pairing, through which additional chromosome sets promote the formation of multivalents or irregular chromosome segregation during gametogenesis. For example, in M. anguillicaudatus, polyploid biotypes display abnormal chromosome pairing during meiosis, which frequently results in sterility or the production of aneuploid gametes (Arai, 2023; Yasmeen et al., 2025). Likewise, when a tetraploid individual, which may originate through the fusion of unreduced gametes, mates with a diploid individual, the resulting triploid offspring often show reduced fertility because balanced meiotic segregation is more difficult; however, the extent of sterility is species- and sex-dependent (Comai, 2005). These unreduced gametes 2n = 2x, which may arise through meiotic deviations such as premeiotic endoreplication or failure of the second meiotic division, represent an essential intermediate",
+      "textSha256": "2dea269a5b64a550e77998c06aa055a77796b4d5d1e04ba1a403b38badac30cb",
+      "section": "Natural polyploidy and speciation in fish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:38b8fdee7da962e01858a5d5c8510dcaaf425addbdbc992d4830ed0ced4eb135",
+      "text": "e enabling species-specific testing of growth and environmental-resilience outcomes. With continued integration of multi-omics and artificial intelligence platforms, endoreplication-based approaches may contribute to more precise and sustainable aquaculture breeding strategies.",
+      "textSha256": "38b8fdee7da962e01858a5d5c8510dcaaf425addbdbc992d4830ed0ced4eb135",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:3cc06a8654d2c854a9da8f98a390a7dbcc9b278e916958067b0602d76f4bea70",
+      "text": "eriments; and (3) CCNE1 (Cyclin E1), which is associated with S-phase re-entry in endocycling cells. These candidates should be treated as hypotheses requiring functional validation rather than as established targets for inducing PMER. By analyzing parental genomic divergence and the expression profiles of cell-cycle genes, these algorithms may be able to identify which crosses are most likely to produce viable unreduced gametes through spontaneous endoreplication. If validated experimentally, this approach could provide a more efficient alternative to traditional trial-and-error methods of hybrid production (Morris et al., 2024). Despite these advances, genomic instability and the risk of aneuploidy, which frequently accompany induced polyploidy events, remain major obstacles to the practical implementation of induced polyploidy. Evidence indicates that many polyploid lineages, particularly those that arise following traumatic environmental shocks, exhibit irregular chromosomal segregation and spindle defects that can reduce viability or promote the eventual loss of the duplicated state in highly proliferative tissues (Alvarenga et al., 2020; Anatskaya and Vinogradov, 2022). Addre",
+      "textSha256": "3cc06a8654d2c854a9da8f98a390a7dbcc9b278e916958067b0602d76f4bea70",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:3e4a28ba4ebed71936367ae3976bda74a6267898eb9482f1bc973636b4a0a7e9",
+      "text": "e opportunities to enhance resilience to environmental change in aquatic species, which is an increasingly important objective for modern aquaculture in the context of global environmental shifts (Leggatt and Iwama, 2003). The presence of additional genomic copies provides a degree of genetic buffering that enables polyploid fish to exhibit greater phenotypic plasticity and broader tolerance of environmental stressors, including fluctuations in water temperature and salinity (Mable et al., 2011; Metzger et al., 2024; Șerban et al., 2025). This increased genomic redundancy may help maintain functional protein synthesis and metabolic stability under stressful conditions, a pattern that has been frequently documented in natural polyploid complexes that inhabit harsh or marginal environments (Gregory and Mable, 2005; Kuhl et al., 2022). Whether polyploidy can contribute to climate-ready aquaculture remains a hypothesis that requires species-specific testing. Triploid performance can decline under chronic high-temperature or otherwise suboptimal conditions; therefore, environmental-resilience benefits should not be assumed without direct validation (Dhillon et al., 2025).",
+      "textSha256": "3e4a28ba4ebed71936367ae3976bda74a6267898eb9482f1bc973636b4a0a7e9",
+      "section": "Strategic applications in aquaculture",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:3fed76389b3304909e472bc22f263db2040b3874ed0ef0f88d37dc856461ca92",
+      "text": "n a subset of female germ cells (Figure 1). The resulting genome doubling enables sister chromosome pairing and leads to the formation of diploid oocytes, which suggests that endoreplication may serve as a compensatory mechanism to overcome meiotic incompatibility and partially restore fertility in hybrid lineages. This process, which is fundamentally driven by the suppression of mitosis-promoting factor (MPF) activity, relies on the inhibition of the Cyclin B/CDK1 complex, which normally triggers the transition into M-phase (Figure 2) (Zielke et al., 2013). In many organisms, including teleost fish, the initiation of successive S-phases without intervening mitosis is sustained by the periodic oscillation of Cyclin E/CDK2 activity, which is responsible for re-licensing DNA replication origins and initiating DNA synthesis (Fagundes and Teixeira, 2021). Whether this regulatory shift operates in hybrid Clarias remains to be tested, where meiotic deviations, specifically premeiotic endoreplication (PMER), allow oocytes to bypass chromosomal asynapsis and progress to form mature diploid eggs (Dedukh et al., 2024). Accordingly, dysregulation of CDC25, Cyclin E/CDK2, and the CDK1 complex ",
+      "textSha256": "3fed76389b3304909e472bc22f263db2040b3874ed0ef0f88d37dc856461ca92",
+      "section": "Molecular architecture of the endo-switch: orchestrating genome doubling to achieve hybrid fertility",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:408d745008be7a3622c30a48c5f60139b4972a7141f8864cadfc8531d1003e53",
+      "text": "r, salivary gland and ovarian nurse cells undergo repeated rounds of endoreplication that support the high levels of RNA and protein synthesis required for development (Lee et al., 2009). Similarly, silk gland cells in Bombyx mori become highly polyploid through endoreplication, which enables the massive production of silk proteins (Chen et al., 2026), whereas intestinal cells in Caenorhabditis elegans can become polyploid during development (Fox and Duronio, 2013). Together, these examples demonstrate that endoreplication is an evolutionarily conserved mechanism that promotes cellular enlargement and specialized tissue function without mitotic division (Lee et al., 2009; Edgar et al., 2014).",
+      "textSha256": "408d745008be7a3622c30a48c5f60139b4972a7141f8864cadfc8531d1003e53",
+      "section": "Comparative biology of polyploid cells",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:4655207412c346d9206ddc0dcad9c18eeeafc6e07812dc1a46f644408c3c528d",
+      "text": "ssing these limitations, which remain a major barrier to the commercialization of new polyploid strains, will require a more detailed understanding of the epigenetic and molecular mechanisms that stabilize duplicated genomes following polyploidization (Comai, 2005; Liu et al., 2022; Ren et al., 2022). Overcoming these challenges will be essential for transforming polyploid engineering into a standardized tool for sustainable, high-yield aquaculture.",
+      "textSha256": "4655207412c346d9206ddc0dcad9c18eeeafc6e07812dc1a46f644408c3c528d",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:4ac6fbcad60b198ee323ed50036be8ba58e0b595b81258a966c2d1674f7c40d2",
+      "text": "Endoreplication is a broad term for genome duplication without complete cell division. An endocycle is a form of endoreplication in which repeated S phases alternate with gap phases without mitotic entry, whereas endomitosis involves entry into an incomplete or abortive mitosis (Kołodziejczyk et al., 2023; Schoenfelder and Fox, 2015). Germ-cell fusion is a separate potential source of multinucleated cells in hybrid fishes and cannot be inferred or excluded solely from static sections (Wang et al., 2016). Classical endocycles alternate S and gap phases without mitotic entry, leading to increased nuclear DNA content (Figure 1; Lee et al., 2009). Widely observed across diverse taxa, including protists, plants, and animals, this process facilitates significant increases in cell size and metabolic activity and underpins numerous developmental programs. A central feature of endoreplication is its capacity to promote cell growth, a phenomenon that is often governed by the karyoplasmic ratio theory, which suggests that cell size is proportional to the nuclear DNA content (Chadha et al., 2024). This growth-promoting role is conserved across invertebrates and plants, from insect silk glands ",
+      "textSha256": "4ac6fbcad60b198ee323ed50036be8ba58e0b595b81258a966c2d1674f7c40d2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:4e776467b217fcc43e49f91f1c932f9352fbe9cdb38f3ec73e602da8b033a019",
+      "text": " al. (2025) reported that heat-shock-associated tetraploidization in a cdk1-knockout background was accompanied by upregulation of ccnb3, ccnc, and ccne1 and downregulation of espl1, whereas Zhang et al. (2025) showed that heterozygous espl1 deficiency impaired mitotic sister-chromatid separation in spermatogonia. These expression changes are associations and do not by themselves establish a causal pathway. However, these findings also highlight the risks associated with such engineering. Manipulation of essential mitotic regulators can produce developmental abnormalities and genomic instability, which underscores the need for precise regulatory control to ensure the production of stable and viable polyploid lineages (Zhang et al., 2025).",
+      "textSha256": "4e776467b217fcc43e49f91f1c932f9352fbe9cdb38f3ec73e602da8b033a019",
+      "section": "Artificial induction and polyploid engineering",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:4f8047aed2e5a5dc9f3c7ad2c926feb6ef11472e927976d54c0721cf994fa82a",
+      "text": "The future of polyploid research in fish is likely to shift from descriptive cytology towards functional genomics, thereby bridging the gap between fundamental cell biology and precision aquaculture. CRISPR/Cas9 may provide a future platform for testing candidate regulators, but its application in hybrid fish is constrained by divergent parental genomes and incomplete genome assemblies or annotations, which complicate target identification, subgenome-specific guide design, and assessment of off-target editing and mosaicism. Because WEE1, CDC25, CDK1, and Fzr/Cdh1 are essential cell-cycle regulators, constitutive perturbation could have broad developmental consequences. More realistic tests would use transient, inducible, or germline-specific manipulation restricted to the pre-meiotic window. For example, WEE1 activity could be tested by transient inhibition or CRISPR interference, whereas Fzr/Cdh1 could be evaluated by germline-restricted overexpression or CRISPR activation. This functional validation is particularly important for determining whether dysregulation of these candidate regulators contributes to premeiotic endoreplication in hybrid systems such as Clarias catfish (Dedu",
+      "textSha256": "4f8047aed2e5a5dc9f3c7ad2c926feb6ef11472e927976d54c0721cf994fa82a",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:5459f65a37f1861065cc072bba09d5d8e7de64afb12e202d6a0a324fe3101b5c",
+      "text": "Endoreplication and polyploidy have been explored as tools for managing reproduction and other production traits in aquaculture, but their effects on growth and environmental performance are context-dependent. Triploidy (3x) is widely used to reduce fertility in aquaculture, but its effects on growth and performance vary with species, sex, family, age, induction method, and culture conditions (Piferrer et al., 2009). Because three homologous chromosome sets can complicate meiotic pairing, triploidy often reduces fertility; however, the extent of gonadal impairment and sterility varies among species and sexes (Benfey, 1999). Reduced gonadal development can alter energy allocation, but this does not consistently result in superior somatic growth (Tiwary et al., 2004). In some species, triploidy has been associated with maintenance of flesh quality or lipid content during the spawning season, although these effects are not universal (Dunham, 2011). Growth responses of triploids are variable; in some species or environments, triploids can grow similarly to or more slowly than diploids, particularly under suboptimal conditions (Piferrer et al., 2009). Reported heat-shock induction and s",
+      "textSha256": "5459f65a37f1861065cc072bba09d5d8e7de64afb12e202d6a0a324fe3101b5c",
+      "section": "Strategic applications in aquaculture",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:565de3786daf06f13c3731c1e4aab674272465f8a96e497e5e3311d21d4611f5",
+      "text": "Beyond mere growth, endoreplication plays a pivotal role in stress responses, particularly in plants and fungi that must become more resilient to environmental challenges such as UV damage, salinity, and temperature fluctuations (Vandepoele et al., 2005; Tossi et al., 2022; Koziara-Ciupa and Trojak-Goluch, 2025). The increased DNA content acts as a genomic buffer that likely allows cells to repair damaged DNA more efficiently and mitigate the physiological effects of oxidative stress (García-Rodríguez, et al., 2018; Parey et al., 2022). This genome-buffering capacity is especially relevant in teleosts, which possess expanded genomes as a consequence of successive whole-genome duplication events, and for which endoreplication has been co-opted as a mechanism for meiotic rescue in hybrid lineages. This mechanism, reported in some hybrid lineages, has important implications for fish biology, especially since teleost fish underwent an additional, teleost-specific round of whole-genome duplication (the third round, 3R) beyond the two ancestral vertebrate duplications, which contributed to their immense species richness (Parey et al., 2022; Qi et al., 2024). Polyploidy thus serves as a m",
+      "textSha256": "565de3786daf06f13c3731c1e4aab674272465f8a96e497e5e3311d21d4611f5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:5758fe83f6537e01a0a0134f77bc753cfde816a27780c8da204cd437f1cb4530",
+      "text": "tion is a stochastic error or a programmed adaptive response. We therefore consider dysregulation of key cell-cycle regulators, such as CDC25, Cyclin E, and CDK1, as a candidate working model that may facilitate genome doubling and bivalent formation during meiosis, but this has not yet been functionally demonstrated in hybrid Clarias. This review aims to synthesize current genomic and cytological data, such as those recently reported for hybrid catfish (Dedukh et al., 2024), with the goals of predicting breeding outcomes in hybrid systems and providing a comprehensive framework for harnessing endoreplication in sustainable aquaculture.",
+      "textSha256": "5758fe83f6537e01a0a0134f77bc753cfde816a27780c8da204cd437f1cb4530",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:5a8e6c259ba1bc4c9286a99ccf5a9a49c47e8f8dd2440e1b2bde31b3a65fcc5b",
+      "text": "s (C. taenia), where premeiotic genome endoreplication restores homologous chromosome pairing during meiosis and enables the production of unreduced clonal gametes. However, this process occurs only in a small fraction of gonocytes, whereas most germ cells arrest at pachytene due to defective chromosome pairing (Dedukh et al., 2021). Although these studies demonstrate a cytological role of premeiotic genome endoreplication in improving chromosome pairing and meiotic progression, considerably less is known about the molecular regulatory pathways that govern its induction in hybrid germ cells. A candidate working model, informed by Cobitis, Misgurnus, and other comparative systems, is that altered regulation of CDC25, Cyclin A/B/E, WEE1, and related cell-cycle factors may suppress mitotic entry while permitting repeated S phases during genome doubling. Direct transcriptomic or functional evidence for this regulatory model in hybrid Clarias gonads is currently unavailable, and generating such data should be a priority. Accordingly, reduced Cyclin B/CDK1 activity is considered a candidate regulatory feature of PMER rather than an established initiating mechanism in hybrid Clarias (Ziel",
+      "textSha256": "5a8e6c259ba1bc4c9286a99ccf5a9a49c47e8f8dd2440e1b2bde31b3a65fcc5b",
+      "section": "Case study: premeiotic endoreplication in hybrid catfish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:69cf004bba2e13a0997b203ec973ca9e9ba29bbd84eceedc3f9d196126f9b8e2",
+      "text": "echanism for instant speciation by creating reproductive barriers through altered meiotic pairing, which underpins the reproductive isolation and species divergence observed across teleost lineages (Mable et al., 2011).",
+      "textSha256": "69cf004bba2e13a0997b203ec973ca9e9ba29bbd84eceedc3f9d196126f9b8e2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:71e6251bd105444f9638b441ab96189e7d26a786ad1f17fdbb0b352db64e038d",
+      "text": "kh et al., 2024). Live-cell imaging of gonadal cultures, membrane and nuclear labeling, and lineage tracking could help distinguish endomitosis from germ-cell fusion, with complementary chromosome analyses (Wang et al., 2016). Initial functional tests in model organisms such as zebrafish or medaka, followed by carefully controlled validation in hybrid fish, could provide a more detailed understanding of the genetic architecture required to stabilize duplicated genomes (Arai and Fujimoto, 2018; Ren et al., 2022). In parallel, the integration of multi-omics technologies provides an opportunity to characterize the complex regulatory landscape of polyploid cells. Genome-architecture and transcriptomic approaches, including Hi-C and RNA-seq, could be combined to investigate chromatin organization and gene-expression changes associated with polyploidization (Ren et al., 2022). These approaches can reveal how genome doubling influences the organization of topologically associating domains (TADs) and A/B compartments, which play central roles in coordinating gene expression and maintaining cellular homeostasis (Schoenfelder and Fox, 2015). By understanding how the spatial organization of c",
+      "textSha256": "71e6251bd105444f9638b441ab96189e7d26a786ad1f17fdbb0b352db64e038d",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:7c7d152e1ecea7891563871b2562e73ca5e4976d3aca83d56323f70597b46c2d",
+      "text": "urvival outcomes depend on species, target ploidy, and treatment protocol and should not be generalized across fish taxa (Piferrer et al., 2009; Alvarenga et al., 2020; Table 4). By contrast, a thermal-shock study in C. gariepinus reported 9.2% tetraploids (4x) following first-cleavage suppression (Váradi et al., 1999). Where fertile tetraploid (4x) broodstock can be established, interploidy crossing offers a potential alternative to applying shocks to each production batch (Piferrer et al., 2009). A fertile 4x parent producing 2x gametes crossed with a 2x parent producing x gametes is expected to yield 3x zygotes, but offspring ploidy, survival, and reproductive outcomes require verification (Piferrer et al., 2009). Its practical success depends on species-specific broodstock fertility and confirmation of progeny ploidy and reproductive performance (Piferrer et al., 2009). Although tetraploid broodstocks can serve as breeding intermediates in some systems, such a stable tetraploid broodstock has not been established from the Clarias PMER system (Dedukh et al., 2024). Beyond improving growth performance and reproductive control, the development of polyploid lineages may also provid",
+      "textSha256": "7c7d152e1ecea7891563871b2562e73ca5e4976d3aca83d56323f70597b46c2d",
+      "section": "Strategic applications in aquaculture",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:8b39461f32f802e2bdf799f850cab65feae4ccac658a4053daedaff1484e1171",
+      "text": "is presented here as a candidate working model for PMER in hybrid germ cells, informed by evidence from other systems rather than by direct functional data from Clarias (Zielke et al., 2013; Dedukh et al., 2024). To prevent catastrophic genomic instability during these cycles, cells use robust checkpoint controls that act as gatekeepers of genome integrity (Davoli and de Lange, 2011). Checkpoint regulators act in a context-dependent manner during polyploidization. For example, p53-dependent signaling can promote cardiomyocyte polyploidization, whereas an RB-dependent mechanism was not established in that system (Pettinato et al., 2021). Moreover, the activity of CDK inhibitors (CKIs), specifically p21 and p27, is essential for maintaining the rhythmic pulses of CDK activity required for endocycles through mechanisms that reset replication machinery between rounds of synthesis (Table 2) (Besson et al., 2008). The failure of these checkpoints, which often results in chromosomal abnormalities, underscores the necessity of precise regulation via the APC/C complex and the repression of the G2/M regulator CDC25 that are required to successfully circumvent mitotic entry (Curtis and Bolano",
+      "textSha256": "8b39461f32f802e2bdf799f850cab65feae4ccac658a4053daedaff1484e1171",
+      "section": "Molecular architecture of the endo-switch: orchestrating genome doubling to achieve hybrid fertility",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:9759731515a543bef6a60178d9b3b6134c5dd060c91922cb127e03136be9cddb",
+      "text": "s-Garcia, 2020). The specific molecular signals that determine a cell’s choice eventually lead to a divergence between the endocycle (S-G oscillation) and endomitosis (aborted M-phase) (Schoenfelder and Fox, 2015). In the endocycle, mitosis is bypassed entirely through the transcriptional repression of CDC25 and the activation of Fzr/Cdh1, which results in a mononucleated polyploid cell (Larson-Rabin et al., 2009). By contrast, endomitosis involves a transient entry into the early stages of mitosis that is aborted during anaphase, a variation that is often mediated by specific signaling pathways such as ERK1/2 in mammalian megakaryocytes (Hua et al., 2025). Understanding these subtle signaling differences, particularly the leaky CDK1 activity that triggers endomitotic features, remains a primary research goal. However, binucleated or multinucleated cells can also arise through germ-cell fusion, as shown by live imaging in a gynogenetic hybrid carp system; static cytology alone cannot distinguish fusion from endomitosis (Wang et al., 2016). In hybrid spined loaches of the genus Cobitis (Cobitis taenia), the same premeiotic genome-doubling route restores bivalent pairing and yields f",
+      "textSha256": "9759731515a543bef6a60178d9b3b6134c5dd060c91922cb127e03136be9cddb",
+      "section": "Molecular architecture of the endo-switch: orchestrating genome doubling to achieve hybrid fertility",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:978c647a2186c19a4fb3a54f6702ef08cc320ad14debad58259c17dcaa4beefd",
+      "text": "al role in the adaptive physiology of polyploid lineages (Anatskaya and Vinogradov, 2022). Fish that inhabit cold-water environments frequently exhibit larger cell sizes than their warm-water counterparts, a trait that is thought to represent an adaptation to lower metabolic rates and the demands of efficient oxygen transport in oxygen-rich but highly viscous cold water (Leggatt and Iwama, 2003). This pattern is evident in several cold-adapted teleosts, including salmonids such as Salmo salar and Oncorhynchus mykiss, as well as gadids such as Gadus morhua, which inhabit low-temperature marine environments. In these species, increased cell and erythrocyte size are associated with physiological adjustments in oxygen transport efficiency and metabolic scaling under thermal constraints (Witeska, 2013; Verberk et al., 2022). The metabolic demand associated with maintaining a larger genome and increased cell volume may provide a selective advantage in stable, low-temperature environments, where the cost of DNA replication is balanced by the increased biosynthetic capacity of larger cells (Mable et al., 2011). Beyond its effects on physiological scaling, polyploidy serves as a powerful me",
+      "textSha256": "978c647a2186c19a4fb3a54f6702ef08cc320ad14debad58259c17dcaa4beefd",
+      "section": "Natural polyploidy and speciation in fish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:97cbf7329d29d5876d5bd2d56168d791262aebebcff8a31e185667c0398f12e3",
+      "text": "and fat bodies to seed endosperm, as detailed in the Comparative Biology section (Churchman et al., 2006; Neiman et al., 2017; Chen et al., 2026). Similarly, in mammals, this phenomenon is critical for specialized cell types that require increased metabolic capacity, including trophoblast giant cells (TGCs), hepatocytes, cardiac myocytes, and megakaryocytes (Davoli and De Lange, 2011; Favaron and Carter, 2023). Among these cell types, TGCs are particularly notable because they undergo rapid endoreplication, which allows them to reach DNA contents of up to 1000C to support the high metabolic demands of placental development, a process which is so vital that its reduction can lead to embryonic lethality (Hu and Cross, 2010). Endoreplication also sustains normal physiology in post-mitotic cells such as cardiac myocytes, which can re-enter the endocycle after injury to increase biosynthetic capacity without undergoing cell division.",
+      "textSha256": "97cbf7329d29d5876d5bd2d56168d791262aebebcff8a31e185667c0398f12e3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:9ac38785b2654c2288db6ff7ef2a9bcbd64f17592ea3afc772f5773347a7fcb1",
+      "text": "ertile unreduced gametes, which underscores the fact that the endocycle–endomitosis decision, rather than the doubling event itself, remains mechanistically unresolved in hybrid teleosts (Dedukh et al., 2021). This review addresses the current evidence gap by synthesizing these pathways to provide a framework for investigating how hybrid fish reconcile genomic incompatibility and, in systems where reproductive competence is demonstrated, generate unreduced gametes.",
+      "textSha256": "9ac38785b2654c2288db6ff7ef2a9bcbd64f17592ea3afc772f5773347a7fcb1",
+      "section": "Molecular architecture of the endo-switch: orchestrating genome doubling to achieve hybrid fertility",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:9ae93fe0b41ddd7d8cfa9b794a95d2ff3a7f0b6cf6aa88ce610f31ec7f0c38e0",
+      "text": "The hybrid catfish system, which involves crosses between the bighead catfish (C. macrocephalus) and the African catfish (C. gariepinus), provides a robust model for investigating the molecular basis of hybrid genome instability and the specialized mechanisms that can resolve it (Dedukh et al., 2024). This hybrid is widely used in Southeast Asian aquaculture because of its superior growth performance; however, it presents a striking reproductive paradox in that the majority of F1 individuals are reproductively impaired (Lisachov et al., 2024). This sterility is primarily caused by chromosomal mismatches and meiotic arrest, as the divergent parental genomes, which differ in chromosome number, fail to achieve proper synapsis during prophase I. Specifically, C. macrocephalus carries 2n = 2x = 54 chromosomes, whereas C. gariepinus carries 2n = 2x = 56, which results in F1 hybrids with 55 unpaired chromosomes that cannot form fully homologous bivalents during meiosis (Dedukh et al., 2024; Lisachov et al., 2024). Despite this widespread meiotic failure, PMER frequency varies by meiotic stage and individual: 12 of 372 pachytene cells (3.2%) and 45 of 142 diplotene cells (31.7%) showed end",
+      "textSha256": "9ae93fe0b41ddd7d8cfa9b794a95d2ff3a7f0b6cf6aa88ce610f31ec7f0c38e0",
+      "section": "Case study: premeiotic endoreplication in hybrid catfish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:b057f476d79919b165100510d9bcdbe0c960297e26fbd50e43c2b950ab7c4205",
+      "text": "Mammalian systems exhibit a more specialized application of endoreplication, where the process is restricted to specific lineages that occupy critical physiological niches (Hua et al., 2025). Trophoblast giant cells (TGCs), which are the first specialized cells to differentiate during mouse development, reach ploidy levels of up to 1000C through rapid endocycling (Zybina and Zybina, 2020; Favaron and Carter, 2023). This massive degree of polyploidy is indispensable for placental invasion of the maternal uterus and for the establishment of the fetal–maternal interface, which ensures efficient nutrient and oxygen exchange (Lee et al., 2009). In addition, megakaryocytes, which are the precursors of blood platelets, utilize a related variant of the cell cycle known as endomitosis to expand their cytoplasmic volume (Ravid et al., 2002). This process generates the extensive membrane surface area required for the release of thousands of platelets into the circulation, a function whose disruption in megakaryocyte endoreplication can result in severe hematological deficiencies (Machlus and Italiano, 2013). By contrast, endoreplication is not exclusively associated with normal development an",
+      "textSha256": "b057f476d79919b165100510d9bcdbe0c960297e26fbd50e43c2b950ab7c4205",
+      "section": "Comparative biology of polyploid cells",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:b17958d6076a74023c0c6f451a1a79f0657e170d65a8748cb5c9caa5123b64f1",
+      "text": "hromatin changes during premeiotic endoreplication, researchers may identify long-range interactions that help hybrid germ cells progress through meiotic checkpoints.",
+      "textSha256": "b17958d6076a74023c0c6f451a1a79f0657e170d65a8748cb5c9caa5123b64f1",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:d1c493f4d52b1d006b06fefebf70577e86a1783270cb89b4524ddd16defd787f",
+      "text": "As a longer-term research direction, predictive breeding frameworks integrating artificial intelligence (AI) may inform aquaculture applications. AI-based models that integrate whole-genome sequencing (WGS) data with environmental information may eventually enable the prediction of the endoreplication potential of novel hybrid combinations before resource-intensive breeding trials are undertaken (Zhang and Jiang, 2026). Such prediction should be regarded as a future research framework rather than a currently trainable model. A single Clarias WGS dataset without labeled PMER outcomes is insufficient for predictive training. Robust model development would require multiple independent crosses, cytologically validated PMER labels, family-level separation of training and test datasets, and external validation. The published hybrid Clarias WGS dataset (Lisachov et al., 2024) can serve as an initial genomic resource within this broader framework. For CRISPR-based functional validation, candidate regulators include (1) WEE1, whose regulatory role could be tested using temporally controlled perturbation; (2) CDC25A, a CDK1-activating phosphatase that can be evaluated in loss-of-function exp",
+      "textSha256": "d1c493f4d52b1d006b06fefebf70577e86a1783270cb89b4524ddd16defd787f",
+      "section": "Functional validation and stability challenges: toward predictable precision polyploid breeding",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:e73697b26f0c3aa51e2b878c7ec53a3f528df8b0a89ec67ca1bfac0e201fc843",
+      "text": "Despite the wealth of knowledge concerning endoreplication in model organisms like Drosophila and Arabidopsis, a significant evidence gap exists regarding the specific molecular triggers that initiate the endo-switch within the germlines of hybrid teleosts (Arai, 2023). In hybrid Clarias, the reported frequency is stage- and individual-dependent: endoreplicated oocytes were observed in 12 of 372 pachytene cells (3.2%) and 45 of 142 diplotene cells (31.7%) from different females, as summarized in Table 1, the precise regulatory networks that allow these cells to bypass the pachytene checkpoint remain largely uncharacterized (Dedukh et al., 2024). A well-established comparative model for this phenomenon is the Cobitis loach complex, in which hybrid females similarly exhibit premeiotic genome endoreplication in a subset of germ cells, which enables successful homolog pairing and progression beyond the pachytene checkpoint, while non-duplicated cells are eliminated through meiotic arrest (Dedukh et al., 2021). This gap raises critical research questions concerning how genomic incompatibility between parental species is reconciled at the cellular level and whether premeiotic endoreplica",
+      "textSha256": "e73697b26f0c3aa51e2b878c7ec53a3f528df8b0a89ec67ca1bfac0e201fc843",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:e9f24fe320293f03c619a3aed0d7ff138f75616d7b7151e804b30b4d1b987d0a",
+      "text": "The phenomenon of natural polyploidy in fish represents an important evolutionary mechanism that contributes to genomic complexity and rapid speciation across diverse lineages (Lu et al., 2022; Ou et al., 2024). A fundamental aspect of this process is the correlation between genome size and cell size, which is frequently interpreted in the context of the karyoplasmic ratio theory, according to which the physical dimensions of a cell, particularly erythrocyte volume, are intrinsically linked to its nuclear DNA content (Balachandra et al., 2022; Chadha et al., 2024). In teleost species that have undergone whole-genome duplication, the increased nuclear volume that accompanies an expanded genomic complement necessitates a proportional increase in cytoplasmic volume and cell size (Parey et al., 2022). This relationship is particularly evident in erythrocyte size, which serves as a standard physiological proxy for determining ploidy levels in both wild and cultured fish populations (Benfey, 1999; Leiva et al., 2026; Figure 3). The relationship between genome size and cell size is also significantly influenced by environmental factors, most notably water temperature, which plays a critic",
+      "textSha256": "e9f24fe320293f03c619a3aed0d7ff138f75616d7b7151e804b30b4d1b987d0a",
+      "section": "Natural polyploidy and speciation in fish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:ef787c48c65bf8715b420276bf054a101fc04540db94c313ff56d6b6ac5d7c7d",
+      "text": "Physical treatments can target triploidy (3x) or tetraploidy (4x) through distinct chromosome-manipulation mechanisms (Piferrer et al., 2009; Table 4). Thermal or pressure shocks can retain the second polar body to induce 3x progeny, whereas perturbing early cleavage may be used to attempt 4x induction (Chourrout, 1984; Piferrer et al., 2009). The success of these treatments depends strongly on the precise timing of application, often defined relative to the first cleavage index (FCI), as well as on the intensity and duration of the applied stress. Shock timing, intensity, and duration require species-specific optimization because ploidy outcomes and embryo survival vary among protocols (Piferrer et al., 2009; Alvarenga et al., 2020). Recent advancements in vitro cellular engineering have introduced additional tools for studying the stability and behavior of polyploid genomes. A notable example is the development of the SP4N cell line in the crucian carp (Carassius auratus). This autotetraploid cell line was successfully induced from diploid fibroblast cells using the JNK inhibitor SP600125 and provides a unique platform for investigating the molecular mechanisms that regulate mito",
+      "textSha256": "ef787c48c65bf8715b420276bf054a101fc04540db94c313ff56d6b6ac5d7c7d",
+      "section": "Artificial induction and polyploid engineering",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:f04659494f1b0846bb42d8731b7f2fcdd7bce1da77138612c669b62970e2f88e",
+      "text": "ycle mechanisms to promote aberrant growth, the teleost lineage has harnessed the same molecular machinery for adaptive speciation and reproductive flexibility, as elaborated in the following sections.",
+      "textSha256": "f04659494f1b0846bb42d8731b7f2fcdd7bce1da77138612c669b62970e2f88e",
+      "section": "Comparative biology of polyploid cells",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:f40258846cbc8da02442a53ceb312626c4922421f0329c3c85555c1aa835d2e3",
+      "text": "tic stability in polyploid fish cells (Fan et al., 2021; Zhou et al., 2016). Although SP600125 was initially characterized as a JNK inhibitor, its role in inducing tetraploidy appears to involve modulation of the p53 signaling pathway and specific arrest at the G2/M transition, which allows DNA endoreplication to occur without an intervening mitotic division (Fan et al., 2021). When SP4N cells are combined with somatic cell nuclear transfer (SCNT), they can give rise to tetraploid fry, which suggests that in vitro induction may eventually complement or partially replace traditional shock-based methods in aquaculture breeding systems (Zhou et al., 2016). Efforts to improve induction efficiency have also yielded significant molecular insights from studies in M. anguillicaudatus, in which the genetic manipulation of the endo-switch has been thoroughly explored (Luo et al., 2021; Sun et al., 2024; Jiang et al., 2025). In particular, targeted deletion of the cyclin-dependent kinase 1 (cdk1) gene using CRISPR/Cas9 caused mitotic defects and the production of unreduced diploid sperm in loach (Zhang et al., 2023). These cdk1-loss results should be distinguished from later studies: Jiang et",
+      "textSha256": "f40258846cbc8da02442a53ceb312626c4922421f0329c3c85555c1aa835d2e3",
+      "section": "Artificial induction and polyploid engineering",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fcell.2026.1925369:f8443aa37634a0faf54dd3f2a02fbf0c7310f329f147dad9cc5b6d9d867e9aca",
+      "text": "oreplication in different females (Dedukh et al., 2024). These static cytological observations do not, by themselves, establish whether genome doubling arose through an endomitotic route or germ-cell fusion (Wang et al., 2016; Figure 1). Importantly, the available evidence reported by Dedukh et al. (2024) is limited to female germ cells (oogonia/oocytes), whereas it remains unknown whether PMER also occurs in male spermatogonia of this hybrid. Resolving this sex-specificity question will be essential for determining the full reproductive potential of these hybrids. This specialized escape mechanism involves an additional round of DNA replication that occurs before the initiation of meiosis, which effectively doubles the DNA content of the gonial cells (Arai and Fujimoto, 2013). The resulting genome doubling ensures that each chromosome has an identical sister copy with which to pair, which allows stable bivalent formation and circumventing the pachytene checkpoint, which would otherwise trigger apoptosis in cells with asynaptic chromosomes (Capel, 2019; Dedukh et al., 2024). By bypassing these stringent genomic quality-control mechanisms, the cytological observations are consistent",
+      "textSha256": "f8443aa37634a0faf54dd3f2a02fbf0c7310f329f147dad9cc5b6d9d867e9aca",
+      "section": "Case study: premeiotic endoreplication in hybrid catfish",
+      "source": {
+        "pmcid": "PMC13809955",
+        "doi": "10.3389/fcell.2026.1925369",
+        "url": "https://doi.org/10.3389/fcell.2026.1925369",
+        "title": "Premeiotic endoreplication as a meiotic rescue mechanism in hybrid teleosts: candidate molecular switches, polyploid engineering, and aquaculture applications",
+        "authors": [
+          "Karnjanapond Sornchai",
+          "Danurut Saensong",
+          "Thitipong Panthum",
+          "Narongrit Muangmai",
+          "Prateep Duengkae",
+          "Xiaojuan Cao",
+          "Jian Gao",
+          "Worapong Singchat",
+          "Kornsorn Srikulnath"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809955/fullTextXML",
+        "retrievalSha256": "92ac8a9ac2b5fa8d8a860dbe327ba81ba0e3e1fa8442bddc41203942b83af1a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

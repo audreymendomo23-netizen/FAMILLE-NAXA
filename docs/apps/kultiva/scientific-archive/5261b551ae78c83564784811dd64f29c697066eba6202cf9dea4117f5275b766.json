@@ -1,0 +1,1185 @@
+{
+  "source": {
+    "pmcid": "PMC13845478",
+    "doi": "10.1002/fsn3.72653",
+    "url": "https://doi.org/10.1002/fsn3.72653",
+    "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+    "authors": [
+      "Amanullah Sabir",
+      "Kit‐Leong Cheong",
+      "Muhammad Haseeb Ahmad",
+      "Muhammad Kamran Khan",
+      "Kanza Saeed",
+      "Ayesha Siddiqa",
+      "Muhammad Imran",
+      "Muqadas Altaf",
+      "Muhammad Zahid Bashir",
+      "Muhammad Zubair Khalid"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+    "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+  },
+  "fragments": [
+    {
+      "id": "10.1002/fsn3.72653:2ad093289181a6fbd9694d7b5fafdda65a79e4c4ec0f71203217e84de1aa11e7",
+      "text": "d analytical approaches may support quality assessment, varietal authentication, and traceability of Pakistani rice, particularly in high‐value export sectors, while potentially reducing economic losses associated with varietal admixture.",
+      "textSha256": "2ad093289181a6fbd9694d7b5fafdda65a79e4c4ec0f71203217e84de1aa11e7",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:2c6ae6ac901a9162163408344e3cafdb9475cd136d04a4f2292925f7a9b370c2",
+      "text": "h O–H, C–H, and N–H molecular vibrations, as represented by PC1, which are related to starch, lipids, and proteins in the rice grains, respectively. Although PCA of the raw spectra showed differentiation among the rice varieties, this tendency toward separation may be attributed to light scattering and residual baseline effects arising from instrumental variations. Therefore, SNV preprocessing was employed to reduce scattering effects and baseline variations. PCA of the SNV‐preprocessed dataset showed a redistribution of the explained variance across PC1 and PC2, indicating a reduction in baseline effects. PC1 explained 72% of the variance, whereas PC2 accounted for 23%; together, the first two principal components explained 95% of the variance, reflecting more reliable differences in the spectral patterns of the rice varieties. The reduced dominance of PC1 following SNV preprocessing does not imply a loss of differentiation power; rather, mean‐centering and scaling of each spectrum restructure the spectral variation across the principal components, reducing intensity differences and emphasizing spectral shape. In a recent study, PCA was employed to discriminate internal cracks in ",
+      "textSha256": "2c6ae6ac901a9162163408344e3cafdb9475cd136d04a4f2292925f7a9b370c2",
+      "section": "Principal Component Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:2c9a2224e9cf1041b7ddb852a6e54b0c99b34cfd22e6517817515d328f994f96",
+      "text": "ions. SNV transformation involves mean‐centering each spectrum followed by scaling to its standard deviation, which reduces multiplicative scatter effects and scaling differences, resulting in more comparable spectral information for varietal differentiation using subsequent multivariate data analysis (Wang et al. 2024). The prominent differences in the raw spectral data may diminish after SNV preprocessing, while the recognizable chemical spectral features are retained. The FTIR spectral fingerprints revealed distinct biochemical profiles that may have implications for the quality attributes and nutritional profiles of the five tested rice varieties. These spectral differences may reflect variations in the chemical environment of functional groups and warrant further investigation.",
+      "textSha256": "2c9a2224e9cf1041b7ddb852a6e54b0c99b34cfd22e6517817515d328f994f96",
+      "section": "Comparative Characterization of Rice Varieties Using FTIR Spectroscopy",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:2dd0c4f5cdbe49f25a6a0998a444a3721e9c9cac79ea082bd88355a27833954a",
+      "text": "The moisture content of the rice cultivars was measured on a wet weight basis using a hot air oven, following method No. 44‐15.02 (AACC 2010). The ash content of the samples was determined using a muffle furnace, following AACC method No. 08‐01.01 (AACC 2010). The crude protein content was determined using the Kjeldahl method, following AACC method No. 46‐12.01 (AACC 2010). Similarly, the crude fat content was measured using a Soxhlet apparatus, following method No. 30‐10.01 (AACC 2010). Additionally, the crude fiber content was determined following AACC method No. 32‐10.01 (AACC 2010). All measurements were conducted in triplicate. The NFE of the rice varieties was calculated according to the following expression:",
+      "textSha256": "2dd0c4f5cdbe49f25a6a0998a444a3721e9c9cac79ea082bd88355a27833954a",
+      "section": "Proximate Analysis of Rice Cultivars",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:3480679c52ddcd7956d6e715527ac71c93bd076bba10e8c971060e9c6d04f7d1",
+      "text": "In the current study, five rice varieties were strategically selected: four premium Basmati types (Super Basmati, Basmati 385, PK‐1121 Aromatic, and Basmati 515) and Basmati Pak, a putative hybrid derivative. This selection was intended to establish a representative cross‐section for a foundational biochemical fingerprint database.",
+      "textSha256": "3480679c52ddcd7956d6e715527ac71c93bd076bba10e8c971060e9c6d04f7d1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:355555b7ff63526d886cd95fdfa650772cfa9f6fd54851b7541cde01428c1791",
+      "text": "This research was conducted in the Cereal Analysis and Food Analysis Laboratories of the Department of Food Science, Government College University Faisalabad, Pakistan.",
+      "textSha256": "355555b7ff63526d886cd95fdfa650772cfa9f6fd54851b7541cde01428c1791",
+      "section": "Materials and Methods",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:3e1730d07534e283f5323e7d06b4c7bb63ca7b10de0e95d99e79091bbf759305",
+      "text": "The most important spectral region (1200–900 cm−1) showed absorption bands at 1148.0, 1075.3, 991.5 and 926.2 cm−1 for Super Basmati, which were assigned to C–O, C–C and C–O–C stretching vibrations associated with carbohydrates such as starch and its constituents, amylose and amylopectin. Differences in peak intensities compared with the other rice varieties indicated variations in starch‐related spectral features and molecular arrangement. In addition, bands in the lower part of this region (below 1000 cm−1) were associated with glycosidic linkages, reflecting polysaccharides such as starch, cellulose and hemicelluloses. In a recent study, FTIR spectra were employed to investigate starch molecules, providing information on molecular structure and arrangement as well as characteristic absorption regions, which is consistent with the findings of the present study (Qi et al. 2025). In addition, comparison of the raw and SNV‐preprocessed spectra further demonstrated the importance of spectral transformation for improved interpretation of the absorption bands. The raw spectra retained information arising from baseline position, light scattering and instrumental and environmental variat",
+      "textSha256": "3e1730d07534e283f5323e7d06b4c7bb63ca7b10de0e95d99e79091bbf759305",
+      "section": "Comparative Characterization of Rice Varieties Using FTIR Spectroscopy",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:46378f28c16bf902255dd37d30fa8b4934152cb112034d09fcc4337b5db13173",
+      "text": "NFE%=100−(%moisture+%ash+%crudefat+%crude fiber+%crude protein).",
+      "textSha256": "46378f28c16bf902255dd37d30fa8b4934152cb112034d09fcc4337b5db13173",
+      "section": "Proximate Analysis of Rice Cultivars",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:4b7da1570f05a615c9b59dfc30fe430455c9e6f89350270b88ee9e48c4ba52fa",
+      "text": ", O–H bending vibrations, C=O stretching vibrations of the carbonyl group, and O–H stretching, were observed, in agreement with the findings of the present study (Ukomadu et al. 2022). In another recent study, PCA revealed distinct clustering patterns among 22 rice varieties, demonstrating its potential for differentiating rice cultivars based on their physicochemical parameters (Sampaio et al. 2025). Furthermore, PCA was applied to spectral features obtained from rice kernels to discriminate among Iranian rice varieties, showing a trend similar to that observed in the present study (Rahmani and Mani‐Varnosfaderani 2022). Thus, PCA serves as an effective exploratory approach for assessing similarities and differences within spectral datasets and highlights the potential of FTIR spectroscopy as a rapid analytical tool for differentiating rice varieties based on their spectral profiles.",
+      "textSha256": "4b7da1570f05a615c9b59dfc30fe430455c9e6f89350270b88ee9e48c4ba52fa",
+      "section": "Principal Component Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:51ec4fa125c2143e8c80e6097260a817d641b4c00c3c65c1cec0a893de36aa3e",
+      "text": ", as described in previous literature (Fevzioglu et al. 2020; Sadat and Joye 2020; Siregar et al. 2024).",
+      "textSha256": "51ec4fa125c2143e8c80e6097260a817d641b4c00c3c65c1cec0a893de36aa3e",
+      "section": "Comparative Characterization of Rice Varieties Using FTIR Spectroscopy",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:5cc56a082039fc5fef83f8866b8c4a8291e70949fe6cc1ccf41f1f472f3cbb91",
+      "text": "FTIR spectroscopy has been employed as a powerful tool for differentiating closely related rice varieties based on their intrinsic chemical profiles using principal component analysis (Malik et al. 2023). FTIR can also detect compositional changes resulting from environmental factors, storage conditions and processing methods, which are crucial for quality control in the food industry (Jiao et al. 2019; Liu et al. 2021; Wei et al. 2021). Recent studies have demonstrated the potential of FTIR coupled with chemometrics for discriminating geographical origins (Srinuttrakul et al. 2021), detecting adulteration (Bala et al. 2022), and classifying cereal grains and quantifying amylose and protein based on their functional groups (Siregar et al. 2024; Iqbal et al. 2024).",
+      "textSha256": "5cc56a082039fc5fef83f8866b8c4a8291e70949fe6cc1ccf41f1f472f3cbb91",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:5ebe3c3aac2fbfc90af4aeb218d1ea30f8de167a873b95d9eec3cb4286463270",
+      "text": "This study demonstrates the effectiveness of FTIR spectroscopy coupled with PCA as a rapid technique for the characterization and differentiation of five rice varieties, namely Super Basmati, Basmati 385, PK‐1121 Aromatic, Basmati 515, and Basmati Pak. Proximate analysis established a baseline compositional profile for each variety, while FTIR spectroscopy provided characteristic spectral fingerprints. The observed spectral bands, associated with functional groups such as hydroxyl, aliphatic, amide, and glycosidic linkages, contributed to the differentiation of the rice varieties. The presence of common functional groups across all varieties, with variations in spectral intensity and band position, indicates shared chemical features, whereas differences in spectral patterns may reflect varietal variation. The combined application of proximate analysis, FTIR spectroscopy, and PCA provides a useful analytical approach for differentiating rice varieties based on their spectral characteristics. Among the evaluated varieties, Basmati 515 exhibited a comparatively higher protein content, whereas Super Basmati showed a more distinct FTIR spectral fingerprint. The application of these rapi",
+      "textSha256": "5ebe3c3aac2fbfc90af4aeb218d1ea30f8de167a873b95d9eec3cb4286463270",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:629ff92b25db60f9e028e4bbb184a078e388fcc270c8a7a05e3c220ebdda2923",
+      "text": "Modern innovative methods, such as Fourier transform infrared (FTIR) spectroscopy, are considered valid techniques for the characterization of cereals and cereal‐based food products (Galanakis 2021). FTIR spectroscopy measures the infrared region of the electromagnetic spectrum, providing information on the chemical components present in a sample. It is used to investigate the chemical composition and characteristics of biological samples and is favored for its sensitivity, specificity, simplicity, and cost‐effectiveness compared with conventional analytical methods (Gualerzi et al. 2021; Al‐Atbi et al. 2024; Kassem et al. 2023).",
+      "textSha256": "629ff92b25db60f9e028e4bbb184a078e388fcc270c8a7a05e3c220ebdda2923",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:7d38577b375ffb14ea3e0ce2cf28c18ef38ffb1bdfc16734c1baa1649d23da7c",
+      "text": "This study was designed to determine and compare the composition of five local Pakistani rice varieties and to characterize their unique FTIR spectral fingerprints. It also evaluates the efficiency of FTIR spectroscopy as a rapid tool for the characterization of commercially significant rice varieties, which may support quality control and traceability within the rice sector of Pakistan.",
+      "textSha256": "7d38577b375ffb14ea3e0ce2cf28c18ef38ffb1bdfc16734c1baa1649d23da7c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:7e4e80dd3ebf5290989acb5cd846eaaa8f87735b59f4c17b2a84d2bb9fb45a28",
+      "text": "rice seeds through the redistribution of spectral features using different preprocessing methods, showing the same trend as observed in the present research (Wang et al. 2024). Similarly, PCA was applied to the SNV‐preprocessed FTIR spectral data, indicating discrimination among the rice varieties following spectral transformation, as demonstrated in this study (Hazrul et al. 2025). Hence, SNV normalization provides a more balanced representation of spectral features than raw spectra by minimizing non‐chemical variations, thereby enhancing the visualization and discrimination of rice varieties in the PCA score plot (Figure 4c). Super Basmati was positioned apart from the other varieties in the positive quadrant, indicating a distinct spectral fingerprint, which may be attributed to differences in its chemical composition. In contrast, Basmati 385 and Basmati 515 were positioned in close proximity, suggesting greater similarity in their spectral profiles and underlying chemical characteristics. Similarly, Basmati Pak and PK‐1121 Aromatic clustered closely together, indicating comparable biochemical compositions. The corresponding loading plot is presented in Figure 4d. PC1 and PC2 s",
+      "textSha256": "7e4e80dd3ebf5290989acb5cd846eaaa8f87735b59f4c17b2a84d2bb9fb45a28",
+      "section": "Principal Component Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:8ca5be8286912617997c71541f412f1bdc76f1ce78e32f39b3343400a5db1bcb",
+      "text": "Proximate analysis of the rice varieties was performed to determine the moisture, ash, crude fat, crude protein, and crude fiber contents and the nitrogen‐free extract (NFE).",
+      "textSha256": "8ca5be8286912617997c71541f412f1bdc76f1ce78e32f39b3343400a5db1bcb",
+      "section": "Proximate Analysis of Rice Cultivars",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:948a694a32b4f08a52baaf0a95c19841abd2862b2baf80b96e918fdf152ac631",
+      "text": "howed positive and negative contributions across the entire range of the FTIR spectrum. The most prominent regions were recorded in the ranges of 3600–3200 cm−1, 3000–2800 cm−1, 1700–1400 cm−1, and 1200–900 cm−1, which were attributed to carbohydrates, lipids, proteins, and starch constituents, such as amylose and amylopectin, and their molecular arrangement. Differences in the FTIR spectral profiles of the samples provided a basis for differentiating the rice varieties according to variations in their biochemical characteristics. Hence, PCA demonstrated a tendency toward differentiation among the rice varieties based on their FTIR spectral fingerprints. In a previous study, FTIR spectroscopy was applied to 11 rice cultivars, enabling the identification of various functional groups that contributed to the discrimination of the cultivars based on their distinct biochemical characteristics (Dhanushkodi Vellaiyan et al. 2024). Similarly, FTIR spectroscopy coupled with multivariate data analysis was employed for the rapid classification of rice varieties; absorption peaks corresponding to different functional components, such as C=C stretching vibrations, CH2 and CH3 bending vibrations",
+      "textSha256": "948a694a32b4f08a52baaf0a95c19841abd2862b2baf80b96e918fdf152ac631",
+      "section": "Principal Component Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:9784f38fcb1f5ad10ad88d9e937621202b4a769dd10d92a80f22bd3650a30aad",
+      "text": "This work was supported by the Natural Science Foundation of Guangdong Province (2025A1515010078) and the Key Research Project of Higher Education of Guangdong Province (2024ZDZX2084).",
+      "textSha256": "9784f38fcb1f5ad10ad88d9e937621202b4a769dd10d92a80f22bd3650a30aad",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:982bf0d9b465cb12993ca1de5d5f09800407230dd28eca9eca2335a9446db8df",
+      "text": "ies have provided experimental evidence of the serum cholesterol‐lowering effects of rice phytosterols and their other physiological functions, such as antithrombotic effects (Shen et al. 2024). In addition, rice contains antioxidants, such as tocopherols, and other bioactive compounds that contribute significantly to health promotion (Goufo and Trindade 2014).",
+      "textSha256": "982bf0d9b465cb12993ca1de5d5f09800407230dd28eca9eca2335a9446db8df",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:ac15e3957a32f6cad722c7f27056721f5efd20389d85976b0da675790571f38b",
+      "text": "An FTIR spectrometer equipped with a deuterated triglycine sulfate detector was used for compositional analysis. Rice flour samples were placed directly onto the ATR crystal, and spectra were acquired using a multi‐bounce attenuated total reflectance (ATR) accessory at a resolution of 8 cm−1 with 32 scans. All spectra were acquired in the mid‐infrared range (4000–650 cm−1) using air as the background. All spectra were recorded in absorbance mode, which, according to the Lambert–Beer law, is proportional to analyte concentration. The collected data were managed using the TQ Analyst program (Lestari et al. 2022). To correct spectral discrepancies and support spectral interpretation, spectra were processed using OMNIC software, which has a built‐in automatic baseline correction function based on polynomial fitting to minimize the effects of light scattering, particle size, and baseline offset. To ensure instrument stability and reduce noise, the room temperature and relative humidity were maintained at 25°C and 40%, respectively. All spectral fingerprints were obtained in triplicate.",
+      "textSha256": "ac15e3957a32f6cad722c7f27056721f5efd20389d85976b0da675790571f38b",
+      "section": "FTIR Spectral Measurement",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:b0055b8667909e639ab52f773091876a7983be38dad8240780a271c5c02c5b4b",
+      "text": "The Pearson correlation matrix (Table 2) revealed significant interrelationships among the key proximate components. A strong negative correlation was observed between moisture and nitrogen‐free extract (r = −0.806, p < 0.01). Nitrogen‐free extract primarily comprises starch, and a higher moisture content may dilute the proportional carbohydrate content of the grains (Akash et al. 2023). In addition, a very strong positive correlation was observed between moisture and ash content (r = 0.902, p < 0.01). This may be attributed to the water retention mechanisms and mineral uptake capacity of the different rice varieties (Arif et al. 2020). The mineral content of cereal grains is often associated with their hydrophilic components (Arafsha et al. 2023; Chu et al. 2024; Kiewlicz and Rybicka 2020; Pongrac et al. 2020). A significant negative correlation was also observed between moisture and fat contents (r = −0.604, p < 0.05). A significant negative correlation was observed between protein and ash content (r = −0.518, p < 0.05), suggesting a potential dilution effect or an underlying genetic trade‐off whereby genotypes selected for higher protein accumulation may differ in their mineral ",
+      "textSha256": "b0055b8667909e639ab52f773091876a7983be38dad8240780a271c5c02c5b4b",
+      "section": "Proximate Analysis of Rice Varieties",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:b8f168e700c4f37d5b67307e42279b96dbe6bb07bfaa8748f313c9fd9a574f5b",
+      "text": "FTIR spectroscopy is a powerful analytical technique used to study the chemical composition of various plant materials (Siddiqa et al. 2025). It provides valuable insights into their biochemical composition and can be used for characterization purposes. The FTIR spectra of the different rice varieties showed characteristic absorption bands associated with various chemical constituents, which were grouped into four broad regions representing the major biochemical constituents of rice grains, namely carbohydrates, proteins and lipids (Table 3). The raw and SNV‐transformed spectra are compared in Figure 3a,b, respectively. The first broad absorption region, between 3600 and 3200 cm−1, was assigned to hydroxyl (O–H) stretching, which may be associated with starch, cellulose and other polysaccharides, along with adsorbed water in the rice grain. In Super Basmati, two broad absorption bands were observed at 3546.6 and 3276.3 cm−1, whereas the other rice varieties showed peaks ranging from 3274.5 to 3278.2 cm−1. The lowest absorbance was observed in Basmati Pak, whereas the highest was recorded in Super Basmati. In all the tested rice varieties, the broad O–H stretching bands reflect the ",
+      "textSha256": "b8f168e700c4f37d5b67307e42279b96dbe6bb07bfaa8748f313c9fd9a574f5b",
+      "section": "Comparative Characterization of Rice Varieties Using FTIR Spectroscopy",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:c2728b1fcd52bdeba508329ba9193fbc92d5b5499e69e75ee8c23f2e751b6f53",
+      "text": "aseline‐corrected spectra without further preprocessing (hereafter referred to as raw spectra) and to the SNV‐preprocessed dataset. The models were built using the non‐linear iterative partial least squares (NIPALS) algorithm with full cross‐validation in The Unscrambler software (version 10.5, CAMO, Oslo, Norway).",
+      "textSha256": "c2728b1fcd52bdeba508329ba9193fbc92d5b5499e69e75ee8c23f2e751b6f53",
+      "section": "Statistical and Chemometric Data Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:c44b5fb6d18956d40ab7b1a0b3b4ec636e1ed30485959f88d93dfc3277da61fb",
+      "text": "Figure 4 a presents the principal component analysis (PCA) score plot of the raw spectral data for the differentiation of the rice varieties. PC1 explained 99% of the total variance, whereas PC2 accounted for only 1%. Thus, the two principal components together explained 100% of the variation in the FTIR spectral dataset. Along PC1, the highest scores were observed for Super Basmati, whereas the lowest were recorded for Basmati Pak, reflecting differences in the FTIR spectral fingerprints of these varieties. Basmati 515 and PK‐1121 Aromatic were located in close proximity to Basmati Pak, indicating similar compositional and FTIR spectral features. The highest scores along PC2 were recorded for Basmati 385, whereas the lowest were observed for PK‐1121 Aromatic. As PC2 contributed only 1% of the total variation in the dataset, it represented minor differences among the rice samples used in this study. The loading plot associated with PC1 and PC2 is presented in Figure 4b, showing the positive and negative contributions to the variation among the rice varieties based on their spectral signatures. The prominent spectral regions contributing to the observed variation were associated wit",
+      "textSha256": "c44b5fb6d18956d40ab7b1a0b3b4ec636e1ed30485959f88d93dfc3277da61fb",
+      "section": "Principal Component Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:d3edea8631e95b3a2082ccbae160c9f6d69907571d4302332e26d42a66b3d197",
+      "text": "The collected data were analyzed using SPSS statistical software (version 29). One‐way analysis of variance (ANOVA) under a completely randomized design (CRD) was applied to determine significant compositional differences among the rice varieties. To verify the underlying assumptions, the normality of the model residuals was confirmed using the Shapiro–Wilk test (p > 0.05), and the homogeneity of variance was confirmed using Levene's test (p > 0.05). Where ANOVA indicated significant F‐statistics, post hoc pairwise comparisons were performed using Tukey's Honestly Significant Difference (HSD) test at the 5% level of significance. To further investigate the interrelationships among the proximate components, Pearson correlation analysis was performed at significance levels of α = 0.05 and α = 0.01. A scatter plot matrix with color‐coded data points was used to visualize the bivariate relationships between pairs of components. Furthermore, the FTIR spectra were subjected to baseline correction to remove unwanted background noise, after which standard normal variate (SNV) preprocessing was applied to the spectral fingerprints. PCA with two principal components was applied both to the b",
+      "textSha256": "d3edea8631e95b3a2082ccbae160c9f6d69907571d4302332e26d42a66b3d197",
+      "section": "Statistical and Chemometric Data Analysis",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:d529f1afd81b632560f50ddb9a176d49beb92ea9e0a9d9682184b19d0495e95a",
+      "text": "Over the past few decades, several new varieties have been introduced into the Pakistani market. Among these, Basmati 385, PK‐1121 Aromatic, Basmati Pak and Basmati 515 are renowned high‐quality aromatic rice varieties with a soft texture and excellent cooking quality (Islam et al. 2024). Differences in the bioactive compounds of rice cultivars result in different aroma, flavor, texture and grain shape (Liu, Liu, et al. 2023; Liu, Wen, et al. 2023; Mohidem et al. 2022; Verma and Srivastav 2022; Yue et al. 2023). However, the characterization and quantification of bioactive compounds in commercially important Pakistani rice cultivars remain very limited (Nguyen et al. 2020; Zubair et al. 2023). The composition of rice may vary depending on numerous factors, including variety, cultivation and processing techniques (TatahMentan et al. 2023). Conventional methods used for cereal grain processing, such as dry milling, present several environmental and sustainability challenges (Galanakis 2022; Gürsu 2024; Kaushal and Kumar 2022).",
+      "textSha256": "d529f1afd81b632560f50ddb9a176d49beb92ea9e0a9d9682184b19d0495e95a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:d71f99998acca61baa8697458429a42a68f35bf08314a24220d40f233d144867",
+      "text": "Rice samples were sorted to remove extraneous materials and then milled into flour using a China Chakki (laboratory‐scale mill). To ensure uniform particle size, the flour was passed through a standard sieve (80 mesh). The rice flour samples were stored in airtight glass containers for proximate analysis and subsequent FTIR characterization.",
+      "textSha256": "d71f99998acca61baa8697458429a42a68f35bf08314a24220d40f233d144867",
+      "section": "Preparation of Sample",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:d915eee0e7072e965c8d687e1e0753c600f0a673fa3ebd36aa727a4aa707317c",
+      "text": "partitioning (Alomari et al. 2021; Liu, Liu, et al. 2023; Zhao et al. 2023). Similar inverse relationships have been observed in other cereal grains. A significant positive correlation was observed between protein and fat contents (r = 0.533, p < 0.05). This correlation may indicate possible co‐localization within the bran layer or a coordinated synthesis pathway, as similar associations have been observed in the nutritional profiles of different grains (Jimenez‐Pulido et al. 2022; Nguyen et al. 2024; Wisetkomolmat et al. 2022). The strong negative correlation of NFE with moisture and ash further indicates that NFE is a major constituent whose proportion is inversely influenced by these components; this relationship is partly expected because NFE is calculated by difference. Figure 2 presents the scatter plot matrix of the pairwise relationships among the proximate components of the rice varieties.",
+      "textSha256": "d915eee0e7072e965c8d687e1e0753c600f0a673fa3ebd36aa727a4aa707317c",
+      "section": "Proximate Analysis of Rice Varieties",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:e4924696cca20e143e650c70fbeb62f1e6e1d166ed4208b3226002baa9d674ee",
+      "text": "Rice ( Oryza sativa L.) is one of the most important cereals and is consumed by approximately half of the world's population to meet daily dietary requirements (Poutanen et al. 2022; Shah et al. 2021). Together with other cereals such as wheat and maize, it can play a significant role in improving global food security (Rezvi et al. 2023). Rice is a tropical cereal crop belonging to the grass family and is generally cultivated in flooded fields, as it requires abundant irrigation and intensive labor (Boye and Agha 2025). Its adaptability to diverse agro‐climatic conditions and its popularity among consumers make it a widely cultivated crop across cultural and geographic boundaries (Ali et al. 2024; Nasaruddin et al. 2024; Mahatthanaphatcharakun and Taratima 2025; Suyanto et al. 2025).",
+      "textSha256": "e4924696cca20e143e650c70fbeb62f1e6e1d166ed4208b3226002baa9d674ee",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "irrigation": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:e7614b437319b824c05914b56489fed2ffed2bb4e7559a95f03f821a09c19a5e",
+      "text": "carbohydrate‐rich fractions of the rice grain, particularly in Super Basmati. The relatively higher intensity may be associated with a greater contribution of polysaccharide‐related functional groups (Li et al. 2022; Wang et al. 2026). In the second region, two peaks were found for Super Basmati at 2924.1 and 2855.1 cm−1, whereas the other rice varieties exhibited only one peak, at 2924.1 cm−1. These peaks were associated with aliphatic C–H groups, indicating the presence of lipids and related constituents. Peak intensities in this region were similar among the varieties. The third region of the spectra (1800–1300 cm−1) showed pronounced variations in the absorption bands. Super Basmati exhibited several peaks at 1684.8, 1653.1, 1636.3, 1559.9, 1541.3, 1522.6, 1457.4 and 1418.3 cm−1, which are generally associated with C=O stretching, N–H bending and C=C stretching vibrations of proteins (amide I and amide II), lipids and other unsaturated compounds. The peaks of the other rice varieties varied in intensity and band position, resulting in varietal differentiation in this spectral region. The amide bands, which are indicative of proteins, showed distinct patterns among the varieties",
+      "textSha256": "e7614b437319b824c05914b56489fed2ffed2bb4e7559a95f03f821a09c19a5e",
+      "section": "Comparative Characterization of Rice Varieties Using FTIR Spectroscopy",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:e852f7bb4f4623db3490787024cd67c841ca99d15c175d9fe8ae8a5f1824b5c5",
+      "text": "Rice cultivars (Figure 1) were purchased from the Rice Research Institute, Kala Shah Kaku, Pakistan, a major national center for rice variety development and reference germplasm. The samples correspond to widely cultivated Basmati cultivars grown in the rice‐producing regions of Punjab. To minimize compositional variability resulting from different agronomic and climatic conditions, samples were selected from a specified harvest period (late October to early November 2023). Analytical‐grade reagents and chemicals were obtained from Sigma‐Aldrich (Tokyo, Japan).",
+      "textSha256": "e852f7bb4f4623db3490787024cd67c841ca99d15c175d9fe8ae8a5f1824b5c5",
+      "section": "Procurement of Raw Material",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:e99562836930229652cd52be3beac7872e52012f60690051eb211bfa12c82f83",
+      "text": "Amanullah Sabir: writing – original draft, formal analysis. Kit‐Leong Cheong: funding acquisition, validation, writing – review and editing. Muhammad Haseeb Ahmad: supervision, writing – review and editing. Muhammad Kamran Khan: writing – review and editing, formal analysis. Kanza Saeed: writing – review and editing, visualization. Ayesha Siddiqa: writing – original draft, writing – review and editing. Muhammad Imran: writing – review and editing, writing – original draft. Muqadas Altaf: writing – review and editing, validation. Muhammad Zahid Bashir: data curation, writing – review and editing. Muhammad Zubair Khalid: writing – review and editing, formal analysis, data curation.",
+      "textSha256": "e99562836930229652cd52be3beac7872e52012f60690051eb211bfa12c82f83",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:ea904717712f751640316081b77ab0ae70ea5c96cd09810c3d8d3d89fa8fc783",
+      "text": "In Pakistan, rice is the second most important cereal consumed to meet daily dietary requirements. It is also an important source of agricultural income, employment and export revenue (Shar et al. 2021). Generally, rice contains approximately 80% carbohydrates, primarily starch, and serves as a major source of energy (Mohidem et al. 2022). Protein accounts for approximately 7%–8% of rice grains and contains essential amino acids, such as lysine, methionine, and threonine, whose levels vary considerably among rice varieties (Verma and Srivastav 2020). Fat accounts for approximately 1%–2% of rice and consists predominantly of unsaturated fatty acids, particularly linoleic and oleic acids (Saeed et al. 2025; Tufail et al. 2024). Rice is also a valuable source of micronutrients, including vitamins (riboflavin, thiamine, and niacin) and minerals (iron, zinc, cobalt, copper, magnesium, and phosphorus) (Hrubša et al. 2022; Vunain et al. 2020; Zahra and Jabeen 2020). It is also rich in soluble and insoluble dietary fibers, such as xylans, arabinoxylan, beta‐glucan, cellulose, and hemicellulose, which exhibit antioxidant properties (Sen and Chakraborty 2017; Wang et al. 2020). Numerous stud",
+      "textSha256": "ea904717712f751640316081b77ab0ae70ea5c96cd09810c3d8d3d89fa8fc783",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72653:fdf8581f2da40d3687b0e4d4664b453b37d72a6603e85e6d25e503957ddf6f04",
+      "text": "Proximate analyses of the rice varieties were performed to compare their chemical properties, and the results are presented in Table 1. The moisture content of the different rice varieties ranged from 7.29% to 9.32%. The highest moisture content was observed in Super Basmati (9.32%), whereas the lowest was found in Basmati 515 (7.29%). The moisture contents of PK‐1121 Aromatic (8.96%), Basmati 385 (8.62%), and Basmati Pak (8.48%) fell between these values. The highest crude protein content was observed in Basmati 515 (8.45%), followed by Basmati 385 (7.87%) and Super Basmati (7.85%), while the lowest was observed in PK‐1121 Aromatic (7.68%). In addition, the highest crude fat content was observed in Basmati 515 (2.52%), whereas the lowest was found in Super Basmati (1.98%). The ash content of the rice varieties ranged from 1.62% to 1.98%, with the highest value observed in Basmati 385 (1.98%), as presented in Table 1. Moreover, the highest crude fiber content was observed in Super Basmati (0.93%), whereas the lowest was found in Basmati 385 (0.81%).",
+      "textSha256": "fdf8581f2da40d3687b0e4d4664b453b37d72a6603e85e6d25e503957ddf6f04",
+      "section": "Proximate Analysis of Rice Varieties",
+      "source": {
+        "pmcid": "PMC13845478",
+        "doi": "10.1002/fsn3.72653",
+        "url": "https://doi.org/10.1002/fsn3.72653",
+        "title": "Characterization of Pakistani Rice Varieties by Proximate Analysis and FTIR Spectroscopy Coupled With Principal Component Analysis",
+        "authors": [
+          "Amanullah Sabir",
+          "Kit‐Leong Cheong",
+          "Muhammad Haseeb Ahmad",
+          "Muhammad Kamran Khan",
+          "Kanza Saeed",
+          "Ayesha Siddiqa",
+          "Muhammad Imran",
+          "Muqadas Altaf",
+          "Muhammad Zahid Bashir",
+          "Muhammad Zubair Khalid"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db2357a4f49324e184a16a089dea1543eea5a29f62d384b4be33fe8eef6ed994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845478&retmode=xml",
+        "retrievalSha256": "3e9a0c7533d91710413e37ffc245bbb439eb750fd7accd06bcc8031012905322"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

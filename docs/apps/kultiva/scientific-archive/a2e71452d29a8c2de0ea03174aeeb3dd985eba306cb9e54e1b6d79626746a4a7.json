@@ -1,0 +1,2368 @@
+{
+  "source": {
+    "pmcid": "PMC13844776",
+    "doi": "10.1002/ece3.74868",
+    "url": "https://doi.org/10.1002/ece3.74868",
+    "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+    "authors": [
+      "Lumbani Benedicto Banda",
+      "Abdelmutalab G. A. Azrag",
+      "Komi Mensah Agboka",
+      "Trust Kasambala Donga",
+      "Wezi G. Mhango",
+      "Chikondi Makwiza",
+      "Karl H. Thunes",
+      "Elfatih M. Abdel‐Rahman"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+    "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+  },
+  "fragments": [
+    {
+      "id": "10.1002/ece3.74868:003c90e90ef7f69828a208dd0b90c77bd9655bb4396b4eece575b7d3f4ce2c2a",
+      "text": "Our results showed that the ranking of variable importance varied across climate data sources and temporal aggregation. These observed differences may partially reflect differences in spatial autocorrelation among environmental variables across the various datasets. Spatial autocorrelation can inflate estimates of variable importance, particularly when the species responses are approximately linear and aligned with dominant environmental gradients of the study area (Harisena et al. 2021). These findings highlight that variable importance ranking does not only reflect the biological relationship between species and their environment but also intrinsic characteristics of the input climate data.",
+      "textSha256": "003c90e90ef7f69828a208dd0b90c77bd9655bb4396b4eece575b7d3f4ce2c2a",
+      "section": "Influence of Dataset Source and Timeframe on Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:038bc6a52cb9edc53e90d57b69207375bd9cf2e7e937ae988faee4dadc455363",
+      "text": "Moreover, the expansion of areas suitable for B. tabaci may increase the potential for whitefly populations to establish in new areas, posing an additional threat because increasing whitefly abundance is often linked to higher incidence of cassava mosaic disease (Musopole et al. 2024). This risk is further amplified by projections suggesting that areas suitable for cassava cultivation in Africa will expand under future climate scenarios (Sikazwe et al. 2024), potentially increasing the overlap between areas suitable for cassava cultivation and those suitable for B. tabaci .",
+      "textSha256": "038bc6a52cb9edc53e90d57b69207375bd9cf2e7e937ae988faee4dadc455363",
+      "section": "Implications for Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:091a3a428b5445523146751934f2967d0b7f6b28ccf990691c3302cad40cd7d0",
+      "text": "To assess similarity in predicted habitat suitability for B. tabaci across different bioclimatic datasets, niche overlap analyses were performed using the “nicheSimilarity” function of the sdm R package (Naimi and Araújo 2016). Niche similarity was measured using Schoener's D, which quantifies the degree of overlap between two species' ecological niches (Warren et al. 2008). The metric ranges from 0 to 1, where 0 indicates no overlap and 1 indicates complete overlap.",
+      "textSha256": "091a3a428b5445523146751934f2967d0b7f6b28ccf990691c3302cad40cd7d0",
+      "section": "Model Evaluation",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:0abca46685069e07743da85855b3223fe72a7f15fd9f61b6776c6a7136b7d5c8",
+      "text": "The study provides important insights into the influence of different climate data sources on ENM predictions, using B. tabaci as a test example. Nevertheless, some limitations exist that require careful interpretation of the results. One such limitation pertains to the occurrence data used. The study aimed to predict the potential distribution of B. tabaci using occurrence records collected only from cassava fields. Bemisia tabaci is highly polyphagous (Oliveira et al. 2001); hence, the possibility that whiteflies associated with alternative host plants disperse into cassava fields cannot be fully excluded. This raises the possibility that our ecological niche projections may not exclusively represent B. tabaci occurring in cassava fields. However, different species of B. tabaci show different host‐plant preferences, favoring plants that maximize offspring survival (Jiao et al. 2013). Thus, the occurrence records remain relevant for characterizing B. tabaci occurrence in cassava production systems. Further, because occurrence records were not consistently identified to cryptic species or genetic group, the models should be interpreted as representing the environmental suitability ",
+      "textSha256": "0abca46685069e07743da85855b3223fe72a7f15fd9f61b6776c6a7136b7d5c8",
+      "section": "Study Limitations and Future Research",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:0d13ad52c7911e821ee9232787323f9a6e87315ede9c0f0c0e66d006f3bf6270",
+      "text": "Individual modeling algorithms generally showed modest predictive performance across datasets as indicated by relatively low AUC and TSS values. Slightly higher average performance was observed for models calibrated using the DCCMS dataset, where all algorithms achieved AUC values above 0.70, with the exception of the SVM model (Table 2). Across all datasets, TSS values remained relatively low, with only slight differences among algorithms across time periods and data sources.",
+      "textSha256": "0d13ad52c7911e821ee9232787323f9a6e87315ede9c0f0c0e66d006f3bf6270",
+      "section": "Model Performance",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:0f0641fc843c0e92f9c96b061c07785139f15a57a3f0e5fc26e981af5d186e9c",
+      "text": "However, this agreement diminishes when models are transferred to future climate scenarios, whereby models trained on different climate datasets produce different suitability estimates. Such discrepancies highlight a well‐known challenge in ecological niche modeling: improving model transferability across changing environmental conditions (Yates et al. 2018). Transferability and predictive performance depend strongly on environmental similarity between calibration and projection environments (Mainali et al. 2015; Qiao et al. 2019). Projections into novel environments often rely on extrapolation rather than interpolation; hence, as climate novelty increases, predictive performance tends to decline (Fitzpatrick et al. 2018).",
+      "textSha256": "0f0641fc843c0e92f9c96b061c07785139f15a57a3f0e5fc26e981af5d186e9c",
+      "section": "Spatial Distribution and Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:10f91507dc20943289004d72809ffa9da1ac7328eb662a42dfdf1115ad456629",
+      "text": "that best represents the environmental conditions recorded at known occurrence locations while maximizing entropy (Phillips et al. 2006). MARS models non‐linear relationships using piecewise linear regression functions (Leathwick et al. 2006). RF combines predictions from multiple trees, each constructed using bootstrap samples of training data and a random subset of predictor variables, to improve predictive performance and reduce overfitting (Evans et al. 2010). SVM separates classes (e.g., presence records and background samples) by identifying an optimal boundary that maximizes the margin between two groups, with kernel functions allowing non‐linear separation (Pouteau et al. 2012). These models are also among the most commonly applied approaches in species distribution modeling studies (Abebe et al. 2024; Araujo and Naimi 2020).",
+      "textSha256": "10f91507dc20943289004d72809ffa9da1ac7328eb662a42dfdf1115ad456629",
+      "section": "Calibration of Ecological Niche Models",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:1270ccb797c316ec91d6cb22d454920094a06881cfc46f542988aae1b38f55ad",
+      "text": "To test these hypotheses, predicted habitat suitability values were extracted at the occurrence locations used in SDMs calibration from both current and future suitability maps. These extracted values formed the basis for subsequent statistical comparison. To evaluate the effect of climate data sources (H1 and H2), suitability values derived from the DCCMS8120 and WC8120 datasets were compared, as these datasets shared an identical temporal aggregation period but originate from different sources. A paired Wilcoxon signed‐rank test was used to assess differences under current (H1) and future (H2) climate scenarios.",
+      "textSha256": "1270ccb797c316ec91d6cb22d454920094a06881cfc46f542988aae1b38f55ad",
+      "section": "Influence of Climate Data Sources and Timeframes on Habitat Suitability of the Bemisia tabaci Species Complex",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:1446335b88ce72f36024f2fb4aacde537da90f9cb73458caf627840d20cb7cf2",
+      "text": "A comparison of predicted suitability values at B. tabaci presence locations indicated that the differences in temporal aggregation of climate data influenced the magnitude of suitability estimates. Although derived from the same data source, variations in historical timeframe resulted in statistically distinct predictions. Under current climate conditions, the long‐term historical dataset (WC6021) produced statistically significant (p < 0.05) higher suitability values at presence points than the medium‐term (WC7000) and near‐current (WC8120) datasets (Table 7). This pattern largely persisted under future climate scenarios, where WC6021 consistently generated statistically significant (p < 0.05) higher suitability estimates than WC7000 and WC8120 for most future scenarios. The WC7000 and WC8021 datasets generally produced comparable results, although WC7000 occasionally yielded statistically significant (p < 0.05) higher values than WC8120 (Table 7). Because at least one dataset produced statistically distinct suitability estimates under current and most future climate scenarios for both 2050 and 2070, the null hypothesis that suitability values at presence points do not differ amo",
+      "textSha256": "1446335b88ce72f36024f2fb4aacde537da90f9cb73458caf627840d20cb7cf2",
+      "section": "Influence of Timeframe for Data Aggregation on Predicted Bemisia tabaci Habitat Suitability and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:1554019306ccf28e4dbfdad8104bfea5ab91df547cc8f48b577e511bc0851535",
+      "text": "For insect pests such as B. tabaci , correlative SDMs have been widely applied to identify the environmental and climatic factors shaping their distribution, and to predict current and potential future geographic ranges (Mudereri et al. 2021; Sikazwe et al. 2024). However, these studies have treated various species within the B. tabaci complex as a single taxonomic unit possibly combining occurrence records from multiple host crops. Although multiple cryptic species can occur on the same host plant, combining records from different crops may introduce ecological noise due to variation in host‐associated environmental responses. This is particularly important because variation in host‐plant selection and performance has been documented among members of the B. tabaci species complex (Jiao et al. 2013). Moreover, evidence from laboratory experiments suggests that B. tabaci populations colonizing different host plants respond differently to temperature, affecting their development and performance (Aregbesola et al. 2020; Chandi et al. 2021). Thus, restricting occurrence records to a single host crop can improve ecological consistency and reduce variability in model inputs, leading to m",
+      "textSha256": "1554019306ccf28e4dbfdad8104bfea5ab91df547cc8f48b577e511bc0851535",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:1e34eb20da6f00f93061d74e4b0b22d4b81dfe9a4a4010f411d804b2c2b38602",
+      "text": "sponses to future climate change, often overlooking how differences among existing climate datasets can influence model predictions and their reliability in managing economically important pest species.",
+      "textSha256": "1e34eb20da6f00f93061d74e4b0b22d4b81dfe9a4a4010f411d804b2c2b38602",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:1f02f6527333990890e895a9c93aaca66ad0a1a0e1be1e35c42720cd6a101393",
+      "text": "When examining the niche suitability ranges based on individual climate variables, both the source and aggregation timeframe of the climate datasets influenced the environmental conditions which were deemed most suitable for B. tabaci presence. Suitability ranges varied most for precipitation‐related variables. For instance, WorldClim datasets identified higher annual precipitation levels (> 1100 mm) as most suitable, whereas DCCMS indicated substantially lower precipitation as optimal. Specifically, annual precipitation (Bio12) had a peak suitability range of 1116.88–1544.39 mm in the WC8120 dataset compared to 713–771 mm in the DCCMS8120 dataset (Table 4). Among the WorldClim timeframes, the long‐term historical dataset (WC6021) predicted a higher precipitation suitability range compared to the medium‐term and near‐current historical (WC8120) datasets. Nevertheless, these three datasets predicted comparable suitability conditions for precipitation seasonality (Bio15) and precipitation of the warmest quarter (Bio18), but these ranges were generally lower than those predicted using DCCMS data.",
+      "textSha256": "1f02f6527333990890e895a9c93aaca66ad0a1a0e1be1e35c42720cd6a101393",
+      "section": "Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:258eaf9323a8ab60e608c688a88c19877ee98ecca0ec96c3ce17bca120e948a0",
+      "text": "Projections to future climate scenarios also showed considerable agreement in the spatial pattern of habitat suitability among datasets, regardless of their source or aggregation timeframes. All datasets projected an expansion of areas suitable for B. tabaci under both 2050 and 2070, although the magnitude varied across datasets. Overall, the proportion of Malawi's land area predicted to be suitable for B. tabaci increased from 62.1% to 66.6% under current climate conditions to 74%–99.5% under future climate conditions (Table 5).",
+      "textSha256": "258eaf9323a8ab60e608c688a88c19877ee98ecca0ec96c3ce17bca120e948a0",
+      "section": "Spatial Distribution of Bemisia tabaci Habitat Suitability Based on Different Climate Datasets",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:25c03f6039c1232e18d626fd239810e4a07b07fface879bc5db3521f8072add9",
+      "text": "ng datasets aggregated over different temporal periods is rejected.",
+      "textSha256": "25c03f6039c1232e18d626fd239810e4a07b07fface879bc5db3521f8072add9",
+      "section": "Influence of Timeframe for Data Aggregation on Predicted Bemisia tabaci Habitat Suitability and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:2c4bbfa5c70be98c26c6765dfd4ccf57c60026d081487b8f021393cdc8f1e720",
+      "text": "All datasets predicted increasing occurrence probability with annual precipitation above 1000 mm up to a threshold, although the optimal precipitation ranges were dataset‐specific. This finding appears counterintuitive as high daily rainfall has previously been linked to reduced B. tabaci populations on cassava (Fishpool et al. 1995). However, the relationship between B. tabaci occurrence and daily rainfall patterns may differ from that observed with annual precipitation patterns, which integrates variations in rainfall distribution and intensity. Moreover, increased precipitation may indirectly promote B. tabaci occurrence by promoting cassava vegetative growth.",
+      "textSha256": "2c4bbfa5c70be98c26c6765dfd4ccf57c60026d081487b8f021393cdc8f1e720",
+      "section": "Influence of Dataset Source and Timeframe on Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:314a88cdafee429ff0d566f96765f57331238d4eb4dba8d2741906a96fa80e87",
+      "text": "Species distribution models (SDMs), also referred to as ecological niche models (ENMs), are widely used to map species habitat suitability and assess the impacts of climate change on their geographic ranges (Banda et al. 2024; Li et al. 2020; Qin et al. 2017; Santana Jr et al. 2019). The SDMs are generally categorized into two broad categories: mechanistic and correlative models. Mechanistic models explicitly relate climatic conditions to the physiological traits such as thermal tolerance, development rates, and survival (Kearney and Porter 2009). Nevertheless, their application is often constrained by the need for detailed physiological data, which are unavailable for many species (Evans et al. 2016; Kearney and Porter 2009). On the other hand, correlative models predict habitat suitability by statistically relating species occurrence records to environmental predictors, under the assumption that current distributions approximate the species' realized ecological niches (Elith and Graham 2009; Elith and Leathwick 2009). Owing to their reliance on readily available data and relatively straightforward implementation, correlative SDMs have become the most widely used approach, particu",
+      "textSha256": "314a88cdafee429ff0d566f96765f57331238d4eb4dba8d2741906a96fa80e87",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:3899f8754e156c144d4a87960f06b10fb469e9bf6842e82ab02141bba7d78c1c",
+      "text": "The predicted habitat suitability for B. tabaci under current climate conditions was broadly consistent across data sources and timeframes, with all models indicating that a large portion of Malawi is suitable for B. tabaci (Figure 3). Across all the datasets, areas predicted to be unsuitable for B. tabaci ranged from 33.4% to 37.9%, while suitable zones covered over 60% of the total land area in Malawi (Table 5). Within suitable zones, the majority of land was classified as having low suitability, covering between 42.9% and 47.8% of the total land area in the country. Moderate and high suitability areas were less extensive across all datasets. Moderately suitable areas appeared patchy and scattered across the country regardless of data source or aggregation timeframe under consideration, while highly suitable patches were consistently found along the lakeshore and southeastern regions of the country.",
+      "textSha256": "3899f8754e156c144d4a87960f06b10fb469e9bf6842e82ab02141bba7d78c1c",
+      "section": "Spatial Distribution of Bemisia tabaci Habitat Suitability Based on Different Climate Datasets",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:3e3c16c9c3110e283028483d86d5cb4be60802f7adc858caa98909d40ca15f77",
+      "text": "of the B. tabaci species complex recorded in cassava fields, rather than the niche of a single biological species or cassava‐associated lineage.",
+      "textSha256": "3e3c16c9c3110e283028483d86d5cb4be60802f7adc858caa98909d40ca15f77",
+      "section": "Study Limitations and Future Research",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:3e76dadbed505f32653bd74d3fd7c7825d940fde0f8bde263db88141b4226835",
+      "text": "Initial inspection of the occurrence data revealed spatial clustering, which can negatively affect ENM predictions (Baker et al. 2022; Beck et al. 2014). To reduce this effect, spatial filtering of occurrence records was applied (Boria et al. 2014) separately to the two datasets. Literature‐based records were used for model calibration, whereas PlantVillage records were reserved for independent external validation. Literature‐based records were filtered using the rangeBuilder R package, enforcing a minimum separation distance of 5 km between occurrence points. This distance was informed by previous SDM studies that applied spatial filtering at comparable scales, either using a 5 km radius (Prevéy et al. 2020) or retaining one occurrence record per 5 × 5 km grid cell (Figueiredo et al. 2017). For the PlantVillage dataset, filtering ensured that each 1 km2 grid cell contained a single occurrence record. This finer filtering scale was used because applying the 5 km separation would have resulted in too few records for independent external validation. After filtering, 93 literature‐based records were retained for model calibration, and 62 PlantVillage records were retained for external",
+      "textSha256": "3e76dadbed505f32653bd74d3fd7c7825d940fde0f8bde263db88141b4226835",
+      "section": "Occurrence Data of Cassava Whitefly Bemisia tabaci Species Complex",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:3e9a0cb146717bbfb2f3d8c60320659cfd9cacbf26d7d8c17fc973a4bbebe189",
+      "text": "Similarly, future projections showed general agreement, with both datasets indicating an expansion of the geographic range of B. tabaci under future climate scenarios (Table 5; Figures 4 and 5). However, notable differences emerged in the extent of predicted suitability. The ensemble model trained using DCCMS data predicted broader suitable areas compared to the WC8120‐based model (Figures 4 and 5). Specifically, DCCMS8120 projected the largest increase in areas suitable for B. tabaci , from 63.1% to over 90% of Malawi's land area, whereas WC8120 projected an increase from 62.3% to approximately 74%–80.8% (Table 5). Moreover, DCCMS8120 predicted considerably large areas falling within B. tabaci moderate and high habitat suitability categories compared to WC8120 (Table 5; Figures 4 and 5).",
+      "textSha256": "3e9a0cb146717bbfb2f3d8c60320659cfd9cacbf26d7d8c17fc973a4bbebe189",
+      "section": "Influence of Climate Data Source on Suitability Predictions and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:43e88cb401075805b8a0163b3c7329633239cda9af0488f0f9923b27abf18331",
+      "text": "The study assessed how differences in climate data sources and the temporal windows of bioclimatic variables influence predicted habitat suitability for B. tabaci . To address this, the following null hypotheses were tested: Under current climate conditions, predicted suitability values at presence locations do not differ significantly between models calibrated using different bioclimatic data sources. Under future climate scenarios, predicted habitat suitability values at presence locations do not differ significantly between models calibrated using different bioclimatic data sources. Under current climate conditions, predicted habitat suitability values at presence locations do not differ significantly between models calibrated using bioclimatic datasets aggregated over different timeframes. Under future climate scenarios, the predicted suitability values at presence points do not significantly differ between models calibrated using bioclimatic datasets aggregated over different temporal windows.",
+      "textSha256": "43e88cb401075805b8a0163b3c7329633239cda9af0488f0f9923b27abf18331",
+      "section": "Influence of Climate Data Sources and Timeframes on Habitat Suitability of the Bemisia tabaci Species Complex",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:45cb60872d1364c5ef88cf5ed81882ddda5b4b716e625d645db2c506a5d4b759",
+      "text": "Lumbani Benedicto Banda: conceptualization (equal), formal analysis (lead), investigation (lead), methodology (lead), writing – original draft (lead), writing – review and editing (equal). Abdelmutalab G. A. Azrag: conceptualization (equal), methodology (supporting), supervision (equal), writing – review and editing (equal). Komi Mensah Agboka: conceptualization (equal), methodology (supporting), supervision (equal), writing – review and editing (equal). Trust Kasambala Donga: conceptualization (equal), funding acquisition (equal), methodology (supporting), supervision (equal), writing – review and editing (equal). Wezi G. Mhango: conceptualization (equal), methodology (supporting), supervision (equal), writing – review and editing (equal). Chikondi Makwiza: conceptualization (equal), funding acquisition (equal), methodology (supporting), supervision (equal), writing – review and editing (equal). Karl H. Thunes: conceptualization (supporting), funding acquisition (equal), supervision (equal), writing – review and editing (equal). Elfatih M. Abdel‐Rahman: conceptualization (equal), funding acquisition (equal), methodology (supporting), supervision (equal), writing – review and editi",
+      "textSha256": "45cb60872d1364c5ef88cf5ed81882ddda5b4b716e625d645db2c506a5d4b759",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:460508f7f4ffaa5dc554f7cff12d51b76878f9f6cdc37c6ae9dc22e1bb62b4fa",
+      "text": "Although mapping pest geographic distributions is important, the availability and utility of spatial pest data remain uneven across crops and regions. As such, knowledge of pest distribution remains limited for several major crops that underpin food security in sub‐Saharan Africa including cassava ( Manihot esculenta Crantz). Cassava is one of Africa's most important food crops and offers a promising pathway for strengthening food security, as its climate suitability is projected to increase across much of the continent while that of other major staples is expected to decline under future climate change (Jarvis et al. 2012). However, among several factors, cassava production in Africa is constrained by arthropod pests and diseases, which substantially reduce yields and undermine its food security potential (Chikoti and Tembo 2022; Orek 2024). Among these constraints, the cassava whitefly ( Bemisia tabaci species complex) stands out as one of the most damaging arthropod pests, causing severe losses and posing a major threat to sustainable cassava production.",
+      "textSha256": "460508f7f4ffaa5dc554f7cff12d51b76878f9f6cdc37c6ae9dc22e1bb62b4fa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:4760dc4f62ab3d3eb739a7cc7e2a8acffd30fea21551e7490a45708115fa3fd6",
+      "text": "Differences in the source of climate data had an influence on both the shape of response curves (probability of occurrence) and suitability ranges of individual climate variables (Figures 2a and 2b). On the contrary, differences in the aggregation timeframe among the three WorldClim datasets had only minor effects, producing largely similar response curve patterns for most variables, with only minor variations in peak probabilities of occurrence (Figures 2a and 2b). Among the Worldclim datasets, isothermality (Bio3), temperature seasonality (Bio4), maximum temperature of the warmest month (Bio5), annual precipitation (Bio12), and precipitation seasonality (Bio15) had similar response curve patterns (Figures 2a and 2b). However, precipitation of the warmest quarter (Bio18) revealed contrasting patterns; in WC6021, the probability of B. tabaci occurrence decreased with increasing precipitation, whereas in WC7000 and WC8120, the probability of occurrence increased with increasing precipitation of the warmest quarter.",
+      "textSha256": "4760dc4f62ab3d3eb739a7cc7e2a8acffd30fea21551e7490a45708115fa3fd6",
+      "section": "Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:48e00f6df36bbd02fe181da7ce84f90f46e012485eb7dc52e3f7ef5303d16607",
+      "text": "Apart from the choice of occurrence records, climate data used to develop SDMs can influence model performance and spatial predictions (Abdulwahab et al. 2022; Bobrowski et al. 2021; Datta et al. 2020; Maria and Udo 2017). This is mainly due to the diversity of climate data sources used in SDMs, which differ in their spatial and temporal resolutions (Fick and Hijmans 2017; Karger et al. 2017). The influence of differences among climate data sources on SDM predictions has been examined (Bobrowski et al. 2021; Maria and Udo 2017), whereas the influence of temporal coverage has received limited attention. Many studies rely on the default long‐term averages provided by global datasets such as WorldClim's averages for 1970–2000 climatology (e.g., Ørsted and Ørsted 2019; Shi et al. 2023; Zhao, Shao, et al. 2024; Zhao, Li, et al. 2024). However, choosing alternative temporal windows may yield different model outputs as relationships among climatic predictors shift with time. Therefore, assessing species distributions using multiple climate data sources and temporal windows is important for capturing uncertainty in SDM predictions.",
+      "textSha256": "48e00f6df36bbd02fe181da7ce84f90f46e012485eb7dc52e3f7ef5303d16607",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:4c1e332ad3ad3de0abfb7b1af5f0300266e19ebbf7637e355cb5ad73d76c5bc2",
+      "text": "The central objective of this study was to assess how the temporal window used to derive bioclimatic (Bio) variables influences SDM outcomes. Accordingly, WorldClim data were aggregated into three temporal periods: (i) long‐term historical (1960–2021, WC6021), encompassing all available data as of October 2024; (ii) medium‐term historical (1970–2000, WC7000), corresponding to the default WorldClim's baseline commonly used in SDMs (e.g., Gao et al. 2023; Peng et al. 2024; Wang et al. 2023; Zhao, Shao, et al. 2024; Zhao, Li, et al. 2024); and (iii) near‐current historical (1981–2020, WC8120), selected to align with the temporal coverage of the DCCMS dataset (DCCMS8120), which was constrained by data availability. Using the ‘biovars’ R package, 19 bioclimatic variables were derived for each dataset (Fick and Hijmans 2017). To ensure spatial consistency across predictors, all variables were resampled to 1 km spatial resolution using bilinear interpolation (Chauvier et al. 2022). In addition to climate variables, elevation data from WorldClim, Normalized Difference Vegetation Index (NDVI) (Li et al. 2023), and cassava harvested area (CHA) (Szyniszewska 2020) were also compiled as supple",
+      "textSha256": "4c1e332ad3ad3de0abfb7b1af5f0300266e19ebbf7637e355cb5ad73d76c5bc2",
+      "section": "Environmental Predictor Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:4ee991374e7c7054ce5139f38eacbda977ea536e599b5b2b8ead9827053f7654",
+      "text": "Our analysis further identified the lakeshore and southeastern part of Malawi as predicted suitability hotspots of B. tabaci species complex. These areas were projected to be in the high‐suitability category under both the current and future climate scenarios (Figures 3, 4, 5, 6, 7), although their extent varied depending on the climate dataset. High‐suitability areas in the southeastern region were projected to expand under all future climate scenarios across all climate datasets. Along the lakeshore, high‐suitability areas were also projected to expand under most scenarios, although in a few cases there was little or no noticeable change. Differences in the extent of projected areas of suitability among the climate datasets were apparent particularly under future climate scenarios. Although suitable areas for B. tabaci increased in all future climate scenarios (Table 5), WC6021 and WC7000 projected small but noticeable increases in high‐suitability areas, whereas the WC8120 showed little change in high‐suitability areas (Figures 3 and 5, 6, 7). Of the eight projected future climate scenarios based on WC8120, only four showed slight increases in high‐suitability areas, whereas the",
+      "textSha256": "4ee991374e7c7054ce5139f38eacbda977ea536e599b5b2b8ead9827053f7654",
+      "section": "Spatial Distribution of Bemisia tabaci Habitat Suitability Based on Different Climate Datasets",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:5d9345850ff28a8544f78a51070cdc00fc1bd51801ba4d2f0e1c4640652baf3e",
+      "text": "The relative importance of predictor variables for explaining the habitat suitability of B. tabaci varied with both the timeframe and the source of bioclimatic data (Table 3). Among datasets representing different timeframes, models calibrated with long‐term historical data (WC6021) identified annual precipitation, CHA, and NDVI as the three most important predictors. In models trained on medium‐term historical data (WC7000), annual precipitation, temperature seasonality, and NDVI showed the highest contribution to the models. In contrast, models based on near‐current historical WorldClim data (WC8120) placed greater emphasis on vegetation and host availability, ranking NDVI, CHA, and temperature seasonality as the most important predictors. Interestingly, a different pattern emerged with the near‐current DCCMS dataset, where NDVI, precipitation of the warmest quarter, and isothermality were identified as the most influential variables.",
+      "textSha256": "5d9345850ff28a8544f78a51070cdc00fc1bd51801ba4d2f0e1c4640652baf3e",
+      "section": "Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:6816e1c922ebffc29591f9a4b58f47416383cee00dcf5f9123356711f6d34f75",
+      "text": "larly for large‐scale and regional extrapolations (e.g., Gao et al. 2025; Hartl et al. 2024; Wang et al. 2025).",
+      "textSha256": "6816e1c922ebffc29591f9a4b58f47416383cee00dcf5f9123356711f6d34f75",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:6ca7f72e601ae1ee3abc49972844f74614cb0d0438bc7f41e007fa734ff487ae",
+      "text": "Overall, our findings demonstrate that both the source and temporal aggregation of climate data can substantially influence model transferability under climate change scenarios. Because the fundamental niche of most species, including B. tabaci, remains largely unknown (Qiao et al. 2019), and future species distributions cannot be empirically validated, we do not advocate for a single “best” dataset or temporal framework. Instead, we highlight the importance of careful dataset selection, explicit reporting of temporal aggregation choices, and cautious interpretation of projections when applying ENMs for invasion risk assessment and climate change forecasting.",
+      "textSha256": "6ca7f72e601ae1ee3abc49972844f74614cb0d0438bc7f41e007fa734ff487ae",
+      "section": "Spatial Distribution and Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:6eb3e86caf6a0ee6a6e3db47faa1817a30d8996bb1be32f2eaab97e7724a37e0",
+      "text": "Temperature‐related variables showed narrower variations across datasets, though DCCMS again predicted broader suitability ranges. For the maximum temperature of the warmest month (Bio5), WC6021 identified peak suitability between 26.98°C and 28.75°C, WC7000 between 26.23°C and 28.17°C, WC8120 between 28.19°C and 29.31°C, while DCCMS8120 predicted a broader and lower range of 21.80°C to 27.20°C (Table 4). Suitability ranges for isothermality (Bio3) and temperature seasonality (Bio4) remained relatively similar across datasets, although DCCMS data generally indicated slightly higher optimal values.",
+      "textSha256": "6eb3e86caf6a0ee6a6e3db47faa1817a30d8996bb1be32f2eaab97e7724a37e0",
+      "section": "Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:76894e70596f0c1328feb231a51ca33a7009303a459d79f6ab39d01797602e80",
+      "text": "To evaluate the effect of temporal aggregation (H3 and H4), analyses focused on the WC6021, WC7000, and WC8120 datasets, which originate from the same data source but differ in temporal coverage. Differences in predicted suitability values among those datasets were evaluated using Friedman tests, followed by a Nemenyi post hoc test under both current and future climate scenarios.",
+      "textSha256": "76894e70596f0c1328feb231a51ca33a7009303a459d79f6ab39d01797602e80",
+      "section": "Influence of Climate Data Sources and Timeframes on Habitat Suitability of the Bemisia tabaci Species Complex",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:784524ec02ec5fbb3dbfa960550d8ef1e644e2b5c3a216ed880c85cda6e63b8e",
+      "text": "Understanding the spatial distribution of arthropod agricultural pests has gained increasing interest in recent decades (Abdel‐Rahman et al. 2023; Gao et al. 2025; Sikazwe et al. 2024; Wang et al. 2025). This interest has been driven by the growing recognition that spatial information on pest occurrence can help anticipate risk of outbreaks, and guide surveillance efforts, consequently informing targeted management strategies (Rano et al. 2022). Information on spatial distribution of pests is particularly important for smallholder cropping systems where arthropod pests cause substantial yield losses across a wide range of crops (Overton et al. 2021; Shiberu and Getu 2017; Twesigye et al. 2018). Moreover, mapping and analyzing pest distributions facilitates identification of the environmental and climatic factors that shape their occurrence and spread (Ramos et al. 2018; Yang et al. 2023), thereby supporting the development of early warning systems and region‐specific management interventions.",
+      "textSha256": "784524ec02ec5fbb3dbfa960550d8ef1e644e2b5c3a216ed880c85cda6e63b8e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:7dde16a77acb717d2ae57f5ce9f74177b034687f9a0b4843aa87d3734e0be956",
+      "text": "The shape of response curves differed between climate data sources but remained largely similar across temporal aggregation periods, consistent with previous findings that climate dataset selection can influence response curves (Maria and Udo 2017; Morales‐Barbero and Vega‐Álvarez 2019). Differences in response curve shapes generally highlight variations in estimated environmental tolerance limits across data sources. This can potentially lead to differences in predictions of spatial suitability patterns. Nonetheless, differences in magnitude, rather than overall response patterns, may still result in broadly comparable model predictions (Morales‐Barbero and Vega‐Álvarez 2019).",
+      "textSha256": "7dde16a77acb717d2ae57f5ce9f74177b034687f9a0b4843aa87d3734e0be956",
+      "section": "Influence of Dataset Source and Timeframe on Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:8264c5acd8c2659ec6b2069f5fe32db244c390f35509a3d8c8825b5b9aaf7804",
+      "text": "Future climate projections were obtained from the WorldClim database at a spatial resolution of 30 arc‐second (approximately 1 km2) for the years 2050 and 2070, representing average climatic conditions over the periods 2041–2060 and 2061–2080, respectively. Four representative shared socio‐economic pathways (SSP) were selected, i.e., SSP126, SSP245, SSP370, and SSP585, encompassing a range of radiative forcing levels and contrasting challenges for mitigation and adaptation (Xu et al. 2024). Specifically, SSP126 represents a low‐forcing pathway, while SSP245, SSP370, and SSP585 correspond to medium, medium‐high, and high forcing scenarios, respectively (Xu et al. 2024). Climate projections were derived from global circulation model intercomparison project phase 6 (CMIP6). To account for inter‐model variability and reduce uncertainty associated with reliance on a single climate model, ensemble‐mean projections were generated by averaging outputs from three global climate models (GCMs): INM‐CM5‐0 (Volodin et al. 2019), MIROC6 (Shiogama et al. 2019), and MRI‐ESM2‐0 (Yukimoto et al. 2019).",
+      "textSha256": "8264c5acd8c2659ec6b2069f5fe32db244c390f35509a3d8c8825b5b9aaf7804",
+      "section": "Environmental Predictor Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:829d6b1dfa073180a567c15070a097d2d1024c508eece71cd87589eec1e10627",
+      "text": "Here, we advance previous efforts by restricting B. tabaci occurrence records to those collected exclusively from cassava fields, thereby explicitly accounting for host‐specific associations. In addition, we assess how different bioclimatic data sources and temporal windows influence predictions of B. tabaci potential distribution in cassava‐based systems. Specifically, we aimed to: (i) assess the current and future habitat suitability for B. tabaci in Malawi, (ii) evaluate how variations in bioclimatic data sources and temporal windows influence predicted habitat suitability under current climate conditions, and (iii) examine how differences in bioclimatic data sources and temporal windows influence projections of habitat suitability under future climate scenarios. We hypothesized that predicted suitability values at occurrence locations would remain consistent across bioclimatic data sources and timeframes under both current and future climate conditions.",
+      "textSha256": "829d6b1dfa073180a567c15070a097d2d1024c508eece71cd87589eec1e10627",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:85ca1908ab1cfc179ea3a7b328e506d44cd426dfc3f4d4107b8ecb855d2d264c",
+      "text": "Environmental predictors were screened to reduce multicollinearity, as high collinearity among predictors can affect model performance and obscure the contribution of individual variables (Dormann et al. 2013). We adopted a two‐step variable selection approach combining correlation‐based cluster analysis and variance inflation factor (VIF) analysis, following Mudereri et al. (2021). In the first step, cluster analysis was applied to bioclimatic variables only, using the ‘virtualspecies’ R package (Leroy et al. 2016) with a Pearson correlation threshold of 0.75 to define clusters. Because bioclimatic variables are derived from the same climate data, they are often highly correlated. Clustering these variables and selecting representative predictors from each cluster helps retain ecologically meaningful climatic gradients while minimizing redundancy. After selecting representative bioclimatic variables, additional environmental factors such as elevation, NDVI, and CHA were incorporated, and the full predictor set was subjected to VIF analysis.",
+      "textSha256": "85ca1908ab1cfc179ea3a7b328e506d44cd426dfc3f4d4107b8ecb855d2d264c",
+      "section": "Processing and Selection of Environmental Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:89838f93099fce9b4f240dec3de546aa474628749f2451a00f45c6e964409383",
+      "text": "Spatial projections of habitat suitability for B. tabaci under current climate conditions were similar across climate datasets, with only minor differences observed. A visual inspection of the predicted suitability patterns showed that all datasets correctly reproduced the known current distribution of B. tabaci in Malawi. This similarity may partly be explained by the use of the same occurrence points for model training. By learning from the same occurrence records, models based on different climate datasets may have captured similar spatial structures of habitat suitability, despite differences in climate values associated with occurrence points across datasets. These results suggest that under current climate conditions, comparable spatial suitability patterns can be obtained regardless of the timeframe or source of climate data.",
+      "textSha256": "89838f93099fce9b4f240dec3de546aa474628749f2451a00f45c6e964409383",
+      "section": "Spatial Distribution and Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:91d7c39394e74d08bc65cbd4ee5ce6155bd94f998e83714e6ffe9c506a88d94b",
+      "text": " al. 2004; Samura et al. 2017) and cassava brown streak disease (Hillocks et al. 2001).",
+      "textSha256": "91d7c39394e74d08bc65cbd4ee5ce6155bd94f998e83714e6ffe9c506a88d94b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:9348c71cb95e2d989beec789daca51bf0d7a1f1c823f0f53e1dee706cf0b93fe",
+      "text": "The generally favorable climate supports agriculture across the country, where smallholder farmers dominate the sector. While maize is the primary crop grown nationwide, other crops including cassava, tobacco, sweet potato, beans, and various legumes and fruits are also widely cultivated, with notable regional variations in crop composition and cultivation intensity. This crop diversity provides abundant and continuous host availability for B. tabaci , a highly polyphagous species, capable of exploiting multiple crops across different agroecological zones in Malawi.",
+      "textSha256": "9348c71cb95e2d989beec789daca51bf0d7a1f1c823f0f53e1dee706cf0b93fe",
+      "section": "Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:95768bd08ee9f3c5c521a6605dede8cef3ac8a67fd7dce27d597c1ff3aa763bc",
+      "text": "The initial correlation analysis was restricted to bioclimatic variables to identify highly correlated climate predictors. The non‐climatic variables were subsequently included with the selected bioclimatic variables and assessed together using the “vifcor” function in the “usdm” R package. This function identified highly correlated predictor pairs using a correlation threshold of 0.75 and then used VIF to guide variable selection. Therefore, a separate correlation analysis for non‐climatic variables was not necessary. Variables with scores exceeding 10 were excluded as they indicate high multicollinearity (Dormann et al. 2013). To ensure comparability across models and attribute differences in predictions to climate datasets rather than the variable selection, priority was given to predictors consistently selected across datasets. Applying this standardized procedure resulted in a common set of eight environmental predictors: Isothermality, Temperature seasonality, Maximum temperature of the warmest month, Annual precipitation, Precipitation seasonality, Precipitation of the warmest quarter, Cassava harvested area and Normalized Difference Vegetation index (Table 1), which were us",
+      "textSha256": "95768bd08ee9f3c5c521a6605dede8cef3ac8a67fd7dce27d597c1ff3aa763bc",
+      "section": "Processing and Selection of Environmental Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:97b6734ca6e248ebf7ff05a61864a2488778d8bbb51b630f3048362250de79c0",
+      "text": "Following model calibration, variable importance was quantified to assess the relative contribution of each predictor to model predictions (Murray and Conner 2009). Variable importance scores were derived using the “getVarimp” function in the “sdm” R package (Naimi and Araújo 2016). For each climate dataset, importance values were averaged across the six algorithms and their 15 replicates, resulting in one importance value per predictor. To further examine the influence of individual predictors on model outputs, response curves were generated for each variable (Elith et al. 2005). These curves depict the predicted probability of occurrence across the range of a given predictor variable, while holding all other variables at their mean values (Araujo and Naimi 2020). The resulting curves represented mean responses across six algorithms and their 15 replicates within each climate dataset, yielding one curve per predictor. In addition, the relationship between B. tabaci and each climate variable was examined by identifying the range of values associated with the highest predicted occurrence. This was achieved using the ‘niche’ function within the ‘sdm’ package, allowing characterizatio",
+      "textSha256": "97b6734ca6e248ebf7ff05a61864a2488778d8bbb51b630f3048362250de79c0",
+      "section": "Variable Importance",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:987ec754565e1bf39de97c990dcc4ebb5957c8b2365f35f05b7826d2d1383ed6",
+      "text": "While our study provides an understanding of the increasing threat posed by B. tabaci and the increased susceptibility of cassava to climate change conditions, projections should be interpreted cautiously, considering other variables not accounted for in the climate‐based modeling approach. The presence of the whitefly on a particular field can also be affected by variables that are not related to climate, such as the distribution of cassava in the fields, type of cultivars and their growth stages, and the existence of predators (Macfadyen et al. 2018). For instance, in Malawi, early whitefly infestations are highly correlated with proximity to mature cassava crops and natural vegetation that act as pest reservoirs (Tembo et al. 2024). These other variables were not considered in projections, and hence the projections do not reflect the ecological processes and farming practices affecting whiteflies. However, the findings can be used to develop climate‐based pest management strategies including early warning and monitoring systems.",
+      "textSha256": "987ec754565e1bf39de97c990dcc4ebb5957c8b2365f35f05b7826d2d1383ed6",
+      "section": "Study Limitations and Future Research",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:98b1e0dd17f449da15e7446e6941ba6c35a286d584f865bc74e5d28501ff4210",
+      "text": "Final ensemble predictions were produced using a weighted mean approach based on True Skill Statistic (TSS) scores, with the scores squared (power = 2) to assign greater weights to models with higher predictive performance. The threshold for calculating TSS was selected by maximizing the sum of sensitivity and specificity. Ensemble models were constructed independently for each of the four datasets, and subsequently projected onto future climate scenarios to evaluate the response of B. tabaci to climate change. Projections were generated for 2050 and 2070 under four SSP scenarios (SSP126, SSP245, SSP370, and SSP585), using the same environmental predictors and spatial resolution as those used during model training.",
+      "textSha256": "98b1e0dd17f449da15e7446e6941ba6c35a286d584f865bc74e5d28501ff4210",
+      "section": "Calibration of Ecological Niche Models",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:9dfeda0a24600fb065961f58242c25b87814cea7b61812c6443b2b5b7a769eaf",
+      "text": "Occurrence records for the cassava whitefly ( B. tabaci ) were obtained from literature (Ally 2019; Changadeya et al. 2016; Macfadyen et al. 2021; Mbewe et al. 2015) and complemented by field survey data from the PlantVillage‐Malawi (https://ckan.madiphs.org/). Additional records were obtained from Malawi's Department of Agricultural Research Services (DARS). Only occurrence records explicitly associated with cassava were included in the study; records lacking host crop information were excluded. Literature‐based data consisted of both digitized maps indicating whitefly presence and, where available, precise geographic coordinates. The PlantVillage data comprised recent field observations collected in 2024 and 2025. In total, 304 occurrence records were assembled, including 154 from literature and 150 from PlantVillage surveys.",
+      "textSha256": "9dfeda0a24600fb065961f58242c25b87814cea7b61812c6443b2b5b7a769eaf",
+      "section": "Occurrence Data of Cassava Whitefly Bemisia tabaci Species Complex",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:9fb25d1d040b3bceabb2bf6579cb11869fc2325b0bdb6e3b56f3de27319c1f05",
+      "text": "sence‐only metric that assesses whether observed species occurrences are more frequent in areas with higher predicted habitat suitability. Boyce index values range from −1 to +1, with positive values indicating good model performance. The Boyce Index was computed using the ecospat.boyce function from the ‘ecospat’ R package (Di Cola et al. 2017). In addition, we calculated the proportion of independent presence points correctly predicted by the model. To do this, ensemble habitat suitability maps were classified into four categories: unsuitable, low, moderate, and high suitability using the Jenks natural breaks method, which minimizes within‐class variance while maximizing between‐class differences (He et al. 2023). Presence points falling within low, moderate, and high suitability areas were considered correctly predicted.",
+      "textSha256": "9fb25d1d040b3bceabb2bf6579cb11869fc2325b0bdb6e3b56f3de27319c1f05",
+      "section": "Model Evaluation",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:a1a6c661eb99144cb6208686193d46528120a4305ae530064d32e0b09b24b27f",
+      "text": "This section compares DCCMS8120 and WC8120 datasets, which represent the same temporal period but originate from different data sources. The results showed that dataset source did not have an influence on the predicted habitat suitability pattern for B. tabaci . The two datasets produced similar patterns of habitat suitability under current and future climate scenarios, as demonstrated by high niche overlap values (Schoener's D > 0.85) (Table 6). Under current climate conditions, the total predicted suitable area for B. tabaci in Malawi was comparable, where 63.1% and 62.3% of the total country area were predicted to be suitable by DCCMS8120 and WC8120 respectively.",
+      "textSha256": "a1a6c661eb99144cb6208686193d46528120a4305ae530064d32e0b09b24b27f",
+      "section": "Influence of Climate Data Source on Suitability Predictions and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:a1cba20be8005c23ca7efdb6f067cc24c19b92f82cffc9f1be2a475621e0e084",
+      "text": "To ensure consistency and comparability across algorithms and datasets, default parameter settings in the sdm package were used (Naimi and Araújo 2016). Individual models were calibrated using a subsampling approach in which 75% of the occurrence data were used for training and 25% for internal model testing, with 15 replicates. Model calibration relied exclusively on literature‐derived occurrence records, whereas PlantVillage records were withheld for independent external validation, providing a more rigorous test of model generalizability (Vaughan and Ormerod 2005). The PlantVillage occurrence records were reserved for independent validation because they were recently collected and therefore provided a more up‐to‐date account of the species distribution. Models were fitted using 1000 background points (pseudo‐absences) generated through sampling weighted by environmental distance.",
+      "textSha256": "a1cba20be8005c23ca7efdb6f067cc24c19b92f82cffc9f1be2a475621e0e084",
+      "section": "Calibration of Ecological Niche Models",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:a6a9600868355c0a8caee702e245117cf45f215a23f9426e129deccfcdb50d0e",
+      "text": "An ensemble modeling approach (Araújo and New 2007) was implemented using the ‘sdm’ package in R (Naimi and Araújo 2016) to predict habitat suitability for B. tabaci across the study area, with models developed separately for each climate dataset. To identify suitable algorithms, preliminary evaluations were conducted using multiple modeling algorithms available in the “sdm” package. Six algorithms consistently exhibited relatively higher predictive performance across datasets and were therefore selected for ensemble model development, and these were boosted regression trees (BRT), generalized additive models (GAM), maximum entropy (Maxent), multivariate adaptive regression splines (MARS), random forests (RF), and support vector machines (SVM). BRT combines multiple decision trees through a stagewise boosting procedure in which successive trees improve the overall model by reducing prediction errors (Elith et al. 2008). GAMs use smoothing functions within an additive framework to capture potentially non‐linear and non‐monotonic relationships between predictors and species occurrence (Guisan et al. 2002). Maxent predicts species distribution by estimating a probability distribution ",
+      "textSha256": "a6a9600868355c0a8caee702e245117cf45f215a23f9426e129deccfcdb50d0e",
+      "section": "Calibration of Ecological Niche Models",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:aadbf916e6e16b76d0a4009ebb58449997c6d78a0f6a05f164492077587a3039",
+      "text": "In addition, the observed differences in predictions under future climate scenarios may stem from varying levels of uncertainty and errors in the input climate data. In SDMs, climate variables are treated as imperfect or noisy estimates of true environmental conditions (Stoklosa et al. 2015). Thus, climate datasets derived from different temporal aggregations may contain distinct and non‐comparable biases. Previous research has demonstrated that SDMs can generate substantially different predictions depending on the magnitude of such errors (Stoklosa et al. 2015). Averaging datasets over different time periods may further compound these uncertainties by smoothing or amplifying underlying climatic variability.",
+      "textSha256": "aadbf916e6e16b76d0a4009ebb58449997c6d78a0f6a05f164492077587a3039",
+      "section": "Spatial Distribution and Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:aca6457dd718e1016d585429c9964c9cd779add4fffca5cf288c1dcf83074864",
+      "text": "The study advances the understanding of how the source and temporal aggregation of bioclimatic data influence SDM outcomes. Our results demonstrate that both dataset choice and timeframe substantially affect the ranking of environmental variables, shape of response curves, and projected species range, highlighting the need for careful selection of data sources in species distribution and habitat suitability analysis. Although the temporal aggregation for bioclimatic variables is often overlooked in SDM studies, our findings show that it plays a critical role, particularly when model transferability is a goal. Using bioclimatic data without accounting for these factors may reduce model reliability and interpretability. We therefore recommend that future SDM studies explicitly evaluate both data source and timeframe, especially when projecting species distributions under climate change scenarios. Further research addressing uncertainties associated with different data sources and aggregation periods will be essential for developing more robust, transferable models, and improving the accuracy and generalizability of ecological predictions.",
+      "textSha256": "aca6457dd718e1016d585429c9964c9cd779add4fffca5cf288c1dcf83074864",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:af3963f2591d31969c24f7935fd8b304820a33323bfaac0296c59eab4ccf866b",
+      "text": " other four showed slight decreases (Table 5). The future spatial pattern of B. tabaci habitat suitability projected by DCCMS was noticeably different from those based on WorldClim datasets (Figures 4, 5, 6, 7). DCCMS projected broader and more widespread areas of high suitability across the country (Figure 4), covering approximately 34%–45% of the total land area (Table 5).",
+      "textSha256": "af3963f2591d31969c24f7935fd8b304820a33323bfaac0296c59eab4ccf866b",
+      "section": "Spatial Distribution of Bemisia tabaci Habitat Suitability Based on Different Climate Datasets",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:afa36139fbf198a963f46bb9294b241760886e3a202ea994e88c4445e74997ea",
+      "text": "The environmental variables were acquired from the WorldClim database (www.worldclim.org) (Fick and Hijmans 2017) and the Malawi Department of Climate Change and Meteorological Services (DCCMS) (https://www.metmalawi.gov.mw). From both sources, monthly minimum and maximum temperatures, and monthly precipitation data were downloaded. WorldClim data, covering the years 1960–2021, were obtained at a resolution of 2.5 min (~21 km2 at the equator), whereas DCCMS data were available at a relatively finer spatial resolution of 4 km, and covered the period 1981–2020.",
+      "textSha256": "afa36139fbf198a963f46bb9294b241760886e3a202ea994e88c4445e74997ea",
+      "section": "Environmental Predictor Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:b1a47a9534d8c3e1fb950a92ec26faf13a38ad5e182821c932d5bdd3c8607154",
+      "text": "A comparison of predicted suitability values at species presence locations showed no significant differences between the two climate datasets under current climate conditions (p > 0.05). However, significant differences were observed across all future climate scenarios (p < 0.001), with DCCMS8120 consistently predicting higher suitability values at presence points than WC8120 (Table 6). Consequently, the null hypothesis that suitability values at presence locations do not differ significantly between DCCMS8120 and WC8120 under future climate scenarios is rejected. These findings highlight differences in temporal transferability between the two datasets where broad geographic patterns remain consistent under current climate scenarios, but suitability estimates increasingly differ as projections extend further from baseline climate conditions.",
+      "textSha256": "b1a47a9534d8c3e1fb950a92ec26faf13a38ad5e182821c932d5bdd3c8607154",
+      "section": "Influence of Climate Data Source on Suitability Predictions and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:b1cb58b273d2a70f54447ab517aa74155ef0c9acf4dbc02f642a9615841c514a",
+      "text": "The study identified the lakeshore and southeastern regions as potential hotspots of B. tabaci habitat suitability. These hotspots overlap with some of the main cassava‐growing regions in the country. Importantly, previous surveys reported relatively high B. tabaci abundance in some lakeshore areas of the northern and southern regions of the country (Musopole et al. 2024). The agreement between these observations and our model predictions highlights these regions as priorities for surveillance, although high predicted habitat suitability should not be interpreted directly as high whitefly abundance or outbreak risk. The persistence of high‐suitability areas under future climate scenarios further suggests that these regions may remain important for planning future monitoring and surveillance efforts. Nevertheless, surveillance should not be limited to the identified hotspots, as large areas across the country were also projected to be suitable for B. tabaci .",
+      "textSha256": "b1cb58b273d2a70f54447ab517aa74155ef0c9acf4dbc02f642a9615841c514a",
+      "section": "Implications for Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:b402ed2d2e75390be1687cc4798d21444f9674a4f551d44a58a0bb625be7a633",
+      "text": "The study predicted the habitat suitability of B. tabaci in Malawi, which is located in southern Africa between latitudes 9° and 18° and longitudes 32° and 36° (Figure 1). Malawi shares borders with Tanzania to the north, Zambia to the west, and Mozambique to the south. The country experiences a subtropical climate with two main seasons: a dry season from May to October and a wet season from November to April, during which it receives over 90% of its annual precipitation. Rainfall patterns vary across the country; rains typically begin earlier in the southern region than in the central and northern regions.",
+      "textSha256": "b402ed2d2e75390be1687cc4798d21444f9674a4f551d44a58a0bb625be7a633",
+      "section": "Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:b41af10a30c56b73834c613e891a8406169739e8d45394680b25cc7a12c46866",
+      "text": "Despite the spatial consistency, differences were observed in the extent of land areas assigned to each suitability category (Table 5). Low suitability areas were largest for the WC8120, followed by the WC7000 and WC6021 datasets for both 2050 and 2070 projections. In contrast, the WC6021 dataset predicted larger areas under high suitability, while the WC7000 tended to predict more area to moderate suitability. Across all future scenarios, models trained on WorldClim data predicted that low suitability areas would dominate the landscape (33.6%–59%), while moderate suitability covered between 14.2% and 32.5%, whereas high suitability accounted for 1.9% and 9.3% of the total area (Table 5). Additionally, all WorldClim datasets predicted an expansion of suitable areas for B. tabaci under future climate scenarios characterized by increases in moderate and high suitability categories (Figures 5, 6, 7). The WC6021 dataset predicted the smallest niche expansion, with future suitability covering about 69.2%–79.9% of the total land area. Projections from WC7000 and WC8120 datasets were similar, estimating future suitable areas between 74.7%–83.2% and 74%–80.8%, respectively.",
+      "textSha256": "b41af10a30c56b73834c613e891a8406169739e8d45394680b25cc7a12c46866",
+      "section": "Influence of Timeframe for Data Aggregation on Predicted Bemisia tabaci Habitat Suitability and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:b652512997c8473e824db0dae237bc135993bacae6733c8d72128f955fac5afa",
+      "text": "Ensemble models calibrated using different datasets had high predictive accuracy, with AUC values ranging narrowly between 0.93 and 0.94 across all datasets. TSS values were also relatively high where values ranged from 0.74 to 0.78 across all datasets (Table 2). In addition, external validation using the Boyce Index revealed better performance for the ensemble models based on WorldClim datasets where values ranged from 0.73 to 0.80. In contrast, the ensemble model based on DCCMS had a relatively lower Boyce Index value of 0.66. Independent evaluation using external occurrence records further confirmed the robustness of all ensemble models. Across all datasets, ensemble predictions correctly captured between 77% and 85% of presence records, indicating good and reliable predictive performance on unseen data.",
+      "textSha256": "b652512997c8473e824db0dae237bc135993bacae6733c8d72128f955fac5afa",
+      "section": "Model Performance",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:bf3daeef5a6cf3b5987a90796f88e909942dea532c34e7bab707f9a691fb8a1d",
+      "text": "n of optimal climatic conditions for the species across the selected predictors.",
+      "textSha256": "bf3daeef5a6cf3b5987a90796f88e909942dea532c34e7bab707f9a691fb8a1d",
+      "section": "Variable Importance",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:c766162d276044eac69acaff97b5567b03cf17b783999fbfcd5b5751fd2541dc",
+      "text": "Compared to all three WorldClim datasets, the DCCMS dataset generated distinct response curve patterns for several variables. For example, WorldClim datasets showed that the probability of B. tabaci occurrence fluctuated with increasing temperature seasonality (Bio4), whereas DCCMS indicated a steady decline in probability of occurrence as temperature seasonality increased (Figure 2a). Similar divergences between DCCMS and WorldClim datasets were observed for precipitation seasonality (Bio15) and precipitation of the warmest quarter (Bio18) (Figure 2b). However, the shapes of response curves for isothermality (Bio3) and annual precipitation (Bio12) were more consistent across both data sources.",
+      "textSha256": "c766162d276044eac69acaff97b5567b03cf17b783999fbfcd5b5751fd2541dc",
+      "section": "Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:cc97562b57eb1882ed8abe6f0524f308fb9fcc9ed54c66080af14c24d493a4c7",
+      "text": "mentary environmental predictors. CHA represents the area of land harvested under cassava cultivation expressed in hectares per approximately 1 km2 grid cell.",
+      "textSha256": "cc97562b57eb1882ed8abe6f0524f308fb9fcc9ed54c66080af14c24d493a4c7",
+      "section": "Environmental Predictor Variables",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:cf3fe2e57c3be35defd473c42d0fc06922aaf788bae1e056b2cb3d4a520bf388",
+      "text": "Bemisia tabaci is a highly polyphagous and destructive insect pest that attacks more than 600 plant species worldwide. It is recognized as a species complex comprising at least 11 genetic groups and 39 morphologically indistinguishable species (Alemandri et al. 2012, 2015; Boykin and De Barro 2014; Firdaus et al. 2013; Hu et al. 2011). The life cycle of B. tabaci includes three main stages: the egg, nymph, and adult stages, with the nymphal stage further divided into four instars (Aregbesola et al. 2020). The greater mobility of adults relative to other development stages makes them particularly important in the dispersal of B. tabaci . In cassava, the pest causes damage through direct feeding on foliage and by transmitting major viral diseases, such as cassava mosaic and cassava brown streak diseases (Chikoti and Tembo 2022; Orek 2024; Polston et al. 2014). These two viral diseases cause substantial economic yield losses in Africa, with combined annual losses exceeding USD 1 billion (Chikoti and Tembo 2022). Although yield impacts vary by cultivar and region across Africa, losses ranging from approximately 30% to over 65% have been reported for both cassava mosaic disease (Owor et",
+      "textSha256": "cf3fe2e57c3be35defd473c42d0fc06922aaf788bae1e056b2cb3d4a520bf388",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:d0733548c0712bc6b320f61550b6512e841c9cce4227190fc57b32df621fa8e3",
+      "text": "Model performance was evaluated using both internal and external evaluation procedures. Internal evaluation was conducted using the calibration data to assess the predictive accuracy of individual algorithms and ensemble models based on the Area Under the Curve (AUC) of the Receiver Operating Characteristic (ROC) and the True Skill Statistic (TSS). AUC measures the ability of the model to discriminate between presences and absences across different classification thresholds (Jiménez‐Valverde 2012), with values ranging from 0 to 1. Values greater than 0.7 indicate good to very good model performance. TSS measures the ability of a model to correctly predict presences and absences while accounting for both sensitivity and specificity, with values ranging from −1 to 1 (Allouche et al. 2006). Values above 0.4 are considered indicative of acceptable model performance (Sintayehu et al. 2021). External model evaluation relied on independent occurrence data from the PlantVillage dataset, which included presence‐only records. As metrics like TSS require both presence and absence data, external model performance was assessed using the Boyce Index (Hirzel et al. 2006). The Boyce Index is a pre",
+      "textSha256": "d0733548c0712bc6b320f61550b6512e841c9cce4227190fc57b32df621fa8e3",
+      "section": "Model Evaluation",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:e07c78f617dec64733ec67299ad5c7f1cd428c35ef19426cc93a723596a1109e",
+      "text": "The climate datasets used in this study present a further limitation. Climate data were resampled or regridded to the same spatial resolution of 1 km to facilitate spatial analysis. Resampling may change the representation of local climate variability, especially in complex landscapes or regions with strong climatic gradients. For example, resampling precipitation data may affect their statistical characteristics as resampling is known to smooth out extreme values and cause drier regions to appear relatively wetter (Rajulapati et al. 2021). Differences in the spatial resolution of the initial datasets, the number and distribution of weather stations used to derive climate variables, and interpolation techniques used might also affect the resulting climate surface. Thus, these factors may contribute to the differences in estimated relationships between B. tabaci presence and climate variables. However, using the same spatial resolution made it possible to compare the climate datasets in the same framework. Although resampling‐related uncertainty could not be completely excluded, the observed differences between datasets remain important for understanding how climate data sources inf",
+      "textSha256": "e07c78f617dec64733ec67299ad5c7f1cd428c35ef19426cc93a723596a1109e",
+      "section": "Study Limitations and Future Research",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:e319175a3cc9f9811846e0d552115ddd1caa1c59d2108b5babc96b7a0dc423c9",
+      "text": "It is important to note that the models developed in this study predict environmental suitability for occurrence of B. tabaci , rather than its population abundance, infestation levels, or outbreak probability. Our results indicate that areas environmentally suitable for occurrence of B. tabaci , based on records collected from cassava fields, are widespread across Malawi regardless of the climate dataset used. Although predictions derived from different datasets varied in the spatial extent of habitat suitability categories, they consistently indicated an overall expansion of areas potentially suitable for the B. tabaci species complex under future climate scenarios. These findings align with earlier studies on B. tabaci biotypes that also projected range expansion under climate change (Mudereri et al. 2021; Sikazwe et al. 2024). Such expansion may increase the areas potentially exposed to B. tabaci ‐vectored diseases, particularly because higher climatic suitability has been associated with greater disease prevalence (Kriticos et al. 2020).",
+      "textSha256": "e319175a3cc9f9811846e0d552115ddd1caa1c59d2108b5babc96b7a0dc423c9",
+      "section": "Implications for Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:efe80978e0d0cb49bc3fbd5b5190402874ae948116d87b3798fd9743b578882f",
+      "text": "Differences in future projections observed in this study partly reflect how models based on different climate datasets capture ecological processes that shape B. tabaci suitability. Variations in how these processes are represented across datasets are reflected in the differing rankings of variable importance. The use of different climate datasets does not only imply differences in magnitude of environmental values but also differences in combinations and relationships among predictor variables, thereby influencing how models extrapolate beyond calibration conditions (Qiao et al. 2019). Variations in climate values and their intercorrelations imply that each dataset characterizes “novelty” in future projections differently, leading to different suitability predictions.",
+      "textSha256": "efe80978e0d0cb49bc3fbd5b5190402874ae948116d87b3798fd9743b578882f",
+      "section": "Spatial Distribution and Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f0706dc13c621a1cf020fdf0ac3dba36c0e6878aaf1b34a961c48891757781f6",
+      "text": "Rainfall amounts and seasonality are largely influenced by the Intertropical Convergence Zone (ITCZ) (Nicholson and Dezfuli 2013), northern hemisphere midlatitude circulation, and the El Niño Southern Oscillation (ENSO) (Mmame et al. 2023). Annual rainfall varies substantially, ranging approximately from around 600 mm in the lowland areas to about 1600 mm in the highlands. At finer spatial scales, rainfall patterns vary strongly with topography, as higher‐altitude areas receive more rainfall than low‐altitude regions (McSweeney et al. 2010). Mean temperatures typically range from 18°C to 19°C during the cooler months to approximately 22°C–27°C during the warmer months (McSweeney et al. 2010). Nevertheless, above‐average temperatures frequently occur in certain regions, particularly in the southern tip of the country and along the lakeshore, which are among the warmest areas. The coolest period spans from May to August, with June and July being the coldest months.",
+      "textSha256": "f0706dc13c621a1cf020fdf0ac3dba36c0e6878aaf1b34a961c48891757781f6",
+      "section": "Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f0b36e6f7802e79ebe8f725fe8049494e0432f5f578c41c0b064519920c687c9",
+      "text": "Among the WorldClim datasets (WC6021, WC7000, WC8120), models showed broad agreement in predicted habitat suitability patterns for B. tabaci under both current and future climate conditions (Figures 3, 5, 6, 7). Niche overlap values among the three datasets were high (Schoener's D > 0.9) under both the current and future climate scenarios, with pairwise overlap ranging from 0.90 to 0.95 (Appendix S1, Table S1).",
+      "textSha256": "f0b36e6f7802e79ebe8f725fe8049494e0432f5f578c41c0b064519920c687c9",
+      "section": "Influence of Timeframe for Data Aggregation on Predicted Bemisia tabaci Habitat Suitability and Model Temporal Transferability",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f1c4b402da2b3a9f6c87c56f7d2a706000986eacf3cbf71fa19be431b5388bc2",
+      "text": "The application of SDMs to predict the habitat suitability of economically important pest species complexes, such as B. tabaci , is widespread. Past attempts to predict the potential distribution of B. tabaci (Mudereri et al. 2021; Sikazwe et al. 2024) have treated the various members of the species complex as a single entity, often combining occurrence records from multiple host plants. This approach introduces ecological variability associated with host plant suitability; however, it is defensible because species‐specific occurrence data for B. tabaci are scarce. To account for this variability, our study used B. tabaci occurrence records collected exclusively from cassava fields. Apart from uncertainties related to occurrence data, SDMs can also be affected by the choice of climate predictor datasets (Bobrowski et al. 2021; Rodríguez‐Rey and Jiménez‐Valverde 2024). Nevertheless, the extent to which these choices influence SDM predictions remains underexplored. This study sought to address this knowledge gap by evaluating how SDM predictions vary by climate data source and temporal aggregation. This is particularly relevant because most SDM studies focus on predicting species' re",
+      "textSha256": "f1c4b402da2b3a9f6c87c56f7d2a706000986eacf3cbf71fa19be431b5388bc2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f1e5540efb991e5915b51900a633f2cc4e79145dfc9089720877d99c1a722b29",
+      "text": "Climate conditions such as rainfall and temperature play an important role in the development, reproduction, and survival of different genetic groups within B. tabaci species complex (Aregbesola et al. 2020; Bonato et al. 2007; Guo et al. 2013). These conditions vary spatially; as such, the suitability of geographic environments for B. tabaci also differs across landscapes. Understanding environmental and climatic conditions that shape its distribution is therefore important for identifying areas where the pest can thrive and proliferate and for informing effective management and the development of early warning systems.",
+      "textSha256": "f1e5540efb991e5915b51900a633f2cc4e79145dfc9089720877d99c1a722b29",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f5a794541692b40c40cbb16bd33e400fc86cc9129a69b0ac73ea4b083c8f1e02",
+      "text": "The differences in how each climate dataset captured the relationship with the species occurrence records were also discernible from the characterization of optimal conditions and how the probability of occurrence varied across individual climate variable ranges. Despite some minor differences, the four climate datasets predicted suitability to peak with respect to maximum temperature of the warmest month (Bio5) within or near the experimentally established optimal range for B. tabaci population growth (26°C–28°C) (Aregbesola et al. 2020). This agreement with experimental observations provides biological support for the estimated temperature suitability patterns across datasets.",
+      "textSha256": "f5a794541692b40c40cbb16bd33e400fc86cc9129a69b0ac73ea4b083c8f1e02",
+      "section": "Influence of Dataset Source and Timeframe on Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:f8bd7ee84a3c5270311bdc133a3550179a055bcde6d768487de8e4ddb76fef8f",
+      "text": "Despite agreement among datasets regarding the overall expansion of areas suitable for B. tabaci , projections differed in identifying which specific locations would become most suitable. This spatial uncertainty complicates decisions on where to prioritize surveillance and control interventions. Consequently, broad‐scale and resilient management strategies such as deployment of varieties resistant to B. tabaci (Parry et al. 2020) are likely the most feasible long‐term solutions. Short‐term solutions such as the use of chemical insecticides are effective but encounter challenges related to B. tabaci resistance (Basit 2019; Horowitz et al. 2020), accessibility, and cost (Macfadyen et al. 2018). Botanical insecticides such as neem extracts are also effective in controlling cassava whitefly (Amour et al. 2023) but are relatively underexplored. Taken together, tailored integrated pest management strategies that combine resistant varieties, habitat management, and low‐cost alternatives are needed to sustainably manage cassava whitefly.",
+      "textSha256": "f8bd7ee84a3c5270311bdc133a3550179a055bcde6d768487de8e4ddb76fef8f",
+      "section": "Implications for Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:fd3fb4fa6ba35770eaaaba73dd3ef7ca4ed0996d29a8e223e3902653f326d116",
+      "text": "Besides differences in data sources and temporal aggregation, methods used to collect occurrence data can also substantially influence the shape of response curves. Factors like sampling strategy (Bazzichetto et al. 2023) and data prevalence (Fukuda and De Baets 2016) are known to influence model predictions and ecological inference. Uniform sampling across environmental space is generally recommended when modeling generalist species, as it improves the reliability and interpretability of response curves (Bazzichetto et al. 2023). Occurrence records used in this study were compiled from multiple sources and likely did not represent uniform sampling across environmental gradients, which may have influenced response curve shapes. Nevertheless, using the same occurrence records across all environmental datasets implied that sampling‐related biases were consistent, thereby minimizing their influence on comparative results.",
+      "textSha256": "fd3fb4fa6ba35770eaaaba73dd3ef7ca4ed0996d29a8e223e3902653f326d116",
+      "section": "Influence of Dataset Source and Timeframe on Variable Contribution and Response Curves",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74868:fe5f5089f904ceb9b20364bb4762929729937b010116014bbe2f98da5f50cd43",
+      "text": "ore reliable and interpretable SDM predictions for specific cropping systems.",
+      "textSha256": "fe5f5089f904ceb9b20364bb4762929729937b010116014bbe2f98da5f50cd43",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844776",
+        "doi": "10.1002/ece3.74868",
+        "url": "https://doi.org/10.1002/ece3.74868",
+        "title": "How Bioclimatic Data Sources and Timeframes Shape Ecological Niche Modeling: Insights From Cassava Whitefly Bemisia tabaci (Hemiptera: Aleyrodidae)",
+        "authors": [
+          "Lumbani Benedicto Banda",
+          "Abdelmutalab G. A. Azrag",
+          "Komi Mensah Agboka",
+          "Trust Kasambala Donga",
+          "Wezi G. Mhango",
+          "Chikondi Makwiza",
+          "Karl H. Thunes",
+          "Elfatih M. Abdel‐Rahman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9e15bcfc76291744d95fc265f75be899be73f2cee73b628b7ebc06a7fe53e38b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844776&retmode=xml",
+        "retrievalSha256": "7689451b0372475135dd560ca8f1d2831e95b97dcecc06338c9db21096b6c218"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

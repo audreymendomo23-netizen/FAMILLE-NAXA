@@ -1,0 +1,1566 @@
+{
+  "source": {
+    "pmcid": "PMC13807119",
+    "doi": "10.3390/molecules31224099",
+    "url": "https://doi.org/10.3390/molecules31224099",
+    "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+    "authors": [
+      "Tao Wang",
+      "Jiaqi Wan",
+      "Lijia Liu",
+      "Wei Liu",
+      "Ning Wu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+    "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/molecules31224099:0115a27e638c975f88f7a40a5de44de296938e18fa5129a78c8d7a14d4e4c975",
+      "text": "This subsection describes the antibacterial assays performed with nanoparticle suspensions. The nanoparticle-loaded filter materials were evaluated separately by the static-contact colony-counting procedure described in Section 3.12; although the same general colony-counting principle was used, the sample configuration differed.",
+      "textSha256": "0115a27e638c975f88f7a40a5de44de296938e18fa5129a78c8d7a14d4e4c975",
+      "section": "3.5. Antibacterial Activity Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:058b6f4b4602aac513e02fefb4937683b6320996251cd38d6b926821b01d4c69",
+      "text": "The challenge was highly lethal: survival in the challenged, untreated group (VH) declined steeply within the first 24 h and reached only 6.25% (1/16) at 72 h, corresponding to approximately 94% mortality. In stark contrast, treatment with 2% Cu@ZnO NPs markedly protected the larvae: the 72 h survival rates increased to 62.5% (10/16) at 2.5 μg/mL and 65.0% (13/20) at 5.0 μg/mL—an approximately tenfold improvement over the VH group. In the nanoparticle-treated groups, no mortality occurred during the first 12 h, and the survival curves declined only gradually thereafter, in parallel with the Blank (unchallenged, untreated) control, which showed 80.0% (16/20) survival at 72 h, reflecting normal baseline attrition under the experimental conditions. No obvious dose-dependence was observed between 2.5 and 5.0 μg/mL, suggesting that the lower dose already approaches the maximal achievable protection in this model. Taken together, these results demonstrate pronounced in vivo protective efficacy of 2% Cu@ZnO NPs against lethal V. harveyi infection at microgram-per-milliliter doses. Because these doses are well below the concentration at which significant cytotoxicity was observed in L929 c",
+      "textSha256": "058b6f4b4602aac513e02fefb4937683b6320996251cd38d6b926821b01d4c69",
+      "section": "2.6. In Vivo Protective Efficacy in a Zebrafish Larvae Infection Model",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:0895701337c9704d8cb7c8339b3c2e1db11019e9355878df720721c51bf058e7",
+      "text": "The morphology and microstructure were examined by field-emission scanning electron microscopy (FE-SEM, S-3400N, Hitachi, Tokyo, Japan) and transmission electron microscopy (TEM, JEM-2100PLUS, JEOL, Tokyo, Japan). High-resolution TEM (HRTEM) was used to measure lattice spacings. The crystal structure was analyzed by X-ray diffraction (XRD, D/Max-2500/PC, Rigaku, Tokyo, Japan) with Cu Kα radiation (λ = 0.154056 nm). Elemental composition and mapping were obtained by energy-dispersive X-ray spectroscopy (EDS). The zeta potential was measured using a Malvern Zetasizer Nano ZS (Malvern Instruments, Malvern, UK).",
+      "textSha256": "0895701337c9704d8cb7c8339b3c2e1db11019e9355878df720721c51bf058e7",
+      "section": "3.3. Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:0c52cfc746fe616279609215d83f1e72defebf9b1320345c081738f92ced6095",
+      "text": "ells (Section 2.4), and because larvae in the treated groups survived at rates close to the Blank control, the data also provide preliminary evidence of in vivo biosafety. A nanoparticle-only (unchallenged, nanoparticle-exposed) group was not included in the present design; this limitation is addressed in Section 2.8.",
+      "textSha256": "0c52cfc746fe616279609215d83f1e72defebf9b1320345c081738f92ced6095",
+      "section": "2.6. In Vivo Protective Efficacy in a Zebrafish Larvae Infection Model",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:109bd765aa461f97378a2f5280f794f01720e37be76a28721efaba314adb49c8",
+      "text": "nt with the volcano-type dependence of antibacterial activity on Cu content.",
+      "textSha256": "109bd765aa461f97378a2f5280f794f01720e37be76a28721efaba314adb49c8",
+      "section": "2.1. Synthesis and Structural Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:18d6ff610853806ac2afd3bc0fca500c8f3eafabe7549805b6dc68ccaae808eb",
+      "text": "reduces the accessible surface area and, consistent with the zeta potential measurements (Figure 2c), shields the positive surface charge, weakening electrostatic adsorption to bacteria and deteriorating antibacterial performance [28]. According to previously reported bactericidal mechanisms [30], the released metal ions kill bacteria by triggering membrane osmotic imbalance and disrupting intracellular metabolism, and electrostatic interactions between the metal ions and bacterial membrane functional groups further impair cellular physiology, causing bacterial death [31]. This volcano-type relationship between doping content and antibacterial capacity is consistent with previous studies on metal-doped oxide systems [15,31].",
+      "textSha256": "18d6ff610853806ac2afd3bc0fca500c8f3eafabe7549805b6dc68ccaae808eb",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:1ba4997768d34dced78c79fe562197ec838a2c838896919b9bfcd12868d11668",
+      "text": "Traditional disinfection methods, including UV irradiation, ozonation, and chemical disinfectants, can effectively control microorganisms but may require continuing energy or chemical inputs and, for some processes, generate disinfection byproducts. UV irradiation and ozonation do not provide a persistent residual disinfectant; consequently, microbial regrowth may occur during subsequent storage and distribution [1,2]. Moreover, dosages applied in the field far exceed laboratory levels, producing a greater number of unknown toxic byproducts with enhanced cytotoxicity and genotoxicity. These substances have been linked to bladder cancer, miscarriage, and fetal malformations, posing serious risks to both humans and aquatic organisms [2].",
+      "textSha256": "1ba4997768d34dced78c79fe562197ec838a2c838896919b9bfcd12868d11668",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:249c8844ca71a6835827a8b194dfa22799324bb74d4bebdb30f255f8e4581160",
+      "text": "The cytotoxicity of 2% Cu@ZnO NPs was evaluated by the MTT assay using L929 mouse fibroblast cells to assess their biosafety toward mammalian cells. As shown in Figure 7, cell viability remained at 88.4 ± 6.1% after 24 h of incubation with the nanoparticles at 20 μg/mL, indicating negligible cytotoxicity at this concentration. At 40 μg/mL, however, cell viability decreased significantly to 46.2 ± 8.8%, revealing a concentration-dependent cytotoxic response. These results indicate that 2% Cu@ZnO NPs possess good biocompatibility at relatively lower concentrations, whereas caution is warranted at higher doses. It is noteworthy that the in vivo zebrafish experiments (Section 2.6) were conducted at 2.5–5.0 μg/mL—well below the concentration at which significant cytotoxicity was observed—and that the intended practical application relies on filter-immobilized nanoparticles (Section 2.5), in which direct exposure of organisms to free nanoparticles is minimized.",
+      "textSha256": "249c8844ca71a6835827a8b194dfa22799324bb74d4bebdb30f255f8e4581160",
+      "section": "2.4. In Vitro Cytotoxicity",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:24f76734e02c400422eb361ce4b0f46247cab0b927b6de3a488bf4dfd986b6a9",
+      "text": "Antibiotics have been widely used to control bacterial infections, but their overuse has driven the emergence of multidrug-resistant bacteria and the spread of antibiotic resistance genes, creating a global public health crisis [3]. An analysis of the global antibiotic research and development pipeline shows that neither preclinical nor Phase I–III stages contain small-molecule drugs with novel chemical scaffolds, new targets, or the ability to address the World Health Organization (WHO) priority pathogens list. The novel antimicrobials under development—including non-traditional agents—mostly belong to classes against which resistance mechanisms are already well established, and in clinical trials they have demonstrated only non-inferiority; even for agents approved for specific infections, evidence-based guidelines for their appropriate use are still lacking [4]. Furthermore, antibiotics often fail to eradicate bacterial biofilms—dense extracellular polymeric substance (EPS) matrices that protect bacteria from external stress [5]. The biofilm matrix provides mechanical stability, mediates adhesion, and protects embedded cells while delaying antimicrobial penetration, and some mat",
+      "textSha256": "24f76734e02c400422eb361ce4b0f46247cab0b927b6de3a488bf4dfd986b6a9",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:2a2a6152dda5bb9c09c026b3c99955c68ead950d4e651dea3461ba6ea5e1c0b2",
+      "text": "rix components sequester cationic antibiotics via electrostatic interactions. In addition, active horizontal gene transfer within biofilms accelerates the spread of resistance genes, reducing bacterial susceptibility to antimicrobials and impairing host clearance [5,6]. Consequently, there is an urgent need for alternative antimicrobial strategies that are effective, safe, and environmentally friendly.",
+      "textSha256": "2a2a6152dda5bb9c09c026b3c99955c68ead950d4e651dea3461ba6ea5e1c0b2",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:2e91af7be68ef576ee53a2a970d886cbf63d5b2faeae009b67df54368cf9cf23",
+      "text": "Excessive microbial growth in aquaculture systems is a major cause of fish disease, and filter materials loaded with antibacterial nanoparticles can continuously purify recirculating water while avoiding the water-quality deterioration induced by additional biocides. To assess practical applicability, 2% Cu@ZnO NPs were immobilized on three representative filter substrates—activated carbon fiber (ACF), polyethylene terephthalate (PET) membrane, and melt-blown polypropylene (PP) fabric—via ultrasonication [19,20,21]. SEM observations (Figure 8a) confirmed the uniform distribution of nanoparticles on the fiber surfaces without obvious aggregation. The antibacterial performance of the functionalized filters against aquatic bacteria was quantified by the oscillation method, and the antibacterial rate R (%) was calculated as R (%) = (A − B)/A × 100%(1) where A and B are the colony counts of the untreated control and the filter-treated sample, respectively (Figure 8b). All three nanoparticle-loaded filters exhibited high antibacterial rates, and ultrasonication improved nanoparticle dispersion and retention on the substrates, consistent with reports on other nanomaterial-functionalized f",
+      "textSha256": "2e91af7be68ef576ee53a2a970d886cbf63d5b2faeae009b67df54368cf9cf23",
+      "section": "2.5. Antibacterial Performance of Cu@ZnO-Loaded Filter Materials",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:374919a7d012a09f6be9d008acec40d8cbf2516d64f6088f8790632224e88dc5",
+      "text": "Following co-incubation with 2% Cu@ZnO NPs (0.2 mg/mL) for 24 h, bacterial cells were harvested, fixed with 2.5% glutaraldehyde, dehydrated through a graded ethanol series (30–100%), and examined by SEM.",
+      "textSha256": "374919a7d012a09f6be9d008acec40d8cbf2516d64f6088f8790632224e88dc5",
+      "section": "3.6. Morphological Characterization of Treated Bacteria",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:37bece41c25e42e2435ec36fc99f72fa615e7daecb8316800965f9de50276837",
+      "text": "The growth curves provide a quantitative view of this trend (Figure 3c,d). For E. coli (Figure 3d), the untreated control reached an OD600 of ≈0.72 after 24 h, whereas treatment with 2% Cu@ZnO almost completely suppressed growth (OD600 ≈ 0.05 at 24 h), the strongest inhibition among all samples; the 4% and 5% Cu@ZnO samples showed markedly weaker inhibition, with growth rebounding toward that of the lower-doped and pristine samples. A similar pattern was observed for S. aureus (Figure 3c): after 24 h, the OD600 of the control was ≈0.74, while pristine ZnO reduced it to ≈0.24 and 2% Cu@ZnO to ≈0.13; in contrast, 5% Cu@ZnO was only marginally effective (OD600 ≈ 0.67). Together, these results reveal a volcano-type dependence of antibacterial activity on Cu content, with an optimum at 2% Cu, in agreement with previous studies on metal-doped ZnO systems [13,14]. Accordingly, 2% Cu@ZnO NPs were selected as the optimal composition for all subsequent mechanistic, cytotoxicity, in vivo, and application studies.",
+      "textSha256": "37bece41c25e42e2435ec36fc99f72fa615e7daecb8316800965f9de50276837",
+      "section": "2.2. Optimization of the Cu Doping Ratio for Antibacterial Activity",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:3927ada589f822fa2fef344eb180979a74d5d62d181eee70aa6604a6d3a8df0e",
+      "text": "To elucidate the structural origin of the optimal antibacterial performance, the 2% Cu@ZnO sample was further examined by TEM, high-angle annular dark-field scanning TEM (HAADF-STEM), and energy-dispersive X-ray spectroscopy (EDS) elemental mapping (Figure 4(a1–a5,b1–b5,c1–c5)). The low-magnification TEM images (Figure 4(a1,b1,c1)) confirm that the particles are well-dispersed spheres with diameters of 196.80 ± 35.24 nm. The corresponding HAADF-STEM images (Figure 4(a2,b2,c2)) resolve the internal porous architecture of individual particles, and the EDS elemental maps (Figure 4(a3–a5,b3–b5,c3–c5)) reveal a uniform spatial distribution of Cu, Zn, and O throughout the particles, with no detectable CuO or Cu2O clusters, further supporting the successful substitutional incorporation of Cu into the ZnO lattice without phase separation.",
+      "textSha256": "3927ada589f822fa2fef344eb180979a74d5d62d181eee70aa6604a6d3a8df0e",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:3a6ccb4e9ad5509d830cee84cf3f27198523848dac3e02a07b474c41d0f20b54",
+      "text": "Minimum inhibitory concentration (MIC) and minimum bactericidal concentration (MBC) assays were performed to quantify the antibacterial potency of 2% Cu@ZnO NPs. Because 2% Cu@ZnO NPs form an insoluble suspension that interferes with turbidity-based readings, the inhibitory concentration was determined by agar subculture rather than visual turbidity. The lowest concentration yielding no recoverable colonies (i.e., complete growth inhibition) was 1.0 mg/mL for both E. coli and S. aureus; at 0.2 mg/mL, only sparse colonies were recovered. The MIC and MBC were determined to be 0.2 mg/mL and 1.0 mg/mL, respectively, against E. coli (Figure 5a) and S. aureus (Figure S2).",
+      "textSha256": "3a6ccb4e9ad5509d830cee84cf3f27198523848dac3e02a07b474c41d0f20b54",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:3ba1617c72c898deb456233f26a8e3bfb003c190dfdb14050d826e29e3ed8356",
+      "text": "SEM was used to visualize the morphological changes in bacteria after nanoparticle treatment. Untreated E. coli cells displayed smooth, intact, rod-shaped surfaces (Figure 5b). In contrast, after incubation with 2% Cu@ZnO NPs (0.2 mg/mL, 24 h), the cells became severely wrinkled and shrunken, and many displayed ruptured membranes with exuded cytoplasmic contents (Figure 5c), providing direct evidence of membrane destruction. Protein leakage was quantified using the Coomassie Brilliant Blue assay. As shown in Figure 5d, the supernatants of nanoparticle-treated bacteria exhibited a significantly higher OD595 value than those of the untreated control (p < 0.001), confirming that the nanoparticles compromise membrane integrity and cause leakage of intracellular proteins [17].",
+      "textSha256": "3ba1617c72c898deb456233f26a8e3bfb003c190dfdb14050d826e29e3ed8356",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:4a6368a3b678b07d83b7d73a25a8f8e60744bddf40ddde5e1d7c8148d643e5db",
+      "text": "Intracellular ROS were detected using the DCFH-DA probe. After nanoparticle treatment, bacteria were incubated with 10 μM DCFH-DA at 37 °C for 30 min, washed with PBS, and the fluorescence intensity (λex = 488 nm, λem = 525 nm) was measured using a microplate reader.",
+      "textSha256": "4a6368a3b678b07d83b7d73a25a8f8e60744bddf40ddde5e1d7c8148d643e5db",
+      "section": "3.8. Measurement of Intracellular ROS Production",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:4dd2865c14f0d9fc1ccdf8bf322516462af062e810b73b791dc9a88b1e51c58a",
+      "text": "The filter materials (ACF, PET, PP, and filter cotton) were cut into 1 × 1 × 1 cm pieces, cleaned with deionized water and ethanol, and dried. Where indicated, filter cotton was pretreated with H2O2. Nanoparticles were loaded onto the materials by dipping them into a 0.2 mg/mL nanoparticle suspension containing 90% ethanol, followed by ultrasonication for 2 h, rinsing with ethanol, and drying at 60 °C. The nanoparticle-coated materials were characterized by SEM, and their antibacterial activity was evaluated using the oscillation method and colony counting as described in Section 3.5.",
+      "textSha256": "4dd2865c14f0d9fc1ccdf8bf322516462af062e810b73b791dc9a88b1e51c58a",
+      "section": "3.12. Preparation and Evaluation of Cu@ZnO-Loaded Filter Materials",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:54d7db85d0a4d4ca4bb0e77656b335a1a0fefc3bfb584cb5cdac62a12b150e1b",
+      "text": "Bacterial viability (antibacterial rate) of nanoparticle suspensions. For nanoparticle suspensions, antibacterial activity was evaluated following the GB/T 20944.3-2008 standard [41]. Briefly, 360 μL of a diluted bacterial suspension (106 CFU/mL) was mixed with 5 mL of PBS containing nanoparticles at 0.2 mg/mL, and the mixture was shaken at 150 rpm for 8 h at 25 °C. Subsequently, 100 μL aliquots were serially diluted and spread onto LB agar plates. After incubation at 37 °C for 18 h, the colonies were counted. The antibacterial rate R (%) was calculated as (Equation (1)), where A and B are the colony counts of the untreated control and the nanoparticle-treated sample, respectively. For the nanoparticle-loaded filter materials, the antibacterial rate was determined using the static-contact procedure described in Section 3.12, with the appropriate untreated substrate and binder-only controls; the filter samples were not evaluated by the suspension assay described here.",
+      "textSha256": "54d7db85d0a4d4ca4bb0e77656b335a1a0fefc3bfb584cb5cdac62a12b150e1b",
+      "section": "3.5. Antibacterial Activity Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:585e994654b743966f5e1522b78edf9c45de6765922a982d12ad48e0ca8c1d1d",
+      "text": "The antibacterial activities of pristine ZnO and Cu@ZnO NPs with Cu doping ratios of 1–5% against E. coli and S. aureus were evaluated at a concentration of 0.1 mg/mL by colony counting on Luria–Bertani (LB) agar plates and by monitoring bacterial growth curves (OD600). As shown in Figure 3a,b, pristine ZnO exhibited only moderate antibacterial efficacy, as reflected by the substantial number of viable colonies remaining after treatment. With increasing Cu doping ratio, the number of colonies decreased progressively and reached a minimum at 2% Cu; when the doping ratio was further increased to 3–5%, the colony counts rebounded.",
+      "textSha256": "585e994654b743966f5e1522b78edf9c45de6765922a982d12ad48e0ca8c1d1d",
+      "section": "2.2. Optimization of the Cu Doping Ratio for Antibacterial Activity",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:60eab519e7744fa7905e20faa49e6432a4ec0ceffecbc897de6f16f40b41989a",
+      "text": "Bacterial suspensions (106 CFU/mL) were incubated with 2% Cu@ZnO NPs at 0.2 mg/mL for 4 h. After centrifugation at 8000 rpm for 5 min, the supernatants were collected, and the protein concentration was determined using the Coomassie Brilliant Blue G-250 (Bio-Rad Laboratories, Hercules, CA, USA) assay by measuring the absorbance at 595 nm.",
+      "textSha256": "60eab519e7744fa7905e20faa49e6432a4ec0ceffecbc897de6f16f40b41989a",
+      "section": "3.9. Protein Leakage Assay",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:6b7a75cd58021bd3b3eba0b1c21b13fe0d4d155fff99561bccc173d98024dadd",
+      "text": "E. coli and S. aureus were cultured overnight in Luria–Bertani (LB) broth at 37 °C with shaking at 200 rpm. V. alginolyticus and V. anguillarum were cultured in tryptic soy broth (TSB) under the same conditions. Bacterial cells were harvested by centrifugation, washed with phosphate-buffered saline (PBS), and adjusted to 106–108 CFU/mL as required for each assay.",
+      "textSha256": "6b7a75cd58021bd3b3eba0b1c21b13fe0d4d155fff99561bccc173d98024dadd",
+      "section": "3.4. Bacterial Strains and Culture Conditions",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:6e58392944e3c9b947374acfe5875fdec22789f54f54cd31bfe574dd64102aff",
+      "text": "Biofilm inhibition was evaluated using the crystal violet staining method. Briefly, activated V. alginolyticus and V. anguillarum suspensions at the logarithmic growth phase were adjusted to 1 × 108 CFU/mL. One milliliter of each bacterial suspension was dispensed into individual wells of a 24-well plate. Wells were divided into control groups receiving 1 mL of PBS buffer and treatment groups receiving 1 mL of a 0.1 mg/mL 2% Cu@ZnO NP solution for co-incubation. After incubation at 37 °C for 48 h, the culture supernatant was aspirated off. The wells were rinsed three times with PBS, air-dried at 37 °C for 30 min, and fixed with 70% methanol for 30 min. Following another three rinses with PBS, the plates were air-dried overnight at 37 °C. The biofilms were stained with 0.1% crystal violet for 5 min, and unbound dye was gently rinsed away with PBS. The bound dye was solubilized in 33% acetic acid, and the absorbance was determined at 595 nm. Because the control biofilm yielded an absorbance above the linear range of the plate reader, the control samples were diluted fourfold with 33% acetic acid before measurement and their OD595 values were corrected accordingly (measured absorbance",
+      "textSha256": "6e58392944e3c9b947374acfe5875fdec22789f54f54cd31bfe574dd64102aff",
+      "section": "3.11. Biofilm Inhibition and Eradication Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:752b4cbea7f320e8e93d92d4231b5f53ebafc2b456b3adc05b1eee882f241b5f",
+      "text": "The crystal structures of pristine ZnO and Cu@ZnO NPs were analyzed by X-ray diffraction (XRD; Figure 2d). All samples exhibit sharp diffraction peaks at approximately 31.8°, 34.4°, and 36.3°, indexed to the (100), (002), and (101) planes of hexagonal wurtzite ZnO (JCPDS No. 19-0629). No impurity peaks attributable to copper oxides (CuO or Cu2O) or metallic Cu were detected within the 1–5% doping range; for reference, the characteristic reflections of metallic Cu at 43.3° (111), 50.4° (200), and 74.1° (220) are absent when the doping ratio is less than 3%, indicating successful incorporation of Cu into the ZnO lattice without phase separation. Notably, the diffraction peaks of the Cu-doped samples shift slightly toward higher 2θ angles with increasing Cu content, which is consistent with lattice contraction arising from the substitution of Zn2+ ions (ionic radius 0.74 Å) by the smaller Cu2+ ions (0.73 Å) [11]. This shift no longer increases at doping levels of 3% and above, suggesting that the solubility limit of Cu in the ZnO lattice is approached and that excess Cu begins to segregate at the particle surface. As discussed in Section 2.2, this structural interpretation is consiste",
+      "textSha256": "752b4cbea7f320e8e93d92d4231b5f53ebafc2b456b3adc05b1eee882f241b5f",
+      "section": "2.1. Synthesis and Structural Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:788e96a9596266b87208c1003111ee8a374171d34d204842093b36f6d61142c8",
+      "text": "integration of 2% Cu@ZnO NPs with aquaculture filter materials (ACF, PET, PP, and H2O2-pretreated cotton) was realized through a facile modification strategy, and the resulting composite filters exhibited prominent antibacterial capability. This study deepens the fundamental understanding of the doping-modulation mechanism and structure–activity relationship of Cu-doped ZnO nanomaterials and provides a low-toxicity, feasible, and efficient strategy for the prevention and control of bacterial contamination in aquaculture systems, holding great potential for reducing antibiotic dependence in the aquaculture industry.",
+      "textSha256": "788e96a9596266b87208c1003111ee8a374171d34d204842093b36f6d61142c8",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:7cc91c724f760d07d428baf44230d8954b51a5ba1198856c8d9e895bf3a53a8b",
+      "text": " × 4); the treated samples were read directly without dilution. For the biofilm eradication assay, mature biofilms were first established by incubating the bacteria for 48 h; the pre-formed biofilms were then treated with 2% Cu@ZnO NPs for an additional 24 h, and the remaining biofilm biomass was quantified using the same washing, fixing, and staining procedure. All zebrafish experiments were performed in accordance with institutional guidelines for the care and use of laboratory animals of the Institute of Oceanology, Chinese Academy of Sciences and complied with institutional, national, and ARRIVE guidelines (Approval No. IOCAS20260114PPFA0008).",
+      "textSha256": "7cc91c724f760d07d428baf44230d8954b51a5ba1198856c8d9e895bf3a53a8b",
+      "section": "3.11. Biofilm Inhibition and Eradication Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:805246b6a07ce5126ba30bdefd3eebc509f4303b419edd2b69300bdd9a59b8be",
+      "text": "Bacteria treated with nanoparticles were stained with DAPI (10 μg/mL) and propidium iodide (PI, 10 μg/mL) for 20 min in the dark. Fluorescence images were acquired using a confocal laser scanning microscope (CLSM, LSM 800, Zeiss, Oberkochen, Germany).",
+      "textSha256": "805246b6a07ce5126ba30bdefd3eebc509f4303b419edd2b69300bdd9a59b8be",
+      "section": "3.7. Live/Dead Staining",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:81a521eb7a70526ebb48c045d1b0893da6a4d711472cda683ea821f2df07ae78",
+      "text": "In this work, we synthesized a series of Cu@ZnO NPs with Cu molar ratios from 1% to 5% using a solvothermal method. We systematically characterized their morphology, crystal structure, surface charge, and antibacterial activity against the Gram-negative bacterium Escherichia coli (E. coli) and the Gram-positive bacterium Staphylococcus aureus (S. aureus) and identified 2% Cu doping as the optimal composition. We comprehensively investigated the antibacterial mechanisms, including membrane integrity, protein leakage, intracellular ROS production, and biofilm inhibition and eradication. We further evaluated the in vivo protective efficacy of the optimized nanoparticles in a zebrafish larvae infection model challenged with the aquaculture pathogen Vibrio harveyi and demonstrated the feasibility of loading the nanoparticles onto aquaculture filter materials (activated carbon fiber, polyethylene terephthalate membrane, and melt-blown polypropylene) for water pretreatment. This work not only elucidates the structure–activity relationship of Cu@ZnO NPs but also provides a practical pathway for their application in sustainable aquaculture.",
+      "textSha256": "81a521eb7a70526ebb48c045d1b0893da6a4d711472cda683ea821f2df07ae78",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:846f214088883da358b43c5bb95c8af115a2f21fe701632ef657cd82723d4056",
+      "text": "Zinc acetate dihydrate (Zn(CH3COO)2·2H2O, ≥99.0%), copper acetate monohydrate (Cu(CH3COO)2·H2O, ≥99.0%), diethylene glycol (DEG, ≥99.0%), and absolute ethanol were purchased from Sinopharm Chemical Reagent Co., Ltd. (Shanghai, China). Ultrapure water (17 MΩ·cm) was used throughout. Bacterial strains included E. coli (ATCC 25922) and S. aureus (ATCC 6538), which were obtained from Shanghai Luwei Technology Co., Ltd. (Shanghai, China). The V. harveyi strain VH1(1A19665) was obtained from Marine Culture Collection of China (Xiamen, China). L929 mouse fibroblast cells were purchased from the Cell Bank of the Chinese Academy of Sciences (Shanghai, China). The filter substrates—activated carbon fiber (ACF) felt, polyethylene terephthalate (PET) membrane, melt-blown polypropylene (PP) fabric, and filter cotton—were obtained from Guangzhou Ruiqing Air Purification Equipment Co., Ltd. (Guangzhou, China). Waterborne polyurethane was obtained from MACKLIN (Shanghai, China). All other reagents were of analytical grade.",
+      "textSha256": "846f214088883da358b43c5bb95c8af115a2f21fe701632ef657cd82723d4056",
+      "section": "3.1. Materials",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:87586699d821052378b921cc588ef19b9ecaa9cc56e5ae1649d1b7fb13ae9c06",
+      "text": "ation and penetrate mature EPS matrices to inactivate the embedded bacteria [34]. This fourfold synergy [35] endows 2% Cu@ZnO NPs with a low MIC of 0.2 mg/mL and high efficiency against both Gram-negative and Gram-positive bacteria. Moreover, Cu-induced surface defects are suggested to enable continuous ROS generation even in the dark, and appropriate Cu doping is proposed to maintain favorable biocompatibility, making the material suitable for indoor aquaculture systems [36]. Aquatic antibacterial strategies can be divided into ion-leaching (active) and non-leaching (passive) modes. Active antibacterial materials suffer from excessive ion leakage, the risk of bacterial resistance, and aquatic biotoxicity, whereas passive immobilization achieves safer and more durable antibacterial effects through physical contact with negligible ion release [37]. In this study, Cu@ZnO NPs immobilized on filter substrates constitute a passive antibacterial pretreatment system for aquaculture water. The waterborne polyurethane binder optimizes nanoparticle dispersion and retention, improving antibacterial efficiency while reducing nanoparticle residue in the water and endowing the filters with antib",
+      "textSha256": "87586699d821052378b921cc588ef19b9ecaa9cc56e5ae1649d1b7fb13ae9c06",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:965a2c6ab6024bcf3ecb7df04c3775e37e087f0720cecaa30b88f6cd8689f02d",
+      "text": "MIC and MBC for nanoparticle suspensions. The MIC was determined by the broth microdilution method in 96-well plates. Serial twofold dilutions of the nanoparticles (0.025–2 mg/mL) in PBS were mixed with bacterial suspension (105 CFU/mL). After incubation at 37 °C for 24 h, the MIC was defined as the lowest concentration showing no visible turbidity. For the MBC, 100 μL from each clear well was spread onto LB agar plates and incubated for 24 h; the MBC was defined as the lowest concentration that killed ≥99.9% of the initial inoculum.",
+      "textSha256": "965a2c6ab6024bcf3ecb7df04c3775e37e087f0720cecaa30b88f6cd8689f02d",
+      "section": "3.5. Antibacterial Activity Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:9986d87121a92976ea854764b05b8e4dd8732ed197cbe63ce3a91cff60438d7e",
+      "text": "The excellent antibacterial activity of 2% Cu@ZnO NPs thus may derive from a synergistic, multi-mechanistic mode of action (Figure 10). First, the positively charged nanoparticles (≈+20 mV) adhere tightly to negatively charged bacterial surfaces, and multilayer adsorption of bacteria onto nanoparticle active sites induces persistent membrane stress [29]. Second, the combination of physical contact and sustained Zn2+/Cu2+ release disrupts membrane integrity, increases membrane permeability, and forms surface pores, resulting in the leakage of intracellular proteins; the protein leakage assay and SEM observations verify severe bacterial deformation and outer-membrane lysis [32]. Third, consistent with the proposed mechanism, Cu-induced oxygen vacancies may act as ROS generation centers; the produced ROS are suggested to penetrate the damaged cell walls and trigger intense oxidative stress, while the released metal ions may denature bacterial antioxidant enzymes and induce irreversible oxidation of intracellular biomolecules, causing secondary membrane damage and bacterial death [33]. Fourth, benefiting from their small size and positive surface charge, Cu@ZnO NPs inhibit biofilm form",
+      "textSha256": "9986d87121a92976ea854764b05b8e4dd8732ed197cbe63ce3a91cff60438d7e",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:a0e9936062fb958813fe545806f931b7d5c6d7e85a32d7505fcb41b97586d87e",
+      "text": "Growth curves. Bacterial suspensions (106 CFU/mL) in LB broth were incubated with pristine ZnO or 1–5% Cu@ZnO NPs at 0.2 mg/mL at 37 °C with shaking, and the optical density at 600 nm (OD600) was recorded every 4 h for 24 h.",
+      "textSha256": "a0e9936062fb958813fe545806f931b7d5c6d7e85a32d7505fcb41b97586d87e",
+      "section": "3.5. Antibacterial Activity Assays",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:a115e9cd8851908473a9158fe00b586ce648f135e35c85207326e273e2b15137",
+      "text": "L929 cells were cultured in Dulbecco’s modified Eagle’s medium (DMEM) supplemented with 10% fetal bovine serum (FBS). The cells were seeded into 96-well plates at a density of 1 × 104 cells per well and incubated overnight. The medium was then replaced with fresh medium containing 2% Cu@ZnO NPs at final concentrations of 0, 2.5, 5, 10, 20, 40 and 80 μg/mL. After incubation for 24 h, MTT solution (0.5 mg/mL) was added to each well, followed by an additional 4 h of incubation. The resulting formazan crystals were dissolved in dimethyl sulfoxide (DMSO), and the absorbance was measured at 570 nm. Cell viability was calculated relative to the untreated control group.",
+      "textSha256": "a115e9cd8851908473a9158fe00b586ce648f135e35c85207326e273e2b15137",
+      "section": "3.10. Cytotoxicity Assay",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:a246d006073b6b31db3e34f9e9563818e1e8f1b93a9734b3b046347dc5fd503f",
+      "text": "Doping with transition metals has emerged as a powerful strategy to enhance the antibacterial performance of ZnO. Copper (Cu) is an attractive dopant because of its intrinsic antimicrobial activity, low cost, and ability to narrow the band gap of ZnO, thereby promoting visible-light photocatalysis [10,11]. Several studies have reported improved antibacterial activity of Cu-doped ZnO [10,11,12,13,14,15]; however, systematic investigations of the optimal doping ratio and the detailed synergistic antibacterial mechanisms—including membrane damage, protein leakage, ROS generation, and biofilm eradication—remain scarce. Moreover, the practical application of such nanoparticles in aquaculture water pretreatment, for example through integration into inlet filters, has not been explored.",
+      "textSha256": "a246d006073b6b31db3e34f9e9563818e1e8f1b93a9734b3b046347dc5fd503f",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:aa266db7b32b8d8d89e8cd504857cfc5dec83c0c273c1609eff9881c616c5325",
+      "text": "In this study, a series of Cu-doped ZnO nanoparticles (1–5 mol% Cu) was successfully fabricated via a facile solvothermal method. Systematic characterization and performance evaluation confirmed that the 2% Cu@ZnO sample possesses the optimal microstructure—complete lattice substitution without impurity phases, the most positive surface charge (≈+20 mV), and an optimal defect concentration—and exhibits superior, volcano-type antibacterial performance, with an MIC of 0.2 mg/mL and an MBC of 1.0 mg/mL against both E. coli and S. aureus. The enhanced efficacy is attributed to a fourfold synergy of electrostatically induced membrane destruction, intracellular protein leakage, sustained Cu2+/Zn2+ release, and efficient ROS generation. The optimized nanoparticles reduced biofilm formation by 80.96% and disrupted mature biofilms, overcoming an inherent limitation of conventional antibiotics. Cytotoxicity assays showed 88.4% viability of L929 cells at 20 μg/mL, and in a zebrafish larvae V. harveyi infection model, 5.0 μg/mL of 2% Cu@ZnO increased the 72 h survival rate from 6.25% to 65.0%, demonstrating in vivo protective efficacy and preliminary in vivo biosafety. Furthermore, functional ",
+      "textSha256": "aa266db7b32b8d8d89e8cd504857cfc5dec83c0c273c1609eff9881c616c5325",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:b0cbe498346260a4503310e8828bc9580c7d3e058f5041ed8f44af76d1c82673",
+      "text": "iofouling performance [23]. According to existing reports, the H2O2 pretreatment of filter cotton introduces surface –OH and –COOH groups; this pretreatment optimizes particle dispersibility and prevents agglomeration, thereby exposing more ROS-generating active sites, and these groups also act as electron transfer sites to capture photoexcited electrons from Cu@ZnO, suppress electron–hole recombination, and indirectly enhance the generation efficiency of ROS, synergistically boosting antibacterial performance [17,38,39,40]. The composite filters can inhibit microbial and algal colonization, extend service life, and reduce maintenance costs, thereby satisfying the water-conservation and emission-reduction requirements of sustainable aquaculture.",
+      "textSha256": "b0cbe498346260a4503310e8828bc9580c7d3e058f5041ed8f44af76d1c82673",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:b812ca9042c48413af9e1873dee19f308cbd24c55c29cab0a2fb5c027aa7e851",
+      "text": "To evaluate whether the in vitro antibacterial activity of 2% Cu@ZnO NPs translates into in vivo protection, we established a zebrafish larvae immersion-infection model using Vibrio harveyi strain VH1, an important aquaculture pathogen [26]. Zebrafish (Danio rerio) larvae are a well-established vertebrate model for assessing host–pathogen interactions and the in vivo efficacy and biosafety of antimicrobial nanomaterials [27]. Larvae at 3 days post-fertilization (dpf) were challenged with VH1 by immersion and simultaneously exposed to 2% Cu@ZnO NPs at 2.5 or 5.0 μg/mL; survival was recorded every 12 h for 72 h (Figure 9).",
+      "textSha256": "b812ca9042c48413af9e1873dee19f308cbd24c55c29cab0a2fb5c027aa7e851",
+      "section": "2.6. In Vivo Protective Efficacy in a Zebrafish Larvae Infection Model",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:bde6298950134ec551e64212b1613d5a7f9473702c4f0ac49634cca664b4ff37",
+      "text": "able Cu@ZnO-based antibacterial filter materials for aquaculture water purification.",
+      "textSha256": "bde6298950134ec551e64212b1613d5a7f9473702c4f0ac49634cca664b4ff37",
+      "section": "2.8. Limitations and Outlook",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:c795e949c52a544a059debe06277c5da2c170c5cbe80db4147addeb8c9f1abf5",
+      "text": "High-resolution TEM (HRTEM) analysis of 2% Cu@ZnO (Figure 3d) displays clear lattice fringes with an interplanar spacing of 2.52 Å, slightly smaller than the corresponding lattice spacing of pristine hexagonal ZnO (JCPDS No. 19-0629). This contraction indicates lattice distortion caused by the substitution of Zn2+ ions by the smaller Cu2+ ions, consistent with the XRD results (Figure 2d) and with previous reports on Cu-doped ZnO [11]. Taken together, the XRD, HRTEM, and EDS results demonstrate that at 2% Cu the dopant is fully incorporated into the ZnO lattice, yielding a homogeneous single-phase material with a highly positive surface charge (≈+20 mV, Figure 4c). Given that bacterial surfaces are negatively charged, this positive charge facilitates strong electrostatic attraction, leading to subsequent bacterial enrichment on the nanoparticle surface [16]—features that underlie its superior bacterial adsorption and antibacterial activity.",
+      "textSha256": "c795e949c52a544a059debe06277c5da2c170c5cbe80db4147addeb8c9f1abf5",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:c8152c68562b320ac9c79eb1f16fe0e95d98b7ecbf30bb8daa387be833c2f6e8",
+      "text": "The following discussion regarding oxygen vacancies and defects represents a proposed mechanism based on existing literature.",
+      "textSha256": "c8152c68562b320ac9c79eb1f16fe0e95d98b7ecbf30bb8daa387be833c2f6e8",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:c9e92c0eaffacf89cd0b8a5a67d7dcc77cb1b198018f102ac3a88be22075ff99",
+      "text": "Although the Cu@ZnO composite filters exhibit prominent in vitro antibacterial performance, in vivo protection of zebrafish larvae, and feasible filtration applicability, several limitations require further investigation. First, the long-term stability of the nanoparticle coating under continuous water flow—including metal-ion leaching and activity attenuation—needs systematic evaluation. Second, the antibacterial performance should be verified in real aquaculture water containing complex organic pollutants and mixed microbial communities. Third, despite the favorable biocompatibility indicated by the preliminary cytotoxicity and zebrafish experiments, the MTT assay revealed significant cytotoxicity at 40 μg/mL, and comprehensive toxicological and ecological risk assessments are essential before field application. Fourth, the zebrafish challenge experiment did not include a nanoparticle-only control group, and the absence of a clear dose–response between 2.5 and 5.0 μg/mL warrants mechanistic follow-up, including quantification of the bacterial burden in infected larvae and determination of the in vivo pharmacokinetics of the nanoparticles. Fifth, in this study, the explanation tha",
+      "textSha256": "c9e92c0eaffacf89cd0b8a5a67d7dcc77cb1b198018f102ac3a88be22075ff99",
+      "section": "2.8. Limitations and Outlook",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:cab6065b0f9401174be9db95110b9f58e8d0f912ca4acc5249a4f2e858025cc8",
+      "text": "XRD and HRTEM results confirm that Cu2+ substitutes for lattice Zn2+ in ZnO, inducing lattice contraction and distortion and suppressing defective crystal growth [28]. The Cu doping ratio governs the lattice-defect density, the density of active sites, and thus the antibacterial performance. At a low doping level (1%), insufficient oxygen vacancies and active sites are likely generated, which may lead to inadequate ROS production and poor bactericidal activity [29]. At 2% doping, an optimal lattice-defect concentration is likely achieved (consistent with the proposed mechanism), which may restrain electron–hole recombination, improve charge-separation efficiency, and enhance light absorption; the optimized defect structure is proposed to maximize the generation of ROS (·OH, O2−·, H2O2) and enable moderate, sustained Zn2+ and Cu2+ release, thereby potentially realizing superior antibacterial efficacy [29]. At excessive doping levels (≥3%), the lattice becomes saturated—as indicated by the saturation of the XRD peak shift (Section 2.1)—and surplus Cu2+ segregates at the surface as CuO-like clusters and secondary phases, inducing severe lattice distortion. Such structural degradation ",
+      "textSha256": "cab6065b0f9401174be9db95110b9f58e8d0f912ca4acc5249a4f2e858025cc8",
+      "section": "2.7. Proposed Antibacterial Mechanism",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:cd1a6631509e58244ba4cfe4974a37c3fec24ef8e41f82302944affefef238d9",
+      "text": "t oxygen vacancies and lattice defects enhance antibacterial activity is a proposed mechanism based on indirect evidence and existing literature; the specific types and relative concentrations of oxygen vacancies, as well as their direct role as ROS-active centers, still need to be verified in future work using techniques such as EPR/ESR, XPS O 1s peak deconvolution and steady-state photoluminescence. Sixth, this study lacked dedicated mechanistic controls—such as ROS quenching, ion chelation, surface charge modulation, or quantitative membrane integrity assays—so the individual contributions of electrostatic adsorption, membrane disruption, and metal ion release, as well as their potential synergistic effects, remain speculative at present. Future work should deconvolute these mechanisms using ESR radical trapping, EDTA/thiol chelation controls, ICP quantification of ion leaching, and PI/SYTOX staining. Finally, scale-up of the solvothermal synthesis and the filter-coating process, as well as the regeneration and disposal of spent filters, should be addressed in future engineering studies. Nevertheless, this study provides a solid foundation for developing high-efficiency, sustain",
+      "textSha256": "cd1a6631509e58244ba4cfe4974a37c3fec24ef8e41f82302944affefef238d9",
+      "section": "2.8. Limitations and Outlook",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:d3f4fbee4cc558978a6728b697bcf3b6a39b96a8c4910953d45e75d985e259cc",
+      "text": "The morphology of the synthesized nanoparticles was first examined by scanning electron microscopy (SEM) and transmission electron microscopy (TEM). As shown in Figure 2a, the Cu@ZnO nanoparticles exhibit a spherical morphology with good dispersity, a narrow size distribution, and an average diameter of approximately 200 nm. The TEM image (Figure 2b) reveals a spherical structure, which is beneficial for providing a high specific surface area and sustained ion release.",
+      "textSha256": "d3f4fbee4cc558978a6728b697bcf3b6a39b96a8c4910953d45e75d985e259cc",
+      "section": "2.1. Synthesis and Structural Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:d63f9ee745b67b25c7a307344b7041812605cb955456be036075aa97358060d3",
+      "text": "Cu@ZnO NPs were synthesized via a solvothermal method following Figure 1. Briefly, Zn(CH3COO)2·2H2O and Cu(CH3COO)2·H2O were dissolved in DEG at Zn:Cu molar ratios of 100:0, 99:1, 98:2, 97:3, 96:4, and 95:5 (total metal concentration 0.36 mol/L). The homogeneous solutions were transferred to a Teflon-lined stainless-steel autoclave and heated at 220 °C for 2 h. After cooling to room temperature, the precipitates were collected by centrifugation, washed several times with absolute ethanol and ultrapure water, and dried at 60 °C. The resulting samples are denoted ZnO and x% Cu@ZnO (x = 1, 2, 3, 4, 5).",
+      "textSha256": "d63f9ee745b67b25c7a307344b7041812605cb955456be036075aa97358060d3",
+      "section": "3.2. Synthesis of Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:d760e1a9abd84b5e3045340179b4348cfcadd5b7760db8717f287df84419b9a8",
+      "text": "Notably, H2O2-pretreated filter cotton carrying 2% Cu@ZnO NPs exhibited enhanced antibacterial performance (Figure 8b). H2O2 etching opens and smooths the fiber structure, which reduces the number of loading sites but relieves particle aggregation and promotes uniform nanoparticle distribution; at the same time, it introduces abundant –OH and –COOH groups on the fiber surface that strengthen nanoparticle anchoring and participate in ROS generation and electron transfer, synergistically boosting antibacterial activity [24]. Similar synergistic functionalization of natural-fiber fabrics with metal oxide nanomaterials has been reported to afford durable antibacterial textiles and membranes [16,25]. These results demonstrate a facile, low-cost strategy for constructing passive antibacterial pretreatment filters for aquaculture water.",
+      "textSha256": "d760e1a9abd84b5e3045340179b4348cfcadd5b7760db8717f287df84419b9a8",
+      "section": "2.5. Antibacterial Performance of Cu@ZnO-Loaded Filter Materials",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:d9fb7ae5b20b1faf50d723e75e5594ad9d6c830093e614f1c38071081db1278a",
+      "text": "The graphical abstract was partly generated by Doubao (Seed 2.1, ByteDance).",
+      "textSha256": "d9fb7ae5b20b1faf50d723e75e5594ad9d6c830093e614f1c38071081db1278a",
+      "section": "3.14. Statistical Analysis and Graphics Design",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:df5ce87f3745aec2855738a17482af9bb9b359a33673950acae4064bfd3a7d2c",
+      "text": "Data are presented as mean ± standard deviation (SD) from at least three independent experiments unless otherwise stated. Statistical analysis was performed using GraphPad Prism 6.02. Differences between groups were analyzed by Student’s t-test, and p < 0.05 was considered statistically significant (*** p < 0.001). Survival curves were compared using the log-rank (Mantel–Cox) test.",
+      "textSha256": "df5ce87f3745aec2855738a17482af9bb9b359a33673950acae4064bfd3a7d2c",
+      "section": "3.14. Statistical Analysis and Graphics Design",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:e1b5e66b4271110e35eebe5f624ce8ab48194c882a1af91908ccc0cc2d9974c5",
+      "text": "Wild-type AB zebrafish (Danio rerio) were maintained, and embryos were collected and raised in E3 medium at 28 °C under a standard light/dark cycle. At 3 days post-fertilization (dpf), healthy larvae were randomly assigned to four groups (n = 16–20 per group): (i) Blank (unchallenged, untreated); (ii) VH (challenged with V. harveyi VH1, untreated); (iii) VH + 2.5 μg/mL of 2% Cu@ZnO NPs; and (iv) VH + 5.0 μg/mL of 2% Cu@ZnO NPs. Larvae were challenged by immersion in E3 medium containing VH1 with 109 CFU/mL (CFU, Colony-Forming Unit), and the nanoparticles were added to the exposure medium at the indicated concentrations at the time of challenge. Survival was scored every 12 h up to 72 h; larvae showing no heartbeat and no response to gentle touch were recorded as dead, and dead larvae were removed at each observation. Survival curves were plotted as the fraction of surviving larvae versus time.",
+      "textSha256": "e1b5e66b4271110e35eebe5f624ce8ab48194c882a1af91908ccc0cc2d9974c5",
+      "section": "3.13. In Vivo Antibacterial Assay in Zebrafish Larvae",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:e4e171310e019c4f5fe0746030a0b32a2448a451463beb665a07cd506d454657",
+      "text": "Nanomaterials, particularly metal oxide nanoparticles, have attracted considerable attention because of their unique physicochemical properties and low propensity to induce bacterial resistance [7]. Owing to their small size, nanoparticles can penetrate cell walls and biofilm coatings, causing permanent cellular damage. In addition to their antibacterial effects, they exert antibiofilm activity by penetrating the EPS matrix, disrupting biofilm structure, and inhibiting bacterial adhesion and colonization [7,8]. Among these materials, zinc oxide nanoparticles (ZnO NPs) stand out because of their low cost, biocompatibility, and ability to generate reactive oxygen species (ROS) [8]. However, the antibacterial activity of pristine ZnO NPs is often moderate, especially under dark conditions, and their tendency to aggregate further limits their efficacy [9].",
+      "textSha256": "e4e171310e019c4f5fe0746030a0b32a2448a451463beb665a07cd506d454657",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:e61f10e0919a1c106f3c8b0c91f8ce396c2f1cbaa47103ca1722b4037c2567e9",
+      "text": "Live/dead staining further corroborated these findings. Confocal laser scanning microscopy (CLSM) images of bacteria after DAPI/propidium iodide (PI) double staining (Figure 6a) showed exclusively blue fluorescence in the control group, indicating intact cell membranes and viable cells, whereas cells treated with 2% Cu@ZnO NPs exhibited strong red PI fluorescence, indicating severe membrane damage and extensive cell death. Intracellular ROS levels were quantified using the DCFH-DA probe (Figure 6b). The treated group displayed significantly higher ROS fluorescence intensity than the control group, confirming that Cu@ZnO NPs effectively induce excessive intracellular ROS accumulation. The generation of intracellular ROS can be attributed primarily to Cu-induced lattice defects and the inherent photocatalytic properties of ZnO, as discussed in Section 2.7.",
+      "textSha256": "e61f10e0919a1c106f3c8b0c91f8ce396c2f1cbaa47103ca1722b4037c2567e9",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:ec1a761b6441ed2aa330b7e5346080a4504e2443a0e2b578952a04dd5eb49b9d",
+      "text": "Cu@ZnO NPs with Cu molar ratios of 1–5% (denoted 1–5% Cu@ZnO, corresponding to Zn:Cu feed ratios of 99:1 to 95:5) were synthesized via a facile solvothermal route using zinc acetate and copper acetate as precursors and diethylene glycol as the solvent (Figure 1; see Section 3.2 for details).",
+      "textSha256": "ec1a761b6441ed2aa330b7e5346080a4504e2443a0e2b578952a04dd5eb49b9d",
+      "section": "2.1. Synthesis and Structural Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:f4d3745e249940af800efe373a92fb9b11057935018f352e689fe379d88eb77e",
+      "text": "Microorganisms in aquaculture environments readily form biofilms on equipment and pipe surfaces, which protect them from disinfectants and antibiotics. The antibiofilm activity of 2% Cu@ZnO NPs was therefore evaluated against the aquaculture-relevant pathogens Vibrio alginolyticus and Vibrio anguillarum [15,17] using the crystal violet staining assay. Untreated control wells exhibited intense purple coloration, indicating substantial biofilm formation, whereas wells incubated with 2% Cu@ZnO NPs at 0.1 mg/mL displayed incomplete biofilm and light staining (Figure 5f). Quantitative analysis of the solubilized crystal violet (OD595) confirmed that biofilm formation was reduced by 80.96% relative to the untreated control (Figure 5e). In addition, treatment of pre-formed (48 h) mature biofilms with the nanoparticles markedly reduced the residual biofilm biomass, demonstrating that the small, positively charged nanoparticles can penetrate the EPS matrix and inactivate the embedded bacteria. According to existing reports [18], this dual ability to inhibit biofilm formation and to disrupt established biofilms addresses a key limitation of conventional antibiotics.",
+      "textSha256": "f4d3745e249940af800efe373a92fb9b11057935018f352e689fe379d88eb77e",
+      "section": "2.3. Structural Characterization and Antibacterial Mechanism of 2% Cu@ZnO NPs",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224099:fdc5cb53f5d04c92519a0e53394ab24a9270b0306f7e9aa5cca8b393ff27fcb5",
+      "text": "Zeta potential measurements (Figure 2c) show that all samples carry a positive surface charge. Among them, 2% Cu@ZnO (sample 98-2) exhibits the most positive zeta potential (≈+20 mV), whereas the value decreases progressively at higher Cu contents, dropping to ≈+5 mV for 5% Cu@ZnO (sample 95-5). Because a highly positive surface charge favors electrostatic attraction to negatively charged bacterial cell walls, the decline in surface charge at excessive doping levels is expected to weaken bacterial adsorption, which provides a further explanation for the volcano-type activity trend described below. The structural origin of this optimum—maximal lattice substitution without surface segregation, the most positive surface charge, and an optimal defect concentration (Section 2.7)—is discussed in detail in Section 2.3 and Section 2.7.",
+      "textSha256": "fdc5cb53f5d04c92519a0e53394ab24a9270b0306f7e9aa5cca8b393ff27fcb5",
+      "section": "2.1. Synthesis and Structural Characterization",
+      "source": {
+        "pmcid": "PMC13807119",
+        "doi": "10.3390/molecules31224099",
+        "url": "https://doi.org/10.3390/molecules31224099",
+        "title": "Engineering of Copper-Doped Zinc Oxide Nanoparticles: Unlocking Synergistic Antibacterial Mechanisms and Biofilm Eradication for Sustainable Aquaculture",
+        "authors": [
+          "Tao Wang",
+          "Jiaqi Wan",
+          "Lijia Liu",
+          "Wei Liu",
+          "Ning Wu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13807119/fullTextXML",
+        "retrievalSha256": "14de489a9a513bc131c8349173b1ff01541b7c4b1d75733d684fe417e1609300"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

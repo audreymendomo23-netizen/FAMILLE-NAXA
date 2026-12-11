@@ -1,0 +1,2095 @@
+{
+  "source": {
+    "pmcid": "PMC13844847",
+    "doi": "10.1007/s42770-026-02167-5",
+    "url": "https://doi.org/10.1007/s42770-026-02167-5",
+    "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+    "authors": [
+      "Cristian Coelho Silva",
+      "Emanuel Vinicius Crisostomo de Souza",
+      "Paulo Agenor Alves Bueno",
+      "Daisy Leticia Ramírez Monzón",
+      "Glacy Jaqueline da Silva"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+    "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+  },
+  "fragments": [
+    {
+      "id": "10.1007/s42770-026-02167-5:01e22d965ebd8a7637255ca5c9d537e37b9fffd493407ae12d54549d50ba2b01",
+      "text": "As plant growth-promoting bacteria, Bacillus spp. may improve nutrient acquisition through phosphate solubilization, siderophore production, organic acid release, and modulation of root architecture through phytohormone-related pathways. Some strains also produce ACC deaminase or stress-related metabolites that reduce plant damage under drought, salinity, or nutritional limitation [91, 96]. These mechanisms may indirectly contribute to increased plant biomass production, root development, and carbon inputs into the soil.",
+      "textSha256": "01e22d965ebd8a7637255ca5c9d537e37b9fffd493407ae12d54549d50ba2b01",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0410d213282ffffe6fd3313ba14b5de81cb1eb700de0881e0a13951ac5bcfa2a",
+      "text": "Studies were considered relevant when they addressed at least one of the following dimensions: (i) establishment, persistence, or agronomic performance of microbial inoculants; (ii) changes in plant biomass, root development, rhizodeposition, or residue production; (iii) changes in microbial biomass, respiration, carbon-use efficiency, necromass, extracellular polymeric substances, or soil aggregation; or (iv) changes in total soil organic carbon or operationally defined carbon fractions, particularly particulate organic matter and mineral-associated organic matter. Studies focused exclusively on pathogen control or plant growth promotion without a plausible connection to plant–soil carbon transfer were used only when necessary to characterize the functional attributes or limitations of a microbial group.",
+      "textSha256": "0410d213282ffffe6fd3313ba14b5de81cb1eb700de0881e0a13951ac5bcfa2a",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0685b47edf4480b4fdd713a2694b0b92682442b5b27d0aa44eee2761bca60f29",
+      "text": "Importantly, stimulation of microbial activity does not necessarily result in greater carbon retention. In a microcosm experiment using fumigated continuous-cropping soils and ^13 C-labeled root exudates, B. velezensis inoculation increased cumulative mineralization of exogenous organic carbon by 27% in dazomet-treated soil and by 22% in dimethyl-disulfide-treated soil relative to fumigation alone [53]. The inoculant restored microbial carbon-processing activity after fumigation but simultaneously increased the conversion of the added carbon into CO₂ and reduced the residual exogenous carbon pool. Because the study traced added root-exudate carbon rather than native SOC, it does not demonstrate priming or a net loss of native soil carbon. Nevertheless, it illustrates a competing pathway through which successful inoculation may accelerate substrate turnover rather than promote carbon retention. Therefore, the current evidence is stronger for plant growth promotion and short-term changes in microbial biomass or activity than for persistent SOC stabilization. Among the studies evaluated here, direct long-term field evidence demonstrating that Bacillus inoculation alone increases micro",
+      "textSha256": "0685b47edf4480b4fdd713a2694b0b92682442b5b27d0aa44eee2761bca60f29",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0bbc5d146bf28c35ca8bd911cca7209a32fb780e01afe753a75eeb3ba3d1d826",
+      "text": "The experimental evidence discussed here is derived mainly from short-term greenhouse studies and applications of microalgal biomass or suspensions. Biomass-based products directly introduce organic carbon into soil, meaning that short-term increases in organic matter cannot be interpreted as in situ carbon sequestration. For products containing metabolically active microalgae, isotopic tracing would be required to distinguish carbon fixed after inoculation from carbon originally introduced with the product. Long-term field studies combining isotopic tracing with physical or density fractionation are therefore required to determine whether microalgal inputs contribute to microbial necromass, aggregate-protected carbon, MAOM, or persistent increases in SOC stocks.",
+      "textSha256": "0bbc5d146bf28c35ca8bd911cca7209a32fb780e01afe753a75eeb3ba3d1d826",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0c13cb9c59d0306057fff7a4ed43600497329b632465f7e84c8e2298e9088dec",
+      "text": "Collectively, these findings support the potential of Pseudomonas-based bioinputs to increase plant-derived carbon inputs under responsive plant–strain–environment combinations. However, the studies considered here do not provide long-term field evidence demonstrating increases in microbial necromass, aggregate-protected carbon, MAOM, or total SOC stocks. Their contribution to soil carbon stabilization should therefore be regarded as plausible but predominantly indirect and context-dependent.",
+      "textSha256": "0c13cb9c59d0306057fff7a4ed43600497329b632465f7e84c8e2298e9088dec",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0e6f2b9f951f7700a4224d22bb99edba3960628ae04b329dc0901d9b489b5c82",
+      "text": "For the critical synthesis, the evidence was organized into three categories: evidence of increased plant-derived carbon inputs, evidence of changes in microbial carbon processing, and direct evidence of carbon stabilization or persistence. Findings were also evaluated according to experimental setting, temporal scale, environmental context, and the carbon-related variables effectively measured. Particular attention was given to inconsistent or null responses, failure of inoculant establishment, competition with resident microbial communities, increased microbial respiration, priming of native soil organic matter, and the possibility that short-term increases in plant biomass or microbial activity may not result in persistent increases in soil organic carbon.",
+      "textSha256": "0e6f2b9f951f7700a4224d22bb99edba3960628ae04b329dc0901d9b489b5c82",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:0ecdeb427497cfa19c6f68c3086885da8297e922bc1b366b4a3af74bb0363889",
+      "text": "The current evidence base remains geographically uneven. A large proportion of studies on microbial bioinputs and biological nitrogen fixation comes from tropical and subtropical agricultural systems, particularly Brazil and other regions of South America, where soybean, maize, sugarcane, and pasture systems have stimulated the development of inoculant technologies [36, 81, 93]. However, extrapolation to temperate, cold, arid, or highly managed systems in North America, Europe, and Asia requires caution. In these regions, lower temperatures, different soil mineralogy, shorter growing seasons, distinct crop rotations, and contrasting regulatory frameworks may alter microbial survival, colonization, and functional expression. Reviews on microbiome interventions for carbon sequestration emphasize that soil carbon responses depend on plant–microbe processes, environmental constraints, management practices, and carbon pool dynamics, indicating that region-specific validation is essential before broad recommendations are made [12, 56]. Future reviews and experimental programs should therefore explicitly compare tropical and temperate systems and prioritize multi-location trials capable o",
+      "textSha256": "0ecdeb427497cfa19c6f68c3086885da8297e922bc1b366b4a3af74bb0363889",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:1aced8eaa3b948ed94720cba08ac71b5d31744fe3e39e6d5f441ec3bcc16e6f9",
+      "text": "In Brazil, P. fluorescens increased maize biomass and yield even under reduced mineral N input, and coinoculation with A. brasilense further amplified productivity gains [79, 80]. Beyond direct plant effects, Pseudomonas can modulate soil microbiota, enhancing productivity through both direct and indirect mechanisms [13]. Well-selected bacterial consortia can also colonize roots stably and improve plant performance under abiotic stress conditions, thereby contributing to greater biomass production and carbon inputs into the soil [90]. Nevertheless, the agronomic performance of Pseudomonas-based inoculants is not consistent across experimental conditions. A meta-analysis comprising 945 observations from 73 pot and 41 field experiments found an overall mean increase of 9.3% in crop growth or yield following the application of different microbial and non-microbial bio-effectors, whereas the overall effect on root biomass showed a positive but statistically non-significant trend (response ratio = 1.11, P = 0.079; 95% CI: 0.99–1.24) [68]. Because this overall estimate included several categories of bio-effectors, it should not be interpreted as a Pseudomonas-specific effect. More specif",
+      "textSha256": "1aced8eaa3b948ed94720cba08ac71b5d31744fe3e39e6d5f441ec3bcc16e6f9",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:1f7a8c410c7548124c0e31ff73ced724b379abbf63db97e467fd469787015735",
+      "text": "T. harzianum also enhances beneficial interactions and productivity gains when co-applied with arbuscular mycorrhizal fungi, including in non-host Brassicaceae species [76]. Such interactions may contribute indirectly to greater plant biomass production and belowground carbon inputs, reinforcing the importance of fungal bioinputs within biologically based soil management strategies.",
+      "textSha256": "1f7a8c410c7548124c0e31ff73ced724b379abbf63db97e467fd469787015735",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:21e62860fb8e0578f0f3157cc03a7fa9350d173e4943ec8213002e68cf318be5",
+      "text": "Effective agricultural systems must regard soil as a living ecosystem whose functionality emerges from the interaction among physical, chemical, and biological components. The soil microbiota — including bacteria, fungi, archaea, viruses, and microalgae — orchestrates vital processes such as nutrient cycling, aggregate formation, and regulation of the carbon cycle, thereby sustaining fertility and structural stability. This ecological perspective reinforces the understanding that soil management depends not only on inputs, but also on the functional capacity of the microbial community that inhabits it.",
+      "textSha256": "21e62860fb8e0578f0f3157cc03a7fa9350d173e4943ec8213002e68cf318be5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:257814d4bf8b9af9094f423af7ff17c2dcfaacb9e35cc5b88b4456789738887d",
+      "text": "Integrated with precision agriculture, microbial management reduces input consumption and contributes to climate adaptation [38]. Nevertheless, challenges persist regarding product formulation, stability, and regulation, which constrain large-scale field adoption [16, 92, 94]. To avoid a fragmented description of individual microbial taxa, the main microbial groups discussed in this review are organized according to their dominant functional traits and their potential contributions to soil carbon stabilization.",
+      "textSha256": "257814d4bf8b9af9094f423af7ff17c2dcfaacb9e35cc5b88b4456789738887d",
+      "section": "Representative microbial groups associated with soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:25a9110fc1ef55df32ce023a3eb49a25948ecec70f7f2186a004593cb0cb5f04",
+      "text": "Publications were excluded when they lacked a clear connection with agricultural microbial bioinputs or soil carbon processes, provided insufficient methodological information for interpretation, consisted only of conference abstracts, or presented claims that could not be traced to original or peer-reviewed evidence. Duplicate publications identified across databases and publisher platforms were consolidated during reference screening and considered only once.",
+      "textSha256": "25a9110fc1ef55df32ce023a3eb49a25948ecec70f7f2186a004593cb0cb5f04",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:26f1e42fdfd885aaf0fb90633cc547c055c61dd3ac2127004483a47291c496fe",
+      "text": "Experimental evidence indicates that microalgal biomass can modify short-term carbon-related soil properties, although this does not necessarily represent persistent carbon stabilization. In a 57-day greenhouse pot experiment, suspensions of C. vulgaris and Scenedesmus obliquus replaced 50% of mineral N fertilizer and approximately doubled lettuce fresh biomass relative to the fully mineral-fertilized treatment [5]. Microalgal application increased soil β-glucosidase activity in most treatments, whereas significantly higher dehydrogenase activity relative to mineral fertilization was observed at the highest application dose. These responses indicate stimulation of microbial activity and decomposition of the organic compounds introduced with the microalgal biomass. However, a significant increase in soil organic matter was observed only with the highest dose of S. obliquus, whereas C. vulgaris did not significantly increase this property. The authors further noted that mineralization of the applied biomass limited its accumulation in soil after a single application. Therefore, increased microbial activity following microalgal application may promote nutrient cycling and plant growth",
+      "textSha256": "26f1e42fdfd885aaf0fb90633cc547c055c61dd3ac2127004483a47291c496fe",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:2b932c594e65360e415fa7e42698d1e01e64977b6467b682ba79c2c7237820c5",
+      "text": "Nevertheless, important knowledge gaps remain. Direct evidence linking microbial inoculation to sustained increases in soil organic carbon stocks under field conditions is still limited, and most available studies evaluate short-term agronomic responses rather than long-term carbon stabilization processes [12]. Furthermore, the relative importance of microbial biomass, necromass formation, aggregate protection, and MAOM formation across different soils, climates, and production systems remains insufficiently understood [12, 47].",
+      "textSha256": "2b932c594e65360e415fa7e42698d1e01e64977b6467b682ba79c2c7237820c5",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:2da163b5ebc9eb85c8275adb60bdfa6eb961588f1c1e7f0a7a5385ef91f2819e",
+      "text": "From the perspective of soil carbon stabilization, the importance of Bradyrhizobium, Azospirillum, and Rhizobium lies primarily in their indirect effects on carbon inputs rather than in direct carbon sequestration. By increasing plant biomass production, root growth, and nutrient-use efficiency, these microorganisms may enhance the amount of carbon entering the soil through rhizodeposition and plant residues [18, 47]. The subsequent microbial processing of these carbon inputs can influence microbial biomass formation, carbon-use efficiency (CUE), and microbial necromass accumulation [23, 40, 52]. These processes may ultimately contribute to the formation of mineral-associated organic matter (MAOM), which is recognized as one of the most persistent pools of soil organic carbon [47]. Therefore, nitrogen-fixing bioinputs should be viewed as biological drivers of plant–soil carbon transfer processes that may contribute to long-term soil carbon stabilization when combined with appropriate soil management practices.",
+      "textSha256": "2da163b5ebc9eb85c8275adb60bdfa6eb961588f1c1e7f0a7a5385ef91f2819e",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:2f157684cb82f2310439e5ec565217c048eab5cd889288d38b476315bb3da9f3",
+      "text": "Therefore, microbial bioinputs are unlikely to function as direct carbon sequestration agents. Instead, their potential contribution to soil carbon stabilization arises from their capacity to enhance plant–soil carbon transfer and to support microbial transformation pathways that favor microbial biomass formation, necromass accumulation, and MAOM formation. Under this framework, microbial bioinputs should be viewed as biological drivers of carbon-input and carbon-transformation processes rather than as direct agents of carbon sequestration. Consequently, the effectiveness of microbial bioinputs in promoting carbon stabilization depends not only on microbial activity itself, but also on the efficiency with which plant-derived carbon is transformed and protected within the soil matrix.",
+      "textSha256": "2f157684cb82f2310439e5ec565217c048eab5cd889288d38b476315bb3da9f3",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:355a808a236d50bd74a8200ea270826a70d85c4ef69429972673b4d58d8351e3",
+      "text": "bilization indirectly, especially when they improve root growth, rhizodeposition, residue inputs, nutrient acquisition, and microbial transformation of organic substrates. However, these effects should be interpreted as potential mechanisms requiring long-term field confirmation rather than as guaranteed outcomes of inoculation.",
+      "textSha256": "355a808a236d50bd74a8200ea270826a70d85c4ef69429972673b4d58d8351e3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:3cb0ad925a569da1f8eceb781417e4130d96940b00148f8de45afb66ea1afb85",
+      "text": "Microbial bioinputs can be applied individually or as microbial consortia composed of organisms with complementary functional traits, such as biological nitrogen fixation, phosphorus solubilization, phytohormone synthesis, pathogen suppression, stress mitigation, or improvement of root system architecture. In contrast to single-strain inoculants, microbial consortia may provide functional redundancy and broader metabolic coverage, but they may also introduce competition among inoculated strains or unpredictable interactions with resident microbial communities. Therefore, the agronomic value of co-inoculation depends on compatibility among strains, host specificity, inoculant dose, carrier formulation, application method, nutrient status, and environmental context [54, 55, 61].",
+      "textSha256": "3cb0ad925a569da1f8eceb781417e4130d96940b00148f8de45afb66ea1afb85",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:3cf1ace0853fce1b58e84071107bac56ac6fb6d7fe1d009544a601c1daa8e261",
+      "text": "The use of A. brasilense–based inoculants in maize and sugarcane, combined with reduced mineral N inputs, tends to increase biomass and nutrient uptake without compromising yield [21]. The Azospirillum brasilense strains Ab-V5 and Ab-V6 have been widely used as inoculants in Brazilian agriculture [37, 81]. These responses are commonly associated with improvements in root development, nutrient acquisition, and plant vigor, resulting in greater above and belowground biomass production. The magnitude of these responses varies substantially among experiments. A meta-analysis of Brazilian maize trials found mean increases of 12.1% in root mass, 4.3% in leaf N concentration, 5.4% in grain yield, and 3.6% in grain N concentration following A. brasilense inoculation [11]. Moreover, positive responses are not universal. In a three-year field experiment comprising three maize and two black oat growing seasons, seed inoculation with A. brasilense did not increase the productivity of either crop and did not improve their response to N fertilization [75]. Consequently, increased plant-derived carbon inputs cannot be assumed when inoculation does not produce consistent gains in root or shoot bio",
+      "textSha256": "3cf1ace0853fce1b58e84071107bac56ac6fb6d7fe1d009544a601c1daa8e261",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:4d9f167617273d6bf01f32c01e7bf85fe061d9f22d998f2394ccf1de039a89da",
+      "text": "Field-scale responses nevertheless vary among strains. Under commercial tomato-production conditions, involving nine individual microbial strains and two consortia, most inoculants produced weak effects on plant growth. T. afroharzianum T22 increased total and marketable tomato yield by 15% and 14%, respectively, whereas the tested T. harzianum T78 strain did not significantly increase yield [64]. These contrasting responses within the same experiment demonstrate that benefits cannot be generalized at the genus level. Moreover, the experiment was conducted during a single cropping season under protected commercial production in southern Spain and did not quantify root-derived carbon inputs, microbial necromass, soil aggregation, MAOM, or SOC stocks. Thus, the available evidence is considerably stronger for strain-specific improvements in plant performance than for persistent soil carbon stabilization.",
+      "textSha256": "4d9f167617273d6bf01f32c01e7bf85fe061d9f22d998f2394ccf1de039a89da",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:4eca988f5e7f33c99595ba3e27ff521d31a4d7102c5051fa105af5c791014763",
+      "text": "In contrast, tropical agricultural systems have become important environments for the bioprospecting of native microorganisms adapted to local edaphoclimatic conditions and showing promise for biological nitrogen fixation and carbon retention. This is especially relevant in glyphosate-tolerant cultivars, where herbicide-based management can alter soil microbial communities, reinforcing the importance of selecting resilient native strains [14]. In pastures and Cerrado ecosystems, species such as Azospirillum brasilense and Pseudomonas fluorescens enhance microbial biomass and soil structural stability, with higher carbon stocks observed in wooded and minimally disturbed systems [6, 31, 69].",
+      "textSha256": "4eca988f5e7f33c99595ba3e27ff521d31a4d7102c5051fa105af5c791014763",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:4feae62ab3af8699276163881038fcf67e12780f4fd0dbb832f0bc3509ce7d83",
+      "text": "The integration of microbiological management with conservation practices—such as no-tillage, crop rotation, and the maintenance of crop residues—enhances carbon and nutrient cycling, reduces dependence on fossil-based inputs, and aligns production systems with the principles of low-carbon agriculture [7, 58]. Thus, the effectiveness of inoculants does not occur in isolation but within a management context that can either amplify or constrain their performance. Recent evidence indicates that sustainability can be assessed through biogeochemical indicators and functional diversity metrics, which translate into climatic resilience and productive stability [84].",
+      "textSha256": "4feae62ab3af8699276163881038fcf67e12780f4fd0dbb832f0bc3509ce7d83",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:5086db9f69d5fc04d084bb88e577d4e6f0df9ded8b8422e4b18b73ae4e020331",
+      "text": "In sandy or degraded soils, experimental co-inoculation involving bacteria and microalgae has shown potential to improve soil nutrient status, plant establishment, and structural indicators. However, such results should be interpreted within the specific experimental conditions in which they were obtained, including soil type, inoculum origin, plant species, and duration of evaluation. Microalgae such as Chlorella vulgaris and related taxa have been investigated as biofertilizers, biostimulants, and biomass sources capable of supplying organic compounds, nutrients, and metabolites with potential effects on plant growth and soil biological activity [24, 28, 63]. These studies are valuable as proof-of-concept evidence for biological soil rehabilitation, but they do not yet provide a generalizable basis for predicting long-term carbon stabilization across agricultural regions.",
+      "textSha256": "5086db9f69d5fc04d084bb88e577d4e6f0df9ded8b8422e4b18b73ae4e020331",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:53c77e6dd0c1774580d3e55b5459112d350a59faf915cdb0aec7972fc2f79104",
+      "text": "In legume-based systems, the co-inoculation of Bradyrhizobium spp. and Azospirillum spp. has been investigated mainly as a strategy to improve nodulation, root development, biological nitrogen fixation, and crop performance. The expected synergy is based on complementary mechanisms: Bradyrhizobium establishes symbiotic nitrogen fixation in root nodules, whereas Azospirillum may stimulate root growth and nutrient uptake through phytohormone production and associative plant growth-promoting activity [36, 81]. Nevertheless, the magnitude of these responses varies among cultivars, soil conditions, inoculant formulations, seed-treatment compatibility, and management practices. Biological nitrogen fixation in legumes depends strongly on strain competitiveness, persistence, nodule occupancy, and host compatibility, which explains why co-inoculation responses should be interpreted under defined agronomic contexts [61]. Therefore, claims regarding soil carbon retention should be framed as indirect consequences of improved plant growth, root biomass, and residue inputs, rather than as direct evidence of long-term soil carbon sequestration.",
+      "textSha256": "53c77e6dd0c1774580d3e55b5459112d350a59faf915cdb0aec7972fc2f79104",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:5a6979fb6c26b37d917368aa3d6261052ba1321892ed50615ce7f00d7e4a0108",
+      "text": "In a semiarid experiment, Kheirfam [42] reported an increase in soil carbon after 60 days of inoculation with bacteria, including Azotobacter and Bacillus subtilis, and cyanobacteria from biological soil crusts. Extrapolation of the 60-day results to an annual scale yielded an estimated carbon sequestration potential of up to 3.93 t CO₂ ha⁻¹ yr⁻¹ under the experimental conditions. In sandy soils, consortia with microalgae have enhanced nutrient levels and structural stability [74]. These effects are more pronounced in resource-limited environments and contrast with perennial systems, where continuous root inputs and no-tillage practices promote gradual carbon accumulation [26, 46].",
+      "textSha256": "5a6979fb6c26b37d917368aa3d6261052ba1321892ed50615ce7f00d7e4a0108",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:5c3274a904837d148f1b6b67000ce092f2b6caf8824bc3538572ab19ef36814a",
+      "text": "The selected evidence was prioritized according to its direct relevance to soil carbon stabilization, experimental design, study duration, variables measured, and level of environmental realism. Long-term field studies and investigations measuring soil carbon stocks or physically and chemically defined carbon fractions were given greater interpretive weight than short-term field trials, greenhouse experiments, laboratory incubations, or studies reporting plant-growth responses alone. Meta-analyses and broader syntheses were used to contextualize the magnitude, variability, and consistency of responses across environments.",
+      "textSha256": "5c3274a904837d148f1b6b67000ce092f2b6caf8824bc3538572ab19ef36814a",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:5c94c2889150b4b4742c2c9469504c89e19002cbf170228a28e72a16810bb9d5",
+      "text": "ically, the commercial inoculant Proradix, containing Pseudomonas sp. DSMZ13134, produced a significant 7% increase in maize growth or yield under controlled conditions but no detectable effect under field conditions (response ratio = 1.00, P = 0.87; 95% CI: 0.96–1.05). These results indicate that positive responses observed under controlled conditions do not necessarily translate into increased biomass under field conditions; consequently, additional plant-derived carbon inputs cannot be assumed. Successful performance may be influenced by inoculant establishment and root colonization, crop species or genotype, soil properties, environmental conditions, formulation, and inoculation method.",
+      "textSha256": "5c94c2889150b4b4742c2c9469504c89e19002cbf170228a28e72a16810bb9d5",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:6a65fc1318b97ae2c7609fc233151104dd82e1738f35dd2466690f0df91c72bc",
+      "text": "Despite these common traits, Bacillus should not be treated as a functionally uniform group. B. subtilis is widely associated with rhizosphere colonization and plant growth promotion, while B. megaterium has been used in phosphate-solubilizing inoculants. Therefore, Bacillus-based bioinputs should be described at species and preferably strain level, since field responses depend on formulation, dose, target crop, soil properties, climate, and compatibility with other microbial or chemical inputs [93, 96]. These mechanisms may contribute indirectly to SOC stabilization through increased root biomass and rhizosphere carbon inputs.",
+      "textSha256": "6a65fc1318b97ae2c7609fc233151104dd82e1738f35dd2466690f0df91c72bc",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:6a85152f80662f49381f5df17ac9eb54facaf7614b5bc603ee185f85fd8c43b7",
+      "text": "Future research should prioritize long-term, multi-environment experimental networks integrating microbial ecology, plant physiology, and soil carbon science. These studies should combine 13 C isotope tracing to distinguish plant-derived, inoculant-derived, and native soil carbon; amino-sugar biomarkers to quantify microbial necromass; physical or density fractionation to separate particulate organic matter and mineral-associated organic matter; and metagenomic and metatranscriptomic approaches to identify microbial functions associated with carbon transformation and persistence. Simultaneous measurements of plant performance, microbial carbon-use efficiency, respiration, aggregate stability, necromass accumulation, and changes in soil carbon stocks will be required. Standardized indicators and harmonized sampling protocols will also be essential for comparing results across soils, climates, crops, and management systems [12].",
+      "textSha256": "6a85152f80662f49381f5df17ac9eb54facaf7614b5bc603ee185f85fd8c43b7",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:6e1e55fd2b78de30040ee918aad08ad3d9be352211be7b90fc34d4703269a31c",
+      "text": "In the advancement of agricultural biotechnology, autotrophic microorganisms such as microalgae have been discussed as multifunctional alternatives capable of reducing the use of chemical inputs while providing biomass rich in bioactive compounds [20, 24, 45, 77]. Chlorella vulgaris is a representative example, standing out as a biofertilizer and biostimulant across diverse cropping systems [5, 28, 63, 72], with evidence of improvements in plant growth and nutrient status [66, 89, 95]. Additionally, there is growing investigation into its use in soil recovery and bioremediation [1, 17, 30]. Through their effects on biomass production, nutrient cycling, and soil biological activity, microalgal bioinputs may represent complementary tools for increasing carbon inputs and improving soil functioning.",
+      "textSha256": "6e1e55fd2b78de30040ee918aad08ad3d9be352211be7b90fc34d4703269a31c",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:75097d84d2d5b02d600f3759aa95c4ec028f5956ff213a9c60214c7be2eefce9",
+      "text": "The most persistent effects of microbial management on soil carbon are expected to arise from cumulative processes rather than from short-term inoculation responses. Mycorrhizal fungi can receive a substantial fraction of plant-assimilated carbon and transfer part of this carbon belowground through extraradical mycelium. Global estimates suggest that approximately 13.12 Gt CO₂e fixed by terrestrial plants may be allocated annually, at least temporarily, to mycorrhizal mycelium, although these estimates are uncertain and should not be interpreted as permanent sequestration [34]. Microbial necromass is also increasingly recognized as an important precursor of stable soil organic matter, especially when microbial residues interact with mineral surfaces and contribute to mineral-associated organic matter (MAOM) formation [40, 52]. Therefore, microbial bioinputs may contribute to carbon stabilization mainly when they increase plant carbon inputs and favor microbial pathways that transform labile carbon into protected organic matter fractions.",
+      "textSha256": "75097d84d2d5b02d600f3759aa95c4ec028f5956ff213a9c60214c7be2eefce9",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:76b6c492fe22f83eecd5b6c7455b4431c05400751c206550bfd338fb9bd3fc1a",
+      "text": "Because this study is a critical narrative review, no formal systematic-review protocol, exhaustive record-counting procedure, risk-of-bias assessment, or pooled effect-size calculation was applied. Approximately 100 publications were retained and cited in the final synthesis based on their relevance to the scope of the review and their contribution to the critical evaluation of the evidence. This number refers to publications incorporated into the manuscript rather than to an exhaustive count of all records retrieved from each database. Meta-analytical results from previous publications were considered only when the original studies clearly reported their scope, sample size, and effect estimates. Accordingly, this review does not claim exhaustive coverage of all available publications. Instead, it provides a conceptually structured and critical assessment of the strength, limitations, and transferability of the evidence connecting microbial bioinputs with soil carbon stabilization.",
+      "textSha256": "76b6c492fe22f83eecd5b6c7455b4431c05400751c206550bfd338fb9bd3fc1a",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:77a60a90de37cdf3deb782ba4136cc7ad138da4e89455369f9f629425d671b10",
+      "text": "The genus Bacillus deserves specific treatment because it concentrates several traits that are valuable for microbial bioinput development. Bacillus species form resistant endospores, tolerate industrial processing better than many non-sporulating bacteria, and can persist in formulations under variable storage and field conditions. Their agronomic relevance is associated mainly with plant growth promotion and stress mitigation, explaining the expansion of Bacillus-based biofertilizers in agricultural systems, including tropical agriculture [25, 91, 93, 96].",
+      "textSha256": "77a60a90de37cdf3deb782ba4136cc7ad138da4e89455369f9f629425d671b10",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:78f5541faa218a64227dfe341e3e7911dc0d79914e6aa5ac3cca4f041018ee63",
+      "text": "Biological management with microorganisms represents a sustainable strategy to restore soil health, stimulate plant development, and reduce the reliance on chemical inputs. Advances involving plant growth-promoting bacteria (PGPB), mycorrhizal fungi, and other beneficial microorganisms have consolidated their application across diverse agricultural systems. These organisms participate in nutrient cycling and enhance the efficiency of N and P utilization, thereby strengthening plant tolerance to biotic and abiotic stresses [44, 71].",
+      "textSha256": "78f5541faa218a64227dfe341e3e7911dc0d79914e6aa5ac3cca4f041018ee63",
+      "section": "Representative microbial groups associated with soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:8181e9bda2500c0cdacbf0ed2d95b808694ca48c60055caa7a248e7091b60cff",
+      "text": "f distinguishing general microbial mechanisms from region-specific responses.",
+      "textSha256": "8181e9bda2500c0cdacbf0ed2d95b808694ca48c60055caa7a248e7091b60cff",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:844d92a73a4ad891e4f794b0be550d16a19c072fecf4e776ec03f914b4fe8e95",
+      "text": "In an exploratory synthesis of 50 paired observations from 11 studies, microbial CUE was 12% higher under reduced tillage or no-tillage than under conventional tillage [35]. The synthesis found no evidence that higher CUE was associated with higher SOC content in these comparisons.",
+      "textSha256": "844d92a73a4ad891e4f794b0be550d16a19c072fecf4e776ec03f914b4fe8e95",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:844e89bb75ca1d5ea4737d451f5f2d1cfdcd0f701a7a7ffe91586020deb5d579",
+      "text": "The search combined terms related to “microbial bioinputs,” “microbial inoculants,” “biofertilizers,” “plant growth-promoting bacteria,” “plant growth-promoting microorganisms,” “microbial consortia,” “soil organic carbon,” “soil carbon stabilization,” “carbon-use efficiency,” “microbial biomass,” “microbial necromass,” “mineral-associated organic matter,” “soil aggregation,” “rhizodeposition,” “priming effect,” “plant–microbe interactions,” “nutrient cycling,” and “field performance.” Carbon-related terms were also combined with the microbial groups most frequently used as agricultural inoculants, including Bacillus, Azospirillum, Bradyrhizobium, Rhizobium, Pseudomonas, Trichoderma, mycorrhizal fungi, and microalgae.",
+      "textSha256": "844e89bb75ca1d5ea4737d451f5f2d1cfdcd0f701a7a7ffe91586020deb5d579",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:85208cd02b12baea2aca1afc65607fa8131e7cb00004b23f8c73dd5530c26889",
+      "text": "Experimental evidence indicates that Bacillus inoculation can also modify microbial carbon processing, although the available studies have predominantly been conducted under controlled and relatively short-term conditions. In a 90-day laboratory incubation, Zheng et al., [97] reported that the treatment containing only a B. subtilis microbial agent initially increased microbial biomass carbon by 124.47% relative to the control at day 0 and subsequently affected microbial biomass nitrogen, enzyme activities, and microbial community composition. However, this initial increase does not demonstrate persistent carbon retention, and the study did not quantify microbial necromass, particulate organic matter, or mineral-associated organic matter. Furthermore, the treatments combining the inoculant with biochar could not separate microbial effects from the direct addition of biochar-derived carbon. In a 120-day greenhouse experiment using engineered gravel soil, Han et al., [33] reported that B. subtilis increased soil organic carbon by 28.60%, aboveground biomass by 102.75%, and belowground biomass by 77.52% relative to the control. Although these findings indicate increased plant-derived ",
+      "textSha256": "85208cd02b12baea2aca1afc65607fa8131e7cb00004b23f8c73dd5530c26889",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:91d3379aef530124c9965114fdaf59564817ce572a3a23fe7bf928c87761f86b",
+      "text": "The interaction between microbial processes and conservation management is particularly important for carbon stabilization. Long-term no-tillage, crop rotation, residue retention, and balanced nutrient supply can modify soil aggregate structure and reduce stoichiometric constraints on microbial metabolism. In an aggregate-based incubation study, Mo et al., [65] showed that microbial CUE and straw-induced priming effects varied among aggregate-size classes and were regulated by tillage history and balanced nutrient supply. Specifically, CUE of straw residue was higher in microaggregates than in mega- and macroaggregates under the conditions evaluated, while long-term no-tillage increased microbial CUE mainly by reducing C–nutrient stoichiometric imbalance [65]. These findings indicate that physical protection, nutrient balance, and microbial metabolism jointly regulate priming effects and carbon retention. Therefore, microbial inoculants should be evaluated together with tillage history, residue management, and nutrient availability, rather than independently from the broader soil-management system.",
+      "textSha256": "91d3379aef530124c9965114fdaf59564817ce572a3a23fe7bf928c87761f86b",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:9663c203e2dd7fcdc227bcf4b7192b2ea2669be2336f20ce3f886fe046ec1962",
+      "text": "Quantitative evidence confirms that some of these effects can result in greater plant-derived carbon inputs, although responses remain dependent on the inoculation strategy and experimental context. A global meta-analysis comprising 59 studies published between 1992 and 2021 found that co-inoculation of legumes with rhizobia and Trichoderma spp. reduced disease incidence by 44% and increased root mass by 17%, shoot N content by 8%, and grain yield by 14%, relative to inoculation with rhizobia alone [9]. The increase in root biomass is particularly relevant as a potential pathway for greater belowground carbon inputs. However, because the treatments involved co-inoculation, the individual contribution of Trichoderma could not be separated from its interaction with rhizobia, and the studies did not demonstrate corresponding increases in persistent SOC fractions.",
+      "textSha256": "9663c203e2dd7fcdc227bcf4b7192b2ea2669be2336f20ce3f886fe046ec1962",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:97416bb8a48498ce32a250a258a5e689c988e7153e4664fa82b2f645e24675cf",
+      "text": "bial necromass, aggregate-protected carbon, MAOM, or total SOC stocks remains scarce.",
+      "textSha256": "97416bb8a48498ce32a250a258a5e689c988e7153e4664fa82b2f645e24675cf",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:9775cd84827604ff75b4b8a0ca94c53dddcc329959736cae4a59781d0eebb3ac",
+      "text": "Experimental evidence directly connecting these inoculants with soil carbon processing remains comparatively limited. In a field experiment involving a maize–Urochloa–rice sequence, inoculation of upland rice with A. brasilense increased grain yield by 19%, from 4568 to 5439 kg ha⁻¹, and increased soil organic C from 19.75 to 20.95 g kg⁻¹, corresponding to an increase of approximately 6.1% [86]. However, soil C–CO₂ release did not differ between inoculated and non-inoculated treatments, and microbial biomass C responses depended on interactions between rice inoculation and the preceding cover crop. Moreover, the experiment was conducted within an established no-tillage system and included different inoculated and non-inoculated cover crops, making it difficult to extrapolate the observed increase in organic C to inoculation as an isolated practice or to infer its persistence.",
+      "textSha256": "9775cd84827604ff75b4b8a0ca94c53dddcc329959736cae4a59781d0eebb3ac",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:9ab1d4509c5231fac4d1e348780786c855dddcc0d42ba4da871b95dc8a295fda",
+      "text": "carbon inputs and short-term changes in SOC, the experimental duration and artificial substrate do not allow conclusions regarding the persistence of the accumulated carbon. In another controlled experiment, the combined application of B. subtilis and moss increased aggregate stability and reduced dissolved organic carbon losses under simulated rainfall in cold-region Mollisols [50]. However, the strongest responses were observed under co-inoculation and therefore cannot be attributed exclusively to B. subtilis. Collectively, these studies support potential effects on plant carbon inputs, microbial activity, and physical carbon retention, but their controlled conditions and short duration limit extrapolation to long-term agricultural field conditions.",
+      "textSha256": "9ab1d4509c5231fac4d1e348780786c855dddcc0d42ba4da871b95dc8a295fda",
+      "section": "Multifunctionality of the genus Bacillus",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:a03579072a17477b46375c254896fda5b5a42b4a992954d01380227d0f9d3635",
+      "text": "Soil organic carbon (SOC) is a key component of soil fertility, structure, water retention, aggregate stability, and resilience to degradation. Its persistence depends not only on the amount of plant-derived carbon entering the soil, but also on microbial processing, organo-mineral interactions, aggregate protection, and the balance between microbial growth and respiration [18, 47]. Microbial carbon-use efficiency (CUE) influences the proportion of assimilated carbon allocated to microbial biomass and necromass rather than released as CO₂ through respiration. Microbial-derived compounds and necromass are increasingly recognized as important precursors of persistent soil organic matter, especially when microbial residues interact with mineral surfaces and become incorporated into mineral-associated organic matter (MAOM) [40, 52]. In parallel, extracellular polymeric substances, fungal hyphae, root exudates, and microbial biofilms may contribute to soil aggregation and physical protection of organic matter, but these processes are regulated by soil texture, mineralogy, nutrient availability, moisture, and management history [47, 65]. Thus, microbial bioinputs may influence carbon sta",
+      "textSha256": "a03579072a17477b46375c254896fda5b5a42b4a992954d01380227d0f9d3635",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:a35737abad111358cc139f819ab589d727ed89f6901e120aca615bfd57151429",
+      "text": "In biological soil management, beneficial microorganisms are used to enhance nutrient-use efficiency, stimulate plant growth, suppress pathogens, and improve plant tolerance to abiotic stresses. Plant growth-promoting bacteria (PGPB), including genera such as Azospirillum, Bacillus, Pseudomonas, Bradyrhizobium, and related taxa, act through multiple mechanisms, including biological nitrogen fixation, phosphate solubilization, siderophore production, phytohormone synthesis, modulation of plant defense responses, and competitive exclusion of pathogens [8, 44, 70]. Nevertheless, field performance is not intrinsically consistent and depends on strain identity, host genotype, soil physicochemical properties, formulation quality, application timing, nutrient status, and competition with the native microbiota [54, 55, 61]. Therefore, microbial bioinputs should be discussed not as universally effective technologies, but as biologically complex interventions whose success requires experimental validation under defined edaphoclimatic and management conditions.",
+      "textSha256": "a35737abad111358cc139f819ab589d727ed89f6901e120aca615bfd57151429",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:a4c58fdb4c9ed85ea0d03f8004225a02774b97c0fc0fdc5dbfba184637ed2f5f",
+      "text": "These responses contrast with observations from temperate regions, where autotrophic microbial fixation responds only marginally to warming, accounting for approximately 1% of microbial carbon, while increases in soil respiration indicate a risk of net C losses. Although recent studies suggest that no-tillage can restore certain aspects of the soil’s biogeochemical coherence and reactivate genes associated with C and N cycling, robust long-term evidence confirming the persistence and stability of these effects across extended temporal scales is still lacking [2, 3, 85].",
+      "textSha256": "a4c58fdb4c9ed85ea0d03f8004225a02774b97c0fc0fdc5dbfba184637ed2f5f",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:a64b76aa0871487f16fb1b50b8e9a5154a9eb170063aa9cdd498fa7125e93f09",
+      "text": "The potential contribution of microbial bioinputs to soil carbon stabilization should be understood as a sequential and indirect process [12]. Microbial inoculants may increase plant biomass production, root development, nutrient-use efficiency, rhizodeposition, and residue inputs [21, 29, 37, 79, 81, 88]. These effects enhance the transfer of plant-derived carbon to the soil, providing the substrate required for microbial growth and transformation processes. Root-derived carbon is particularly important because rhizodeposition supplies a continuous source of readily available carbon to soil microorganisms, stimulating microbial activity and the formation of microbial biomass. In addition, increased root growth and residue production may contribute to greater carbon inputs belowground, creating conditions that favor subsequent stabilization processes [18, 47]. However, increased carbon inputs alone do not necessarily result in long-term carbon stabilization.",
+      "textSha256": "a64b76aa0871487f16fb1b50b8e9a5154a9eb170063aa9cdd498fa7125e93f09",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:a9007d356948e79df7d315910356a5fbfed888fccf4d034efd7e8034bb1b9027",
+      "text": "The stabilization of microbial-derived carbon depends on its interaction with mineral surfaces and its incorporation into mineral-associated organic matter (MAOM), as well as on physical protection within soil aggregates [18, 40, 47, 52]. Current concepts of soil carbon persistence emphasize that long-term stabilization is determined less by the intrinsic chemical recalcitrance of plant residues and more by the efficiency of microbial transformation processes and subsequent protection mechanisms. When microbial residues interact with reactive mineral surfaces, they may become incorporated into MAOM, which generally exhibits longer residence times than particulate organic matter. Likewise, the formation and stabilization of soil aggregates can physically protect organic matter from decomposition, further contributing to carbon persistence [47, 65].",
+      "textSha256": "a9007d356948e79df7d315910356a5fbfed888fccf4d034efd7e8034bb1b9027",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:aa072006ed4b77a9c157e64ff885cd591d4c8480d7647066c980336a530bffe3",
+      "text": "1.0%, nodule number by 5.4%, nodule mass by 10.6%, and grain yield by 3.2% relative to conventional inoculation with Bradyrhizobium alone. However, responses were influenced by soil texture, climate, tillage system, cultivar growth habit, and baseline productivity, indicating that agronomic benefits are quantitatively modest and strongly context-dependent [10].",
+      "textSha256": "aa072006ed4b77a9c157e64ff885cd591d4c8480d7647066c980336a530bffe3",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:ac5d4b0daf681488d6595cfa174ec5f75bfde0fb4843d0387c46bb50f8101927",
+      "text": "The framework proposed in Fig. 1 is not intended to represent a mathematical model or a network generated by computational analysis. Rather, it is an integrative conceptual synthesis derived from mechanisms described in the literature. Its novelty does not lie in proposing new mechanisms of soil carbon persistence, but in organizing the available evidence on microbial bioinputs across rhizosphere, soil, and agroecosystem scales and distinguishing direct plant-growth mechanisms from indirect pathways potentially associated with soil carbon stabilization. This distinction is necessary because soil carbon persistence emerges from interacting processes of plant carbon input, microbial transformation, mineral association, aggregation, and environmental constraints, rather than from inoculation alone [18, 40, 47, 56].",
+      "textSha256": "ac5d4b0daf681488d6595cfa174ec5f75bfde0fb4843d0387c46bb50f8101927",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:b21ff778527b02ba6abcd2d9ad65164a4929d22581192b5780f91333de6c89b1",
+      "text": "This article was structured as a critical narrative review rather than a systematic review or meta-analysis. Its purpose was to integrate and critically evaluate evidence from microbial biotechnology, plant–microbe interactions, soil microbiology, and soil carbon science, with particular emphasis on the extent to which microbial bioinputs may contribute to soil carbon stabilization. The review was guided by recommendations for transparent narrative-review methodology, including a clearly defined scope, critical synthesis of the evidence, and avoidance of unsupported generalizations [73, 87].",
+      "textSha256": "b21ff778527b02ba6abcd2d9ad65164a4929d22581192b5780f91333de6c89b1",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:b7d7f706beb109e2ce550b9f1c23f4f59ce5108471adb5a4b03cf64081032ac8",
+      "text": " but cannot be interpreted automatically as net carbon stabilization.",
+      "textSha256": "b7d7f706beb109e2ce550b9f1c23f4f59ce5108471adb5a4b03cf64081032ac8",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:b82db3a2347b4fe6b67691d1f60dd9946e5ae67487aa2de6020847ae1efeb1b5",
+      "text": "The genus Rhizobium establishes highly specialized symbioses with legumes, enabling biological nitrogen fixation through root nodules and contributing substantially to plant nitrogen nutrition [41, 57, 59]. Although symbiotic efficiency varies according to plant genotype, bacterial strain, and environmental conditions [41, 51], successful nodulation generally promotes plant growth and increases the quantity of carbon transferred belowground through roots, rhizodeposition, and crop residues. Quantitative synthesis nevertheless indicates that these responses remain predominantly agronomic. Across 68 studies conducted in seven countries, Rhizobium inoculation increased common bean seed yield by 32.96% relative to uninoculated treatments, but its performance was, on average, 12.31% lower than that obtained with mineral N fertilization. The response depended on cropping season, tillage system, soil texture, acidity, organic matter, P availability, and inoculum dose [22]. Although such yield gains may increase the amount of crop-derived carbon returned to soil, the studies included in this synthesis did not demonstrate corresponding increases in persistent SOC fractions.",
+      "textSha256": "b82db3a2347b4fe6b67691d1f60dd9946e5ae67487aa2de6020847ae1efeb1b5",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:b882c6a4751092721adf17f92b18241e8f82e59858797a17b8ff6fdf43a31c6e",
+      "text": "Taken together, these microbial groups demonstrate that biological soil management is not based on isolated functions, but on the integration of multiple ecological processes that occur in the rhizosphere, within plant tissues, and in the soil matrix. Nutrient cycling, plant growth promotion, and improvements in nutrient-use efficiency can increase plant biomass production and carbon transfer to the soil, thereby supporting microbial transformation processes associated with soil carbon stabilization. Therefore, the effectiveness of microbial bioinputs should be interpreted within an ecological and agronomic context, rather than as a fixed property of a given microorganism. This perspective is essential for understanding their potential contribution to sustainable crop production, soil health, and long-term soil carbon stabilization.",
+      "textSha256": "b882c6a4751092721adf17f92b18241e8f82e59858797a17b8ff6fdf43a31c6e",
+      "section": "Representative microbial groups associated with soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:bb61408fe0de64094af5cad0a81b321f7bcb9af1619910e818399cab4dec62d9",
+      "text": "To address these issues, this review critically synthesizes current evidence on microbial bioinputs and their potential contribution to soil carbon stabilization, integrating knowledge from plant–microbe interactions, microbial ecology, and soil carbon dynamics. We hypothesize that the contribution of microbial bioinputs to soil carbon stabilization occurs predominantly through indirect mechanisms rather than through direct carbon sequestration. Specifically, microbial inoculants may enhance plant biomass production, root development, rhizodeposition, nutrient-use efficiency, microbial biomass formation, and microbial carbon-use efficiency (CUE), thereby promoting microbial necromass accumulation and the formation of mineral-associated organic matter (MAOM). By integrating evidence across these biological scales, this review provides a conceptual framework in which microbial bioinputs are viewed as biological drivers of plant–soil carbon transfer and transformation processes whose effectiveness depends on microbial traits, soil properties, environmental conditions, and management practices.",
+      "textSha256": "bb61408fe0de64094af5cad0a81b321f7bcb9af1619910e818399cab4dec62d9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:bbd4d13fd5aec70ca7e83e60a8b38c763cbc11f116e15d17c73fda55138f994c",
+      "text": "Once incorporated into the soil, plant-derived carbon is processed by microbial communities. The fate of this carbon depends on microbial carbon-use efficiency (CUE), microbial biomass formation, respiration losses, and the conversion of microbial biomass into necromass [23, 40, 52, 65]. Carbon entering the soil does not automatically become stable organic matter; a substantial proportion may be lost through microbial respiration as CO₂, whereas the remaining fraction can be incorporated into microbial biomass. Consequently, CUE represents a key control over the proportion of carbon retained within the soil system. Higher CUE may favor the incorporation of carbon into microbial biomass rather than its immediate release through respiration, increasing the potential for microbial-derived carbon to remain in the soil. As microbial cells die and turnover, their residues accumulate as microbial necromass, which is increasingly recognized as a major precursor of persistent soil organic matter [40, 52].",
+      "textSha256": "bbd4d13fd5aec70ca7e83e60a8b38c763cbc11f116e15d17c73fda55138f994c",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:bf06327ec10a97c1513d6c6efbc0b35fc36c5e0e3124609ff8c970c59198693d",
+      "text": "Under this framework, microbial bioinputs should be understood primarily as biological drivers of plant–soil carbon transfer and transformation processes. Their greatest potential for contributing to low-carbon and regenerative agriculture lies not in acting as direct carbon sequestration agents, but in enhancing the biological pathways that regulate the movement, transformation, and stabilization of carbon within soil ecosystems.",
+      "textSha256": "bf06327ec10a97c1513d6c6efbc0b35fc36c5e0e3124609ff8c970c59198693d",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:bf2904ab47456c26965e8fffbb2ca39a2e8603e34bd1b42f607680fc0296fe91",
+      "text": "Pseudomonas spp. are distinguished by their remarkable metabolic plasticity, enabling effective adaptation to complex rhizosphere environments. Their plant growth-promoting activity is associated with siderophore production, nutrient mobilization, and interactions with the native microbiota. The C3 isolate from the Atacama Desert carries genes associated with nitrogen fixation and phosphorus solubilization, highlighting the functional diversity of this genus [27].",
+      "textSha256": "bf2904ab47456c26965e8fffbb2ca39a2e8603e34bd1b42f607680fc0296fe91",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:c74aad7f029e2d3ae962f6eb08303df8c0a332db9f49da99ec977c02f9d40235",
+      "text": "Microbial bioinputs represent an important component of biological soil management and may contribute to more sustainable agricultural systems by improving nutrient acquisition, plant growth, root development, stress tolerance, and soil biological functioning. However, their effects are strongly context-dependent and influenced by microbial traits, host genotype, soil properties, environmental conditions, native microbiota, and management practices [54, 55, 61]. Therefore, microbial bioinputs should not be viewed as universally effective technologies, but as biological tools whose performance requires validation under specific agronomic conditions.",
+      "textSha256": "c74aad7f029e2d3ae962f6eb08303df8c0a332db9f49da99ec977c02f9d40235",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:ccea14211d366ee7ded6fe7f9132af8cda6073897662439f3f84bb9e7e0b5e70",
+      "text": "ication of plant C inputs and microbial respiration than for long-term soil carbon stabilization.",
+      "textSha256": "ccea14211d366ee7ded6fe7f9132af8cda6073897662439f3f84bb9e7e0b5e70",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:cd6064ec95d1c96cef7a69bf438eb72a9e67d37c0bf86a0af6d27b7ff6b0e5eb",
+      "text": "Table 1 summarizes the principal microbial groups addressed in this review, highlighting their functional traits, potential contributions to soil carbon stabilization, key limitations, and supporting references.",
+      "textSha256": "cd6064ec95d1c96cef7a69bf438eb72a9e67d37c0bf86a0af6d27b7ff6b0e5eb",
+      "section": "Representative microbial groups associated with soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:d27d836784bbc36fd852dd993c93aa337db26e381d35c628debc6c0b493804ca",
+      "text": "Residual effects were reported in a field experiment in Ghana, where commercial Bradyrhizobium inoculants remained effective three years after their initial application, increased permanganate-oxidizable carbon measured at harvest, and reduced potentially mineralizable C relative to the uninoculated control [4]. Nevertheless, no significant inoculant effect was detected when POXC was evaluated separately in bulk and rhizosphere soil, showing that the response depended on the sampling compartment and assessment method. In addition, POXC represents an active and relatively labile carbon pool, while potentially mineralizable C was determined during a 15-day incubation. The study did not quantify changes in total SOC stocks, microbial necromass, aggregate-protected carbon, or MAOM. Collectively, these results support effects on crop productivity and relatively short-term or labile soil carbon pools, but they do not yet demonstrate persistent SOC stabilization.",
+      "textSha256": "d27d836784bbc36fd852dd993c93aa337db26e381d35c628debc6c0b493804ca",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:d843d1627dd534a67733362447f24afe7f43a6b28458b4c103eede50f1ac9b02",
+      "text": "The literature search was conducted during manuscript preparation and was last updated in July 2026. Scopus, Web of Science, and PubMed were used as the principal bibliographic databases. Complementary searches were performed through ScienceDirect, SpringerLink, MDPI, and Frontiers. Institutional repositories, including Embrapa, and technical or regulatory databases relevant to microbial bioinputs were consulted only when necessary to provide contextual or definitional information. Two additional studies that became available after the July 2026 search were incorporated during manuscript revision because they directly addressed microbial necromass in tropical soils and the interpretation of operational soil organic matter fractions [48, 60].",
+      "textSha256": "d843d1627dd534a67733362447f24afe7f43a6b28458b4c103eede50f1ac9b02",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:db784df4318394ca1e8fe3a713516914c0728913620d225689981ce7fbb63788",
+      "text": "Evidence directly connecting Pseudomonas inoculation with soil carbon processing is much more limited. In a 30-day growth-chamber experiment using continuous ^13 C labeling and ^15 N-enriched soil, P. fluorescens inoculation increased plant biomass C and plant-derived C inputs into soil in the C4 grass Bouteloua gracilis, relative to the uninoculated treatment under ambient CO₂ [67]. The inoculant did not increase mass-specific microbial respiration under ambient CO₂ and mitigated the positive microbial respiratory feedback observed under elevated CO₂. Moreover, isotopic and enzymatic indicators provided no evidence that inoculation accelerated SOM decomposition associated with N mineralization. These findings provide mechanistic evidence that P. fluorescens can increase plant-derived carbon inputs without necessarily stimulating proportional respiratory losses. However, the experiment was conducted in small pots under controlled conditions, lasted only 30 days, and evaluated a single plant–strain combination. It did not quantify microbial necromass, aggregate-protected carbon, MAOM, or persistent changes in total SOC stocks. Therefore, the evidence is stronger for short-term modif",
+      "textSha256": "db784df4318394ca1e8fe3a713516914c0728913620d225689981ce7fbb63788",
+      "section": "Pseudomonas: plant growth promotion, nutrient mobilization, and potential contributions to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:dc86ee715243b03e4718234df701236aa04c689f946d14a9d7df7ce29ec6fcc8",
+      "text": "In a very clayey Oxisol in the southern Amazon, amino sugar-based estimates after 12 years under contrasting land uses indicated that microbial necromass accounted for 49.7–58.6% of soil organic carbon in the 0–10 cm layer, with fungal residues contributing 78–82% of total necromass [60]. Particulate organic matter (POM) and mineral-associated organic matter (MAOM) are operationally defined fractions with overlapping properties, and size-only fractionation can assign coarse heavy-associated organic matter (CHAOM) to POM despite its association with dense mineral particles [48].",
+      "textSha256": "dc86ee715243b03e4718234df701236aa04c689f946d14a9d7df7ce29ec6fcc8",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:ddd5b6f7a05eccbb58b21ae70ab2115b7a4b9568a6580c5a53b95fefb3c18538",
+      "text": "Symbiotic and associative nitrogen-fixing bacteria play a central role in biological soil management because they improve nitrogen acquisition and plant productivity while reducing dependence on synthetic fertilizers. Intraspecific diversity in B. japonicum and B. elkanii critically shapes symbiotic efficiency and nodulation patterns in legumes, reflecting the interplay between host–genotype compatibility and edaphoclimatic context [43]. Field evidence shows that B. japonicum under moderate nitrogen supply can enhance plant biomass and productivity [88], while pre-inoculation with B. elkanii supported by cellular protectants preserves inoculant viability and achieves yields similar to mineral N fertilization da [19]. Complementarily, under the experimental conditions evaluated by Jarecki [39], foliar molybdenum application intensified nodulation and raised yield by 0.61 t·ha⁻¹. Together, these findings indicate that symbiotic performance emerges from the dynamic balance among genetic, nutritional, and environmental factors. A meta-analysis of Brazilian field experiments further showed that co-inoculation of soybean with Bradyrhizobium spp. and A. brasilense increased root mass by 1",
+      "textSha256": "ddd5b6f7a05eccbb58b21ae70ab2115b7a4b9568a6580c5a53b95fefb3c18538",
+      "section": "Symbiotic and associative nitrogen-fixing bacteria: Bradyrhizobium, Azospirillum, and Rhizobium",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:df7eb7b58eb80574de1994560de2558572b280ccdf2b7c51d1cbeecb78e171b3",
+      "text": "However, these processes remain strongly context-dependent and are influenced by soil, environmental, and management factors [47]. Soil texture, mineralogy, nutrient availability, moisture, land-use history, and the composition of native microbial communities can all influence the efficiency with which plant-derived carbon is converted into stable soil organic matter. Consequently, robust assessment of the contribution of microbial bioinputs to soil carbon stabilization requires long-term validation across different soil and climatic conditions, integrating measurements of soil carbon stocks, microbial biomass, indicators of microbial activity, and the ecological responses of soil microbial communities [12].",
+      "textSha256": "df7eb7b58eb80574de1994560de2558572b280ccdf2b7c51d1cbeecb78e171b3",
+      "section": "From carbon inputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:dfb4df3bee96dba7b5cec2306197efb3fa9309dd3812078757dd80262a544102",
+      "text": "The evidence synthesized in this review supports the hypothesis that the contribution of microbial bioinputs to soil carbon stabilization occurs predominantly through indirect mechanisms rather than through direct carbon sequestration. By increasing plant productivity, rhizodeposition, root biomass, and residue inputs, microbial inoculants may enhance the transfer of plant-derived carbon into the soil [29, 37, 79, 81]. The subsequent microbial processing of these carbon inputs can influence microbial carbon-use efficiency (CUE), microbial biomass formation, necromass accumulation, and the formation of mineral-associated organic matter (MAOM), which are increasingly recognized as central mechanisms of long-term soil carbon persistence [18, 23, 40, 47, 52].",
+      "textSha256": "dfb4df3bee96dba7b5cec2306197efb3fa9309dd3812078757dd80262a544102",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:e380e711ad2d3234a2fab36d8000404b63141ff25400c5e4ea60d3d7247e098a",
+      "text": "In addition to bacterial bioinputs, fungal and algal bioinputs may contribute to soil carbon stabilization through effects on plant productivity, nutrient cycling, soil biological activity, and interactions within the soil matrix. Fungal species of the genus Trichoderma, such as T. asperellum and T. harzianum, have become established in agricultural biotechnology due to their ecological versatility and efficacy across production systems [62, 82, 83]. Multiple Trichoderma strains modulate plant growth through the production of phytohormones and volatile compounds, increasing phosphorus and nitrogen use efficiency under stress conditions [15, 29]. These fungi can also reprogram plant metabolism, strengthening resilience and improving plant performance under variable environmental conditions [32]. Despite their proven efficacy, the heterogeneity of field responses underscores the need to calibrate strains, dosages, and management practices to achieve predictable and consistent outcomes.",
+      "textSha256": "e380e711ad2d3234a2fab36d8000404b63141ff25400c5e4ea60d3d7247e098a",
+      "section": "Fungal and algal bioinputs",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:e4a29eae6bcb1f796f89c7eb9f79fcdd520b3ff52040cdf130a1cd0d35bc40f7",
+      "text": "Peer-reviewed original research articles, reviews, and meta-analyses published predominantly between 2015 and July 2026 were considered. Earlier studies were retained when they represented foundational contributions to established concepts such as biological nitrogen fixation, plant growth-promoting microorganisms, microbial carbon-use efficiency, microbial necromass formation, and soil organic matter stabilization. Institutional, technical, and regulatory documents were not used to support mechanistic or quantitative conclusions but were retained when relevant to the definition, regulation, or practical application of microbial bioinputs.",
+      "textSha256": "e4a29eae6bcb1f796f89c7eb9f79fcdd520b3ff52040cdf130a1cd0d35bc40f7",
+      "section": "Literature search strategy and scope of the review",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:e7a666451218a3810a7bb84d89c08a2b4e60b177788aaa0019c49d211b0dd06d",
+      "text": "The relationship between co-inoculation and soil carbon stabilization should be interpreted through indirect and mechanistic pathways. Microbial inoculants may increase plant biomass, root growth, rhizodeposition, nutrient-use efficiency, and residue inputs, thereby influencing the amount and quality of carbon entering the soil. At the soil scale, microbial processing of these inputs affects CUE, microbial biomass formation, necromass accumulation, aggregate stability, and MAOM formation [40, 47, 52]. However, these processes are strongly regulated by pH, texture, moisture, nutrient availability, clay mineralogy, residue management, and tillage history. For this reason, microbial co-inoculation should be viewed as one component of integrated soil management rather than as an isolated carbon-sequestration technology [12, 56].",
+      "textSha256": "e7a666451218a3810a7bb84d89c08a2b4e60b177788aaa0019c49d211b0dd06d",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:e92592122056a5bae9f6796a70b212d250eb8abcc5fa85e5d55fe25d976b3464",
+      "text": "Collectively, the available evidence indicates that microbial bioinputs contribute to soil carbon stabilization primarily through indirect pathways involving plant productivity, carbon inputs, microbial metabolism, and the formation of persistent soil organic matter. However, the magnitude and persistence of these effects remain strongly dependent on environmental conditions, soil properties, and management practices, reinforcing the need for long-term and region-specific validation.",
+      "textSha256": "e92592122056a5bae9f6796a70b212d250eb8abcc5fa85e5d55fe25d976b3464",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s42770-026-02167-5:edac6a08eb0a7a64fb706c4a94270fc1dc591978f3bf11823d17aaec3968f2a0",
+      "text": "Meta-analytical evidence indicates that microbial inoculants can improve crop performance, but the magnitude of the response depends on the mechanism involved, microbial group, crop, and experimental context. Li et al., [49], based on 97 peer-reviewed publications, reported that yield enhancement associated with microbial inoculation was particularly linked to stress alleviation and improved nutrient availability. The same meta-analysis reported stronger responses when inoculants acted through stress alleviation and different effect sizes among microbial groups such as Pseudomonas, Enterobacter, and Bacillus [49]. Therefore, these values should not be generalized as a uniform average yield increase across all crops, soils, and inoculant types. Biological nitrogen fixation in legumes depends on the selection of competitive and persistent strains, reinforcing the importance of co-inoculation for symbiotic stability and productive resilience [61].",
+      "textSha256": "edac6a08eb0a7a64fb706c4a94270fc1dc591978f3bf11823d17aaec3968f2a0",
+      "section": "Mechanistic pathways linking microbial bioinputs to soil carbon stabilization",
+      "source": {
+        "pmcid": "PMC13844847",
+        "doi": "10.1007/s42770-026-02167-5",
+        "url": "https://doi.org/10.1007/s42770-026-02167-5",
+        "title": "Microbial bioinputs and their potential role in soil carbon stabilization",
+        "authors": [
+          "Cristian Coelho Silva",
+          "Emanuel Vinicius Crisostomo de Souza",
+          "Paulo Agenor Alves Bueno",
+          "Daisy Leticia Ramírez Monzón",
+          "Glacy Jaqueline da Silva"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844847/fullTextXML",
+        "retrievalSha256": "0d14a94a207d41ab31b0f3375dc0fb5d13f7fff3c6957594c78e49c790831fd6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

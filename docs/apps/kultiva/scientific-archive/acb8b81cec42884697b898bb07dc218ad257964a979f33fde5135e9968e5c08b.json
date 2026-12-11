@@ -1,0 +1,893 @@
+{
+  "source": {
+    "pmcid": "PMC6175454",
+    "doi": "10.1111/age.12680",
+    "url": "https://doi.org/10.1111/age.12680",
+    "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+    "authors": [
+      "S. Agha",
+      "W. Mekkawy",
+      "N. Ibanez‐Escriche",
+      "C. E. Lind",
+      "J. Kumar",
+      "A. Mandal",
+      "J. A. H. Benzie",
+      "A. Doeschl‐Wilson"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+    "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+  },
+  "fragments": [
+    {
+      "id": "10.1111/age.12680:03ce0500dbd6bc790a333c491b5806053eddf17997483f13326f57387300c9b9",
+      "text": "Improving the efficiency of breeding programmes for better farmed fish performance across multiple environments is crucial in a globalized aquaculture market. Our results indicate a potential high re‐ranking of breeding candidates in GIFT. These results have important implications for global breeding programmes for tilapia and other species. The presence of G × E means that the selection programme in Malaysia may not be effective in producing fish that also grow faster in other countries. Several strategies can be used to reduce the consequences of the presence of the G × E such as (i) identifying and modifying the environmental conditions of the rearing environments, (ii) running sib evaluations in all environments or (iii) dividing the breeding programme into several environment‐specific breeding programmes (Mulder et al. 2006). For GIFT, identifying the environmental variables causing G × E and modifying the rearing environment to be similar to the nucleus is expensive and not feasible. However, collecting sib performance records in the rearing environments could be an option, as this can be used to calculate environment‐specific breeding values. Dividing a single breeding progr",
+      "textSha256": "03ce0500dbd6bc790a333c491b5806053eddf17997483f13326f57387300c9b9",
+      "section": "Implications for breeding",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:0a60297f251a727df3b15ca9db9c26368a4c73eca41f5afab0cb68d1647eb690",
+      "text": "Markov chain Monte Carlo estimates of the posterior means and 95% highest posterior intervals for genetic variance for the GIFT reared in Malaysia, China and India, applied to square root transformed body weight, are shown in Table 4. The posterior means of the additive genetic variances of BW at the level of the mean were 0.45, 1.90 and 0.70 for GIFT reared in Malaysia, China and India respectively. A considerable additive genetic variance of BW at the level of the variance (σa∗2), with the 95% highest posterior interval that did not include zero, was found in GIFT reared in Malaysia (0.34) and China (0.31), whereas a lower estimate (0.12) was observed for those reared in India. The posterior mean of the genetic correlations between the additive genes affecting the mean of transformed BW and its variance (95% highest posterior interval) of GIFT reared in Malaysia and China were −0.53 (−0.47, −0.59) and −0.70 (−0.80, −0.60) respectively. For GIFT reared in India, a lower posterior mean of the genetic correlation (−0.03) with the 95% highest posterior interval that includes zero (−0.17, +0.11) was observed.",
+      "textSha256": "0a60297f251a727df3b15ca9db9c26368a4c73eca41f5afab0cb68d1647eb690",
+      "section": "Micro‐environmental sensitivity",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:11d53fda763a917a1064dbf51f33e7207ebc9f8d81ebec5e09f619d191ca4873",
+      "text": "This study combined data from 1131, 216 and 221 full‐sib families of GIFT reared in Malaysia, China and India respectively, with family sizes exceeding 32 individuals (Table 1). Sae‐Lim et al. (2015b) recommended that, for moderately heritable traits (h 2 = 0.3), i.e. growth, the optimal data for investigating G × E and micro‐environmental sensitivity consists of at least 100 full‐sib families, each with at least 10 individuals for the G × E and 39 individuals for micro‐environmental sensitivity. Therefore, the data for this study were highly suitable for investigating G × E and micro‐environmental sensitivity.",
+      "textSha256": "11d53fda763a917a1064dbf51f33e7207ebc9f8d81ebec5e09f619d191ca4873",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:16ed7a7706acdda5d9734be037bf15170897ff63539a2f3f9ac5b15f5e97587b",
+      "text": "amme of GIFT into several environment‐specific breeding programmes could be a viable alternative. However, developing a separate breeding programme of GIFT for each environment requires large investment and high running costs and, therefore, should be based on a complete cost–benefit study. The identified additive genetic effects controlling the environmental variance of GIFT body weights in different environments creates an opportunity for reducing variation among individuals by selection and thus improving uniformity in harvest weight, which would ease the grading and processing of fish (Mulder et al. 2008). Selection for reducing residual variation has already proved to be successful in rabbits, where it led to more homogeneous litters (Garreau et al. 2008).",
+      "textSha256": "16ed7a7706acdda5d9734be037bf15170897ff63539a2f3f9ac5b15f5e97587b",
+      "section": "Implications for breeding",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:203d66035a9a956aa71807c342574f59f256821116f814deb3ad06b9bc1f0e54",
+      "text": "First, a multi‐trait animal model was used for the genetic analysis of the G × E by analysing the BW in different countries as different traits. Second, a single trait genetically structured environmental variance model, implemented using Bayesian inference, was used to analyse micro‐environmental sensitivity of BW in each country.",
+      "textSha256": "203d66035a9a956aa71807c342574f59f256821116f814deb3ad06b9bc1f0e54",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:277853d02d43cb3b85285583c8f86a66863cd48172f933f5d9ad365189ea5d57",
+      "text": "The genetically structured environmental variance model proposed by San Cristobal‐Gaudy et al. (1998) and implemented into the Bayesian gsevm‐v.2 software (Ibanez‐Escriche et al. 2010) was used to analyse the heterogeneity of environmental variance of the GIFT in each country as a single trait analysis. This model assumes an exponential distribution for the residual variance after systematic (fixed) and common environmental effects and additive genetic effects on the trait mean, BW, have been accounted for and follows the form: y|b,a,c,σe2∼N(Xb+Za+Wc,Diag(σei2)i=1n), where Diag(σei2)i=1n is the environmental variance diagonal matrix with diagonal entries σei2 and ln(σei2)in=X∗b∗+Z∗a∗+W∗c∗.",
+      "textSha256": "277853d02d43cb3b85285583c8f86a66863cd48172f933f5d9ad365189ea5d57",
+      "section": "Analysis of the genetic heterogeneity of environmental variance",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:39cb7cec2e8b910abdb85e56c5a08ca9bb03f57782f5618c37931e2f57a51859",
+      "text": "Using the Bayesian gsevm v.2 software has an advantage over non‐Bayesian methods of considering common maternal environmental effects; however, due to technical issues, it cannot incorporate a covariance for common environmental effects on mean and variance. Furthermore, the gsevm v.2 software incorporates an animal model to estimate genetic parameters for both mean and variance. Although Bayesian methods are known to deal well with uncertainty in data, the fact that only single observations per animal were available may indeed explain the observed discrepancy in the estimates for the additive genetic variances in mean performance between the models for G × E and micro‐environmental sensitivity (Sorensen & Waagepetersen 2003). This may also have influenced the estimate of the posterior mean of the corresponding genetic correlation (Marjanovic et al. 2016). The posterior mean (and 95% credibility interval) of the genetic correlation between the additive genes affecting the mean transformed BW and its variance of GIFT reared in Malaysia and China were moderate and negative in our study. This would indicate that selection for greater (transformed) BW of GIFT would simultaneously incre",
+      "textSha256": "39cb7cec2e8b910abdb85e56c5a08ca9bb03f57782f5618c37931e2f57a51859",
+      "section": "Micro environmental sensitivity",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:4149f55fe93edf24f0e981ddd448f2410703ba88520765481df3a05e5490a66e",
+      "text": "Strong G × E was found in the BW of GIFT reared in three different countries: Malaysia, India and China. The environmental variance of BW in GIFT is partly genetically determined. Integrating both G × E and micro‐environmental sensitivity information may help to select robust genotypes with high performance across environments and resilience to environmental fluctuations. Implementing robustness into the breeding objective could be useful in improving multi‐environmental breeding programmes.",
+      "textSha256": "4149f55fe93edf24f0e981ddd448f2410703ba88520765481df3a05e5490a66e",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:67a18c204039c4f266e2b6ce6d5ffa346b9c3f70227d5ceb5c9c9b69369883ee",
+      "text": "Data were obtained from the WorldFish GIFT breeding programme. The programme began in late 2001 with the introduction of 63 families, from the sixth generation of the selection programme of the GIFT Foundation International in the Philippines, to the Aquaculture Extension Center, Department of Fisheries, Jitra, Malaysia. Average family size was 35 individuals with an average weight of 10 g. Individuals were reared to an average weight of 250 g. Mating started in 2002 to establish the first generation of the GIFT breeding programme in Malaysia. Selection was based on BW. Two lines, named the selection line and control line, were formed based on high and average estimated breeding values of BW respectively (for more information, see Ponzoni et al. 2011; Hamzah et al. 2014). Selection was carried out for 13 generations in Malaysia. Representatives of 60 families chosen at random from the fifth and the ninth generations of the selection line of GIFT selection programme in Malaysia were then sent to Wuxi City, China, and the Rajiv Gandhi Centre for Aquaculture, Andhra Pradesh, India respectively, where satellite breeding programmes were established. Selection based on BW was then carrie",
+      "textSha256": "67a18c204039c4f266e2b6ce6d5ffa346b9c3f70227d5ceb5c9c9b69369883ee",
+      "section": "Data source and breeding programme management",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:68b4f1e12d9b2ae0d2b3235cc7e47d71429d6db635bc3612e320a92f596d2263",
+      "text": "To provide estimates of the genetic correlations between the GIFT from different countries immediately after transferring the fish to India and China, and to monitor their trends over subsequent generations, the analysis of the multi‐trait animal model was repeated on a reduced dataset containing BWs for each generation of both fish in India and China together with the full data of fish in Malaysia.",
+      "textSha256": "68b4f1e12d9b2ae0d2b3235cc7e47d71429d6db635bc3612e320a92f596d2263",
+      "section": "Genetic analysis for G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:71a5fb006a333ae1df2c59001afbffea1c34fb757af52da0a3adadb8edb74e1c",
+      "text": "Data records and pedigree information from the three environments—Malaysia, India and China—were combined. The full pedigree of the GIFT in the three environments consisted of 64 696 individuals representing 1568 full‐sib families. To meet the normal distribution assumptions of the linear models used in data analysis, BW values were transformed to a square root. Due to differences in rearing conditions in each environment, the fixed effects models across the three countries were as follows: (1)In Malaysia:yijkl=μ+Ri+(S∗SP∗L)j+βl∗AGEijk(SP∗L)l+eijkl, (2)In China:yijk=μ+Ri+(S∗SP)j+β∗AGEijk+eijkand (3)In India:yijk=μ+Ri+(S∗SP)j+β∗AGEijk+eijk, where y is the square root of BW; μ is the population mean; S is the fixed effect of sex (female, male); SP is the fixed effect of spawning season (13 levels in Malaysia, three levels in China and four levels in India); L is fixed effect of line j (control, selection); R is the fixed effect of rearing system i (cage, pond); S*SP*L is the combined effects of sex, spawning season and line; S*SP j is the combined effects of sex and spawning season; AGE is the harvest age (nested within spawning season and line in Malaysia) as a linear covariate; and",
+      "textSha256": "71a5fb006a333ae1df2c59001afbffea1c34fb757af52da0a3adadb8edb74e1c",
+      "section": "Genetic analysis for G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:73ccd5fb6c017670785c3d709239c6da17734edca0260afe28f9bbf56aa37c6e",
+      "text": "hich is indicative of the presence of G × E. Furthermore, genetic correlations between GIFT reared in Malaysia and India and those reared in China and India were even lower (i.e. below 0.2) for the first few generations after transferring the fish but increased towards the corresponding estimates for the full dataset over successive generations. In contrast, the estimates for genetic correlation between GIFT reared Malaysia and China were similar to the estimate obtained for the full dataset and remained stable over successive generations (Fig. 1).",
+      "textSha256": "73ccd5fb6c017670785c3d709239c6da17734edca0260afe28f9bbf56aa37c6e",
+      "section": "G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:75f413da5f7ad31de639fbddfde05ecd81c57a1ad182dbe8e7a45251d5fa2250",
+      "text": "The genetically structured environmental variance model assumes that there are genes controlling not only the mean of a trait but also its variance (San Cristobal‐Gaudy et al. 1998). Our results show the presence of a considerable additive genetic variance for both the mean transformed BW (σa2) and its variance (σa∗2) in GIFT. Evidence for genetic variation in micro‐environmental sensitivity was found in the BW of GIFT (Khaw et al. 2012; Marjanovic et al. 2016), Rainbow Trout (Janhunen et al. 2012; Sae‐Lim et al. 2015a) and Atlantic salmon (Sonesson et al. 2013). The presence of genetic variation in the residual variance of BW implies that the residual variance can be modified by selection. This can be quantified using the formula of Sonesson et al. (2013), σenew2=σeold2∗exp(ΔGv), where σenew2 is the residual variance after selection, σeold2 is the residual variance prior to selection and ΔG v is the genetic gain on the underlying log scale of the variance, given by the genetic standard deviation σ a*. The genetic standard deviation of the residual variance indicates the proportional change in residual variance when increasing/decreasing the residual variance breeding value by one ",
+      "textSha256": "75f413da5f7ad31de639fbddfde05ecd81c57a1ad182dbe8e7a45251d5fa2250",
+      "section": "Micro environmental sensitivity",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:7632e515c5957f6a64df954c9e34a24b7f2cfd39da18a1028ead3017dcd77a64",
+      "text": "In line with this study, Sae‐Lim et al. (2013) found strong G × E in Rainbow Trout reared in different countries. However, previous studies reported weak G × E in GIFT (e.g. Khaw et al. 2012). A fundamental difference between ours and most previous G × E studies on GIFT is that, in the latter studies, the environment was usually changed after full‐sibs had been reared in the same hapas for a few months post hatching. In contrast, in the present study, differences in the environment occurred from birth, thus affecting the entire rather than only the latter part of the developmental stages of the fish. To the best of our knowledge, no empirical study to date has monitored the evolution of G × E caused by selection in different environments over time. Our study revealed that genetic correlations can indeed change over successive generations. However, without additional data (e.g. genomic information or environmental parameters such as water temperature or photo‐period over time), determining the causative factors for the observed G × E patterns would only be speculative.",
+      "textSha256": "7632e515c5957f6a64df954c9e34a24b7f2cfd39da18a1028ead3017dcd77a64",
+      "section": "G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:85a8725d627f2ba5fde0d20531d78bfd998154440a77869608c52a39455a63d9",
+      "text": "onmental and residual environmental (co)variances matrices respectively, I is the identity matrix and ⊗ denotes the Kronecker product.",
+      "textSha256": "85a8725d627f2ba5fde0d20531d78bfd998154440a77869608c52a39455a63d9",
+      "section": "Genetic analysis for G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:87480f3c4d884ca57588e448ac4e5771d4d7d51f10cf73459a76e8fbc6a0a261",
+      "text": "A multi‐trait animal model was used assuming BW in each of the three countries as a different trait to estimate the heritability (h 2), common environmental effects (environmental effect common to full sibs, i.e. hapa within pond) and genetic correlations using airemlf90 (Misztal et al. 2015). The full dataset with full pedigree information for the three environments was used to get unbiased estimates of the variance components and genetic parameters (Henderson 1975). Estimates of the genetic correlations of BWs between environments were used as a measure of the magnitude of G × E (genotype re‐ranking). The mixed model in a matrix notation was: y=Xb+Za+Wc+e, where y is a vector of the square root of the observed phenotypes of BW at three different countries; X,Z and W are incidence matrices; a is the additive genetic effect of individual animals; c is the vector of common environmental full‐sib effects; b is the vector of fixed effects for each environment as mentioned above and e is the vector of residuals. The variance–covariance structure can be written as: Vace=A⊗G000I⊗C000I⊗R, where A is the additive genetic relationship matrix; G,C and R are the additive genetic, common envir",
+      "textSha256": "87480f3c4d884ca57588e448ac4e5771d4d7d51f10cf73459a76e8fbc6a0a261",
+      "section": "Genetic analysis for G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:a090284cee68c995d92ed089969fca9800a370b9dab3c697c425324c91b4fa11",
+      "text": "The parameters and matrices related to the environmental variance are denoted with asterisks (*). Vectors b and b* contain fixed effects in each environment as stated above, and a* is a column vector of additive genetic values affecting environmental variation of body weight. The genetic effects (a,a*) were assumed to be multi‐variate normally distributed: aa∗|G∼N00,G⊗A, G=σa2ρσaσa∗ρσaσa∗σa∗2, where G is the matrix of additive genetic (co)variances, A is the additive genetic relationship matrix, the elements of G are the genetic variances associated with (a,a*) and ρ is the coefficient of correlation. Vectors c and c* contain the common environmental effects for full‐sibs in each environment and are assumed to be normally distributed: c|σc2∼N0,Iσc2 c∗|σc∗2∼N0,Iσc∗2",
+      "textSha256": "a090284cee68c995d92ed089969fca9800a370b9dab3c697c425324c91b4fa11",
+      "section": "Analysis of the genetic heterogeneity of environmental variance",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:a5ac881f6a4c9561889e9135158ab455550294d42cbda8568cb3c4eb568b288d",
+      "text": "Both, G × E and micro‐environmental sensitivity are important robustness components of aquaculture production, in which breeding stock is disseminated to numerous different environments. Many aquaculture species are grown in open uncontrolled environments such as outdoor ponds or cages. Changing the environmental variables in the production rearing locations to be similar to the nucleus breeding environment may be expensive and impractical. Thus, breeding for robustness could be a desirable breeding goal in aquaculture. Although low G × E maximizes consistency in performance across rearing systems in the same or different countries, low micro‐environmental sensitivity improves uniformity in performance, for example, in body weight at harvest (BW) (Ibanez‐Escriche et al. 2008; Janhunen et al. 2012). This is of particular importance for tilapia, the second largest farmed aquaculture species worldwide.",
+      "textSha256": "a5ac881f6a4c9561889e9135158ab455550294d42cbda8568cb3c4eb568b288d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:b5c6297162dc4e385da1cbb27d250fba0e975e6747f20c1f489ca9ca4fb64c3b",
+      "text": "Genotype‐by‐environment interaction (G × E) is defined as the mean phenotypic changes of a given genotype in different environments (Falconer & Mackay 1996). The response of the genotypes to measurable levels of environmental factors, such as water temperature, nutrition and production environments, is termed ‘macro‐environmental sensitivity’ (Mulder et al. 2013). G × E can be used as an indication of the presence of genetic variation in macro‐environmental sensitivity. The presence of G × E may imply that the best genotype in one environment is not the best in other environments, leading to genotype re‐ranking across environments in regards to genetic merit, which could potentially reduce the effectiveness of breeding programmes. Micro‐environmental sensitivity, in contrast, refers to the ability of a genotype to be buffered against local unknown environmental fluctuations in a single environment (Falconer & Mackay 1996). It can be quantified by the magnitude of environmental variance of a specific trait, and the genetic influence on this environmental variance is quantified by the degree of genetic heterogeneity of environmental variance (San Cristobal‐Gaudy et al. 1998; Hill & M",
+      "textSha256": "b5c6297162dc4e385da1cbb27d250fba0e975e6747f20c1f489ca9ca4fb64c3b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:b5f52d93800fe08b7bba8dda2d9f6b072ddfd7748cb0b33168f7164e994afb13",
+      "text": "Robustness, ‘the ability to combine a high production potential with resilience to stressors, allowing for unproblematic expression of a high production potential in a wide variety of environmental conditions’ (Knap 2005), has become a highly desirable breeding goal in the globalized agricultural market. Studies have shown that relative performance of the same genotype can vary markedly in different macro‐environments characterized by, for example, different production systems or climatic conditions (Khaw et al. 2012; Sae‐Lim et al. 2015b). Recent evidence suggests that genotypes can also adapt differently to changes in micro‐environments characterized by small‐scale spatial or temporal environmental perturbations (Mulder et al. 2013). Thus, environmental sensitivity to changes in either the macro‐ and micro‐environment are two important components of robustness (Strandberg et al. 2013).",
+      "textSha256": "b5f52d93800fe08b7bba8dda2d9f6b072ddfd7748cb0b33168f7164e994afb13",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:b7ee019d4f9aeb049227c6a3742b6e21f1144234079ef42b2e167ec4bbb63b08",
+      "text": "standard deviation unit. For the GIFT populations in this study, the genetic deviations in the variance models of Malaysia, India and China were 0.58, 0.55 and 0.34 respectively. Hence, a unit standard deviation decrease of the breeding value for variance would decrease the residual variance by 44% [exp(−0.58) = 0.56] in Malaysia and by 42% in China, whereas in India the corresponding decrease would be 30%. The genetic standard deviation of the residual variance is valuable because it can be used to compare the results of different experiments and species, as it is not dependent on the phenotypic variance (Mulder et al. 2007). In line with our results, Sonesson et al. (2013) found an equivalent decrease by 36% for the residual variance of harvest body weight in Atlantic salmon.",
+      "textSha256": "b7ee019d4f9aeb049227c6a3742b6e21f1144234079ef42b2e167ec4bbb63b08",
+      "section": "Micro environmental sensitivity",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:b8eecc5be2e5aae4fd601459cc993fe4951d145cd58ecffced15cbbd7b29eeee",
+      "text": "To improve the performance of tilapia, WorldFish has continued the Genetically Improved Farmed Tilapia (GIFT) strain breeding programme in Malaysia, after its original establishment in the Philippines (Ponzoni et al. 2011). Currently, GIFT is disseminated to over 16 countries worldwide. However, only a few of these countries have their own breeding programme. The main challenge facing such a multi‐environment breeding programme is to select fish with high performance across environments and resilience to environmental perturbation, i.e. ‘robust fish’ having low environmental sensitivity across a wide range of environmental conditions. The objectives of this study were (i) to quantify the degree of G × E by assessing the growth performance of GIFT across three different countries (Malaysia, India and China) and (ii) to quantify the genetic heterogeneity of environmental variance for BW in GIFT as a measure of micro‐environmental sensitivity.",
+      "textSha256": "b8eecc5be2e5aae4fd601459cc993fe4951d145cd58ecffced15cbbd7b29eeee",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:d21ce45d227813655339cfc701b8ab312b4698180fcb7adc438b323d1cf12418",
+      "text": "The descriptive statistics of the raw data of GIFT reared in Malaysia, China and India are shown in Table 1. The average BW of GIFT reared in India was substantially higher for similar or shorter age at harvest than for those reared in Malaysia and China, whereas the coefficient of variation was lower for the GIFT in India than in those in Malaysia and China. The estimates of phenotypic and genetic parameters for growth traits in each production environment, estimated using a multi‐trait animal model, are shown in Table 2. Similar additive genetic variances were observed in the GIFT reared in Malaysia (1.84) and China (1.74), but a lower additive genetic variance was calculated for those reared in India (0.72). The heritability estimates were 0.29 and 0.31 for GIFT reared in Malaysia and China respectively, but lower heritability (0.18) was observed for those reared in India. Genetic correlations for BW for GIFT reared in Malaysia and China were 0.70, whereas genetic correlations for BW for those reared in India and Malaysia and in India and China were 0.37 and 0.33 respectively (Table 3). Overall, low to moderate genetic correlation of BW was found across different environments, w",
+      "textSha256": "d21ce45d227813655339cfc701b8ab312b4698180fcb7adc438b323d1cf12418",
+      "section": "G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:df00073be9ee6dba0cc576fbb86e48ca1ae713dd6c1c5fbdb5c688ea827bf29f",
+      "text": "d out for three and four generations in China and India respectively. Selection was based on between‐ and within‐family selection; thus descendants from the same founder families were represented in each of the three environments. The total number of records in Malaysia was 46 438, representing 1131 full‐sib families from 13 generations, whereas for China and India the total numbers of records were 7053 representing 221 full‐sib families from three generations and 11 205 representing 216 full‐sib families from four generations respectively (Table 1).",
+      "textSha256": "df00073be9ee6dba0cc576fbb86e48ca1ae713dd6c1c5fbdb5c688ea827bf29f",
+      "section": "Data source and breeding programme management",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:e0dabc36e7d151a6b8beb0b9bbeb54abcd6dab48be14fbfa60266cc7c6becd51",
+      "text": "Details of the a priori distributions for vectors b and b*, the variance–covariance parameters and the Markov chain Monte Carlo (MCMC) implementation to fit the model are described by Sorensen & Waagepetersen (2003). Each MCMC run consisted of 1 000 000 iterations with a burn‐in period of 100 000 iterations. Convergence was tested using the criterion described by Gelman & Rubin (1992). Applying the model to the untransformed observed BWs resulted in lack of convergence, although up to 1 million iterations were used in the analysis. Therefore, to meet the normal distribution assumptions of the linear models used in the analysis and to achieve model convergence, BWs were transformed to square root, in line with the G × E analyses above.",
+      "textSha256": "e0dabc36e7d151a6b8beb0b9bbeb54abcd6dab48be14fbfa60266cc7c6becd51",
+      "section": "Analysis of the genetic heterogeneity of environmental variance",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:e47201ecd02325ca768b601bfa0fa1dc720faf11b8a85052e94e0a2040203ff8",
+      "text": "The presence of G × E indicates re‐ranking of breeding values of genotypes across environments. Hence, selection in one environment may not lead to the same expected genetic gain in other production environments (Mulder & Bijma 2005). Practically, genotype re‐ranking should be considered in breeding programmes when genetic correlation is below 0.8 (Robertson 1959; Mulder & Bijma 2005). The presence of the identified moderate to severe G × E in the studied GIFT populations may thus lead to re‐ranking of genotypes across countries in regards to the genetic merit for growth, which may reduce the genetic gain and decrease the efficiency of selection (Mulder et al. 2006).",
+      "textSha256": "e47201ecd02325ca768b601bfa0fa1dc720faf11b8a85052e94e0a2040203ff8",
+      "section": "G × E",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:eaea85e796eea07832277a032a12d5f6b03b840a71e65cf7195e11fbea85e51b",
+      "text": "ase uniformity in this trait. Marjanovic et al. (2016) found different signs, but similar magnitude (0.60 ± 0.09), for the genetic correlations between the additive genes affecting the mean of body weight and its variance using a Box‐Cox transformed dataset of 6090 individuals from the same GIFT population in Malaysia. Data transformations, although common and justified in aquaculture, may affect genetic uniformity parameter estimates (Janhunen et al. 2012; Marjanovic et al. 2016). Different signs of the genetic correlation estimates were found when using original and transformed body weight data in Rainbow Trout (Sae‐Lim et al. 2015a) and in Atlantic salmon (Sonesson et al. 2013). Thus, it cannot be excluded that uniformity parameter estimates in our study may partly depend on the chosen square root BW transformation. Nevertheless, the latter was deemed as most appropriate, not only because it best satisfied the normality assumptions of the statistical models but also because it facilitates direct comparison with the G × E analysis results.",
+      "textSha256": "eaea85e796eea07832277a032a12d5f6b03b840a71e65cf7195e11fbea85e51b",
+      "section": "Micro environmental sensitivity",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/age.12680:fc1592bf91714e04e38cff60e1e13a8ebe3875f96ca4017691f231c4aca04188",
+      "text": "Finally, it would be of considerable value to extend the single‐trait genetic micro‐environmental sensitivity models to multi‐trait models in order to combine the G × E and micro‐environmental sensitivity aspects of robustness into one breeding goal. Selection for this multi‐faceted robustness may improve animal performance and resilience to local environmental fluctuations in different production environments simultaneously.",
+      "textSha256": "fc1592bf91714e04e38cff60e1e13a8ebe3875f96ca4017691f231c4aca04188",
+      "section": "Implications for breeding",
+      "source": {
+        "pmcid": "PMC6175454",
+        "doi": "10.1111/age.12680",
+        "url": "https://doi.org/10.1111/age.12680",
+        "title": "Breeding for robustness: investigating the genotype‐by‐environment interaction and micro‐environmental sensitivity of Genetically Improved Farmed Tilapia (Oreochromis niloticus)",
+        "authors": [
+          "S. Agha",
+          "W. Mekkawy",
+          "N. Ibanez‐Escriche",
+          "C. E. Lind",
+          "J. Kumar",
+          "A. Mandal",
+          "J. A. H. Benzie",
+          "A. Doeschl‐Wilson"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6175454/fullTextXML",
+        "retrievalSha256": "9c5a27b75bdf5117d8bcb4e090222a749a6446f09d4bb7541a319e7c3dd9efe7"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

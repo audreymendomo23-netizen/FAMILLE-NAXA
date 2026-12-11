@@ -1,0 +1,1578 @@
+{
+  "source": {
+    "pmcid": "PMC13739522",
+    "doi": "10.3389/fpls.2026.1970111",
+    "url": "https://doi.org/10.3389/fpls.2026.1970111",
+    "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+    "authors": [
+      "Shubham Roy",
+      "Shakir Khan",
+      "Neha Gupta",
+      "Achin Jain",
+      "Arvind Panwar",
+      "Fahad Omar Alomary",
+      "Abeer Aljohani",
+      "Saqib Qamar"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+    "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1970111:053fa119e696b157bed2ff6c6fd16c74d35ec70b9fb12ce91d220693fca2dce4",
+      "text": "between accuracy and inference time. Although (Chowdhury et al., 2021) reported a higher macro accuracy (99.84%), their model lacks complete disclosure on trainable parameters and generalization behavior, making direct comparisons limited.",
+      "textSha256": "053fa119e696b157bed2ff6c6fd16c74d35ec70b9fb12ce91d220693fca2dce4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:063cfde77a84a8f3bd27755e1a3fac7b905ddef62e9117ee09ae8f68383ba8aa",
+      "text": "ge) and relatively low model complexity with approximately 7 million trainable parameters, making it suitable for deployment in real-time or resource-constrained environments such as mobile or edge devices. Compared to deeper architectures like XceptionNet and DenseNet121, which have higher parameter counts and longer training durations, TomaNet-6H achieves comparable or superior performance with significantly lower computational overhead. Against lighter custom CNN baselines (5-layer and 6-layer models), TomaNet-6H demonstrates enhanced feature learning capabilities, attributed to its residual connections and balanced depth, resulting in superior macro precision and recall. Class-wise analysis reveals that the model performs consistently across both major and minor disease classes, excelling in categories such as Target Spot, Tomato Yellow Leaf Curl Virus, Leaf Mold, and Bacterial Spot (F1≥0.975). However, similar to other models, Tomato Mosaic Virus poses a challenge due to visual ambiguity, where TomaNet-6H exhibits a slight dip in performance (F1≈0.91). Compared to previous work, such as (Das et al., 2025) and (Chen et al., 2022), TomaNet-6H provides a more favorable trade-off ",
+      "textSha256": "063cfde77a84a8f3bd27755e1a3fac7b905ddef62e9117ee09ae8f68383ba8aa",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:08b3615d5222cab513d5168f3be79c209dbdaf0ad96b1d4e596ca3f56cd5c2a6",
+      "text": "e, illumination, and spatial positioning while preserving the characteristic visual patterns associated with the corresponding disease classes. These transformations modify existing disease-labelled images without generating artificial disease patterns that may not correspond to the actual target pathology, and these augmented instances serve as regularized training variations rather than independent biological samples. Generative AI approaches, including generative adversarial networks (GANs) and diffusion-based image-generation methods, represent an alternative strategy for increasing the diversity of plant disease datasets. Such approaches can potentially generate additional variations in disease appearance, background, illumination, and leaf morphology. However, synthetic images require rigorous quality control and domain validation to ensure that generated samples preserve biologically meaningful disease characteristics and do not introduce unrealistic artifacts or distributional biases. Because the objective of the present study was to evaluate TomaNet-6H under a controlled and reproducible experimental benchmark using the PlantVillage dataset, conventional augmentation was r",
+      "textSha256": "08b3615d5222cab513d5168f3be79c209dbdaf0ad96b1d4e596ca3f56cd5c2a6",
+      "section": "Data preprocessing and augmentation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:0bd7ff67e925d3cdbd3a3ea4ad88b64c8064a64e60834904d95a688286b539e3",
+      "text": "he number of convolutional filters and incorporates a residual connection after the fourth convolutional block to enhance feature propagation and gradient flow. The architecture also employs max-pooling for spatial dimensionality reduction, L2 regularization and dropout to reduce overfitting, and fully connected layers for final multiclass classification. The model is evaluated against established architectures, including XceptionNet and DenseNet121, as well as custom five-layer and six-layer CNN baselines. To improve the reliability of the learning process, image preprocessing and augmentation are employed to standardize the input data and address class imbalance in the tomato disease dataset. The tomato subset of PlantVillage contains 18,160 images belonging to ten disease and healthy-leaf categories. The data are divided into training, validation, and testing subsets, while augmentation is used to increase the representation of underrepresented classes. In addition to conventional classification metrics, the study considers computational efficiency and class-wise performance to provide a more comprehensive evaluation of the proposed architecture. Another important consideration ",
+      "textSha256": "0bd7ff67e925d3cdbd3a3ea4ad88b64c8064a64e60834904d95a688286b539e3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:0fe18ca01d44bf547296442f7c7602845aee09f778992e8f4c2c74587695a5d6",
+      "text": "ification difficult, particularly when different diseases exhibit similar visual characteristics. Consequently, automated image-based disease detection has emerged as an important application of computer vision and machine learning for supporting rapid plant health assessment. From a computational perspective, deep learning, particularly convolutional neural networks (CNNs), has demonstrated strong capabilities for automatically learning discriminative visual features from plant leaf images. Unlike conventional machine-learning approaches that generally require manually designed features, CNNs can learn hierarchical representations directly from input images, making them suitable for complex image-classification tasks. Previous studies using CNN-based approaches have reported high classification performance on benchmark plant disease datasets, including the PlantVillage dataset. However, achieving high classification accuracy is not the only consideration for practical agricultural deployment. Deep CNN architectures can involve a large number of trainable parameters, substantial computational requirements, and longer training or inference times. Such characteristics may restrict th",
+      "textSha256": "0fe18ca01d44bf547296442f7c7602845aee09f778992e8f4c2c74587695a5d6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:11edc469fc55380b0687128a8c610732da0a02a1eed28eb607e3bb638a82cb79",
+      "text": "Data augmentation was employed primarily to address the class imbalance present in the PlantVillage tomato subset and to improve the robustness of TomaNet-6H to common variations in leaf appearance. To prevent data leakage and guarantee valid evaluation, the dataset was strictly partitioned into training, validation, and testing sets prior to applying any augmentation procedures. Consequently, the validation and test sets remained completely unaugmented, consisting exclusively of naturally acquired images. In the original unaugmented training partition, several classes had substantially fewer samples, including Tomato Mosaic Virus (298 images), Early Blight (800 images), and Leaf Mold (761 images). To mitigate this imbalance, controlled offline augmentation was selectively applied only to the underrepresented training classes to expand their representation to approximately 2,500 training samples per class, with the exception of the already dominant Tomato Yellow Leaf Curl Virus. The selected augmentation operations—horizontal flipping, rotation, brightness variation, shearing, zooming, and width/height shifting—were chosen to introduce realistic variations in leaf orientation, scal",
+      "textSha256": "11edc469fc55380b0687128a8c610732da0a02a1eed28eb607e3bb638a82cb79",
+      "section": "Data preprocessing and augmentation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:12abb3caacedf2cb36699b2c843291a1f9d5fec714a73e3f00434262a69bd775",
+      "text": "Figure 7 and Table 5 provide a detailed comparison of class-wise precision, recall, and F1-score across all evaluated deep learning architectures for the ten tomato leaf categories. The proposed TomaNet-6H consistently achieves the highest or near-highest performance across all metrics, particularly excelling in categories such as Tomato Yellow Leaf Curl Virus (YCV), Bacterial Spot (BS), Early Blight (EB), and Two-Spotted Spider Mite (SMS), with F1-scores approaching or exceeding 0.98. Compared to the benchmark models, TomaNet-6H demonstrates robust generalization across diverse disease symptoms. While DenseNet121 and the baseline 5-layer CNN remain competitive, both exhibit minor performance drops in visually challenging classes such as Tomato Mosaic Virus (MV) and Late Blight (LB). Similarly, XceptionNet shows lower overall consistency, particularly reflected in reduced F1-scores for MV (0.80) and LB (0.84). The balanced precision and recall attained by TomaNet-6H across both dominant and underrepresented categories underscore the effectiveness of its architecture and residual connection in capturing discriminative pathological features.",
+      "textSha256": "12abb3caacedf2cb36699b2c843291a1f9d5fec714a73e3f00434262a69bd775",
+      "section": "Quantitative analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:155bb72674134ed1e06627c422945b2fad0d78e2c7a76bc74c1c71c87277aaf0",
+      "text": "This subsection presents a detailed comparison of training and validation accuracy trends observed over 20 epochs for the deep learning models implemented in this study. The models compared include XceptionNet, DenseNet121, a traditional 5-layer CNN, a standard 6-layer CNN, and the proposed custom 6-layer CNN model. The objective of this analysis is to evaluate the performance of each model in terms of multiple evaluation metrics including Precision, Recall, F1-score, Accuracy, and Training Time. The comparative study aims to identify the strengths and limitations of each architecture when applied to the tomato leaf disease classification task. In addition, class-wise performance is also analyzed to provide insight into how well each model distinguishes between different disease categories. Discussions also include computational efficiency and potential areas for improvement in model design or optimization techniques. The accuracy trends of each model are illustrated in Figure 4, providing a comparative analysis of their learning progress. The loss trends for XceptionNet, DenseNet121, 5-layer CNN and 6-layer CNN are shown in Figure 5. These visualizations offer valuable information",
+      "textSha256": "155bb72674134ed1e06627c422945b2fad0d78e2c7a76bc74c1c71c87277aaf0",
+      "section": "Quantitative analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:1888d811942bcfd9a4a439470e67084cd1fa84fd080b5e31bae09a7cd79e0a0d",
+      "text": "where Zi is the probability of class i among the total l classes. Model training has utilized lr:o.0005, loss function:categorical cross-entropy. Training is carried out with a batch size of 32 over 20 epochs. Performance is evaluated using metrics such as accuracy, precision, recall, the F1 score, along with a confusion matrix, and the ROC curve for complete analysis.",
+      "textSha256": "1888d811942bcfd9a4a439470e67084cd1fa84fd080b5e31bae09a7cd79e0a0d",
+      "section": "Fully connected layers and classification",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:1c2356eace9f5e1c38b1558a59f19b8322bb0a5a05af426540842260fa4f63ee",
+      "text": "where X is the flattened input, w is the weight matrix, b is the bias, and Y is the resulting output.",
+      "textSha256": "1c2356eace9f5e1c38b1558a59f19b8322bb0a5a05af426540842260fa4f63ee",
+      "section": "Fully connected layers and classification",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:1d0ac18f84034efeb0cdd52283a99d262c380bd6a495f3393fa45793375e1c25",
+      "text": "The projection operation ensures that both tensors have identical spatial dimensions and channel depth before the element-wise addition, making the residual operation dimensionally valid.",
+      "textSha256": "1d0ac18f84034efeb0cdd52283a99d262c380bd6a495f3393fa45793375e1c25",
+      "section": "Residual connection for feature enhancement",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:1f01b67a4d514fcd4d48f9b22f0d489cc0d8109064b947f158d1c23aa08dfcc9",
+      "text": "where X1×X2×XC is the input dimension, k1×k2 is the kernel size, s is the stride, and p is the padding.",
+      "textSha256": "1f01b67a4d514fcd4d48f9b22f0d489cc0d8109064b947f158d1c23aa08dfcc9",
+      "section": "Pooling layers for dimensionality reduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:241a59efe097b2839b8f4e32db652c703dc929c53641e22da6cdf804026a4cd4",
+      "text": " about the model convergence and generalization capability by displaying the variability in the loss values throughout the training process.",
+      "textSha256": "241a59efe097b2839b8f4e32db652c703dc929c53641e22da6cdf804026a4cd4",
+      "section": "Quantitative analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:2cbd0af0230c5538a82d2e8bbfe114f81a3d2fbf798d99ca8f40ef649039e631",
+      "text": "Tomato (Solanum lycopersicum L.) is one of the most widely cultivated and economically important horticultural crops worldwide (Moriones and Navas-Castillo, 2000). It plays a significant role in the human diet and contributes substantially to the agricultural economy.Millions of farmers depend on tomato cultivation as an important source of income, and reductions in yield caused by plant diseases can directly affect their livelihoods and disrupt the agricultural supply chain. Maintaining tomato crop health is therefore essential for sustainable production and economic stability. Tomato is also valued for its nutritional composition and diverse culinary applications (Kumar et al., 2020). However, tomato production is continuously threatened by a wide range of fungal, bacterial, viral, and arthropod-related diseases. Fungal diseases such as early blight, caused by Alternaria solani, and late blight, caused by Phytophthora infestans, can cause substantial crop losses, particularly under favorable environmental conditions (Maurya et al., 2022). Other important diseases include leaf spot, leaf mold, bacterial spot, tomato mosaic virus, and tomato yellow leaf curl virus (Novak et al., 20",
+      "textSha256": "2cbd0af0230c5538a82d2e8bbfe114f81a3d2fbf798d99ca8f40ef649039e631",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:2e331544fcf81f80662c79bfb93c3cfd315d92c00a13739a5b442f64bc6ee96f",
+      "text": "It is important to mention that certain classes, including Tomato Mosaic Virus, Tomato Early Blight, and Tomato Leaf Mold, had a relatively small number of original training images, 298, 800 and 761, respectively, prior to augmentation. To resolve this class imbalance, data augmentation was applied uniformly, increasing each class to 2500 training samples. Although this approach improved generalization, the abrupt increase in data volume from artificial samples may still fail to represent real-world variability, potentially affecting performance. These insights are further substantiated by Table 6, which captures the detailed class-wise performance metrics and further highlights the effectiveness of the proposed custom CNN model.",
+      "textSha256": "2e331544fcf81f80662c79bfb93c3cfd315d92c00a13739a5b442f64bc6ee96f",
+      "section": "Key insights from the quantitative evaluation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:3272745edbce22608be114a8c5fd54c9bcb5aa4d4058254b7d9f95a633d67f9d",
+      "text": "etained for the current experiments, while generative AI-based augmentation is identified as a promising direction for future research. Image preprocessing was performed to standardize inputs and improve model learning. This involved converting images to RGB, resizing to 224×224 pixels for uniformity and efficiency, applying Contrast Limited Adaptive Histogram Equalization (CLAHE) to enhance local contrast of disease features, and using Gaussian blur for noise reduction. Brightness variations were addressed with gamma correction, and an arctangent transformation normalized the pixel intensity distribution. Finally, pixel-wise normalization (mean subtraction and standard deviation division per image) was applied for faster training convergence. The specific augmentation parameters used to increase data variability and simulate diverse imaging conditions are detailed in Table 2. The experimental setup used for training and evaluation is summarized in Table 3.",
+      "textSha256": "3272745edbce22608be114a8c5fd54c9bcb5aa4d4058254b7d9f95a633d67f9d",
+      "section": "Data preprocessing and augmentation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:40c57bd7f29fea749cf5ee5b8eceeb3dae17983f76ad14413116d8836bc9da45",
+      "text": "The final output is produced using the Softmax activation function, providing class probabilities is calculated as shown in Equation 8:",
+      "textSha256": "40c57bd7f29fea749cf5ee5b8eceeb3dae17983f76ad14413116d8836bc9da45",
+      "section": "Fully connected layers and classification",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:4b4381c56e70f5bd7e1eb507530f198dce8408ff12fa5b25ae11247155695658",
+      "text": "Max-pooling layers are applied after each convolutional block to reduce feature map dimensions while retaining key information. The pooling operation P is defined as shown in Equation 5:",
+      "textSha256": "4b4381c56e70f5bd7e1eb507530f198dce8408ff12fa5b25ae11247155695658",
+      "section": "Pooling layers for dimensionality reduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:51f4fb8100dd7e416c9987a024ad00b3b2ae61620eba193c11d55d29ff8099ce",
+      "text": "g qualitative evidence that the network predominantly responds to visually relevant pathological features such as foliar lesions, spots, and chlorosis rather than background artifacts. While the model achieved high classification consistency in controlled benchmark evaluations, future work will prioritize validating TomaNet-6H across unconstrained, open-field datasets (such as PlantDoc and newly captured field imagery) to rigorously evaluate cross-domain robustness under fluctuating ambient illumination, diverse viewing angles, and complex vegetative backgrounds. Furthermore, unsupervised domain adaptation (UDA) methods and generative AI-based synthetic data augmentation will be explored alongside conventional transformations to bridge the lab-to-field distribution gap and enrich phenotypic diversity. In addition, future research will incorporate quantitative XAI evaluation frameworks, including expert-annotated disease masks and pixel-level attribution metrics, to formally evaluate the correctness and causal fidelity of model explanations.",
+      "textSha256": "51f4fb8100dd7e416c9987a024ad00b3b2ae61620eba193c11d55d29ff8099ce",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:5291d641f2dadadd8942cf79380380fd5ceef0632235a948795d0d927cf07add",
+      "text": "ve explored CNN approaches for the detection of plant diseases using various architectures. Lin et al. used a CNN with clustering of K means in a cucumber leaf dataset, achieving a recall of 97% and an F1 score of 91%, emphasizing the use of U-Net variants and EfficientNet for segmentation and classification tasks (Lin et al., 2019). Chowdhary et al. proposed a modified U-Net and compared EfficientNet B0, B4 and B7 in the PlantVillage dataset, achieving near-perfect performance with 99. 95% accuracy and F1 score (Chowdhury et al., 2021). Similarly, Aritra Das et al. introduced a lightweight model, XLTLDisNet, that achieved 97. 24% test accuracy, offering a practical solution for real-time applications (Das et al., 2025). Saleem et al. investigated classic architectures such as AlexNet (Sharma et al., 2025), GoogLeNet, and ResNet on a large dataset of 54,306 images, where ResNet-50 performed best with 99% accuracy, complemented by visualization techniques (Saleem et al., 2019). Wang et al. developed Tomato-Det and benchmarked it against YOLO variants using a custom tomato dataset, reporting a high mAP of 92.3% (Wang and Liu, 2024). Chen et al. implemented a CNN based on AlexNet with",
+      "textSha256": "5291d641f2dadadd8942cf79380380fd5ceef0632235a948795d0d927cf07add",
+      "section": "Literature review",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:5a35df98e6c182bf2a393e4769b72abbdf7526ee4654cc143ba26dd24c69193d",
+      "text": "To address these challenges, future work will pursue several directions: (i) independent external validation using field-collected datasets (e.g., PlantDoc or newly acquired in-situ imagery) across varied crop cultivars and growth stages; (ii) unsupervised domain adaptation (UDA) and transfer learning techniques to bridge the distribution gap between laboratory and open-field imagery; and (iii) generative AI-based synthetic augmentation (such as diffusion models and GANs) alongside conventional transformations to enrich phenotypic diversity while subjecting synthetic samples to domain-specific quality checks before model training.",
+      "textSha256": "5a35df98e6c182bf2a393e4769b72abbdf7526ee4654cc143ba26dd24c69193d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:632f1db81f6abeb1c556a38b3cf687aee3ccca9e9230e9811a7d6e95b09fb26f",
+      "text": "The value of each entry F[i, j] in the feature map is computed as shown in Equation 2:",
+      "textSha256": "632f1db81f6abeb1c556a38b3cf687aee3ccca9e9230e9811a7d6e95b09fb26f",
+      "section": "Feature extraction using convolutional layers",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:650a90cf64858e10fbbef909b33b1d53bc4698a205a82bb641c41ca7a6840c4e",
+      "text": "The results obtained from the direct experimental comparison provide a more controlled assessment of the relative performance of TomaNet-6H because the compared architectures were evaluated under the same experimental conditions. In contrast, the comparison with previously published studies should be interpreted cautiously. Although the reported accuracies provide useful contextual information regarding the performance range achieved in the literature, differences in datasets, preprocessing, data splits, augmentation methods, model implementations, hyperparameters, and evaluation environments prevent these values from being considered strictly equivalent. Therefore, the direct experimental results constitute the primary evidence for evaluating the proposed model, whereas published results are used only to provide broader research context. The proposed TomaNet-6H model demonstrates a compelling balance between classification accuracy and computational efficiency. On the PlantVillage dataset, it achieves a macro F1-score of 96.60% and a testing accuracy of 97.42%, outperforming several contemporary CNN architectures. In particular, it maintains efficient inference timing (68.4 ms/ima",
+      "textSha256": "650a90cf64858e10fbbef909b33b1d53bc4698a205a82bb641c41ca7a6840c4e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:6ef8b13311ddeda591b9836462327c6e1531e2c77029f3ce07965c9c37d9fbc7",
+      "text": "To provide transparency and diagnostic insight into model behavior, Explainable AI (XAI) principles were incorporated into the evaluation framework. First, the confusion matrix was examined to identify specific inter-class confusions and assess per-class reliability across challenging visual categories. To provide localized spatial interpretability, Gradient-weighted Class Activation Mapping (Grad-CAM) was applied to the final convolutional layer of TomaNet-6H. Grad-CAM computes the gradients of the target class score with respect to the feature activation maps, generating coarse two-dimensional heatmaps that highlight regions exerting the strongest influence on the classification output. Figure 9 presents Grad-CAM heatmaps across representative test samples from multiple disease classes. These visual explanations provide qualitative evidence that the network predominantly attends to characteristic symptomatic patterns—such as necrotic lesions, chlorotic margins, and foliar stippling—rather than relying on background artifacts or image borders.",
+      "textSha256": "6ef8b13311ddeda591b9836462327c6e1531e2c77029f3ce07965c9c37d9fbc7",
+      "section": "Explainable AI",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:7baa1e2f9dcdb01430ec6bee96d044a00174015ae33711f15f52080c8c66cf61",
+      "text": "This nonlinearity facilitates better gradient propagation by setting negative values to zero.",
+      "textSha256": "7baa1e2f9dcdb01430ec6bee96d044a00174015ae33711f15f52080c8c66cf61",
+      "section": "Feature extraction using convolutional layers",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:7d92205e547679c1f02d9b89abcb67d94d5119e01f2cb108ce20b1028b0a17b2",
+      "text": "Convolutional layers extract essential spatial and structural features from images of tomato leaves using trainable kernels. Given an input image X with dimensions X1×X2×XC and a convolutional kernel K with dimensions k1×k2×kC, the output feature map F is generated through a convolution operation. The spatial size of the resulting feature map is shown in Equation 1:",
+      "textSha256": "7d92205e547679c1f02d9b89abcb67d94d5119e01f2cb108ce20b1028b0a17b2",
+      "section": "Feature extraction using convolutional layers",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:8cdb18200173e624e780aacad81356a8f0cd1cdcc2345852502de2b4dc7f853c",
+      "text": "size of 4608. This vector is fed into three fully connected (dense) layers comprising 512, 256, and 10 units, respectively. Softmax is used for classification layer.This output layer produces a probability distribution across the ten target disease classes. Dropout layers are also used to prevent overfitting. The model is trained using Adam Optimizer with a learning rate of 0.0005 and categorical cross-entropy is used as the loss function. Training is carried out with a batch size of 32 for 20 epochs. In general, the TomaNet-6H architecture effectively integrates hierarchical feature extraction, residual learning, and regularization techniques to provide robust and accurate classification of complex images of tomato leaf disease. Figure 3 and Algorithm 1 shows the Complete TomaNet-6H Architecture for detection of tomato leaf diseases.",
+      "textSha256": "8cdb18200173e624e780aacad81356a8f0cd1cdcc2345852502de2b4dc7f853c",
+      "section": "Proposed model: TomaNet-6H",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:9010e6f035973d71fc6c536f9612f5bbd9c18b71846ff572464f67116194ea15",
+      "text": "21). Bacterial pathogens like Xanthomonas perforans (bacterial spot) degrade plant tissues, affecting the value of the market. The tomato mosaic virus (TMV) and the tomato yellow leaf curl virus (TYLCV) are the most common viral infections. These infections are especially challenging due to their systemic nature and resistance to control measures (Díaz-Pendón et al., 2010). TYLCV is an important concern in warm climates (Varma et al., 2011). Transmission occurs through the whitefly species, Bemisia tabaci. In addition, arthropod pests, such as the two-spotted spider mite (Tetranychus urticae) cause direct feeding damage and increase vulnerability to secondary infections (Jakubowska et al., 2022). Accurate and timely identification of these diseases is essential for effective disease management. Conventional diagnosis generally relies on visual inspection by farmers or agricultural experts and, where necessary, laboratory-based analysis. Although these approaches can provide useful diagnostic information, they can be time-consuming, labor-intensive, and dependent on the availability and expertise of trained personnel. The variability of disease symptoms can further make visual ident",
+      "textSha256": "9010e6f035973d71fc6c536f9612f5bbd9c18b71846ff572464f67116194ea15",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:92d95a45ab309fd1177dd2cfaaf8d472331b0da88fa847a9bbb732956001e81d",
+      "text": "Importantly, visual alignment between Grad-CAM heatmaps and symptomatic regions serves as a qualitative diagnostic aid rather than definitive proof of explanatory correctness. While the visualizations indicate that the network’s final convolutional features concentrate on disease-affected foliar areas, visual inspection alone cannot establish causal attribution or complete biological fidelity. A formal quantitative evaluation of explanation validity would require benchmarking model saliency maps against pixel-level ground-truth lesion masks annotated by plant pathologists, using metrics such as the pointing game, energy-based localization, or insertion–deletion perturbation curves. Consequently, the present heatmaps should be interpreted as exploratory indicators of intermediate feature salience rather than exhaustive validations of explanation correctness.",
+      "textSha256": "92d95a45ab309fd1177dd2cfaaf8d472331b0da88fa847a9bbb732956001e81d",
+      "section": "Explainable AI",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:9b033333350bcbcbedb8755f23575004c4c8a26eac52e92b0df647170270c6b4",
+      "text": "To improve gradient flow and feature reuse, a residual connection is incorporated into the fourth convolutional block. Let X denote the input feature tensor and let F(X) denote the output of the convolutional branch. When the spatial or channel dimensions differ, a 1×1 convolution with the required stride is applied to the shortcut branch to obtain a projected tensor P(X) with dimensions compatible with F(X). The residual output is then calculated as presented in Equation 4",
+      "textSha256": "9b033333350bcbcbedb8755f23575004c4c8a26eac52e92b0df647170270c6b4",
+      "section": "Residual connection for feature enhancement",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:9bba5195472022a0874bf3ea3d435e18c026257d38e87a515718fb6a1add9c93",
+      "text": "After convolution and pooling, the feature maps are flattened and passed through fully connected (FC) layers. The operation of an FC layer is given as shown in Equation 7:",
+      "textSha256": "9bba5195472022a0874bf3ea3d435e18c026257d38e87a515718fb6a1add9c93",
+      "section": "Fully connected layers and classification",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:a377a1617304cd09e1f721f7471a838dedd9eacaf064071a04ef3478e8934024",
+      "text": "for deploying automated disease-detection systems is model interpretability. High predictive accuracy alone does not necessarily establish whether a CNN is making decisions based on biologically meaningful disease symptoms. To address this issue, Gradient-weighted Class Activation Mapping (Grad-CAM) is incorporated to visualize the regions of tomato leaves that contribute most strongly to the model’s predictions. This provides an interpretable representation of the model’s decision-making process and helps assess whether the network focuses on disease-relevant regions rather than irrelevant background information. The computational design and experimental objectives of this study are therefore motivated by the need for a model that combines accurate classification, computational efficiency, and visual interpretability. The proposed TomaNet-6H achieves a testing accuracy of 97.42% and a macro F1 score of 96.60%, while requiring approximately 7 million parameters and achieving an inference time of 68.4 ms per image. These characteristics indicate its potential suitability for real-time and resource-constrained applications.",
+      "textSha256": "a377a1617304cd09e1f721f7471a838dedd9eacaf064071a04ef3478e8934024",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:a3f3106a4afd6e0cc0d22a0a8fe75730e39ecee98559bec78d83938a26abe2b5",
+      "text": "PlantVillage dataset, sourced from Kaggle (PlantVillage, 2018), has been used in proposed method. It contains 54,305 images across 38 plant disease classes, covering crops such as apple, cherry, corn, blueberry, grape, orange, peach, pepper, potato, raspberry, soybean, squash, strawberry, and tomato. For this research, only the tomato leaf disease subset is used, consisting of 18,160 images in 10 disease classes. The data set is partitioned in a ratio of 80:10:10. Training has 15,523 images, validation has 1,816 images, and testing has 1,821 images. Figure 2 shows the Sample of dataset.",
+      "textSha256": "a3f3106a4afd6e0cc0d22a0a8fe75730e39ecee98559bec78d83938a26abe2b5",
+      "section": "Dataset details",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:a82f7d8b7ad4582720d85787a509b209abb95bb31d0fa76046ba6d4abbc84df0",
+      "text": "The performance of the proposed custom CNN model across various disease classes is summarized in Table 5, highlighting its robustness and consistency in classification. The model achieves exceptionally high F1 scores for most classes, with values such as 0.995 for SMS (Two-Spotted Spider Mite), 0.99 for LM (Leaf Mold), and 0.985 for BS (Bacterial Spot), indicating both high precision and recall. Even in relatively harder-to-classify categories like MV (Mosaic Virus), the model maintains a solid F1 score of 0.913, reflecting its reliability across diverse disease types. The corresponding visualization in Figure 8 reinforces these results by illustrating the trend of the precision, recall, and F1 scores per class, where the consistent height of the bars emphasizes the balanced performance of the model on all target labels.",
+      "textSha256": "a82f7d8b7ad4582720d85787a509b209abb95bb31d0fa76046ba6d4abbc84df0",
+      "section": "Quantitative analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:a8c2bbbd48845a400c2b5620920e0593adf0ba27c77a1c563c1b3216e15ab126",
+      "text": "Despite its strengths, the model exhibits important limitations related to dataset dependency. A key constraint of this study is its exclusive reliance on the tomato subset of the PlantVillage repository. While PlantVillage provides a large-scale, standardized benchmark (18,160 images) well-suited for controlled architectural comparison, its images were captured under controlled laboratory settings. These typically feature detached leaves, uniform artificial backdrops, centered leaf orientations, standardized camera distances, and consistent lighting conditions. Deep neural networks evaluated exclusively on such datasets risk learning dataset-specific artifacts and laboratory-conditioned shortcuts rather than invariant pathological markers. Consequently, the reported metrics reflect benchmark performance under controlled acquisition protocols and cannot be assumed to transfer directly to unconstrained field conditions. In real agricultural environments, factors such as dynamic sunlight, deep shadows, complex vegetative and soil backgrounds, wind-induced blur, severe leaf occlusion, and variations across camera sensors present substantial domain shifts that can degrade classificatio",
+      "textSha256": "a8c2bbbd48845a400c2b5620920e0593adf0ba27c77a1c563c1b3216e15ab126",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:b0c6e66b3e8fbe55ad0642b18ed84a0b2b9cc90bb0ef0b932ebdf3a684e8c67f",
+      "text": "Convolutional neural networks (CNNs) have emerged as powerful tools for the automated diagnosis of foliar plant diseases, offering rapid and scalable alternatives to labor-intensive visual scouting. Timely disease detection enables targeted interventions, helping prevent yield losses and supporting sustainable crop management. In this work, we introduced TomaNet-6H, a modified six-layer CNN tailored for the multiclass classification of tomato leaf diseases. Benchmark evaluations on the PlantVillage dataset demonstrated that TomaNet-6H outperforms established deep architectures (XceptionNet and DenseNet121) as well as baseline five- and six-layer CNNs, achieving a test accuracy of 97.42% and a macro F1-score of 96.60%. By incorporating a residual skip connection at the fourth convolutional stage, the architecture enhances feature reuse and gradient propagation while maintaining a compact footprint of approximately 7M parameters and an inference latency of 68.4 ms per image, rendering it practical for deployment on edge and mobile computing devices. To provide transparent insight into model predictions, Grad-CAM heatmaps were examined across representative disease categories, offerin",
+      "textSha256": "b0c6e66b3e8fbe55ad0642b18ed84a0b2b9cc90bb0ef0b932ebdf3a684e8c67f",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:b1c8baa61fb4ef049507f7758d7a59ff7c7256473056258c4385fcdf92c70e51",
+      "text": "Table 6 presents a comprehensive comparison of various CNN-based architectures for the classification of tomato leaf disease, highlighting performance metrics, class-wise behavior, and computational aspects. Among all models evaluated, the custom CNN (TomaNet-6H) is the most effective, achieving the highest overall accuracy (97. 42%) and the F1 score (96. 60%) while maintaining the lowest training time (1184.87s) among the deeper models. This model consistently outperforms others in nearly all disease categories, particularly excelling in Target Spot, Yellow Leaf Curl Virus, and Bacterial Spot with F1 scores exceeding 0.975. Its strong generalization ability and lightweight architecture, enhanced with residual connections, enable efficient training and superior class-wise balance. In contrast, although XceptionNet and DenseNet121 perform well in certain classes, they suffer from longer training durations and less robustness in minority or ambiguous classes like Mosaic Virus. The 5- and 6-layer CNNs offer competitive performance with faster training, but exhibit limitations in depth and precision in challenging cases. In general, TomaNet-6H delivers the best trade-off between accura",
+      "textSha256": "b1c8baa61fb4ef049507f7758d7a59ff7c7256473056258c4385fcdf92c70e51",
+      "section": "Key insights from the quantitative evaluation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:b4b981ebce357532ed399587c02efc33916c515c7ba953f48ae8f3b8cbb28c0e",
+      "text": "To evaluate the performance of the proposed model, TomaNet-6H, a comprehensive benchmarking comparison was conducted using metrics such as macro accuracy, F1 score, inference time, parameter count, and training epochs, as shown in Figure 10. The proposed TomaNet-6H achieved the highest macro accuracy of 97.42%, with an F1 score of 96.60% and an inference time of 68.4 ms per image. It was trained over 20 epochs with approximately 7.06 million parameters. In comparison, Aritra Das et al. (2025) attained a similar accuracy of 97.24%, while Altalak et al. (2022) reported 97.2% (Chen et al., 2022). reached 96.00% accuracy with a lightweight AlexNet-based architecture, and (Tm et al., 2018) reported 95.00% (Zhao et al., 2022). achieved 95.20% using an attention-embedded residual-Inception network. These comparisons demonstrate that TomaNet-6H outperforms recent models in terms of accuracy while maintaining efficient inference.",
+      "textSha256": "b4b981ebce357532ed399587c02efc33916c515c7ba953f48ae8f3b8cbb28c0e",
+      "section": "Comparison with existing work",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:ba6c79658f05cf709d132d77f063daaf6591d43dd02313ca5c750a7b1eb2b9be",
+      "text": "Plant disease detection has seen significant progress with the advent of deep learning techniques. Traditional machine learning approaches require manual feature extraction, limiting their ability to generalize across diverse plant disease datasets (Te et al., 2024). As shown in Table 1, various DL and ML models have been applied to the detection of plant diseases with promising results. CNN models have demonstrated remarkable success in automating feature extraction and achieving high classification accuracy. Several methods have validated the efficacy of CNN-based models in detecting plant diseases from leaf images. The PlantVillage dataset (Mohanty et al., 2016), has become a benchmark for research on the classification of plant diseases. This dataset includes healthy and infected leaves for multiple crop species, including tomatoes, with various preprocessing techniques such as grayscale conversion and segmented leaf representations. Research using the PlantVillage dataset has shown that CNN-based models can achieve a accuracy of more than 90% in the classification of plant diseases, making it a reliable resource for deep learning applications in agriculture. Several studies ha",
+      "textSha256": "ba6c79658f05cf709d132d77f063daaf6591d43dd02313ca5c750a7b1eb2b9be",
+      "section": "Literature review",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:c22d7f89c61d2eb0e7eeeae46102ddc2882a1a5cc1f69535524a9c3c92102cd6",
+      "text": "eir use in resource-constrained environments, including mobile, edge, and field-based agricultural devices. Therefore, an important computational challenge is to develop a disease-classification model that can provide a suitable balance between classification accuracy, generalization, computational complexity, inference speed, and interpretability. Lightweight CNN architectures can potentially address this requirement by reducing computational overhead while retaining effective feature-extraction capability. At the same time, increasing the depth of a network without appropriate architectural mechanisms can make feature propagation and optimization more difficult. Residual connections provide an effective mechanism for improving information and gradient flow between network layers and can facilitate feature reuse. These considerations motivated the development of a compact custom CNN architecture specifically designed for tomato leaf disease classification. In this study, we propose TomaNet-6H, a modified six-layer CNN designed to provide an effective balance between disease-classification performance and computational efficiency. The proposed architecture progressively increases t",
+      "textSha256": "c22d7f89c61d2eb0e7eeeae46102ddc2882a1a5cc1f69535524a9c3c92102cd6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:c3b987938418dcede13512feb0a24e8bc10d2aaa096f40a60034953935b22ab5",
+      "text": "This section is divided into two parts: Quantitative Analysis and Qualitative Analysis (Explainable AI). The quantitative analysis evaluates the performance of various Convolutional Neural Network (CNN) models using multiple assessment metrics, while the qualitative analysis focuses on the interpretability of these models using visual techniques such as Gradient-weighted Class Activation Mapping (Grad-CAM).",
+      "textSha256": "c3b987938418dcede13512feb0a24e8bc10d2aaa096f40a60034953935b22ab5",
+      "section": "Result analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:c743c13eaf92522407cbe23cdcc06426a5d4b564dabb0b23ae0face22ffddf33",
+      "text": "cy, computational efficiency, and class-wise consistency, making it the most suitable model for real-time and resource-constrained deployments.",
+      "textSha256": "c743c13eaf92522407cbe23cdcc06426a5d4b564dabb0b23ae0face22ffddf33",
+      "section": "Key insights from the quantitative evaluation",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:c9c0b5c9ad04dfe6f223ed8ef2b677e34d62d2fc359d51ddb69c3688df09dbc7",
+      "text": "To introduce non-linearity and enhance learning capacity, the ReLU activation function is applied to the convolution output u as shown in Equation 3:",
+      "textSha256": "c9c0b5c9ad04dfe6f223ed8ef2b677e34d62d2fc359d51ddb69c3688df09dbc7",
+      "section": "Feature extraction using convolutional layers",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:cfa528d0c404a80d12b7c6776882ccc2e64af117c042d12142dd3df62e18b540",
+      "text": "Furthermore, the loss curve of the proposed custom 6-layer CNN model during the training epochs, as shown in Figure 6, highlights its stable learning behavior compared to other models. Table 4 presents a comprehensive comparison of five deep learning models based on key evaluation metrics, including accuracy, precision, recall, and F1 score. Among all models, the proposed custom CNN (TomaNet-6H) demonstrates the highest performance, achieving a testing accuracy of 97. 42% and an F1 score of 96. 60%, indicating strong generalization and classification capabilities. Although 5- and 6-layer CNNs also perform competitively, TomaNet-6H shows consistent improvements in all metrics evaluated. In contrast, models such as XceptionNet and DenseNet121 exhibit slightly lower robustness in precision and recall. In general, TomaNet-6H strikes an optimal balance between accuracy and computational efficiency, making it the most effective model in this comparative evaluation.",
+      "textSha256": "cfa528d0c404a80d12b7c6776882ccc2e64af117c042d12142dd3df62e18b540",
+      "section": "Quantitative analysis",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:d4cad3f99c651dfb74dc8f21e163dca9d530d8b9e80e10c6c4e3b7a3cc1ec00e",
+      "text": "n performance. Furthermore, the current training configuration uses a fixed learning rate of 5×10−4 without dynamic decay; investigating adaptive learning-rate schedulers represents a valuable direction for future optimization.",
+      "textSha256": "d4cad3f99c651dfb74dc8f21e163dca9d530d8b9e80e10c6c4e3b7a3cc1ec00e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:f01099364af33cad24aa27ab6ff3b20ac22083d3c0aba432bd7d3113b7055678",
+      "text": "The dimensions of the pooled output are given as shown in Equation 6:",
+      "textSha256": "f01099364af33cad24aa27ab6ff3b20ac22083d3c0aba432bd7d3113b7055678",
+      "section": "Pooling layers for dimensionality reduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:f0e60fa38de9a42a4da1670325ebf82eef3de254966ebf00a8003fd1737cf9bc",
+      "text": " separable depthwise convolutions, achieving 96% accuracy and reducing parameters while maintaining performance (Chen et al., 2022). Nikitha et al. compared traditional classifiers (SVM, KNN) with CNNs on a soybean dataset, where CNNs outperformed others with 96% accuracy (Nikith et al., 2023). Harakannanavar et al. combined DWT, PCA and GLCM for feature extraction, followed by CNN classification, achieving 99. 09% accuracy in tomato leaf images (Harakannanavar et al., 2022). Yamamoto et al. demonstrated the benefit of super-resolution through SRCNN, improving classification accuracy on low-resolution images to about 90% (Yamamoto et al., 2017). Fuentes et al. utilized real-field images and tested object detection, i.e. AlexNet, GoogLeNet, and ResNet-50, where the latter achieved 85.98% precision (Fuentes et al., 2017). Wang D. et al. proposed OR-AC-GAN for the detection of tomato disease in real environments, achieving 96. 25% accuracy (Wang et al., 2019). Lastly, Durmus et al. evaluated AlexNet and SqueezeNet v1.1, with AlexNet achieving 95. 65% accuracy (Durmuş et al., 2017).",
+      "textSha256": "f0e60fa38de9a42a4da1670325ebf82eef3de254966ebf00a8003fd1737cf9bc",
+      "section": "Literature review",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:f1974e76cc54f5096f782f7d094e707eabcd0ddb98b422b896519ac0f984c00a",
+      "text": "The proposed TomaNet-6H is specifically designed for the multiclass tomato leaf diseases. It features a deep and structured CNN architecture optimized for both classification performance and generalization capabilities. The model accepts the resized image as input 224×224 pixels with three RGB channels. It comprises six CNN layers with progressively increasing filter sizes: 64, 64x2, 64x2x2, and 64x2x2x2. Each layer utilizes convolutional kernels 3×3, except for a convolutional layer 1×1 used within a residual block to improve feature refinement and facilitate gradient flow. Each convolutional layer is followed by the Rectified Linear Unit (ReLU) activation function. It has same padding to maintain spatial dimensions, and L2 regularization with λ = 0.001 to mitigate overfitting. To reduce spatial dimensionality and computational complexity, each convolutional block is followed by a 2×2 max pooling layer. A residual connection is introduced after the fourth convolutional block through an Add operation, enhancing the propagation of the features and addressing the problem of vanishing gradients, which supports a more effective training of deeper networks. Final feature vector has the ",
+      "textSha256": "f1974e76cc54f5096f782f7d094e707eabcd0ddb98b422b896519ac0f984c00a",
+      "section": "Proposed model: TomaNet-6H",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:f9b221f6d34a5b063febe8d0fc5d654aa3639809af2bfdc1eecd5314abe44629",
+      "text": "This paper is divided into six sections. The first section presents the introduction. Section 2 reviews related work on plant disease classification. Section 3 explains the data set, preprocessing steps, model architectures, and training procedures. Section four discusses the experimental results and performance evaluation. Section 5 highlights the Grad-CAM-based interpretability analysis. Section 6 concludes the study and describes the direction for future work.",
+      "textSha256": "f9b221f6d34a5b063febe8d0fc5d654aa3639809af2bfdc1eecd5314abe44629",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1970111:fbedad7d004fbe30bd80845f048ba32d2a833760ed25efbbfa45e145d0c92b3b",
+      "text": "This study uses the PlantVillage dataset for the classification of tomato leaf disease, addressing class imbalance through data augmentation, ensuring 2500 images per class (except those already exceeding 4000). First, we performed pre-processing on the dataset. The images are normalized and augmented. after that, we employ CNN-based architectures, including XceptionNet, DenseNet121, 5-layer CNN, 6-layer CNN, and the proposed CNN (TomaNet-6H), which incorporates residual connections. The hyperparameters are fine-tuned, using a batch size suited for parallel computation, the Adam optimizer for gradient-based optimization. All models are trained on high-performance hardware including GPU (Tesla P100) and TPU (v3-8) to accelerate computation. Apart from various famous performance metrics, ROC curves allow in-depth model comparison and robustness assessment. Figure 1 shows the complete methodology for the detection of tomato diseases.",
+      "textSha256": "fbedad7d004fbe30bd80845f048ba32d2a833760ed25efbbfa45e145d0c92b3b",
+      "section": "Methodology",
+      "source": {
+        "pmcid": "PMC13739522",
+        "doi": "10.3389/fpls.2026.1970111",
+        "url": "https://doi.org/10.3389/fpls.2026.1970111",
+        "title": "TomaNet-6H: towards transparent plant disease detection using a modified CNN with Grad-CAM for tomato leaves",
+        "authors": [
+          "Shubham Roy",
+          "Shakir Khan",
+          "Neha Gupta",
+          "Achin Jain",
+          "Arvind Panwar",
+          "Fahad Omar Alomary",
+          "Abeer Aljohani",
+          "Saqib Qamar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fec50a64c431c301e39f04671a8395933986ecdb56926391388de19528d8c7fb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13739522&retmode=xml",
+        "retrievalSha256": "d59052a23bb599eaa3126dccf163b45e836781a0845f410ec396fd4bde1299d6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

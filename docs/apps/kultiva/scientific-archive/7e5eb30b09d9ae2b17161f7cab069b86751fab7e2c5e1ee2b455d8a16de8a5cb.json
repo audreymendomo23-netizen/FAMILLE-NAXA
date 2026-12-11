@@ -1,0 +1,1043 @@
+{
+  "source": {
+    "pmcid": "PMC13845218",
+    "doi": "10.1002/vro2.70050",
+    "url": "https://doi.org/10.1002/vro2.70050",
+    "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+    "authors": [
+      "Arcesio Salamanca‐Carreño",
+      "Pere M. Parés‐Casanova",
+      "Oluwale M. Samuel",
+      "Jorge L. García Arevalo",
+      "James O. Olopade",
+      "Daniel L. Cala Delgado",
+      "Anthony Valverde",
+      "Mauricio Vélez‐Terranova"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+    "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+  },
+  "fragments": [
+    {
+      "id": "10.1002/vro2.70050:015ebc3239e772f9f04bcb3796c90d56ed4526fe807de769a82b04dcb3af194c",
+      "text": "Differences were detected between some of the breeds used in this study. This statement would seem to demonstrate that factors such as miscegenation, differences in masticatory effort (resulting from different fibrous diets), climatic conditions and geographical location 40 would cause morphological modifications. Undoubtedly, soft tissues and especially muscles, as well as occlusal forces, play a fundamental role in controlling the shape of the mandible, 20 , 41 and these forces would be enough to differentiate mandibles in some cases.",
+      "textSha256": "015ebc3239e772f9f04bcb3796c90d56ed4526fe807de769a82b04dcb3af194c",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:099481c230ed0855f4946bddd6027c4f9ecb6cf352cc29c36139debdd5ab8e3b",
+      "text": "The statistical analyses were performed using PAST v. 4.17c. 38 The confidence level was set at 95%.",
+      "textSha256": "099481c230ed0855f4946bddd6027c4f9ecb6cf352cc29c36139debdd5ab8e3b",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:0aebbc055586b59a744e8e390155be6907e1eeff99a56443dfb4c8cf2273425a",
+      "text": "Research in albino rats reported sex differences in the mandible, mainly in the condylar apophysis, the coronoid apophysis and the angular apophysis, indicating that sex differences may be based on mandibular morphology. 46 A comparative study of mandibles among rat strains reported that the mandibular notch was deeper in some strains than in others. Similarly, the rostral portion of the mandibular body was narrower in some rat strains, and the mandibular angle was smaller in others. 47 In mandibular morphometry in two cat breeds, mandibular length was greater in some breeds and shorter in others, 48 showing a large mandibular difference between the breeds studied.",
+      "textSha256": "0aebbc055586b59a744e8e390155be6907e1eeff99a56443dfb4c8cf2273425a",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:15a6c4f59bfe6721a19dd4da72d070cffde17e1da079833dd630a51f1dec8702",
+      "text": "The masticatory force, produced by the short and powerful muscles of the region, with its application point in the molar area and resulting in the symphysis, will thus become a true bone‐modelling element, both in the posterior and anterior sectors of the mandible. 40 , 51 With a greater number of dental contacts (whether functional or parafunctional), there will be a generalised increase in muscular activity and, consequently, in the power or force employed, which will generate a greater degree of bone apposition and consolidation in the aforementioned areas. This active and changing biomechanical process will also be compensated, under physiological conditions, by the growth of the alveolar bone compensating for the continuous eruption of teeth, remembering that it exists in function of the various teeth and regresses in the event of their loss. 52 , 53",
+      "textSha256": "15a6c4f59bfe6721a19dd4da72d070cffde17e1da079833dd630a51f1dec8702",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:1f8cd61a02e30428a840a52dcbff4f399053a944a5d2ff5f73ca00bff28348a6",
+      "text": "Sex and age were not considered in this study, as the specimen labels did not include this information, but all animals had at least the first two molars erupted, so they had at least 1 year of age. Biological material (mandibles) was obtained from various institutional and private collections. Biological material (mandibles) available on different farms were also collected. The breeds considered are extensively managed and can be considered rustic.",
+      "textSha256": "1f8cd61a02e30428a840a52dcbff4f399053a944a5d2ff5f73ca00bff28348a6",
+      "section": "Sample",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:2227cdde5e85e25f0e63e93dbc19ca29818dfd1ed0ad423d6e16dee618501992",
+      "text": "The breed classification was 73.8%, as shown in Table 3 and Figure 4.",
+      "textSha256": "2227cdde5e85e25f0e63e93dbc19ca29818dfd1ed0ad423d6e16dee618501992",
+      "section": "RESULTS",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:242b4123254becf8ce3e9bd8728df4b49ea45d275ae058c1a8bca46650a0bc89",
+      "text": "Currently, there is scarce research on the comparative morphometric analysis of the mandible in goats, 35 although mechanical studies have been reported. 20 The initial hypothesis was that there are morphometric differences in shape and size on the lateral surface of the mandible. The aim was to compare the mandibular morphometry in shape and size of different breeds of domestic goats (Capra hircus) from three countries using geometric morphometry techniques.",
+      "textSha256": "242b4123254becf8ce3e9bd8728df4b49ea45d275ae058c1a8bca46650a0bc89",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:34e1455470018621eb8b1b39420c73976839b46dab6c2eef91981609c14b0b48",
+      "text": "The sample consisted of 65 mandibles from adult goats, from different breeds located in three countries: Santandereana (Colombia; n = 21), Rasquera (Catalonia; n = 30), and Kano Brown (Nigeria; n = 7). A small sample of a wild species, the Pyrenean ibex (n = 7), was added. None of the sampled mandibles showed signs of deformation or trauma (Figure 1).",
+      "textSha256": "34e1455470018621eb8b1b39420c73976839b46dab6c2eef91981609c14b0b48",
+      "section": "Sample",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:35005372faf2ed78b53a8b2fde08cc05e8a15ba2cd00f0e23359a6e169815176",
+      "text": "It is important to note that the morphometric analysis was restricted to adult animals; discriminant measures are likely to change in juveniles due to mandibular changes during growth. 55 Given this, it is necessary to understand how morphometric characteristics change in other breeds and whether the differences persist. This, if confirmed, would also be of great value in the study of zooarchaeological remains. The results of this study appear to indicate differential adaptive patterns that could be associated with masticatory performance and the selective pressures exerted by the environmental surroundings of these populations. Bone morphology of domestic goat breeds using specimens from collections is sometimes difficult and confusing due to their scarcity and, at the same time, the lack of discriminating traits or the morphological similarity in the traits used. 1 Morphological data obtained from the skull and mandible of mammals using the geometric morphometric method can reveal morphological relationships. 25",
+      "textSha256": "35005372faf2ed78b53a8b2fde08cc05e8a15ba2cd00f0e23359a6e169815176",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:360331c98c15605c0a1f72b4feb7971fb0b8c07a5c3d776c0438ad30362762a3",
+      "text": "The mandibular bones are considered important in the diversification and evolution of organisms. Morphometric analysis can differentiate between related and similar species using morphological measurements, 1 such as the profile and cornual conformation. Therefore, it is necessary to delve into basic aspects of their anatomy and search for new morphological characteristics that help to understand, classify and explain their diversity.",
+      "textSha256": "360331c98c15605c0a1f72b4feb7971fb0b8c07a5c3d776c0438ad30362762a3",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:3d3683e8f28456f5d002dfcbb36b4b662b66f7230738c4a8fb754caf35a8bcc2",
+      "text": "Mandibular shape was visualised across breeds using a ‘thin‐plate spline’ analysis. 37 This analysis uses the morphology of all specimens to obtain an average shape, from which the position of anatomical landmarks is compared; thus, differences are represented as a deformed grid. Then, a principal component analysis (PCA) was performed to identify the most important points for separating breeds and to identify patterns of morphological variation. The first two components were calculated, and then a dendrogram was created using neighbour‐joining clustering with Euclidean distances from averaged breed values with the aim of establishing similarity relationships between breeds based on their mandibular conformation. A jackknifed discriminant analysis was finally done.",
+      "textSha256": "3d3683e8f28456f5d002dfcbb36b4b662b66f7230738c4a8fb754caf35a8bcc2",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:4ecb04ddb587df1f71a04884a53cf9ab193af12a750eb4fb3d43bd80feb330ba",
+      "text": "The images were digitized using TpsDig 2.04 v. 1.70 software, 36 and eight anatomical landmarks were located at the following points: (i) lateral mental foramen; (ii) start of the premolar series; (iii) end of the molar series; (iv) most dorsal point of the coronoid apophysis; (v) most caudal point of the coronoid apophysis; (vi) most ventral point of the mandibular notch; (vii) most dorsal point of the condylar apophysis; and (viii) mandibular notch (Figure 2). The same operator (P.M.P.C.) was responsible for all the landmarking.",
+      "textSha256": "4ecb04ddb587df1f71a04884a53cf9ab193af12a750eb4fb3d43bd80feb330ba",
+      "section": "Landmarks selection",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:4fd3df8c286d681e44ac8abb016d35a1e7fab812617bb70fe6a005c2ef24ba7b",
+      "text": "In order to analyse in detail the biomechanical principles that govern the different functions of the stomatognathic system, electromyographic studies and/or three‐dimensional dynamic models would allow us to study in detail how the movements of the mandible during mastication are part of a kinetic chain, 40 , 41 along with the rhythmic and harmonic oscillations of the hyoid, tongue and soft palate, and are a consequence of the coordinated, synergistic or antagonistic action of various muscle groups (craniomandibular or classic masticatory, supra‐ and infrahyoid, among others). 40 , 41 Some of the divergences evidenced between the mandibles of the samples examined in this study could be the result of the type, incidence and magnitude of the masticatory forces exerted and the consequent and successive biological adaptations or compensations of the system where they live. 29 , 40",
+      "textSha256": "4fd3df8c286d681e44ac8abb016d35a1e7fab812617bb70fe6a005c2ef24ba7b",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:557d450b4b992097f3cba44e4360d680ddac42ac987d7c63a9e7e7d35b41e1e4",
+      "text": "This study demonstrates that mandibular conformation does allow for precise differentiation of the evaluated goat breeds, in some cases, probably due to their different geographic location, eating habits, environment and management regimens. Further comparative studies are recommended to understand the adaptive processes that contribute to the conservation and improvement of local goat breeds.",
+      "textSha256": "557d450b4b992097f3cba44e4360d680ddac42ac987d7c63a9e7e7d35b41e1e4",
+      "section": "CONCLUSIONS",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:5bfed5ccbabb3efdb421a0da49f5143483ccfb9f1b75bae42ada318d069ccaa4",
+      "text": "Osteometry is the part of zoometry that deals with bone measurements. It has contributed decisively to the procedures for evaluating them. It constitutes a true tool of transcendental importance for carrying out typing studies and comparisons between domestic breeds and populations. 9 The skull and mandible are, in fact, well‐studied structures in domestic animals, both from the point of view of pure anatomical description, 10 , 11 as well as comparative, 12 functional, 13 , 14 ontogenetic, 15 ethnological, 16 , 17 , 18 , 19 mechanical studies 20 and sexual dimorphism. 21 , 22",
+      "textSha256": "5bfed5ccbabb3efdb421a0da49f5143483ccfb9f1b75bae42ada318d069ccaa4",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:61377827b1d5997d3069f72f6124ce9827bbddf808e509c9ad650bead848f4e8",
+      "text": "In Hamdani and Awassi sheep, variations in tooth insertion in the mandible and mandibular angle were found. The mandibles of Hamdani sheep had a higher body than those of Awassi sheep. 44 In a morphometric analysis of mandibles from four different sheep breeds (Bardoka, İvesi, Polish Mountain and Turcana) from different countries, notable variations were observed in regions such as the mandibular ramus, mandibular angle and incisor areas; these variations are possibly attributed to genetic, geographical and dietary influences. 45 Morphological variation in the mandible could reflect adaptation to different resources available in different habitats (e.g., more omnivorous diet associated with terrestrial habitats; phytophagous diet associated with mangroves). 22 , 29",
+      "textSha256": "61377827b1d5997d3069f72f6124ce9827bbddf808e509c9ad650bead848f4e8",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:6a0851a8f32208fca8864cb8e863dbb3468046aca74d1a2ffb526f5502502712",
+      "text": "The main factor in mandibular growth is the execution and maintenance of balanced movements and functions, as the mandible (the only mobile bone of the splanchnocranium) grows by superficial bone apposition and resorption in the anterior and posterior sectors of its respective ramus, and by endochondral proliferation at the condylar level (upward, backwards and laterally, through the secondary cartilage surrounding the head of the condyle). 40 This cartilage has the capacity to adapt to functional requirements and masticatory dynamics; the simple activation of the lateral pterygoid muscle shapes promotes, or limits its growth range, even modifying its direction. A similar behaviour occurs with the shape and volume of the coronoid apophysis, which are directly conditioned by the morpho‐functional characteristics of the temporalis muscle. 49 , 50",
+      "textSha256": "6a0851a8f32208fca8864cb8e863dbb3468046aca74d1a2ffb526f5502502712",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:752eef244dd6447697625ab6b4a64602f10369d0e5506794efc40b5fed025243",
+      "text": "The PCA showed that the first two principal components explained 65.28% of the total observed variance (PC1+PC2 = 41.165% + 24.115%) (Table 1). Values for the first component clearly showed the marked length variation in the body region at the positions of anatomical landmarks 3, 4 and 8 (Table 2 and Figure 3).",
+      "textSha256": "752eef244dd6447697625ab6b4a64602f10369d0e5506794efc40b5fed025243",
+      "section": "RESULTS",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:75928e716a114ec3dc772e0192d5fa670ed6c1f7166cfc3d4a43bd7c95e5e47c",
+      "text": "The Santandereana Creole goat lives in Colombia. It is an animal adapted to extreme conditions of the Chicamocha region, where a tropical dry forest is predominant, and other species could not adapt and be productive; the conditions where it lives are like those of the semi‐arid region: particularly dry and with limited food availability. 30 Although a basic morphometric characterisation is reported, 31 there is no evidence of morpho‐geometric studies. Blanca de Rasquera goat breed belongs to the group of white‐coated mountain breeds of the Iberian Peninsula (Spain), is medium‐sized, eumetric type, with variety in the shape of the horns, and is considered endangered. It feeds on Mediterranean mountain vegetation in extensive grazing systems. 18 , 32 The Kano Brown goat breed of Nigeria (Africa) is an animal adapted to tropical regions (semi‐desert) and nomadic grazing, small, with long legs and dark red fur, short horizontal ears and horns in both sexes. It is used for meat, and its skin is one of the most valuable of all Nigerian goats. It is the most widespread and well‐known breed in Nigeria. It feeds by browsing on trees and shrubs. 33 The Pyrenean goat breed, or mountain breed",
+      "textSha256": "75928e716a114ec3dc772e0192d5fa670ed6c1f7166cfc3d4a43bd7c95e5e47c",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:835340820e06735cbd3f0decf073e65e02bf424f63b9d5c6d55adffe0f60978f",
+      "text": "Each mandible was photographed in high resolution in standardised lateral view using a Nikon P530 42X Optical Zoom digital camera. The camera was positioned parallel to the lateral mandibular surface. To avoid distortions or deformations associated with sample alignment problems, the recommendations described were followed. 3 A calibrated template was used in each image. The images were subsequently stored in JPG format.",
+      "textSha256": "835340820e06735cbd3f0decf073e65e02bf424f63b9d5c6d55adffe0f60978f",
+      "section": "Obtaining the images",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:8d7686a980f8b3baa385458a3baef5d92463dee9f1f64483ed33703d05fbd604",
+      "text": "Geometric morphometrics has taken on special importance due to the interest of researchers in answering complex questions that relate morphological variation with functional, developmental or evolutionary norms, among others. 8 This analysis technique considers the complete morphology and intraspecific variation, as well as reducing the variation due to size; its results have been used to make functional interpretations of the structure and to infer evolutionary processes. 1 , 2",
+      "textSha256": "8d7686a980f8b3baa385458a3baef5d92463dee9f1f64483ed33703d05fbd604",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:90e21d03a9ffbe240218c1084744901e7ff773527828763c3ff7bed9893a2e01",
+      "text": "The authors declare they have no conflicts of interest.",
+      "textSha256": "90e21d03a9ffbe240218c1084744901e7ff773527828763c3ff7bed9893a2e01",
+      "section": "CONFLICTS OF INTEREST",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:97221cf83d16de1c560f61ce43d5ffd95c92d9178be3659a8f838ea615cac388",
+      "text": "The mandible supports most of the structures at the base of the mouth, so its morphological and morphometric study is important as it may differ depending on different feeding adaptations. 23 The mandible is an odd, median and symmetrical bone that articulates with the temporal bone, and it is a mobile bone of the head. 24 Morphometric studies contribute to the analysis of variation within species, genera, or in most vertebrate families and some other groups. 25 The mandible, as part of the facial skeleton, has a unique morphological characteristic of each cranial typology, which plays an important role in taxonomy. 26 Cranial morphometry (e.g., the mandible) is used to help establish specific differences between breeds and sexes, 27 and its shape may vary depending on the growth environment, breed, nutritional status 28 and foraging behaviours. 29",
+      "textSha256": "97221cf83d16de1c560f61ce43d5ffd95c92d9178be3659a8f838ea615cac388",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:9c4cf6a2187b69e3913a9b8a92d08a3056ebdeee1a0b076e088a0fd5219fd184",
+      "text": "Mandibles of herbivorous animals are evolutionarily adapted for intense grinding and the wear of fibrous plant material. 29 The geometric‐morphometric study of the mandibles revealed no morphological differences among some of the goat breeds evaluated, despite their different management systems, environments and geographic locations. For example, goats from Nigeria and Colombia are found in similar tropical environments, while the Pyrenean goat breed is located in a temperate climate with different management practices and climatic conditions. Studies among different goat breeds in Turkey reported both differences and similarities in the mandibles. 39 Given the limited comparative information available on goat mandibles, in the discussion we extrapolate from other studies that, while not directly related to ours, provide relevant information on mandible comparisons in other animal species.",
+      "textSha256": "9c4cf6a2187b69e3913a9b8a92d08a3056ebdeee1a0b076e088a0fd5219fd184",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:a5f1ca12063d946e5c94a5e7a8b909ad92f24871f6c8f83aa5dd3673406f701b",
+      "text": "The variations associated with the mechanisms of bone resorption and neoformation, along with the changing activity of skeletal muscles already mentioned, may have played a preponderant role in this regard. Studies carried out on human mandibles suggest that the morphological differences of the symphyseal region could respond to different rates of bone formation in the basal component. 53 , 54 In the current study, it can be pointed out that the various elements that, to a greater or lesser extent, would act as primary or contributing ethological agents (in this mandibular complex) may be: ethnic characteristics, dietary habits, size of the teeth, shape and size of the neurocranium, genetic determinants, muscular power, and environmental, geographical, climatic and management factors, among others. 40",
+      "textSha256": "a5f1ca12063d946e5c94a5e7a8b909ad92f24871f6c8f83aa5dd3673406f701b",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:a8f4a87cfbe1570a1d9cd46e0a524160554e75dbd4cf3a67fb868f5ff9cca139",
+      "text": "Breed differentiation can be achieved, in part, with morphometric analysis. Traditionally, morphological measures have been used for breed description, to evaluate morphological variation, define discriminant measures, and establish phylogenetic relationships. However, recently, geometric morphometrics has been used as a tool to describe and compare the morphology of related groups. 2 , 3 Morphological analysis of complex bone structures is essential in evolutionary, developmental and biomedical studies. 4 , 5 The development of geometric morphometric techniques in the 1990s has provided a suitable mathematical framework for quantitatively describing the magnitude and direction of morphological changes that occur until reaching adult conformation. 2 , 6 Morphometric analysis is a method that allows revealing differences between sexes, osteological evaluations in the same animal species or between different species. 7",
+      "textSha256": "a8f4a87cfbe1570a1d9cd46e0a524160554e75dbd4cf3a67fb868f5ff9cca139",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:b0890cc250eea36548d668fd5bb8dbbca7b3b5fec8d9095b5052c220f31af719",
+      "text": "A study in the Hair and Honamli goats showed mandibular differences between species and breeds. In the Honamli goat, the median end of the coronoid apophysis was cranioventral, and the vasofacial notch was caudodorsal; whereas in the Hair goat, the median end of the coronoid apophysis was cranioventral, and the cranial junction of the dorsal and ventral axes of the masseteric fossa was caudodorsal. 35 Differences in mandibles could reflect morphological adaptations to favour food consumption (e.g., woody plants) and adaptations to different habitats, as observed in Capreolus capreolus. 42 The comparison of jaws between two wild sheep located in two different regions of Turkey showed a difference in the anterior junction of the dorsal and ventral axes of the masseteric fossa, which could be associated with differences such as environmental conditions and feeding habits, as well as adaptation to the domestication process. 43 In the present study, the goats could not be differentiated by mandible morphology despite being subjected to different environmental conditions and feeding habits.",
+      "textSha256": "b0890cc250eea36548d668fd5bb8dbbca7b3b5fec8d9095b5052c220f31af719",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:b5de7725207f0bbbff86b83ea3d3dc9a1ffff1a39a2e77068d47403515ac91fc",
+      "text": ", is native to the Iberian Peninsula in the Pyrenees region (Spain) and has always been a coveted hunting animal. Its diet is seasonal, combining grazing and browsing in the mountains. 34",
+      "textSha256": "b5de7725207f0bbbff86b83ea3d3dc9a1ffff1a39a2e77068d47403515ac91fc",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:cc547b8832dac9be6da43323b657923669b66a6909e5a644d5a7e9a03bef1f24",
+      "text": "To detect a possible allometric effect caused by size differences between jaws (expressed as ‘centroid size’), a multivariate regression analysis of Procrustes coordinates on log‐transformed centroid size was performed. As only 2.27% of the shape change was due to size, and the regression was not statistically significant (p = 0.200), the regression residuals were not used.",
+      "textSha256": "cc547b8832dac9be6da43323b657923669b66a6909e5a644d5a7e9a03bef1f24",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:d4d0960a3b2c95e81006892125d2843a69abdce5f78961692e2a25c28b76899b",
+      "text": "Using both landmarks and semi‐landmarks together will enable a more thorough measurement and analysis of the overall form, providing better insights for profiling an individual. Ideally, it is preferable to have landmark coordinates in three dimensions (x, y and z) rather than just two dimensions (x and y). In future studies, this limitation can be addressed by positioning sliding and surface semi‐landmarks within the predefined boundary landmarks on curved surfaces. Furthermore, the intrinsic limitation of methods that rely on landmarks is that variations in areas of the shape farther from the landmarks are captured less effectively.",
+      "textSha256": "d4d0960a3b2c95e81006892125d2843a69abdce5f78961692e2a25c28b76899b",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:dd54a4478bc6e6580980fc07670e0327dcf88484a53109b299964ea71dade993",
+      "text": "Arcesio Salamanca‐Carreño: Formal analysis, Investigation, Methodology, Writing ‐ original draft, Writing ‐ review & editing. Pere M. Parés‐Casanova: Writing—original draft preparation; methodology; formal analysis; writing—review and editing. O. M. Samuel: Writing ‐ review & editing. Jorge L. García Arevalo: Investigation, Writing ‐ review & editing. James O. Olopade: Investigation, Writing ‐ review & editing. Daniel L. Cala Delgado. Anthony Valverde: Investigation, Writing ‐ review & editing. Mauricio Vélez‐Terranova: Writing—review & editing; investigation. All authors have read and agreed to the published version of the manuscript.",
+      "textSha256": "dd54a4478bc6e6580980fc07670e0327dcf88484a53109b299964ea71dade993",
+      "section": "AUTHOR CONTRIBUTIONS",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:ddf7474bd49fa4036ed526635a784263d6534509ed3b8012bef897124fffb1ad",
+      "text": "Bioethical Concept No. BIO9624, issued by the Research Bioethics Subcommittee of the Bucaramanga Sectional Universidad Cooperativa de Colombia (Act No. 8, 17 December 2025). Informed consent was not applicable. Only photographs were taken of mandibles. The owners knew that the photographs were used for this study.",
+      "textSha256": "ddf7474bd49fa4036ed526635a784263d6534509ed3b8012bef897124fffb1ad",
+      "section": "ETHICS STATEMENT",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:e433f34fe7cd9544c6eea43a84c9b9d4870d63ef30e746fefa622ef31c70f498",
+      "text": "The first phase of data processing included the transformation of Cartesian coordinates using a generalised Procrustes superposition. This eliminated all variability derived from scale, rotation and translation, eliminating information related to shape, such as variation in the position of the specimens.",
+      "textSha256": "e433f34fe7cd9544c6eea43a84c9b9d4870d63ef30e746fefa622ef31c70f498",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:e851d7089870bfd0be25c86ca314a36d8e12c6c6ff196fe3cfa7c063b22ec21a",
+      "text": "Using the Euclidean distances, significant differences were found between breeds (F = 0.529; p < 0.0001), except for Santandereana and Capra pyrenaica (p = 0.347) (Table 4). The dendrogram (Figure 5) shows the phenetic relationships between groups. The dendrogram shows that the Kano Brown and Resquera goats are very similar, sharing many characteristics; the Santandereana goat shows some similarity to both, and the C. pyrenaica is the most isolated of the three breeds. These differences are possibly due to ecological, geographic or evolutionary factors.",
+      "textSha256": "e851d7089870bfd0be25c86ca314a36d8e12c6c6ff196fe3cfa7c063b22ec21a",
+      "section": "RESULTS",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/vro2.70050:f646736f5bcfc5bfa355918df5c53985b1c80b35ff1e25c3b7e4bc36392bea1c",
+      "text": "The study highlights the use of morphometry as an effective tool for characterising goat breeds, gaining insight into their evolutionary and adaptive history. It also contributes to the understanding of the described breeds, which is key to conservation and genetic improvement programs. A limitation of the study is the age and sex, as this information was not reported on the label of the specimens. Other limitations of the study include the small number of samples in some breeds, which may have affected the results, and the limited information available for comparing mandibular morphology in the caprine species. However, these results are considered a priority for future research on the Santandereana Creole goat.",
+      "textSha256": "f646736f5bcfc5bfa355918df5c53985b1c80b35ff1e25c3b7e4bc36392bea1c",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13845218",
+        "doi": "10.1002/vro2.70050",
+        "url": "https://doi.org/10.1002/vro2.70050",
+        "title": "Comparative analysis of mandibular morpho‐geometric differences between domestic goat breeds",
+        "authors": [
+          "Arcesio Salamanca‐Carreño",
+          "Pere M. Parés‐Casanova",
+          "Oluwale M. Samuel",
+          "Jorge L. García Arevalo",
+          "James O. Olopade",
+          "Daniel L. Cala Delgado",
+          "Anthony Valverde",
+          "Mauricio Vélez‐Terranova"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845218/fullTextXML",
+        "retrievalSha256": "7eb151748d609781332d7ae4d34cd1814c13ab1534faa1b6cb7966fd6dd3cc4e"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

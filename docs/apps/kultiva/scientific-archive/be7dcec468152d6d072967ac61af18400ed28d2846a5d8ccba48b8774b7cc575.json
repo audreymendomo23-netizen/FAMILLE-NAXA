@@ -1,0 +1,2078 @@
+{
+  "source": {
+    "pmcid": "PMC13842556",
+    "doi": "10.3389/fmicb.2026.1971086",
+    "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+    "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+    "authors": [
+      "Feng Shi",
+      "Pinjiao Jin",
+      "Lili Miao",
+      "Kangkang Wang",
+      "Kaiyue Zhu",
+      "Yimeng Zou",
+      "Shuang Wang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+    "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1971086:07015c5a1b58fdc3903aaa1f1b829ee8e1fc4aabe92837ba2af9cebbfea41666",
+      "text": "Translating these targets into consortia is at present uneven, and the imbalance defines the work ahead. The strongest evidence base is indirect. Field and management studies document changes in resident communities associated with carbon stabilization, phosphorus cycling and aggregate maintenance under residue return, organic amendment and reduced tillage (Liu et al., 2024; Yang et al., 2023b), and individual functional groups such as diazotrophs have been isolated and recombined into working consortia (Liswadiratanakul et al., 2023). Restoration measures point the same way from the opposite direction: introducing a perennial legume into degraded black-soil cropland shifts the resident community toward a less degraded state (Mei et al., 2022), and reconstructing a thinned mollic topsoil alters the rhizosphere bacteria of the crops grown in it (Yu et al., 2019). Both document a management-responsive black-soil community, yet both act on the community as a whole rather than on a defined set of functions, which is exactly the resolution a designed consortium is meant to add. Black-soil studies demonstrate defined-community construction and short-term functional responses, while integ",
+      "textSha256": "07015c5a1b58fdc3903aaa1f1b829ee8e1fc4aabe92837ba2af9cebbfea41666",
+      "section": "Cold and freeze–thaw tolerance as a cross-cutting filter",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:0c1ab8f16bffaac50c1d4a91eb97973b1b1e88cf19f312d2f14b664ab96bc72b",
+      "text": "Field performance requires separate evaluation of colonization, persistence and function. Colonization means establishment of viable introduced members in the target compartment after delivery; persistence means their continued detectability or viability over a specified interval; function means a measured process or crop benefit attributable to the treatment. Persistent abundance does not establish sustained activity, and a transient population may leave a lasting benefit through metabolites or changes to the resident community (Ribeiro et al., 2026). Success therefore depends on delivery of the intended function during the relevant crop or soil-restoration window, not on indefinite persistence of every member. Environmental filtering and resident resistance, substrate mismatch, and variation among trials can each interrupt this delivery. Formulation and niche or timing management are potential remedies (Figure 3), whose efficacy in black soils requires direct testing.",
+      "textSha256": "0c1ab8f16bffaac50c1d4a91eb97973b1b1e88cf19f312d2f14b664ab96bc72b",
+      "section": "From lab to field: colonization, persistence, and reproducibility",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:0d38302f6ad3ad65e4722227de31646adc14121e8998241cedcce167194378f4",
+      "text": "This review connects these gaps into a black-soil-centered framework (Figure 1). It identifies locally prioritized fertility functions (Section 2), evaluates candidate assembly principles and their evidence base (Section 3), and examines establishment and functional performance in the field (Section 4). These links support an operational research agenda (Section 5) and concluding outlook (Section 6). The contribution is a testable connection between soil constraints, consortium design and field evaluation, with direct black-soil evidence distinguished from extrapolation throughout.",
+      "textSha256": "0d38302f6ad3ad65e4722227de31646adc14121e8998241cedcce167194378f4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:0e31642a134bf017dca6c3d1d844561381242dbc6e8fefb55c1df20e563a1e29",
+      "text": "obacteria as major bacterial groups and Ascomycota as the dominant fungal phylum, with composition and diversity varying under fertilization and with pH and organic matter (Ma et al., 2018a, 2018b). These broad groups do not establish the distribution of functional traits. Site characterization should therefore pair community profiles with assays of decomposition, nutrient transformation and relevant symbioses. Soil pH affects candidate suitability, while organic substrates, reactive mineral surfaces and texture condition resource supply and carbon protection; moisture and freeze–thaw regimes further alter aeration, microsites and survival. This context should guide strain and carrier selection without assuming a uniform black-soil microbiome. Factorial temperature/moisture challenges in intact soil should precede claims of resident exclusion; sterile or reconstituted companions need nutrient-release and matrix controls before mortality can be attributed to competition (Supplementary Table S7).",
+      "textSha256": "0e31642a134bf017dca6c3d1d844561381242dbc6e8fefb55c1df20e563a1e29",
+      "section": "Environmental filtering and resident resistance",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:100309f95c4622a73ec8a112f76ba4b04629c874571bdef3b2220c9476624cd3",
+      "text": "In Northeast China and comparable cold-region black soils, a short growing season and freeze–thaw events constrain the timing of nitrogen supply. Freeze–thaw experiments show community and nutrient responses, but temperate-forest evidence is indirect for cultivated black-soil SynComs (Juan et al., 2018; Sang et al., 2021). A Mollisol field experiment found an early-season nitrogen response to winter drought that did not persist through peak growth, whereas fertilization effects were more important later (Bao et al., 2024). Diazotroph selection must distinguish host-compatible symbionts for legumes such as soybean from associative/endophytic and free-living candidates. A water-yam consortium demonstrates recruitment in another crop, not black-soil nitrogen delivery (Liswadiratanakul et al., 2023). For initial screening here, cold-active denotes measurable function in unfrozen soil at 4–10 °C, tested at 4 and 10 °C against a 20 °C reference; these are proposed assay settings, not a universal ecological boundary. Tests should retain local pH, relevant carbon and mineral-N supply, stated oxygen/moisture conditions and matched viable inoculum, with rates followed through time and relate",
+      "textSha256": "100309f95c4622a73ec8a112f76ba4b04629c874571bdef3b2220c9476624cd3",
+      "section": "Nitrogen cycling under a compressed thermal season",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:114c522f736b1450f16e7af2554a78114f074e2619d6f03dff0a25774a4ae4af",
+      "text": "er-stable aggregates; carbon targets require fraction-specific retention and turnover evidence over longer periods, not short-term necromass accumulation alone (Supplementary Table S3). Effect sizes and uncertainty, failures, host and environmental dependence, and any nutrient-loss trade-offs should all inform advancement to deployment.",
+      "textSha256": "114c522f736b1450f16e7af2554a78114f074e2619d6f03dff0a25774a4ae4af",
+      "section": "Field validation in genuine black soils",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:1af7e194eb0e092ceaf2c084724856de770bb6402c3d43b6991b4999c03516d8",
+      "text": "The substrates in which SynComs are usually validated differ so sharply from a living black soil that success in the laboratory is a weak predictor of success in the field. Consortia are commonly demonstrated in sterile or model substrates that lack the established community, the physical heterogeneity and the fluctuating conditions of a real soil. A consortium that performs in that setting has not been tested against the filters that will actually decide its fate. The dependence of an inoculant’s rhizosphere competence on soil type has been shown directly, with the same strain establishing and functioning differently across soils in the field (Schreiter et al., 2014). Results obtained in one substrate therefore cannot be assumed to transfer to another, still less from a sterile matrix to a native one. Sterilizing a soil does more than remove competitors, because it also releases a pulse of nutrients and opens niches that would otherwise be occupied. An inoculant tested in sterile material is thus measured under conditions that inadvertently overstate its performance, and apparent success may partly reflect newly available niches rather than field behavior. Syntheses of microbial i",
+      "textSha256": "1af7e194eb0e092ceaf2c084724856de770bb6402c3d43b6991b4999c03516d8",
+      "section": "The substrate-mismatch problem",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:1d4eaad61aa7ffc2442d1a3954d133ab780f830478dcdb70d50cbaab827b4a3b",
+      "text": "lity, where the relevant functions are known broadly but the responsible organisms are not, this design philosophy is especially attractive, because it turns a poorly resolved community into a defined and testable object.",
+      "textSha256": "1d4eaad61aa7ffc2442d1a3954d133ab780f830478dcdb70d50cbaab827b4a3b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:1f01fd2c62859ebd526f692835a4953273ef801645d60b12177393838adfc3cc",
+      "text": "This narrative review focuses on fertility-oriented design rather than cataloging all inoculants or clinical applications. Its cold-season recommendations are centered on Northeast China and analogous environments. The evidence gaps identified concern the studies discussed here and should not be read as proof that no relevant consortium exists elsewhere.",
+      "textSha256": "1f01fd2c62859ebd526f692835a4953273ef801645d60b12177393838adfc3cc",
+      "section": "Closing the omics-to-design loop",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:20acd30514309a076920ae7b4e7ab30a980ba2b99a55439cf32a872e30fc3a4c",
+      "text": "The first priority is standardization of strain identity, inoculum dose and viability, carrier composition, host information and soil characterization (Northen et al., 2024). Comparable tests require characterized local black-soil matrices retaining their resident communities, rather than assuming one matrix represents the entire region (Coker et al., 2022). Baseline measurements should include pH, organic carbon, texture and mineralogy, phosphorus pools, moisture and temperature, together with the target process. Culture collections and genome-resolved catalogs can support strain selection and tracking (Clagnan et al., 2024), while high-throughput platforms permit reproducible comparisons among defined combinations (Folorunso et al., 2026). Supplementary Tables S3, S5 specify endpoints, evaluation periods and advancement criteria. Success means an attributable benefit of prespecified magnitude in the intended soil, crop and application window, with acceptable nutrient-loss and crop or carbon safeguards. Nutrient supply is judged through crop N or P uptake and harvest outcomes; diagnosed micronutrient targets require crop Fe, Zn or Mn uptake or correction of a validated deficiency ",
+      "textSha256": "20acd30514309a076920ae7b4e7ab30a980ba2b99a55439cf32a872e30fc3a4c",
+      "section": "Standardization",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:285e368ba227ae7782aa99c903f0324414bdec1b5abe06fa07ca8918732997ac",
+      "text": "Even when a consortium establishes, its effects reproduce poorly across sites and seasons, so reproducibility is a third obstacle between demonstration and use. Field outcomes vary with soil, weather and management in ways that a single trial cannot capture, and without reproducibility a demonstrated benefit cannot be relied upon or scaled. Reproducible and tunable synthetic soil communities have been developed specifically to make experiments repeatable and to yield generalizable insight into microbial ecology, and they offer a template for the controlled variation of composition needed to attribute outcomes to design rather than to chance (Coker et al., 2022). The absence of agreed conventions for how consortia are built, reported and compared has itself been flagged as a barrier to cumulative progress, prompting calls for community-wide standards in SynCom research (Northen et al., 2024). Transferring a whole microbiome from a high-yielding to a low-yielding soil has improved crop performance in a way that begins to bridge the controlled and the field settings (Souza et al., 2025), and beneficial consortia have improved nutrient acquisition in the field by reshaping the resident",
+      "textSha256": "285e368ba227ae7782aa99c903f0324414bdec1b5abe06fa07ca8918732997ac",
+      "section": "Monitoring and reproducibility",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:292e646fed283bed4f4e32942ad5a06b60b64eb7bd3debab91fc54e1c9420ef9",
+      "text": "bility offer testable alternatives to generalized resident suppression (Supplementary Table S7); their safety and selectivity remain to be established for each soil. Resident variation with pH and fertilization motivates intact-soil coalescence comparisons that separate introduced activity from resident-mediated nutrient or carbon effects; diversity alone does not quantify resistance (Liu et al., 2014; Ma et al., 2018a, 2018b).",
+      "textSha256": "292e646fed283bed4f4e32942ad5a06b60b64eb7bd3debab91fc54e1c9420ef9",
+      "section": "Invasion resistance and community coalescence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:2ac293aa8309b57d11f4189dc505ba3072b6c90d26a6d375a1b890a1c2ff5546",
+      "text": " community rather than by acting in isolation (Behr et al., 2023). Strain-specific qPCR requires markers validated against resident relatives, matrix-specific calibration, extraction/inhibition controls and stated detection and quantification limits (Bustin et al., 2025). ddPCR can complement it but still requires specificity, recovery and partition-quality checks (Huggett et al., 2020). Standard 16S/ITS amplicons usually resolve community shifts, not introduced strains; marker copy number, primer bias, compositionality and read depth affect interpretation (Bonk et al., 2018). Genome-resolved markers can improve attribution when coverage permits. Report absolute quantities per soil or root mass and time-specific non-detection with uncertainty. DNA can persist after cell death, so validated culture, viability-supported measurements or transcripts and process assays should complement tracking (Supplementary Table S8). Randomized controls can establish a treatment benefit, but strain-resolved monitoring and activity measurements are needed to distinguish direct persistence-based effects from transient or resident-community-mediated mechanisms.",
+      "textSha256": "2ac293aa8309b57d11f4189dc505ba3072b6c90d26a6d375a1b890a1c2ff5546",
+      "section": "Monitoring and reproducibility",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:2e9b8daae8009a87d1aa51e02fc35418a0fedfc01b208791f95c53cd91391163",
+      "text": "ble S6 connects these observations to design hypotheses and functional tests, with the corresponding seasonal and moisture constraints.",
+      "textSha256": "2e9b8daae8009a87d1aa51e02fc35418a0fedfc01b208791f95c53cd91391163",
+      "section": "Design principles and assembly rules",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:31f9f7a4042dae864b8ae2f48175c01f5183d1989f53c0ba102206274f783efd",
+      "text": " or early root-zone delivery may instead provide access to newly developing root niches, an effect that must be tested against simultaneous or later application. Field arrival order is only partly controllable because residents occupy soil and roots before inoculation, and weather alters emergence and thaw. Matched-dose seed, early-root, simultaneous and delayed applications should therefore be compared on the intended host, recording soil temperature and crop stage. This tests access to a developing niche, not an assumption that introduced members precede the resident community (Supplementary Table S7). In cold-region black soils, moisture-dependent freeze–thaw responses motivate comparing delivery around local thaw and crop establishment at matched dose, rather than prescribing one calendar date (Wang et al., 2024).",
+      "textSha256": "31f9f7a4042dae864b8ae2f48175c01f5183d1989f53c0ba102206274f783efd",
+      "section": "Priority effects and historical contingency",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:33da1af206670b8c75f57199288119b28e59400f55e9b9db68bab819f9b27397",
+      "text": "cation is to engineer enough interdependence and redundancy to stabilize the function without building in the fragility that over-tight coupling can create, since a consortium whose members depend absolutely on one another may collapse together when one fails. Observed microbial C/P co-limitation motivates testing whether local residue or root substrates support cross-feeding without increasing P immobilization or protected-carbon turnover (Yang et al., 2023b).",
+      "textSha256": "33da1af206670b8c75f57199288119b28e59400f55e9b9db68bab819f9b27397",
+      "section": "Stable coexistence through metabolic interdependence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:3cc062bc08e08088b16d76525d7e2c37bdb2ca615911ba3febdb238833d87c63",
+      "text": "Solving them in this order feeds back into the framework. Reliable field validation would convert consortia from laboratory demonstrations into candidate technologies, and each round of testing would refine, reject or support the proposed targets and assembly principles. The largest gap remains the one most worth closing: attributable and reproducible field delivery of the prioritized fertility functions in genuine black soils. Meeting that need would advance black-soil conservation and supply a testable model for the wider effort to manage soils through their microbiomes.",
+      "textSha256": "3cc062bc08e08088b16d76525d7e2c37bdb2ca615911ba3febdb238833d87c63",
+      "section": "Conclusions and outlook",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:3f7cc878f65bf7a991da5313f27b88234ba868893814ecb77608fa0710745bb9",
+      "text": "le the two (San León and Nogales, 2022). As in other complex soils, black-soil culture collections may be incomplete and taxonomically biased, so a purely bottom-up consortium risks excluding the very organisms that mediate necromass formation or endure freeze–thaw, whereas genome-resolved information from the uncultured majority can indicate which functions to seek in cultivable surrogates. Recruitment from the resident pool can also enrich pathogens, undesirable resistance traits or competitors of beneficial symbionts. Middle-out designs therefore require screening of the introduced core and recruited community, followed by intact-soil tests of crop health, nutrient transformations and native symbioses against uninoculated and core-only controls (Supplementary Table S7). A recruitment strategy should not advance if increased establishment coincides with loss of these functions. The contrasting pH-associated bacterial and carbon-associated fungal patterns motivate bottom-up screening at local pH and substrate supply, and top-down enrichment from the local resident pool (Liu et al., 2014, 2015).",
+      "textSha256": "3f7cc878f65bf7a991da5313f27b88234ba868893814ecb77608fa0710745bb9",
+      "section": "Construction strategy: bottom-up, top-down, middle-out",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:436d42e02f31bfa55f32131f8e03e1704d7776614f3f97ba2729322d90e9e5e7",
+      "text": "ated outside black soils (Mikutta et al., 2019). Fertilization-related fungal shifts in Chinese Mollisols identify a responsive community but do not establish carbon persistence (Ma et al., 2018a). Candidate evaluation should separate production, measured as biomass formation and subsequent residue accumulation, from stabilization, supported by retained residue-derived carbon after a chase period in mineral-associated or aggregate-protected fractions, together with respiration and turnover. Amino-sugar stocks or a larger protected fraction alone do not establish residence time. Labeled-necromass experiments with uninoculated and input-matched controls can track residue-derived carbon; labeled-substrate experiments also require source partitioning to distinguish microbial residues from living biomass and directly sorbed substrate carbon (Supplementary Table S7). CUE should be compared under representative post-thaw and growing-season temperatures and residue or root substrates, because it is temperature- and substrate-dependent (Frey et al., 2013). High CUE or rapid decomposition alone is insufficient; the target is additional retained carbon after accounting for inputs and losses (",
+      "textSha256": "436d42e02f31bfa55f32131f8e03e1704d7776614f3f97ba2729322d90e9e5e7",
+      "section": "Necromass-mediated carbon stabilization",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:474d1940804ad5817b398315bce5aa1d9f79d1a2d15e441e73b19e40cff21fb9",
+      "text": " data openly available is what lets the loop be turned by the field as a whole rather than by single laboratories. Iterated, the loop replaces one-off demonstrations with cumulative, mechanistic improvement.",
+      "textSha256": "474d1940804ad5817b398315bce5aa1d9f79d1a2d15e441e73b19e40cff21fb9",
+      "section": "Closing the omics-to-design loop",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:4bb1f4503d493a20f2ae8aa0881847f824086b2e3ddf12623132a60c0aceef45",
+      "text": "noculants now frame colonization, persistence and function as coupled constraints that are routinely satisfied in controlled tests but rarely together in the field (Ribeiro et al., 2026), and the engineering of bacterial competitiveness has emerged as a distinct problem precisely because native competitiveness is what the sterile-substrate demonstrations omit (Kumar and Dubey, 2020). The implication for black soils is direct. A consortium intended for a black soil must be evaluated in real black-soil material carrying its resident community, because controlled assays are useful for mechanistic screening but cannot substitute for evaluation in the intended soil. The black-soil microcosm of Zhang et al. (2025) provides an intermediate test beyond model substrate, but its 35-day metabolic responses cannot substitute for crop or multi-season field endpoints (Supplementary Table S4).",
+      "textSha256": "4bb1f4503d493a20f2ae8aa0881847f824086b2e3ddf12623132a60c0aceef45",
+      "section": "The substrate-mismatch problem",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:4dc6323431e2391837380d6051287189f293cb31362aa517044a372aaa9b3215",
+      "text": "ty. Host genotype and developmental stage can modify recruitment through root architecture, immune filtering and exudation. Experimental work outside black soils links developmental changes in root exudates to microbial substrate preferences and community assembly (Zhalnina et al., 2018). Candidate consortia should therefore be tested on the intended crop and cultivar, with inoculation and sampling aligned to seedling establishment, vegetative growth and later nutrient demand. Crop stage and exudate supply must be considered together with soil temperature, since a niche favorable in one host or season may be unavailable in another. The crop-specific available-P response in the Chernozem field trial reinforces host-specific testing, but does not validate an early-inoculation advantage (Sokolova et al., 2025). Timing must therefore be compared directly at matched dose and crop stage.",
+      "textSha256": "4dc6323431e2391837380d6051287189f293cb31362aa517044a372aaa9b3215",
+      "section": "Niche and timing engineering",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:4f60a04405be0c9d973a1a8482050e97471b1ee8a6f94f0a839df320c4715025",
+      "text": "t al., 2023). Candidate tests should compare fungal, bacterial and combined inocula, followed by removal/add-back and controlled disturbance, while measuring hyphal length, extracellular polymers, water-stable aggregates and retained carbon (Supplementary Table S7). Glomalin-related protein measurements can support characterization but should not serve alone as proof of a fungal causal effect. Structure-oriented selection should therefore test complementary binding and recovery under the intended tillage regime, rather than assume fungal dominance or bacterial interchangeability.",
+      "textSha256": "4f60a04405be0c9d973a1a8482050e97471b1ee8a6f94f0a839df320c4715025",
+      "section": "Microbially maintained aggregate structure",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:503e78524be5e6947c6adddfb47a8e79e5a89227fbe0f0df940d473ddd39e81a",
+      "text": "iu and Salles, 2024a). The ecological processes that steer this reassembly are themselves increasingly resolved, so its outcome is beginning to be something that can be anticipated rather than only observed after the fact (Bresciani et al., 2025). Core species can steer this reassembly toward a beneficial state by strengthening microbial cooperation and network complexity, and they improve plant health through the interactions they nucleate rather than through their own activity alone (Qiao et al., 2024). Experimental coalescence has likewise been used to reconstruct interactions and restore impaired functions in soil communities (Huet et al., 2023). Selective root-zone substrates, seed localization or protective formulation may transiently ease competition, but they can also stimulate competitors or pathogens. Compare the niche treatment with and without inoculum, carrier controls and untreated soil, and monitor disease suppression, native symbioses, nutrient cycling and recovery after the intervention. Broad fumigation or sterilization is not a justified default because it disrupts beneficial functions and changes the substrate matrix. Local access and measured functional compati",
+      "textSha256": "503e78524be5e6947c6adddfb47a8e79e5a89227fbe0f0df940d473ddd39e81a",
+      "section": "Invasion resistance and community coalescence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:5056fe52e4f4fdef66507d5bb422164bf64f370e98edd45432d22f52e7cee407",
+      "text": "Aggregate maintenance is a functional target because physical structure can protect organic matter and regulate water and aeration, although an aggregate increase does not by itself establish lasting carbon storage. Fungal hyphae can enmesh particles across pores, whereas bacterial extracellular polymers and biofilms bind particles within local microsites; fungi can also produce polymers, so these mechanisms are not taxonomically exclusive. Tillage can sever hyphal networks and disrupt their habitat. Bacterial binding may recover through growth on exposed substrates, but its response also depends on disturbance, moisture and community composition. Long-term Chinese Mollisol studies show management-responsive fungal and bacterial communities, without isolating their respective contributions to aggregation (Ma et al., 2018a, 2018b). A black-soil meta-analysis links straw return to macroaggregates and aggregate-associated carbon, but does not identify the causal organism or partition fungal and bacterial effects (Liu et al., 2024). Sandy-soil tillage evidence is indirect, and residue-related C/N responses likewise do not establish a particular binding mechanism (Li et al., 2024; Liu e",
+      "textSha256": "5056fe52e4f4fdef66507d5bb422164bf64f370e98edd45432d22f52e7cee407",
+      "section": "Microbially maintained aggregate structure",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:51afa7ce78b29228d373beb03974effef2a6105f3d600c7ee603ec8e82538799",
+      "text": "Progress requires characterized soils retaining resident communities, strain-resolved monitoring, appropriate controls and direct functional measurements. These data can connect omics descriptions to causal design tests and help determine when short-lived establishment is sufficient and when persistence is necessary. Generalization should follow reproducible benefits across the intended soils, hosts and seasons.",
+      "textSha256": "51afa7ce78b29228d373beb03974effef2a6105f3d600c7ee603ec8e82538799",
+      "section": "Conclusions and outlook",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:54029b2b9630270f97e24ea1935813f4b1fced3ad63d5447f1f67ef876e3b0df",
+      "text": "e denitrifier assemblages also varied with pH and geography (Hu et al., 2022). For carbon and phosphorus acquisition, enzyme stoichiometry in a cultivated Songnen Plain Mollisol indicated microbial C and P co-limitation, with straw return alleviating P limitation (Yang et al., 2023b). For aggregate maintenance, black-soil management studies link residue return and tillage to aggregate-associated carbon but do not identify a causal introduced hyphal or polymer-producing strain (Liu et al., 2024; Han et al., 2024). These differences in evidence resolution support local profiling and process assays; neither gene abundance nor diversity alone identifies a beneficial strain, establishes cold activity or predicts resistance to an inoculum.",
+      "textSha256": "54029b2b9630270f97e24ea1935813f4b1fced3ad63d5447f1f67ef876e3b0df",
+      "section": "Design principles and assembly rules",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:579e770893755697b9dc8d3913c16555b0f3147f2e9b2597f3b95e9bf8fd451d",
+      "text": "in function. For functional validation, compare the full SynCom, candidate removal, equal-density sham removal, add-back, single-member and carrier controls in resident black soil. Randomized replicated tests should retain total viable dose, host and substrate conditions and measure the prespecified nutrient, carbon or structural endpoint. Functional loss after removal and recovery after add-back, across relevant stress conditions, support a causal role more directly than network position or a biomass effect (Supplementary Table S7). Designing around keystones alone is fragile, however, because the loss of one member can propagate through the community. Functional redundancy, in which several taxa can perform the same function, buffers this loss and underlies the resistance and resilience of soil communities (Chen et al., 2022). The design tension is explicit. A keystone-centered consortium is controllable but brittle, while redundancy may buffer failure but can complicate attribution and resource partitioning, and resolving this balance for a given functional target is a central design task. The contrast between amoA abundance and potential nitrification makes measured nutrient de",
+      "textSha256": "579e770893755697b9dc8d3913c16555b0f3147f2e9b2597f3b95e9bf8fd451d",
+      "section": "Keystone taxa and functional redundancy",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:5936aabd3e927fa33e304cf2099503399fc9b63c432e1fee3ccb616222cc780c",
+      "text": "A consortium must not only be internally stable but must resist displacement by, and integrate with, the community already present. Both are governed by diversity-dependent invasion resistance and by the process of community coalescence. More diverse communities are harder to invade, because they leave fewer unused resources for an incomer to exploit, a relationship demonstrated for pathogen invasion of soil and extended to the resistance conferred by diverse resident communities against introduced taxa (Shen et al., 2021; van Elsas et al., 2012). This resistance operates through several mechanisms at once: the preemption of resources by a community that leaves little unused, the niche overlap that denies an incomer a foothold, and direct interference between residents and arrivals. A consortium intended to establish must therefore overcome the very resistance it will later be expected to provide, a symmetry that makes the diversity and timing of its introduction decisive. When two communities are mixed, as happens whenever a SynCom is added to soil, they undergo coalescence, and the outcome is not a simple sum but a reassembly in which some members are lost and others recombine (L",
+      "textSha256": "5936aabd3e927fa33e304cf2099503399fc9b63c432e1fee3ccb616222cc780c",
+      "section": "Invasion resistance and community coalescence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:609185a973720c2afb1b84b28d287109072808d79014b8eaf78123f35a253362",
+      "text": "The third priority is to close the loop between omics description and functional design, so that each round of field and laboratory work refines the next. Genome-resolved surveys can nominate taxa and functions for testing, but associations with assembly processes do not establish causal roles. Network findings from other settings, including high-altitude soils, should be treated as indirect evidence for black-soil design (Liu et al., 2025). Isolating candidates into ordered collections permits removal, add-back and functional assays. Comparing these results with field successes and failures identifies whether member composition, delivery or host compatibility should change in the next design cycle. Machine learning applied to the resulting compositional and functional data can surface the community patterns that predict a beneficial outcome, and sharpen which taxa and combinations each iteration should test (Emmenegger et al., 2023). Groups whose role is only now being recognized, such as arbuscular mycorrhizal fungi acting as core engineers of plant growth and soil health, enter the design space through exactly this cycle (Zeng et al., 2025). Making the collections and functional",
+      "textSha256": "609185a973720c2afb1b84b28d287109072808d79014b8eaf78123f35a253362",
+      "section": "Closing the omics-to-design loop",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:617e23cb8d18f2887159c1f90c0aed2fef163460a84f8f1774bb0f527c629dee",
+      "text": "The order in which members arrive shapes the community that assembles, so priority effects and historical contingency turn inoculation timing and sequence into design levers rather than nuisances to be averaged away. Early-arriving taxa can preempt niches and modify the environment in ways that determine whether later arrivals establish, and synthetic-community experiments have shown that such priority effects, together with keystone strains, govern the final community structure (Carlström et al., 2019). Priority effects in microbiome assembly are now recognized as a general and often decisive force, capable of producing divergent, history-dependent outcomes from the same species pool (Debray et al., 2022). Because these outcomes depend on history, they are also a reproducibility hazard: a consortium applied without control over arrival order may assemble differently between fields and seasons, so specifying the inoculation sequence serves repeatability as much as performance. For a black-soil SynCom, this suggests testable inoculation sequences. Residents are present before field application, so priority cannot normally mean arrival before the entire soil community. Seed treatment",
+      "textSha256": "617e23cb8d18f2887159c1f90c0aed2fef163460a84f8f1774bb0f527c629dee",
+      "section": "Priority effects and historical contingency",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:634b2beacc2631e9be68abc4ce171bf026e497de977bdbbb5bd757e6942a9e85",
+      "text": " since carbon-use efficiency and rapid nutrient release may pull in opposite directions. The third is how the delivery of a target function is to be benchmarked in a genuine black-soil matrix rather than a sterile substrate, so that a consortium’s performance reflects the conditions it must ultimately withstand. Answering the first requires the functional resolution developed here. Answering the second and third requires the assembly rules that determine whether a consortium built around these targets will remain stable and coexist, which is the subject of the next section.",
+      "textSha256": "634b2beacc2631e9be68abc4ce171bf026e497de977bdbbb5bd757e6942a9e85",
+      "section": "Cold and freeze–thaw tolerance as a cross-cutting filter",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:73a01af98682b6c4ee20192d620efb4b66de0b2c2376dd723b39da84924ab2da",
+      "text": "ice formation, moisture, viable recovery and target activity after thaw; compare carrier-only and unstressed inocula. For drying–wetting, specify water potential, duration and recovery conditions. Cold-shock responses such as cspA expression, compatible-solute production, membrane adjustment, extracellular polymers or dormancy can nominate candidates, but marker presence cannot demonstrate survival or retained function. Advancement requires both recovery and the intended carbon, nutrient or structural benefit under the relevant stress.",
+      "textSha256": "73a01af98682b6c4ee20192d620efb4b66de0b2c2376dd723b39da84924ab2da",
+      "section": "Cold and freeze–thaw tolerance as a cross-cutting filter",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:74f3495cbe892394f9a984a6e81de723712a4762335cce50effbd2be7e1f7313",
+      "text": "Black soils support major grain-producing regions, including the North American prairies, the Eurasian steppe and Northeast China, and the South American Pampas (Li et al., 2025). Here, the term refers to cultivated mineral soils with dark, humus-rich surface horizons, focusing on the Mollisols of Northeast China and related Chernozems, Phaeozems and Isohumosols as classified in the cited studies; these classification terms are not exact synonyms. Intensive tillage and continuous cropping can reduce organic matter, weaken aggregates and thin the profile, while fertilization reshapes resident bacterial and fungal communities (Li et al., 2025; Ma et al., 2018a, 2018b; Sui and Dai, 2025). Microbial necromass contributes substantially to soil organic carbon, on the order of half of cropland topsoil carbon in global syntheses, but this is not a black-soil-specific estimate (Liang et al., 2019; Zhou et al., 2023). Carbon protection and nutrient synchronization are broadly relevant across these soils. In contrast, the short frost-free season and freeze–thaw constraints emphasized here apply primarily to Northeast China and comparable cold regions, and should not be assumed for all black s",
+      "textSha256": "74f3495cbe892394f9a984a6e81de723712a4762335cce50effbd2be7e1f7313",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:7599be5b7a75e0c5b94f9b4ccacde77ca7c65fb326345f936de2c471eb67a976",
+      "text": "Community assembly provides candidate principles for connecting the functions in Section 2 to tractable consortia (Vorholt et al., 2017; Liu et al., 2019). Three questions organize the design: which members and functions are required; which interactions support coexistence; and how introduced members interact with the resident community. Most mechanistic evidence comes from simplified plant-associated communities, laboratory consortia or soils outside the black-soil setting. These principles are therefore hypotheses to test in cultivated black soils, not established black-soil rules. Supplementary Table S2 distinguishes source systems, experimental versus observational support, and the validation still needed for each principle. The black-soil observation-to-design mapping in Supplementary Table S6 is retained. Supplementary Table S9 critically appraises the evidence roles and transfer limits of the literature used for the present refinements; proposed tests are detailed in Supplementary Tables S7, S8.",
+      "textSha256": "7599be5b7a75e0c5b94f9b4ccacde77ca7c65fb326345f936de2c471eb67a976",
+      "section": "Design principles and assembly rules",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:7fd7a5246662dbd9b9251584890323ec6a15c8cbe0f71430439aae0ce740dd6b",
+      "text": "The second priority is replicated field validation in characterized black soils with resident communities. The studies reviewed provide limited evidence combining fertility-targeted design with strain-resolved field monitoring. An operational starting design is evaluation at two or more contrasting sites over at least two growing seasons, with overwinter and post-thaw sampling when carry-over is claimed; this is a proposed benchmark, not a validated universal minimum. Multi-year work in other degraded soils provides a precedent rather than direct black-soil validation (Hao et al., 2024). Randomized, replicated trials should compare the SynCom with an uninoculated treatment, matched carrier or substrate controls, and local standard management. Matrix-validated strain-specific assays should track absolute abundance with detection and quantification limits and viability/activity support (Supplementary Table S8), because DNA detection alone does not establish living colonization. Sampling at baseline, early establishment, peak crop demand and harvest links persistence to function. Nutrient targets require crop N or P uptake and relevant loss measurements; structural targets require wat",
+      "textSha256": "7fd7a5246662dbd9b9251584890323ec6a15c8cbe0f71430439aae0ce740dd6b",
+      "section": "Field validation in genuine black soils",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:887a1f2e2c16faec9ff7d49496a900288312b577516983733282920f9d938608",
+      "text": "d to survival and crop N uptake (Supplementary Table S7). Symbiotic tests require compatible hosts and nodulation; fixation claims require direct evidence such as validated 15N2 incorporation rather than nifH detection alone. Ammonification supplies NH4+, which can subsequently be nitrified; nitrate, thaw-released carbon and oxygen limitation can then favor denitrification. Added ammonifiers may therefore increase N2O or N2 loss instead of crop N acquisition. Screening should compare inoculated and matched controls across aerated and wet post-thaw conditions, measure mineral N and cumulative N2O fluxes through thaw, and use N2 or isotope-based N balances when denitrification loss is claimed. Denitrifier markers and nosZ expression are complementary, not substitutes for gas measurements. Signal–nitrate interactions altered gaseous emissions in flooded paddy-soil microcosms (Fu et al., 2026); this is indirect evidence motivating joint monitoring of signaling and gaseous losses, not a validated cold-soil intervention. The target is N delivery during crop demand without unacceptable loss, rather than maximum fixation or mineralization alone.",
+      "textSha256": "887a1f2e2c16faec9ff7d49496a900288312b577516983733282920f9d938608",
+      "section": "Nitrogen cycling under a compressed thermal season",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:8a92cfa7a1abd70160afee5774affed0d8a8826498bec280745f8094c1a88c01",
+      "text": "Black soils underpin production in major grain-growing regions, yet intensive cultivation can diminish the physical structure and organic reserves on which their productivity depends (Li et al., 2025). Restoring degraded soils has consequently become central to food security, and the emphasis has shifted from ever-larger chemical inputs toward the soil microbiome as a lever for sustainable productivity. Microorganisms govern the carbon and nutrient transformations that determine fertility, from the decomposition of plant residues to the mineralization and immobilization of nitrogen and phosphorus (Toju et al., 2018; Jansson et al., 2023). Defined groups of them can be recruited, or introduced, to steer those transformations in a desired direction. Managing agroecosystems around a functional “core microbiome” has therefore gained traction as a route to systems that stay productive under lower external inputs, and it reframes fertility as a property that can be engineered rather than only amended (Toju et al., 2018).",
+      "textSha256": "8a92cfa7a1abd70160afee5774affed0d8a8826498bec280745f8094c1a88c01",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:8eefbd3c363f2383caabc11374c8d380272b18b3d29a0e323b9736ea3788df28",
+      "text": "The second class of remedy modifies local resource availability and delivery timing to support establishment within an occupied community. Selective resources, including rhizosphere metabolites used as prebiotics against soil-borne pathogens, may support target members, but their effects on residents and introduced strains require separate testing (Wen et al., 2023). Engineering the rhizosphere microbiome to favor introduced beneficials, by combining exudate manipulation, amendment and inoculation, is an emerging route that bundles these levers into a single strategy (Yang et al., 2023a). Establishment and function depend jointly on abiotic exposure, resident interactions, host development and delivery conditions (Xu et al., 2026); their relative importance requires testing in the intended soil. Rhizosphere engineering that combines plant, microbe and management to construct a favorable habitat draws these ideas into a deliberate strategy for establishment (Hakim et al., 2021). For the priority effects discussed in Section 3, field interventions can test access to newly developing root niches or transient resource windows, rather than assume arrival before the resident soil communi",
+      "textSha256": "8eefbd3c363f2383caabc11374c8d380272b18b3d29a0e323b9736ea3788df28",
+      "section": "Niche and timing engineering",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:913eca268cbbff5a576fe982215fb6b904da27d8a0c41a7e4d50110f94068752",
+      "text": "livery, rather than gene abundance, the criterion for a candidate keystone; removal and add-back should test functional compensation at deployment-relevant temperatures (Liu et al., 2018).",
+      "textSha256": "913eca268cbbff5a576fe982215fb6b904da27d8a0c41a7e4d50110f94068752",
+      "section": "Keystone taxa and functional redundancy",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:922ff27a838a2ca139c71388bed7e09a5e86c844b969f0973d07802d2208fb5e",
+      "text": "oils, including warmer Pampas sites. Target selection therefore requires local soil and climate characterization.",
+      "textSha256": "922ff27a838a2ca139c71388bed7e09a5e86c844b969f0973d07802d2208fb5e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:959c569ab3f19889cd9f91c83da0c6366442dba898b7502f7ddf547a93501946",
+      "text": "Stable coexistence, rather than the transient dominance of the fastest grower, rests on metabolic interactions among members and on the diversity that stabilizes a function over time. Dividing a metabolic task among members, so that no single strain carries the whole burden, can be designed explicitly, and optimizing such division of labor improves both the yield and the stability of the target process (Beck et al., 2022; Roell et al., 2019; Thommes et al., 2019). Engineered interdependence, for instance through complementary auxotrophies, can stabilize composition under defined substrates and culture conditions (Grandel et al., 2025). Cross-feeding can evolve toward stronger or weaker dependence, and variants that reduce costly metabolite release can destabilize exchange (Luo et al., 2025). External resources or resident partners may also bypass the designed dependency. Repeated soil/plant passage under variable resources and temperature, with metabolite tracing, re-isolation and renewed interaction tests, is needed to distinguish stable exchange from temporary coexistence (Supplementary Table S7). Signal-responsive small-RNA regulation links environmental change to metabolism and",
+      "textSha256": "959c569ab3f19889cd9f91c83da0c6366442dba898b7502f7ddf547a93501946",
+      "section": "Stable coexistence through metabolic interdependence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:998a157b6c3c360a9217b9e7769d1da0fd1ef1ee0428ef670abb50cc1caf22a4",
+      "text": "Three gaps limit the delivery of SynComs for black-soil fertility. First, the selection of consortium functions is insufficiently matched to black-soil constraints. Generic plant-growth-promoting traits and model-substrate assays do not establish whether a consortium addresses local carbon protection, nutrient availability or structural degradation (Cui et al., 2025). Second, the integration of ecological assembly principles into SynCom design remains incomplete. Priority effects, functional redundancy and invasion resistance can inform member selection and coexistence, but their effects require testing in the intended soil (Carlström et al., 2019; Delgado-Baquerizo et al., 2025; van Elsas et al., 2012). Third, establishment and functional performance in living soil often differ from laboratory outcomes, with introduced populations and treatment effects varying across sites and seasons (Beattie et al., 2025; Coker et al., 2022; Ribeiro et al., 2026). The latter two are general bottlenecks of inoculant research. Their relevance here lies in how black-soil properties and, in cold regions, seasonal filtering modify assembly and field performance, rather than in their being unique to b",
+      "textSha256": "998a157b6c3c360a9217b9e7769d1da0fd1ef1ee0428ef670abb50cc1caf22a4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:9e3945ff32ff149e1a42bf1b6a7dc505279258eb60f602b6897f805e3245a7b3",
+      "text": "indicator; structural recovery through water-stable aggregates after relevant disturbance; and carbon retention through repeated, input-corrected stocks and turnover evidence over multiple years. Set the minimum worthwhile effect before collecting outcome data, using the diagnosed limitation, local management and farm-level value rather than a generic percentage. For a yield-led application, additional revenue or saved fertilizer must cover product, delivery and changed management costs at local prices; improved nutrient uptake alone need not meet that test. Structural thresholds should reflect recovery from a diagnosed physical constraint, while carbon targets require input-corrected stocks, the intended evaluation period and achievable measurement precision. Plan replication only after choosing the locally meaningful target and assessing baseline variability. Confirmatory confidence bounds should support the prespecified target; insufficient precision warrants further evaluation, not a post hoc relaxation of that target. Persistent abundance or statistical significance alone is insufficient.",
+      "textSha256": "9e3945ff32ff149e1a42bf1b6a7dc505279258eb60f602b6897f805e3245a7b3",
+      "section": "Standardization",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:9f678f5c344f5c67aaa30003dc2d37889e7462c0a6162dd2ea2f52ac09e910c8",
+      "text": "Introduced members may decline within weeks, but their main limiting filter cannot be assigned without local tests. In exposed cold soils, freeze–thaw injury, desiccation or oxygen limitation may outweigh competition. Field Mollisol profiles show moisture-dependent freezing, thawing and water redistribution, establishing the exposure context rather than strain mortality (Wen et al., 2024). Environmental filtering and resistance from the resident community remove newcomers before they can act. A diverse resident community leaves few unused resources for an incomer to exploit, the same diversity-dependent resistance that a well-assembled consortium is meant to provide but which now works against establishment (van Elsas et al., 2012). Interventions to add microbes for functions such as carbon sequestration have repeatedly found that introduced organisms fail to proliferate and persist once they meet this resistance (Beattie et al., 2025), and even a beneficial, well-studied inoculant reshapes the resident rhizosphere community only transiently while itself being subject to the community’s assembly rules (Garrido-Sanz et al., 2023). The determinants of whether an introduced strain per",
+      "textSha256": "9f678f5c344f5c67aaa30003dc2d37889e7462c0a6162dd2ea2f52ac09e910c8",
+      "section": "Environmental filtering and resident resistance",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:a41e3534c74580f8024645628507693fe5860dc9c7f7231811392275e6ccaf99",
+      "text": "k-soil parent material informs these tests without validating a defined fertility consortium (Yang et al., 2022; Ding et al., 2025). The principal objective is P supply during crop establishment and growth. Post-thaw mineralization is useful only when P remains accessible until uptake; re-sorption and microbial immobilization can prevent benefit. Enzyme activity should therefore be paired with crop P uptake and available-P dynamics. Micronutrient mobilization should likewise follow diagnosed Fe, Zn or Mn limitation and local pH and moisture, rather than a presumed universal black-soil chemistry.",
+      "textSha256": "a41e3534c74580f8024645628507693fe5860dc9c7f7231811392275e6ccaf99",
+      "section": "Mobilization of phosphorus and micronutrients",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:a6f499703dbf6cac695be87852a8cc4f55239dc9b3658eb657e375b8f94500fc",
+      "text": "These priorities form an iterative sequence that can be refined as evidence accumulates. Standardization enables validation, and validation feeds the omics-to-design loop that in turn sharpens the targets standardization must measure. The highest immediate priority is the one the field has most neglected: attributable and reproducible delivery of the prioritized fertility functions in genuine black-soil matrices. It is both the largest evidence gap and the step on which practical deployment depends (Jansson et al., 2023). How this agenda reshapes the prospects for engineering black-soil fertility, and what it implies for the wider effort to manage soils through their microbiomes, is the subject of the concluding outlook.",
+      "textSha256": "a6f499703dbf6cac695be87852a8cc4f55239dc9b3658eb657e375b8f94500fc",
+      "section": "Closing the omics-to-design loop",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:a823ee9295781a0d910952be431664640b87287865b644177c0047b2afda8ca9",
+      "text": "Tolerance of cold, freeze–thaw and drying–wetting is a deployment constraint, not a fifth fertility function. Screening should reproduce the intended window; overwintering is relevant to carry-over claims, whereas spring applications may require only cool-soil activity. Forest freeze–thaw findings remain indirect for cultivated black soils (Juan et al., 2018; Sang et al., 2021). A black-soil microcosm compared constant 4 °C with −4/4 and −10/4 °C treatments and residue addition, demonstrating that substrate context can modify disturbance responses, not validating an inoculant tolerance threshold (Yu et al., 2024). Simulated Mollisol physical responses also depend on starting moisture and erosion state (Wang et al., 2024), so exposure and matrix effects should not be conflated with strain survival. An initial candidate challenge could compare 4 °C exposure with 20 °C controls and three cycles of −5 °C for 24 h followed by +5 °C for 24 h, at contrasting measured water contents. This is a proposed screen, to be replaced or extended using local soil-temperature and moisture records, not a field-standard protocol (Supplementary Table S7). Record actual sample temperature, cooling rate, ",
+      "textSha256": "a823ee9295781a0d910952be431664640b87287865b644177c0047b2afda8ca9",
+      "section": "Cold and freeze–thaw tolerance as a cross-cutting filter",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:a9de306d065c64a2172b333baf979661c964d0fe54d0067d34e7ed22279595dc",
+      "text": "Direct black-soil applications demonstrate progress at different evidence stages (Supplementary Table S4). A four-member herbicide SynCom produced short-term population and carbon-metabolism responses in 35-day black-soil microcosms (Zhang et al., 2025). A SynCom-derived manure fertilizer improved rice-seedling growth and soil nutrients in a 28-day Qiqihar black-soil greenhouse trial, with the nutrient and microbial contributions unresolved (Wang et al., 2025; Section 4.4). A five-member consortium showed no sustained enrichment of inoculated taxa or significant morphometric benefit during one hot, dry season in Western Siberian Chernozem and gray forest soil, despite a crop-specific available-P response (Sokolova et al., 2025; Section 4.5). Taxon-level tracking cannot establish strain extinction, and failure mechanisms were not isolated. Home-field effects in agricultural soils motivate local comparisons without establishing black-soil field efficacy (Jiang et al., 2023). These studies support construction and short-term responses, while leaving attributable, seasonally matched and reproducible fertility delivery as the main validation gap.",
+      "textSha256": "a9de306d065c64a2172b333baf979661c964d0fe54d0067d34e7ed22279595dc",
+      "section": "Niche and timing engineering",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:ae85f9b4eb6c3772246cafef7f16124c7bb169843f788f6956a57401d0532d1a",
+      "text": "Synthetic microbial communities (SynComs) allow these causal hypotheses to be tested. A SynCom is a defined consortium of co-cultured, individually characterized strains, assembled to reconstruct a target function under controlled conditions (Vorholt et al., 2017). Compared with single-strain inoculants and with undefined compost or “effective-microorganism” products, a SynCom is tractable: its membership is known, its behavior can be benchmarked against the assembly of the natural community, and division of labor among members can stabilize functions that no single strain sustains on its own (Ke et al., 2021; Liu et al., 2019). This bottom-up, reductionist design has been used to establish causal links between community composition and host traits, and it lets a function such as nitrogen fixation, phosphate mobilization or residue decomposition be built by design rather than found by chance (de Souza et al., 2020; Vorholt et al., 2017). Consortia can be built bottom-up, by isolating and recombining characterized strains, or top-down, by paring a natural community down to a functional core, and the two strategies trade cultivability against ecological fidelity. For black-soil ferti",
+      "textSha256": "ae85f9b4eb6c3772246cafef7f16124c7bb169843f788f6956a57401d0532d1a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:afcd5cb673ac72ece92965c8c0f62bdee35661d41fb8e87efd1fb026b5204729",
+      "text": "ther that predictability survives the jump to a full resident community is the open question. These open problems compound one another. It remains uncertain whether the assembly behavior of a functional consortium can be predicted from tractable pairwise or reduced-community measurements once it is placed against a resident-community background, rather than reconstructed only after the fact. It is unresolved how the trade-off between keystone-centered control and redundancy-based resilience should be settled for a given fertility function, when the two design goals pull in opposite directions. And it is untested whether priority effects and coalescence can be engineered together, so that a consortium integrates into, rather than bounces off, the resident community of a real black soil. All three questions presuppose that a well-assembled, invasion-resistant consortium can establish in the field. That presupposition requires direct field testing. The next section therefore turns to the colonization gap: the distance between a consortium that is stable in principle and one that persists and functions in a black soil under field conditions.",
+      "textSha256": "afcd5cb673ac72ece92965c8c0f62bdee35661d41fb8e87efd1fb026b5204729",
+      "section": "Invasion resistance and community coalescence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:b04a9240b0c7b4aa68ea8a83bd138d54370500feadf033a32374c2f137814a1c",
+      "text": "Engineering microbial communities for black-soil fertility becomes tractable only when it is disciplined by the soil itself. The framework developed here makes that discipline explicit through three dependent steps. The first is fertility targets prioritized from local carbon, nutrient and structural constraints, with cold-season requirements applied where relevant. The second is candidate assembly principles whose effects on coexistence and displacement require testing in the target soil. The third is a field stage at which colonization, persistence, functional benefit and reproducibility determine whether any of it survives contact with a living black soil. None of the three stands alone, and a consortium that satisfies the first two still fails if it cannot cross the third.",
+      "textSha256": "b04a9240b0c7b4aa68ea8a83bd138d54370500feadf033a32374c2f137814a1c",
+      "section": "Conclusions and outlook",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:b2c05308c837e475ac068bf6599040162b8f579c2735b1f2320ceead19c94955",
+      "text": "rated fertility validation remains limited (Section 4; Supplementary Table S4). Likely barriers include incomplete culture collections, difficulty linking survey associations to strain-level functions, trade-offs between nutrient release and carbon retention, and the long periods needed to verify protected carbon gains under field seasonality. These are practical explanations for the evidence gap, rather than proof that such assembly is biologically unattainable. Necromass-forming carbon-use-efficient taxa, cold-active nitrogen transformers, organic-phosphorus mineralizers and aggregate-building fungi are rarely coselected, and the mapping of black-soil functional targets onto named candidate taxa remains incomplete and is the object of Supplementary Table S1. Three questions follow, in order of increasing difficulty. The first is which of these functions are genuinely rate-limiting for black-soil fertility and can be measured directly enough to serve as a design endpoint, rather than inferred from bulk soil responses. The second is whether necromass formation, cold activity and structure building can be co-assembled in a single consortium without one trait trading against another,",
+      "textSha256": "b2c05308c837e475ac068bf6599040162b8f579c2735b1f2320ceead19c94955",
+      "section": "Cold and freeze–thaw tolerance as a cross-cutting filter",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:c79e1a58767be4596556b5907773264013840ace253815d958323dc6de22c4a2",
+      "text": "The first class of remedy addresses survival and delivery directly, by protecting members in a carrier or formulation that buffers them against the stresses of application and early establishment. Encapsulating inoculants in natural polysaccharides shields the cells during storage and delivery and releases them into the soil in a viable state, improving the odds that they survive the transition from culture to field (Vassilev et al., 2020). Bioencapsulation for soil–plant fertilization has been reviewed as a mature approach to this problem, offering formulations that carry both the organisms and the resources they need to establish (Schoebitz et al., 2013), and the choice of carrier material itself shapes survival, moisture retention and the window during which the inoculant remains active (Kenday Sivaram et al., 2023). Formulation can also carry the resources a consortium needs. Co-delivering a carbon source or a selective substrate may support target members, but effects on residents must also be measured, while controlled release may align delivery with a suitable activity window, which requires measurement under the intended soil conditions. For applications exposed to cold or ",
+      "textSha256": "c79e1a58767be4596556b5907773264013840ace253815d958323dc6de22c4a2",
+      "section": "Protection and delivery: carriers and formulation",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:c7e11c1c822d26e5551b1bdd1478558652d94d4d3995b6797fc934b4e7c11756",
+      "text": "The gaps identified at the close of the preceding three sections are ordered. They form a dependency chain, and reading them in sequence yields a research agenda whose priorities follow from the logic of the framework, not from the convenience of any one discipline. The functional targets of Section 2 and the assembly rules of Section 3 are preconditions for the field work of Section 4. An agenda that pursued field deployment before defining and standardizing its targets would simply reproduce the colonization gap it set out to close. The eco-evolutionary framework now being brought to synthetic-community design, including the advantage of locally adapted strains, supplies the conceptual basis for sequencing this work rather than dispersing it (Delgado-Baquerizo et al., 2025). Three priorities follow, ordered by dependence.",
+      "textSha256": "c7e11c1c822d26e5551b1bdd1478558652d94d4d3995b6797fc934b4e7c11756",
+      "section": "From evidence gaps to a research agenda",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:c9643a012e7111c69d1b93d12daa5f6406f1b3e2eeedbcb842ae65a20f7875cf",
+      "text": "The framework links locally prioritized fertility constraints to candidate assembly principles and measurable field outcomes. It supplies hypotheses for testing rather than a validated prediction of consortium fate. Its strongest present value is to make the conditions for transferring evidence from model systems to cultivated black soils explicit.",
+      "textSha256": "c9643a012e7111c69d1b93d12daa5f6406f1b3e2eeedbcb842ae65a20f7875cf",
+      "section": "Conclusions and outlook",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:c9e30b88a976ef1fb952f1c2c572094ac3558356eb671ac165af8d06b40336af",
+      "text": " stress phenotypes (Yi et al., 2026); this mechanistic synthesis motivates testing expression and exchange under local conditions but does not validate a black-soil consortium. Beyond pairwise interactions, the diversity of the community itself stabilizes the delivered function, because asynchrony among members buffers the whole against fluctuations that would destabilize any one of them (Wagg et al., 2021). This stabilizing effect of diversity is robust enough to persist as species are lost, since the functional structure of a soil community can remain largely intact under considerable biodiversity decline (Chen et al., 2021). Coexistence is favored further when members occupy distinct niches instead of competing for the same resources. Partitioning substrates or metabolic roles among the target functional groups therefore lessens competitive exclusion and lets the assembled community sustain a more complete function than any subset could. These mechanisms are aspects of community resistance and resilience, the capacity to withstand and recover from disturbance that has long been recognized as a property of diverse soil communities (Griffiths and Philippot, 2013). The design impli",
+      "textSha256": "c9e30b88a976ef1fb952f1c2c572094ac3558356eb671ac165af8d06b40336af",
+      "section": "Stable coexistence through metabolic interdependence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:c9ee9fc409e83372243c54db43e19aa84017fa27c7a48b56df01cd541343d811",
+      "text": "The first design decision is the strategy of construction, and it sets a trade-off between control and ecological fidelity that shapes everything downstream. Emerging statements of design principle hold that this strategy should follow from the target function and from the resolution of the available strain collection, not from methodological convenience (Zhang et al., 2026). A bottom-up consortium is built by isolating individually characterized strains and recombining them. This yields full knowledge of membership and the ability to specify function by design, but it is confined to the culturable fraction and may omit the interactions that hold a natural community together (de Souza et al., 2020; Liu et al., 2019). A top-down consortium is obtained by reducing a natural community to a functional core. This retains ecological realism and members that resist cultivation, at the cost of a less defined and less reproducible composition. Neither extreme is ideal for a black soil, where the functions are known broadly but the responsible organisms are poorly resolved. A middle-out strategy that seeds a defined core and lets it recruit from the resident pool has been proposed to reconci",
+      "textSha256": "c9ee9fc409e83372243c54db43e19aa84017fa27c7a48b56df01cd541343d811",
+      "section": "Construction strategy: bottom-up, top-down, middle-out",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:ca4e15df5a990ff529cdf543140499a863982f51c6c5549589a9c1ea3017648a",
+      "text": "Applying these rules to black soils is at an early stage, and the imbalance between where the rules were established and where they must operate defines the work ahead. The evidence base is strongest in simplified and controlled systems. Keystones, priority effects and designed division of labor have been demonstrated in reduced synthetic communities and in the laboratory (Carlström et al., 2019; Grandel et al., 2025; Thommes et al., 2019), with additional manipulative field evidence for early succession outside black-soil fertility trials (Rawstern et al., 2025). What remains uncertain is whether rules inferred from pairwise data or from reduced communities predict a consortium’s behavior against the full complexity of a resident black-soil community. A further question is how the eco-evolutionary framework that has begun to inform SynCom design, including the home-field advantage of locally adapted strains, applies to a black soil in particular (Delgado-Baquerizo et al., 2025). Pairwise approaches have real support at small scale, where the structure of assemblies of a few soil bacteria can be predicted from the outcomes of their pairwise competitions (Friedman et al., 2017). Whe",
+      "textSha256": "ca4e15df5a990ff529cdf543140499a863982f51c6c5549589a9c1ea3017648a",
+      "section": "Invasion resistance and community coalescence",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:cb1be361a94a2477797289f8c443524a86a89394c5dab2781d2134a68956f9be",
+      "text": "Efforts to act on this link have progressed from managing the native microbiome in place, through residue return, organic amendment and reduced tillage, toward deliberately engineering it (Compant et al., 2025). Purely in situ management is constrained, however, because residue return and amendments alter resource supply, soil conditions and many microbial groups simultaneously, making effects difficult to attribute to particular organisms or processes and limiting transferability between fields. Building the soil microbiome as an engineered system, in which defined members are assembled to deliver a measurable function, offers a more mechanistic and reproducible alternative, and it has been proposed as a pathway to climate-resilient, low-input agriculture (Jansson et al., 2023). Whole-community transplants and undefined mixtures can shift function, but their composition is uncontrolled and their behavior is hard to reproduce. The field has therefore moved toward defined consortia whose members and interactions can be specified in advance. The central problem then becomes how to move from correlative surveys of which microbes are present to causal control over which microbes do wha",
+      "textSha256": "cb1be361a94a2477797289f8c443524a86a89394c5dab2781d2134a68956f9be",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:cfd3316fd616772f1ddc7a9fe4ca70a082390832b1e71e3b37d93094224a5c2f",
+      "text": "Organic-phosphorus mineralization is a candidate target, hypothesized to limit crop supply only where local fractionation, P-addition responses and uptake measurements support it. Straw return alleviated microbial phosphorus limitation in a cultivated Mollisol, but microbial enzyme-acquisition responses do not prove that organic-P mineralization limits crop growth at every site (Yang et al., 2023b). Sequential extraction can distinguish operational organic and inorganic P pools (Hedley et al., 1982), but these pools should not be equated directly with plant availability or unique minerals. Ren et al. (2022) separated phosphate and non-phosphate carriers of rare earth elements and yttrium in deep-sea sediments. This provides a geochemical fractionation context, not evidence of crop P supply in black soils. Candidate selection therefore requires local pH, Fe/Al- or Ca-associated P retention, organic-P pools and, where needed, mineralogical or spectroscopic characterization. Phosphatase/phytase producers should be compared with mineral-phosphate solubilizers and matched nutrient/carrier controls using the site’s actual substrates. Evidence from other cropping systems and degraded blac",
+      "textSha256": "cfd3316fd616772f1ddc7a9fe4ca70a082390832b1e71e3b37d93094224a5c2f",
+      "section": "Mobilization of phosphorus and micronutrients",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:e12d3fc38bedf658317ef2c3c9c02e6e4ae553411ec66f5e7e29fdf9fd3906b4",
+      "text": "drying, the need for protective formulation should be tested against an unformulated inoculum and a carrier-only control. Artificial humic acid combined with a commercial inoculant improved a saline–alkali soil in a pot study (Zhao et al., 2026). This motivates factorial amendment × inoculum tests where alkalinity is diagnosed, not a claim of strain-defined SynCom performance or cold-field persistence. Include amendment-only, inoculum-only, combined and untreated treatments, with nutrient matching where relevant, to separate habitat amelioration from living-inoculum effects. In Qiqihar black soil, a SynCom-derived manure fertilizer increased rice-seedling dry weight by 249.2% relative to water after 28 days (Wang et al., 2025; Supplementary Table S4). Because it supplied nutrients and microbes together, nutrient-matched and carrier controls are needed to attribute benefit to the living consortium; the trial does not isolate a protective carrier mechanism.",
+      "textSha256": "e12d3fc38bedf658317ef2c3c9c02e6e4ae553411ec66f5e7e29fdf9fd3906b4",
+      "section": "Protection and delivery: carriers and formulation",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:ec60a0b6971f06300a5c2fb20985efe1fcab70243f742c5d2a0ec4ab33f7c764",
+      "text": "Candidate keystones are taxa whose influence on community structure or function may exceed that expected from their abundance. Yet a design that leans too heavily on a keystone introduces a single point of failure, which functional redundancy must offset. Synthetic communities have shown directly that particular strains act as keystones, determining which members establish and how the community assembles (Carlström et al., 2019), while manipulative field inoculations have tested the effects of network-selected central taxa on early soil-community succession in another system (Rawstern et al., 2025). Network hubs are candidate keystones, not demonstrated functional keystones on the basis of centrality alone. The keystone concept, revisited in the context of microbial community dynamics, can guide the deliberate selection of such influential members (Garza et al., 2026), and keystones identified in disease-suppressive soils illustrate how a few taxa can anchor a beneficial function (Zheng et al., 2021). Identifying keystones for design, not for description, demands more than network centrality, because a taxon that is central in a co-occurrence network is not necessarily influential ",
+      "textSha256": "ec60a0b6971f06300a5c2fb20985efe1fcab70243f742c5d2a0ec4ab33f7c764",
+      "section": "Keystone taxa and functional redundancy",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:f09aaedc5bace477a155c172d773ce55add6f7679e92a8a00a602815476229d1",
+      "text": "The relevant abiotic context is similarly conditional. Site pH and acidification history influence candidate suitability, while total organic carbon is a reserve rather than a measure of the accessible carbon available to an introduced member. At a Changchun site, the 0–20 cm layer was a clay-loam Typic Hapludoll with pH 7.1; conservation tillage increased operationally measured amorphous and complexed Fe pools associated with aggregate stability and carbon protection (Han et al., 2024). This provides site-specific evidence consistent with a protection mechanism, not a universal clay assemblage, pH or mineral abundance for all black soils. Texture, reactive mineral phases and phosphorus retention should therefore be characterized where they govern the target. Residue retention and initial moisture modify responses to freeze–thaw, requiring temperature, moisture and substrate to be tested together (Yu et al., 2024; Wang et al., 2024). Together, pH-associated resident variation motivates site-matched selection, microbial C/P limitation motivates balanced substrate support, and Fe/aggregate protection makes retained carbon an endpoint distinct from decomposition rate. Supplementary Ta",
+      "textSha256": "f09aaedc5bace477a155c172d773ce55add6f7679e92a8a00a602815476229d1",
+      "section": "Design principles and assembly rules",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:f2e47c45f7256359346ea5e9d4e95164bb24264104bbc29498ff16e71b8c8c79",
+      "text": "Microbial necromass is an important precursor of soil organic carbon and a relevant design target for maintaining humus-rich black-soil horizons. Microorganisms assimilate plant-derived carbon into biomass, and cell residues can subsequently associate with minerals or become protected within aggregates (Liang et al., 2019). Global syntheses show substantial microbial, particularly fungal, contributions, but their estimates cannot be assigned to black soils without regional measurements (Fu et al., 2025; Zhou et al., 2023; Takele et al., 2025). Mineral surface availability, reactive Fe/Al phases, texture and aggregate disruption can change residue protection, whereas cold seasons may slow turnover and freeze–thaw can expose substrates and lyse cells. Their net effect on the necromass contribution is therefore not uniformly positive. Conservation-tillage evidence for Fe-associated and aggregate-associated carbon in a Northeast Chinese Mollisol supports local protection measurements, not a regional necromass percentage or a causal SynCom effect (Han et al., 2024). Plant-derived compounds can also enter mineral-associated organic matter without prior microbial assimilation, as demonstr",
+      "textSha256": "f2e47c45f7256359346ea5e9d4e95164bb24264104bbc29498ff16e71b8c8c79",
+      "section": "Necromass-mediated carbon stabilization",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:f400966ffe2d147adc2812209c56e7872ffb1116020a0a1c69283948a83e2ce4",
+      "text": "sists on and around roots, namely its competitiveness, its access to niches, and its tolerance of the resident community, are increasingly identified, and they show that persistence is a property of the interaction between strain and soil rather than of the strain alone (Knights et al., 2024). Biotic and abiotic filters can interact, and their relative importance may change through the season. Absent an open niche, the introduced population is diluted and starved as it fails to compete for carbon and space. Meanwhile the abiotic filters of moisture, temperature and freeze–thaw remove cells independently of any competitor, so establishment can fail even where biotic resistance is modest. Where an introduction is forced against a resistant community, moreover, the encounter can be costly on both sides, leaving the invader and the residents alike worse off (Liu and Salles, 2024b), so overwhelming resistance by sheer inoculum load is rarely the efficient route to establishment. For black soils, the strength of resident resistance should be measured rather than inferred from high diversity or presumed cold adaptation. Long-term Chinese Mollisol experiments report Proteobacteria and Acid",
+      "textSha256": "f400966ffe2d147adc2812209c56e7872ffb1116020a0a1c69283948a83e2ce4",
+      "section": "Environmental filtering and resident resistance",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:f7f5dfa41ce1035e09d77dd35039f8bca56d78b00eff0583b7e2561e8a1177b4",
+      "text": "Designing a synthetic community for black-soil fertility begins by identifying the processes that limit fertility at the intended site. Functional targets must be specified before consortium composition can be tested causally (Vorholt et al., 2017; Toju et al., 2018). Carbon stabilization, nitrogen cycling, phosphorus and micronutrient mobilization, and aggregate maintenance are important across agricultural soils, rather than exclusive to black soils. Their prioritization here reflects the conservation of humus-rich surface horizons and locally measured nutrient or structural constraints. In Northeast China and comparable cold regions, seasonal temperature and moisture impose additional constraints on delivery. Cold and freeze–thaw tolerance is therefore a cross-cutting, deployment-dependent screening criterion, not a fifth fertility function (Figure 2; Supplementary Table S1).",
+      "textSha256": "f7f5dfa41ce1035e09d77dd35039f8bca56d78b00eff0583b7e2561e8a1177b4",
+      "section": "Black-soil-prioritized functional targets",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1971086:ff348ee3565c2fc1422255490b0f577235b9ed498f4cdb53f350560b0dbd996a",
+      "text": "The resident microbiota provides the starting point for applying these principles. Regional surveys of 26 Northeast Chinese black soils identified Acidobacteria, Actinobacteria, Proteobacteria, Bacteroidetes, Chloroflexi, Gemmatimonadetes and Planctomycetes among prevalent bacterial groups, with composition and diversity associated with pH and carbon; fungal composition in the same regional soils was more strongly associated with carbon than with pH (Liu et al., 2014, 2015). These names follow the source taxonomy. Fungal diversity was higher at lower latitudes within the regional survey (Liu et al., 2015). In a 35-year Mollisol experiment, NPK reduced bacterial Chao1 richness and Shannon diversity relative to unfertilized, PK and manure-plus-PK treatments (Ma et al., 2018b); Ascomycota predominated in the sampled fungal community in a long-term fertilization study (Ma et al., 2018a). Functional structure cannot be read directly from these broad groups. Archaeal amoA genes were more abundant than bacterial amoA, yet potential nitrification under ammonium-rich assay conditions was more closely associated with bacterial ammonia oxidizers (Liu et al., 2018). Regional nirS- and nirK-typ",
+      "textSha256": "ff348ee3565c2fc1422255490b0f577235b9ed498f4cdb53f350560b0dbd996a",
+      "section": "Design principles and assembly rules",
+      "source": {
+        "pmcid": "PMC13842556",
+        "doi": "10.3389/fmicb.2026.1971086",
+        "url": "https://doi.org/10.3389/fmicb.2026.1971086",
+        "title": "Engineering synthetic microbial communities for black-soil fertility: black-soil-prioritized functional targets, assembly principles, and the colonization gap",
+        "authors": [
+          "Feng Shi",
+          "Pinjiao Jin",
+          "Lili Miao",
+          "Kangkang Wang",
+          "Kaiyue Zhu",
+          "Yimeng Zou",
+          "Shuang Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13842556/fullTextXML",
+        "retrievalSha256": "45b28f04f565f70eeb938cdddf47b5ad45eda2d68eaae9adbe372fd98c9bfca7"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

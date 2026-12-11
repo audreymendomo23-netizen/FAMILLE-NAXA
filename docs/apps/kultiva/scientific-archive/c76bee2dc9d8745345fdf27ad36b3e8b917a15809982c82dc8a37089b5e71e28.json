@@ -1,0 +1,609 @@
+{
+  "source": {
+    "pmcid": "PMC9075632",
+    "doi": "10.1371/journal.pone.0268114",
+    "url": "https://doi.org/10.1371/journal.pone.0268114",
+    "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+    "authors": [
+      "Bingliang Qu",
+      "Hui Zhao",
+      "Ying Chen",
+      "Xiangyong Yu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+    "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0268114:1f7ed5baafeaf30bff18ee53db4dc5317c29e304ff87891162433ec05626489d",
+      "text": "For microbiological analyses, 10 μL water samples were collected from the surface of each tank. They were diluted with 990 μL of 0.9% sterile saline solution and plated on selective media. For heterotrophic bacteria detection, the samples were plated on 2216E medium, including 5 g tryptone, 1 g yeast extract, 0.1 g ferric phosphate, and 20 g agar in 1000 mL seawater (pH 7.6), and cultivated for 3 days at 25°C. For Vibrio detection, the samples were done on TCBS medium, including 10 g tryptone, 5 g yeast extract, 10 g NaCl, 10 g Na-citrate, 10 g sodium thiosulfate, 3 g sodium cholate, 5 g Ox-gall powder, 20 g sucrose, 1 g ferric citrate, 15 g agar, 0.04 g bromothymol orchid and 0.04 g thymol orchid in 1000 mL water (pH 8.6), and cultivated for 24 h at 28°C. For total coliforms, samples were cultivated in Lactose Bile 2% Brilliant Green Broth media, which included 10 g enzymatic digest of gelatin, 10 g lactose, 20 g ox bile, and 0.0133 g brilliant green in 1000 mL seawater (pH 7.4) for 5 days at 30°C. The number of total bacteria was counted after cultivation and was represented in terms of the most probable number/100 mL (MPN/100 mL).",
+      "textSha256": "1f7ed5baafeaf30bff18ee53db4dc5317c29e304ff87891162433ec05626489d",
+      "section": "2.4 Microbiological analyses of water samples",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:20d980d2ac63e88d79a41939c607de6dbca3df3611fd5d69b77a0afefd5cbf7d",
+      "text": "Fish are a crucial source of proteins, vitamins and minerals for humans. Due to rapid declines in catch rates, global aquaculture is swiftly expanding to meet the huge demand for fish [1]. However, substandard practices and hostile aquacultural environments involved in fish rearing have resulted in a range of fish diseases and serious declines in product quality. Hence, it is essential to determine the environmental influences on cultured fish before they are used in large-scale aquaculture.",
+      "textSha256": "20d980d2ac63e88d79a41939c607de6dbca3df3611fd5d69b77a0afefd5cbf7d",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:2aa3cb70c85534722481769e1c4bfe8aec39c415e8dbd72efee14e17966f6613",
+      "text": "h. However, the gene expression levels gradually recovered after the 12th day, suggesting that the fish might have adapted to the low-intensity light environment by inhibiting the transcription of certain immune-related genes.",
+      "textSha256": "2aa3cb70c85534722481769e1c4bfe8aec39c415e8dbd72efee14e17966f6613",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:32302873e62fb1405ce49161a498110f30b25744b6fed002d557382f5104204c",
+      "text": "Visible light exposure can modulate immune function [26, 27]. Although fish initiate immune responses through a variety of signal recognition and signal transduction pathways, inflammatory cytokines play important antiviral or antibacterial roles in the last step [28, 29]. IL4, IFN-γ and IL12 are inflammatory cytokines that are widely studied in relation to immune response. It has been reported that IL4 can enhance IFN-γ expression in murine NK cells in coordination with the T1 cytokine IL12 [30, 31], implying that IL4, IFN-γ and IL12 might have been working together in the present study. In addition, transcriptome analysis of samples from the three treatment groups showed that IL4, IFN-γ and IL12 were significantly differently expressed (data not shown). Therefore, IL4, IFN-γ and IL12 were selected for analysis in this research. After low-intensity light stress, the expression levels of IFN-γ, IL-12 and IL-4 were significantly up-regulated, which were consistent with the changes in bacterial numbers in the aquaculture water. This consistency indicated that the high bacterial content resulting from low-intensity light stress might be the main influence on the immune response of fis",
+      "textSha256": "32302873e62fb1405ce49161a498110f30b25744b6fed002d557382f5104204c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:4201951e0a4681857f6637c4851089dfcb0786a0393008ebd00753e0526f7653",
+      "text": "Light intensity is a crucial environmental factor that influences aquacultural water quality, such as temperature, pH, and levels of DO, ammonia, nitrite and total phosphorus [9, 10]. In this research, as expected, low-intensity light significantly down-regulated the pH, DO and ammonia content of aquaculture water, but up-regulated the levels of nitrite and total phosphorus. This was speculated to be due to weak photosynthesis occurring under low-intensity light [11], which generated less O2 and decreased DO. While strong respiration by fish generated CO2 and hydrogen ions, which decreased pH [12, 13]. Meanwhile, due to the lack of O2, nitrate did not readily reduce to ammonia, so there were high nitrate and low ammonia contents [14]. In addition, weak photosynthesis inhibited algal growth and increased water transparency. Fewer algae reduced the need for phosphorus, so its content increased under low-intensity light [15, 16].",
+      "textSha256": "4201951e0a4681857f6637c4851089dfcb0786a0393008ebd00753e0526f7653",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:420e43f718d4b5bf442bf4f14c58ee1a44eefe4d5d9611b0c14c0f47f9d1f622",
+      "text": "Because low-intensity light decreased the survival rate of Nile tilapia, it was speculated that it acted as a stressor that stimulated the immune response. Hence, the expressions of interferon gamma (IFN-γ), interleukin 12 (IL-12) and interleukin (IL-4) were analyzed in each group (Fig 3). In the 0 lx group, the expressions of IFN-γ, IL-12 and IL-4 did not change during the first 8 days (P > 0.05), but were significantly up-regulated on the 9th day (P < 0.05) and reached 390.3%, 757.8% and 387.5% of their initial values, respectively, on the 12th day (P < 0.01), before being down-regulated afterward (P < 0.05). The 100 lx group showed lesser changes. The IFN-γ, IL-12 and IL-4 transcripts were increased by 303.3%, 471.2% and 289.7%, respectively, on the 12th day (P < 0.05) and recovered to normal levels subsequently (P > 0.05). This indicated that low-intensity light activated the immune response of Nile tilapia.",
+      "textSha256": "420e43f718d4b5bf442bf4f14c58ee1a44eefe4d5d9611b0c14c0f47f9d1f622",
+      "section": "3.4 Low-intensity light stress activated the expression of immune-related genes in Nile tilapia",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:469df9455efc0a7590e9098d42e1c74c892a3d215b983df5bbb6182a8545f2ef",
+      "text": "The physicochemical parameters of the water samples were presented in Table 2. There were no significant differences in temperature and salinity among all light treatment groups. The mean pHs of the water in the 0 lx, 100 lx and 500 lx groups were 7.5, 7.7 and 8.1, the mean DO values were 5.8 mg/L, 7.3 mg/L and 9.1 mg/L, and the mean ammonia contents were 0.14 mg/L, 0.23 mg/L and 0.26 mg/L, respectively. This indicates that low light reduced the pH, DO and ammonia content of the water. The levels of nitrite, total phosphorus and transparency were 0.008 mg/L, 0.31 mg/L and 23.81 cm under 0 lx, respectively, and reached their minimum values under 500 lx, at 0.003 mg/L, 0.19 mg/L and 21.34 cm. This indicated that low-intensity light upregulated the levels of nitrite, total phosphorus and transparency degree in aquaculture.",
+      "textSha256": "469df9455efc0a7590e9098d42e1c74c892a3d215b983df5bbb6182a8545f2ef",
+      "section": "3.1 Effect of low-intensity light stress on water quality",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:4a6a7e0d9a3ddc5fe64bc707378a11136dc2992aad9a646bc136dabb0eabb051",
+      "text": "Light intensity is an important environmental factor in aquaculture. Drastic light intensity alterations in water bodies can generate serious water quality problems [2]. A suitable light intensity degrades pollutants, improves water quality, and eliminates the formation of disinfection byproducts [3]. Proper light conditions are also favorable for the survival [4], growth performance [4], husbandry performance [5], and disease resistance [6] of cultured fishes.",
+      "textSha256": "4a6a7e0d9a3ddc5fe64bc707378a11136dc2992aad9a646bc136dabb0eabb051",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:4e323516908d0365f426a63a0c20349cabf59ed624ff6c458210752be8b7b32e",
+      "text": "Light can directly affect the survival, growth, swimming, aggression, hatching, metabolism and immune response of fish [6]. According to previous research, insufficient light leaded to poor growth and high mortality in fish [25]. In the present report, the extremely low light treatment (0 lx) decreased the survival rate of fish to 90.6%, significantly lower than that of controls. However, there was no obvious difference in survival rate between the 100 lx and control groups. A reasonable explanation is that Nile tilapia are visual predators and need a minimum light intensity to feed and grow normally [6]. Complete darkness led to abrupt changes in the rearing conditions and growth environment, which decreased survival.",
+      "textSha256": "4e323516908d0365f426a63a0c20349cabf59ed624ff6c458210752be8b7b32e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:553deea6b296627a6d23e6c2d9bf640f7bafa07b3ddf7f5e95b192d625b7d49c",
+      "text": "In this study, three intensities of light were designed to stress Nile tilapia. The quality of their aquatic water body was analyzed in terms of water quality parameters and bacterial content. The disease resistance of fish was analyzed by detecting the survival rate and expression of immune-related genes. The aim was to elaborate upon the effects of low light stress on aquacultural water quality and disease resistance in Nile tilapia.",
+      "textSha256": "553deea6b296627a6d23e6c2d9bf640f7bafa07b3ddf7f5e95b192d625b7d49c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:58fef7a1b771025ddd3ae3f37c8052fc51cde89e28dc061fac93e38775c3f5e9",
+      "text": "Nile tilapia (mean weight = 200 ± 10 g) were bought from an aquaculture farm in Beihai. They were temporarily cultivated in nine 8 m3 seawater tanks for 1 week, with 50 fish in each tank. The tanks were randomly divided into three light treatment groups, with three replicate tanks per group. The fish were fed using a basal diet (Yuehai, Zhanjiang, China) twice per day. One-third of the water was changed every 3 days, before which water samples and fish were collected for experiments. The room temperature was controlled by an air conditioner at 28 ± 0.3°C. The experiment was approved by the Animal Ethics Committee of Guangdong Ocean University (protocol number 20190003). All procedures were performed in accordance with the relevant policies of Animal Welfare in China.",
+      "textSha256": "58fef7a1b771025ddd3ae3f37c8052fc51cde89e28dc061fac93e38775c3f5e9",
+      "section": "2.1 Fish and culturing",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:5b95f12cae39392736a8b9a069ef970cf64dc3de240fb20e76a98882e7afff01",
+      "text": "Changes in the physicochemical properties of aquaculture water, such as pH, directly influence bacterial proliferation [8, 22]. Seawater pH normally ranges from 7.5 to 8.5 and is influenced by light, temperature, pressure and the respiratory activities of microorganisms [23]. It has been reported that a pH of approximately 8 has the strongest deleterious effects on Vibrio and total coliforms in seawater [18]. In this report, the numbers of all detected bacteria were lowest in the 500 lx group, in which the pH was close to 8.0 at 8.1. Meanwhile, the numbers of bacteria were significantly higher in the 0 lx and 100 lx groups, which had pHs of 7.5 and 7.7, respectively. The data suggest that low pH due to low-intensity light allowed high bacterial survival. Similar results were reported by Joux et al. [24], who showed that an acidic pH favored the survival of total coliforms in both seawater and NaCl solution, and that survival decreased with the increase in pH.",
+      "textSha256": "5b95f12cae39392736a8b9a069ef970cf64dc3de240fb20e76a98882e7afff01",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:5f465e89f21d6a1ee10eac1a5109c28de54f35fd3cced3783fcb6887bb1e9fae",
+      "text": "Light is considered the single most important contributor to bacterial die-off in aquaculture water [17, 18]. A bactericidal effect of light was achieved that caused a rapid decrease in the colony-forming ability of bacteria [19, 20]. Solar UV light is highly bactericidal, causing direct photobiological DNA damage in bacteria [21]. In this study, the numbers of all detected bacteria were very low under 500 lx light and were significantly higher under 0 lx and 100 lx light. This demonstrated that low-intensity light results in the rapid proliferation of bacteria in aquaculture water.",
+      "textSha256": "5f465e89f21d6a1ee10eac1a5109c28de54f35fd3cced3783fcb6887bb1e9fae",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:67e729fb285f51860fc7f2a37751e1bf536627ddf44fe58b3b5565bb9fa700c1",
+      "text": "Three light intensities (0 lx, 100 lx and 500 lx) were used to stress the Nile tilapia, of which the 500 lx group was used as controls because 500 lx is close to the optimal light intensity. Daylight lamps (OPPLE, Zhongshan, China) and black nylon nets were used to regulate light intensity. Light intensity was measured at the water’s surface by an underwater irradiance meter (ZDS-10W2D, Shanghai, China). The photoperiod was 12 h light to 12 h dark. The experiment was sustained for 15 days. The survival rates of fish in the three light treatment groups were measured every 3 days.",
+      "textSha256": "67e729fb285f51860fc7f2a37751e1bf536627ddf44fe58b3b5565bb9fa700c1",
+      "section": "2.2 Light stress and survival rate analysis",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:8345ebb25e378682651a4ed7b375322cd5e61eb3e093faa1ece28bd7e5badaba",
+      "text": "To examine the effect of low-intensity light stress on bacteria in water, the numbers of heterotrophic bacteria, Vibrio and total coliforms were counted. The numbers of all detected bacteria were increased after fish farming for 15 days. Moreover, there was a significant difference among the three treatment groups on the 15th day. Compared with the 500 lx group (control), the numbers of total heterotrophic bacteria increased by 157.1% in the 0 lx group and 122.3% in the 100 lx group (Fig 1A). Similarly, Vibrio numbers were 314.2% and 193.8% higher in the 0 lx and 100 lx groups, respectively (Fig 1B). The total coliform numbers showed more significant changes, increasing by 502.4% (1236 MPN/100 mL) in the 0 lx group and 147.5% (363 MPN/100 mL) in the 100 lx group compared with controls (246 MPN/100 mL; Fig 1C). This indicated that low-intensity light was beneficial to the growth of heterotrophic bacteria, Vibrio and total coliforms in the aquaculture water.",
+      "textSha256": "8345ebb25e378682651a4ed7b375322cd5e61eb3e093faa1ece28bd7e5badaba",
+      "section": "3.2 Low-intensity light stress increased bacterial growth in aquaculture water",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:a3c0260c26162e0db87ad91558c53c325718f965dfe55c4a1f3cb136afcb8ed5",
+      "text": "The parameters of each group are expressed as means and standard errors. ANOVA was performed using SPSS 19.0 (IBM, Armonk, NY, USA) to detect significant differences between groups.",
+      "textSha256": "a3c0260c26162e0db87ad91558c53c325718f965dfe55c4a1f3cb136afcb8ed5",
+      "section": "2.6 Statistical analysis",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:bf03419c3b1ac2cd51443187d1284ad042fe3be957e7060f6fcca61c946d7b80",
+      "text": "Total RNA was extracted from the liver of three experimental fish using RNeasyMini Kits (Qiagen, Gaithersburg, MD, USA). Single-strand cDNA was synthesized from RNA with M-MLV reverse transcriptase (Promega, Madison, WI, USA) and random primer. The qRT-PCR assays were performed with Thermo Scientific DyNAmo Flash SYBR Green qPCR Kits (Thermo Scientific, Waltham, MA, USA). β-actin was used as the internal control. All primers were listed in Table 1. The 2−△△CT method was employed to calculate the relative gene expression levels. Each sample was run in triplicate.",
+      "textSha256": "bf03419c3b1ac2cd51443187d1284ad042fe3be957e7060f6fcca61c946d7b80",
+      "section": "2.5 RNA isolation, cDNA synthesis and quantitative real-time PCR (qRT-PCR) analysis",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:c68ec8d0fb6a199e6f6c51553fff1218727c39341fc32bd8216fc79742d80bcb",
+      "text": "Water samples were collected at 40 cm under the water surface of each tank. The temperature and pH were detected using a thermometer and pH probe (HI2210, Hanna, Italy). The amounts of ammonia, nitrite, total phosphorus, and dissolved oxygen (DO) and the water’s transparency were detected with a water quality testing meter (SJ-7008Ⅱ, SuiJing, China) using the methods described by Gorlach-Lira et al. [8].",
+      "textSha256": "c68ec8d0fb6a199e6f6c51553fff1218727c39341fc32bd8216fc79742d80bcb",
+      "section": "2.3 Determination of water quality parameters",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:cd717fc4b4683d004b440f5734dc885ce2a3df68d44c6146b4b404b976f121a1",
+      "text": "This study demonstrated the effects of different light intensities (0 lx, 100 lx and 500 lx) on aquaculture water quality and disease resistance in Nile tilapia. The pH, DO and ammonia content of aquaculture water were significantly lower in the 0 lx (no light) and 100 lx groups (reduced light) than in the 500 lx group (control, representing the natural light level). The levels of nitrite and total phosphorus were apparently higher in the 0 lx and 100 lx groups than in the 500 lx group. Moreover, the 0 lx group had significantly higher numbers of heterotrophic bacteria, Vibrio and total coliforms and a significantly decreased Nile tilapia survival rate. The expressions of immune-related genes, including IFN-γ, IL-12 and IL-4, were significantly higher in the 0 lx and 100 lx groups. These results indicate that low-intensity light changes the physicochemical parameters of aquaculture water and up-regulates the number of bacteria. Meanwhile, low-intensity light decreases the survival rate and stimulates disease resistance in Nile tilapia.",
+      "textSha256": "cd717fc4b4683d004b440f5734dc885ce2a3df68d44c6146b4b404b976f121a1",
+      "section": "5. Conclusion",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:e1bb44eb024674459ca6c46c1dbebab69c4a81d1d9bb376f478e1ab67b4dfd38",
+      "text": "The Nile tilapia (Oreochromis niloticus) is known as the “food fish of the 21st century” and is the second most reared fish after carp species [1]. It is widely cultured around the world as it grows rapidly and is hardy, even in hostile aquatic environments [7]. The Nile tilapia is also considered to be a good model for evaluating the influences of environmental factors on cultured fish, because of its strong environmental adaptability. However, few studies have reported the effects of light intensity on the metabolism of Nile tilapia and its aquatic environment.",
+      "textSha256": "e1bb44eb024674459ca6c46c1dbebab69c4a81d1d9bb376f478e1ab67b4dfd38",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0268114:e811a3d6dc12eb1fd39238bd82be382c32548cbba469519bfe81fa63dc97bb35",
+      "text": "To investigate whether low-intensity light stress produced serious adverse effects on Nile tilapia, their survival rates were examined on the 0th, 3rd, 6th, 9th, 12th and 15th days. As shown in Table 3 and Fig 2, there were no significant differences between the 100 lx and 500 lx groups during the 15-day light treatment (P > 0.05). However, in the 0 lx group, the survival rate decreased significantly to 92.7% on the 12th day and declined further to 90.6% on the 15th day compared to controls. This indicates that extreme low-intensity light stress inhibited survival.",
+      "textSha256": "e811a3d6dc12eb1fd39238bd82be382c32548cbba469519bfe81fa63dc97bb35",
+      "section": "3.3 Low-intensity light stress decreased the survival rate of Nile tilapia",
+      "source": {
+        "pmcid": "PMC9075632",
+        "doi": "10.1371/journal.pone.0268114",
+        "url": "https://doi.org/10.1371/journal.pone.0268114",
+        "title": "Effects of low-light stress on aquacultural water quality and disease resistance in Nile tilapia",
+        "authors": [
+          "Bingliang Qu",
+          "Hui Zhao",
+          "Ying Chen",
+          "Xiangyong Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afc2032f8faa2a416607328e5953bcee3d2e20a84f09f4b435d29f2d184ddaeb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9075632&retmode=xml",
+        "retrievalSha256": "28495814e5df3d83c1620dcb8c6cff47759f73489b6b8161bf33abbef1890d4c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

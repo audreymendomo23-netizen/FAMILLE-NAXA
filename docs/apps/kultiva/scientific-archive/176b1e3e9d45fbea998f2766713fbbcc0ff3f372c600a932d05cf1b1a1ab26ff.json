@@ -1,0 +1,1211 @@
+{
+  "source": {
+    "pmcid": "PMC8274659",
+    "doi": "10.1371/journal.pone.0254227",
+    "url": "https://doi.org/10.1371/journal.pone.0254227",
+    "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+    "authors": [
+      "Limin Wang",
+      "Dongfeng Huang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+    "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0254227:00a6b5f5894ab14f44be9684506b7325824ca2a2c08876088fbe0ee13f039d55",
+      "text": "ota, Mucoromycota, and Chytridiomycota; the remaining sequences were unclassified fungi and other classified fungal phyla (Fig 6B). Ascomycota and Basidiomycota were the two most abundant fungal phyla in soils under different water and fertilizer treatments. Moreover, T2 increased the abundance of Mucoromycota by 30.72%, whereas T1 decreased Mucoromycota by 2.94% in comparison with that of T0 (Fig 6B).",
+      "textSha256": "00a6b5f5894ab14f44be9684506b7325824ca2a2c08876088fbe0ee13f039d55",
+      "section": "Microbial community composition",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:0467dc268f8d179773f901d41bc945c1d48cc2a34bdad256c7984d014368ce24",
+      "text": "The amplified DNA was subjected to horizontal electrophoresis on 2% agarose and purified with an AxyPrep DNA Gel Extraction Kit (Axygen Biosciences, Union City, California, USA) according to the manufacturer’s instructions and quantified by using QuantiFluo-ST (Promega, Madison, Wisconsin, USA). The purified amplicons were pooled in equimolar concentrations and paired-end sequenced (2 × 250) on an Illumina MiSeq platform according to the standard protocols [27]. The raw reads were deposited into the National Center for Biotechnology Information (NCBI) Sequence Read Archive (SRA) database with accession number SRP293735.",
+      "textSha256": "0467dc268f8d179773f901d41bc945c1d48cc2a34bdad256c7984d014368ce24",
+      "section": "Illumina MiSeq sequencing",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:0487fcb133966a8473a3457b59bbf229f28c55809cc0971af6fb081ba1ae92f0",
+      "text": "he T2 treatment owning to an increase in the abundance of Actinobacteria, and thus decreased P loss in surface runoff (Table 5 and Fig 6A). Likewise, some cyanobacterial taxa could also drive P cycling by accessing pools of P that are not generally available to plants [63]. The ability of Cyanobacteria contributed to increase AEP with an increase in their relative abundance in the T2 treatment, but simultaneously aggravated the P runoff loss (Table 5 and Fig 6A).",
+      "textSha256": "0487fcb133966a8473a3457b59bbf229f28c55809cc0971af6fb081ba1ae92f0",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:04b005c5905b6c512f2454d36149e92f82b15fb06df36c52268340f272fb60c3",
+      "text": "The rice straw and grain were sampled and their yields were measured at harvest from each plot, separately (rice grain weights were adjusted to 13.5% moisture content). The rice samples were oven dried at 70°C for 72 h, weighed, and finely ground with a small ball mill for chemical analysis. Total N, P, and K in plants were determined by using the methods of diffusion, molybdenum blue colorimetry, and flame photometry, respectively [22].",
+      "textSha256": "04b005c5905b6c512f2454d36149e92f82b15fb06df36c52268340f272fb60c3",
+      "section": "Plant sampling and analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:0744d511b8622bfaae445bd822488234a4697a9e1a893a04b2e959f593d0cedb",
+      "text": "The T1 and T2 treatments increased grain yield by 65.9% and 90.4%, respectively, compared to the T0 treatment in the early rice season, while increased grain yield by 91.9% and 93.0% compared to the T0 treatment in the late rice season (Table 2). However, there were no significant differences in the grain yield between T1 and T2 treatments. In addition, K+ uptake in rice plants of T1 and T2 treatments in the late rice season was about 1.37 and 1.06 times higher than that in the early rice season, respectively (Table 2). Meanwhile, the T2 treatment had higher contents of soil pH, SOC, TK and AK than those in the T1 treatment. Nevertheless, soil NO3-–N content significantly (P < 0.05) increased in the T1 treatment but decreased in the T2 treatment as compared to that of the T0 treatment. Additionally, all three treated paddy soils were acidic (Table 2).",
+      "textSha256": "0744d511b8622bfaae445bd822488234a4697a9e1a893a04b2e959f593d0cedb",
+      "section": "Rice yields and soil fertility",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:08e0b353187ab1dffce55b183ab643cd0da3585432e8ee57d51c9932c72bac14",
+      "text": "s (Fig 3A–3C). Similar results were reported by Huang et al. (2020), who showed that the average runoff loss of TP and DP was lower than those of TN and DN in all treatments [7]. The results indicated that the risk of N loss in surface runoff was higher than that of P loss in the double rice cropping system in the subtropical region of China. Moreover, the N rather than P runoff losses in the T1 treatment significantly (P < 0.05) increased compared to those in the T2 treatment (Table 3). This result was consistent with the finding of Liu et al. (2020), suggesting that greater amounts of N and P fertilizers resulted in more substantial N loss through surface runoff from a paddy field [10]. That was because excessive N fertilizer applications to the intensive rice systems resulted in a large amounts of N accumulated in the paddy soil, consequently created a large soil N pool, which contributed to the preferential loss of easily mobile N runoff loss during successive rainfall events compared with the immobile and occluded P in rice paddy soils [41,42]. Furthermore, the greater N input led to a decrease in soil pH and thus enhanced P accumulation in the soil [43]. Overall, the optimal ",
+      "textSha256": "08e0b353187ab1dffce55b183ab643cd0da3585432e8ee57d51c9932c72bac14",
+      "section": "Effects of different water and fertilizer treatments on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:1b4a7da10d5a696c3212a022318e9a483eb56486fff5d4e217ba3bdd486b18d1",
+      "text": "N (P) runoff (kg ha-1) = sum of runoff volume (m3 ha-1) × N (P) concentration in runoff water (mg L-1), where runoff water volume is calculated as the base area of the water tank (2.0 m × 1.0 m) × the runoff depth in the water tank.",
+      "textSha256": "1b4a7da10d5a696c3212a022318e9a483eb56486fff5d4e217ba3bdd486b18d1",
+      "section": "Water sampling and analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:245b18ca0ce55ff38875ef467a2a7a008582bb1254ac96cab499681c8e089724",
+      "text": "The dominant Ascomycota fungi has been described as litter decomposers [31], which increased soil N and P contents, in turn, accelerated nutrient runoff losses from paddy fields (Table 5). In addition, Chytridiomycota has been reported to infect AMF spores [64]. Moreover, AMF promoted soil aggregate formation, which could protect organic N and P against decomposition from soil microbes [65] and consequently reduced N and P runoff losses (Table 5). Mucoromycota, as a saprotroph, most of them could degrade C sources ranging from simple sugars to pectins, hemicelluloses, lipids and proteins when colonizing different substrata [66]. The organic C degradation resulted in higher rice grain yields and TN uptake levels in the T1 and T2 treatments than those in the T0 treatment, and consequently reduced N runoff loss (Tables 2, 3 and 5).",
+      "textSha256": "245b18ca0ce55ff38875ef467a2a7a008582bb1254ac96cab499681c8e089724",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:371c3e38a9c5111ea4ac74272e9b492401c9779596564a5a81e4f07a552f61c7",
+      "text": "crete cement border, 40-cm deep by 30-cm width, leaving 20 cm above the soil surface for separation. At the base, a tank (2.0 m long×1.0 m wide×1.8 m deep) with vertical scale was placed to collect surface runoff beside the plot through a piping system (Fig 1). The early rice was transplanted with a 20.0 cm × 23.0 cm hill spacing on 21 April and harvested on 25 July 2018. The late rice was transplanted with the same hill spacing on 30 July and harvested on 1 December 2018.",
+      "textSha256": "371c3e38a9c5111ea4ac74272e9b492401c9779596564a5a81e4f07a552f61c7",
+      "section": "Experiment design",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:3de8e5c8da23bb47e2dca6a1b11eefb4c476305e9418c8f0a2670f6562a8c7b2",
+      "text": "999) and variance inflation factor (vif).cca, and the environmental factors with vif > 10 were removed from the following analysis. The vif values of SOC, NH4+–N, NO3-–N, TP, and AK were higher than 10 and removed. Additionally, Pearson correlations were performed between the microbial abundances and N and P runoff losses. The unweighted UniFrac distance—based redundancy analysis (db‐RDA) was processed by R software (version 2.15.3) to determine which soil variables were related to soil microbial community structures [32]. Additionally, Pearson correlations were performed between the microbial abundances and N and P runoff losses. Furthermore, RDA was selected, depending on the length of gradient calculated by detrended correspondence analysis (DCA). In this study, the gradient length was smaller than 3.0, so RDA was chosen to analyze the correlations between soil N and P runoff losses and their impact factors [34]. The influencing factors included the runoff volume, fertilizer inputs, and soil chemical properties. The method of the rank analysis was performed by using Canoco for Window 4.5.",
+      "textSha256": "3de8e5c8da23bb47e2dca6a1b11eefb4c476305e9418c8f0a2670f6562a8c7b2",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:453760046ad0e3779db6f360c4514b7498528c0e1d4b6b77bad61ca20033052b",
+      "text": "Statistical analyses were done by using SAS software, version 8.02 (SAS Institute Inc., Carey, North Carolina, USA). All values were expressed as means ± SD (n = 3). The one-way analysis of variance and the Duncan multiple—range test were applied to determine the differences in N and P runoff losses, uptake, microbial diversity, edaphic characteristics, and rice yields at three water and fertilizer regimes in 2018. To better compare microbial community similarities, partial least squares discriminant analysis (PLS—DA) was performed by PLS regression methods. In addition, the similarities and differences among microbial communities were also described by using the number of shared and unique OTUs in the three treatments by a Venn diagram. To compare the top 10 microbial genera, a heatmap analysis was performed, and the result was plotted in Vegan packages in R software (version 2.15.3) [32]. Furthermore, a heatmap of correlations between the relative abundances of microbial taxa and edaphic characteristics (e.g., pH, SOC, and TN) was tested by using the Canoco software for Windows Version 4.5 [33]. In addition, environmental factors were selected by the functions of envfit (permu = ",
+      "textSha256": "453760046ad0e3779db6f360c4514b7498528c0e1d4b6b77bad61ca20033052b",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:453debaa351e99315a96636eb8affa679a5ab22c563e251742db560328b554a1",
+      "text": "Soil NH4+–N and NO3−–N contents were also the dominant impact factors to interpret the difference of N runoff loss among the treatments, followed by N fertilizer input, while the most important factor affecting P runoff loss was P fertilizer input, and secondly, they were soil Olsen P and TP (Fig 9A and 9B). Similarly, it has been reported that soil N pool contributed more than fertilizer input to increased N runoff loss, whereas fertilizer P input contributed more than soil P pool to increased P runoff loss [67]. Hence, these studies further demonstrated that N and P runoff losses were predominantly governed by edaphic factors and fertilization levels during rice-growing season under different water and fertilizer managements. Overall, the integrated strategy for rice irrigation and irrigation might play a major role in shaping soil microbial community structure by altering edaphic properties, which was responsible for N and P losses through surface runoff in paddy soils of subtropical China.",
+      "textSha256": "453debaa351e99315a96636eb8affa679a5ab22c563e251742db560328b554a1",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:46843658d4c00679af8331b4c9633d1b60cb1f3f8c5242da413f76defbbb0af8",
+      "text": "The wet—dry cycles of water saving irrigation combined with optimizing fertilization also changed soil properties, N and P transformation. These changes directly resulted in different characteristics of N and P use efficiency and loss from paddy fields [11]. It has been reported that soil moisture and temperature were important factors influencing seasonal variations in losses of available N and P in simulated freeze-thaw conditions [12]. In addition, optimal applications of water and fertilizers affected soil microbial communities, consequently leading to variations in N and P losses by surface runoff in field conditions [13,14]. Related studies have suggested that arbuscular mycorrhizal fungi (AMF) can not only scavenge P resources by improving P uptake of rices, but also reduce N losses from paddy soils through denitrification [15,16]. The combination of inoculation with AMF and 80% of the local norm of fertilization reduced N runoff by 27.2% [17]. Additionally, ammonia-oxidizing bacteria (AOB) played an important role in the ammonia oxidation which was crucial for N and P runoff losses [18]. These N cycling processes were closely linked to N and P losses. Hence, understanding t",
+      "textSha256": "46843658d4c00679af8331b4c9633d1b60cb1f3f8c5242da413f76defbbb0af8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:47c013c0d63581b4551781e07fc0312cb3d3ed0226f83fc29d504c09fcc80be6",
+      "text": "fertilization and irrigation for rice could reduce the N runoff loss from paddy fields.",
+      "textSha256": "47c013c0d63581b4551781e07fc0312cb3d3ed0226f83fc29d504c09fcc80be6",
+      "section": "Effects of different water and fertilizer treatments on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:56e0a4f569d96098defa942eee686734304f551930e063296fef9d615a30a4a6",
+      "text": "Soil samples were collected at 0−20 cm depth after late rice harvest. For each plot, five soil cores were taken and homogenized as a composite sample. One subsample was air-dried and then sieved to < 2.0 mm before physiochemical analysis. Soil moisture was calculated as the difference between oven-dry (24 h at 105°C) and fresh weight. Soil pH was measured with a glass electrode (EL20 K, Mettler-Toledo, Greifensee, Switzerland) in 1:2.5 soil:water suspension. Soil organic C (SOC) was determined by the K2Cr2O7 oxidation-reduction titration technique. The TN content was measured spectrophotometrically after potassium persulfate digestion. Both NH4+–N and NO3−–N in 2 M KCl soil extracts (1:10 soil/extract (wt:vol)) were measured by using UV spectrophotometry. TP was measured by the alkaline fusion molybdenum-antimony colorimetric method. Olsen P in 0.5 M NaHCO3 soil extracts was determined by using the molybdate blue colorimetric method [23]. The TK and AK contents were determined by flame photometry [22].",
+      "textSha256": "56e0a4f569d96098defa942eee686734304f551930e063296fef9d615a30a4a6",
+      "section": "Soil physiochemical properties",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:59c19393ad8272ae9618f437dc558c59d142141ed2437ff532d5be68454d46ce",
+      "text": "- –N, and NH4+–N content, whereas the P loss largely depended on high P fertilizer input, soil TP, and Olsen-P content (Fig 9A and 9B).",
+      "textSha256": "59c19393ad8272ae9618f437dc558c59d142141ed2437ff532d5be68454d46ce",
+      "section": "Factors impacting N and P surface runoff losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:5c8a72454ca1a2b4dd2ac6183f94937b16a530116e2bcc8445469131558d1eca",
+      "text": "High query coverage (>98.0%) suggested that this study captured the dominant OTUs of microbia in each soil sample (Table 4). Moreover, all of the rarefaction curves of bacterial 16S rRNA and fungal 18S rRNA sequences in soil samples reached saturation, suggesting that the number of sequence reads was sufficient to represent most of sequence types (S1A and S1B Fig). The numbers of 16S rRNA OTUs from bacteria at a 97% sequence identity were 1973, 2055, and 2018 as well as 266, 248, and 250 for fungal OTUs in soil samples in the T0, T1 and T2 treatments, respectively (Fig 4A and 4B). Most bacterial OTUs (85.79%) were shared (Fig 4A), while 179 of 323 fungal OTUs were shared among three treated soil samples (Fig 4B). Meanwhile, we also found that many of the alpha diversity indices were nonsignificantly (P>0.05) different among three treatments (Table 4). No variations in the soil microbial alpha diversity (except Chao 1) among different treatments may be explained by their response to natural mechanisms rather than by direct impacts of fertilization and irrigation treatments on bacteria and fungi. Additionally, bacterial alpha diversity indices (ACE, Chao 1 and Shannon-Wiener index) w",
+      "textSha256": "5c8a72454ca1a2b4dd2ac6183f94937b16a530116e2bcc8445469131558d1eca",
+      "section": "Microbial alpha diversity",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:5ccbfa4b86d0c886d006374b177fa6ecaec769f66f81ddff7227d1ed3cdeefd0",
+      "text": "Different water and fertilizer treatments also altered microbial community structure (Fig 5A and 5B). This agrees with a previous report showing the change in microbial community structure might be caused by their responses to variations in soil properties associated with integrated water and fertilizer management [50]. In this study, the predominant factors controlling soil bacterial community structure were soil pH and Olsen P, while the main factors governing fungal community structure were pH and TN in different water and fertilizer treatments by using db—RDA (Fig 7A and 7B). The alterations in microbial community composition, in turn could affect N and P losses from paddy fields [17]. The ability of Firmicutes to fix N2 was used to produce large amounts of NH4+–N during growth as a well-known potential source of N for rice plants [51,52], which corresponded to the increased N uptake and runoff loss in the T1 and T2 treatments (Tables 2 and 5). In addition, Bacteroidetes bacteria as r—strategists [53], might be favored by higher soil fertility associated with N and P fertilizer application in the T1 and T2 treatments compared to that in the T0 treatment (Fig 6A). Moreover, Bact",
+      "textSha256": "5ccbfa4b86d0c886d006374b177fa6ecaec769f66f81ddff7227d1ed3cdeefd0",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:6e87ae6886cd7fbb754f6c367704a4460d36b6bf4849ae4c09d39f55c41874fc",
+      "text": "eroidetes belonged to one of the dominant denitrifiers that had a capacity for the reduction of NO3−–or NO2−–N to N2 as the end product in paddy soils, which increased soil TN, especially NO3−–N loss through surface runoff from paddy fields (Table 5) [54]. Proteobacteria was abundant and mainly included free-living N-fixing β-Proteobacteria [55], which provided an efficient N source for paddy soils and thus increased N runoff loss (Table 5). Conversely, Chloroflexi belonged to green bacteria, which was a diverse group of chlorophototrophic organisms. Most of these organisms synthesized bacteriochlorophylls c, d or e and utilized chlorosomes for light harvesting, and consequently improved rice growth and productivity [56]. This improved growth characteristics have stimulated root distribution and uptake of N and P nutrients, which led to a reduction in nutrient runoff losses from paddy fields (Table 5). In addtion, Planotomycetes, as oligotrophic bacteria, would be likely stimulated under nutrient-poor conditions, but their growth was inhibited by N and/or P inputs (Fig 6A) [53,57,58]. Moreover, some members of these anammox planctomycetes performed ammonium oxidation anaerobically,",
+      "textSha256": "6e87ae6886cd7fbb754f6c367704a4460d36b6bf4849ae4c09d39f55c41874fc",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:6f3e136836ca9b4d22a68c6d61a725ba1d87192bc1c77c3faadbc255e6397c31",
+      "text": " which led to an increase in NO3−-N in the T0—treated soil, and thus actually increased NO3−-N runoff loss risk [59]. An exception was Nitrospirae bacteria, which was present at the relatively lower abundance in the T2 treatment than that in the other two treatments (Fig 6A). This result is inconsistent with previous work which has shown that Nitrospirae was the dominant bacterial group under combined application of mineral and organic fertilizers in an irrigated farmland [60]. One possible explanation is that the periodic drought of the soils during the entire rice growing season in the T2 treatment, leading to an aerobic environment, especially in the harvest season, may significantly inhibit this facultatively anaerobic chemoautotrophic nitrite oxidizer [61]. Furthermore, Nitrospirae, as an ammonia-oxidizing bacterium, had high potential nitrification rates, thereby increasing NO3-–N runoff loss [18]. Our results further demonstrated that T2 had a small NO3-−N loss in surface runoff partly because of the low abundance of Nitrospirae (Table 5). The Actinobacteria were involved in supplying P to plants [62], which corresponded to the increased AEP (agronomic P use efficiency) in t",
+      "textSha256": "6f3e136836ca9b4d22a68c6d61a725ba1d87192bc1c77c3faadbc255e6397c31",
+      "section": "The influence of environmental factors on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:7c4f08fcfc1db23456898b1bb977fdf1b5223976defdbe679d08cb9a94e416f2",
+      "text": "ice yields in the paddy fields in southeastern China are currently unclear under different irrigation and fertilization regimes. Thus, we hypothesized that different irrigation and fertilization practices could alter soil chemical properties and microbial community structure, which would subsequently affect N and P runoff losses. To test the hypothesis, a 10-year plot experiment was conducted to estimate N and P runoff losses and uptake, soil chemical properties, microbial diversity, and community composition under different fertilization and irrigation regimes. In general, the purpose of this study was to ⑴ verify an optimal irrigation and fertilization practice in order to minimize N and P runoff losses, and ⑵ explore the factors influencing N and P losses in surface runoff from paddy fields in southeastern China.",
+      "textSha256": "7c4f08fcfc1db23456898b1bb977fdf1b5223976defdbe679d08cb9a94e416f2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:7e5edd2bdb45350ae3c1c36ca0ad1020c85ee2918e79c606b32f581f26571785",
+      "text": "Each water and fertilizer treatment formed a unique microbial community structure by PLS—DA approach (Fig 5A and 5B). A total 34.85% of the variations in the composition of bacterial communities could be explained by the first two principal components, and a total 25.94% of the variations in the composition of fungal communities by the first two principal components (Fig 5A and 5B). Moreover, T2 increased the relative abundances of the bacterial phyla Actinobacteria, Cyanobacteria, and Verrucomicrobia compared to those in other treatments. Nevertheless, the T2 treatment decreased the abundance of Acidobacteria by 12.19% and 19.88%, respectively, compared to that in the T0 and T1 treatments (Fig 6A). Moreover, the predominant bacterial phyla in paddy soils were Proteobacteria (the number of classified sequences in this phylum ranged from 28.02 to 32.97% in all the samples), Chloroflexi (23.43–30.54%), and Acidobacteria (9.51–11.87%); the rare phyla were characterized by low Cyanobacteria, Bacteroidetes, Gemmatimonadetes, and Verrucomicrobia abundances (Fig 6A). Additionally, the classified sequences from each treated soil were affiliated with the fungal phyla: Ascomycota, Basidiomyc",
+      "textSha256": "7e5edd2bdb45350ae3c1c36ca0ad1020c85ee2918e79c606b32f581f26571785",
+      "section": "Microbial community composition",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:7e6572d9f57b01e47ecfcad4c36bba4f206c33a8cc0017c57dba13dd853b48c4",
+      "text": "A total of 17 runoff-producing rainfall events were recorded during the rice growing season from 1 May to 9 September 2018, and they ranged from 7.0 to 101.7 mm. Among them, three extreme precipitation events with a daily rainfall greater than 60.0 mm were observed, 67.0 mm on June 21, 89.0 mm on July 10, and 101.7 mm on September 6 (Fig 2). High runoff fluxes of surface flow generally occurred from May to September 2018, when facing the high precipitation (Figs 2 and 3A). Moreover, the runoff flux had a close relationship with NO3- –N, TP and DP losses in all treatments (Fig 3A–3C). Meanwhile, the loss ratio of N was higher than that of P. In addition, the loss ratio of N from surface runoff in the T1 plots was the highest among the treated plots. By contrast, the T2 treatment reduced N loss from paddy fields by 21.21 kg N ha-1, especially because the N—fertilizer use efficiency was high in the T2 treatment in comparison with that in the T1 treatment (Table 3). Inorganic dissolved N loss accounted for 29.57–47.05% of N loss under different irrigation and fertilization regimes, and a greater proportion of the loss was in the NO3-–N form (Table 3). NO3-–N loss in the late rice seaso",
+      "textSha256": "7e6572d9f57b01e47ecfcad4c36bba4f206c33a8cc0017c57dba13dd853b48c4",
+      "section": "Nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:7fa1f85ac507253d2d7aeb4781528e9633f0fc69cf61402bafcc76ea0c3446aa",
+      "text": "n were higher than that in the early rice season (Fig 3B). Additionally, NO3-–N loss from the T1 treatment was significantly (P < 0.05) higher than that of the other treatments. Nevertheless, no significant difference was found in NH4+–N loss among three treatments (Table 3). Compared to the T0 treatment, the T1 and T2 treatments increased P loss by 30.92% and 33.07%, respectively (Table 3). However, the T2 treatment did not lead to significantly (P < 0.05) different P loss compared to the T1 treatment. DP was the major form of P loss, and accounted for 82.19%, 82.96%, and 79.41% for TP loss in T0, T1 and T2, respectively (Table 3). Moreover, DP loss was positively correlated with TP loss (Fig 3D). As the fertilizer level increased, the N and P runoff losses showed an upward trend (Fig 3A–3C). The cumulative P loss from paddy fields in the early rice season was greater than that in the late rice season in all treatments (Fig 3C). The highest P loss was also observed in all treatments on June 25 in the early rice season (Fig 3C).",
+      "textSha256": "7fa1f85ac507253d2d7aeb4781528e9633f0fc69cf61402bafcc76ea0c3446aa",
+      "section": "Nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:92a38f96d41f676acadecfa9244a900fe0b9780de592cf2df88a6850b7e5a856",
+      "text": "Our results demonstrated that the T2 (water-saving irrigation and optimizing fertilization) treatment increased agronomic N use efficiency and rice grain yield in the double rice cropping system, which reduced N runoff loss compared to the T1 (traditional irrigation and fertilization practice) treatment. The N loss in surface runoff was mainly in the form of nitrate N (NO3-–N) in all treatments. Furthermore, high N fertilizer input, soil NO3-–N, and ammonium N (NH4+−N) contents were important contributors to the N loss. In addition, different water and fertilizer treatments caused variations in soil microbial community structure, which might further affect N runoff loss. Bacteroidetes, Proteobacteria, Planotomycetes, Nitrospirae, Firmicutes bacteria and Ascomycota fungi contributed to an increase in the N runoff loss, but the N loss decreased by Chytridiomycota fungi. In summary, the T2 treatment should be a cost-effective and environmentally-friendly alternative to traditional fertilization and irrigation method in the present study.",
+      "textSha256": "92a38f96d41f676acadecfa9244a900fe0b9780de592cf2df88a6850b7e5a856",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:9b6a5b19c3e216cdd7cad5ea045af14d6e0ef4962a77cd8bbcac36536c8f6e01",
+      "text": "Field trial was initiated in 2008 and cropped by double-cropping rice (Oryza sativa L.) annually at Baisha Experimental Station, Fuzhou, Fujian Province, China (26°13′31″N, 119°04′10″E). The early and late cultivars of rice are conventional rice varieties 78–30 and 428, respectively. This region has a subtropical monsoonal climate with an average annual temperature of 19.5°C and mean annual precipitation of 1 350 mm. The soil is a typic Hapli-Stagnic Anthrosol (USDA soil system). At the beginning of the experiment, the soil had a pH (1:2.5) 6.19, 14.16 g kg-1 soil organic matter (SOM), 0.66 g kg-1 Total N (TN), 0.30 g kg-1 total P (TP), 3.8 mg kg-1 NO3-–N, 12 mg kg-1 NH4+–N, 3.358 and 0.83 mg kg-1 of available P (AP) and K (AK), respectively. A randomized complete block design with three treatments was conducted in 9 plots (4.0 m long × 5.0 m wide). Each treatment had three duplicates. The treatments consisted of control (no chemical fertilization with traditional flooding irrigation, T0), traditional chemical fertilization with traditional flooding irrigation (T1, based on local practices), and optimum fertilization with water-saving irrigation (T2, based on both fertilizer recomm",
+      "textSha256": "9b6a5b19c3e216cdd7cad5ea045af14d6e0ef4962a77cd8bbcac36536c8f6e01",
+      "section": "Experiment design",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:a895f3c5a22bd4acc13998d58fb5ff027bdbbca60dea8f5da188289f202af613",
+      "text": "caused by the growth-inhibiting effects of bacteria on fungi [48]. These findings indicate that different water and fertilizer treatments have a minor influence on microbial alpha diversity in acid paddy soils. However, microbial community structures were greatly affected by water and fertilizer treatments (Fig 5A and 5B), which was consistent with previous observations of a strong influence of N fertilization on microbial community composition [49]. The bacterial phyla Actinobacteria, Cyanobacteria, Verrucomicrobia and fungal phylum Mucoromycota were highly favoured, whereas the bacterial phylum Acidobacteria was repressed in the T2 treatment (Fig 6A and 6B). Thus, different irrigation and fertilization treatments altered soil microbial community structure, but not their alpha diversity in the paddy soil.",
+      "textSha256": "a895f3c5a22bd4acc13998d58fb5ff027bdbbca60dea8f5da188289f202af613",
+      "section": "Effects of different water and fertilizer treatments on soil microbial community",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:a8ec9219bd0a7fc8bb496fd7ccb3cd9748146e3baadef85a1eb219bfb547ca91",
+      "text": "atively correlated with the abundances of the bacterial phyla Chloroflexi and the fungal phyla Basidiomycota and Chytridiomycota (Table 5). Meanwhile, the losses of TN and NO3-–N in the runoff were positively related to the abundances of the bacterial phyla Proteobacteria and Bacteroidetes, but negatively to the abundances of the bacterial phyla Planotomycetes and Verrucomicrobia (Table 5). Meanwhile, there was a significant (P < 0.05) and positive relationship between the abundance of Nitrospirae bacteria and TN runoff loss. In contrast, a negative correlation occurred between the abundance of Mucoromycota fungi and TN runoff loss (Table 5). In addition, there existed a positive association of TP and DP losses in the runoff with the abundance of Actinobacteria bacteria (Table 5). Meanwhile, the positive association of TP loss with the abundance of Cyanobacteria was found (Table 5). In addition, all the selected environmental factors interpreted the majority of N loss variations (94.5%), and P loss variations were totally interpreted by the environmental factors by using RDA (Fig 9A and 9B). Moreover, the N loss via surface runoff was mainly due to high N fertilizer input, soil NO3",
+      "textSha256": "a8ec9219bd0a7fc8bb496fd7ccb3cd9748146e3baadef85a1eb219bfb547ca91",
+      "section": "Factors impacting N and P surface runoff losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:abb9dd3a3776d842dffe9413501adbeb9ce383c1e6f3a0994e7cd6ea872e4e51",
+      "text": "ed on sequence dissimilarity. The diversity within each sample was estimated by H′ and D [31].",
+      "textSha256": "abb9dd3a3776d842dffe9413501adbeb9ce383c1e6f3a0994e7cd6ea872e4e51",
+      "section": "Illumina data analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:b8abbe9e1e9157bee8c012859865a05023bcd26657d52ac223acf7294b19d89e",
+      "text": "A total of 17 runoff-producing rainfall events occurred during the experimental period. Among them, three precipitation events with values over 60 mm were extreme events (Fig 2). Furthermore, a significant positive relationship between rainfall and runoff was reported for rice system [35]. Runoff DN loss was mainly in the form of NO3-–N than in NH4+–N in different water and fertilizer treatments (Table 3). The result is consistent with the previous report in which the N loss by surface runoff was mainly in the form of NO3−–N, respectively, from vegetable, upland crop, and rice systems under natural rainfall [35]. These results indicated that NO3−–N was the major form of N in the surface runoff. The reason was that NH4+–N was more easily adsorbed by soil colloidal particles than NO3−–N resulting in the slow migration of NH4+–N in soils [36], and NH4+–N could also be converted into NO3−–N by nitrification; hence, this would contribute to the preferential loss of easily mobile NO3−–N during successive rainfall events [37]. However, the loss ratio of P was only 1.13−1.31% (Table 3). The finding agreed with that obtained by Yi et al. (2018), who found that the loss ratio of P in surface",
+      "textSha256": "b8abbe9e1e9157bee8c012859865a05023bcd26657d52ac223acf7294b19d89e",
+      "section": "Effects of different water and fertilizer treatments on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:bb515a018a71023d1a9442626eada9c55238cb598f5bd657e30f9ab32634d301",
+      "text": "Numerous diversity indices, including species richness and evenness together, are also called heterogeneity indices. In this study, the acid pH-range in different water and fertilizer treatments was 5.97–6.24, but the pH changes did not result in alterations in microbial alpha diversity (except Chao 1) (Table 4). No variations in the soil microbial alpha diversity among the different treatments may be explained by their response to various natural and specific conditions (e.g., climatic factor and floristic composition) on microbes [44,45]. However, Joa et al. (2014) showed that soil pH was significantly (p < 0.05) positively related to bacterial species richness and diversity estimates such as Ace, Chao1 and Shannon index [46]. The inconsistent effects of soil pH on microbial alpha diversity might be a result along soil pH gradient. There was universal inhibition of all microbial variables below pH 4.5, probably because the release of free aluminum limited microbial growth in acidic soils [47]. In addition, the bacterial alpha diversity in the experimental plots was significantly (P < 0.05) higher that of the fungi (Table 4). Inherently much lower fungal diversity might be mainly ",
+      "textSha256": "bb515a018a71023d1a9442626eada9c55238cb598f5bd657e30f9ab32634d301",
+      "section": "Effects of different water and fertilizer treatments on soil microbial community",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:bd80f00719c26534b03acccdab36365a7468d4a410cb2d7b8126f017c24eca8c",
+      "text": "A subsample of fresh soil was stored at—80°C for molecular analysis. Total microbial DNA was extracted from 0.5 g fresh soil by using an E.Z.N.A Soil DNA Kit (Omega Bio-tek, Norcross, Georgia, USA), according to the manufacturer’s protocol [24]. A NanoDrop-2000 Spectrophotometer (Thermo Fisher Scientific, Waltham, MA, USA) was used to determine the purities and concentrations of extracted DNA, and the V3 − V4 region of the bacterial 16S rRNA gene was amplified by PCR (95°C for 3 min, followed by 25 cycles at 95°C for 30 s, 55°C for 30 s, 72°C for 45 s and a final extension at 72°C for 10 min) by using the forward primer 338F (5’-barcode- ACTCCTACGGGAGGCAGCA -3’) and the reverse primer 806R (5’-GGACTACHVGGGTWTCTAAT-3’), where a barcode is an unique eight-base sequence for each sample [25]. Meanwhile, The V4 − V5 region in the 18S ribosomal RNA gene of the fungi was amplified by PCR (95°C for 3 min, followed by 25 cycles at 95°C for 30 s, 55°C for 30 s, and 72°C for 45 s and a final extension at 72°C for 10 min) using primers SSU0817F 5’-barcode- TTAGCATGGAATAATRRAATAGGA)-3’ and 1196R 5’-TCTGGACCTGGTGAGTTTCC-3’, where a barcode is an unique eight-base sequence for each sample [26]. T",
+      "textSha256": "bd80f00719c26534b03acccdab36365a7468d4a410cb2d7b8126f017c24eca8c",
+      "section": "DNA extraction and PCR amplification",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:bf43f4425dad009d9f56fe07a060ff85be89f6ee3a67be1d7a48ba0c01a4c125",
+      "text": "Soil pH (r2 = 0.8973, P = 0.003) and Olsen P content (r2 = 0.6609, P = 0.033) were significantly correlated with bacterial community structure by a db—RDA (Fig 7A). Meanwhile, soil pH (r2 = 0.8123, P = 0.007) and TN content (r2 = 0.67599, P = 0.024) were significantly correlated with fungal community structure (Fig 7B). In addition, the relative abundance of Desulfobacca bacteria was significantly (P < 0.05) positively related to SOC and Olsen P contents, whereas the relative abundance of Nitrospira bacteria was significantly (P < 0.001) negatively related to soil AK content (Fig 8A). The relative abundance of Leucosporidium fungi was significantly negatively related to soil AK content but positively correlated with soil Olsen P content (P < 0.05) (Fig 8B). Taken together, soil properties could alter microbial community composition, which was also the crucial contributing factor for N and P runoff losses under different fertilization and irrigation regimes. N and P losses in runoff were positively correlated with the relative abundances of the bacterial phyla Firmicutes, Bacteroidetes, and Gemmatimonadetes and the fungal phyla Ascomycota, whereas the nutrient runoff losses were neg",
+      "textSha256": "bf43f4425dad009d9f56fe07a060ff85be89f6ee3a67be1d7a48ba0c01a4c125",
+      "section": "Factors impacting N and P surface runoff losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:c98e0efdc5fe0cf2f05990c5031e7c207d25e9d6105170d923078fc322c8df11",
+      "text": "he PCR mixture (20 μL) contained 4 μL 5 × FastPfu Buffer, 2 μL 2.5 mmol L-1 dNTPs, 0.8 μL each primer (5 μmol L-1), 0.4 μL FastPfu Polymerase, and 10 ng template DNA [26].",
+      "textSha256": "c98e0efdc5fe0cf2f05990c5031e7c207d25e9d6105170d923078fc322c8df11",
+      "section": "DNA extraction and PCR amplification",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:d8b7c7d8a11781191d4b74118dd4f2370462f1e9c6bd3d3f073cf018968e0837",
+      "text": "Rice (Oryza sativa L.) is one of the main staple crops and feeds over 65% of the world’s population with 11% of cultivated land [1,2]. Because the population is steadily increasing, rice production must increase by 1% annually [3]. High rice yields depended on higher inputs of nitrogen (N) and phosphorus (P) fertilizers, however, which inevitably increased the risk of potential eutrophication in the surrounding water bodies through surface runoff from paddy soils [3,4]. Eutrophication is the excessive growth of algae in response to N and P additions and consequently leads to a heavy mortality of other aquatic plants and animals resulting from the decomposition of algae [4]. To date, water—quality deterioration as a consequence of eutrophication was observed in many regions such as Europe, America and China [4–6]. In addition, a main N and P loss pathway is the direct loss of manure, fertilizer and/or soil to surface water by runoff [7]. Moreover, surface runoff is determined primarily by high irrigation and precipitation events [8]. Minimizing N and P concentrations in runoff is therefore important to protect receiving waters from eutrophication. A widely used method to achieve thi",
+      "textSha256": "d8b7c7d8a11781191d4b74118dd4f2370462f1e9c6bd3d3f073cf018968e0837",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+      "text": "ere significantly (P < 0.05) higher than those of the fungi in the paddy soil treated with different irrigation and fertilization strategies (Table 4).",
+      "textSha256": "db877d7c9fc950e31a16961cbaa5c22467ebd5b45d2e8bb2b33952bf1fcff248",
+      "section": "Microbial alpha diversity",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:ddfa159d1f458708f5d967c7190f472faa78ef4e59cf5acf938317e317616bc6",
+      "text": "Raw fastq files were demultiplexed, quality-filtered, and analysed by using Quantitative Insights Into Microbial Ecology (QIIME) 1.17 [28]. These sequences were clustered into operational taxonomic units (OTUs) at 97% sequence similarity by the UPARSE pipeline (version 7.0.1090) [29]. Using the UPARSE (version 7.0.1090), we also removed singleton sequences (i.e., sequences appearing only one time in the entire data set). In addition, chimeric sequences were identified and removed by using UCHIME. The taxonomy of 16S and 18S rRNA gene sequences was analyzed by RDP Classifier (http://rdp.cme.msu.edu/) against the Silva rRNA database (version 1.30.2) using a confidence threshold of 70% [30]. As the number of sequence reads in each sample varied, the OTU table was rarified (holding the same sequence number in each sample) prior to microbial community diversity calculations. Rarefaction curves and other OTUs-based analyses such as the abundance-based coverage estimators (ACE) and Chao1, Shannon-Wiener index (H′), and Simpson’s index (D) were conducted by the mothur software package (version 7.0.1090) [25]. Chao1 and ACE were calculated to estimate the richness of microbial community bas",
+      "textSha256": "ddfa159d1f458708f5d967c7190f472faa78ef4e59cf5acf938317e317616bc6",
+      "section": "Illumina data analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:e268c71376865fe0789eb9add48a1be36f8359e2998ba3be85732d46de9fe625",
+      "text": "Soil microbial community composition and diversity were reportedly altered over a wide range of soil factors associated with water and fertilizer managements [14,18]. The present studies have mostly focused on the impacts of either irrigation management or fertilizer application alone on the microbial communities [14,19], but few studies have evaluated microbial community structure in response to the combination of water and fertilizer management, particularly in subtropical paddy soils. However, different irrigation and fertilization regimes tended to shape distinct microbial communities [14,19]. In addition, N and P runoff losses varied temporally, and little information about nutrient runoff losses from paddy fields was available in this region. The subtropical paddy field is one of the major rice production bases of South China. Importantly, the rice growing season in this area extends from May to September each year which corresponds with the main rainy and hydrologically active period of the year. The surrounding water bodies were vulnerable to pollution from N and P in paddy fields. To date, N and P runoff losses and their influencing factors while maintaining or enhancing r",
+      "textSha256": "e268c71376865fe0789eb9add48a1be36f8359e2998ba3be85732d46de9fe625",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:e44bf79b69a155916837dc43b10dfab9544ee846d2186462a60ea11a1d9141e9",
+      "text": "he response of microbial communities to fertilization and irrigation is important to select the optimum water and fertilizer management to minimize nutrient inputs in paddy soils.",
+      "textSha256": "e44bf79b69a155916837dc43b10dfab9544ee846d2186462a60ea11a1d9141e9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:e7bfaa9faddd68bfb9065fdb8a270833e6f241c507b95aa75a2cae2bd2e28bd9",
+      "text": "s is to optimize water and fertilizer management. For example, water-saving irrigation techniques could maintain rice yields despite 50% of the irrigation volume, compared to traditional irrigation [9]. Reduction of chemical fertilizer input is also a potential solution to lower nutrient export fluxes [10]. Therefore, nutrient runoff losses could be reduced by optimizing fertilizer and water management practices during the rice growing seasons.",
+      "textSha256": "e7bfaa9faddd68bfb9065fdb8a270833e6f241c507b95aa75a2cae2bd2e28bd9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:f29804b77107caddbc6246e67ce693613ec48d51c0c8b9b5c86de53964947939",
+      "text": "endation from local agriculture committee and water saving by shallow intermittent irrigation). The water and fertilizer practices used in this experiment are described in Table 1. The chemical compound fertilizer containing 15% N, 7% P, and 12% K was produced by China Petroleum and Chemical Co., Ltd. N, P, and K fertilizers were applied in the form of urea, superphosphate, and potassium chloride and rated according to each treatment as shown in Table 1. The proportion of N, P, and K was estimated at 46.4% of N in urea, 5% of P in calcium superphosphate, and 50% of K in potassium chloride, respectively. The 100% of the total amount of P, 60% of N, and 40% of K fertilizers were applied as basal fertilizers before planting, whereas the 40% N and 60% K fertilizers as topdressing fertilizers after tillering, respectively (Table 1). Annual fertilizer application rates were the same since 2008. Traditional flooding irrigation was needed for the rice season to be maintained at a depth of 1.0 − 6.0 cm, and water-saving irrigation at a depth of -3.0 to 3.0 cm in the paddy field. In order to prevent the exchange of water and nutrients between adjacent plots, each plot was surrounded by a con",
+      "textSha256": "f29804b77107caddbc6246e67ce693613ec48d51c0c8b9b5c86de53964947939",
+      "section": "Experiment design",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:f2d8b50f947f2ed49563bf49a292d4e81e9d4e096f8d658158e83736961ee298",
+      "text": "The rainfall amount was recorded by an automatic meteorological station. After each runoff-producing-rain event, the depth in the runoff water in a tank was recorded to assess runoff volume by modelling volume—depth relationships. In addition, five runoff sub-samples of about 100 mL were collected from each plot and mixed to make a composite sample in 500 mL polyethylene bottles, then delivered on ice to the laboratory for analysis. The rest of the water was discharged to a nearby canal. The empty tanks were cleaned to prepare for the subsequent runoff collection. Prior to analysis the sample was divided into two parts. One part was filtered through a 0.45 - μm membrane to analyze NH4+–N, NO3-–N, and dissolved P (DP). The other part was filtered through a cellulose filter paper (≤11 μm; ash content < 0.01%) to analyze TN and TP. TN was measured by alkaline potassium persulfate ultraviolet spectrometric method, NO3-–N was analyzed by using dual wave length ultraviolet spectrophotometric method, and NH4+–N by the indophenol blue method [20]. TP and DP were determined by the molybdate blue method after the surface water samples were digested with potassium persulfate [21]. Cumulative ",
+      "textSha256": "f2d8b50f947f2ed49563bf49a292d4e81e9d4e096f8d658158e83736961ee298",
+      "section": "Water sampling and analysis",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:f81efb28f5f93b88167d0d095552060c551d16c34d35d3cdfaf3a53a17e1824c",
+      "text": " runoff was lower than 1% [14]. The small amount of P runoff loss was mainly due to the studied soils, typic hapli—stagnic anthrosols, their enrichment of Fe and Al oxides, which was helpful to adsorb additional P resulting in less runoff loss of P from the paddy field [38]. Moreover, DP was the main P loss in the runoff in different water and fertilizer treatments (Table 3).",
+      "textSha256": "f81efb28f5f93b88167d0d095552060c551d16c34d35d3cdfaf3a53a17e1824c",
+      "section": "Effects of different water and fertilizer treatments on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254227:f8688493d899ce8a41a39970eb6d6bea304f2578ffa59f3e495ae75a9551eaf6",
+      "text": "High precipitation also caused large fluxes of DP, TP and NO3-–N in all treatments (Fig 3A–3C), indicating that rainfall was another risk factor for the increasing nutrient runoff losses, which was similar to that reported in other studies [14]. Additionally, DP loss was highly positively correlated with TP loss (Fig 3D). This result is consistent with that of Zhao et al. (2017), who indicated that the TP and AP concentrations in runoff had a strong correlation (R2 = 0.933), mainly because the P in the runoff water was mainly in the form of available P [39]. Consequently, DP runoff can be used to estimate TP runoff. Nevertheless, Liu et al. (2020) suggested that PP (particulate phosphorus) was mainly moved via surface flow, accounting for 69.4–79.7% of TP in a double rice-cropping system in the subtropical hilly region of China [10]. The process depended mainly on the paddy water, which had the strong adsorption of PP due to its high organic matter and clay contents [40]. In this study, the P loss in the early rice season was higher than that in the late rice season (Figs 2 and 3C). In addition, the average loss of P fractions in the surface runoff was lower than that of N fraction",
+      "textSha256": "f8688493d899ce8a41a39970eb6d6bea304f2578ffa59f3e495ae75a9551eaf6",
+      "section": "Effects of different water and fertilizer treatments on nitrogen and phosphorus losses",
+      "source": {
+        "pmcid": "PMC8274659",
+        "doi": "10.1371/journal.pone.0254227",
+        "url": "https://doi.org/10.1371/journal.pone.0254227",
+        "title": "Nitrogen and phosphorus losses by surface runoff and soil microbial communities in a paddy field with different irrigation and fertilization managements",
+        "authors": [
+          "Limin Wang",
+          "Dongfeng Huang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8274659/fullTextXML",
+        "retrievalSha256": "d99748ef0cbace1f3ca23716e131a50b331126bbee957262b4717bf039f485b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

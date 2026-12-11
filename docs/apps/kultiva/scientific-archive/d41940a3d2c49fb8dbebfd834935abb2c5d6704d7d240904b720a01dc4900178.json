@@ -1,0 +1,1088 @@
+{
+  "source": {
+    "pmcid": "PMC11198893",
+    "doi": "10.1371/journal.pone.0305671",
+    "url": "https://doi.org/10.1371/journal.pone.0305671",
+    "title": "Automated monitoring of brush use in dairy cattle",
+    "authors": [
+      "Negar Sadrzadeh",
+      "Borbala Foris",
+      "Joseph Krahn",
+      "Marina A. G. von Keyserlingk",
+      "Daniel M. Weary"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+    "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0305671:079b9e470c67e41bb5f32027e64cf9bd63b5acfc2cc6ad60be2b4a90b13bd3e9",
+      "text": "The strong correlations between total daily brush use duration as estimated by human observers and the machine learning-based methods suggest that automated methods can provide accurate estimates of individual brush use in group housed dairy cattle. However, real-world application and scalability of these systems should be considered. In our study a small group of lactating dairy cows was used, and individual brush use ranged from a few minutes to almost half an hour a day. Housing conditions, brush location, group size, and the age or production status of the animals may impact brushing behavior and the accuracy of our proposed methods. Evaluating performance in diverse environmental conditions and varied cattle populations would provide insights into the robustness of these methods. An additional point to consider when developing systems such as the one described here is understanding how the animal’s behaviors are captured by different detection methods. Additional refinement of the machine learning algorithms would also allow for enhancements in accuracy and reliability in diverse settings.",
+      "textSha256": "079b9e470c67e41bb5f32027e64cf9bd63b5acfc2cc6ad60be2b4a90b13bd3e9",
+      "section": "ML improved accuracy of brush use measurement",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:0937418068b2683f8769f886d441730e77223d137d60caf3c2bfb3f4f286d7b1",
+      "text": "We generated continuous video recordings using a CCTV camera (WV-CP310, Panasonic) placed 4 m above the brush and used 3 d of data as the ground truth for the development and validation of the proposed automated brush use detection methods. We performed continuous video observation to record cow presence in the brush area, regardless of physical contact with the brush. Each individual cow was given a distinctive mark (e.g. ‘A’) using commercially available hair dye (either black dye for while portions of the cow’s coat, or bleach for dark portions of the coat). This distinctive mark allowed observers to record individual cow identity from video.",
+      "textSha256": "0937418068b2683f8769f886d441730e77223d137d60caf3c2bfb3f4f286d7b1",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:1009c9a2a536503f871041ec9f154fa7c15e098c220aa8a3f4f1028e2bab74fc",
+      "text": "For bout detection, Logistic Regression surpassed other supervised learning algorithms for classifying events as boundary versus non-boundary, in terms of achieving precision, recall, and F1-score (0.84, 0.90, and 0.87, respectively).",
+      "textSha256": "1009c9a2a536503f871041ec9f154fa7c15e098c220aa8a3f4f1028e2bab74fc",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:11bd660ae2c565d1a49f7d6a612694f17367e40070c1f59d0edf7c5a31c47072",
+      "text": "Employing ML algorithms to merge individual cow detection with brush rotation events yielded more precise assessments of brush utilization for each cow, outperforming the basic \"proximity\" approach. For bout-based approaches, employing machine learning slightly improved the accuracy of measuring overall brush use when using RFID identification. However, it did not enhance the accuracy of measuring overall brush usage with the fiducial marker identification method. This discrepancy may be attributed to the limited number of bout examples available for ML algorithm training compared to the more abundant event samples. We hypothesize that increasing the dataset with more bout examples could improve the results. Additionally, while we evaluated some commonly used ML algorithms, exploring other algorithms that may be better suited to this specific problem could further improve accuracy.",
+      "textSha256": "11bd660ae2c565d1a49f7d6a612694f17367e40070c1f59d0edf7c5a31c47072",
+      "section": "ML improved accuracy of brush use measurement",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:177b4dd82870459a347ac50daeffe32a23723ca4e9b342b8ba87e8edd2e99c24",
+      "text": "Cows were housed and cared for following the guidelines of the Canadian Council for Animal Care (CCAC 2009) and all procedures were approved by The University of British Columbia Animal Care Committee (# A19-0299). We used 24 lactating Holstein cows with an average (mean ± SD) parity of 2.4 ± 1.4, and days in milk of 256.8 ± 58.5. Cows were uniquely marked with a symbol on using hair dye and housed together in a freestall pen (16 m × 14.6 m) with 24 lying stalls bedded with sand and a post and rail feed barrier providing 0.60 m feed bunk access per cow (Fig 1). Cows were moved to the parlor twice daily at 0700 h and 1700 h for milking. They were provided ad libitum access to water and a total mixed ration formulated for cows in late lactation that was delivered daily at 0800 h and 1800 h.",
+      "textSha256": "177b4dd82870459a347ac50daeffe32a23723ca4e9b342b8ba87e8edd2e99c24",
+      "section": "Animals and housing",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:1a99df163de653665e0a41c8b7f85479d20c36133b28895fad57010c35b65d8a",
+      "text": "ermore, a prediction containing a subset of the true labels (in this context, cows) is regarded as more accurate than one with no correct labels. To assess the similarity between the predicted and true user sets, we used the Average Jaccard Score, a metric derived from the Jaccard Index or Jaccard Similarity Coefficient [41]. Given the true set of users Li and the predicted set of users Pi for each data point di, Average Jaccard Score is calculated as: AverageJaccardScore=1N∑i=0N−1|Pi∩Li||Pi∪Li| Lastly, we computed the total daily brush use duration for individual cows, as determined through the different detection and processing methods, and compared these values with estimates from our ground truth (based upon human observations) using Pearson correlation.",
+      "textSha256": "1a99df163de653665e0a41c8b7f85479d20c36133b28895fad57010c35b65d8a",
+      "section": "Evaluation",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:1da7ef20d1a2b1e07a2a1c02a954187277f50cd7b91af324a0792f803a34ac56",
+      "text": "We calculated the total daily brush use duration for individual cows using the best performing ML algorithm to assign cows to brush rotation times based on all proposed approaches (Fig 3); the resulting values were then compared with our ground truth estimates for total daily brush use. According to human video observation, the total daily brush use ranged between 59 and 1610 s (Fig 4). Table 2 shows the correlation between total daily brush use of individual cows determined by the human observer and the different automated approaches used to estimate individual brush use. Estimates based upon brush rotation bouts combined with fiducial marker detection using the “proximity” method showed the strongest association with ground truth data (r = 0.84, Fig 4) followed by estimates based on brush rotation events combined with fiducial marker detection using ML for user prediction (r = 0.81), achieved by Multi-Layer Perceptron algorithm (Table 1).",
+      "textSha256": "1da7ef20d1a2b1e07a2a1c02a954187277f50cd7b91af324a0792f803a34ac56",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:1fffe2cfd6fba9412167026b390942c77ce4a232d955232da29d300ce7668dc5",
+      "text": "Our computer vision approach allowed for more accurate estimates of brush use compared to the RFID-based system. This method involved attaching fiducial markers to the collars of cows and required only a webcam and a relatively simple processor. Our results indicate the potential of computer vision-based approaches using fiducial markers as a cost-effective and applicable solution for monitoring cow behavior. However, computer vision systems are not without limitations; factors like uneven lighting, tag occlusion, camera cleanliness, and tag cleanliness can impact performance [24, 47]. While some of these challenges can be mitigated using advanced image processing techniques, others remain intrinsic to the system. For instance, the system might fail to record cows where tags are not visible (i.e., when the neck is under the brush) or when dirt, mud, or debris obstruct the fiducial markers or the camera lens—common occurrences in dairy barns.",
+      "textSha256": "1fffe2cfd6fba9412167026b390942c77ce4a232d955232da29d300ce7668dc5",
+      "section": "Detection of cows via computer vision compared to RFID",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:389bc304f5c3593bd05b269313525cf3823380c0ee01452f74392c357a0a96c8",
+      "text": "We had 25,564 samples of events and 278 samples of bouts. For this task we used Scikit-learn’s multi target classification which consists of fitting one classifier per target, a strategy for extending classifiers that do not support multi-target classification [31]. We evaluated 3 commonly used ML algorithms [16, 32, 33]: 1) Multi-Layer Perceptron (MLP) [37] is a kind of neural network that consists of multiple layers through which data is processed, allowing the model to learn complex patterns. It is adept at tasks where the relationship between input data and the output is intricate, making it suitable for complex classification problems. 2) Gradient Boosting [38] creates a series of models in a sequential manner, where each new model attempts to correct the errors of the previous ones. The predictions of these models are then combined to produce a final, more accurate prediction. This technique is powerful for predictive tasks where precision is key. 3) Random Forest (RF) [34] builds multiple decision trees and merges their outcomes to get more accurate and stable predictions. It’s effective because it reduces the chance of stumbling upon a single, inaccurate decision tree, as i",
+      "textSha256": "389bc304f5c3593bd05b269313525cf3823380c0ee01452f74392c357a0a96c8",
+      "section": "User prediction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:3f2c1d02e6a8f004e5bec6b0de5adb64d7f9a4ecdc535db4dc71649c4cfea72a",
+      "text": "Our objective was to develop a system to automatically measure individual brush use by group-housed dairy cattle. Specifically, we evaluated if integrating electronically captured brush rotation data with 1) individual cow low-frequency RFID detection data, or 2) detections using a novel fiducial marker-based computer vision system, can provide an accurate estimates of daily brush use.",
+      "textSha256": "3f2c1d02e6a8f004e5bec6b0de5adb64d7f9a4ecdc535db4dc71649c4cfea72a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:3f8751a1635e4443e389e09f060dee0a692fbb36bf67baade315fc1f47647bba",
+      "text": "Both identification methods are dependent upon the cow’s head being in close proximity to the brush. Events where cattle engage the brush with the back part of their body present an identification challenge, leading to potential misattribution of brush use. We propose the exploration of a more extensive monitoring area and the integration of biometric-based identification to mitigate identification and data attribution discrepancies.",
+      "textSha256": "3f8751a1635e4443e389e09f060dee0a692fbb36bf67baade315fc1f47647bba",
+      "section": "Detection of cows via computer vision compared to RFID",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:468dfd95ad068314dff29219efbf7e7492111f30f851cb2fd5f5d83872bff4dd",
+      "text": "For each instance where the cow ‘used’ the brush, defined as direct contact with the rotating brush, or when any part of its body was obscured by the rotating brush in the video, we also captured the rotation start and end times. This information was then used to calculate the duration of brush use. The same trained human observer scored all of the video recordings, with intra-observer reliability assessed using the Intraclass Correlation Coefficient (ICC). The ICC for single events was 0.69, and for the total daily duration of brush use by individual cows, it was 0.99.",
+      "textSha256": "468dfd95ad068314dff29219efbf7e7492111f30f851cb2fd5f5d83872bff4dd",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:4aa5833fdcf1b0aac7ca40cf304f38b5329dd570cb4aee10e7e7f6e7f44488d5",
+      "text": "For the bout detection, which is a single-label classification task, the evaluation metrics used were Precision, Recall, and F1-score [39]. We compared the model output to the ground truth for each data point and categorized them in one of the four groups as either a: 1) True Positives (TP), representing boundary events correctly classified as such by the model; 2) True Negatives (TN), indicating non-boundary events correctly classified as non-boundary; 3) False Positives (FP), representing non-boundary events incorrectly classified as boundary; and 4) False Negatives (FN), indicating boundary events incorrectly classified as non-boundary. Precision and recall for each model were calculated based on the distribution of the results in these categories. Precision=TPTP+FP Recall=TPTP+FN F1score=2∙(Precision∙RecallPrecision+Recall) For user predictions, each event or bout could be assigned to up to four cows, making this a multilabel classification task. We assessed the performance by determining the average precision and recall for the predictions of each of the four users. This approach was recommended by Tsoumakas and Katakis as effective for evaluating multi-label tasks [40]. Furth",
+      "textSha256": "4aa5833fdcf1b0aac7ca40cf304f38b5329dd570cb4aee10e7e7f6e7f44488d5",
+      "section": "Evaluation",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:55c469415fb9e62d86e948cd9d5e6507a21d24c3f81e6de4cbe6a5b655c213a4",
+      "text": "tion (3D location and 3D orientation) [24, 25]. These markers have been used to track birds [26], bees [27] and cats [28], but to our knowledge this approach has not been applied to cattle.",
+      "textSha256": "55c469415fb9e62d86e948cd9d5e6507a21d24c3f81e6de4cbe6a5b655c213a4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:570020778b27ae01a2c1c79807536f325bfb0954db0562e1ba54147a9f7c0a76",
+      "text": "In the quest for a more accurate and practical solution, data fusion enhanced by Machine Learning (ML) algorithms provides a promising avenue. In this approach, data from multiple sources is combined to yield more reliable outcomes [15, 16]. The integration of rotation data captured from a mechanical brush with the identification (ID) of cows in close proximity may provide a method for detecting the brushing behavior of individual cows [17]. Low frequency RFID is one possible solution for collecting animal ID as it is commonly used on dairy farms [18]. Another potential method for cow identification is via camera-aided monitoring; this approach requires less hardware and may be more practical than RFID [19, 20]. Individual identification of animals using computer vision can be aided by incorporating distinctive markers or fiducials. A fiducial marker is an object placed within the imaging system’s field of view serving as a reference point or measurement aid [21, 22]. These markers can represent data in a visual machine-readable form (e.g., barcodes and QR codes). In the current project, we used ArUco markers [23, 24], suitable for rapid, low-latency detection of 6D position estima",
+      "textSha256": "570020778b27ae01a2c1c79807536f325bfb0954db0562e1ba54147a9f7c0a76",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:5996a5798ad686a40572a57ae23530879976bdfe25ab22b83365d866445c4c65",
+      "text": "For vision-based identification, we used ArUco library, a popular library for generating square fiducial markers characterized by a broad black border surrounding an inner binary matrix [23, 24]. This matrix uniquely determines the marker’s identifier. We generated unique tags for each cow using ArUco’s predefined dictionary (size = 50). These tags (6.5 cm ×6.5 cm) were printed on vinyl waterproof paper and attached to the cow’s collar (Fig 2).",
+      "textSha256": "5996a5798ad686a40572a57ae23530879976bdfe25ab22b83365d866445c4c65",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:61f2a6d69725dd9e555d81d5f4ea92d62e938bf127f12862ab76934e9a706f97",
+      "text": "We tested and compared three commonly used supervised ML models [16, 32, 33]: 1) Random Forest (RF) [34] operates through a collection of decision trees, each providing its input on the data. By aggregating the decisions of multiple trees, it achieves a more accurate and stable prediction. It excels in scenarios with diverse variables and can handle complex classification and regression tasks. 2) Logistic Regression [35] applies a mathematical model to estimate the probability of a binary outcome, calculating the likelihood of an event (such as rain or no rain), based on several contributing factors. This model is particularly suited for either/or decisions in data. 3) Support vector machines (SVM) [36] find the optimal boundary between different data points. This method identifies the best dividing line—or hyperplane—that separates the data into classes. SVM is efficient for both linear and nonlinear datasets, making it versatile for classification problems.",
+      "textSha256": "61f2a6d69725dd9e555d81d5f4ea92d62e938bf127f12862ab76934e9a706f97",
+      "section": "Bout detection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:6c85ee88516fafc3e073b0f82a6a389be764dc73a604bde9b1bbd43f227eb4c2",
+      "text": "A system integrating brush rotation data with either RFID or computer vision-based cow identification, and processed utilizing machine learning algorithms, can effectively detect individual brush use in group-housed dairy cattle. The ability to automate collection of individual brush use data may prove useful for future work focused on understanding how automated brushes should be used on farms (including how many are required and where they should be best placed) and in developing tools for monitoring cow health and welfare on dairy farms. Our results provide the first evidence that a fiducial marker-based computer vision system can be used to monitor cow presence in dairy barns; we suggest that other researchers consider this approach in developing methods for farm animal monitoring.",
+      "textSha256": "6c85ee88516fafc3e073b0f82a6a389be764dc73a604bde9b1bbd43f227eb4c2",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:72ab525df74ce6e07165ff9ae66ac4765edb2ed0f4d99de071af17c9760d2045",
+      "text": "We added to this commercial brush a processing unit that recorded activity associated with either of the two sensors. In this way, a new row of data was initiated every time the brush arm changed direction, which we referred to as a rotation “event”, recording the start time of the rotation, as well as the duration and the direction of event. These data were stored on a microSD card.",
+      "textSha256": "72ab525df74ce6e07165ff9ae66ac4765edb2ed0f4d99de071af17c9760d2045",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:75889b627a7ee5be98d242fb2bf8f7f9dcac7a2d44f27d64fae133c249bb2e11",
+      "text": "We installed a mechanical brush (LELY LUNA, Maassluis, The Netherlands) in the feeding alley opposite to the feed bunk and adjacent to the water trough. The brush was attached to a vertical arm able to swing to 90° clockwise and counterclockwise from its resting position around a single horizontal axis. As part of the design of this commercial unit, brush rotation started when the brush arm was tilted from resting position in any of two directions (as detected by two integrated light sensors), such as would occur when contacted by a cow.",
+      "textSha256": "75889b627a7ee5be98d242fb2bf8f7f9dcac7a2d44f27d64fae133c249bb2e11",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:7d7d162ab1535fad9990e024f53f831a1450820213112bfa0b8f42f0eb0466bd",
+      "text": "We used brush rotation to recognize ‘bouts’, defined as sequences of rotation events that corresponded to continuous usage by the same cows. To achieve this, we annotated the events as boundary or non-boundary based on human observations, where boundary events mark transitions between different users or events after more than ten seconds of brush inactivity and thus signified the start of a new bout. We used ML classification algorithms to identify boundary events by inputting sequences of events occurring before and after each event. Based on the predicted boundary events, we created bouts by grouping events occurring between two boundary events.",
+      "textSha256": "7d7d162ab1535fad9990e024f53f831a1450820213112bfa0b8f42f0eb0466bd",
+      "section": "Bout detection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:828d7e465385636693b9c44823a7759d1c83503c19aedcf0d3472cd8f35557d7",
+      "text": "Previous research has used radio frequency identification (RFID) tags tuned to the ultra-high frequency spectrum [13, 14] to identify when individual cows are within a certain distance from the brush, but these systems showed a high rate of false positives [14]. Many commercially available mechanical brushes rotate when the cow makes physical contact with it, and researchers have used this feature to improve the detection system. For instance, [13] recorded power usage of the brush to determine if the brush was on or off to reduce false positives, but despite this refinement, daily brush use detected by the device was only moderately correlated with human observations. Mandel et al. [5] developed an infrared-light based system where cow detection required rotation and motion by the brush; the resulting data were reliable, but the system required custom fitted sensors limiting its application on commercial farms.",
+      "textSha256": "828d7e465385636693b9c44823a7759d1c83503c19aedcf0d3472cd8f35557d7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:a66fb95dedbf6896465ed0ea0447321b6361a68c3c51eb45065f8c724d50f946",
+      "text": "For each rotation event or bout, we identified the user employing two strategies (user prediction): a proximity-based approach and a predictive ML model. Both user prediction strategies were applied to both the RFID and computer vision data. Human observations served as the ground truth for our analysis. We used python 3.6 [29] and Scikit-learn library [31] for developing ML models and employed cross-validated grid search to find the best hyperparameters for all models. Two days of data were used for training and one day for testing.",
+      "textSha256": "a66fb95dedbf6896465ed0ea0447321b6361a68c3c51eb45065f8c724d50f946",
+      "section": "Data processing",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:ae3bce9b72e6f8a89d4895c69ff0b12d1a1a2480919815af74078402912fb322",
+      "text": "Although both approaches were able to detect individual cows in proximity to the brush, the computer vision-based system did so with higher accuracy in measurement of the total daily brush use. In some ways the RFID system benefited from a simplified initial setup, as cows were already equipped with RFID ear tags for identification, but fitting the brush with antennae required some investment in time and equipment. The poorer performance of the RFID-based system was associated with an overall lower number of cow detections compared to the computer vision approach. Detection issues can be caused by multiple factors common such as 1) metal and water interference, 2) orientation of tags and antennae, and 3) presence of more than one animal. Low frequency RFID systems are susceptible to interference caused by the presence of metal, which is commonly found in dairy farm environments [42]. This interference can result in reduced signal strength and detection accuracy. Due to the limited reading distance for low-frequency RFID (0–0.80 m), the RFID system relies on the orientation and number of antennas; others have also reported challenges with the accuracy and limited reading range of th",
+      "textSha256": "ae3bce9b72e6f8a89d4895c69ff0b12d1a1a2480919815af74078402912fb322",
+      "section": "Detection of cows via computer vision compared to RFID",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:bc2b18c93aeadb8fa019595f83237cb15ddf1db9eb21011ad8b5ad3830ecf1be",
+      "text": "Given the brush’s physical dimensions and its surrounding area, it was highly improbable that more than four cows simultaneously used it or in rapid succession. Hence, we considered the four cows detected closest in time as potential users for each brush event/bout; leading to four input values for ML models and four binary outputs. We collected time-stamped observations of the four individuals detected in the brush area most temporally proximate to each rotation event or bout. We calculated the shortest time between the midpoint of the event/bout and each individual’s detection. The time intervals were coded as negative if they occurred before, zero if detection occurred during, and positive if after the event/bout. These four time-interval values formed the input features for the ML models and the binary outputs were generated based on human observation.",
+      "textSha256": "bc2b18c93aeadb8fa019595f83237cb15ddf1db9eb21011ad8b5ad3830ecf1be",
+      "section": "User prediction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:be975e955712fec4202981d6ad22a1cf3669a4b1039292118babb28daed2c3bd",
+      "text": "We assessed individual brush use by integrating brush rotation data with cow identification data. Our analysis involved two types of brush rotation data: the ‘events’ initially produced by the brush, and ‘bouts’ of continuous brush use identified through machine learning (ML) techniques (referred to as bout detection).",
+      "textSha256": "be975e955712fec4202981d6ad22a1cf3669a4b1039292118babb28daed2c3bd",
+      "section": "Data processing",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:ca045b6f499305264c43092403e7fb785726966a4cc6d7ad77db349ab30b58c1",
+      "text": "A webcam (ASUS Webcam C3, Taipei, Taiwan) was placed 1.2 m above the center of the brush capturing top-view footage with 78-degree field of view, a resolution of 1080 p and a frame read rate of 30 fps. A Raspberry Pie 4.0 (Raspberry Pie Foundation, Cambridge, UK), connected to the webcam and programmed with Python [29] using the OpenCV library [30], was used to detect through real-time video processing the unique fiducial markers attached to each cow when they were in the brush area (Fig 2). Data, including the time stamp, relative position of the fiducial marker in the picture, and individual cow ID, were stored on the microSD card.",
+      "textSha256": "ca045b6f499305264c43092403e7fb785726966a4cc6d7ad77db349ab30b58c1",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:d89231531806bea58986e14b22bd8be5c820e94e742f62726672625662fb01bd",
+      "text": "To record the ear tags of cows in proximity to the brush, we used an RFID reader (ASR650, Agrident, Barsinghausen, Germany) with two 1.0 m × 0.6 m antennas (APA160, Agrident, Barsinghausen, Germany), installed 0.8 m above the brush (as measured from the middle of the antenna and brush) at angle of approximately 30° (Fig 1). Ear tags could be detected by the antennas at a distance of up to 0.8 m, but the actual read range varied based on factors including the orientation of the tag. The antennae were connected to the processing unit of the mechanical brush and data were recorded on a microSD card.",
+      "textSha256": "d89231531806bea58986e14b22bd8be5c820e94e742f62726672625662fb01bd",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:deca0ec67efe4f0b570299c09a122a8eab28a1355c02e1f18781b56f9d9e091b",
+      "text": "We employed two strategies to associate cows with specific brush rotation events or bouts, separately for the RFID and computer vision system. We annotated rotation data with the brush user’s identity, as determined by a human observer as the ground truth dataset serving as a references for developing automated brush user identification algorithms. First, we implemented a ‘proximity’ approach, assigning cows as brush users based on the temporal proximity of their detection to each brush rotation event/bout; the cow which was detected the closest to the event/bout was considered the user (Fig 3A–3C).",
+      "textSha256": "deca0ec67efe4f0b570299c09a122a8eab28a1355c02e1f18781b56f9d9e091b",
+      "section": "User prediction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:eaabb98b9a2941d6f7cf3d657345f7c488ed88f04689f749e02f42e43324870d",
+      "text": "Our study developed and evaluated two methods for detecting individual brush use by freestall group-housed dairy cattle provided access to a rotating mechanical brush. We assessed the feasibility of integrating brush rotation data with cow identification data acquired using RFID or a novel fiducial marker-based computer vision system. In both cases we applied ML algorithms to estimate individual brush use.",
+      "textSha256": "eaabb98b9a2941d6f7cf3d657345f7c488ed88f04689f749e02f42e43324870d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:ed00002db720e291c1f91982963edec65fa183479811d99e2baf30c422fe813a",
+      "text": "Providing access to a brush promotes natural grooming behavior in cattle [1], particularly in indoor housing systems where animals have no access to trees or other natural structures to scratch [2]. Indoor housed cows are motivated to use a mechanical brush [3], and multiple factors can influence how much a brush is used by cows, including competition for access [4], cow health [5], affective state [6], and social dominance [7]. Grooming can be considered a non-essential behavior [8], so changes in brush use may provide a more sensitive indicator of health and welfare problems than measures of more essential activities like feeding and drinking [8–10].",
+      "textSha256": "ed00002db720e291c1f91982963edec65fa183479811d99e2baf30c422fe813a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:f03b9a285af984a1044eab406a1d34470f7cc5012256e81ea0ca2ec5dc545088",
+      "text": "While integrating the identification data with the rotation data, we distinguished between two levels of detail: singular rotation events and extended rotation sequences termed bouts. By utilizing machine learning (ML) to identify the onset of rotation sequences, and attributing these bouts to specific cows, we were able to enhance the precision of our brush usage estimates compared to the original events generated by the brush.",
+      "textSha256": "f03b9a285af984a1044eab406a1d34470f7cc5012256e81ea0ca2ec5dc545088",
+      "section": "ML improved accuracy of brush use measurement",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:f19b321a30acafe140684267dbcb79bbe5c3efec9282eb9b631aa51e61117e6e",
+      "text": "Understanding within- and between-individual differences in brush use could facilitate the use of brushing behavior as a welfare indicator and inform brush placement decisions on dairy farms. To date there is no practical and accurate method that captures individual brush use by cattle. Brush use has been studied for research purposes using video and direct observation [11, 12], but these methods are labor intensive, limiting data collection and practicality.",
+      "textSha256": "f19b321a30acafe140684267dbcb79bbe5c3efec9282eb9b631aa51e61117e6e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:f31d8d119b6cd43595891cbba97257da833cc251c655fa34603cda0096e99a4a",
+      "text": "t considers the verdict of the entire ’forest’ before making a final judgment.",
+      "textSha256": "f31d8d119b6cd43595891cbba97257da833cc251c655fa34603cda0096e99a4a",
+      "section": "User prediction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:f4b253997c20130b3ff8e5be09c1397c1b0fd8fd07ee4619814565b1e5ecf6f2",
+      "text": "We also developed ML models (Fig 3B–3D) to identify the correct users for each brush rotation event/bout from a set of prospective users, based on their proximity in terms of detection time. We approached this as a multilabel supervised learning task, where the model input comprised the relative detection times of each prospective user to the event or bout. The output from the model was a set of binary values indicating whether each of these cows was actually using the brush at the time of the event/bout, thereby allowing for multiple identifications per event.",
+      "textSha256": "f4b253997c20130b3ff8e5be09c1397c1b0fd8fd07ee4619814565b1e5ecf6f2",
+      "section": "User prediction",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:fb534597b64f0f2b1f42fbc23dc6e0561ee205e76c37af62671ad1b2433d770e",
+      "text": "For each event, we determined brush inactivity duration before it occurred, labeling this as a ‘gap’. Each event was represented using three features: 1) gap, 2) event duration, and 3) brush displacement direction. The target output was binary, indicating whether this was a boundary event or not. Our dataset was unbalanced, with 25,564 non-boundary events and 1,035 boundary events. For training, we used only events with a gap exceeding one second, resulting in a dataset of 1,067 boundary events and 1,757 non-boundary events.",
+      "textSha256": "fb534597b64f0f2b1f42fbc23dc6e0561ee205e76c37af62671ad1b2433d770e",
+      "section": "Bout detection",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:fba9806afc6d82acbecbcf2ca09f526f6174fd98318e191d6d55615b4bc33a20",
+      "text": "is system [42–44]. Despite our best attempt to tune the system, the orientation of the RFID tags and antennas may not have been optimal, potentially explaining the lower performance compared to the computer vision-based system. Jebali & Kouki [45] showed that the orientation of the ear tag can affect the reading. In their study, ear tags were not detected when in 90-degree orientation. In addition, RFID systems are limited in detecting multiple animals, as the signals from different RFID tags may overlap [17, 46].",
+      "textSha256": "fba9806afc6d82acbecbcf2ca09f526f6174fd98318e191d6d55615b4bc33a20",
+      "section": "Detection of cows via computer vision compared to RFID",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0305671:ff31e587bce895ebc80a6de45865ec52e703b4fa493d7aaffc0ef0e37c1b05fb",
+      "text": "For user prediction, we evaluated three machine learning algorithms to identify which of the four cows detected in close temporal proximity was the actual user. MLP showed highest Average Jaccard Score when identifying incorrect users of single rotation events, for both RFID and fiducial marker data. For discerning if closely detected animals were actual users, Random Forest outperformed MLP and Gradient Boosting (Table 1).",
+      "textSha256": "ff31e587bce895ebc80a6de45865ec52e703b4fa493d7aaffc0ef0e37c1b05fb",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC11198893",
+        "doi": "10.1371/journal.pone.0305671",
+        "url": "https://doi.org/10.1371/journal.pone.0305671",
+        "title": "Automated monitoring of brush use in dairy cattle",
+        "authors": [
+          "Negar Sadrzadeh",
+          "Borbala Foris",
+          "Joseph Krahn",
+          "Marina A. G. von Keyserlingk",
+          "Daniel M. Weary"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11198893/fullTextXML",
+        "retrievalSha256": "1deef9f8f3bb90034998194cbee0eff20b656b8123e5b8dc947d3c1b98ab98b0"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

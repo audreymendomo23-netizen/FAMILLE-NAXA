@@ -1,0 +1,1306 @@
+{
+  "source": {
+    "pmcid": "PMC13805617",
+    "doi": "10.3390/metabo16110815",
+    "url": "https://doi.org/10.3390/metabo16110815",
+    "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+    "authors": [
+      "Chuyang Zhu",
+      "Long Yuan",
+      "Cuipeng Zhu",
+      "Yunhan Wang",
+      "Xiaoyue Yuan",
+      "Yujuan Cai",
+      "Shifeng Pan",
+      "Tlou Grace Manyelo",
+      "Thobela Louis Tyasi",
+      "In Ho Kim",
+      "Abdelkareem A. Ahmed",
+      "Hao-Yu Liu",
+      "Demin Cai"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+    "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/metabo16110815:012d2b187e81a8f4c20bbe8a57d8a24d8ef3bf1e117130b3dfc2fbaf6763a845",
+      "text": "However, as a natural product, whether lycopene exerts a protective effect on the mouse liver through the apoptosis pathway has not yet been systematically studied. Transcriptomic sequencing has demonstrated that combined intervention with low- and high-dose gradients of lycopene can alleviate T-2 toxin-induced apoptosis pathways in the mouse liver and reveal the potential role of the nuclear receptor RORC. This provides theoretical support for the development of novel natural feed additives and the use of dietary lycopene to prevent and control mycotoxin-induced liver damage.",
+      "textSha256": "012d2b187e81a8f4c20bbe8a57d8a24d8ef3bf1e117130b3dfc2fbaf6763a845",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:0a3fe5145994d7bd756ad958a1432b54d1768ded11d58a614036931fdb88fe0a",
+      "text": "The level of apoptosis in mouse liver tissue was assessed using the terminal deoxynucleotidyl transferase-mediated dUTP nick-end labeling (TUNEL) fluorescent staining method. The experimental procedures were strictly performed in accordance with the instructions provided with the kit (One-Step TUNEL Apoptosis Detection Kit, CF488 Green Fluorescence, Savier Biotech, Catalog No. G1504, Suzhou, China). Two mice were randomly assigned to each experimental group for TUNEL analysis. Three non-overlapping fields of view were randomly selected for image acquisition. During image acquisition, the group assignments were kept blinded.",
+      "textSha256": "0a3fe5145994d7bd756ad958a1432b54d1768ded11d58a614036931fdb88fe0a",
+      "section": "2.3. TUNEL (Terminal Deoxynucleotidyl Transferase-Mediated dUTP Nick-End Labeling) Staining",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:0f4fffbed0fb03aff514367f33b534c3e1c7fce32cc51ee3d4f7c524c3ef8062",
+      "text": "poptotic pathways. In summary, our findings provide pre-clinical animal evidence suggesting the potential hepatoprotective activity of lycopene. This study identifies RORC as a candidate transcriptional regulator involved in T-2-toxin-provoked hepatic injury. Further functional validation is still required before considering lycopene for application as a natural feed additive against mycotoxin-elicited liver damage in animal production.",
+      "textSha256": "0f4fffbed0fb03aff514367f33b534c3e1c7fce32cc51ee3d4f7c524c3ef8062",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:1653bb019b09a50570363dcdf58bc8855f1b14a6fec317ded4c5870ce88480be",
+      "text": "Mycotoxin contamination poses a major threat to the global feed industry and food safety [1,2]. Under inappropriate temperature-humidity storage conditions, staple grains, including corn, wheat, barley, and oats, as well as various oil-rich seeds, are particularly vulnerable to fungal colonization and subsequent mycotoxin accumulation [3]. Aflatoxins, mainly produced by fungi of the genus Aspergillus, represent another class of highly toxic and carcinogenic fungal secondary metabolites that frequently contaminate food and feed worldwide [4]. It severely impairs livestock and poultry production performance and endangers feed safety [5]. Humans can also suffer indirect exposure by consuming animal-derived products from animals fed contaminated feed [6]. Fusarium is a ubiquitous fungal genus belonging to phylum Ascomycota, class Sordar-iomycetes, order Hypocreales [7]. Morphologically, this genus is characterized by typical sickle-shaped fusiform macroconidia and small oval microconidia, which serve as core morphological identification markers for this fungal group [8]. T-2 toxin is one of the most toxic trichothecene mycotoxins produced by species of the genus Fusarium. It is regarde",
+      "textSha256": "1653bb019b09a50570363dcdf58bc8855f1b14a6fec317ded4c5870ce88480be",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "poultry": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:1c55149c3e36a5fd7eeb7f986f4057dd65c4a6befd017e06b74861a29a2b5b04",
+      "text": "Total RNA was extracted from livers using Trizol (Invitrogen, Waltham, MA, USA, 15596018CN). RNA quality was assessed with an Agilent Bioanalyzer 2100 system (Agilent Technologies, Santa Clara, CA, USA). High-throughput sequencing was performed on the BGI T7 platform by Wuhan Yingzi Gene Technology Co., Ltd. Raw data were processed using Xshell 7 and Xftp 7, and gene expression was quantified as fragments per kilobase of transcript per million mapped reads (FPKM). For RNA-seq, two biological replicates were set for each group to improve the reliability of transcriptomic results. Quality-control metrics, including Q20, Q30, total data size, and GC content, were evaluated. On average, 41 million clean paired-end reads were obtained per sample, with an average data size of 6.2 Gb. All samples were mapped to the mouse mm10 reference genome (GRCm38.p6, Ensembl release 102). The overall mapping rate ranged from 93.1% to 95.4%, and uniquely mapped reads accounted for 88.2–91.0% of all clean reads, demonstrating sufficient sequencing depth and reliable alignment quality for subsequent transcriptomic analysis. Genome alignment and gene quantification were performed using STAR v2.7.10a and R",
+      "textSha256": "1c55149c3e36a5fd7eeb7f986f4057dd65c4a6befd017e06b74861a29a2b5b04",
+      "section": "2.2. RNA Extraction and Sequencing, and Quantitative RT-PCR",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:2109d92fdc8abb9ac722becf31ef04b84d738ee7db4c88824801e13034793e34",
+      "text": "T-2 toxin is the most toxic monosporenolide secondary metabolite produced by fungi of the genus Fusarium [27]. It is highly prone to contaminating grains during both field cultivation and storage, making it one of the most dangerous natural feed contaminants worldwide [28]. After being ingested through the gastrointestinal tract, T-2 toxin is rapidly absorbed and transported to the liver; as the liver is the central organ responsible for systemic toxin metabolism, it becomes the primary target tissue for T-2 toxin-induced toxic damage [29,30]. The results of KEGG and GO enrichment analyses of the transcriptome in this study showed that differentially up-regulated genes in the T-2 toxin-treated group were heavily enriched in the apoptosis pathway; GSEA enrichment analysis further confirmed that apoptosis-related gene sets were significantly activated following T2 treatment; and TUNEL fluorescence staining of the liver visually demonstrated an increase in the number of apoptosis-positive hepatocytes in the T2 group. This demonstrates that T-2 toxin primarily induces liver damage by triggering apoptotic responses in hepatocytes. Excessive hepatocyte apoptosis disrupts the structural i",
+      "textSha256": "2109d92fdc8abb9ac722becf31ef04b84d738ee7db4c88824801e13034793e34",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:28bc6f144cf19808257c3c078accd0ed2f4456cc013e62d9fbb31261b6f84245",
+      "text": "Frozen mouse liver tissues were lysed in RIPA buffer (Beyotime, Shanghai, China) containing protease inhibitors. After centrifugation at 12,000× g for 15 min at 4 °C, the supernatant was collected, and total protein concentration was quantified using the enhanced BCA protein assay kit (Beyotime, Shanghai, China). Equal amounts of protein samples were separated by SDS-PAGE electrophoresis and electrotransferred onto PVDF membranes (Millipore, Burlington, MA, USA). The membranes were blocked with 5% skim milk at room temperature for 2 h and then incubated with primary antibodies at 4 °C overnight. After washing three times with cold PBS, membranes were incubated with corresponding secondary antibodies at room temperature for 2 h. Finally, protein bands were visualized using ECL detection reagents and the FluorChem FC3 system (ProteinSimple, San Jose, CA, USA).",
+      "textSha256": "28bc6f144cf19808257c3c078accd0ed2f4456cc013e62d9fbb31261b6f84245",
+      "section": "2.5. Western Blot",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:2b12738ada9ba61941d242189762df779ecfdcdcc1d7c10205454d18e3992fcf",
+      "text": "y process that maintains tissue homeostasis; however, sustained exposure to T-2 toxin transforms physiological apoptosis into a destructive pathological injury response [14,15].",
+      "textSha256": "2b12738ada9ba61941d242189762df779ecfdcdcc1d7c10205454d18e3992fcf",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:3534ff9847f4be2d9b9d21e1bd8e72fc9ea2cb939e64973d0cebf9c13105c12b",
+      "text": "n promoter regions of apoptosis-relevant genes (Figure 4E–G,J). ChIP-qPCR assays demonstrated that RORC enrichment at the promoter loci of TNFSF10, PMAIP1, IL18, and RNASEL was enhanced under T-2 toxin treatment, and such augmented binding was partially reduced upon lycopene combinatorial intervention (Figure 4H,I,K,L). These observations show that T-2 toxin-induced elevation of RORC and its promoter-binding capacity can be counteracted by lycopene treatment. These data suggest RORC as a potential candidate factor through which lycopene might alleviate T2-induced hepatocyte apoptosis; causal verification requires further RORC-targeted functional experiments.",
+      "textSha256": "3534ff9847f4be2d9b9d21e1bd8e72fc9ea2cb939e64973d0cebf9c13105c12b",
+      "section": "3.3. Potential Regulatory Role of the Nuclear Receptor RORC",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:3ccdf69c61cdbf6badfbc358b37517de3ea7deddf167a81eb391b6afae21332b",
+      "text": "The liver of mouse in the C group and the treated group was ground in liquid nitrogen, cross-linked in 1% final-concentration formaldehyde (ThermoFisher, USA, 28908, Waltham, MA, USA) for 6 min, and then quenched with glycine (Solarbio, Beijing, China, CAS: 56-40-6) for 6 min. After washing three times with PBS (Sangon, Shanghai, China, E607008), the precipitate was collected by centrifugation and resuspended in lysis buffer:50 mmol/L HEPES-KOH (Solarbio, Beijing, China, H1104), 140 mmol/L NaCl (Solarbio, Beijing, China, S8215), 10% glycerol (Sangon, Shanghai, China, A100854), 1 mmol/L EDTA (Solarbio, Beijing, China, 6381-92-6), 0.25% Triton-X100 (Diamond, Beijing, China, 9002-93-1), and 0.5% NP-40 (Merck KGaA, Darmstadt, Germany, 9016-45-9). Then, the precipitate was resuspended in washing buffer: 10 mmol/L Tris (Beyotime, Shanghai, China, ST760), 1 mmol/L EDTA, 0.5 mmol/L EGTA, and 200 mmol/L NaCl; the supernatant was discarded, and the precipitate was resuspended in shearing buffer: 0.1% SDS (Solarbio, Beijing, China, S1013), 1 mmol/L EDTA, and 10 mmol/L Tris-HCl (Beyotime, Shanghai, China, ST768). Ultrasonication was carried out using the Covaris M220 (Covaris, Woburn, MA, USA)",
+      "textSha256": "3ccdf69c61cdbf6badfbc358b37517de3ea7deddf167a81eb391b6afae21332b",
+      "section": "2.4. ChIP-qPCR (Chromatin Immunoprecipitation-Quantitative Polymerase Chain Reaction)",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:54ee7c05cacb5e775bb64acff6c60350e3868ed2975e53471503445a0902d302",
+      "text": "The primary antibodies applied in this study included anti-RORγ (Invitrogen, Waltham, MA, USA, 14-6988-82) and anti-β-actin (Proteintech; Wuhan, China, 66009-1-Ig), where β-actin served as the internal reference protein. Each experimental group contained three replicates. Band gray-scale quantification was performed using Image-J 1.54p software; the relative protein expression level of RORγ was calculated by normalizing its gray-scale value against that of β-actin.",
+      "textSha256": "54ee7c05cacb5e775bb64acff6c60350e3868ed2975e53471503445a0902d302",
+      "section": "2.5. Western Blot",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:5e4019487cec771d77b0549f45c056316d84537878954b7549ebeeb9705f792b",
+      "text": "To identify the core transcriptional-signaling pathways co-regulated by lycopene and T-2toxin, this study performed whole-transcriptome sequencing analysis on liver tissues from mice in the C group and the treatment group. The screening criteria were set to significantly differentially expressed genes with |log2FC| > 0.5, and based on the screening results, visualizations of KEGG pathway and GO functional enrichment analyses were performed. Comparison of the enrichment results between the C group and the T2 group revealed that the differentially expressed genes significantly upregulated in the T2 group were predominantly enriched in the apoptosis signaling pathway (Figure 1A,D). This result directly confirms that the toxic damage caused by T-2 toxin to liver tissue is primarily mediated through the activation of the apoptosis pathway. Lycopene is a natural carotenoid derivative with potent biological activities, including free radical scavenging, antioxidant stress protection, and inhibition of programmed cell death [24]. The results showed that the Ly-L + T2 and Ly-H + T2 groups, compared to the T2 group, also showed a significant enrichment of differentially downregulated genes c",
+      "textSha256": "5e4019487cec771d77b0549f45c056316d84537878954b7549ebeeb9705f792b",
+      "section": "3.1. KEGG and GO Analysis of Livers Treated with Lycopene and T2",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:63b5577df430ca036aed3f8b3ba5b5cccc5b90bb196917dc38387f133a161959",
+      "text": "Given that the hepatic detoxification enzyme system and nuclear receptor signaling networks in mice are highly evolutionarily conserved compared to those in target animals such as pigs and poultry, mouse models have been widely used for screening the toxicological mechanisms of mycotoxins and evaluating the efficacy of candidate antagonists [41].",
+      "textSha256": "63b5577df430ca036aed3f8b3ba5b5cccc5b90bb196917dc38387f133a161959",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:6acf66451f96f6a5b4e6b9ade0757a5ce972eb8eee34d4ebfd19efc407857dbe",
+      "text": " according to the manufacturer’s instructions (Sonication program: Peak power 75; Duty Factor 10.0; Cycles/Brust 200; Avg. Power 7.5; 3 min per gradient, total sonication for 6 min). For each immunoprecipitation reaction, chromatin was initially prepared from approximately 120 mg of mouse liver tissue. For each ChIP assay, 100 μL of sonicated chromatin suspension were used, and the total amount of chromatin DNA per IP reaction was 20 μg, as determined by the Qubit dsDNA HS Assay Kit. For the transcription factor ChIP experiment, 10 μL of RORγ (Invitrogen, Waltham, MA, USA, 14-6988-82) primary antibody at a concentration of 1 mg/mL were added to each reaction system. Crude chromatin fragments were precipitated using antibodies and protein G microbeads. After washing and adding proteinase K (Beyotime, Shanghai, China, ST535) and RnaseA (Cowin Biotech, Beijing, China, CW0601S), the purified ChIP DNA was collected for further ChIP-qPCR detection. In this study, ChIP-qPCR was calculated as a Fold enrichment analysis. The primer information is shown as follows: TNFSF10 (forward ACCATTAGTGCCACCAGGTG, reverse TTACCATGTGAAGCCCCACC), PMAIP1 (forward AACTGTGATCTTTCCCCGGG, reverse ACCTTAATGCTG",
+      "textSha256": "6acf66451f96f6a5b4e6b9ade0757a5ce972eb8eee34d4ebfd19efc407857dbe",
+      "section": "2.4. ChIP-qPCR (Chromatin Immunoprecipitation-Quantitative Polymerase Chain Reaction)",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:6e149134fc4eb308a8f3289653737b02f638174da0e2527d51635d17bc6d9ca2",
+      "text": " T2) had 1.6 mg/kg of T-2 toxin and 100 mg/kg of lycopene via oral gavage daily; the high-dose combination group (Ly-H + T2) had 1.6 mg/kg of T-2 toxin and 400 mg/kg of lycopene via oral gavage daily. Corn oil was used as the suspension solvent for gavage in all groups. This experiment with the formal treatment period commencing after the acclimatization period and lasting for 5 weeks. Daily gavage schedules were strictly adhered to: for the monotherapy groups, administration was completed between 09:00 and 10:00 a.m.; for the combination groups, lycopene was administered between 09:00 and 10:00 a.m., and T-2 toxin was administered between 04:00 and 05:00 p.m. During this period, all treatments were administered via oral gavage. Lycopene dry powder (10% purity: Lycopene powder—mass fraction in a corn oil mixture; the lycopene purity of the dry powder itself is ≥98%.) was purchased from Shanghai Aladdin Biotechnology Co., Ltd.502-65-8 (shanghai, China); the T-2 toxin standard was purchased from Qingdao Puribang Bioengineering Co., Ltd., MSS1026 (Qingdao, China); and corn oil was a commercially available food-grade product (purchased from a local supermarket in Yangzhou). Environment",
+      "textSha256": "6e149134fc4eb308a8f3289653737b02f638174da0e2527d51635d17bc6d9ca2",
+      "section": "2.1. Animals and Treatments",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:7289352e8fc75bd18ee5511a43667db0707fb760b0faaf927a9e4bf2bb82e1a7",
+      "text": "Lycopene is a fat-soluble, unsaturated carotenoid found in red fruits and vegetables, including tomatoes, watermelon, papaya, red grapefruit, and guava, and possesses biological activities such as anti-apoptotic and anti-inflammatory effects [35,36]. This experiment employed a low-dose (100 mg/kg) and high-dose (400 mg/kg) lycopene combined with T-2 toxin intervention. KEGG and GO functional enrichment results showed that, compared to the T2-only group, the differentially down-regulated genes in both combined treatment groups were significantly enriched in the apoptosis pathway; the heatmap of gene expression in the apoptosis pathway visually demonstrates that the transcriptional levels of various apoptosis-related genes decreased following the combined intervention; GSEA analysis revealed that the enrichment score for the apoptosis pathway was significantly lower than that of the T2 group; TUNEL fluorescence staining results further confirmed at the tissue level that lycopene significantly reduced the number of T-2 toxin-induced apoptosis-positive hepatocytes.",
+      "textSha256": "7289352e8fc75bd18ee5511a43667db0707fb760b0faaf927a9e4bf2bb82e1a7",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:77c1b2dfb20d1a1e7d8d5a304c43a55e06ea38ea41d0666b2330dd91ba2ff584",
+      "text": "alues across biological replicates within each group were used solely for heatmap visualization and the generation of enrichment plots (e.g., KEGG). Following the manufacturer’s protocol, 1 µg of RNA was reverse-transcribed into cDNA using HiScript II Q RT SuperMix (Vazyme Biotech, R222-01, Nanjing, China). Quantitative qRT-PCR analysis was performed using AceQ qPCR SYBR Green Master Mix (Vazyme Biotech, Q111-02, Nanjing, China) on an ABI QuantStudio 3 Real-Time PCR Instrument. The specific primers used for qRT-PCR were as follows: TNFSF10 (forward CAGCTCATTGAAGAGGTGACT, reverse GCTGAGTTGCTTCTCCGAGT), PMAIP1 (forward GTGGAGTGCACCGGACATAA, reverse CACTCGTCCTTCAAGTCTGCT), IL18 (forward TCCAACTGCAGACTGGCAC, reverse GGCAGGAGTCCAGAAAGCAT), RNASEL (forward GCCTGTCAGGATCACAACAC, reverse TTTGGCTGCAACAACCCCTA)and GAPDH (forward CAGGAGAGTGTTTCCTCGTCC, reverse GATGGGCTTCCCGTTGATGA) as the internal reference. Gene expression levels (fold changes) were normalised to GAPDH and calculated using the 2−∆∆Ct method.",
+      "textSha256": "77c1b2dfb20d1a1e7d8d5a304c43a55e06ea38ea41d0666b2330dd91ba2ff584",
+      "section": "2.2. RNA Extraction and Sequencing, and Quantitative RT-PCR",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:79e1251019d7ae073fc72db2766a07caf49e25d87b1568556e381a10c128ad9b",
+      "text": "al parameters in the animal facility were maintained at a temperature of 25 ± 2 °C and a relative humidity of 50% ± 10%, with a light—dark cycle set at 12 h light/12 h dark. Mouse cages were equipped with water nipples and feed troughs to allow the animals free access to food and water. The animal experimentation protocol used in this study was reviewed and approved by the Animal Experimentation Ethics Committee of Yangzhou University (Permit No.: SYXK [Su] 2023-0089), and all procedures complied with relevant ethical requirements for the welfare of laboratory animals.",
+      "textSha256": "79e1251019d7ae073fc72db2766a07caf49e25d87b1568556e381a10c128ad9b",
+      "section": "2.1. Animals and Treatments",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:89908c6c43abd357cd99b31d9500103e99666b94fca06891ea08a1e907161d8a",
+      "text": "oncentrated in the apoptosis pathway (Figure 1B,C,E,F). These results indicate that lycopene can reverse the excessive activation of the T2-mediated apoptosis pathway and alleviate hepatotoxic damage by suppressing the transcriptional levels of apoptosis-related genes.",
+      "textSha256": "89908c6c43abd357cd99b31d9500103e99666b94fca06891ea08a1e907161d8a",
+      "section": "3.1. KEGG and GO Analysis of Livers Treated with Lycopene and T2",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:8f52bc9b8c32e026b51cbf382bf53e693bec926879370ec0c1896a0b1407deb2",
+      "text": "SEM v1.3.3, respectively. Differential expression analysis was conducted with DESeq2 based on the negative binomial generalized linear model. The Benjamini-Hochberg method was applied for multiple testing correction, and genes with FDR < 0.05 were defined as statistically significant differentially expressed genes (DEGs). The threshold of |log2FC| > 0.5 was also used as an effect-size cutoff for subset selection of significant DEGs to generate GO and KEGG enrichment plots. For GO and KEGG enrichment analysis, three GO ontologies (biological process, BP; cellular component, CC; molecular function, MF) were analyzed simultaneously, and the mouse-specific KEGG database (mmu) was adopted. The Benjamini-Hochberg method was used for multiple testing correction, and terms with raw p < 0.05 and adjusted FDR < 0.1 were considered significantly enriched for plotting. GSEA analysis was performed using GSEA v4.1.0 software with Hallmark gene sets. Enriched gene sets were considered statistically significant with FDR q-value < 0.05 and p < 0.05. The raw read counts for each biological replicate were imported independently into DESeq2 for differential gene expression analysis. The average FPKM v",
+      "textSha256": "8f52bc9b8c32e026b51cbf382bf53e693bec926879370ec0c1896a0b1407deb2",
+      "section": "2.2. RNA Extraction and Sequencing, and Quantitative RT-PCR",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:96a91dd5a82d8e81924c6529fba243e209d400076341b97a4c2bc23a7f53bc42",
+      "text": "fully elucidated its definitive mechanistic role. We observed that T-2 toxin exposure significantly enhanced RORC occupancy at the promoter regions of multiple apoptotic-effector genes, including TNFSF10, PMAIP1, IL18, and RNASEL, which suggests correlative binding events upon toxic challenge. Notably, lycopene co-administration substantially attenuated T-2 toxin-induced RORC promoter binding. This provides a more comprehensive understanding of how lycopene exerts its anti-apoptotic effects. The four genes, TNFSF10, PMAIP1, IL18 [39], and RNASEL [40], were selected for qRT-PCR validation via multi-dimensional screening, and JASPAR analysis revealed putative RORC-binding motifs in their promoters, supporting our hypothesis of the RORC regulatory axis. These results demonstrate that RORC acts as a potential transcription factor through which lycopene alleviates T-2 toxin-induced liver apoptosis.",
+      "textSha256": "96a91dd5a82d8e81924c6529fba243e209d400076341b97a4c2bc23a7f53bc42",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:97c2e5de0b4cf18da32811d7e491a8e21c430d34485c11847a5e7f5fb9a550cc",
+      "text": "Lycopene is a fat-soluble, unsaturated carotenoid naturally abundant in red-colored fruits and vegetables such as tomatoes, watermelon, papaya, red grapefruit, and guavathat that possesses a variety of biological activities [16], including potent antioxidant, anti-inflammatory, and anti-apoptotic effects [17]. In addition, lycopene can improve production performance in the livestock industry and enhance meat quality; it is a new type of feed additive [18]. Previous studies have shown that lycopene can inhibit toxin-induced excessive cell apoptosis by regulating multiple apoptosis-related signaling pathways [19].",
+      "textSha256": "97c2e5de0b4cf18da32811d7e491a8e21c430d34485c11847a5e7f5fb9a550cc",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:a566c227bbd1b09d7f6fd5517731f4baa35ccca480e43f14b1c231c90ad3d075",
+      "text": "ls nor in RORC functional intervention models. Follow-up functional validation experiments using gene editing or specific antagonists are required. In addition, although we performed cage randomization, mice were housed two per cage, potential cage-derived clustering effects cannot be fully excluded, which represents one limitation of the present study. In a subsequent study, we plan to isolate primary mouse liver cells for in vitro manipulation to verify the effects of T-2 toxin and lycopene on the regulation of RORC and its target genes, thereby corroborating the transcriptomic findings.",
+      "textSha256": "a566c227bbd1b09d7f6fd5517731f4baa35ccca480e43f14b1c231c90ad3d075",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:a9690d873ae26b0105451dad7b93001c452abaa63d4889f98027ffc7c0aae5fa",
+      "text": "Nuclear receptors are a superfamily of ligand-activated transcription factors that play a broad role in regulating the metabolism of exogenous toxins, the oxidative stress response, and apoptosis in the body [20]. RORC is an orphan nuclear receptor that is highly expressed primarily in the liver and intestinal tissues. It detects intracellular- and extracellular-signaling molecules, such as exogenous mycotoxins and bioactive dietary compounds, and it regulates the transcriptional expression of apoptosis-related genes [21,22].",
+      "textSha256": "a9690d873ae26b0105451dad7b93001c452abaa63d4889f98027ffc7c0aae5fa",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:ccf10e5c3180f61a1bfce5b664652d76185dde089990c59271d9a7169b42cda6",
+      "text": "Overall, this study demonstrates that lycopene exerts a significant protective effect against T-2 toxin-induced apoptotic damage in mouse livers. Transcriptomic analysis combined with TUNEL tissue staining suggests that lycopene can, to a certain extent, inhibit the activation of apoptotic-signaling pathways induced by T-2 toxin in mouse liver tissue. As an orphan nuclear receptor, RORC is significantly up-regulated at the transcriptional level following T-2 toxin treatment, and lycopene intervention reverses this abnormal upregulation. More importantly, ChIP-qPCR experiments showed that T-2 toxin significantly enhanced the binding of RORC to the promoter regions of apoptosis-related gene, including TNFSF10, PMAIP1, IL18, and RNASEL, while concurrent administration of lycopene effectively attenuated this enhanced binding, These observations identify RORC as a potential candidate orphan nuclear receptor associated with lycopene-mediated mitigation of mycotoxin-elicited hepatic apoptosis, although causal functional validation remains to be completed. Protein—protein interaction predictions further revealed potential regulatory associations between RORC and multiple key molecules in a",
+      "textSha256": "ccf10e5c3180f61a1bfce5b664652d76185dde089990c59271d9a7169b42cda6",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:d078b944cd2e835c6bedf25f91681f8c9f3606e1a9b7993833ea5fb13e22f254",
+      "text": "ntegrity of hepatic lobules. This process triggers local inflammatory cell infiltration within hepatic parenchyma and subsequent hepatocyte necrosis [31]. In animals with long-term T-2 toxin exposure, such progressive lesions cause substantial collagen deposition and may eventually produce irreversible liver injury, including liver fibrosis [32,33]. Traditional inorganic mycotoxin adsorbents can only bind to a small amount of toxins in the intestine, thereby reducing toxin absorption; once T-2 toxins are absorbed into the bloodstream and accumulate in the liver, these adsorbents cannot enter the bloodstream and are therefore unable to reverse the molecular-level damage caused by the toxins to the liver [34]. Therefore, the identification of naturally occurring edible bioactive compounds holds significant theoretical value for ensuring food security and promoting healthy livestock and poultry farming.",
+      "textSha256": "d078b944cd2e835c6bedf25f91681f8c9f3606e1a9b7993833ea5fb13e22f254",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:d1588029dcab6a77b966b28d7195ebf1fa284c70c4ead44a819d2e78f3e8560d",
+      "text": "Furthermore, GSEA results showed that, compared with the C group, the overall gene set of the apoptosis pathway was significantly upregulated and enriched in the T2-treated group; however, following co-intervention with low- and high-dose lycopene, the enrichment trend of the apoptosis pathway gene set significantly decreased (Figure 2A–C). A gene expression heatmap was plotted using FPKM expression values that had been standardized and normalized (Figure 2D). The heatmap shows that the expression levels of the vast major genes were significantly elevated in the T2-treated group; in contrast, in the groups treated with low- and high-dose lycopene in combination, the expression of various pro-apoptotic genes was significantly downregulated.",
+      "textSha256": "d1588029dcab6a77b966b28d7195ebf1fa284c70c4ead44a819d2e78f3e8560d",
+      "section": "3.2. Lycopene Alleviates T2-Induced Apoptosis",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:d85f496c08b4c56360dbab10755f314b9832e5262607833a82492b2684fd8594",
+      "text": "The nuclear receptor superfamily consists of ligand-dependent transcription factors that can detect stimulation from exogenous toxic substances and serve as key transcriptional regulatory proteins in the control of cellular metabolic homeostasis and apoptosis [37]. This study, based on a screening of nuclear receptor expression heatmaps, found that T2 exposure alone significantly upregulated RORC mRNA expression levels in the liver, while both low- and high-dose lycopene co-intervention restored RORC expression to the C group. RORC is an apoptotic nuclear transcription factor as previously reported that [38], upon activation, specifically recognizes and binds to the RORE cis-acting element in the promoter regions of apoptotic executor genes, driving the transcription and expression of various downstream apoptotic genes and continuously amplifying the intracellular apoptotic-signaling cascade. The results of this study’s STRING protein interaction network prediction indicate potential associations between RORγ and several key functional proteins in the apoptosis pathway. Our work observed expression and chromatin-binding alterations of RORC under experimental treatments but has not ",
+      "textSha256": "d85f496c08b4c56360dbab10755f314b9832e5262607833a82492b2684fd8594",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:dfd50c112b1551952fb539a5fc159e91bfdb5ff55b3837c6bdb75a6d4408c7ec",
+      "text": "A total of 36 SPF-grade male BALB/c mice were purchased for this study. The mice were 4 weeks old at the start of the study and had an initial body weight of 24.7 ± 0.32 g. All animals were obtained from the Model Animal Center at Yangzhou University. After arrival, the mice underwent a 7-day acclimatization period, following which they were randomly assigned to six experimental groups of six mice each, with two mice per cage. Doses were adjusted weekly according to each mouse’s measured body weight to achieve the target mg/kg body-weight dose for gavage administration. The specific treatment protocols for each group were as follows: the control group (C) received daily oral administration of an equal volume of corn oil and was fed a standard maintenance diet; the T-2 toxin group (T2) received daily oral gavage of T-2 toxin at 1.6 mg/kg body weight, along with daily oral administration of corn oil; the low-dose lycopene group (Ly-L) received daily oral administration of 100 mg/kg [23] of lycopene and was fed a standard diet; the high-dose lycopene group (Ly-H) was administered 400 mg/kgof lycopene via oral gavage daily and fed a standard diet; the low-dose combination group (Ly-L +",
+      "textSha256": "dfd50c112b1551952fb539a5fc159e91bfdb5ff55b3837c6bdb75a6d4408c7ec",
+      "section": "2.1. Animals and Treatments",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:ea6970f2b6dffd8749ac54161ebed7e9d5c22841c78dac1cbb959ec0709c8508",
+      "text": "d as one of the most hazardous natural feed contaminants, owing to its frequent detection in field-grown and stored grains, stable physicochemical properties, and strong cytotoxicity [9]. Notably, T-2 toxin is a non-volatile trichothecene mycotoxin, and it does not evaporate under conventional storage and feed-processing conditions, which partly explains its widespread persistence in agricultural materials [10]. Livestock and poultry are highly susceptible to T-2 toxin; prolonged exposure can lead to reduced feed intake, stunted growth, impaired immune function, and decreased reproductive performance [11], It is transported to the liver, which is the primary organ responsible for metabolizing toxins [12]. The liver performs key physiological functions related to the body’s metabolism, endogenous antioxidant defense, and tissue-based immune signaling [13]. After being absorbed through the gastrointestinal tract, T-2 toxin accumulates in the liver, where it continuously upregulates key signaling molecules in the apoptotic pathway, leading to abnormal and excessive activation of the liver’s apoptotic program. Under physiological conditions, moderate apoptosis is a protective regulator",
+      "textSha256": "ea6970f2b6dffd8749ac54161ebed7e9d5c22841c78dac1cbb959ec0709c8508",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:ef1445955de59261f2ac7aa86b9680802e5049402c8da67ea4a90f607ae70c56",
+      "text": "AGGCCCAC), IL18 (forward TTAGCATGACCGTCAACCCC, reverse GTAGCTGCTAGGAGTGCCTG), RNASEL (forward GGAGGTTGGCCCTTACCTTC, reverse AGCAGTGATGTGGAATGGCA).",
+      "textSha256": "ef1445955de59261f2ac7aa86b9680802e5049402c8da67ea4a90f607ae70c56",
+      "section": "2.4. ChIP-qPCR (Chromatin Immunoprecipitation-Quantitative Polymerase Chain Reaction)",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:effa9bc7e5eed6713852c1ee4eb910a661bcf216729b910fbc07f18e83b70877",
+      "text": "Quantification of relative mRNA expression via qRT-PCR demonstrated that T2 markedly elevated transcript levels of TNFSF10, PMAIP1, IL18, and RNASEL in comparison to the C group. Ly + T2 co-treatment significantly diminished these elevations (Figure 3A,B,D,E). TUNEL staining of liver tissue revealed (Figure 3C) that, in the T2 group, the number of apoptotic fluorescent markers in the nuclear regions of cells increased significantly, whereas in the other groups, the apoptotic damage phenotype was markedly improved.",
+      "textSha256": "effa9bc7e5eed6713852c1ee4eb910a661bcf216729b910fbc07f18e83b70877",
+      "section": "3.2. Lycopene Alleviates T2-Induced Apoptosis",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:f45b5fd43776842b5fdc528cddbeedd5f7e945a6f5e6323a7d60ef001b304cd9",
+      "text": "All data were analyzed using GraphPad Prism 9 software. Data are expressed as mean ± standard error of the mean (SEM). Mean comparisons were performed using one-way analysis of variance (ANOVA) followed by Tukey’s post-hoc test. Statistical significance was determined at the levels of * p < 0.05, ** p < 0.01, *** p < 0.001, and **** p < 0.0001, while ns indicates no significant difference.",
+      "textSha256": "f45b5fd43776842b5fdc528cddbeedd5f7e945a6f5e6323a7d60ef001b304cd9",
+      "section": "2.6. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:f93f360183919aa883f28434b51294532a92744ac6bcdcdae718c6831683d4e4",
+      "text": "Last but not least, our study is not without limitations. The doses of 100 mg/kg and 400 mg/kg used in this experiment correspond to the dosages of commercially available lycopene powder. Based on the FDA’s body surface area conversion, these pharmacological intervention doses exceed the levels typically ingested in the human diet. Further dose-response studies covering a wider range of concentrations are needed to identify the optimal effective dose and safety margin for practical in vivo applications. It should also be noted that our interpretation of hepatocyte apoptosis is mainly supported by transcriptomic and TUNEL histological evidence. Another limitation of the present study is the absence of classical hepatotoxicity-related phenotypic and biochemical measurements, including serum ALT/AST activities. Also, only two biological replicates per group were included for RNA-seq analysis. The sample size will be further expanded in the future. Furthermore, the conclusion that RORC is a key target of lycopene currently relies primarily on transcriptomic differential expression and STRING interaction predictions; it has not yet been validated in primary liver cells from target anima",
+      "textSha256": "f93f360183919aa883f28434b51294532a92744ac6bcdcdae718c6831683d4e4",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/metabo16110815:f9d020c0a8b39464de0dc357f6581d9617560bf2619f4547b61dfbcac537f418",
+      "text": "In this study, compared with the C group, the majority of differentially expressed genes in the livers treated with lycopene and T2 were significantly enriched in pathways related to apoptosis. Furthermore, the nuclear receptor family are key transcriptional regulators that control lipid metabolism, oxidative homeostasis, and cell survival and apoptosis processes in the body [25]. Therefore, this study analyzed the FPKM values of nuclear receptors (Figure 4A), noting that the nuclear receptor RORC was upregulated following T2 treatment but returned to normal levels after combined treatment with lycopene. RORC has been reported to act as a transcription factor that could exacerbate the process of programmed cell death by initiating the transcription of downstream apoptotic genes [26]. The STRING results showed that the RORγ and apoptosis pathways were highly correlated via 38 edges (Figure 4C). Figure 4B,D and Figure S1A display the relative expression of RORC. T-2 toxin exposure significantly up-regulated RORC transcription compared with C group; lycopene co-administration reversed this aberrant up-regulation. JASPAR database prediction identified putative RORC-binding motifs withi",
+      "textSha256": "f9d020c0a8b39464de0dc357f6581d9617560bf2619f4547b61dfbcac537f418",
+      "section": "3.3. Potential Regulatory Role of the Nuclear Receptor RORC",
+      "source": {
+        "pmcid": "PMC13805617",
+        "doi": "10.3390/metabo16110815",
+        "url": "https://doi.org/10.3390/metabo16110815",
+        "title": "The Protective Effects of Lycopene Against T2 Mycotoxin-Induced Apoptosis in Mouse Liver and Its Transcriptional Mechanisms",
+        "authors": [
+          "Chuyang Zhu",
+          "Long Yuan",
+          "Cuipeng Zhu",
+          "Yunhan Wang",
+          "Xiaoyue Yuan",
+          "Yujuan Cai",
+          "Shifeng Pan",
+          "Tlou Grace Manyelo",
+          "Thobela Louis Tyasi",
+          "In Ho Kim",
+          "Abdelkareem A. Ahmed",
+          "Hao-Yu Liu",
+          "Demin Cai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13805617/fullTextXML",
+        "retrievalSha256": "bea6dbbe0fa5c4aa15df91ad65374e2fdda36178ea7e13df1ae601df78063e87"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

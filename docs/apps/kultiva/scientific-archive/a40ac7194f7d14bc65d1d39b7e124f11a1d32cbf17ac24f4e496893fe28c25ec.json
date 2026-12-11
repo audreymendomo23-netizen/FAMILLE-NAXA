@@ -1,0 +1,2271 @@
+{
+  "source": {
+    "pmcid": "PMC13847325",
+    "doi": "10.1371/journal.pone.0351376",
+    "url": "https://doi.org/10.1371/journal.pone.0351376",
+    "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+    "authors": [
+      "Maryam Zahedifar",
+      "Vahideh Sadeghizadeh",
+      "Niloofar Sadri",
+      "Ali Akbar Moosavi"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+    "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0351376:0131b5b55d61772017d7da722212f38826e38b7bd5328d49de7b102d9d187f4b",
+      "text": "“More is better” function (S = X / Xmax): Applied to indicators where higher values positively impact soil quality, such as SOM and nutrient elements (Zn, Cu, Fe, Mn, K). The score (S) was calculated as the observed value (X) divided by the maximum observed value (Xmax).",
+      "textSha256": "0131b5b55d61772017d7da722212f38826e38b7bd5328d49de7b102d9d187f4b",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:090e7e1ceabec8da359388d421e3400f2808256d13ccacccb16624ac7bd5b0cf",
+      "text": "PCA was used to select the MDS indicators (see Materials and Methods for the selection procedure).",
+      "textSha256": "090e7e1ceabec8da359388d421e3400f2808256d13ccacccb16624ac7bd5b0cf",
+      "section": "PCA and MDS indicator selection",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:0ff260a58bd46c098923e11c234611354ce7b676abfe6b9599c46e78e13c9b89",
+      "text": "Soil samples were air-dried, ground to pass through a 2 mm sieve, and analyzed for the following properties: soil organic carbon was determined by the wet oxidation method (Walkley-Black) [25]. Organic carbon was calculated, and organic matter was obtained by multiplying organic carbon by 1.724; pH was measured in a saturated soil paste using a glass electrode pH meter (EDT RE 357, Microprocessor pH-meter, Series 3, UK) [26]; ECe was determined using an EC meter (METROHM 644, Conductometer, Swiss) [27]; extractable nutrients (zinc (Zn), copper (Cu), Fe, Mn, potassium (K), sodium (Na)) were extracted using the DTPA (diethylenetriaminepentaacetic acid) method buffered at pH 7.3 [28].",
+      "textSha256": "0ff260a58bd46c098923e11c234611354ce7b676abfe6b9599c46e78e13c9b89",
+      "section": "Soil analysis.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:10d679b17ef7ccb79d0c5c48fe46ed0f33ef55509d94a840ecaa667027745954",
+      "text": "“Optimal Range” Function: Applied to pH. Since the optimal pH range for most crops is typically 6.0–7.5, scores were assigned using the “more is better” function if the pH value fell below the optimal range, and the “less is better” function if it exceeded the optimal range.",
+      "textSha256": "10d679b17ef7ccb79d0c5c48fe46ed0f33ef55509d94a840ecaa667027745954",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:1286fd15c33f8ef727863c8c76b815594a832d72a52abd051b708fe7c6f86d48",
+      "text": "Key correlations (r ≥ 0.70): in the new orchard surface soil (Fig 1a), strong positive correlations were observed between soil extractable forms and leaf concentrations for Fe (Fe–leaf Fe), Zn (Zn–leaf Zn), and SOM (leaf OM–SOM: r = 0.70, p < 0.001). A negative correlation between pH and leaf Fe indicated that higher soil pH reduces Fe availability to plants. ECe positively correlated with leaf Zn.",
+      "textSha256": "1286fd15c33f8ef727863c8c76b815594a832d72a52abd051b708fe7c6f86d48",
+      "section": "Relationships between soil properties and leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:16b5d01369350ea42bbe108c20743cb4221b64c186e4cbd5901ccf7a6b78bec8",
+      "text": "Positive loadings on both soil and leaf variables along PC1 suggest a common driving factor, likely SOM or pH, which modulates overall nutrient solubility and root absorption.",
+      "textSha256": "16b5d01369350ea42bbe108c20743cb4221b64c186e4cbd5901ccf7a6b78bec8",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:1726154e3bb307508e4d5ef617a9b2d0545b6d17a7b3362a7551125a59979c3a",
+      "text": "The study area is located in the lowland of southeast Jiroft County, south of Kerman province, Iran. The region experiences a hot and dry climate (BWh according to Köppen classification) with mean annual temperature of 26.5°C (ranging from 9.2°C in January to 39.8°C in July), and mean annual precipitation of 128 mm, with most rainfall occurring during winter months (November-February). The area has Aridic soil moisture regime and Hyperthermic soil temperature regime. Relative humidity ranges from 25% in summer to 55% in winter, and average annual evaporation is approximately 3,800 mm [22]. The soil of the study area has coarse and alluvial texture resulting from river sediments, suitable for agriculture, especially citrus. The region is considered part of the Jazmorian Basin and is located on the border of the Zagros and Makran tectonic zones. It consists of Quaternary sediments, limestones, and sometimes igneous rocks in high areas that were formed as a result of tectonic activities [23]. The soils at the study sites are classified as Aridisols according to the USDA Soil Taxonomy, characterized by an Aridic soil moisture regime and Hyperthermic soil temperature regime. The soils h",
+      "textSha256": "1726154e3bb307508e4d5ef617a9b2d0545b6d17a7b3362a7551125a59979c3a",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:1830f9ea4fff9eb4c6c7436b412610b20be0e444f30fcb0ec6d5f1bd26f7a7b7",
+      "text": "This study compared soil quality in a 15-year-old and a > 30-year-old citrus orchard at two depths using TDS and MDS approaches. Soil depth was the dominant factor, with surface soils (0–20 cm) showing 16–38% higher SQI values than subsurface soils (20–40 cm). Orchard age also affected soil quality: the old orchard had higher ECe (1.14 vs. 0.87 dS m ⁻ ¹) and lower SQI values (0.51–0.65 vs. 0.55–0.73), consistent with a decline phase in mature citrus systems. The MDS retained 3–7 indicators and explained 63.1–81.5% of total variance. MDS agreed strongly with TDS in subsurface soils (R2 = 0.73–0.80) but weakly in surface soils (R2 = 0.17–0.55), indicating that TDS is more appropriate for dynamic surface layers. Soil pH was the main variable controlling Fe and Mn availability, particularly in the old orchard. These findings are based on a cross-sectional survey with two age classes. Longitudinal studies across multiple age classes and inclusion of biological and physical indicators are needed to confirm the observed trends. The results support the use of a PCA-based MDS combined with IQI for cost-effective soil quality assessment in subsurface layers, while TDS remains preferable for ",
+      "textSha256": "1830f9ea4fff9eb4c6c7436b412610b20be0e444f30fcb0ec6d5f1bd26f7a7b7",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:1ad66d52efefa0465640a6822d3f91897a4fb4b04fad6660774bcd209cf377cb",
+      "text": "For surface soils, the NQI method exhibited higher R2 values (new: 0.55, old: 0.38) compared to IQI (new: 0.45, old: 0.17) (Fig 4). For subsurface soils, IQI performed better (new: R2 = 0.80, old: R2 = 0.73) than NQI (new: 0.45, old: 0.62). Correlations under the old orchard (0.6 < R2 < 0.8) indicated that MDS is a reliable indicator, while very strong correlations under the new orchard (R2 > 0.8) suggested that MDS is almost identical to TDS.",
+      "textSha256": "1ad66d52efefa0465640a6822d3f91897a4fb4b04fad6660774bcd209cf377cb",
+      "section": "Comparison of TDS and MDS performance.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:1d949df4fd4f1f8b8446a0527cd3a2d810a5fe524cfbee70e3efe21875d130ac",
+      "text": "Soil sampling was conducted as a one-time cross-sectional survey. Using a stratified systematic sampling design, 30 sampling points were selected along parallel transects spaced 10 m apart within each orchard. At each sampling point, soil cores were collected from two depth intervals: surface (0–20 cm) and subsurface (20–40 cm), using a stainless-steel auger (5 cm diameter). A total of 120 soil samples were collected (30 points × 2 depths × 2 orchards). The stratified systematic approach ensured representative coverage of each orchard while accounting for potential spatial variability in soil properties. Concurrently with soil sampling, leaf samples were collected from the same 30 trees per orchard (one tree per sampling point). The orchards are private property and access was granted by the owner.",
+      "textSha256": "1d949df4fd4f1f8b8446a0527cd3a2d810a5fe524cfbee70e3efe21875d130ac",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:22658e409636765bda6260853936925382c5d8d876417c67fba148d1c2932c21",
+      "text": "ave developed from Quaternary alluvial sediments and are predominantly coarse-textured (sandy loam to sandy clay loam). According to the FAO World Reference Base, the soils are classified as Calcisols and Solonchaks, reflecting the calcareous nature and presence of soluble salts in the region [24].",
+      "textSha256": "22658e409636765bda6260853936925382c5d8d876417c67fba148d1c2932c21",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:227d7189f42fcd94f92f35e3f315e5dbc763e084d838bf7122512ed342595e19",
+      "text": "In new orchards, surface application of organic matter and potassium fertilizers may improve leaf nutrient status, as indicated by the stronger soil–leaf correlations in the surface layer. In older orchards, foliar application of micronutrients (Fe, Mn, Zn) may be more effective than soil application, given the weaker soil–leaf correlations and the high pH that limits micronutrient availability. Salinity control, through deep leaching and improved drainage, is recommended for both orchards, particularly in older orchards where ECe was higher. Regular monitoring of subsurface pH is also advised to prevent Fe and Mn deficiencies. These recommendations are based on the observed data and should be validated through long-term field experiments.",
+      "textSha256": "227d7189f42fcd94f92f35e3f315e5dbc763e084d838bf7122512ed342595e19",
+      "section": "Management recommendations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:2bffcd5474cf84024f9a1d698a2dc282bddeb6fcd6959884e53a3164c24d824c",
+      "text": "where Pmin and Pave are the minimum and the average values of the scores assigned to the selected indicators, respectively. Wi is the weight assigned to indicator i and n is the number of indicators. To identify the most influential attributes of the principal component (PC) that account for the greatest variations, the selection criterion (SC) was calculated.",
+      "textSha256": "2bffcd5474cf84024f9a1d698a2dc282bddeb6fcd6959884e53a3164c24d824c",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:36c22bd5df5ae25401bfb2af8523ae071f68fe928fac826a213f54a54e5b2929",
+      "text": "Two-way ANOVA results (S1 and S2 Tables) confirmed that orchard age significantly affected ECe and extractable K, but not pH or SOM. Soil depth was the dominant factor, showing stronger effects (larger F values) than age across all soil properties. No significant age × depth interactions were observed, indicating additive effects. Total extractable metals (Zn, Cu, Fe, Mn) showed significant main effects for both factors, with significant age × depth interactions (S2 Table), suggesting that long-term management alters nutrient availability differently across soil depths. In general, soil depth is the dominant factor affecting soil quality, fertility, and nutrient availability, with effects consistently larger and more significant than soil age (S3 Table).",
+      "textSha256": "36c22bd5df5ae25401bfb2af8523ae071f68fe928fac826a213f54a54e5b2929",
+      "section": "Variable long-term orchard management effects on soil properties",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:39b3224dfdd7d27fdc3b42eb769dea677a0aab4580e3febc7bad8780d013a5d1",
+      "text": "The type of tree and the location of the orchard affect soil quality. NQI is an index that is more sensitive to changes in properties. On the other hand, changes due to amendments or destruction occur more frequently at the soil surface than at depth, while the soil depth has more stable conditions. Therefore, in soil health management discussions, more attention is paid to the surface layer. The increase in the determination coefficients at depth compared to the soil surface in both old and new orchards indicate that using MDS instead of TDS probably gives better results due to the stability of properties.",
+      "textSha256": "39b3224dfdd7d27fdc3b42eb769dea677a0aab4580e3febc7bad8780d013a5d1",
+      "section": "Interpretation of correlation patterns",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:3d038c61cedf5d3c82e063c5acdddfa24ec42ac7e4aee5c08a692bfcdd33d1f9",
+      "text": "Two principal approaches exist for selecting indicators for SQI calculation: the Total Data Set (TDS) and the Minimum Data Set (MDS) [5,6]. The TDS approach incorporates all measured soil attributes, offering a comprehensive assessment but at the cost of increased time, labor, and analytical expenses. In contrast, the MDS approach selects a subset of key indicators that are either most influential for soil function or most easily measurable, thereby improving practicality and cost-effectiveness [7]. However, this reduction carries the risk of omitting variables that may be locally significant. Both TDS and MDS can be used as inputs for quantitative indices such as the Integrated Quality Index (IQI), calculated as a weighted sum of indicator scores [8], and the Nemoro Quality Index (NQI), which is based on average values and minimum properties [9]. To identify the most relevant indicators within large datasets, researchers frequently employ data-reduction techniques, with principal component analysis (PCA) being the most widely used [10,11]. PCA classifies correlated soil properties into a smaller number of components, each representing a distinct soil function, and has been success",
+      "textSha256": "3d038c61cedf5d3c82e063c5acdddfa24ec42ac7e4aee5c08a692bfcdd33d1f9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:43f1af8662b4bb10df54955adb36b4fb5de4cb573b063ad2e457994c0fd401d1",
+      "text": "According to Sarah et al. [43], the old area features a well-established soil profile, showcasing distinct gradients in various soil properties that clearly differentiate the soil layers. In contrast, the new area has a younger soil profile, where changes with depth are primarily evident in organic matter content, while other properties have not yet developed noticeable variations.",
+      "textSha256": "43f1af8662b4bb10df54955adb36b4fb5de4cb573b063ad2e457994c0fd401d1",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:44f78dfe1df18ceb44a3fd8561cb569e08d47e033908b1c18dd73d7b33d7ce84",
+      "text": "The statistical relationships between soil properties and leaf nutrient concentrations in two orchards (new vs. old) and two soil depths (surface vs. subsurface) presents K, SOM, and ECe are key factors in all scenarios. The length of the vector indicates the variability of the data. Accordingly, there is high variability in the new orchard (young system and active management), while there is less variability in the old orchard due to the more stable system. The surface soil is more variable than the subsurface due to the management practices.",
+      "textSha256": "44f78dfe1df18ceb44a3fd8561cb569e08d47e033908b1c18dd73d7b33d7ce84",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:4ea024a0d389c9eb5e626cacefc619b800c137a48a94aeaf7e02ec17833ada65",
+      "text": "According to Zahedifar et al. [54], indicators with smaller or closer vector angles with each other (angles of < 90°) show a positive relation with each other, angles of > 90°, indicating negatively correlated variables, and angles equal 90° representing independent variables.",
+      "textSha256": "4ea024a0d389c9eb5e626cacefc619b800c137a48a94aeaf7e02ec17833ada65",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:52c1a9a487fe6242e3c2b5518695e9d0a5585c8434145f53a76cd74a6e36830f",
+      "text": "The C.V. results suggesting that long-term use and uniform management of the land can lead to soil uniformity and a reduction in the coefficient of variation [44]. Liu et al. [16] showed that with increasing years of apple cultivation, the SOM, P, N and K initially rise but then stabilized. In contrast, the soil pH value tends to decrease. A greater proportional uptake of basic cations such as Ca, Mg and K than acidic ions by citrus trees decreases soil pH over time.",
+      "textSha256": "52c1a9a487fe6242e3c2b5518695e9d0a5585c8434145f53a76cd74a6e36830f",
+      "section": "Interpretation of statistical characteristics",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:5a459a5e731d87be60796d53fbabf50f5f9a448b84d7a31d232b94d5cf1f5500",
+      "text": "The biplots of new orchards (Fig 1a and 1b) display a more scattered distribution of leaf and soil vectors, suggesting higher heterogeneity in nutrient relationships. This may reflect ongoing root establishment, variable fertilizer incorporation, and less homogenized soil conditions. The PC1–PC2 plane likely separates mobile nutrients from less mobile or sorbed elements, indicating that young trees are still developing their nutrient uptake efficiency.",
+      "textSha256": "5a459a5e731d87be60796d53fbabf50f5f9a448b84d7a31d232b94d5cf1f5500",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:5c495b654585e296ee195d5a428b98b70b8ab17c9b78dea78023f854b77d2bb4",
+      "text": "In the old orchard (Table 6), TDS-based weights similarly showed Zn with the highest weight and pH with the lowest for both depths. MDS-based weights showed pH and Cu had the highest and lowest weights for surface soil, respectively, while Cu and Zn/Mn/ECe had the highest and lowest weights for subsurface soil.",
+      "textSha256": "5c495b654585e296ee195d5a428b98b70b8ab17c9b78dea78023f854b77d2bb4",
+      "section": "Calculated weights of soil indicators.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:5da7b108e7a45b10b122250967da89f0678feb97a2cfc4b662920d63f8d947df",
+      "text": "For the new orchard surface soil (0–20 cm), three PCs with eigenvalues > 1.0 explained 63.14% of the total variance. The key indicators selected for MDS were K/ECe (PC1, 0.81/0.78), Mn (PC2, 0.82), and SOM (PC3, 0.72) (Table 3). Based on the selection criterion (SC), for PC1 all indicators except Cu, Fe, and Mn were identified as most effective; for PC2, Cu, Fe, and Mn; and for PC3, Zn and SOM. For the new orchard subsurface soil (20–40 cm), four PCs explained 74.47% of the variance, with Mn (PC1, 0.83), Cu (PC2, 0.73), SOM (PC3, 0.78), and Fe/K (PC4, 0.67/0.62) selected as MDS indicators.",
+      "textSha256": "5da7b108e7a45b10b122250967da89f0678feb97a2cfc4b662920d63f8d947df",
+      "section": "Variable long-term orchard management effects on soil quality",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:5f7cb75f254630d8e6fa7f560e26aadc0ccc75e3157eaf3f692549c0fa860654",
+      "text": "PCA biplots (Fig 2a–d) further visualized these relationships. The total variance explained by the first two principal components ranged from 35.7% to 36.8%. Surface soils showed slightly higher PC1 loadings (21% and 20.2%) compared to subsurface (20% and 20.1%).",
+      "textSha256": "5f7cb75f254630d8e6fa7f560e26aadc0ccc75e3157eaf3f692549c0fa860654",
+      "section": "PCA and MDS indicator selection",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:604423518f87229631ecb3d56e70d7f9f4daeb30ecfe0108de7132907cc32b1f",
+      "text": "The analysis of soil and leaf data is critical because it captures both supply-side (soil availability) and demand-side dynamics.",
+      "textSha256": "604423518f87229631ecb3d56e70d7f9f4daeb30ecfe0108de7132907cc32b1f",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:6386cd4b64db7ef436df252e0ff5c69a021e597dded8eb6ca3d9a0ca905d5cfb",
+      "text": "Two old and new citrus orchards (Citrus sinensis cv. Valencia) close to each other, with differences in the time of their construction and establishment were selected. An older orchard (28° 20´ 58´´ to 28° 21´ N and 57° 56´ 45´´ to 57° 56´ 49´´ E) constructed more than 30 years ago, and a newer one (28° 20´ 55´´ to 28° 20´ 57´´ N and 57° 56´ 30´´ to 57° 56´ 34´´ E) built 15 years ago. Both orchards were managed under similar agronomic practices to isolate the effect of orchard age. Irrigation was provided through surface flooding, with water sourced from the Halil River. Fertilization practices included the annual application of 250–300 kg ha ⁻ ¹ of urea (46% nitrogen (N)), 150–200 kg ha ⁻ ¹ of triple superphosphate (46% P2O₅), and 200–250 kg ha ⁻ ¹ of potassium sulfate (50% K2O), applied in split doses during the growing season. Additionally, 10–15 tons ha ⁻ ¹ of farmyard manure was applied biennially. Pest and disease management followed standard integrated pest management protocols for citrus in the region. No significant changes in management practices were reported over the study period, allowing orchard age to be the primary differentiating factor between the two sites. 600 t",
+      "textSha256": "6386cd4b64db7ef436df252e0ff5c69a021e597dded8eb6ca3d9a0ca905d5cfb",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:64808f9e2afe5894424f3490b59be0d1027d66b1201b808829c1ad756f461764",
+      "text": "However, maintaining soil quality in these orchards is critical for sustaining productivity, as citrus trees are perennial crops that remain in the same location for decades, making them particularly sensitive to long-term changes in soil properties [21]. This study was designed to test three hypotheses: (1) older orchards (>30 years) would show lower soil quality indices than younger orchards (15 years) due to gradual nutrient depletion and salinization; (2) surface soils (0–20 cm) would have higher quality indices than subsurface soils (20–40 cm) due to greater organic matter inputs and root activity; and (3) a PCA-based MDS would provide a reliable and cost-effective alternative to the full data set, particularly in deeper, more stable soil layers.",
+      "textSha256": "64808f9e2afe5894424f3490b59be0d1027d66b1201b808829c1ad756f461764",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:68f2361d885a731beae612bb8de46d0a9b380b9dc0137e21b68141b88df2e973",
+      "text": "rees were planted and maintained per hectare of the orchard.",
+      "textSha256": "68f2361d885a731beae612bb8de46d0a9b380b9dc0137e21b68141b88df2e973",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:6b9c659fe2688879138450942e978ada351990f33659ce1643123059878fe697",
+      "text": "The correlation matrix shows that orchard age fundamentally changes the soil-plant relationship – from a relatively simple, access-based system in new orchard to a complex, physiologically buffered network in older orchard. Soil depth is a major determinant – surface layers generally show stronger correlations, but older orchard shows some subsoil connections that are absent in new orchard, indicating maturity of the root system. Micronutrients (Fe, Mn, Cu) are not well predicted by soil tests in either orchard, confirming that leaf analysis is essential to detect deficiencies or toxicity of these elements. pH and salinity (ECe) are key variables – they not only affect total solubility but also drive antagonistic interactions (e.g., Na+ vs. K+, Ca2+ vs. Zn2+), which are more pronounced in the new orchard where the buffer capacity is lower. The negative correlations observed in the old orchard (e.g., soil Zn vs. leaf Mn, soil ECe vs. leaf K) suggest that high soil concentrations can inhibit the uptake of other nutrients a phenomenon that warrants further investigation through multivariate approaches such as path analysis or structural equation modeling.",
+      "textSha256": "6b9c659fe2688879138450942e978ada351990f33659ce1643123059878fe697",
+      "section": "Interpretation of correlation matrix between soil and plant properties",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:6c211e19bac0bcee43bd3abc3f562600f0b2081f90722e9b8b66a6c6ff8f00ad",
+      "text": "In the new orchard (Table 5), TDS-based weights showed that Zn had the highest weight and pH the lowest for both depths. MDS-based weights showed K and SOM had the highest and lowest weights for surface soil, respectively, while Mn and Fe had the highest and lowest weights for subsurface soil.",
+      "textSha256": "6c211e19bac0bcee43bd3abc3f562600f0b2081f90722e9b8b66a6c6ff8f00ad",
+      "section": "Calculated weights of soil indicators.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:6ffdcd755181908a8fec3dcd243d63f97e64b4fa547b4365a6bea8c7573d8912",
+      "text": "Statistical characteristics including range, mean, and coefficient of variation (C.V.) for measured soil properties at two depths (0–20 and 20–40 cm) in new and old orchards are presented in Table 1. The mean values of all soil properties except pH and extractable K were highest in the old orchard at the surface depth (0–20 cm). In both orchards, most soil traits (except pH) decreased with increasing depth. Specifically, extractable Zn, Cu, Fe, Mn, SOM, and ECe showed higher surface values in the old orchard, indicating long-term management effects on nutrient accumulation and organic matter build-up. The C.V. analysis revealed low to medium variability for most soil properties, while extractable K exhibited high variability (C.V. > 90%) in both orchards [39].",
+      "textSha256": "6ffdcd755181908a8fec3dcd243d63f97e64b4fa547b4365a6bea8c7573d8912",
+      "section": "Variable long-term orchard management effects on soil properties",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:7ceed55ba60520cf853b552a89f6db8528c33363af1de3647a4bfcc7228a51d4",
+      "text": "There is a potential relationship between ECe and orchard management practices. One possible explanation, consistent with previous studies [55,56], is that long-term fertilizer application may contribute to salt accumulation. Even in soils with pH > 8, continuous application of fertilizers with high salt indices such as urea (salt index ≈ 74–75) and potassium sulfate (salt index ≈ 46) can directly increase the electrical conductivity of the soil solution [57]. In calcareous soils of arid and semi-arid regions, high evaporative demand and insufficient leaching often lead to salt accumulation near the soil surface, independent of the soil's inherent alkalinity [58]. Therefore, long-term fertilization may contribute to salt accumulation even in high-pH soils. Carmo et al. [55] reported that salts and nutrients present in compost and fertilizers can increase soil ECe. Similarly, Sarwar et al. [56] demonstrated that compost-derived organic acids can react with slightly soluble salts, transforming them into more soluble forms and thereby increasing ECe. However, we acknowledge that our study did not directly measure fertilizer application rates over time or water quality parameters. Ther",
+      "textSha256": "7ceed55ba60520cf853b552a89f6db8528c33363af1de3647a4bfcc7228a51d4",
+      "section": "Interpretation of ECe relationships",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:80ee248a2a4da4b53fb19d61dcad4ac99005a2ff67b5be9d9104e404c7d59548",
+      "text": "below) reflect inherent soil properties and show slower rates of change [16]. This vertical stratification implies that SQI values may differ substantially between depths, with implications for sampling strategies and management recommendations.",
+      "textSha256": "80ee248a2a4da4b53fb19d61dcad4ac99005a2ff67b5be9d9104e404c7d59548",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:85f7aa94920ad387a56cab31e399b7bb3dcd1e867af4fd9df7acc77915c9137c",
+      "text": "Here, Wi represents the weight assigned to indicator i, LSi denotes the linear score of the soil attribute, and n is the total number of indicators.",
+      "textSha256": "85f7aa94920ad387a56cab31e399b7bb3dcd1e867af4fd9df7acc77915c9137c",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:86df6698b5e6a0fdb42292797068badbdf423995acf3f7458b464f9df89c10f8",
+      "text": "For each indicator selected in the MDS, a weight (Wi) was calculated based on the proportion of variance explained by its respective principal component relative to the total variance explained by all retained components, following the method of Masto et al. [32].",
+      "textSha256": "86df6698b5e6a0fdb42292797068badbdf423995acf3f7458b464f9df89c10f8",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:88a9acc57122ba9c340010e7d86921e33b4497793c68dfa080861b13cf44737a",
+      "text": "Soil and leaf K, SOM, and ECe consistently showed the longest vectors, especially in surface layers and new orchards. Medium-length vectors were observed for Fe and Mn, while Cu, Zn, and Na had the shortest vectors, suggesting weaker or more complex relationships.",
+      "textSha256": "88a9acc57122ba9c340010e7d86921e33b4497793c68dfa080861b13cf44737a",
+      "section": "PCA and MDS indicator selection",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:8e134c0e4521b06dd65378ff084097163d4366685625eae9e34cf4e02cbb7a8d",
+      "text": "fully applied in diverse systems, including wheat production [12], regional-scale assessments [10], and different land-use types [13,14].",
+      "textSha256": "8e134c0e4521b06dd65378ff084097163d4366685625eae9e34cf4e02cbb7a8d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:8ea912a1993e166447a520afc52dfc794dc88c35bfe19c2b5bcecd0b29e5d96e",
+      "text": "Integrated Quality Index (IQI): This weighted additive index was calculated using the following formula [32]:",
+      "textSha256": "8ea912a1993e166447a520afc52dfc794dc88c35bfe19c2b5bcecd0b29e5d96e",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:9079a1d457481097432dfa6884c0e4b296aff9d3277648b7469408b3593270bf",
+      "text": "A two-way ANOVA (orchard age × soil depth) was performed for each measured parameter. Tukey's HSD post-hoc test was used for multiple comparisons when main effects were significant. All statistical analyses were performed using SPSS 26 (IBM Corp., Armonk, NY, USA) for descriptive statistics, ANOVA, and correlation analyses. PCA was conducted using both SPSS and OriginPro 2024 (OriginLab Corp., Northampton, MA, USA) to leverage the complementary strengths of these software packages OriginPro for high-quality graphical outputs and SPSS for comprehensive statistical outputs. Regression analyses were conducted in RStudio (R Core Team, 2023) using the ‘stats’ package. This multi-software approach was adopted to ensure both statistical rigor and presentation quality.",
+      "textSha256": "9079a1d457481097432dfa6884c0e4b296aff9d3277648b7469408b3593270bf",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:909c1a5e649d3acbeddf2dd8c3a7aa2ac533d2dbef0c80555321096b9faa72f4",
+      "text": "Moderate correlations (0.40 ≤ r < 0.70): in the new orchard subsurface (Fig 1b), weaker correlations overall compared to surface depth. Strong leaf Na–K correlation indicated that leaf sodium is significantly influenced by soil potassium saturation. Leaf K–K showed moderate positive correlation (r = 0.40). In the old orchard subsurface (Fig 1d), moderate correlations persisted even at depth. ECe–leaf Zn correlation emerged at depth, indicating that salinity affects Zn uptake by plant in deeper soil depths.",
+      "textSha256": "909c1a5e649d3acbeddf2dd8c3a7aa2ac533d2dbef0c80555321096b9faa72f4",
+      "section": "Relationships between soil properties and leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:935395d372e6e58f9039982e535e365832819dc7b4306a7853c08146040516fc",
+      "text": "The PCA analysis was performed using OriginPro 2024 to estimate the interaction between soil and plant properties. The presented PCA biplots (Fig 1a-1d) provide a multivariate visualization of the relationships between soil chemical properties and leaf nutrient concentrations across two orchard systems (New and Old) and two soil depths. The total variance explained by the first two principal components (PC1 and PC2) ranges from 35.7% to 36.8%, indicating moderate but meaningful data structure, typical in agroecological systems where multiple interacting factors contribute to variance.",
+      "textSha256": "935395d372e6e58f9039982e535e365832819dc7b4306a7853c08146040516fc",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:968ae5fb2459d26957dfc82dd2d74c7a46b74d00d191a187d2c5a754f2da0180",
+      "text": "Briefly, 10 g of air-dried soil was shaken with 20 mL of DTPA extractant (0.005 M DTPA, 0.01 M CaCl2, 0.1 M TEA, pH 7.3) for 2 hours. After filtration, concentrations were determined using atomic absorption spectrophotometry (WA 670 G, Shimadzu, Japan) for Zn, Cu, Fe, and Mn, and K and Na were extracted using Ammonium acetate 1N and determined by flame photometry (Model 410 Classic, UK) [29].",
+      "textSha256": "968ae5fb2459d26957dfc82dd2d74c7a46b74d00d191a187d2c5a754f2da0180",
+      "section": "Soil analysis.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:972cccd2f8ad52e9c5153a1d1f25191ed0c42e9860c33ec1438eaff1c9a8d892",
+      "text": "In this study, the higher concentrations of most nutrients in the old orchard could be chemical fertilization effects or organic amendments (if any) and accumulation of citrus plant leaves over the years.",
+      "textSha256": "972cccd2f8ad52e9c5153a1d1f25191ed0c42e9860c33ec1438eaff1c9a8d892",
+      "section": "Interpretation of statistical characteristics",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:9a6107b5e80ce86edbfd69128c897fca363c6ba31676a4b33db0ba3d3a26a771",
+      "text": "efore, these causal relationships should be interpreted as working hypotheses that merit further investigation through controlled experiments or long-term monitoring studies.",
+      "textSha256": "9a6107b5e80ce86edbfd69128c897fca363c6ba31676a4b33db0ba3d3a26a771",
+      "section": "Interpretation of ECe relationships",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:9afff6941f94d36d97b95d12b1fc6cf7fa85702af293156d28d8878cf134b389",
+      "text": "Despite the established importance of both orchard age and soil depth, how soil quality evolves over time and across space in citrus orchards remains underexplored. While previous studies have examined age-related changes in annual crops or individual orchards, limited research has simultaneously compared newly established and mature orchards with respect to depth-dependent soil quality dynamics. Furthermore, the comparative efficacy of TDS versus MDS approaches in capturing these cross-sectional variations and in identifying the most sensitive indicators has not been systematically evaluated in citrus production systems. Addressing this gap is essential for developing efficient, cost-effective monitoring protocols and for guiding site-specific management interventions.",
+      "textSha256": "9afff6941f94d36d97b95d12b1fc6cf7fa85702af293156d28d8878cf134b389",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:9ca06d234821ce18b7a42da25cce35e274ade9dc7559e8b547221b03289b7e69",
+      "text": "The MDS is derived from the TDS and may omit indicators that are limiting at specific sampling locations, potentially reducing assessment accuracy. In our study, the IQI based on the MDS performed better in subsurface soils (R2 up to 0.80), indicating that a reduced set of indicators can reliably represent soil quality in deeper, more stable horizons. In contrast, the NQI performed better in surface soils (R2 up to 0.55), where dynamic processes such as fertilization and root activity increase variability. These results suggest that the choice of index and depth should be tailored to the specific soil conditions and management objectives [51].",
+      "textSha256": "9ca06d234821ce18b7a42da25cce35e274ade9dc7559e8b547221b03289b7e69",
+      "section": "Interpretation of SQI comparisons",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:a074caf6681de546f69577d213d8c443cb1f2a0bc89b10e3b862380ba5844c52",
+      "text": "Surface soils (0–20 cm) in both orchards (Fig 1a and 1c) show slightly higher PC1 loadings (21% and 20.2%) compared to subsurface (20% and 20.1%), suggesting that surface horizons exhibit greater differentiation in combined soil–leaf element covariation. This is expected, as surface layers are more influenced by organic matter turnover, fertilization, and litter decomposition, which directly affect nutrient availability and leaf uptake.",
+      "textSha256": "a074caf6681de546f69577d213d8c443cb1f2a0bc89b10e3b862380ba5844c52",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:a247a743b8e18a8795f8a5f5389b218706499d42170b62850344f7b9ccb0c6e1",
+      "text": "The moderate total variance (≈36%) implies that other unmeasured factors account for the remaining variance, reinforcing the need for integrated soil–plant–microbe models.",
+      "textSha256": "a247a743b8e18a8795f8a5f5389b218706499d42170b62850344f7b9ccb0c6e1",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:a397bcba9ce3f82e3eaeb1a5938fa69d1a292f777c8c9feb7c509819c3d37a5a",
+      "text": "Based on the Fig 1c and 1d, in old orchard vectors appear more aligned or orthogonal, implying more stable, long-term equilibria between soil pools and leaf tissue concentrations. Mature root systems and sustained management history (e.g., repeated compost or lime applications) tend to buffer temporal fluctuations, resulting in tighter covariation. The slightly lower PC1 in surface soils (20.2%) compared to the new orchard may indicate saturation or redundancy in certain nutrient pathways, where additional soil nutrients do not proportionally increase leaf content (i.e., diminishing returns).",
+      "textSha256": "a397bcba9ce3f82e3eaeb1a5938fa69d1a292f777c8c9feb7c509819c3d37a5a",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:a6923247e52bfb9d8a31e171e32f67287186cf06de9c294e9991763101150e1a",
+      "text": "The assessment of soil quality is inherently context-dependent, as the relevant indicators vary with land use type, regional environmental conditions, and management objectives. For agricultural systems, chemical and physical properties (e.g., pH, electrical conductivity, texture) are often prioritized, whereas horticultural applications place additional emphasis on fertility characteristics such as micronutrient availability [2,3]. This variability in indicator selection has made the definition and quantification of soil quality a persistent challenge. To address this, researchers have developed quantitative frameworks that integrate multiple soil attributes into a single, interpretable metric the soil quality index (SQI) [4]. An SQI synthesizes information from diverse soil properties, enabling a comprehensive evaluation of soil health and providing a basis for comparing management practices or land-use systems.",
+      "textSha256": "a6923247e52bfb9d8a31e171e32f67287186cf06de9c294e9991763101150e1a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:a72a7d581641a55862fc7e916da9310a58bcb55c539f0b132ac5b0926f41f77a",
+      "text": "Leaf nutrient concentrations (Zn, Cu, Fe, Mn, Na, K, OM) in new and old orchards are summarized in Table 2. The results showed distinct trends: leaf Zn, Fe, and Na concentrations were higher in the old orchard, while leaf Cu and K were higher in the new orchard. Leaf OM was slightly higher in the new orchard (mean 10.14%) compared to the old orchard (9.81%), though the difference was not large. The higher concentrations of most nutrients in the old orchard are likely attributed to denser vegetation and greater organic matter production, which enhance nutrient absorption and transfer from soil to plants.",
+      "textSha256": "a72a7d581641a55862fc7e916da9310a58bcb55c539f0b132ac5b0926f41f77a",
+      "section": "Effect of orchard age and soil depth on leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:aad2e1d3c34a7adc8594016ef5c0b6988b61d7aad6c4d4c1227465c7f7b35ec6",
+      "text": "The highest SQI was observed for IQI based on MDS in the subsurface soil of the new orchard (0.61), while the lowest was NQI based on MDS in the surface soil of the new orchard (0.17) (Fig 3). Different statistical letters indicated significant differences based on Duncan's Multiple Range Test at p < 0.05.",
+      "textSha256": "aad2e1d3c34a7adc8594016ef5c0b6988b61d7aad6c4d4c1227465c7f7b35ec6",
+      "section": "Soil quality index (SQI) responses.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:ae87e7bcfe182e2942176068a912028ae8116d64ced9445e2125366bb96f9807",
+      "text": "Orthogonal or negatively correlated vectors may indicate antagonistic interactions [52] or competition [53] for uptake sites, a phenomenon well-documented in calcareous or high-pH soils.",
+      "textSha256": "ae87e7bcfe182e2942176068a912028ae8116d64ced9445e2125366bb96f9807",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:b3622a0e965d5fcf5891f839dabcc58297752d2dee2fbce1af9f8eeaa0c98796",
+      "text": "PCA was employed to select key indicators (Tables 3 and 4), and weights were calculated for each indicator (Tables 5 and 6).",
+      "textSha256": "b3622a0e965d5fcf5891f839dabcc58297752d2dee2fbce1af9f8eeaa0c98796",
+      "section": "Variable long-term orchard management effects on soil quality",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:b58a0d693289bd7e304a05bbf0ceed56d49a958896f74cdd43fd9619c19118f5",
+      "text": "Based on our findings and drawing on the conceptual framework proposed by Zheng et al. [18], the relationship between soil quality and orchard age may follow a non-linear pattern. Zheng et al. [18] proposed three stages in citrus orchard systems: (1) a recovery stage in newly established orchards (up to 15 years), (2) a maximum yield stage (15–20 years), and (3) a decline stage (> 20 years) where soil degradation may occur if not managed properly. Our findings, showing lower SQI in the old orchard (30 + years) compared to the new orchard (15 years), are consistent with the decline stage of this conceptual model. However, we emphasize that our study included only two age points, and longitudinal studies encompassing multiple age classes would be necessary to confirm this trajectory. The three-stage model should therefore be viewed as a useful conceptual framework rather than a definitive characterization of the relationship.",
+      "textSha256": "b58a0d693289bd7e304a05bbf0ceed56d49a958896f74cdd43fd9619c19118f5",
+      "section": "Interpretation of orchard age and soil quality relationship",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:b5fb78898c5c0c61e0e512035fbedabfc3fe4c81d07e5b48f005510c16a7da9a",
+      "text": "Correlation matrices (Fig 1a–d) and PCA biplots (Fig 2a–d) were used to examine relationships between soil properties and leaf nutrient concentrations across orchard types and depths.",
+      "textSha256": "b5fb78898c5c0c61e0e512035fbedabfc3fe4c81d07e5b48f005510c16a7da9a",
+      "section": "Relationships between soil properties and leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:b7751e28adc26a724be65487a5eed4311ddadfdde6a84e1bf80ff8ff3be3e6ce",
+      "text": "CA, data were standardized using Z-score transformation (mean = 0, standard deviation = 1) to ensure that variables with different measurement scales contributed equally to the analysis, as recommended for ecological and soil quality studies [8,30].",
+      "textSha256": "b7751e28adc26a724be65487a5eed4311ddadfdde6a84e1bf80ff8ff3be3e6ce",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:b827d5beac619425a1bfdfbc43b2259df4efdea471b0e2436bd613cc6357a83b",
+      "text": "Our findings showed that the highest SQI (0.61) was in the subsurface soil of the new orchard using the MDS-based IQI, while the lowest (0.17) was in the topsoil of the new orchard using the MDS-based NQI. The IQI performed better than the NQI in the subsurface soils, while the NQI performed better for the topsoil. These results indicate that the choice of indexing method and soil depth significantly affect the assessment of soil quality. The IQI method is more sensitive to subsurface conditions, probably due to the integration of several indices that reflect deeper rooting zone processes, while the NQI method seems more suitable for topsoils, where nutrient and organic matter dynamics are more dominant. Higher R2 values for IQI in subsurface soils indicate stronger agreement between the total and MDS, meaning that a reduced set of indices can effectively represent the overall soil quality at depth. Conversely, the lower R2 for NQI in old orchard surface soils (0.38) suggests that surface degradation or management history may reduce the representativeness of the minimum data set. In general, the choice of a specific depth index is crucial for accurate estimation of SQI.",
+      "textSha256": "b827d5beac619425a1bfdfbc43b2259df4efdea471b0e2436bd613cc6357a83b",
+      "section": "Interpretation of SQI comparisons",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:bc0684294b4c2bda5d9f0de81a759bf16be5a50e9536fdaee466125face2e45a",
+      "text": "Therefore, the present study aimed to: (1) evaluate soil quality indices using both TDS and MDS indicators (derived via PCA) in old and newly established citrus orchards; (2) examine the influence of soil depth (0–20 cm and 20–40 cm) on SQI values and individual indicators; (3) identify the most influential soil properties affecting quality across age and depth gradients; and (4) perform correlation analyses between measured soil and plant properties to inform sustainable management recommendations.",
+      "textSha256": "bc0684294b4c2bda5d9f0de81a759bf16be5a50e9536fdaee466125face2e45a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:bc799e090d34231c094d8820499ed3a20357c4d904f243ca20dba246e77de8f2",
+      "text": "The Kaiser-Meyer-Olkin (KMO) measure of sampling adequacy (KMO > 0.6) and Bartlett's test of sphericity (p < 0.05) were employed to verify the suitability of the data for PCA [38].",
+      "textSha256": "bc799e090d34231c094d8820499ed3a20357c4d904f243ca20dba246e77de8f2",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:be15f0fa47f2675c8730a52a34318f30cfa1c91649b2e4ce0d19b1dcb87df45e",
+      "text": "According to the findings of Sarah et al. [43], OM declined with soil depth in both new and old studied area due to the impact of stratification, as citrus plant leaves accumulated on the surface under undisturbed conditions like no-till conditions, which is changed into organic matter. Furthermore, they showed that in addition to OM, the average concentrations of lead (Pb), Cu, and Zn in the soil of the old area were higher than those of the new area. Their results are similar to the findings of study.",
+      "textSha256": "be15f0fa47f2675c8730a52a34318f30cfa1c91649b2e4ce0d19b1dcb87df45e",
+      "section": "Interpretation of statistical characteristics",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:be46822fd1c689ddb6cc1ab68eaf700e28b3e3095368689bd3c42b08335536e7",
+      "text": "Overall, long-term orchard management significantly affected soil quality, with depth exerting a stronger influence than age. The MDS approach proved effective in representing soil quality, particularly in subsurface layers and older orchards, supporting its use for simplified yet reliable soil quality assessments.",
+      "textSha256": "be46822fd1c689ddb6cc1ab68eaf700e28b3e3095368689bd3c42b08335536e7",
+      "section": "Comparison of TDS and MDS performance.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:beca8210fad452ff73c48258f96c25bfde9b839f1dc9732d20afeb999b540e32",
+      "text": "To transform measured values into comparable scores, a linear scoring method was employed. Three types of scoring functions were developed based on each indicator's effect on soil quality [36]:",
+      "textSha256": "beca8210fad452ff73c48258f96c25bfde9b839f1dc9732d20afeb999b540e32",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:c131d8fe8c8720b8d85b6459cc57522803d79bd132fbc0ce6e9136d7b45fbf0a",
+      "text": "For the old orchard surface soil, three PCs explained 70.25% of the variance, with Zn, Fe, Mn, and pH (PC1, 0.73, 0.72, 0.76, −0.79), K/ECe (PC2, 0.74/0.71), and Cu (PC3, 0.84) selected for MDS (Table 4). Based on SC, for PC1 all indicators except Cu and K were most effective; for PC2, K and ECe; and for PC3, Zn and Cu. For the old orchard subsurface soil, four PCs explained 81.51% of the variance, with Zn, Mn, and ECe (PC1, 0.72, 0.76, 0.72), Cu (PC2, 0.64), Fe (PC3, 0.80), and SOM/K (PC4, 0.56, 0.57) identified as key indicators.",
+      "textSha256": "c131d8fe8c8720b8d85b6459cc57522803d79bd132fbc0ce6e9136d7b45fbf0a",
+      "section": "Variable long-term orchard management effects on soil quality",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:c2cc68fd06a20dae710f9444b5968c80fe178ad7f4d15fb2126a336f7a42ad58",
+      "text": "Results showed that in both orchards, most soil properties (except pH and extractable K) decreased with depth, with the old orchard showing higher surface-soil values, likely due to greater accumulation of SOM from surface deposition of citrus plant leaves over the years from denser vegetation. Furthermore, leaf nutrient concentrations varied between orchards, with some elements higher in the new orchard and others higher in the old, reflecting differences in soil-to-plant transfer and OM formation. Tiwari et al [40] reported that SOM and N content increased with increasing orchard age; however, pH decreased. According to Deng et al. [41], orchard age changed rhizosphere soil organic carbon, and declined its stability. They stated that orchard age is a vital factor shaping soil biological processes and carbon dynamic. Hou et al. [42] reported that apple yields improved significantly as a function of the soil quality in 0–20 cm soil depth in the 8–13- and 14–17-year-old stands, but declined in 18–31-year-old apple orchards. Their results indicated the relationship between soil quality and apple yield, for the 20–40 cm soil depth, was statistically significant only in 14–17-year-old ",
+      "textSha256": "c2cc68fd06a20dae710f9444b5968c80fe178ad7f4d15fb2126a336f7a42ad58",
+      "section": "Interpretation of statistical characteristics",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:c723b00bc65382b5cb4c3b09bc8d6701a3be881b17f23cb354f0b7f81b23e817",
+      "text": "Two-way ANOVA (S4 Table) revealed that both age and depth significantly affected leaf Zn, Cu, Fe, and Mn, with depth effects consistently stronger. Leaf Na showed no significant effects from either factor. Leaf K was significantly affected only by depth (p = 0.004), with age approaching significance (p = 0.066). All interactions were non-significant, reinforcing the additive model. These findings indicate that long-term orchard management alters leaf nutrient profiles, but the magnitude of change is depth-dependent and element-specific.",
+      "textSha256": "c723b00bc65382b5cb4c3b09bc8d6701a3be881b17f23cb354f0b7f81b23e817",
+      "section": "Effect of orchard age and soil depth on leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:c7c754191faad48b734ab12075700f793acefb79c595c6d689942e3bdec13a29",
+      "text": "Soil quality consists of two components: an intrinsic aspect that reflects the soil's inherent ability to support crop growth, and a dynamic aspect that is shaped by management practices [59]. Soil quality consists of two components: an intrinsic aspect that reflects the soil's inherent ability to support crop growth, and a dynamic aspect that is shaped by the practices of the soil user or manager. SOM embodies both of these dimensions; it is intrinsic because the total amount of SOM is linked to the soil's aggregate size distribution, and it is dynamic due to the continuous addition of organic material into the soil [60].",
+      "textSha256": "c7c754191faad48b734ab12075700f793acefb79c595c6d689942e3bdec13a29",
+      "section": "Interpretation of ECe relationships",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:cb40ba11f71ae851d2666cf853b3d49ed0697dacf77a45989446b0773ddc11ae",
+      "text": "The pattern aligns with findings from Rahmanipour et al. [50] and Qi et al. [4], who similarly observed that IQI performed well in stable soil environments. The stronger performance of IQI in subsurface soils likely reflects the fact that this method accounts for the relative importance of each indicator through weighting, whereas NQI emphasizes limiting factors that may be less relevant in deeper, more stable soil horizons.",
+      "textSha256": "cb40ba11f71ae851d2666cf853b3d49ed0697dacf77a45989446b0773ddc11ae",
+      "section": "Interpretation of SQI comparisons",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:d15f303c75c7f6ce6b1072205336e5493fce0ad60f5bea9fdbb859edfb671eb3",
+      "text": "In the new orchard, the MDS included K and SOM for the surface soil, and Mn, Cu, SOM, and Fe/K for the subsurface soil. In the old orchard, the MDS included Zn, Fe, Mn, K, and Cu for the surface soil, and Zn, Mn, ECe, Cu, Fe, and SOM/K for the subsurface soil. The total variance explained ranged from 63.1% to 81.5%. PC1 was consistently dominated by micronutrients (Mn, Zn, Fe), while deeper layers required additional indicators (ECe, SOM, Cu) to capture subsurface variance. These results indicate that micronutrient availability and organic matter status are key drivers of soil quality in both orchards, while salinity becomes more important in deeper layers. The selection of Zn as an MDS indicator is consistent with its essential role in plant physiological functions, including membrane integrity and reproduction [45]. Soil available Zn has been recognized as a significant indicator for integrated SQI [46], and Li et al. [47] reported that available Zn can evaluate soil nutrient availability and plant production.",
+      "textSha256": "d15f303c75c7f6ce6b1072205336e5493fce0ad60f5bea9fdbb859edfb671eb3",
+      "section": "Interpretation of PCA and MDS results",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:d418d9d3e46c92523ed540341ca1a385e2f7ca980908fe4e400f1db5ab51d55f",
+      "text": "In this study, two widely used soil quality indices were calculated: the Integrated Quality Index (IQI) and the Nemoro Quality Index (NQI). Both indices were computed separately using (1) all 15 indicators of the Total Data Set (TDS) and (2) the selected indicators of the Minimum Data Set (MDS).",
+      "textSha256": "d418d9d3e46c92523ed540341ca1a385e2f7ca980908fe4e400f1db5ab51d55f",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:d58dabdfcd5b7fa53fd53948e3891f2de83346f86979f2d5f9d57d0a31cd8918",
+      "text": "All soil and plant analyses were performed with appropriate quality control measures. For soil analysis, reagent blanks and certified reference materials were included in each analytical batch to verify accuracy. All measurements were conducted in triplicate, and mean values were reported. Instrument calibration was performed daily using standard solutions prepared from analytical-grade reagents. For atomic absorption spectrophotometry, calibration curves were constructed using six concentrations levels (r2 > 0.995) for each element, and matrix-matched standards were used where applicable. Quality control samples were analyzed every 10 samples to monitor instrumental drift, and samples were re-analyzed if the coefficient of variation exceeded 5%. For ECe and pH measurements, the instruments were calibrated using standard buffer solutions (pH 4.0, 7.0, and 10.0) and standard KCl solutions (0.01 M and 0.1 M) for ECe, respectively. Organic carbon analysis included reagent blanks and recovery tests using glucose as a standard, with recoveries ranging from 95–105%.",
+      "textSha256": "d58dabdfcd5b7fa53fd53948e3891f2de83346f86979f2d5f9d57d0a31cd8918",
+      "section": "Plant analysis.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:da35478fd45de6f957d3821820da2d3920202bd31c041df42381c0cf28807bce",
+      "text": "“Less is better” function (S = 1 − X / Xmax): Applied to ECe, as high ECe values indicate salinity stress and are detrimental to soil quality.",
+      "textSha256": "da35478fd45de6f957d3821820da2d3920202bd31c041df42381c0cf28807bce",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:da4f182051a6763ed905558fc10dff6825c39f42648224e7e93e73bb6bc7b367",
+      "text": "Citrus orchards represent a significant agricultural sector globally, with Iran ranking among the top ten citrus-producing countries [19]. In Iran, citrus cultivation occupies approximately 280,000 hectares, with the southern provinces, including Kerman (where this study was conducted), being major production areas [20].",
+      "textSha256": "da4f182051a6763ed905558fc10dff6825c39f42648224e7e93e73bb6bc7b367",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:dbcfde4a1c52557811afe2d6dc3b7b0e49e885c21f82a3f881819a5b1debfa3c",
+      "text": "In the old orchard surface soil (Fig 1c) strong correlations were found for Fe (r = 0.75, p < 0.001) and Mn (r = 0.60). Strong ECe–leaf Na relationship suggested that salinity directly influences sodium uptake in leaves.",
+      "textSha256": "dbcfde4a1c52557811afe2d6dc3b7b0e49e885c21f82a3f881819a5b1debfa3c",
+      "section": "Relationships between soil properties and leaf nutrient concentrations",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:df09b69870a54ee75120463623e4ee0812f9df9d6ac7f39df3079ba4795c9d05",
+      "text": "The collected data were analyzed using a two-way analysis of variance (ANOVA) with orchard age (new vs. old) and soil depth (0–20 cm and 20–40 cm) as fixed factors. This represents a factorial treatment structure (2 × 2) applied to samples collected from a cross-sectional survey. Sampling was conducted using a stratified systematic design. The orchard area was first divided into three strata (sections) based on tree rows. Within each stratum, 10 sampling points were selected systematically at 10 m intervals along transects parallel to the tree rows. This approach ensured representative coverage of each orchard while accounting for potential spatial variability in soil properties. The combination of stratification and systematic sampling is appropriate for this study as it provides good spatial coverage, is practically feasible in orchard systems, and allows for the detection of spatial patterns if present [37]. Prior to statistical analyses, data were assessed for normality using the Shapiro-Wilk test and for homogeneity of variances using Levene's test. Data transformations (logarithmic or square-root) were applied where necessary to meet the assumptions of parametric tests. For P",
+      "textSha256": "df09b69870a54ee75120463623e4ee0812f9df9d6ac7f39df3079ba4795c9d05",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:df52e98ae063311e41dc112dd8e3ef72fca3ac57f7ff9b917fe38b3007c84305",
+      "text": "To assess soil quality, a comprehensive Total Data Set (TDS) was first established, comprising all 15 measured soil properties. These included DTPA-extractable Zn, Cu, Fe, Mn, soil organic matter (SOM), extractable K, ECe, and pH. These indicators were selected based on their well-documented roles in soil quality assessment and their representation of key soil functions, including nutrient availability, organic matter status, salinity, and acidity [3,4,32].",
+      "textSha256": "df52e98ae063311e41dc112dd8e3ef72fca3ac57f7ff9b917fe38b3007c84305",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:e4670a0a01871a6b9b9f2661dec705947815c5a4c2c6ac084a3bdddebdc0091d",
+      "text": "Beyond methodological considerations, soil quality is dynamically influenced by management practices, land-use history, and environmental gradients. Long-term applications of fertilizers, organic amendments, and tillage regimes can fundamentally alter soil chemical and physical properties, leading to divergent soil quality trajectories even under similar land use [15]. In perennial cropping systems, orchard age is a particularly important temporal factor. For example, Liu et al. [16] observed that in apple orchards, soil organic matter and macronutrients initially increased with cultivation age but later stabilized, while pH declined progressively. Similarly, Hazarika et al. [17] reported that the combined effects of orchard age and management practices shaped soil quality variability in monsoon-climate fruit orchards. More recently, Zheng et al. [18] proposed a three-stage model for citrus terrace systems, describing recovery, peak productivity, and decline phases corresponding to orchard age. Soil depth constitutes an equally critical spatial dimension, as surface layers (0–20 cm) are directly influenced by management inputs and root activity, whereas deeper layers (20–40 cm and ",
+      "textSha256": "e4670a0a01871a6b9b9f2661dec705947815c5a4c2c6ac084a3bdddebdc0091d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:e62df8d7ebafe61703f47320d32ae077206519d5dd291e4aa1aabeb89d76f246",
+      "text": "In subsurface soils (Fig 1b and 1d), the tighter clustering of vectors often indicates stronger geochemical control (e.g., parent material, clay organic complexes), with less influence from short-term management practices. The similar explained variance between depths implies that subsurface nutrient reserves still play a significant role in overall plant nutrition, particularly for deeper-rooted mature trees.",
+      "textSha256": "e62df8d7ebafe61703f47320d32ae077206519d5dd291e4aa1aabeb89d76f246",
+      "section": "Interpretation of PCA biplots",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:e804362b3df32d8a6139c7ffd7dfc6924b17bc14c46d9d5349a602bd91e48a3a",
+      "text": "To reduce analytical costs and eliminate redundant indicators, an MDS was derived from the TDS using PCA, following Andrews et al. [3], Islam et al. [33], and Sinha et al. [34]. The procedure consisted of four sequential steps:",
+      "textSha256": "e804362b3df32d8a6139c7ffd7dfc6924b17bc14c46d9d5349a602bd91e48a3a",
+      "section": "Integrated methodology for soil quality assessment",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:efdee985b6207ac0e5a55d54bc40e59eef8de1ec3bb534ca2880641d3b209a34",
+      "text": "Leaf samples were washed with distilled water, dried at 65°C for 48 hours, and ground using an electric mill. A 0.5 g subsample was ashed at 550°C for 4 hours, and the ash was dissolved in 2 M HCl. The solution was filtered through Whatman No. 42 filter paper. Elemental concentrations (leaf Zn, Cu, Fe, Mn) were determined by atomic absorption spectrophotometry (WA 670 G, Shimadzu, Japan), while leaf K and Na were determined by flame photometry (Model 410 Classic, UK) [30]. Organic carbon in leaf samples was determined by the wet oxidation method [31].",
+      "textSha256": "efdee985b6207ac0e5a55d54bc40e59eef8de1ec3bb534ca2880641d3b209a34",
+      "section": "Plant analysis.",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:f42a81ab7639cd49f135da87df63f304f31e6cccf032be6884e5714ef571d055",
+      "text": "The absence of an interaction simplifies interpretation: older orchards and deeper soil layers independently reduce soil quality (S5 Table). Total metals uniquely show significant interactions, indicating complex depth × age dynamics in nutrient accumulation, possibly due to differential leaching, root uptake, or fertilization history. The continuous decrease from topsoil to subsoil in all indicators highlights the importance of topsoil management in maintaining garden soil health.",
+      "textSha256": "f42a81ab7639cd49f135da87df63f304f31e6cccf032be6884e5714ef571d055",
+      "section": "Interpretation of Two-Way ANOVA results",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:f5df91fb41335fcf2c500c5464f97ee880de44bf14309ac2e9aa88a19db7db50",
+      "text": "Xue et al. [48] showed that based on soil physicochemical and biological properties, SQI for orchard increased noticeably in the 20 years and kept stable in 20–30 years. These results are different with findings of Slade and Wells [49].",
+      "textSha256": "f5df91fb41335fcf2c500c5464f97ee880de44bf14309ac2e9aa88a19db7db50",
+      "section": "Interpretation of SQI comparisons",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351376:fe73f8ac4e8a4e389a3df07bb4419e160705f534c32a7765f987085fa29debba",
+      "text": "Soil is a finite and non-renewable resource that underpins global food production, nutrient cycling, and ecosystem resilience. With the world population projected to exceed 9 billion by 2050, ensuring food security has become one of the most pressing challenges of the twenty-first century. Achieving this goal depends not only on increasing crop yields but also on maintaining the long-term health and functionality of agricultural soils. In this context, soil quality defined as the capacity of soil to sustain biological productivity, maintain environmental quality, and promote plant and animal health has emerged as a critical determinant of sustainable production systems [1]. Unlike soil fertility, which refers specifically to the soil's ability to supply essential nutrients, soil quality is a broader, integrative concept that encompasses physical, chemical, and biological attributes [1].",
+      "textSha256": "fe73f8ac4e8a4e389a3df07bb4419e160705f534c32a7765f987085fa29debba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847325",
+        "doi": "10.1371/journal.pone.0351376",
+        "url": "https://doi.org/10.1371/journal.pone.0351376",
+        "title": "Soil quality assessment in young and mature citrus orchards: Depth-dependent variations and comparison of total and minimum data set approaches",
+        "authors": [
+          "Maryam Zahedifar",
+          "Vahideh Sadeghizadeh",
+          "Niloofar Sadri",
+          "Ali Akbar Moosavi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fb287161b349a77f51547a82f08929f12e06885b256d003d580fefc82e6cb20",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847325&retmode=xml",
+        "retrievalSha256": "2841e59e4485e9380407ea46f299c986d6a7641fb9c1363840c4282acb4ca5a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

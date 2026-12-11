@@ -1,0 +1,1373 @@
+{
+  "source": {
+    "pmcid": "PMC11023196",
+    "doi": "10.1371/journal.pone.0298464",
+    "url": "https://doi.org/10.1371/journal.pone.0298464",
+    "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+    "authors": [
+      "Jessica L. Couture",
+      "Darcy Bradley",
+      "Benjamin S. Halpern",
+      "Steven D. Gaines"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+    "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0298464:08b4b3c348c3bda1e337e8c823a273e5efb2a6120fe465e0a256effca51a563b",
+      "text": "de a benefit to local wild populations, while excessive waste and parasite or disease transmission can cause harm (e.g., through alterations of natural mortality and growth rates) to wild populations [17, 18, 23–26] (Fig 1).",
+      "textSha256": "08b4b3c348c3bda1e337e8c823a273e5efb2a6120fe465e0a256effca51a563b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:0bcbba58185e19c82db8b52f97fdf1f7c27238b331f8a7cd33aae91ec816927a",
+      "text": "Interactions between aggregation at farms and smaller farm areas could provide synergistic benefits to local fishing, especially for smaller to moderate total farm areas (with catches increasing up to 35% over BAU). For farm areas >10% of the simulated area, benefits to fishing peaked at lower levels of attraction suggesting a stronger FAD effect from smaller farms. At low levels, aggregation increases the number of individuals receiving any benefits from the farm but is still weak enough to allow those that reaped the benefits from protected farm habitat to leave to fishable areas more frequently. Given the relatively limited amount of area currently occupied by marine aquaculture, these results suggest there is substantial scope for well-designed and managed farms to create future fisheries benefits. Increases in farm benefits to the growth of individual fish, which may be an important motivator for fish attraction, subsequently spilled over to predictably benefit nearby fishable areas. Smaller farm designs yielded benefits over BAU scenarios that were only achievable with far larger total farm areas in the absence of aggregation (Fig 3D). Given the potentially strong synergistic",
+      "textSha256": "0bcbba58185e19c82db8b52f97fdf1f7c27238b331f8a7cd33aae91ec816927a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:0e3e81fd5141145a9317e2c5def603f9c8cdacdd0254f8a7c949745d5a59a6ee",
+      "text": " interactions between aggregation at farms and farm design, understanding the movement patterns of key stocks of interest and how such patterns will be modified by ocean aquaculture is important for strategically designing the ideal sizing and spacing of new ocean farms in different ecosystem settings.",
+      "textSha256": "0e3e81fd5141145a9317e2c5def603f9c8cdacdd0254f8a7c949745d5a59a6ee",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:1034b8afd16663288877ddce7581475fe2b80c051b1ec0f7c269c67ac837b71f",
+      "text": "anagement. Smaller farms increased access to farms via an increased edge to area ratio, which increased aggregation rates of wild individuals more quickly, leading to more rapid benefits from increased aggregation sizes within farms and subsequent protection from fishing. In order to apply these insights to the strategic design and planning of an ocean farm, a clear understanding of each parameter is needed for a given ocean farm setting.",
+      "textSha256": "1034b8afd16663288877ddce7581475fe2b80c051b1ec0f7c269c67ac837b71f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:1dd1eb3964fb28947eecd370033ce5a09a9e7e627a555ad972d3034411e39ce7",
+      "text": "izing co-management of these closely connected sectors and guiding sustainable seafood production into the future [8].",
+      "textSha256": "1dd1eb3964fb28947eecd370033ce5a09a9e7e627a555ad972d3034411e39ce7",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:2202bdcba4c8528cac37a23021088540a76dac74c26ff656068bd96317c179cf",
+      "text": "Marine aquaculture can alter the population dynamics of local wild species through three key mechanisms, which vary in their expected influence and intensity by farm type, farmed species, environment, and wild species characteristics, among other factors [9–11]. First, the added physical structure of the farm may aggregate wild species by providing structure for habitat. Case studies have documented attraction of wild organisms to farm areas [12–14] and increased biomass at and around farms [13, 15, 16]. Second, farming operations often restrict other ocean uses, including wild capture fisheries, which may impact the population dynamics of target species and the economics of the fisheries through the redistribution of fishing effort following farm installation [17–19]. Size, spacing, design, and other regulations will influence access to fish at and around farms. Third, the application and accumulation of excess feed in finfish farms, fouling on aquaculture infrastructure, and wastes from cultured organisms can also have positive (e.g., nutritional supplements) and negative (e.g., disease) impacts on the surrounding ecosystem [20–22]. Food subsidies, if moderate in scope, can provi",
+      "textSha256": "2202bdcba4c8528cac37a23021088540a76dac74c26ff656068bd96317c179cf",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:22522acfef246c99e6487d27b445260387a58524b9000b8c69fe6d41d9604c79",
+      "text": "Aggregation at farms was modeled as a combination of behavioral responses to the altered habitat structure created by farms: attraction, varying movement towards a farm, and retention, increasing the likelihood of individual persistence around farms. Aggregation improved benefits to total biomass across all scenarios, with faster aggregation (higher levels of attraction) leading to greater increases in wild populations (S1 File). Modest levels of aggregation at farms also caused increases in total catch for both strongly and weakly managed fisheries, with a few notable exceptions (Fig 3). Under strong fisheries management (i.e., those fished at MSY), benefits resulted when total farm areas were low to moderate (areas < 15–25% of the total area depending on the level of attraction), with significant fishing losses occurring with larger farm areas. Biomass also increased more rapidly as attraction increased under strong fisheries management (S1 File). Increases in the levels of attraction eventually led to losses to total catches (up to 20% losses depending on total farm area), because too many fish became inaccessible. However, for all levels of attraction, total biomass of the popu",
+      "textSha256": "22522acfef246c99e6487d27b445260387a58524b9000b8c69fe6d41d9604c79",
+      "section": "3.1 Aggregation at farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:24d6fde2090f9581069e1833fc258904900c7db27d998c5d5db08e07d5665085",
+      "text": "Under weak fishery management, fisheries’ benefits from farms were even greater, with yields increasing up to 33% over BAU scenarios with no farms. Increasing attraction led to the greatest benefits for smaller total farm area (up to 10% farms) for weakly managed fisheries. These benefits to fishing occur only after a period of significant initial fisheries losses since the benefits require time for populations in farms to grow and subsequently spill over to fished areas. Time to recovery was delayed and losses were greater with increasing attraction due to greater initial removal of biomass from fishable areas following farm establishment. Accordingly, benefits to total biomass accumulated more quickly with higher levels of attraction (S1 File), because more fish were immediately protected from fishing.",
+      "textSha256": "24d6fde2090f9581069e1833fc258904900c7db27d998c5d5db08e07d5665085",
+      "section": "3.1 Aggregation at farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:3658908729a9f2c7e745726ee97dd64ad6c2a3b28aab0c8b5f5d13980e888726",
+      "text": "Aggregation was modeled as attraction, A, to farm spaces because of increased individual growth rates at farms. Attraction to the farm controlled the rate at which individuals were able to aggregate and was modeled by an increased likelihood of directional movement towards the farm when within an indicated vicinity, or zone of influence (ZOI). Therefore, attraction, A, increased the likelihood of movement to farm patches, jfarm from patches within a designated distance from the farm, iZOI, relative to movement to other patches, jnon−farm, where A is a scalar multiplier greater than one: piZOI,jfarm=e−di,j2A2σm2 (4)",
+      "textSha256": "3658908729a9f2c7e745726ee97dd64ad6c2a3b28aab0c8b5f5d13980e888726",
+      "section": "2.2.1 Aggregation at farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:459f154d6ad0c71a59a1b37531c807cca309dbe1546cbe6891be80694b53aa3b",
+      "text": "Although our results suggest potential benefits from farm alterations to fish movement patterns and protection from fishing conferred by ocean farms, these benefits can be significantly compromised by detrimental farm effects on individual fish performance. Negative farm impacts need to be minimized to support a healthy ecosystem and a healthy fishery. Still, these results suggest that the expected trade-offs between different farm designs, modification to movement, and direct impacts to fitness can lead to surprising results, such as benefits to catches despite increased stress to individuals around farms (Fig 4D). Whether benefits or losses to fishing would result from the introduction of a farm is contingent on these trade-offs between benefits from protection and damage from the farm. How these confounding impacts actually interact at farms has not been tested in situ, but we demonstrate here that complex outcomes from competing or conflicting impacts could lead to unanticipated results, highlighting the need for a better understanding of the interactions between these individual impacts and species of interest. Nonetheless, designing ocean farms to avoid such tradeoffs, wherev",
+      "textSha256": "459f154d6ad0c71a59a1b37531c807cca309dbe1546cbe6891be80694b53aa3b",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:5b2a4c0e83ccd42041bc43c41b790c04406d9b46e2ee8e6e8908d5cbc63c30f0",
+      "text": "astes, and/or product mortality). Therefore, further empirical research is needed to characterize if and how ocean farms might cause interruptions to migrations and longer distance movement. While data are lacking to properly quantify rates of aggregation at a farm, there is less information still on the retention times of wild species once they arrive at ocean farms, which is an important factor in quantifying the total aggregation effects of a farm.",
+      "textSha256": "5b2a4c0e83ccd42041bc43c41b790c04406d9b46e2ee8e6e8908d5cbc63c30f0",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:5f4955c1f5af129799499a14e4a091d95ca07b0e33e6ee324f7574f250648183",
+      "text": "Farm design was simulated in several configurations to test how siting and planning might affect the outcomes of farm impacts to wild capture fisheries. Total farm area was modeled as one large contiguous farm and as a network of equal sized smaller farms. Dividing up total farm area into networks of smaller farms increased the benefits of aggregation to fishing catches in both fishery management scenarios (Fig 3). Well managed fisheries experienced a maximum 9% increase in catches over BAU with multiple farms (compared to only a 4% maximum increase under the one large farm design). Similarly, open access fisheries saw a maximum increase in catches of 33% over BAU with multiple farms (compared to only an 11% maximum increase with one large farm). Smaller farms also shortened the time to recovery of fishing yields after farm introduction when management was weak. Initial fishing losses were less severe than with large contiguous farms (S1 File).",
+      "textSha256": "5f4955c1f5af129799499a14e4a091d95ca07b0e33e6ee324f7574f250648183",
+      "section": "3.2 Farm design",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:62954adc9076c455269eb3d06c27e4834c5cf0f22f2db637fe897efa15c96445",
+      "text": "o better inform how to manage coastal systems.",
+      "textSha256": "62954adc9076c455269eb3d06c27e4834c5cf0f22f2db637fe897efa15c96445",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:65f64a008d8f76167bfc28268fe15a6b590ad2187d376d8b786c7327645db1f5",
+      "text": "To test the impacts of ocean farms on wild populations and fisheries, we modified the Ovando et al. 2016 MPA model which addressed protection from fishing to incorporate two potential additional farm impacts: 1) aggregation modeled as attraction to farms because of altered habitat and increased carrying capacity at farms, 2) impacts on individual fitness (Fig 1). These three elements are varied across parameter spaces to assess how each affects population biomass and fishery catches. Farm design is also changed by varying the number and size of farms to understand the role of farm siting. Particular patches in the 100-patch array were indicated as farm patches based on the farm size and design scenario being run, and these farm patches experienced the modifications described below.",
+      "textSha256": "65f64a008d8f76167bfc28268fe15a6b590ad2187d376d8b786c7327645db1f5",
+      "section": "2.2 The aquaculture farms model",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:6ad9f1bfe915cfd133109a4f35bdf2f729ad8099edc8f15cdafa196ded346d26",
+      "text": "er possible, are likely to provide greater conservation and fisheries benefits.",
+      "textSha256": "6ad9f1bfe915cfd133109a4f35bdf2f729ad8099edc8f15cdafa196ded346d26",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:6de4557177d03b8c96b65a0e0dbced7d7de9b9621a222569065dd3a1229fc426",
+      "text": "Adult movement is calculated for each time step using a Gaussian movement kernel to calculate the probability of moving from one patch to another. Probabilities are based on the distance between patches, and a static movement parameter that scales movement to specified species mobility. The probability of movement from patch i to patch j is pi,j=e−di,j22σm2 (1) where d is the distance between i and j in number of patches and σm scales movement for a species based on a species range parameter. The sum of movement probabilities from a given patch, pi, to all other patches is 1. Edges are wrapped to avoid edge effects in movement.",
+      "textSha256": "6de4557177d03b8c96b65a0e0dbced7d7de9b9621a222569065dd3a1229fc426",
+      "section": "2.1.1 Population model",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:7546bd07f371b0e7ffcd77240042fadc2389da0d55036d0a78998b00507162a3",
+      "text": "Movement patterns around farms played a dominant role in our forecasts of outcomes for wild capture fisheries with the introduction of aquaculture. Unfortunately, our empirical understanding of behavioral responses of fishes, such as aggregation rates and their propensity to move from a farm across multiple fished species and farm types remains relatively limited, although the widespread use of FADs in many pelagic fisheries suggests that this attraction to new habitat likely plays a significant role in farm impacts [45, 46]. As ocean farms move further offshore [5, 47], the species they interact with will likely be even more highly mobile and migratory. As a result, farms will likely increasingly fill the FAD role of attracting fish to a known location without being able to provide much protection, which can enhance the predictability of high fishing yield locations, thereby enhancing potential economic yields even more than biomass yields. Fish associations with FADs are highly variable by species, season, other species found at the FAD [48]. Ocean farms could cause similar volatility in aggregations or more consistency or residency given regular biomass supplementation (feeds, w",
+      "textSha256": "7546bd07f371b0e7ffcd77240042fadc2389da0d55036d0a78998b00507162a3",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:756d0794c65507b0b29fb74da23dc69a8637e16a862a08029453ff3138bf16f6",
+      "text": "Through these different mechanisms, marine aquaculture can act both as something akin to a fish aggregating device (FAD), with fish attracted to and accumulating around its structure [19, 27, 28], and as a mini-marine protected area (MPA). Farms effectively provide refuge from fishing even though they individually tend to be small (<1 km2) [29] compared to MPAs (median size of 2.5 km2, and can reach >100,000 km2) [30]. Just as FADs are man-made structures used to concentrate naturally dispersed fish populations to increase fishing efficiency, aquaculture installations may provide a similar service to capture fisheries despite prohibiting fishing inside the farm itself, because fishers can fish the edge of the farm. FADs are especially effective for fisheries targeting pelagic species that tend to be highly mobile and broadly distributed [31, 32]. The growth of offshore ocean farms will likely increase interactions with pelagic fishes in ways that may make them more predictably accessible.",
+      "textSha256": "756d0794c65507b0b29fb74da23dc69a8637e16a862a08029453ff3138bf16f6",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:7decc7e595bf3f3d5aea4154149f6d4124d05b40737399bf20cf67375ce2f6b5",
+      "text": "When fish become resident at farms [16, 33] the protection conferred by aquaculture farms could also function as an ‘MPA’, serving a stock rebuilding function, particularly in overfished or weakly regulated fisheries [19, 34, 35]. Such protections could potentially provide spillover benefits to surrounding fisheries for some stocks [36, 37]. For example, a seabream farm in the NW Mediterranean found that farms were conferring protection to commercially targeted fish stocks; however, harvest by farm employees inside the farm prevented stock rebuilding and spillover from occurring [19]. Beyond protection, farms could serve to further modify wild fish population dynamics through the addition of nutrient input, e.g., via excess feeds, to the surrounding environment. Depending on the context and quantity of inputs, such added nutrients may augment or undermine these purported population and fishery benefits. Ocean-based aquaculture research has thus far focused on optimizing production and minimizing negative impacts to ocean ecosystems with few emerging studies investigating potential social [38] and ecological [11, 39] benefits. Our work examines the mechanisms of these interactions t",
+      "textSha256": "7decc7e595bf3f3d5aea4154149f6d4124d05b40737399bf20cf67375ce2f6b5",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:7e1f77744b72abe6738f677ff49335e36073b4aa598a197ac0b30600d571b64d",
+      "text": " the protective benefits of the MPA to wild populations by attracting more fish to the MPA [19], as long as farms do not cause excessive harm to wild populations or ecosystems (S1 File). Both wild fisheries and marine aquaculture are predicted to be increasingly significant food sources for human populations globally [3, 60]; understanding how to best plan for and manage these coexisting industries will allow us to efficiently produce diverse seafood products while also supporting robust and sustainable coastal economies and ecosystems into the future.",
+      "textSha256": "7e1f77744b72abe6738f677ff49335e36073b4aa598a197ac0b30600d571b64d",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:7f149d0569c136f581bfc367fc14114867f5ddd815c3b104b31c621fb4a23f41",
+      "text": "Farm derived benefits to wild populations coupled with attraction to the farm led to increases in catches for mobile species across farm areas (Fig 3A), although well managed sessile species saw fishery losses. Low mobility species maintained catches relatively consistent with pre-farm catches when benefits were derived from the farms. Negative impacts to wild populations at the farm caused declines in fishery catches for well managed fisheries. When fisheries were poorly managed, those targeting more mobile species did see benefits, despite damage to the wild populations (S1 File).",
+      "textSha256": "7f149d0569c136f581bfc367fc14114867f5ddd815c3b104b31c621fb4a23f41",
+      "section": "3.3 Impacts to survival from ocean farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:80d89337cfbf10f363dc4097eefc964c040a398d0d853bec81be5148d50f40fa",
+      "text": "ent is strong, requisite resources and local and institutional knowledge are more likely available to effectively adapt management to the new setting in a way that minimizes losses to fisheries. A better understanding of how fish behave around marine aquaculture farms will improve our ability to model interactions with marine farms and inform strategic planning of the design and scope of ocean farms to maximize benefits to both wild populations and local fishing.",
+      "textSha256": "80d89337cfbf10f363dc4097eefc964c040a398d0d853bec81be5148d50f40fa",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:81a350be17713d6e64c999914df445d080bed09ab04dd34bd7b5ffdd86e54070",
+      "text": "odeling and analyses were conducted in R [41] and all data and code are available online: github.com/couture322/oceanFarms.",
+      "textSha256": "81a350be17713d6e64c999914df445d080bed09ab04dd34bd7b5ffdd86e54070",
+      "section": "2. Methods",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:81fb39296e306bb6a332575468f4133e9a20c5943caf8e9866bf6896173dcc01",
+      "text": "Farm size is modeled relative to the population’s range size and is varied from 0% to 40% to represent a range of possible scenarios, including smaller farms in restricted spaces or affecting species with smaller home ranges, to large industrial farms affecting species of differing mobilities.",
+      "textSha256": "81fb39296e306bb6a332575468f4133e9a20c5943caf8e9866bf6896173dcc01",
+      "section": "2.2.2 Protection from fishing",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:84f275c375843ae0db6c9d6daba6b2e6923bcfb4ce5e10be59dbe8863db83fcd",
+      "text": "Direct impacts from marine aquaculture on the fitness of individuals in wild populations are tested as decreases and increases to natural mortality, to represent benefits and damage to wild populations, respectively. Carrying capacities were held constant for all farm scenarios, so impacts to natural mortality act in addition to changes to individual growth rate from carrying capacity at farms. Positive impacts were represented as a 10% decrease in natural mortality compared to BAU, and negative impacts to the population were simulated as a 10% increase in natural mortality. The 10% change in mortality is arbitrary and was selected to be large enough to result in detectable population impacts, but not so large as to overwhelm the population dynamics and become uninterpretable.",
+      "textSha256": "84f275c375843ae0db6c9d6daba6b2e6923bcfb4ce5e10be59dbe8863db83fcd",
+      "section": "2.2.3 Impacts to survival",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:87c9e0938a9797e4a6e723d18df0bb86b347b2f2f8c7cc73f158aaf480acee02",
+      "text": "We found that when used strategically, ocean-based aquaculture has the potential to benefit both wild populations and fishery catches. Empirical studies of local ecosystems, fisheries, management, and aquaculture goals will be essential to defining the context of each farm and informing strong coastal management. For example, understanding how movement dynamics might be further modified by ocean farms (e.g., which species will be more resident or transient at farms? how are these processes affected by seasonality of farm use and migratory behavior?) will help optimize farm design and management in support of local objectives. FAD-like effects found for the “several small” farm design can enhance social sustainability by increasing fisheries catches, but there can be tradeoffs between fisheries and conservation objectives. If conservation is the priority, farms should instead be grouped together, or buffer zones that prohibit fishing around farms can be used to extend protections of aggregated individuals. To this end, managers are increasingly employing multi-use MPAs allowing aquaculture operations within no-take zones [38]. As we show here, aggregation at these farms may increase",
+      "textSha256": "87c9e0938a9797e4a6e723d18df0bb86b347b2f2f8c7cc73f158aaf480acee02",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:927a82875c47d72476b7df95ac7b4f307eb598e4aacf0f7a349146a633b1fc5b",
+      "text": "The results here show that, in theory, ocean farms can have positive or negative impacts on wild populations and local capture fisheries depending on several design attributes and traits of species of interest. For the vast majority of parameter combinations, results showed that farms could have positive conservation effects on overall fish biomass and disproportionate increases in total biomass compared to catches suggest that farms could provide a refuge for individuals that would act to replenish fished areas. The exception was only in the case of extreme negative impacts on fish mortality from farm, when mortality rates exceeded those from fishing. For effects of farms on fisheries yields, however, the direction and magnitude of impacts depended more critically on the mix of environmental and species influences. As movement slowed, benefits to growth and survival (from protection from fishing) were less efficiently distributed into fishable areas, with benefits to sessile species remaining inside the farm area. Fishery management was also important in determining the impacts of farms on catches, with potential benefits under both conditions, benefits were maximized under weak m",
+      "textSha256": "927a82875c47d72476b7df95ac7b4f307eb598e4aacf0f7a349146a633b1fc5b",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:93f336e40c20b22b49cc895205adcb1a5138a3cb4264f317907e3e7cb8e56238",
+      "text": "Marine systems are increasingly impacted by growing demands on ocean resources, such that strategic management of expanding and emerging industries will be essential to support healthy ecosystems for biodiversity and continued uses. Despite improvements in fishery management, wild seafood catch has remained largely stagnant for several decades [1–3], and the potential upsides from reforms are modest [4] relative to the large projected global growth in demand in coming decades. Meanwhile, aquaculture is the fastest growing food sector in the world, and ocean spaces are considered the next frontier for aquaculture expansion [5, 6]. As the aquaculture industry further develops in marine environments, simultaneously maintaining the health and sustainability of wild populations and fisheries is critical. Such an approach is essential both as a backstop for biodiversity and for food security and a livelihood source for millions of people around the world [7]. Given the social and economic importance of wild fisheries and key ecological roles of targeted wild populations, understanding how potentially competing seafood production methods interact with fisheries will be important for optim",
+      "textSha256": "93f336e40c20b22b49cc895205adcb1a5138a3cb4264f317907e3e7cb8e56238",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:9457e5301e21825a8a6fd36c8b7174c29b6615e35053951f9fb48be0bf62b5be",
+      "text": " natural mortality rates are altered at the farm (increased/decreased) to assess potential population consequences of residence at the farm with altered conditions [10]. Farms are tested as both a single large farm area and multiple smaller farms of uniform size to understand the effects of different planning and siting approaches on outcome variables.",
+      "textSha256": "9457e5301e21825a8a6fd36c8b7174c29b6615e35053951f9fb48be0bf62b5be",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:95496c6ab29564c9b7d40d13331344dd32ba14707226abe00bb0a986977bce9b",
+      "text": "Here we have modeled several species behaviors to mimic common conditions described at farms, but there are additional behaviors that require further exploration. One is the potential consequences of movement between farms. For example, Pollachius virens is an important fishery species with variable movement patterns–at times remaining relatively sedentary, but also embarking on longer migrations [53, 54]. These fish have been documented spending significant time at salmonid farms in Norway [16, 55], but also moving long distances between farms, thereby increasing connectivity between aquaculture sites and serving as potential vectors for parasites or diseases. This well-studied case of behavior change due to ocean farming demonstrates the need for further investigation into how ocean aquaculture uniquely affects different species. Lessons learned can then be used to better parameterize this model to further inform planning and management of regional aquaculture and to improve understanding of potential risks to cultured and wild species.",
+      "textSha256": "95496c6ab29564c9b7d40d13331344dd32ba14707226abe00bb0a986977bce9b",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:9855aa40dd1964b53c22acf8d08c2f8d3472a9c47a757bda8f723c834529dfec",
+      "text": "To represent physical and regulatory limitations to fishing at farms, fishing was prohibited at farm sites and effort was redistributed to non-farm fishable spaces. Redistribution of fishing, Fi,t, for a given patch, i, and time-step, t, was calculated as: Fi,t=Fi,BAU11−PfarmB¯i,t (5) where Fi,BAU is the fishing mortality for the given patch before farms were introduced, Pfarm is the proportion of patches in the farm, and B¯i,t is total fishable biomass (biomass of legal size in non-farm patches) [44].",
+      "textSha256": "9855aa40dd1964b53c22acf8d08c2f8d3472a9c47a757bda8f723c834529dfec",
+      "section": "2.2.2 Protection from fishing",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:9b0aa3c61cc41829bdf4deb1ae9e0a3c16ece7aa817675cae5c2483a01be4e0e",
+      "text": "We use the model to estimate changes to total biomass and fishery biomass (i.e., catch) within a region with a farm or network of farms relative to BAU (i.e., no farms present). We explore effects due to (i) aggregation at farms, (ii) farm design, and (iii) fitness impacts due to farms. We test each of these impacts across a realistic parameter space to understand the range of possible outcomes, and we vary multiple parameters at a time to investigate potential interactions. Each factor is additionally tested under strong (levels that achieve maximum sustainable yield) and weak (open access) regional fishery management and across a wide range of total farm areas.",
+      "textSha256": "9b0aa3c61cc41829bdf4deb1ae9e0a3c16ece7aa817675cae5c2483a01be4e0e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:a63da404b1f60ece9e65e826a19134e5a6ed347781d9450b875e2c32f6ca28ed",
+      "text": "To understand how results might change for different species, we varied average adult movement from sessile (movement = 0, eg., mussel fisheries) to highly mobile pelagic species (movement = 60% of the total simulated space). When the fishery was well managed, catches benefitted from the farms across farm areas when species were moderately and highly mobile. When there was low or no movement, fishery catches declined compared to no farm for all farm areas (Fig 2). Similarly, when fishery management was weak, benefits to catches were highest for moderate and highly mobile species across farm areas. When movement was low, benefits were also realized, although less so. For sessile species under weak management, fishery losses were felt for all farm sizes (Fig 2). Biomass increased for all movement rates under both strong and weak management, although to a greater degree under weak management (Fig 2 & S5 Fig in S1 File).",
+      "textSha256": "a63da404b1f60ece9e65e826a19134e5a6ed347781d9450b875e2c32f6ca28ed",
+      "section": "3.1.1 Species movement",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:a8be4d703c2cc854a511ccd3c9f596be7bbc7a6f2fb662f52fdea83a3c41b6b9",
+      "text": "The model is a single-species deterministic model that represents the range of a theoretical fishery stock divided into spatial patches [40]. All scenarios were run on a 1-dimensional closed system of 100 patches of identical size, with no immigration into or emigration out of the system. Patches are connected via larval dispersal and adult movement. Larval dispersal is uniform across all patches with density-dependent survival by patch to emphasize the impacts of adult movement and spillover on our results [42].",
+      "textSha256": "a8be4d703c2cc854a511ccd3c9f596be7bbc7a6f2fb662f52fdea83a3c41b6b9",
+      "section": "2.1.1 Population model",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:baa43530d9039c23c3455ddbefb116be19144d140051c4ad3d78d1d2a208db3d",
+      "text": "Since attraction is difficult to quantify, the attraction parameter was varied over a range of values from 1 (no attraction) to 15. Case studies report densities of up to 20 times that found away from farms [18, 43], which represents a combination of attraction and ability to retain individuals, so we used 15x attraction as a conservative upper limit. The ability to build up biomass at the farm was modeled with increased individual growth rates at farms which was controlled by increasing patch-level carrying capacity at a constant rate, Kfarm = 3 x Kpatch. K acts to limit growth of individuals as indicated in Eq 2. Thus, farms increase stock carrying capacity by allowing additional biomass at farms. Density dependent movement was also applied as in the BAU model to maintain baseline movement and allow for spillover benefits from the farms.",
+      "textSha256": "baa43530d9039c23c3455ddbefb116be19144d140051c4ad3d78d1d2a208db3d",
+      "section": "2.2.1 Aggregation at farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:bbfe8f322a32af1e370d601842a63252159f5f116adb9608774df282c341311a",
+      "text": "Impacts of ocean farms on capture fisheries resources were considered under weak and strong fishery management regimes. Weak fishery management is represented by a high-value fishery under open access management. In this case, fishing effort is calculated and adjusted at each timestep at the level that maximizes profits. Strong fishery management is represented by a constant effort that generates maximum sustainable yield for the simulated stock. In both scenarios, total fishing effort is tracked rather than individual fishers or boats in order to simplify the fishing models. Fishers are assumed to be knowledgeable about where fish biomass is highest and so gravitate to more profitable fishing patches. Therefore, effort in a given patch is scaled based on fishable biomass available in a given patch. Catch biomass, Ci,t, is tracked by patch, i, and time-step, t, as Ci,t=∑aFi,tνaFi,tνa+MNi,a,t1−e−M−Fi,tνawa (3) where F is fishing mortality, M is natural mortality, and νa is selectivity at age. Fishing mortality is removed from the total population biomass.",
+      "textSha256": "bbfe8f322a32af1e370d601842a63252159f5f116adb9608774df282c341311a",
+      "section": "2.1.2 Fishing dynamics",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:ccf014f9b2771a730544578a820976d32b95cffdcb41e5ebe136cad67e78bf96",
+      "text": "novel farm structures in the photic zone regardless of how deep or far offshore the farm site might be. Thus, our model may be broadly relevant to many species in many contexts.",
+      "textSha256": "ccf014f9b2771a730544578a820976d32b95cffdcb41e5ebe136cad67e78bf96",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:cebbf74ed4da5a9c64cb662b872c0a9d9739734884350e4ac91ea124f96e1ec7",
+      "text": "The degree of species’ aggregation–including both attraction and retention in response to altered habitat quality—is difficult to measure empirically, but its strong potential role in driving benefits from farms to both fisheries catch and fish biomass warrant more focused empirical attention. Even as the marine aquaculture industry grows in many countries, total farm areas generally remain quite small compared to managed areas and movement capacities of many fished stocks, particularly as farms move offshore where species movement tends to be greater. Therefore, while we may see a potential for consistent benefits to total biomass from aggregation at a farm, as farms take up substantially more space these conservation benefits may ultimately come at a cost to fisheries yields if rates of aggregation are too high. Tradeoffs found between catch and biomass benefits in well managed fisheries are notable, although ocean farming across most of the globe still occurs at a scale small enough that benefits could be achieved from significant future expansions and increases in population biomass can help create a buffer to management uncertainty in the face of decreased catch. Where managem",
+      "textSha256": "cebbf74ed4da5a9c64cb662b872c0a9d9739734884350e4ac91ea124f96e1ec7",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:d0654b5552ac4fc81b57fdf2c700461ae76c73a3beb280e86fff880b64d30799",
+      "text": "To simulate how ocean aquaculture farms might affect wild populations and wild capture fisheries we use the theoretical population and fishing model from Ovando et al. 2016 that focuses on potential MPA implications to fisheries. Briefly, the Ovando et al. 2016 model simulates fish movement and fishery behaviors around areas protected from fishing to test the biological and economic outcomes of different management scenarios. We then expand this model to include two additional features: 1) the potential attractive impacts of farms on fish dynamics similar to the roles of FADs, and 2) the potential negative/positive impacts of farms on individual fish performance (e.g., through disease, pollutants, or food augmentation). In particular, we adapt the model to include these farm-specific characteristics to explore how ocean aquaculture farms may affect population biomass and fishery catch. We implement the model using an annual time step in a simulation area that is large enough to capture changes in parameters of interest; population and fishery outcomes are reported at equilibrium as the difference between population and fishery outcomes with and without the addition of a farm. All m",
+      "textSha256": "d0654b5552ac4fc81b57fdf2c700461ae76c73a3beb280e86fff880b64d30799",
+      "section": "2. Methods",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:d0cd4e8b930357e47c9eb6789462cf1a50d13a24335b7390c033bb4ffb34ae4d",
+      "text": "Carrying capacity is calculated as the equilibrium stock biomass with no fishing and no farms and is applied uniformly across all patches in the BAU model. Fish length is calculated using the von Bertalanffy growth equation for each age group and adjusted based on the patch carrying capacity. Average weight-at-age, wage, is thus density dependent and calculated as: wage+1=wage+b2Lage+1b1−b2Lageb11−bmpatchKpatch (2) where b1 and b2 are weight-at-age constants and L is length. bmpatch is the total biomass occupying the patch at a given time step, and Kpatch is the carrying capacity for total biomass in a patch.",
+      "textSha256": "d0cd4e8b930357e47c9eb6789462cf1a50d13a24335b7390c033bb4ffb34ae4d",
+      "section": "2.1.1 Population model",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:d2f43ec3cf809adef81fe1b666e9e13032d4c722d590cca0dbbcecf816c2f4e5",
+      "text": "Often considered a nuisance to farmers, species that foul farm infrastructure can attract and feed predatory fish species [10]. Larger predatory fish are also attracted to ocean farms to prey on other aggregated wild species [58] or the biomass of the farmed product itself [59]. In many locations ocean farms create more of a dynamic system than was tested here. Multi-species and ecosystem level interactions at an ocean farm could change the outcomes found here and are important to understanding the real impacts of ocean farms on fishery and conservation goals.",
+      "textSha256": "d2f43ec3cf809adef81fe1b666e9e13032d4c722d590cca0dbbcecf816c2f4e5",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:d9c076d743934903982378be1480088a2f531566aabb8d3ce72036d1e19b9a61",
+      "text": "Farms can have at least two direct conservation benefits. First, they add structural complexity to an area, which can provide habitat and other biodiversity benefits for many species [49, 50]. Second, our results show the potential for farms to provide strong benefits to conservation in an area by providing refuge from fishing under both weak and strong fisheries management. There may also be other conservation benefits, such as enhancing population size of key fish species [51, 52] and adding to their metapopulation structure. In order to strategically use farms as a conservation tool, though, we need a better understanding of how different species react to and interact with a farm is needed. Since farms introduce novel habitat, empirical work should also focus on the ecological implications of ocean farms including understanding how species will shift their habitat use and how changes in movement and habitat use will affect ecological relationships and ecosystem function.",
+      "textSha256": "d9c076d743934903982378be1480088a2f531566aabb8d3ce72036d1e19b9a61",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:ecc16619a8bef27ea11573df4ce4d7a0765c7b52217ff2deff6c3f763a80f84d",
+      "text": "Effects of ocean farms on the survival of wild populations were simulated by modifying natural mortality for individuals that came into contact with farms. Negative impacts (e.g., from pollution or disease) increased local natural mortality, and positive impacts (e.g., from food supplements) decreased local natural mortality. These impacts to the survival of wild organisms at aquaculture sites generally intensified or reduced benefits from farms across fishery management scenarios depending on the direction of mortality impacts (Fig 4). At high levels of damage, which cause significant mortality to wild populations (greater than fishing mortality), both total biomass and fishing yields saw substantial losses (S1 File). At low to moderate levels of harm to wild populations, however, farms were still able to provide benefits to both wild populations and fishing, especially for highly mobile species (Fig 4, S5 and S6 Figs in S1 File).",
+      "textSha256": "ecc16619a8bef27ea11573df4ce4d7a0765c7b52217ff2deff6c3f763a80f84d",
+      "section": "3.3 Impacts to survival from ocean farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:f4c35a3b62cb9fef14da3ea609392d37b728a251360ecf86f23ce4425c990823",
+      "text": "High variability in movement rates and level of aggregation is common among species [10], and responses to farms can also vary temporally [56, 57]. Improved information on both of these factors would help refine our model and its predictions. Our focus here was to test how varying each model parameter might hypothetically affect outcomes. While ocean farms are small compared to species distributions, species with small home ranges could see large proportions of their experienced range occupied by a farm, with important consequences to local fisheries. Additionally, semi-enclosed systems such as lagoons, fjords or islets could quickly become dominated by aquaculture, analogous to the higher end of our tested total farm area range. Species with moderate to high movement rates might interact with offshore pelagic farms, whereas sessile and low movement species might be found at farms nearer to shore, including seaweed or oyster farms, particularly when considering species targeted for fishing. However, crabs and lobsters have relatively low movement rates and have been documented associating with deeper off-shore farms [27], and sessile species such as seaweeds and mussels recruit to ",
+      "textSha256": "f4c35a3b62cb9fef14da3ea609392d37b728a251360ecf86f23ce4425c990823",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:f9b342440488542dbc8013be52b4040d99e8c2be73e07c6051633a30939f3188",
+      "text": "We show that the interaction between ocean farms and wild capture fisheries likely depend significantly on the design of the farm and the ecology of the target species. To connect our theoretical findings to practice, there is a need to parameterize our model with site- and species-specific information. Determining rates of aggregation at a given farm for a particular species is critically important but will be challenging. However, telemetry studies to track the movement of species of interest in and around farms can be used to provide an empirical measure of attraction. Similarly, to understand the extent to which carrying capacity might be altered at a farm, studies at existing farm sites on individual performance (growth and mortality) relative to non-farm areas would provide valuable insights. With such data, these model frameworks can be coupled with more commonly available parameters, such as fishery stock status and species-specific movement rates, to predict population and fishery responses from alternative farm designs.",
+      "textSha256": "f9b342440488542dbc8013be52b4040d99e8c2be73e07c6051633a30939f3188",
+      "section": "4.1 Real world applications",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:fd663bb09ac0a29d2ea58e2ccc2ebbc03cbc23a7aa87aa18ffa69d041e7b2c8b",
+      "text": "Farm design impacts were tested by dividing the total farm area into individual farms of different sizes. For each total farm area explored (N patches with farms), farm designs were tested as a single farm of the entire N patches (farm size = Npatches) and farms each divided up into clusters of 5 patches (farm size = 5).",
+      "textSha256": "fd663bb09ac0a29d2ea58e2ccc2ebbc03cbc23a7aa87aa18ffa69d041e7b2c8b",
+      "section": "2.2.2 Protection from fishing",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:fda10052f89c9f6267f628dcd0e28fc09b9702b84915858f5abebc3254ed9ed2",
+      "text": "lation benefitted, increasing by 50–250% due to the protection from fishing that farms provided.",
+      "textSha256": "fda10052f89c9f6267f628dcd0e28fc09b9702b84915858f5abebc3254ed9ed2",
+      "section": "3.1 Aggregation at farms",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0298464:ff48e5e0913d049ed1ce3a63b04a3008c738561e52c4f3a49e42ecfa217dcd0a",
+      "text": "To explore the responses of wild populations and capture fisheries to marine aquaculture, we built a spatially explicit age-structured population and fishing dynamics model to simulate movement of wild fish and fishers around ocean farms. Our model tracks total biomass and catch biomass in the presence of farms relative to simulations with no farms as business as usual (BAU): δB=BfarmBBAU, where B is total biomass of the simulated area, and δC=CfarmCBAU, where C is catch biomass. The farm model simulates farm effects on wild populations by 1) aggregating fish in the farm area, 2) eliminating fishing within the farm, and 3) altering growth, reproduction and mortality rates within the farm (Fig 1). Farm effects are applied to a population dynamics and fishing model, which simulates movement, growth, reproduction, and mortality (natural and fishing) of wild fish and fishery yields [40]. As farms are added, we modify fish movement by varying the rate at which fish aggregate around farm infrastructure through an increased likelihood of movement toward a farm (attraction), in addition to the random density dependent movement that is simulated in the BAU model. Individual growth rates and",
+      "textSha256": "ff48e5e0913d049ed1ce3a63b04a3008c738561e52c4f3a49e42ecfa217dcd0a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11023196",
+        "doi": "10.1371/journal.pone.0298464",
+        "url": "https://doi.org/10.1371/journal.pone.0298464",
+        "title": "Could fish aggregation at ocean aquaculture augment wild populations and local fisheries?",
+        "authors": [
+          "Jessica L. Couture",
+          "Darcy Bradley",
+          "Benjamin S. Halpern",
+          "Steven D. Gaines"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f053dda30d416682a43473eab5a4d0564b7a6ac5a7dea66eed3b1a8cc111aef5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11023196&retmode=xml",
+        "retrievalSha256": "819f3a2c9bb55d42f64d995d81562a59ebddd3f80ccd5e85c87ac87238a57325"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

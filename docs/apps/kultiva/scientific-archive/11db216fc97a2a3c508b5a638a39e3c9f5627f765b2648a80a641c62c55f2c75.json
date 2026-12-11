@@ -1,0 +1,51 @@
+{
+  "source": {
+    "pmcid": "PMC3792165",
+    "doi": "10.1371/annotation/2eef7b5b-29b2-412f-8472-8fd7f9bd65ab",
+    "url": "https://doi.org/10.1371/annotation/2eef7b5b-29b2-412f-8472-8fd7f9bd65ab",
+    "title": "Correction: The Genomic Signature of Crop-Wild Introgression in Maize",
+    "authors": [
+      "Matthew B. Hufford",
+      "Pesach Lubinksy",
+      "Tanja Pyhäjärvi",
+      "Michael T. Devengenzo",
+      "Norman C. Ellstrand",
+      "Jeffrey Ross-Ibarra"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d055b9390593b00e04606cbc0076f65bf370f518502d2dd469b7752f877343f6",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3792165&retmode=xml",
+    "retrievalSha256": "9bddcfa6239bbc21105fdb7f5a183af00f0456c751ea2de5a5b361fcc65bc039"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/annotation/2eef7b5b-29b2-412f-8472-8fd7f9bd65ab:3c6823539beb0d612e3a3be1d29fa882f23c21884b40d0911455d9d7183f3704",
+      "text": "In the list of authors, the second author's name is incorrectly spelled. The correct spelling is Pesach Lubinsky.",
+      "textSha256": "3c6823539beb0d612e3a3be1d29fa882f23c21884b40d0911455d9d7183f3704",
+      "section": "Body",
+      "source": {
+        "pmcid": "PMC3792165",
+        "doi": "10.1371/annotation/2eef7b5b-29b2-412f-8472-8fd7f9bd65ab",
+        "url": "https://doi.org/10.1371/annotation/2eef7b5b-29b2-412f-8472-8fd7f9bd65ab",
+        "title": "Correction: The Genomic Signature of Crop-Wild Introgression in Maize",
+        "authors": [
+          "Matthew B. Hufford",
+          "Pesach Lubinksy",
+          "Tanja Pyhäjärvi",
+          "Michael T. Devengenzo",
+          "Norman C. Ellstrand",
+          "Jeffrey Ross-Ibarra"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d055b9390593b00e04606cbc0076f65bf370f518502d2dd469b7752f877343f6",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3792165&retmode=xml",
+        "retrievalSha256": "9bddcfa6239bbc21105fdb7f5a183af00f0456c751ea2de5a5b361fcc65bc039"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

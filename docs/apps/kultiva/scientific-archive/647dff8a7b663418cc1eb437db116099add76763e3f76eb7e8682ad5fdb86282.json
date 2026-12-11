@@ -1,0 +1,2718 @@
+{
+  "source": {
+    "pmcid": "PMC13801442",
+    "doi": "10.3390/foods15224165",
+    "url": "https://doi.org/10.3390/foods15224165",
+    "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+    "authors": [
+      "Yiru Ding",
+      "Qi Gao",
+      "Junqi Zhang",
+      "Guilin Liu",
+      "Lei Sun",
+      "Xin-Yi Zan",
+      "Lijuan Meng",
+      "Wenjing Sun",
+      "Feng-Jie Cui"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+    "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/foods15224165:012019fef43c23c50f12e4d3e5b4549fd50ee0d8e5c866686aa2a48e2d372e40",
+      "text": "Bioconversion uses enzymes or microorganisms to transform mushroom constituents into products with modified flavor, functionality, or storage characteristics. For V. volvacea, enzymatic hydrolysis has been investigated particularly for the production of flavor-rich hydrolysates and taste-active peptides. Shi et al. optimized the enzymatic hydrolysis of V. volvacea using a solid-to-liquid ratio of 1:10, pH 5.5, and an enzyme concentration of 4000 U/g, with cellulase and Protamex used at a 1:1 ratio [116]. The optimized sequence involved 90 min of cellulase hydrolysis followed by 120 min of Protamex hydrolysis. The resulting hydrolysate was further subjected to a Maillard reaction to develop flavor compounds, illustrating how enzymatic treatment can serve as a preparatory step for subsequent flavor generation. This combined approach offers a potential route for developing mushroom-derived seasonings, although the flavor profile and process performance require validation in formulated foods.",
+      "textSha256": "012019fef43c23c50f12e4d3e5b4549fd50ee0d8e5c866686aa2a48e2d372e40",
+      "section": "5.3. Bioconversion Technologies",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:01726bd952c33a64817aee635f1ba0bd683d271b8a753f2a3199c7ec0263d574",
+      "text": "ying postharvest deterioration and preservation strategies for V. volvacea still needed to be comprehensively reviewed. On this basis, the present study aimed to systematically summarize the latest research progress on innovative postharvest technologies for V. volvacea, elaborate the potential physiological mechanisms underlying postharvest deterioration, and critically overview the state-of-the-art physical, chemical, biological, and combined preservation strategies, which would benefit for understanding the specific molecular mechanisms of quality deterioration and hopefully provided a reference to guide future technological optimization, reduce postharvest losses, prolong shelf life, and further expand the commercial potential of V. volvacea.",
+      "textSha256": "01726bd952c33a64817aee635f1ba0bd683d271b8a753f2a3199c7ec0263d574",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:0a89ce67876b2506253c90f287fabfa9f4dcd74d6df6d05a461dbf09c6306c21",
+      "text": "g delays postharvest deterioration by reprogramming energy metabolism while avoiding prolonged exposure to chilling temperatures. These findings suggest that cold-air precooling could delay postharvest deterioration by regulating energy metabolism while avoiding prolonged exposure to chilling temperatures [50].",
+      "textSha256": "0a89ce67876b2506253c90f287fabfa9f4dcd74d6df6d05a461dbf09c6306c21",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:0c6a81050d0c9dc50d5b2d39530faa769741ca741f82788e6acaf912f22b1295",
+      "text": "cea fruiting bodies at commercial scale still need to be further considered.",
+      "textSha256": "0c6a81050d0c9dc50d5b2d39530faa769741ca741f82788e6acaf912f22b1295",
+      "section": "4.1.2. Irradiation Treatment",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:0dbdffa98d847ded42ff7d0521912d2f671c05b9ba9c0d779a3ad7d5a50417c9",
+      "text": "Integrated storage and transport systems extend the hurdle concept from individual treatments to supply-chain engineering. Zan et al. designed a temperature- and humidity-controlled walk-in system and evaluated a set of optimized conditions involving precooling at 20 °C, small plastic baskets, single-layer stacking, and subsequent storage at 15 °C and 90% RH [69], which helped maintain sensory, physical, and chemical quality by retaining free water, regulating respiration and key enzyme activities and their transcription, and maintaining energy balance. Khan et al. developed a primary-secondary packaging strategy involving precooling at 14 °C for 2 h, packaging in 75 µm HIPS punnets with 1.2% perforations, and transport in expanded polystyrene (EPS) cabinets using ice as a coolant [72]. The system maintained conditions of 15 ± 2 °C and 92 ± 1% RH for 18 h and extended shelf life to 3 days.",
+      "textSha256": "0dbdffa98d847ded42ff7d0521912d2f671c05b9ba9c0d779a3ad7d5a50417c9",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:117cee3bea0bfa43eed634870fa83ed193664fc0372174248c11b2fa967ec47e",
+      "text": "Chemical preservatives investigated for postharvest preservation of V. volvacea include 1-methylcyclopropene (1-MCP), dehydroacetic acid and its sodium salt, cysteine, vitamin C (VC), and citric acid. 1-MCP is an ethylene receptor inhibitor that blocks ethylene binding to receptor proteins, thereby attenuating ethylene-mediated ripening and senescence processes in plant-derived products. Chen reported that soaking V. volvacea in 0.75 μL/L 1-MCP for 12 h was beneficial for preservation and extended the storage period to 8 days [53]. Dehydroacetic acid and its sodium salt, also known as dehydroacetate and sodium dehydroacetate, are food preservatives whose permitted applications depend on the applicable food-additive regulations and conditions of use [94]. In addition, Kurniawan et al. evaluated coconut-shell liquid smoke for preserving straw mushroom balls. Samples were soaked at 1–3% (v/v) for 15–45 min, vacuum-packed, and stored at −19 °C for 14 days [95]. Soaking decreased moisture and TVB-N while increasing total phenol, carbonyl, and total-N; during storage, pH and total plate count declined. The highest phenol (0.33%), carbonyl (1.23%), and total-N (2.31%) values were obtained",
+      "textSha256": "117cee3bea0bfa43eed634870fa83ed193664fc0372174248c11b2fa967ec47e",
+      "section": "4.3.1. Chemical Preservatives and Ethylene Inhibitors",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:14735180e9d3ba88e94731b74c4fcba70e9333ee4736398a01769e662dba86c1",
+      "text": "Preharvest melatonin treatment has also been investigated as a strategy for improving subsequent postharvest quality. Wang et al. treated cultivated V. volvacea with 0.1, 0.2 or 0.4 mmol L−1 melatonin and evaluated postharvest quality over 6 days at 15 °C. Melatonin treatment applied at the cultivation stage delayed morphological and textural deterioration of V. volvacea at all three concentrations, with 0.2 mmol/L most effective. On day 6, acceptability scores reached 5.9, 5.3, and 5.1 for 0.2, 0.4, and 0.1 mmol/L MT, respectively, versus 4.2 in the control, which had lost edibility. At 0.2 mmol/L, endogenous MT reached 104.34 ng/g on day 3, 2.20-fold higher than the control, and the peak was delayed by 1 d. On day 3, SOD, CAT, APX, and GR activities reached 2229.96, 2601.00, 38.52, and 1.32 nkat/g, which were 52.48%, 53.57%, 63.83%, and 46.30% higher than the control. Concomitantly, O2•− and H2O2 contents on day 6 were 54.44% and 53.31% lower than the control, weight loss was 45.55% lower, browning degree was 27.76% lower with 0.4 mmol/L MT, MDA was 31.61% lower with 0.4 mmol/L MT, and REC was reduced by 14.77% with 0.2 mmol/L MT. These results indicate that melatonin application",
+      "textSha256": "14735180e9d3ba88e94731b74c4fcba70e9333ee4736398a01769e662dba86c1",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:1b76d1bfc3234b8317c6e420e4d04a64327788eacf71d4cd63b2dcd30e684be2",
+      "text": "Chemical mutagenesis has also been used to generate strains with enhanced low-temperature tolerance. Liu et al. treated basidiospores and gills of V. volvacea with EMS and diethyl sulfate (DES), followed by screening at 0 °C, colony morphology screening, and fruiting screening. Two cold-tolerant strains, Em-16 and Em-18, were obtained from EMS mutagenesis of gills. At 27 °C, their biological efficiencies in the first flush were 24.55% and 23.61%, respectively, representing increases of 46.1% and 40.5% relative to the control strain V41. Both strains also exhibited improved storage performance at 16 °C, and AFLP analysis confirmed that they were novel strains [64]. The optimal fruiting temperature of these strains was approximately 4 °C lower than that of the parental strain V41, which is of significance for reducing production costs and expanding cultivation regions and seasons.",
+      "textSha256": "1b76d1bfc3234b8317c6e420e4d04a64327788eacf71d4cd63b2dcd30e684be2",
+      "section": "4.4. Biological Approaches and Strain Improvement",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:2152b072d44ff9cacbf3fbc04b84b95da889dfbc1989842b7b6b4fd2241c8679",
+      "text": "Genome shuffling has been used to generate broader phenotypic diversity for cold tolerance. Zhu et al. first mutagenized V. volvacea protoplasts using ethyl methanesulfonate (EMS), ultraviolet irradiation, electron-beam implantation and 60Coγ irradiation, then selected 16 mutants with enhanced low-temperature resistance as a parental library for recursive protoplast fusion [65]. After four rounds of genome shuffling and low-temperature selection, three genetically stable strains VF1, VF2 and VF3 were obtained with the reduced chilling injury of fruiting bodies at 10 °C for 20, 28 and 28 h, respectively, representing increases of 25%, 75% and 75% relative to the most cold-tolerant parental strain V23, provided a proof that chilling tolerance could be improved through whole-genome recombination.",
+      "textSha256": "2152b072d44ff9cacbf3fbc04b84b95da889dfbc1989842b7b6b4fd2241c8679",
+      "section": "4.4. Biological Approaches and Strain Improvement",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:25e2c2403800c147b591b3c4edf0b9013953785346d8bb61eae6a9371697501d",
+      "text": " with 3% liquid smoke for 45 min, whereas the best sensory scores were obtained with 3% for 30 min. The authors identified 3%/30 min as optimal, giving 70.95% moisture, 0.32% total phenol, 1.08% carbonyl, and 2.29% total-N. These results suggest that coconut-shell liquid smoke combined with frozen storage is a promising natural preservation approach for processed straw mushroom products, although the study was limited to mushroom balls at −19 °C and did not examine fresh fruiting bodies or chilled storage.",
+      "textSha256": "25e2c2403800c147b591b3c4edf0b9013953785346d8bb61eae6a9371697501d",
+      "section": "4.3.1. Chemical Preservatives and Ethylene Inhibitors",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:2988bf8da8e97568ee78cfe0dd04629e85db19467bbfe78689cfeac3d9b8da1e",
+      "text": "Active packaging films incorporating functional additives have also been investigated. Krongkarn Bumrungnok et al. developed poly(lactic acid) (PLA)-based films modified with poly(ethylene glycol) (PEG) and a chain extender (ADR) [60]. The optimized PLA/PEG10/ADR1.25 (PPA) film showed favourable gas selectivity, and incorporation of grape-seed extract (GSE) at 4 phr with 3 wt% PLA-g-MA as compatibilizer produced films with good compatibility, mechanical properties, oxygen-barrier performance and CO2 permeability. The reported 99% antibacterial activity was measured against Pseudomonas aeruginosa using the JIS-Z 2801 standard, with bacteria placed in direct contact with film surfaces for 24 h at 37 °C before enumeration. Since the assay was performed on the film rather than on mushroom surfaces, the 99% reduction should be interpreted as an intrinsic material property rather than direct evidence of equivalent disinfection during V. volvacea storage. Nevertheless, the complete packaging system extended straw-mushroom shelf life to at least 13 days at 20 °C.",
+      "textSha256": "2988bf8da8e97568ee78cfe0dd04629e85db19467bbfe78689cfeac3d9b8da1e",
+      "section": "4.2.2. Nanocomposite and Active Packaging",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:2f846c0dbde27246f5f83fb86fbfedbcc4d78769575031a1b93976d453dcdc96",
+      "text": "MAP primarily relies on artificially or spontaneously altering the relative concentrations of O2 and CO2 within the packaging environment during postharvest respiration. By regulating the gaseous environment, MAP reduced respiratory intensity and metabolic activity helping maintain product quality and extend shelf life [83]. Dhalsamant et al. reported that V. volvacea stored at 12 °C in porous polyethylene film after treatment with 0.5% (m/v) CaCl2 showed a cap-opening rate of 25.87% and weight loss of 1.83% with firmness of 112.53 g and soluble protein content of 25.54% The storage period increased from 1–2 days to 6 days [71]. LDPE films containing 20 or 40 perforations (0.45 mm diameter) also helped maintain firmness, with the 40-perforation treatment showing the highest total phenolic content and antioxidant activity and the lowest total bacterial count, indicating that package ventilation governed the trade-off between moisture retention and gas exchange. Mallavadhani et al. also reported that nano-polyethylene packaging at 15 °C and 85% RH reduced weight loss and browning and extended storage to 6 days [84,85].",
+      "textSha256": "2f846c0dbde27246f5f83fb86fbfedbcc4d78769575031a1b93976d453dcdc96",
+      "section": "4.2.1. Modified Atmosphere Packaging (MAP)",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:34ce1d785c6d781f80ebf65c17c886200c5087ae5aede7d67470e0f87e67c734",
+      "text": "Energy metabolism analysis further revealed that CAP maintained energy homeostasis in V. volvacea by reducing the peak respiration rate to 219.78 mg·kg−1·h−1, compared with 366.84 mg·kg−1·h−1 in RT and 307.54 mg·kg−1·h−1 in NP, and by delaying the respiratory peak from day 2 to day 3. CAP also sustained higher mitochondrial abundance, membrane potential, and ATP content than the non-precooled control. Mechanistically, CAP restricted excessive TCA cycle activity by downregulating succinate dehydrogenase, isocitrate dehydrogenase, and citrate synthase, while preventing peak activation of respiratory complex I and sustaining the activities of complexes III and IV, thereby stabilizing intracellular ATP. Transcriptomic GSEA further confirmed that CAP suppressed the citrate cycle and oxidative phosphorylation pathways at 2 d but upregulated them at 4 d, reflecting an early energy-conserving strategy that supports sustained energy production during subsequent storage. qPCR validated the downregulation of citrate synthase, isocitrate dehydrogenase, aconitate hydratase, and mitochondrial respiratory chain complex IV at 2 d, followed by upregulation at 4 d, suggesting that cold-air precoolin",
+      "textSha256": "34ce1d785c6d781f80ebf65c17c886200c5087ae5aede7d67470e0f87e67c734",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:34eae172a2395f8dd0fc9b7f999261f0a610dc10af3889861e9378794d44fb97",
+      "text": "fungi or early-diverging pathogenic fungi. This specific distribution, together with a close phylogenetic relationship to the UBE2 of Selaginella moellendorffii rather than to early-diverging fungi, indicated that UBEV2 arose via horizontal gene transfer from the ancestry of S. moellendorffii UBE2, followed by recent positive selection (relative divergence time = 0.29; eight positively selected sites detected by SLAC, FEL, and IFEL). Molecular modeling further revealed a conserved cysteine–cysteine motif buried in the catalytic cavity, characteristic of the UBEV2 family. Collectively, these two studies establish that cold stress triggers coordinated upregulation of both an F-box substrate-recognition component (FBDV1) and a ubiquitin-conjugating enzyme (UBEV2), implicating the UPS in the initiation of cryogenic autolysis [41,42].",
+      "textSha256": "34eae172a2395f8dd0fc9b7f999261f0a610dc10af3889861e9378794d44fb97",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:3d2b04d6994d166b7a6a8dc9fb5c18f4cc7393b10dc211d373f77ec7ec05e50e",
+      "text": "The selected literature was organised thematically into three major areas: (i) mechanisms underlying postharvest deterioration, including temperature-associated stress responses, energy metabolism, membrane and cell-wall alterations, and autolysis; (ii) preservation technologies intended to maintain the quality of fresh fruiting bodies, including temperature management, packaging, and other preservation treatments; and (iii) processing technologies for postharvest utilisation and value addition, including thermal processing, dehydration, vacuum frying, enzymatic processing, fermentation, and the extraction and purification of bioactive compounds. Evidence was critically synthesised by comparing the reported treatment conditions, quality parameters, preservation or processing outcomes, and proposed mechanisms. This approach enabled the identification of key advances, current limitations, and potential research directions for improving the postharvest utilisation of V. volvacea.",
+      "textSha256": "3d2b04d6994d166b7a6a8dc9fb5c18f4cc7393b10dc211d373f77ec7ec05e50e",
+      "section": "2. Methodology",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:3ffabef97f9bc48dc6958c9fb69d2908160333ee2d0182df036413fa985b9a58",
+      "text": "During postharvest storage, changes in cell membrane composition and weakened cell-to-cell adhesion increased intercellular spaces and loosen tissue structure, thereby reducing fruiting body firmness and storability [36]. Disruption of ROS homeostasis is another major contributor to membrane deterioration. As postharvest senescence progresses, the capacity to scavenge free radicals declines, resulting in ROS accumulation and enhanced lipid peroxidation [37]. MDA, a major product of lipid peroxidation, is commonly used as an indicator of oxidative membrane damage. Accumulated MDA reacted with amino groups in membrane proteins and phospholipids to form Schiff-base products, potentially altering membrane structure, reducing fluidity, increasing permeability, and impairing membrane function [38]. Consistent with this process, although not yet extensively quantified in V. volvacea, MDA content in Pleurotus eryngii fruiting bodies has been reported to increase progressively with postharvest storage time, rising from approximately 0.4 mmol/kg at harvest to 1.1 mmol/kg after 12 days of storage at 4 °C [39].",
+      "textSha256": "3ffabef97f9bc48dc6958c9fb69d2908160333ee2d0182df036413fa985b9a58",
+      "section": "3.3. Oxidative Stress and Cell Membrane Damage",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:41ec16ae9281b77240ceb49e779e53714b109a1a7e678e63f86c3415b0225a6d",
+      "text": "Chemical treatments have also been combined to improve preservation. Chen evaluated ε-polylysine (ε-PL) plus 1-methylcyclopropene (1-MCP) during storage at 15 ± 1 °C for 6 days [70]. The combination maintained sensory quality, texture and colour, reduced water loss, slowed depletion of protein and soluble sugars, preserved higher ATP concentrations and decreased the activities of energy-metabolism enzymes; transcript-level changes implicated regulation of glucose and energy metabolism. Gong et al. examined the UBEV2 inhibitor L345-0044 and reported that spray treatment maintained freshness for 48 h at 4 °C [8]. The treatment induced genes involved in protein translation, protein turnover, N-glycan biosynthesis and lysine metabolism. Supplementation with L-lysine or L-threonine extended preservation by >24 h, with acetyl-CoA production and maintenance of the citrate cycle proposed as contributing mechanisms. Mingjuan Mao et al. combined 0.04% sodium dehydroacetate with 0.8 kGy 60Coγ irradiation [67]. Relative to the relevant comparison group, the combination increased firmness by 81.19–168.81% and soluble protein by 20.28%, reduced respiration by 35.07% and browning by 45.49%, and, ",
+      "textSha256": "41ec16ae9281b77240ceb49e779e53714b109a1a7e678e63f86c3415b0225a6d",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:4205448804ba80caca642c057580f6d4a6607c5bfe6ea18156666733859407bc",
+      "text": "under 4–6 h pretreatments [17]. Thus, MAP efficacy is strongly dose- and context-dependent: gas composition, exposure duration and excessive CO2 can convert a protective treatment into an additional stress.",
+      "textSha256": "4205448804ba80caca642c057580f6d4a6607c5bfe6ea18156666733859407bc",
+      "section": "4.2.1. Modified Atmosphere Packaging (MAP)",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:43988ab3cc4988992186052c5b7e89b554342775a41468ac260e9446ca522c3e",
+      "text": " capacity promotes membrane lipid peroxidation and subsequent cellular membrane damage [19]. Moreover, exposure to chilling temperatures (0–5 °C) induces low-temperature injury and autolysis, ultimately resulting in tissue softening, collapse, and liquefaction [19]. Such quality deterioration and economic waste severely restrict the sustainable development of the global mushroom industry.",
+      "textSha256": "43988ab3cc4988992186052c5b7e89b554342775a41468ac260e9446ca522c3e",
+      "section": "3. Postharvest Deterioration and Its Mechanisms in V. volvacea",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:45ba54a100ba44396a5b9d588ed3c7bd164fe719d086b8c5b60caf6ae50e5bc9",
+      "text": "High-pressure processing has also been investigated as a means of improving polysaccharide recovery. Tepsongkroh et al. combined high-pressure pretreatment at 200–600 MPa with hot-water extraction at 60–100 °C [115]. The selected condition of 600 MPa for 10 min followed by extraction at 60 °C for 2 h, increased crude polysaccharide yield by approximately 2–12% and β-glucan content by 15–20% relative to hot-water extraction alone. Structural analyses indicated that the recovered polysaccharides retained β-glycosidic linkages. Importantly, the use of high pressure enabled effective extraction at a lower temperature, although equipment costs and energy requirements remain relevant considerations for scale-up.",
+      "textSha256": "45ba54a100ba44396a5b9d588ed3c7bd164fe719d086b8c5b60caf6ae50e5bc9",
+      "section": "5.2. Extraction for Bioactive Compounds",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:4955a6dfaa244e80e913698ee48cb0d0aa735949d8fc89101cf7fd6fe11ac2c6",
+      "text": "Microbial fermentation represents another approach to modifying mushroom paste and potentially extending its usability. Alam et al. investigated Lactobacillus rhamnosus GG fermentation of V. volvacea paste in relation to shelf life [118]. This work broadens bioconversion beyond hydrolysates and isolated peptides to include fermented mushroom products. Nevertheless, further comparative studies are needed to establish how inoculum level, fermentation conditions, packaging, and subsequent storage affect microbial safety, sensory acceptance, and retention of bioactive compounds.",
+      "textSha256": "4955a6dfaa244e80e913698ee48cb0d0aa735949d8fc89101cf7fd6fe11ac2c6",
+      "section": "5.3. Bioconversion Technologies",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:4adbc70316c20451e4c3dc8b3c604a6d9f050b098cb7584f71cfd24fae0c96fb",
+      "text": "In summary, the selection of processing technologies for V. volvacea requires a critical trade-off among nutritional retention, sensory quality, and product stability. Thermal processing effectively inactivates enzymes and extends shelf life, but it inevitably causes varying degrees of thermal degradation of heat-sensitive vitamins and bioactive compounds. Vacuum frying and freeze-drying can better preserve the color, flavor, and crispness of mushroom chips; however, their high equipment costs and energy consumption limit large-scale application. Extraction technologies are highly efficient in recovering bioactive polysaccharides with high purity, but the extracts lack the sensory attributes of whole foods. Furthermore, bioconversion technologies are superior in enhancing flavor and generating functional peptides, yet their product stability and safety require strict control of process parameters. Therefore, future product development should select the optimal processing strategy based on specific target outcomes.",
+      "textSha256": "4adbc70316c20451e4c3dc8b3c604a6d9f050b098cb7584f71cfd24fae0c96fb",
+      "section": "5.3. Bioconversion Technologies",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:4b92067e7eccde1be465f9dc01b99fdc7c2b60fae574237f9a839c2e7167df19",
+      "text": "Mannitol metabolism represents a second biochemical axis linked to chilling tolerance. Using V. volvacea strains V23 and VH3, Xu Zhao et al. found that intracellular mannitol was largely catabolized as an energy reserve during early low-temperature treatment, when synthesis genes were suppressed and degradation genes induced. In V23, the synthesis-favoring gene MD decreased after cold exposure and stayed low for 6 h, whereas the degradation gene MP rose at 2 h, fell at 4 h, and rose again at 6 h; MG and MB, involved in mannitol interconversion, also declined overall. This indicates that early cold stress promoted mannitol degradation to supply energy while inhibiting synthesis. With prolonged exposure, VH3 initiated an osmoregulatory response: MD rose and remained high at 8 h, while MP declined after 4 h and stayed low, shifting the balance toward synthesis. Intracellular mannitol in both strains dropped sharply within 2 h and partially recovered at 4 h, with VH3 consistently higher than V23—approximately 0.80 vs. 0.40 mg/g at 0 h and 0.20 vs. 0.08 mg/g at 10 h. This accumulated mannitol acted as a compatible osmolyte, enhancing osmotic adjustment and mitigating low-temperature dam",
+      "textSha256": "4b92067e7eccde1be465f9dc01b99fdc7c2b60fae574237f9a839c2e7167df19",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:52c972a1e84cbefa5ad41e496ce0d726c63f01f2105d3b6945268f9a156c8996",
+      "text": "Essential-oil active films were further prepared for V. volvacea storage. Gui et al. developed the active packaging films incorporating clove oil (CO) or peppermint oil (PO) into PLA/PBAT/TPS matrices [62]. The essential oils increased antioxidant activity, with DPPH radical-scavenging activities of 56.0% for PO and 91.3% for CO. However, the PO-containing film showed high efficiency to decrease PPO activity and maintained total phenolic content, resulting in the lowest reported autolysis rate of 42.29% after 96 h at 16 ± 1 °C, which indicated that antioxidant capacity measured in the packaging material lacked of reliability for predicting the performance in the complete food-package system [86]. However, despite these significant preservation benefits, the application of nanocomposite and active packaging raises critical food-contact safety concerns [87,88]. The potential migration of nanoparticles or active agents into the mushroom matrix, along with the long-term toxicity and regulatory acceptance of these novel materials, must be rigorously evaluated before their commercial-scale application in the food industry.",
+      "textSha256": "52c972a1e84cbefa5ad41e496ce0d726c63f01f2105d3b6945268f9a156c8996",
+      "section": "4.2.2. Nanocomposite and Active Packaging",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:561df7fb1dc1cea7447e8b7b8a4d5b7ec84afb1c205497df51fb7f6a6cd075ed",
+      "text": "and, material use, equipment complexity, labour and cost alongside conventional quality metrics need to be incorporated into the further studies; (3) safety, efficacy, cost, sensory quality and environmental performance of chemical preservatives, exogenous signalling molecules and irradiation, nanocomposite and active packaging required for further evaluation, and (4) artificial intelligence (AI) and machine learning (ML) as valuable tools for improving postharvest strategies could be used to predict shelf life and monitor quality deterioration in real-time for provide non-destructively detection of early signs of browning and softening, thereby enabling timely interventions. With the accumulated knowledge, a systems-level preservation strategy that simultaneously considers quality, safety, cost, consumer acceptance and environmental impact, would provide the promising pathway towards reducing postharvest losses and unlocking the broader nutritional and commercial potential of V. volvacea.",
+      "textSha256": "561df7fb1dc1cea7447e8b7b8a4d5b7ec84afb1c205497df51fb7f6a6cd075ed",
+      "section": "6. Conclusions and Perspectives",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:59ee0f11b6e04465b082e7066419e47e06a557de505eb2979239ae4719219676",
+      "text": "V. volvacea is unusually difficult to preserve because high postharvest metabolic activity coincides with pronounced sensitivity to chilling. This combination narrows the useful temperature window in which high/ambient temperature accelerates respiration, oxidation and microbial deterioration, whereas cooling conditions of less than 4 °C trigger membrane dysfunction and autolysis. Research has expanded from empirical temperature and packaging control to precooling, active and nanocomposite packaging, biochemical regulation, strain improvement and multi-hurdle systems, and mechanistic studies increasingly connect treatment efficacy with energy metabolism, oxidative stress, protein turnover, small-RNA regulation and cell-wall integrity. On this basis, the next phase should move from isolated shelf-life trials towards a systems framework that links genotype, cellular physiology, package microenvironment and supply-chain dynamics, including: (1) the causal biology of chilling sensitivity and autolysis need to be extensively resolved for genome-informed selection or targeted engineering of V. volvacea; (2) the simulated or real supply-chain fluctuations and report throughput, energy dem",
+      "textSha256": "59ee0f11b6e04465b082e7066419e47e06a557de505eb2979239ae4719219676",
+      "section": "6. Conclusions and Perspectives",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:5ad14cd42f5994c7c05b883e06eff862eef62e1be40d5f9c5de38a89ac733409",
+      "text": "Nanocomposite packaging has been investigated as a means of improving postharvest storage performance by modifying the functional properties of packaging materials. Fang et al. prepared a nanocomposite-based packaging (NP) film by incorporating three nanopowders (nanosilver, nanotitanium dioxide, and nanosilicon dioxide) into a polyethylene (PE) matrix to produce films of 40 μm thickness [51]. Fresh V. volvacea strain V-93 (135 g per bag) was stored at 15 ± 1 °C and 85 ± 5% RH for 6 days with conventional PE packaging (CP) without nanopowders as the control. Firmness in NP was 517.2 g at the end of storage, 9.3% higher than in CP (473.1 g), and the L* value was significantly higher in NP. The respiration rate of NP reached 963.87 mg CO2/kg/h at day 4, slightly lower than that of CP (1008.41 mg CO2/kg/h). NP slowed the accumulation of superoxide anion, H2O2 and MDA. Interestingly, NP-treated mushrooms retained higher contents of alcohol and aldehyde, total organic acids of 122.08 mg g−1 DW, trehalose of 79.34 mg/g DW, and 5′-GMP by 17.1% and 5′-UMP by 38.7% at the end of storage, compared to those in CP group, proving that the benefit of NP extended beyond visual quality to flavour ",
+      "textSha256": "5ad14cd42f5994c7c05b883e06eff862eef62e1be40d5f9c5de38a89ac733409",
+      "section": "4.2.2. Nanocomposite and Active Packaging",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:5dbbc58d644de72f75d72c9c78c17ea33777dfa67fdc7cf3a285e0ae8b78e34b",
+      "text": "ng in rapid deterioration of color, texture, flavor, and overall sensory quality [9]. During harvesting, packaging and transportation, improper handling readily induces quality deterioration driven by biochemical degradation. Most straw mushrooms remain a fresh taste at ambient temperature for 1–2 days [3]. Their high moisture content (85–90%) and lack of a protective cuticle render V. volvacea highly susceptible to mechanical injury, water loss and microbial spoilage, which greatly increases decay risk [10]. Most importantly, V. volvacea is extremely sensitive to temperatures below 10 °C and suffers chilling injury featured by softening, tissue exudation and liquefaction within hours. Such chilling sensitivity arises from membrane lipid phase transition, disruption of cellular compartmentalization, and activation of hydrolytic enzymes including proteases and chitinases [11]. Additionally, temperatures above 20 °C accelerate respiration, transpiration and enzymatic browning of straw mushrooms, causing rapid losses in visual quality and nutritional constituents [12]. Accordingly, postharvest losses of V. volvacea are estimated at 30–50% of total yield, representing considerable econ",
+      "textSha256": "5dbbc58d644de72f75d72c9c78c17ea33777dfa67fdc7cf3a285e0ae8b78e34b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:61ce7583e8481386185481680dc12dbe0312a85683ef94fa4fe7f891cb81b9dd",
+      "text": "An alternative to repeatedly compensating for chilling sensitivity after harvest is to reduce that sensitivity at the genotype level. Breeding or engineering V. volvacea for improved low-temperature tolerance could widen the postharvest operating window and reduce dependence on intensive preservation inputs [65]. Importantly, postharvest resilience should be treated as a breeding objective distinct from yield, fruiting temperature and biological efficiency.",
+      "textSha256": "61ce7583e8481386185481680dc12dbe0312a85683ef94fa4fe7f891cb81b9dd",
+      "section": "4.4. Biological Approaches and Strain Improvement",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:6251b15bf83cd9aab67debaa91913d05a55d11c7bba3ca99ea53b7e93e102774",
+      "text": "on day 6, increased SOD and peroxidase activities by 81.06% and 73.71%, respectively, illustrating the potential of combining interventions that act on different physiological layers, and component-wise controls remain essential for establishing true synergy.",
+      "textSha256": "6251b15bf83cd9aab67debaa91913d05a55d11c7bba3ca99ea53b7e93e102774",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:6b7185d7d1ff56f19dbc4788bdf84ab7b8b10497a2c954d2f970ac33fb160029",
+      "text": "Irradiation offers a distinct route to shelf-life extension by reducing microbial pressure and modulating physiological deterioration [79]. Ionizing radiations, including γ rays and electron beams, inactivate microorganisms and insects in food materials to potentially extend storage life and food quality [80,81]. As for V. volvacea, Hou et al. evaluated 60Co γ doses of 0, 0.2, 0.4, 0.6, 0.8 and 1.0 kGy during 7 days of storage at 16 °C and 55–60% RH. Irradiation reduced weight loss by 10.53–34.74% relative to the control, with 0.8 kGy producing the smallest loss and delaying weight loss by 1 day, respiration on day 1 was reduced by 17.02–48.72%. The 0.8-kGy treatment gave the best appearance and firmness, a sensory score 51.85%, a suppressed MDA accumulation by 0.6, an increased CAT and SOD activity. Interestingly, the 0.8 kGy treatment also led to a significant reduction in bacterial counts and resulted in the lowest mould and yeast counts among all irradiated groups during storage. Hou et al. therefore identified 0.8 kGy as the optimal dose under the tested conditions [48]. However, the nutrient retention, sensory quality, regulatory acceptance and cost of the irradiated V. volva",
+      "textSha256": "6b7185d7d1ff56f19dbc4788bdf84ab7b8b10497a2c954d2f970ac33fb160029",
+      "section": "4.1.2. Irradiation Treatment",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:72349bb47a0f0665c4301c54e66ca1f7bf0942d1fe192e4b6dd5443b310ca055",
+      "text": "The physiological responses associated with MAP were further investigated. Under ambient conditions of 25–34 °C, browning first appeared in the central cap region and at the cut surface 6 h after harvest, then intensified in parallel with weight loss. PVC-film overwrapping substantially reduced moisture loss while browning still occurred. Tyrosine and pyrocatechol were identified as preferred substrates for the browning reaction. Temperatures below 15 °C produced more severe browning associated with chilling injury. MDA increased during the first day at ambient temperature and at 4 °C while decreasing at 8, 12 and 15 °C. Modified atmospheres containing 10% or 20% CO2 with 15% O2 effectively reduced browning by inhibiting the polyphenol oxidase (PPO) activity, with day-6 browning scores of approximately 1.8 and 2.9 versus 4.2 in air (on a 1–5 scale, where 1 = no browning, 3 = 10–30% surface browning, and 5 = >50% browning). A 40% CO2 pretreatment for 4–6 h before MAP also alleviated browning, with day-4 scores of 2.6–2.7 versus 3.3 in air, whereas 12 h exposure to 40% or 60% CO2 aggravated browning, raising scores to 3.7 on day 4 and lowering tissue pH to 6.1, compared with 6.5–6.7 ",
+      "textSha256": "72349bb47a0f0665c4301c54e66ca1f7bf0942d1fe192e4b6dd5443b310ca055",
+      "section": "4.2.1. Modified Atmosphere Packaging (MAP)",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:73a24dbd63aca9a10300a81872b9d501996e97dd1bfd3c9dd2277ef9489a5104",
+      "text": "Vacuum frying and freeze-drying have also been investigated for producing V. volvacea chips. Yin et al. detected 16 volatile compounds in vacuum-fried chips, compared with 29 in vacuum freeze-dried chips and 27 in fresh mushrooms, indicating that processing method substantially altered the volatile profile [110,111]. The two chip types also differed in texture and flavor characteristics, suggesting that product development requires balancing crispness, aroma retention, and processing efficiency. Beyond chips, Makkiyah et al. developed straw mushroom-based crackers using different quantities of mushroom powder [112]. The formulation containing 100 g of mushroom powder had a protein content of 14.42% and a moisture content of 3.40%. This study illustrates an alternative route for incorporating V. volvacea into shelf-stable snack products, although the formulation basis and serving-level nutritional contribution should be considered when comparing it with other snack products.",
+      "textSha256": "73a24dbd63aca9a10300a81872b9d501996e97dd1bfd3c9dd2277ef9489a5104",
+      "section": "5.1. Thermal Processing",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:74d8e9bfb37fccadd0cb278be493a3e634e64d7546551212caada8816f3198f9",
+      "text": "Chilling injury should be distinguished from the subsequent autolytic breakdown of the fruiting body [75]. Low-temperature stress usually was accompanied by surface water accumulation, browning, and changes in cell membrane integrity with prolonged exposure, tissue breakdown and autolysis, indicating that low-temperature storage provide limited preservation for this chilling-sensitive species. However, the precise causal relationships among membrane injury, water exudation, enzyme activity, and autolysis require further evidence and should not be assumed to follow an identical sequence under all storage conditions [74]. Previous studies have identified 15 °C as a suitable storage temperature for V. volvacea. Wang et al. demonstrated that excessively high temperatures (>30 °C) altered the microbial diversity on the mushroom surface, with Firmicutes, Bacillus, and Bacillaceae associated with accelerated deterioration [47,76]. These findings supported that excessively high or low temperatures compromised postharvest quality, highlighting the importance of maintaining an appropriate storage temperature.",
+      "textSha256": "74d8e9bfb37fccadd0cb278be493a3e634e64d7546551212caada8816f3198f9",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:7a14d727c15005095df0fcbd96eb0afc20d460183fd028d3301f691df7f2033d",
+      "text": "ough industrial-scale validation of heating uniformity and shelf-life extension remains necessary [105,107].",
+      "textSha256": "7a14d727c15005095df0fcbd96eb0afc20d460183fd028d3301f691df7f2033d",
+      "section": "5.1. Thermal Processing",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:7b3285d0172f33cc13130db17c4856a7e884aba446962c6842a3cc58a9c04a76",
+      "text": "Enzymatic hydrolysis can also generate peptides with specific taste properties. Jiang et al. [117] found that Alcalase-treated V. volvacea protein hydrolysate achieved the highest electronic-tongue saltiness response among the tested protease treatments (5.05 ± 0.11). The peptide WPGFK, with a molecular mass of 633.75 Da, showed saltiness-enhancing potential: a 0.01% solution produced an electronic-tongue response comparable to that of 0.24% NaCl. This result suggests a possible application in flavor formulation and sodium reduction, although electronic-tongue responses should not be equated directly with human sensory perception or reduced-sodium performance in finished foods.",
+      "textSha256": "7b3285d0172f33cc13130db17c4856a7e884aba446962c6842a3cc58a9c04a76",
+      "section": "5.3. Bioconversion Technologies",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:7ca8f93d2b85107a3a63ed42f9f7e327b8320672c7e9dfd72edeb6d4180ba178",
+      "text": "Thermal processing can improve the postharvest stability of V. volvacea and facilitate the development of value-added products [104]. However, conventional hot-water blanching may cause excessive water uptake and structural damage in this delicate mushroom. Nguyen Phuoc Minh investigated radio-frequency (RF) heating as a dry-blanching technique, examining electrode gaps of 7–15 cm and treatment durations of 3–11 min [105]. The initial PPO activity was 24.39 U/mL/min, while firmness and vitamin C content were 0.28 N and 12.58 mg/100 g, respectively. At an electrode gap of 7 cm, extending RF treatment from 3 to 11 min reduced PPO activity from 10.27 to 0.81 U/mL/min, equivalent to approximately 96.7% inactivation relative to the untreated sample. Over the same treatment range, firmness decreased from 0.21 to 0.15 N, while vitamin C content declined from 9.75 to 8.55 mg/100 g. These results demonstrate the trade-off between enzyme inactivation and quality retention, indicating that RF treatment duration and electrode configuration require joint optimization [106]. The study also highlighted the potential of dry blanching to reduce water consumption and avoid blanching wastewater, alth",
+      "textSha256": "7ca8f93d2b85107a3a63ed42f9f7e327b8320672c7e9dfd72edeb6d4180ba178",
+      "section": "5.1. Thermal Processing",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:7d3252dc84c79dcc951606d0f221cfd343bdf33aac0e8e52d73d73e6ee4cc0b8",
+      "text": "rt and cellular energy balance [29]. Succinate dehydrogenase (SDH), CCO, and phosphoglucose isomerase (PGI) are therefore relevant indicators of respiratory metabolism. Meanwhile, excessive respiratory activity is associated with the generation of ROS, inducing oxidative damage to cell membranes and accelerating senescence [30]. Respiratory heat further raised fruiting-body temperature when heat dissipation is inadequate, stimulating metabolic rates and enzyme activities [31]. In parallel, enzymatic degradation of the glucan/chitin-protein network in the cell wall contributes to water loss, tissue softening, and structural deterioration.",
+      "textSha256": "7d3252dc84c79dcc951606d0f221cfd343bdf33aac0e8e52d73d73e6ee4cc0b8",
+      "section": "3.2. Respiratory Metabolism and Energy Imbalance",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:7f6e00e2306a225c5aa060c4c77936a9b199582a02bc03172ab737c140f4ab62",
+      "text": "e.g., exogenous trehalose) or maintaining cellular energy homeostasis could effectively improve the cold tolerance of the fruiting bodies during low-temperature storage.",
+      "textSha256": "7f6e00e2306a225c5aa060c4c77936a9b199582a02bc03172ab737c140f4ab62",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:8334bd823958f55c4f2614a884d2b6ce92e7b6ba22e0ec3bd6b514a64aef6209",
+      "text": "henomenology by identifying molecular processes that can potentially be targeted to uncouple low temperature from autolytic collapse.",
+      "textSha256": "8334bd823958f55c4f2614a884d2b6ce92e7b6ba22e0ec3bd6b514a64aef6209",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:861bc5615798a5b2db881b928f4dbdb5dbfcf8d5ee64e477ccb3e76723e22be0",
+      "text": "Maintaining energy balance has the equal importance. Adenosine triphosphate (ATP) is the principal immediate energy currency supporting cellular metabolism, membrane function, and stress responses. Energy deficiency has been identified as an important factor associated with senescence in harvested fruits and vegetables [34], while declining ATP synthesis during prolonged storage impaired cellular homeostasis, damaged membrane structure and function, and accelerated senescence [30,35]. In A. bisporus, storage at 2 °C under 80% O2 and 20% CO2 was reported to reduce respiratory intensity to 0.25 μmol O2 g−1 min−1 while increasing ATP content to 72 μg g−1 and energy charge to 0.6, with shelf life extended to 24 days [30], proved that effective preservation required a balance between limiting excessive substrate consumption and sustaining sufficient ATP production.",
+      "textSha256": "861bc5615798a5b2db881b928f4dbdb5dbfcf8d5ee64e477ccb3e76723e22be0",
+      "section": "3.2. Respiratory Metabolism and Energy Imbalance",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:8700f78ba6757fa61f64a4de30ba50ef26c6e16a30a32c2ea8a15f12f224f91f",
+      "text": "Volvariella volvacea (straw mushroom) is a high-temperature edible fungus and highly favored by consumers for its delicious taste and unique aroma [1,2]. V. volvacea holds high nutritional values with high contents of proteins (20–30%), polysaccharides (2.5%), essential amino acids (3–5%), vitamins, and minerals [3]. It is widely cultivated and consumed in tropical and subtropical regions, particularly across Southeast Asia, East Asia, and increasingly in Western markets [4]. Among them, the estimated annual production in China is over 330,000 tons with top cultivating provinces like Fujian (>16,000 tons), Guangdong (>12,000 tons), and Jiangsu (>12,000 tons) [5]. With the powerful forces including the dramatic global shift toward plant-based protein sources, heightened consumer awareness regarding the nutritional and medicinal properties of functional fungi, escalating demand from the foodservice and processed food industries, and the proliferation of e-commerce channels broadening geographic access, the global production of V. volvacea has increased substantially with the predicted market to $5.1 billion by 2034 [6].",
+      "textSha256": "8700f78ba6757fa61f64a4de30ba50ef26c6e16a30a32c2ea8a15f12f224f91f",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:8991f4a63fdfc7cb0639052e5470a98bf5c43a767a2efa68cde533215e809f5a",
+      "text": "Postharvest V. volvacea is highly susceptible to low-temperature-induced autolysis, which compromises commercial quality and limits shelf life during cold storage [19]. Recent studies suggested that this process involves interconnected changes in protein ubiquitination, energy metabolism, post-transcriptional regulation, and cell wall integrity. Gong et al. provided direct molecular evidence linking the ubiquitin–proteasome system (UPS) to low-temperature-induced autolysis in V. volvacea. High-throughput sequencing of mRNAs from the cold-sensitive strain V23 exposed to 4 °C for 0, 2, and 4 h identified 20 significantly upregulated genes (log2 fold-change ≥ 1, FDR < 0.001), of which 15 were functionally annotated. DAVID enrichment analysis revealed two annotation clusters with p < 1 × 10−50, corresponding to the cyclin-like F-box domain (FBDC) and ubiquitin-conjugating enzyme E2 (UBE2), with the FBDC cluster showing the lowest p value (4.8 × 10−69). Comparative genomics further revealed an abnormal expansion of the FBDC gene family in V. volvacea: 211 FBDC-family genes were identified, far exceeding the average of 27 genes in seven other representative basidiomycetes, with the FBDC3",
+      "textSha256": "8991f4a63fdfc7cb0639052e5470a98bf5c43a767a2efa68cde533215e809f5a",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:8cd25821b7939463ce5ea6482190afd03307fac526a589c1e49f1143028293c6",
+      "text": "In addition to metabolic and protein-level regulation, RNA interference contributed to the differential chilling responses of V. volvacea strains. Gong et al. [11] reported persistent upregulation of VvAgo1 encoding an Argonaute protein, under chilling stress. VvAgo1-mediated production of miRNA-like RNAs (milRNAs) was observed in the cold-sensitive V. volvacea strain V23 but not in the tolerant mutant VH3. These milRNAs predominantly targeted genes involved in signal transduction and ubiquitination, while combined transcriptomic and proteomic analyses indicated that most target genes showed no corresponding increases in protein abundance, meaning that small-RNA-mediated post-transcriptional regulation in the differential responses of the two strains to chilling stress. From this point, low-temperature-induced autolysis in V. volvacea appears to involve the interplay of altered protein ubiquitination, energy metabolism, small-RNA-mediated regulation, and cell wall degradation. For instance, the identified key genes ((e.g., UBEV2) and the ubiquitin-proteasome pathway could be targeted by specific inhibitors or chemical treatments to delay autolysis. Supplementing energy substrates (",
+      "textSha256": "8cd25821b7939463ce5ea6482190afd03307fac526a589c1e49f1143028293c6",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:915a7257f487b685dfd174291d2bce14f626a5bc375c5ea012191e663cdf7248",
+      "text": "Ultrasound combined with humidity control provides a second example of a multi-hurdle strategy. Li et al. reported that ultrasound pretreatment combined with storage at 95% RH extended shelf life to 72 h, compared with 24 or 48 h under the respective comparison conditions [25]. On this basis, Zan et al. developed a synergistic control method combining ultrasound and relative humidity (sCURH). A 10 min ultrasound pretreatment followed by storage at 15 °C and 95% relative humidity maintained sensory quality and mitochondrial integrity, downregulated PGI, SDH and CCO, and maintained ATP above 61.36 μg g−1, ADP above 28.22 μg g−1 and energy charge above 0.56, while AMP remained below 49.18 μg g−1. These responses were more favourable than those observed at 4 °C or at 15 °C and 75% relative humidity [66]. The treatment maintained appearance and odor, with a minimum weight loss of 28.83%, MDA content of 5.06 nmol g−1, total soluble sugar content of 28.32 g kg−1, and protein content of 30.27 g kg−1. Browning was inhibited through reduced PPO activity (236.52 U g−1), while respiration was reduced through suppression of PGI, SDH, CCO, and G-6-PDH/6PGDH activities [86,103].",
+      "textSha256": "915a7257f487b685dfd174291d2bce14f626a5bc375c5ea012191e663cdf7248",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:971ab44ab8f9b73327c07d4852581a9aacc849b8c683b33ee2b9108f6ecea236",
+      "text": " during cultivation improves postharvest quality by promoting endogenous melatonin accumulation and regulating ROS homeostasis through the antioxidant defense system [13].",
+      "textSha256": "971ab44ab8f9b73327c07d4852581a9aacc849b8c683b33ee2b9108f6ecea236",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:9765216e995646ce7918b0afc9e0e2c8d4d4fec9d74b9ac9d86bd0f3c2d4e4ec",
+      "text": "osphate were significantly downregulated, whereas trehalose accumulated markedly, with its abundance increasing more than 3-fold during low-temperature treatment; the resulting decline in cytoplasmic solute concentration and rise in osmotic potential were linked to surface liquefaction. In pyruvate metabolism, aldA encoding aldehyde dehydrogenase (EC 1.2.1.3) and maeA/maeB encoding NADP-malate dehydrogenase (EC 1.1.1.40) were significantly upregulated, while malate was depleted and succinate, 2-oxoglutarate, and β-alanine accumulated, indicating redirection of malate toward pyruvate and NADPH production for electron supply to the mitochondrial electron transport chain. Prolonged chilling, however, ultimately rendered this energy supply insufficient, precipitating cold damage [46]. Collectively, the impaired energy metabolism and progressive cell wall breakdown contribute to tissue disintegration during low-temperature storage. However, the extent to which energy deficiency directly triggers structural degradation remains to be established.",
+      "textSha256": "9765216e995646ce7918b0afc9e0e2c8d4d4fec9d74b9ac9d86bd0f3c2d4e4ec",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:9b0248d678e5e4cd7f2315c5d49b2e886f1afbf613e8d544224a60b697976433",
+      "text": "Packaging and surface-coating technologies act by reshaping the immediate microenvironment of the fruiting body. Among them, modified-atmosphere packaging (MAP) primarily alters O2 and CO2 exchange, nanocomposite and active films could additionally modify barrier properties, redox chemistry or antimicrobial activity, and edible coatings are applied directly to the mushroom surface and serve as semipermeable barriers or carriers of functional agents [82]. Their performance depends on the material composition, permeability, humidity and respiration demonstrated effects on mushroom quality.",
+      "textSha256": "9b0248d678e5e4cd7f2315c5d49b2e886f1afbf613e8d544224a60b697976433",
+      "section": "4.2. Packaging and Coating Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:9b081304477c801e605a05934f15b2897e51e898549a25fd7e6e197b197ae937",
+      "text": "From a practical and commercial perspective, the effectiveness of these preservation technologies varies significantly. Physical methods are generally safe but are limited by high energy consumption and equipment costs. Chemical and biochemical treatments offer targeted efficacy at low doses; however, strict regulatory approval and consumer acceptance of chemical additives remain concerns. Biological approaches provide a fundamental solution but require long breeding cycles. Therefore, combined preservation is currently the most practical strategy for V. volvacea, as it integrates low-cost physical cooling with safe biochemical treatments to achieve synergistic effects.",
+      "textSha256": "9b081304477c801e605a05934f15b2897e51e898549a25fd7e6e197b197ae937",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:9b14d0a24a21e9fdc24d96ea50f03d43fb3a685950f29397900b3b70d2865aa2",
+      "text": "Edible coatings and hydrogel-based materials provide additional approaches to maintaining the postharvest quality of V. volvacea by modifying the immediate environment surrounding the mushroom and limiting quality deterioration during storage [89]. A curdlan/sodium alginate film incorporating a lavender-oil nanoemulsion was also developed for mushroom preservation [58,90]. The nanoemulsion was prepared using 5% soy protein and 10% lavender oil through ultrasonication, producing particles of approximately 150 nm. Films containing different nanoemulsion concentrations (4–10%) were evaluated, with the 8% formulation exhibiting activity against Escherichia coli and Staphylococcus aureus. During storage, the treatment was associated with a respiration rate of 975 mg CO2/kg/h at 96 h, an ethylene production rate of 160 ng/kg/s, a browning index of 2.91, a total soluble solids loss of 7.5%, a weight loss of 13.9%, and a polyphenol oxidase activity of 0.08 ΔOD420/min·g. The reported shelf life was 96 h. Hydrogel-based humidity management was investigated using a CMC-PVA-EGDE hydrogel containing 80% water under a relative humidity of 92% [59,91]. The system maintained a respiration rate of ",
+      "textSha256": "9b14d0a24a21e9fdc24d96ea50f03d43fb3a685950f29397900b3b70d2865aa2",
+      "section": "4.2.3. Edible Coatings and Hydrogel-Based Humidity Control",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:9e54e8a9cd64c24dcc05e5e6a9e5be09bf982842d96b773d5ffd71b00da89a0a",
+      "text": " AsA content in the 100% O2-NP group was 17.59% and 24.78% higher than the CK on days 1 and 5, respectively, while H2O2 content on day 5 was 23.40% lower. Phenylpropanoid metabolism was also enhanced, with PAL activity in the 100% O2-NP group 94.26% higher than the CK during late storage, and CAD activity increased throughout storage, together helping to retain total phenolics and flavonoids [68,102].",
+      "textSha256": "9e54e8a9cd64c24dcc05e5e6a9e5be09bf982842d96b773d5ffd71b00da89a0a",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:a23fc107a21bc4a601238bbef781bf287668195d11dec2070f029e3a03e64965",
+      "text": "Drying is another important approach for extending the usability of V. volvacea. Nguyen et al. [108] compared salt-water blanching (1% NaCl, 90 °C, 2 min), steaming (100 °C, 8 min), and boiling (100 °C, 10 min) before heat-pump drying. Salt-water blanching produced a lightness value of 43.56 ± 0.38 and a water activity of 0.52 ± 0.00. Increasing the drying temperature from 20 to 50 °C reduced final moisture content from 5.89 ± 0.02% to 3.72 ± 0.03%, but increased hardness from 1734.74 ± 145.47 to 3442.78 ± 345.11 g and reduced total phenolic content and DPPH radical-scavenging activity. The authors identified salt-water blanching followed by drying at 30 °C as a suitable treatment for balancing dehydration and quality retention. This finding emphasizes that the optimal drying condition should be determined by both moisture removal and preservation of product quality, rather than drying rate alone.",
+      "textSha256": "a23fc107a21bc4a601238bbef781bf287668195d11dec2070f029e3a03e64965",
+      "section": "5.1. Thermal Processing",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:a99b03b9cab45f8db3266ebc6a73470bcdaef11beaad93157279e4cf440267c6",
+      "text": "805–1060 mg CO2 kg−1 h−1 and suppressed the expression of vvPGI, vvSDH, and vvCCO. Straw mushrooms stored in small packages using this system had a shelf life of 4 days, suggesting that moisture buffering and surface barriers could be integrated with metabolic regulation.",
+      "textSha256": "a99b03b9cab45f8db3266ebc6a73470bcdaef11beaad93157279e4cf440267c6",
+      "section": "4.2.3. Edible Coatings and Hydrogel-Based Humidity Control",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:ab8a0a364fb162f6652da42d891230831d36abf65792bd3e3dd45df8588c8bd9",
+      "text": "Cold-air precooling combined with subsequent storage at an appropriate temperature has been investigated as an alternative to conventional low-temperature preservation [77]. Yang et al. reported that cold-air precooling followed by storage at 15 °C and 85% relative humidity (RH) significantly reduced weight loss and browning, maintained moderate respiratory intensity, minimized malondialdehyde accumulation and polyphenol oxidase activity, and preserved higher firmness and soluble protein content to extend shelf life by 4 days [50]. Compared with direct storage at the target temperature, precooling removes field heat before or during the transition to storage and therefore reduce the time required for the harvested mushrooms to reach the desired temperature. In a study of V. volvacea, cold-air precooling reduced the time required to reach approximately 15 °C to about 30 min, compared with approximately 4 h without precooling; the precooling treatment extended the preservation period from 1 to 4 days [49]. Other precooling methods used for horticultural commodities include hydrocooling, vacuum cooling, and contact icing. However, the suitability of these methods for V. volvacea requi",
+      "textSha256": "ab8a0a364fb162f6652da42d891230831d36abf65792bd3e3dd45df8588c8bd9",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:afe622b116347f9d53677d1467219d263fa26171059a7c19a3b198a0fcf003f4",
+      "text": "nal nutrient supply, consuming endogenous carbohydrate reserves to meet their energy demands [23]. This depletion contributes to declining nutritional quality and marketability during storage. Meanwhile, intracellular proteases hydrolyzed proteins into amino acids that supported ongoing metabolism, contributing to protein loss [24]. The degradation of structural and functional proteins also impaired cellular integrity and metabolic regulation, further accelerating postharvest senescence.",
+      "textSha256": "afe622b116347f9d53677d1467219d263fa26171059a7c19a3b198a0fcf003f4",
+      "section": "3.1. Water Loss and Nutrient Depletion",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:b24ad571d3abc7fde3c10582b52224d7c0c77109e3e3c61a646816e1cd9c323f",
+      "text": "Combined preservation, also referred to as hurdle technology, involves applying two or more preservation methods to address different aspects of postharvest deterioration. Such combinations may integrate packaging, temperature and humidity management, physical treatments, chemical preservatives, and biochemical regulation [101]. However, the effectiveness of a combined treatment should be assessed against its individual components before any synergistic effect is concluded.",
+      "textSha256": "b24ad571d3abc7fde3c10582b52224d7c0c77109e3e3c61a646816e1cd9c323f",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:b28951b96487c00517b2d7fcde731789f26dc342c8e7bd8e2044bcdbd4df734a",
+      "text": "Edible fungi are widely consumed and well recognized for their tender texture, delicate flavor, and abundant nutrients, including essential amino acids, vitamins, trace elements, and diverse bioactive compounds [15]. V. volvacea has a delicious taste, tender flesh, and abundant nutrients. Each 100 g of dried grass mushrooms contains 10.65 g of water, 9.01 g of ash, 28.03 g of crude protein, 1.24 g of crude fat, 18.9 g of crude fiber, and 0.50 g of soluble polysaccharides (Table 1) [3]. V. volvacea protein contains 18 types of amino acids, of which essential amino acids account for 40.47% to 44.47%. The freshly harvested mushrooms typically exhibit high moisture content, considerable field heat, and intense respiratory metabolism, while the naked fruiting bodies lack protective epidermal tissues, which render fresh edible fungi highly vulnerable to water loss, shrinkage, mechanical injury, cap opening, browning, microbial decay, and off-flavor generation during sorting, transportation, and commercial circulation, resulting in postharvest losses of 30–40% [16].",
+      "textSha256": "b28951b96487c00517b2d7fcde731789f26dc342c8e7bd8e2044bcdbd4df734a",
+      "section": "3. Postharvest Deterioration and Its Mechanisms in V. volvacea",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:b47fb48d931e38eb28374080479087af637b59cf8cd40745f0180430c4c1f958",
+      "text": "Ozone (O3) has been investigated as a surface-decontamination and postharvest treatment owing to its strong oxidizing activity. Ozone treatment reduced surface microbial contamination and affected respiratory metabolism and ethylene in certain products [96]. Ozone fumigation combined with nano-film packaging extended the shelf life of Agaricus bisporus by 8–10 days, suggesting potential for further investigation of this combination in edible mushroom preservation [97]. However, ozone efficacy varies with species, concentration, exposure duration, and storage conditions, and adverse quality effects may occur. In strawberry (Fragaria × ananassa Duch. cv. Camarosa), treatment with 0.35 ppm ozone at 2 °C failed to effectively prevent fungal decay after 4 days of storage at 20 °C. Although the vitamin C content of ozonated strawberries was approximately three times that of the control at the end of cold storage, volatile ester emission decreased by 40%, indicating a potential adverse effect on aroma [98,99]. These findings emphasize that ozone treatments require product-specific optimization and that microbial control should be evaluated alongside sensory and nutritional quality [100].",
+      "textSha256": "b47fb48d931e38eb28374080479087af637b59cf8cd40745f0180430c4c1f958",
+      "section": "4.3.1. Chemical Preservatives and Ethylene Inhibitors",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:b5c6c54a31f403d9f669c890257aae2e36fc7ca26975220b0a9a19ba84fabbae",
+      "text": "a single temperature threshold cannot fully describe chilling risk [74].",
+      "textSha256": "b5c6c54a31f403d9f669c890257aae2e36fc7ca26975220b0a9a19ba84fabbae",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:b8f7b4e37f6e62433fb7194b9cdc3ab044c6ceaf3e465e483b66737679e54c65",
+      "text": "res commodity-specific evaluation since straw mushrooms are susceptible to water uptake, structural deterioration, and subsequent microbial deterioration [78].",
+      "textSha256": "b8f7b4e37f6e62433fb7194b9cdc3ab044c6ceaf3e465e483b66737679e54c65",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:c00edc4c9322cf96ff0bcc1ba11d2a531dce47282feba11396e52be05d8be9d7",
+      "text": "Temperature management is the central engineering problem in the postharvest chain. The optimal growth temperatures of edible fungi differ considerably among species. Low-temperature species, such as Pholiota nameko and Tricholoma matsutake, have optimal growth temperatures below 25 °C, whereas medium-temperature species, including Lentinula edodes and Auricularia auricula-judae, generally grow optimally at 25–30 °C [73]. In contrast, high-temperature species such as V. volvacea have optimal growth temperatures of 30–40 °C. These differences necessitate species-specific postharvest storage and transportation conditions. For low- and medium-temperature edible fungi, storage at 0–4 °C substantially extended shelf life [20]. However, exposure of V. volvacea to unsuitable low temperatures induced softening, exudation, and liquefaction within approximately 2 h, rendering the mushrooms unmarketable with the timing of injury depending on temperature, exposure duration and genotype (Figure 3) [20,74]. For example, at 4 °C the cold-sensitive V. volvacea V23 strain developed autolysis earlier than the more tolerant VH3 strain. These genotype-dependent responses reinforce the conclusion that ",
+      "textSha256": "c00edc4c9322cf96ff0bcc1ba11d2a531dce47282feba11396e52be05d8be9d7",
+      "section": "4.1.1. Temperature Management and Chilling Injury Mitigation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:c3221fbf691cd7bd23f722768c2c45961725af9c1d96e06c8ff452892ca3854f",
+      "text": "Protoplast fusion has been explored as a means of transferring genetic material and combining desirable traits from different parental strains. He et al. applied PEG-mediated protoplast fusion between V. volvacea V138 and Pleurotus eryngii Pe811, followed by progeny screening and identification, to obtain two low-temperature-tolerant strains, VP1 and VP2 [63]. These strains showed improved storage performance at 16 °C, and the biological efficiency of VP1 increased significantly to 31.53%, compared with 9.38% in the parental strain. AFLP analysis and antagonistic tests confirmed that the fusants were novel strains distinct from the parental V138 [63], demonstrating the technical feasibility of interfamily protoplast fusion for simultaneously improving cold tolerance and cultivation performance of V. volvacea.",
+      "textSha256": "c3221fbf691cd7bd23f722768c2c45961725af9c1d96e06c8ff452892ca3854f",
+      "section": "4.4. Biological Approaches and Strain Improvement",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:c4101774deb55f17859dccc83b1ec2668fb45516104c957272758daa93515f4d",
+      "text": "After harvest, edible fungi remain metabolically active. Unable to take up water and nutrients from the surrounding environment, edible fungi rely on endogenous moisture and nutrient reserves to sustain physiological processes. Fresh edible fungi typically possess high moisture content, which endows their fruiting bodies with a plump morphology. During postharvest storage, excessive water loss is a key factor responsible for weight loss and impaired sensory quality of fungal fruiting bodies [20], greatly compromising their commercial value. Likewise, water activity governs the physicochemical stability and shelf life of food products [21]. Nevertheless, moderate water loss mitigates mechanical injury, suppresses the proliferation of spoilage microorganisms, and lowers the decay rate of fruiting bodies. Partial water loss treatment (4% WL) effectively inhibited postharvest spore discharge and quality deterioration in shiitake mushrooms by delaying respiratory metabolism and enhancing energy metabolism, suggesting the cross-species potential of moderate water loss treatment in edible mushroom preservation [22]. After harvest, edible fungi continue to respire despite the loss of exter",
+      "textSha256": "c4101774deb55f17859dccc83b1ec2668fb45516104c957272758daa93515f4d",
+      "section": "3.1. Water Loss and Nutrient Depletion",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:c5ad843599639e64c1d12bd4273c6452d131b43c07b0fc93c0aaf9a1eaf6492e",
+      "text": "V. volvacea is highly perishable due to its pronounced postharvest ripening activity. Under ambient conditions, the fruiting bodies rapidly lose substantial amounts of moisture within 1–2 days after harvest, accompanied by gill browning, over-maturation, softening and off-flavour development, which severely impair their edibility and palatability [9]. Processing technologies that rapidly stabilize enzymes, moisture and microbial activity could therefore complement fresh-product preservation while creating products with longer distribution windows. From a technological and industrial perspective, the primary goal of processing V. volvacea extends beyond simple preservation; it is fundamentally aimed at value addition and the development of final products. Tailoring specific processing methods allows for the formulation of diverse commercial products, such as ready-to-eat crispy chips, savory flavor enhancers, functional protein hydrolysates, and bioactive polysaccharide ingredients. These valorization strategies significantly expand the market potential of this highly perishable mushroom.",
+      "textSha256": "c5ad843599639e64c1d12bd4273c6452d131b43c07b0fc93c0aaf9a1eaf6492e",
+      "section": "5. Innovative Processing Strategies of V. volvacea",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:ca9f2eb6d618196df5716804e30ab16ea85887856dccef79411e7b068c3d07dc",
+      "text": "omic losses for cultivators and distributors [9].",
+      "textSha256": "ca9f2eb6d618196df5716804e30ab16ea85887856dccef79411e7b068c3d07dc",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:cd199b0c6bee60fc6f7950f8976d18602896482c5f0f2f92dc3b2344b4d50d46",
+      "text": "Extraction technologies enable the recovery of polysaccharides and other potentially valuable compounds from V. volvacea. Conventional hot-water extraction is relatively straightforward, whereas ultrasound, microwave treatment, and high-pressure processing can improve extraction efficiency or alter the properties of the recovered fractions [113].",
+      "textSha256": "cd199b0c6bee60fc6f7950f8976d18602896482c5f0f2f92dc3b2344b4d50d46",
+      "section": "5.2. Extraction for Bioactive Compounds",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:cfd382060c34c018c3ff90781c76fff0393d3a1e39620e39e4011f07b615ed53",
+      "text": "Drying methods also influence the properties of mushroom powders. Koffi et al. [109] compared sun drying, oven drying, and freeze-drying, reporting final moisture contents of 8.11%, 5.32%, and 4.21%, respectively. Freeze-dried samples generally retained more nutritional and antioxidant-associated components, although the higher energy and equipment costs of freeze-drying may constrain industrial application. Consequently, method selection should account for the intended product, quality requirements, processing costs, and target moisture content.",
+      "textSha256": "cfd382060c34c018c3ff90781c76fff0393d3a1e39620e39e4011f07b615ed53",
+      "section": "5.1. Thermal Processing",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:d2bfd54de5908453e7d6a2dba5a8597b66634c71055333b2f67c94bde954ba7e",
+      "text": " family exhibiting the largest expansion (24 genes). Among these, only one FBDC gene, FBDV1 (VVO_06218), was significantly upregulated under cold stress. Real-time RT-qPCR confirmed that FBDV1 expression peaked after 4 h of cold treatment (p < 0.001), reaching a 3.56-fold increase relative to 0 h. Since FBDC proteins control protein stability by targeting diverse substrates for ubiquitination, and UBE2 acts at the core of the ubiquitin transfer pathway, the coordinated upregulation of FBDV1 and UBE2 under cold stress strongly implicates protein ubiquitination in the initiation of cryogenic autolysis [40]. In a follow-up study, Gong et al. identified 24 UBE2 genes in the V. volvacea genome, of which only one type, designated UBEV2, was significantly expressed. Real-time RT-qPCR confirmed that UBEV2 expression was continuously upregulated after 4, 6, and 8 h of cold treatment (p < 0.05), peaking at 4 h with a 3.78-fold increase relative to 0 h (p < 0.001). Phylogenomic analysis showed that UBEV2 was present exclusively in the fam6 family, which underwent gene expansion only in recently diverged herb-decaying fungi such as V. volvacea and Coprinopsis cinerea, but not in wood-decaying ",
+      "textSha256": "d2bfd54de5908453e7d6a2dba5a8597b66634c71055333b2f67c94bde954ba7e",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:d8057b09c668747552e3ba0ba86b0201549b65e3c811dd2f591dd6c71c2f9c9c",
+      "text": "Chilling-induced autolysis is a major challenge in the postharvest preservation of V. volvacea. Using integrated transcriptomic and metabolomic analyses, Ming Gong et al. linked abnormal induction of tyrosinase and β-glucosidase during chilling stress of V. volvacea to the onset of autolysis [54]. The β-glucosidase inhibitor conduritol B epoxide and the tyrosinase inhibitor arbutin reduced the respective enzyme activities by 27.25% and 73.20%, alleviating autolysis. D-glucono-1,5-lactone, a conventional food additive, inhibited autolysis for more than 24 h at 4 °C. In a subsequent study, Gong et al. applied 100 µmol L−1 of D-glucono-1,5-lactone (DGase) as a spray treatment and maintained V. volvacea quality for 72 h at 4 °C [8]. Higher alkaline- and neutral-protease activities together with stable ATP levels were associated with cold-stress resistance (CSR), whereas total sugar and amino-acid contents were negatively correlated with CSR. DGase treatment also induced mitochondrial-ribosome-related genes, and overexpression of the serine/threonine-protein kinase gene VSKM1 enhanced freezing tolerance through increased mitoribosome activity, which moved the preservation study beyond p",
+      "textSha256": "d8057b09c668747552e3ba0ba86b0201549b65e3c811dd2f591dd6c71c2f9c9c",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:d8294e6c5824705167e97a089a3319aa138c7ea39c985f642cbf74cfcfe132b9",
+      "text": "Low/high temperatures become a stressor for V. volvacea postharvest. Hence, preservation requires tighter physiological control than is typical for many cultivated mushrooms [19,47]. The most relevant interventions can be grouped by controlling temperature, heat removal, package atmosphere and humidity, microbial pressure, endogenous biochemical responses, or intrinsic genotype (Figure 2, Table 2). The sections below evaluate these strategies according to the reported efficacy and the strength of evidence supporting their mechanism and translational potential.",
+      "textSha256": "d8294e6c5824705167e97a089a3319aa138c7ea39c985f642cbf74cfcfe132b9",
+      "section": "4. Innovative Preservation Strategies of V. volvacea",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:dac6e486deb29015056c2cbb980a8b9604a63a3b3f4ace72ae02409351578a75",
+      "text": "In the past decades, substantial research efforts have focused on developing advanced preservation and processing strategies for V. volvacea to mitigate its rapid postharvest deterioration (Figure 1) [3]. Physical approaches, including modified atmosphere packaging, cold-air precooling, and ultrasound-assisted humidity regulation, have exhibited promising potential for maintaining postharvest quality. Chemical interventions, such as edible coatings, exogenous signaling molecules (e.g., melatonin), and natural biopreservatives, are also effective in delaying senescence and quality loss [13]. Meanwhile, fermentation and novel drying methods support the development of value-added products, while active packaging offers further opportunities to maintain product quality. Despite these developments, a combined assessment of preservation and processing technologies remains needed to clarify their effectiveness, limitations, and commercial potential. Previous review had provided the preservation techniques and appropriate postharvest management in extending V. volvacea shelf life to further boost the paddy straw mushroom industry [14]. However, the potential physiological mechanisms underl",
+      "textSha256": "dac6e486deb29015056c2cbb980a8b9604a63a3b3f4ace72ae02409351578a75",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:de1e8a40110a51ad0333a0d9f8b27d2059b024c8a39d407fea1d2249b076f62b",
+      "text": "A narrative literature search was conducted using the Web of Science, PubMed, and Scopus databases, covering the period from 1999 to 2026. The search terms included combinations of “Volvariella volvacea”, “straw mushroom”, “postharvest”, “preservation”, “storage”, and “processing”. The inclusion criteria were peer-reviewed articles focusing on the postharvest physiology, deterioration mechanisms, preservation technologies, and processing methods of V. volvacea and related edible fungi. Publications were excluded if they were not written in English, lacked full-text access, or were irrelevant to the postharvest preservation and processing of V. volvacea.",
+      "textSha256": "de1e8a40110a51ad0333a0d9f8b27d2059b024c8a39d407fea1d2249b076f62b",
+      "section": "2. Methodology",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:df22d7aa945e75d9987d5e0dce772c384ce304517ce8f673b0ed86bf3725fb16",
+      "text": "Respiratory metabolism supplies the energy and metabolic intermediates required to sustain cellular activities in postharvest edible fungi. However, excessive respiration accelerates the consumption of endogenous reserves and contributes to quality deterioration and senescence [25]. Postharvest respiratory metabolism involves interconnected pathways, including the Embden-Meyerhof-Parnas (EMP) pathway, hexose monophosphate (HMP) pathway, tricarboxylic acid (TCA) cycle, and mitochondrial electron transport chain [26]. Glycolysis converts glucose into pyruvate, while the availability of oxygen influences subsequent respiratory metabolism and energy production. High respiratory activity accelerates glucose consumption and nutrient depletion [27], whereas insufficient oxygen restricts oxidative phosphorylation and promoted hypoxic or fermentative metabolism, reducing cellular energy supply. The cytochrome and alternative respiratory pathways participated in mitochondrial electron transport, and changes in the activities of key enzymes reflected respiratory intensity and mitochondrial function [28]. In particular, altered cytochrome c oxidase (CCO) activity might disrupt electron transpo",
+      "textSha256": "df22d7aa945e75d9987d5e0dce772c384ce304517ce8f673b0ed86bf3725fb16",
+      "section": "3.2. Respiratory Metabolism and Energy Imbalance",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:df8574f8d2d50d8568dacd536e6824b69ba64aa53c5878bea7cbdbe90f57cf74",
+      "text": "Generally, edible fungi are categorized into low-temperature (<25 °C), mesophilic (25–30 °C), and high-temperature (30–40 °C) species according to their optimal growth temperatures [7]. For instance, the ideal cultivation temperatures for mycelium incubation are 20 to 25 °C, while low temperatures of 8 to 16 °C are required for fruiting body development. Similarly, the optimal temperature for mycelial growth of Agaricus bisporus (button mushroom) ranges from 20 to 25 °C, whereas the optimal temperature for fruiting body initiation and development is 13–18 °C; a low-temperature stimulus is essential for primordium differentiation. Lentinula edodes (shiitake) belongs to the mesophilic group, with an optimal cultivation temperature of 28 °C. V. volvacea is the high-temperature mushroom, which inherently confers its poor cold tolerance [8]. Unlike most commercially cultivated edible fungi effectively preserved under conventional refrigeration (0–4 °C) for 7–14 days, V. volvacea exhibits distinctive postharvest physiological characteristics that render its preservation more challenging. Fresh fruiting bodies maintain intense respiratory and metabolic activities after harvesting, resulti",
+      "textSha256": "df8574f8d2d50d8568dacd536e6824b69ba64aa53c5878bea7cbdbe90f57cf74",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:e0ed91302f443564d6bbbba9466f61f29d0a0491a4ad9a63b32e21bc0d3acee7",
+      "text": "While direct evidence for respiratory regulation in V. volvacea remains limited, evidence from other cultivated mushrooms illustrates the potential of regulating respiratory activity during storage. Dipping Agaricus bisporus in 3% sodium alginate solution for 2 min, followed by storage under 100% O2 at 4 °C, reduced respiratory intensity and extended the storage period to 16 days [32]. Similarly, Pleurotus ostreatus stored at 4 °C under 15% O2 and 5% CO2 exhibited a lower respiratory intensity and better retention of appearance and physicochemical quality after 7 days [33], which supported respiratory regulation as a potential means of delaying postharvest deterioration, although the effectiveness of specific storage conditions depended on the mushroom species and treatment methods.",
+      "textSha256": "e0ed91302f443564d6bbbba9466f61f29d0a0491a4ad9a63b32e21bc0d3acee7",
+      "section": "3.2. Respiratory Metabolism and Energy Imbalance",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:e3b0796858d3390d69e0a6b2f29816260d36491bde487b519eecfd1e82d515ba",
+      "text": "Postharvest deterioration of V. volvacea involves multiple interconnected physiological and biochemical processes, with their onset and progression strongly influenced by storage temperature and environmental conditions. Under ambient conditions (25–34 °C), browning symptoms can become visible as early as 6 h after harvest, initially appearing in the middle of the cap and at the cut surface, while weight loss progressively increases during storage [17]. In a recent study, the weight loss rate of mushrooms stored at room temperature reached 24.78% after 2 days, highlighting the rapid progression of water loss under unfavorable storage conditions. During storage at 15 °C, weight loss, relative electrolyte leakage, and malondialdehyde (MDA) content increased progressively over 96 h, indicating the concurrent development of water loss, membrane permeability alterations, and lipid peroxidation. By contrast, soluble sugar and protein contents underwent dynamic changes involving continuous degradation and synthesis rather than a uniform decline [18]. Oxidative stress is also involved in postharvest senescence, as an imbalance between reactive oxygen species (ROS) production and scavenging",
+      "textSha256": "e3b0796858d3390d69e0a6b2f29816260d36491bde487b519eecfd1e82d515ba",
+      "section": "3. Postharvest Deterioration and Its Mechanisms in V. volvacea",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:e6af4329e54bf7567c844d766eefde506d358ed91b1ac81f0cbab5d75f755b30",
+      "text": "Extraction yield alone, however, is insufficient to establish the quality of a bioactive ingredient. Solvent selection and extraction conditions can influence polysaccharide composition and biological activity, as demonstrated by comparative studies using hot-water shaking, microwave-assisted, and ultrasound-assisted extraction [112]. Subsequent purification may involve ethanol precipitation, deproteinization, dialysis, and fractionation, depending on the intended application. Future studies should report extraction yield alongside purity, molecular-weight distribution, structural characteristics, and batch-to-batch reproducibility to facilitate meaningful comparisons between technologies.",
+      "textSha256": "e6af4329e54bf7567c844d766eefde506d358ed91b1ac81f0cbab5d75f755b30",
+      "section": "5.2. Extraction for Bioactive Compounds",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:e6cb4818d9b76e6c75b442802bfcd744ae3fb82c0b2c1b90e440232b9c22d02d",
+      "text": "Energy metabolism and stress-protective responses also contribute to differences in cold tolerance. Under cold stress, the tolerant V. volvacea strain VH3 accumulated more trehalose than the sensitive strain V23, accompanied by differential expression of genes involved in trehalose metabolism. Exogenous trehalose treatment also improved the sensory quality of fruiting bodies during storage at 4 °C, supporting a potential role for trehalose in maintaining postharvest quality [43]. Consistent with the involvement of energy metabolism, proteomic analysis revealed changes in oxidative phosphorylation and ubiquitin-mediated proteolysis in fruiting bodies of V. volvacea stored at 4 °C [44,45], suggesting that disturbances in energy production and protein turnover were associated with the response to chilling stress. By contrast, storage at 15 °C was associated with changes in RNA transport-related and fatty acid metabolism-related proteins, potentially affecting post-transcriptional regulation and membrane integrity [9].",
+      "textSha256": "e6cb4818d9b76e6c75b442802bfcd744ae3fb82c0b2c1b90e440232b9c22d02d",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:e98efce6d91d96a9713ec43bd6948f883a225fee67f47b8a483579d59342b0d5",
+      "text": "Sitompul et al. evaluated combinations of nano-sodium alginate and nano-aloe vera coatings, vacuum, biodegradable, and wrap packaging, and storage at 25, 10, and 5 °C for storing V. volvacea [57]. The combination of nano-aloe vera coating, vacuum packaging, and storage at 10 °C produced the most favorable results among the tested treatments with a maintained L* value of 52.01, b* value of 30.99, chroma of 32.72, hue angle of 71.24, total phenolic content of 2042.86 mg/100 g, and total flavonoid content of 321.42 mg/100 g. Lian et al. found that 80% and 100% O2 combined with nanocomposite packaging improved postharvest appearance, maintained higher firmness, and reduced weight loss, MDA content, and membrane electrolyte leakage, although these four indicators were reported only as trends without specific percentage values. The combined treatment altered antioxidant enzymes and the glutathione–ascorbate (GSH–AsA) cycle at both enzymatic and transcriptional levels: SOD, CAT, GR, APX, and POD activities were elevated, with the 100% O2-NP group showing the highest levels, and the expression of VvSOD, VvCAT, VvGR, VvAPX, and VvPOD was upregulated, again without reported fold changes. The",
+      "textSha256": "e98efce6d91d96a9713ec43bd6948f883a225fee67f47b8a483579d59342b0d5",
+      "section": "4.5. Combined Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:eed4d7de2ab94c4defb2419f0cf246c9ce95f4396276e6d42eadff616dea970a",
+      "text": "Retrieved publications were manually screened for relevance to the objectives and scope of this review. Priority was given to studies providing direct experimental evidence on V. volvacea, particularly those reporting measurable changes in postharvest quality, physiological or biochemical responses, preservation performance, or processing outcomes. Relevant studies on associated mechanisms and technologies were also considered where they helped explain deterioration processes or informed the development and application of preservation and processing methods. Publications with insufficient relevance to the review objectives were excluded from the synthesis. The review did not follow a formal systematic-review protocol; therefore, the literature selection was based on thematic relevance and critical assessment of the available evidence rather than a predefined quantitative screening procedure.",
+      "textSha256": "eed4d7de2ab94c4defb2419f0cf246c9ce95f4396276e6d42eadff616dea970a",
+      "section": "2. Methodology",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:f196006ebb276e6e869bdd3d94b54f728d25c80a59a3eb142047fd0d51eb71ca",
+      "text": "Combined transcriptomic and metabolomic analyses have further linked energy imbalance to structural deterioration. Chang et al. integrated transcriptomics and metabolomics to resolve the metabolic reprogramming underlying autolysis of V. volvacea fruiting bodies at 4 °C. A total of 1613 and 1846 DEGs were identified at 12 and 24 h relative to 0 h, comprising 1123 upregulated and 490 downregulated genes at 12 h and 1094 upregulated and 752 downregulated genes at 24 h; 771 upregulated and 388 downregulated DEGs were shared across both time points. Metabolomic profiling identified 126 and 136 differential metabolites at 12 and 24 h, of which 88 were common throughout the treatment (34 upregulated, 54 downregulated). Integrated KEGG analysis highlighted starch and sucrose metabolism and pyruvate metabolism as central nodes. In starch and sucrose metabolism, the cellobiohydrolase genes CEL2, CEL3, and CEL6B (EC 3.2.1.91), together with GH5-1 encoding endo-β-1,4-glucanase (EC 3.2.1.4), were significantly upregulated, and their expression increased progressively with prolonged low-temperature treatment, leading to degradation of cellular structure. Concurrently, maltose and D-glucose-6-ph",
+      "textSha256": "f196006ebb276e6e869bdd3d94b54f728d25c80a59a3eb142047fd0d51eb71ca",
+      "section": "3.4. Mechanisms Underlying Low-Temperature-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:f4681bf0593bb4c9b59715a286fecf20914da027e2a466c7d49f166f6c6a3e94",
+      "text": "age. Exogenous 10% mannitol application during cultivation further improved fruiting-body sensory quality at 4 °C, reducing weight loss and middle-diameter shrinkage relative to water-sprayed controls [43].",
+      "textSha256": "f4681bf0593bb4c9b59715a286fecf20914da027e2a466c7d49f166f6c6a3e94",
+      "section": "4.3.2. Biochemical Regulation of Chilling-Induced Autolysis",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:fa127e1d7d5a23c37d96ac19afdeade14cd4175535c849cc83900d1890be0d10",
+      "text": "Chemical and biochemical preservation approaches act directly on microorganisms, signalling pathways or endogenous metabolic processes [92,93]. Up to now, conventional preservatives, ethylene-related regulators, ozone, enzyme inhibitors and compounds have been applied for posthavesting V. volvacea by influencing the antioxidant defence or chilling responses.",
+      "textSha256": "fa127e1d7d5a23c37d96ac19afdeade14cd4175535c849cc83900d1890be0d10",
+      "section": "4.3. Chemical and Biochemical Preservation",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224165:fceac41eacc6ad4bf3bd8a32ccc2a44524971b0750bee49fceba18ae2286e2bd",
+      "text": "Cui et al. optimized ultrasound-assisted extraction of polysaccharides from V. volvacea. The optimized conditions were an ultrasound power of 175 W, an extraction temperature of 57 °C, an extraction time of 33 min, and a liquid-to-solid ratio of 25:1, yielding 8.28 ± 0.23% polysaccharides [114], providing a quantitative basis for process design and demonstrates the potential of ultrasound-assisted extraction to obtain polysaccharide-rich fractions within a relatively short extraction period.",
+      "textSha256": "fceac41eacc6ad4bf3bd8a32ccc2a44524971b0750bee49fceba18ae2286e2bd",
+      "section": "5.2. Extraction for Bioactive Compounds",
+      "source": {
+        "pmcid": "PMC13801442",
+        "doi": "10.3390/foods15224165",
+        "url": "https://doi.org/10.3390/foods15224165",
+        "title": "Innovative Postharvest Strategies for Preservation and Processing of Volvariella volvacea: An Updated Review",
+        "authors": [
+          "Yiru Ding",
+          "Qi Gao",
+          "Junqi Zhang",
+          "Guilin Liu",
+          "Lei Sun",
+          "Xin-Yi Zan",
+          "Lijuan Meng",
+          "Wenjing Sun",
+          "Feng-Jie Cui"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13801442/fullTextXML",
+        "retrievalSha256": "c5c896050372a4277659025ab32c6b83411060a1e2046faa3f32b8804fbb8118"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

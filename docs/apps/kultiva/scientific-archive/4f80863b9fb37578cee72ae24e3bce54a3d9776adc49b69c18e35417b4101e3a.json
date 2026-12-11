@@ -1,0 +1,2002 @@
+{
+  "source": {
+    "pmcid": "PMC13804061",
+    "doi": "10.3390/foods15224103",
+    "url": "https://doi.org/10.3390/foods15224103",
+    "title": "Insights into Postharvest Pericarp Browning in Litchi",
+    "authors": [
+      "Dandan Zhang",
+      "Zhuojia Mao",
+      "Shihan Huang",
+      "Yuci Li",
+      "Hong Zhu",
+      "Yueming Jiang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+    "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/foods15224103:0424424e73e7d9d4fd9f19e99cd92434b1588b15a12847e9d28051cf78618a1d",
+      "text": "[10]. Stable Agrobacterium-mediated transformation and CRISPR/Cas9 editing of LcPPO have been performed in ‘Feizixiao’ litchi, expanding the experimental toolkit for functional studies, although routine testing of postharvest browning regulators in intact fruit remains technically limited [107]. An early small-RNA degradome study to map miRNA-target pairs involves energy regulation and anthocyanin metabolism during ambient storage and shelf life after cold storage [9,108]. Regarding litchi fruit, additional validated modules, including LcmiR159-LcGAMYB and LcmiR828-LcTT2, connect miRNA regulation with postharvest senescence [109]. These modules differ in validation status: LcmiR2111-LcKFB14 and LcmiR482e-LcACA2 are supported by degradome data, expression analysis, and physiological or biochemical readouts, while LcmiR159-LcGAMYB and LcmiR828-LcTT2 currently rest on the expression correlation and require functional testing. Table 1 summarizes the major physiological, transcriptional, post-transcriptional, and multi-omic regulatory components.",
+      "textSha256": "0424424e73e7d9d4fd9f19e99cd92434b1588b15a12847e9d28051cf78618a1d",
+      "section": "9.3. Post-Transcriptional Regulation by microRNAs",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:14099bb1d5745d702ca964195d532e13cbe8c4fa92aa10f7ec22a923c2c6fabb",
+      "text": "Figure 3 summarizes this reaction network by grouping proanthocyanidin B2, (–)-epicatechin, and anthocyanins as major phenolic/pigment substrates that enter PPO-, POD-, and LAC-associated oxidation pathways. The three oxidase systems can overlap in substrate use and can converge on quinone formation, anthocyanin loss, and the subsequent polymerization of brown products [4,5,6,32,41,42].",
+      "textSha256": "14099bb1d5745d702ca964195d532e13cbe8c4fa92aa10f7ec22a923c2c6fabb",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:17a86de7395411ba65d08f940ba9b95531549c404ee418dc1240d5a327fe772c",
+      "text": "Litchi (Litchi chinensis Sonn.) is a premium tropical and subtropical fruit. Litchi is now grown commercially in many countries, with the major production in China, South Africa, Australia, Israel, Thailand, and Vietnam. Increased production has made significant contributions to economic development in these countries, especially those in Southeast Asia. Commercial production is concentrated predominantly in Asia, with China as the largest producing country. Recently, India has also contributed substantially to global supply (Figure 1). Extended domestic and export chains include harvesting, precooling, packing, transport, storage, and retail conditions.",
+      "textSha256": "17a86de7395411ba65d08f940ba9b95531549c404ee418dc1240d5a327fe772c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:1a2d10f6a7c4154e64d6fe1bc5420eb808f31cc12ff04c26890802039eb7e7bb",
+      "text": "ersistent energy homeostasis [15,43,50,51,52]. However, comprehensive analysis from multi-cultivars under different storage environments is needed before any structural, metabolic, or molecular marker is used as a general predictor of storability.",
+      "textSha256": "1a2d10f6a7c4154e64d6fe1bc5420eb808f31cc12ff04c26890802039eb7e7bb",
+      "section": "4. Browning Susceptibility",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:1ed19ce9d0f8c05c5c59c641bf962f5606fe26a2cf6c167f94ab87abc2f5830b",
+      "text": "Physical compartmentalization governs the spatiotemporal dynamics of enzymatic reactions in intact fruit tissue. In healthy pericarp cells, phenolic substrates and oxidases remain largely separated within different subcellular compartments. However, membrane rupture induced by postharvest senescence, chilling injury, water loss, or pathogen infection facilitates enzyme and substrate contact and oxygen penetration into previously protected substrate pools [7,49,52]. Structural alterations in the cuticle and cell wall, along with increasing membrane permeability and cellular collapse, further enhance this interaction. The relationship among dehydration, physical compartmentalization, and browning is presented as a continuous sequence. However, time-course measurements that link water potential, physical compartmentalization, and enzyme-substrate contact need to be investigated further [55].",
+      "textSha256": "1ed19ce9d0f8c05c5c59c641bf962f5606fe26a2cf6c167f94ab87abc2f5830b",
+      "section": "5. Pericarp Structure and Water Status",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:22cd7b4a33bd701d79b8c4c9ba0d40d6c8f660c61e2defd09f96d577bc9a6f68",
+      "text": "Redox homeostasis is a central physiological component of postharvest litchi browning. Harvest, dehydration, temperature stress, pathogen infection, and senescence can disturb the balance between ROS generation and scavenging, promoting lipid peroxidation, membrane leakage, pigment degradation, and enzymatic browning (Figure 4) [14,56,57,58]. Excess ROS can damage membrane lipids and weaken cellular compartmentalization, thereby increasing the access of PPO, POD, and LAC to phenolic- and anthocyanin-related substrates [5,6,14,31]. Postharvest treatments, such as melatonin, hydrogen water, and α-lipoic acid, reduce oxidative injury and delay litchi browning while maintaining the antioxidant system, membrane stability, and pigment retention [56,57,58,59,60,61]. Inhibition of phospholipase D also reduces oxidative injury and enzymatic browning, strengthening the link between membrane lipid integrity and redox homeostasis [31]. Recent investigations with phytosulfokine and gallic acid reduce litchi browning while enhancing antioxidant competence [2]. These findings support an interacting redox-membrane-pigment network rather than a single ROS-triggered pathway. It is also noted that ex",
+      "textSha256": "22cd7b4a33bd701d79b8c4c9ba0d40d6c8f660c61e2defd09f96d577bc9a6f68",
+      "section": "6. Redox Homeostasis and Membrane Integrity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:2480e26e09271c9b0c52c9becfe3c893139345c24d5833a60fa88fdb431a93d9",
+      "text": " and pericarp browning [2,56,62,70,71,74,75,76,77,78], but the postharvest energy homeostasis needs to distinguish intracellular ATP supply from extracellular ATP signaling [79]. In longan fruit, exogenous ATP treatment affects postharvest quality and physiology [80], while manipulations of ATP and energy status greatly change the ROS-related response during pathogen infection [81] and ATP-linked membrane lipid metabolism during litchi browning [82], and propyl gallate treatment affects respiration/energy responses [83], which provides mechanistic plausibility but cannot be considered direct litchi browning evidence.",
+      "textSha256": "2480e26e09271c9b0c52c9becfe3c893139345c24d5833a60fa88fdb431a93d9",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:2c79aa3d1bd5cad4238316d3829237420e7f2faa2b7ce08b4e2d0f2cfa16ac28",
+      "text": "Cellular energy balance is a central component affecting the postharvest shelf life of litchi fruit. Energy status, commonly evaluated from ATP, ADP, and AMP concentrations and adenylate energy charge, is closely associated with cultivar storability, senescence, and pericarp browning [8,13,15,72,73]. Mitochondria occupy a central position to supply ATP through oxidative phosphorylation and participate in respiratory redox regulation. Postharvest storage can alter respiration, ATP synthesis, alternative oxidase, and uncoupling pathways, while oxidative injury can in turn impair mitochondrial and membrane function. Cultivar comparisons show that slower browning fruit can maintain a more favorable energy status together with better phenolic and anthocyanin retention [15], but these associations do not establish a unidirectional mitochondrial cause of litchi browning. This concept is supported by a sequence of litchi investigations in which anti-ethylene treatment, short-term anoxia, ATP and 2,4-dinitrophenol (DNP) perturbations, postharvest energy profiling, α-lipoic acid, and redox-energy interventions affect energy charge, membrane integrity, antioxidant capacity, disease resistance",
+      "textSha256": "2c79aa3d1bd5cad4238316d3829237420e7f2faa2b7ce08b4e2d0f2cfa16ac28",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:2c8978eb5ea531177f0efc5ea5b1beb87df38714e38014d116a8ed94c6088b87",
+      "text": "Cultivar comparisons provide complementary targeted transcription. Slower browning in ‘Jingganghongnuo’ than in ‘Guiwei’ and ‘Nuomici’ was associated with better retention of phenolics and anthocyanins, lower activities of PPO, POD and LAC, with distinct expression patterns of oxidation- and energy-metabolism-related genes [11]. Genome-wide analyses of the LAC family identify multiple LcLAC genes with postharvest-responsive expression, while the biochemical characterization of LACs provides functional evidence linking this enzyme family to phenolic oxidation and polymer formation [6,12]. Metabolome-transcriptome analysis across various pericarp color stages further reveals the coordinated changes in flavonoid and anthocyanin metabolism associated with color transition [33]. Collectively, these datasets support a network interpretation of fruit browning involving pigment metabolism, energy homeostasis, redox regulation, membrane, non-coding RNAs, and oxidative-enzyme families. However, causal roles for most individual network components still require functional validation.",
+      "textSha256": "2c8978eb5ea531177f0efc5ea5b1beb87df38714e38014d116a8ed94c6088b87",
+      "section": "9.1. Transcriptomic and Gene-Family",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:310f04bfc5bd644bdff4e55bd33cd4134a3169e6940c7a26bb2b981af08c417a",
+      "text": "Temperature is one of the most influential environmental variables associated with postharvest litchi pericarp browning. Low-temperature storage is one of the most widely used strategies for slowing postharvest deterioration of litchi fruit because it effectively suppresses respiration, senescence, water loss, and browning-related biochemical reactions. However, the effects should distinguish low temperature itself from combined atmosphere or packaging. For example, Ali et al. [69] demonstrated that CA storage at 5 ± 1 °C reduced weight loss, membrane leakage, MDA level, PPO and POD activities while maintaining anthocyanins and antioxidant capacity. Furthermore, the interaction between temperature and storage duration greatly affects the physiological activities of postharvest fruit during storage [1,15,58]. Conversely, excessively low temperature or prolonged cold exposure can cause chilling-related injury and increase browning susceptibility, including inhibition of melatonin biosynthesis, aggravated ROS accumulation, membrane deterioration, and pigment loss [58]. Reported optimum temperatures vary among cultivars and storage systems, so a universal temperature cannot be assumed ",
+      "textSha256": "310f04bfc5bd644bdff4e55bd33cd4134a3169e6940c7a26bb2b981af08c417a",
+      "section": "10.1. Temperature",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:329c78caf0595e86285a736f98189a1328ba4be3d98b6109af72abd4952b1286",
+      "text": "Humidity and water status are intimately linked to litchi pericarp browning. Water loss is associated with cuticular shrinkage, microcrack formation, and increased membrane permeability, which can facilitate the access of phenolic substrates to O2 and oxidative enzymes. During cold storage, elevated relative humidity, particularly when combined with enzyme-inhibiting treatments, significantly reduces litchi browning severity and prolongs shelf life [112]. Conversely, desiccation is consistently associated with rapid litchi browning, underscoring the practical importance of moisture management. Edible coatings have emerged as a widely adopted approach for regulating water loss and modulating the surface microenvironment. Aloe vera gel coatings delay pericarp browning while reducing water loss and maintaining the quality of litchi fruit during storage [36]. Chitosan-based formulations effectively reduce weight loss, preserve firmness and color, and significantly improve overall storability [47,113]. An olive oil-based organogel combined with polymer packaging has been evaluated as a hydrophobic preservation barrier for lychee fruit [114]. Egg-yolk-derived carbon-dot/albumin coatings ",
+      "textSha256": "329c78caf0595e86285a736f98189a1328ba4be3d98b6109af72abd4952b1286",
+      "section": "10.2. Relative Humidity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:33935cd36eb6c40fc6fca4923bd5ead0e85bf1dec4fa92ac79c9b091c2cb475d",
+      "text": "Comparative analyses of cultivars with divergent browning rates support the relationship between energy status and browning potential. Slower-browning cultivars maintain more favorable ATP-related indices and higher expressions of these genes associated with mitochondrial respiration and ATP metabolism, alongside better pigment retention and lower activities of oxidative enzymes [15]. Metabolic rerouting may maintain energy status. For example, fluopyram treatment suppresses parts of the TCA cycle but stimulates the gamma-aminobutyric acid (GABA) shunt while maintaining higher ATP/GTP status and extending postharvest shelf life of litchi fruit [86]. Integrated transcriptome-metabolome analysis of fruit transferred from cold storage to ambient temperature further supports the accelerated senescence as an oxidative process accompanied by energy deficiency, respiratory burst, calcium-related signaling, lipid peroxidation, and anthocyanin/phenolic oxidation [87].",
+      "textSha256": "33935cd36eb6c40fc6fca4923bd5ead0e85bf1dec4fa92ac79c9b091c2cb475d",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:3426e210c6349411aaa95f00bfcd053fd725fe3d0abea6b4a9b75f009bb597cf",
+      "text": "Energy status is mechanistically connected to redox regulation, membrane maintenance, and pigment stability. ATP-dependent proton and Ca2+ transport contributes to ionic and pH homeostasis, while membrane repair and antioxidant recycling impose continuing energetic costs of postharvest fruit [56,62,72,73]. When ATP supply declines, these physiological activities may become progressively constrained, increasing susceptibility to ROS accumulation, membrane leakage, altered vacuolar conditions, and enzyme-substrate contact [8,15]. Nevertheless, the direction of causality can be reciprocal: oxidative stress can impair mitochondria, membrane damage can alter metabolism, and dehydration can increase the energetic cost of maintaining cellular homeostasis [1,87]. It is also noted that comparable energy and membrane interactions have been described for cold-stored “Nanguo” pears [88], while CA storage in flat peaches was associated with altered energy and sugar metabolism and reduced internal browning [89]. The differences in tissues and browning phenotypes from other fruits can be used here only for cross-fruit context. However, until such data are available, energy deficiency can initiate",
+      "textSha256": "3426e210c6349411aaa95f00bfcd053fd725fe3d0abea6b4a9b75f009bb597cf",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:36dc231da782ae2c0e99f17d28ed7f8fc5df98bb7f41977465ec12ee50d342f9",
+      "text": "st disease control and color retention should be considered as separate outcomes [130,131,132]. In addition, cod-derived peptides as anti-browning agents in fresh-cut potato [147] and slightly acidic electrolyzed water against rambutan browning [148] can be used for postharvest development of litchi fruit.",
+      "textSha256": "36dc231da782ae2c0e99f17d28ed7f8fc5df98bb7f41977465ec12ee50d342f9",
+      "section": "11. Postharvest Management and Techniques",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:3819877b4ee56c22b8ad736099b22ba839d312de9b91be9cab82ce33e2ef25a4",
+      "text": "Co-pigmentation may constitute an additional protective mechanism, whereby colorless phenolic compounds such as flavonols and phenolic acids associate with anthocyanins through intermolecular interactions and then can enhance color intensity and pigment stability. Litchi pericarp contains abundant flavonoids and phenolics, including epicatechin and related proanthocyanidins, while these compounds participate in both antioxidant reactions and oxidative browning pathways [6,30,32]. However, the quantitative contribution of co-pigmentation has not been directly established in postharvest litchi browning. Therefore, anthocyanin structure, phenolic composition, pH, redox status, and oxidative-enzyme activity should be considered to be interacting modifiers of pigment stability rather than equally validated causal determinants [4,14,33].",
+      "textSha256": "3819877b4ee56c22b8ad736099b22ba839d312de9b91be9cab82ce33e2ef25a4",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:38e8fc304b3c2677a1f42956dea8a2604a3ca75b54953117e4ee43975175ed6f",
+      "text": "The dominant mechanism differs among packaging systems, and commercial relevance cannot be inferred from browning alone. Gas-switch membranes primarily modify gas permeability, while alginate- and cellulose-based coatings emphasize moisture and surface barrier properties, and active nanocomposite films can add antioxidant and antimicrobial functions [117,124,125]. However, excessively low O2 or high CO2 can impair metabolism or sensory quality, so package permeability, fruit load, cultivar, temperature, and storage duration must be optimized together. Thus, cross-study comparison of CA/MAP performance requires caution because gas composition, package permeability, fruit load, cultivar, temperature, and storage duration jointly determine the internal atmosphere [69,117,125]. Future evaluation should include food-contact safety, mechanical robustness, cost, scalability, environmental performance, and compatibility with commercial cold chains.",
+      "textSha256": "38e8fc304b3c2677a1f42956dea8a2604a3ca75b54953117e4ee43975175ed6f",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:483307631e53a0a70284ac72d178e28f245716fd796058a3cba36f9a68b6f347",
+      "text": "Postharvest browning of litchi fruit constitutes a multifactorial physiological phenomenon and is involved in water loss, energy homeostasis, redox balance, membrane and vacuolar compartmentation, and pigment/phenolic oxidation. PPO, POD, and LAC participate in the oxidative phase, but their contributions in intact fruit depend largely on substrate accessibility and cellular organization. Current studies support an interacting network in which dehydration and altered water distribution, mitochondrial dysfunction, energy deficiency, ROS accumulation, membrane deterioration, anthocyanin instability, and phenolic oxidation can reinforce one another. Furthermore, hormone signals, gene expression, miRNA-mediated targets, post-transcriptional control, and multi-omics metabolic regulatory modules collaboratively participate in pericarp browning of postharvest litchi during storage.",
+      "textSha256": "483307631e53a0a70284ac72d178e28f245716fd796058a3cba36f9a68b6f347",
+      "section": "12. Conclusions and Prospects",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:48c86c9de3bbf87773fa62cc682ffc06c829032b216ff2138ac9ae588c5dd689",
+      "text": "Postharvest treatments with ascorbic acid, oxalic acid, malic acid, lycopene, gallic acid, and trehalose delay litchi browning by preserving the contents of phenolics and anthocyanins and inhibiting oxidase activity [2,38,44]. Zinc oxide nanoparticle treatment improved the anti-browning effect and maintained postharvest litchi color retention [45]. Thus, epicatechin and other phenolics provide important oxidative substrates, while anthocyanin degradation and quinone/polymer formation jointly shape the litchi browning phenotype. Early investigations indicated that glutathione combined with citric acid inhibited PPO activity and litchi browning, while oxalic acid treatment reduced postharvest litchi browning [46]. Chitosan coatings can also preserve red color and delay litchi browning [47,48], although the underlying action modes differ substantially.",
+      "textSha256": "48c86c9de3bbf87773fa62cc682ffc06c829032b216ff2138ac9ae588c5dd689",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:529f7074996a5bce1fe6b9b4c47a273af90d7710c8da55b5f095936d5a464b26",
+      "text": "It is noted also that anthocyanin loss occurs during litchi browning by a shift in vacuolar and apoplastic pH that destabilizes the flavylium cation and favours the colourless hemiketal and chalcone forms, hydrolysis of the glycosidic bond by anthocyanase (α-glucosidase) followed by oxidation of the released anthocyanidin, peroxidase- and H2O2-dependent bleaching of anthocyanins, which has been demonstrated for litchi POD, condensation of anthocyanins with quinones generated by PPO or LAC, and failure of co-pigmentations as flavonols and phenolic acids [4,26,29,30]. This anthocyanin loss differs greatly in its dependence on oxygen concentration, enzyme release from compartments, and water status.",
+      "textSha256": "529f7074996a5bce1fe6b9b4c47a273af90d7710c8da55b5f095936d5a464b26",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:548dc9e81426d7f579756bed89e79ca2caa4fb82a20cfbd5cfc2ea2055db10d6",
+      "text": "A great deal of attention to litchi browning has been paid to pericarp dehydration and water redistribution, cuticular and structural properties, mitochondrial function and ATP status, reactive oxygen species (ROS), antioxidant system, membrane integrity, vacuolar integrity, and anthocyanin stability. Cultivar comparisons and treatment effects further suggest that these variables are physiologically coupled rather than independent endpoints. For example, maintenance of water status through pedicel water supply reduces browning, whereas energy deficiency accelerates membrane deterioration and discoloration [7,8]. Molecular evidence has expanded understanding of litchi pericarp browning by identifying transcription factors, miRNAs, laccase-family members, metabolic modules, and additional regulatory systems associated with postharvest senescence and color loss, while transcriptomic, proteomic, metabolomic, and small-RNA studies are valuable for discovering coordinated networks [3,9,10,11,12,13].",
+      "textSha256": "548dc9e81426d7f579756bed89e79ca2caa4fb82a20cfbd5cfc2ea2055db10d6",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:54a764043de1b07d08c3c10ed4b23d5e06cfae65e66d4ad44395685d6643c7d2",
+      "text": "Litchi is a highly perishable fruit after harvest. The bright red color of fresh litchi fruit turns gradually brown within about 2 days at room temperature, prior to aril deterioration [1,2]. This difference between external appearance and internal edible quality makes pericarp browning a distinctive food quality problem. Consequently, color retention is central to storage, transport, retail display, and long-distance distribution of fresh litchi [1,3]. Litchi browning has usually been interpreted through oxidative enzymes, particularly polyphenol oxidase (PPO) and peroxidase (POD), but this explanation may be incomplete. PPO does not efficiently oxidize anthocyanins directly, while phenolic substrates can participate in coupled oxidation reactions that promote red pigment loss. (–)-Epicatechin is a direct PPO substrate in litchi pericarp, while POD can contribute to phenolic oxidation. More recent biochemical and genetic evidence has also implicated the key role of intracellular laccase (LAC) in epicatechin-mediated anthocyanin oxidation. Thus, enzyme activity is important, but its effect in intact tissue depends on substrate identity, oxygen availability, cellular localization, a",
+      "textSha256": "54a764043de1b07d08c3c10ed4b23d5e06cfae65e66d4ad44395685d6643c7d2",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:54d6b2887cf34b912fe17e759812ecdf83e8167ea91b29fe3b221f58a67842b3",
+      "text": "Despite these significant advances in litchi browning research, two major limitations need to be reconsidered carefully based on the current findings. Firstly, water status, energy metabolism, redox balance, membrane deterioration, pigment loss, and oxidative enzymes are frequently measured in separate experiments, even though they are mechanistically investigated [1,7,8,14,15,16,17,18,19,20,21]. Secondly, treatment effects differ markedly in cultivar, maturity, dose, storage duration, temperature, relative humidity, packaging, and browning index, which limits quantitative comparison and can encourage causal interpretations [1,22,23,24,25]. These limitations greatly affect technology translation from statistically significant laboratory results to commercial shelf-life extension. Focusing on postharvest litchi browning, we systematically categorize recent findings on litchi browning and integrate a multi-level conceptual framework. Based on the previous reviews on litchi browning [1,14,21], this review evaluates the overall impacts of fruit traits and postharvest environmental factors (e.g., temperature, gas composition, and humidity), elucidates pigment stability, oxidative damage",
+      "textSha256": "54d6b2887cf34b912fe17e759812ecdf83e8167ea91b29fe3b221f58a67842b3",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:58b7db28304bc05495ae7f79992803282d9f02da768f7eaecaf671b95540c3fe",
+      "text": "The traditional browning paradigm proposes that PPO- and POD-mediated oxidation of phenolic substrates generates quinones that subsequently react with pigments and other phenolics, and then polymerize into brown products. However, unlike PPO, which predominantly acts on ortho-diphenols, LAC exhibits broader substrate specificity and can contribute directly or indirectly to anthocyanin degradation through oxidation of co-substrates such as catechin [4,5,6]. During litchi pericarp browning, the expression levels of multiple LcLAC genes show significant positive correlations with anthocyanin degradation, identifying these genes as candidates for functional validation [12].",
+      "textSha256": "58b7db28304bc05495ae7f79992803282d9f02da768f7eaecaf671b95540c3fe",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:63382570ad78795971038db8f70314d1ca0d88a83cf78a67561d55f8c600a75b",
+      "text": "PPO and POD activities correlate with litchi browning severity and respond to some anti-browning treatments, providing consistent physiological-association and intervention evidence. However, increased extractable activity does not demonstrate that either enzyme is a rate-limiting factor in intact pericarp because in vivo oxidation also depends on localization, substrate accessibility, oxygen, pH, and membrane integrity [4,5]. It is noted that LAC has more targeted biochemical evidence for epicatechin/flavonoid oxidation and the formation of anthocyanin-associated brown products, together with browning-associated LAC-family expression, but this does not establish universal dominance of LAC over PPO or POD. Thus, the evidence is stronger for the particular LAC-substrate relationship than for the quantitative contribution of each oxidase to whole fruit browning across cultivars and storage conditions. Enzyme abundance or extractable activity should be interpreted separately from enzyme-substrate encounter, while loss of compartmentation may become a critical kinetic gate even when total enzyme activity changes only modestly [6,12]. A comparison of the three oxidase systems should con",
+      "textSha256": "63382570ad78795971038db8f70314d1ca0d88a83cf78a67561d55f8c600a75b",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:6854fbd95463b8dd4d3e6ea3de10d827b606bff927791bcbb31c93ac95cb1d11",
+      "text": "Cuticular wax composition and its microstructural organization, particularly the presence of microcracks on the outer pericarp surface, are closely associated with permeability characteristics and rates of water loss [52,53]. Low-field nuclear magnetic resonance studies of internal moisture migration have revealed that altered water mobility and distribution relate closely to litchi browning progress, indicating that moisture redistribution encompasses more than simple evaporative loss [54]. The integrity of vascular bundles and fruit pedicels greatly affects postharvest water supply, while pedicel water supply investigations provide evidence linking vascular continuity and internal water status with litchi browning outcomes [7]. Browning-resistant cultivars, such as ‘Feizixiao’ and ‘Jingganghongnuo’, typically possess denser cell arrangements, fewer surface defects, and more effective cuticular barriers, consistent with greater water retention and slower browning under dehydration stress. Together with chemical composition, these physical attributes likely contribute to cultivar differences in postharvest litchi browning susceptibility.",
+      "textSha256": "6854fbd95463b8dd4d3e6ea3de10d827b606bff927791bcbb31c93ac95cb1d11",
+      "section": "5. Pericarp Structure and Water Status",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:71a25c0a811c41d8728b31a0ed27674b5be2697ffb7088d16e8096519a846bac",
+      "text": "Alongside enzyme activity, substrate availability and cellular compartmentalization are important contributors to litchi browning. In addition to anthocyanins, litchi pericarp contains flavonols, flavan-3-ols and related proanthocyanidins. Sun et al. [32] identified (–)-epicatechin as a direct PPO substrate in litchi pericarp. Metabolic profiling reveals the decline in the contents of anthocyanins and phenolic compounds with litchi browning. Slower-browning varieties maintain higher concentrations of specific flavonoids and phenolic compounds while accumulating fewer oxidation products [33,43]. Major color pigments in litchi pericarp include flavonols, flavones, flavanones, and anthocyanins. The major flavonoids are proanthocyanidin B4, proanthocyanidin B2, and epicatechin [30]. Subsequent substrate profiling confirmed (–)-epicatechin and procyanidin A2 as the major PPO-reactive phenolics, and (–)-epicatechin content declined as browning progressed, reinforcing the importance of substrate availability [41].",
+      "textSha256": "71a25c0a811c41d8728b31a0ed27674b5be2697ffb7088d16e8096519a846bac",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:804fb26cd8dbd212a82a6f2bca74423a8f9a1756ebe8885e081a9783729d0815",
+      "text": "ogenous ATP, polyphenols, and trehalose, and pure O2 pretreatment reduce ROS accumulation and lipid peroxidation, enhance antioxidant capacity, maintain membrane integrity, suppress ROS-mediated senescence, and/or improve anthocyanin stability and energy status [62,63,64]. These multi-responses strengthen the physiological coupling activities in relation to pericarp browning during litchi storage. In a related fruit of the Sapindaceae, pathogen-associated longan pericarp browning coincided with the shifts in membrane lipids and phenolic metabolism [65], further confirming the collaborative physiological roles during storage.",
+      "textSha256": "804fb26cd8dbd212a82a6f2bca74423a8f9a1756ebe8885e081a9783729d0815",
+      "section": "6. Redox Homeostasis and Membrane Integrity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:80d11f08bec35b0f5c5d1ac01123d6fec7dfe1b58a4324b9a6f8e1625ff9e54a",
+      "text": "sider the five factors simultaneously: substrate specificity, subcellular localization, in vivo substrate accessibility, direct biochemical reaction, and genetic verification. On this basis, the roles of PPO and POD are supported by extensive treatment-effect literature, whereas LAC has strong direct support for selected flavonoid reactions, but its relative contribution remains less understood [4,5,6,40].",
+      "textSha256": "80d11f08bec35b0f5c5d1ac01123d6fec7dfe1b58a4324b9a6f8e1625ff9e54a",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:8ae8c18917978fc24a91070ed80649d6d9daca80965208fa0b7fcd3c8c8bef25",
+      "text": "The redox network is distributed across several subcellular sources and antioxidant systems. Mitochondrial respiration and other cellular reactions can contribute to ROS formation, whereas SOD, CAT, APX, GR, glutathione, ascorbate, and phenolics participate in ROS detoxification and redox status. Postharvest treatments that maintain antioxidant competence commonly reduce membrane damage and litchi browning, but the beneficial effects can differ among these treatments [56,57,58,66,67,68]. Commercially, high relative humidity limits dehydration-associated membrane deterioration and reduces pigment degradation [29], while controlled atmosphere (CA) storage can reduce oxidative enzyme activity when O2 and CO2 are maintained within a physiologically tolerable range [69]. Thus, redox status can be used as a dynamic system variable linked to water, energy, membranes, pigments, and storage environment. Recent postharvest treatments, including meclofenamic acid sodium, itaconate, and alpha-ketoglutaric acid, enhance antioxidant capacity and maintain ATP/energy charge, and delay litchi browning, providing contemporary evidence that redox balance and energy homeostasis are tightly coupled rat",
+      "textSha256": "8ae8c18917978fc24a91070ed80649d6d9daca80965208fa0b7fcd3c8c8bef25",
+      "section": "6. Redox Homeostasis and Membrane Integrity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:8c031646d036640a162d0de7d637302e6f88d67d8c5846bde3598d0d5aa0eb76",
+      "text": "nd the maintenance or loss of compartmentation [4,5,6].",
+      "textSha256": "8c031646d036640a162d0de7d637302e6f88d67d8c5846bde3598d0d5aa0eb76",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:8edf3e5041e9b20bd2b3218811ee96fa666c0a7b4877b190fc6d32564b1f9730",
+      "text": "The cellular organization of litchi pericarp is important for interpreting pigment stability (Figure 2). Chlorophylls are associated mainly with chloroplast-containing cells, whereas the major red pigments are concentrated in vacuoles, and, therefore, color retention depends on the integrity of pigment-containing organelles and surrounding cellular compartments. In addition to pH, pigment stability is influenced by temperature, water status, oxygen availability, antioxidant capacity, and the extent to which PPO, POD, laccase, phenolics, and anthocyanins remain spatially separated [5,6,14,29,34]. Loss of compartmentalization can increase enzyme-substrate accessibility, while laccase-mediated flavonoid polymerization provides direct biochemical evidence that phenolic oxidation can generate brown products and anthocyanin-containing products. These factors are likely to act together rather than independently, which may help explain why similar postharvest treatments can produce different effects to maintain litchi color under different physiological conditions.",
+      "textSha256": "8edf3e5041e9b20bd2b3218811ee96fa666c0a7b4877b190fc6d32564b1f9730",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:94ab348a843bcf89a51a91caf8e4e8a1ab2fcb4edad1ef518dc8d0d5a68fa8f7",
+      "text": "The integrated framework in Figure 6 presents genomic, transcriptomic, proteomic, and metabolomic information with coordinated changes in both primary and secondary metabolism [10,33,87]. Primary metabolic modules include carbohydrate, energy, amino acid, and lipid metabolism, whereas secondary metabolic modules include phenylpropanoid metabolism, flavonoid/anthocyanin biosynthesis, phenolic compounds, and hormone-related pathways. Joint analysis is particularly valuable because litchi browning is unlikely to arise from a single pathway; instead, the phenotype reflects coordinated changes in energy status, membrane composition, redox homeostasis, and pigment metabolism [15,33,87].",
+      "textSha256": "94ab348a843bcf89a51a91caf8e4e8a1ab2fcb4edad1ef518dc8d0d5a68fa8f7",
+      "section": "8. Multi-Omic Approaches",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:966933d63be606b163bb7031455d48af0c5878145fefaed52a35821c8c7be57d",
+      "text": "Taken together, the evidence supports an integrated operation model in which internal susceptibility converges on three coupled states: energy homeostasis, redox balance, and pigment/phenolic stability [1,7,8,14,15]. Mitochondrial dysfunction with declining ATP/energy charge can weaken antioxidant capacity. In turn, ROS accumulation and lipid peroxidation can destabilize membranes to cause loss of vacuolar compartmentalization and contact of phenolics and pigments with PPO, POD, and LAC [5,7,8,14,56]. Anthocyanin degradation, phenolic oxidation, quinone formation, and polymerization contribute to visible browning [4,5,6]. Thus, strong association evidence exists linking the energy deficiency, ROS accumulation, membrane deterioration, pigment degradation, and pericarp browning.",
+      "textSha256": "966933d63be606b163bb7031455d48af0c5878145fefaed52a35821c8c7be57d",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:9b1bd1b5e76b948ed835cca479223865a137b62cc5c5a07a807af190be060d06",
+      "text": "Additional litchi investigations show that ABA and GA3 can alleviate postharvest browning through distinct physiological strategies [100,101], whereas methyl jasmonate has been associated with delayed pericarp browning and activation of phenylpropanoid metabolism during cold storage [102,103]. Inoculation with Pediococcus pentosaceus SSC12 has also been reported to favor anthocyanin biosynthesis and reduce browning [104,105]. A longan study of methyl jasmonate treatment linking to membrane lipid and energy metabolism offers only cross-species contextual support [106], but the treatment effects are not direct evidence for a specific transcriptional regulator and need to be investigated further.",
+      "textSha256": "9b1bd1b5e76b948ed835cca479223865a137b62cc5c5a07a807af190be060d06",
+      "section": "9.2. Functionally Supported and Candidate Transcription Factors",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:9c310d185841eeacb338b5f852f61f792b83a2bec45eb348fbffdbffe07640c1",
+      "text": "Packaging innovations have expanded the applicability of MAP storage strategies. Gas-permeation-controllable membranes containing porous microspheres can function as a gas switch that alters O2 and CO2 transfer and reduces postharvest litchi browning and decay while maintaining overall quality [117]. Edible and biodegradable coatings based on alginate, cellulose, chitosan, and related biopolymers can improve moisture and gas-barrier properties, with some formulations additionally providing antioxidant or antimicrobial activity [47,113,123,124]. A crosslinked alginate-cellulose network reduces moisture loss, browning, and decay, supporting a barrier-mediated preservation technology [124]. Active cellulose-based films incorporating Fe-doped ZIF-8 and EGCG further demonstrate that multifunctional packaging exhibits synergistic effects on fruit quality during storage by combining barrier and antimicrobial activity rather than acting only through the modified atmosphere effect [125].",
+      "textSha256": "9c310d185841eeacb338b5f852f61f792b83a2bec45eb348fbffdbffe07640c1",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:a0a7497533a2dfbc0d04f93aa58c5a6ff31a5485e3e5871aff3569a5fe0e78b4",
+      "text": ", energy deficiency, metabolic abnormality, and browning susceptibility affected by cultivars, and proposes strategies for selecting browning-resistant cultivars and developing postharvest techniques, with an emphasis on water status, energy metabolism, redox balance, membrane integrity, and pigment oxidation as an integrated framework.",
+      "textSha256": "a0a7497533a2dfbc0d04f93aa58c5a6ff31a5485e3e5871aff3569a5fe0e78b4",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:a11be49c233a969d5774bcd1fdc76e85e77c1636f5af420c41dc7d87784d00a9",
+      "text": " litchi browning or develop alongside other senescence processes.",
+      "textSha256": "a11be49c233a969d5774bcd1fdc76e85e77c1636f5af420c41dc7d87784d00a9",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:a28db5bdd5cd070a72ee967b43d265c2134d6de6f911100cc7a24b77e709907c",
+      "text": "The potential for litchi pericarp browning is strongly influenced by genetic background. Cultivar-dependent differences have been reported in pericarp browning rate, fruit decay, pericarp anatomy, water loss, membrane deterioration, phenolic metabolism, antioxidant ability, and cellular energy status [15,43,49,50]. ‘Feizixiao’ is frequently reported as a relatively slow browning cultivar, whereas ‘Nuomici’ and ‘Guiwei’ often show faster browning [15,43]. Pericarp structural traits also affect litchi browning potential. Pericarp thickness can reduce water loss and browning susceptibility, supporting a role for tissue architecture and surface integrity in litchi storability [51]. A broad comparison of 50 cultivars further confirmed substantial genotypic variation in litchi browning during storage at room temperature and demonstrated the value of quantitative storability assessment across germplasm [50]. These differences in litchi browning potential should be interpreted as integrated cultivar phenotypes rather than as the consequence of a single biochemical marker, such as thickness, browning index, or anthocyanin level.",
+      "textSha256": "a28db5bdd5cd070a72ee967b43d265c2134d6de6f911100cc7a24b77e709907c",
+      "section": "4. Browning Susceptibility",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:a435d333ffc4c7556988f1995fd83682c3efc10879a334a87eab21504a045cca",
+      "text": "Litchi pericarp is initially green and becomes red as chlorophyll amount declines and anthocyanins accumulate during fruit maturation [1]. Litchi’s red color is largely attributed to the presence and amount of anthocyanins. Anthocyanins are located mainly in vacuoles of cells in the outer pericarp tissues, with lower abundance in the epidermal region [26]. Cyanidin-3-rutinoside is the predominant anthocyanin, while cyanidin-3-glucoside and other minor pigments are also reported. Litchi pericarp additionally contains flavonols such as quercetin glycosides [27,28].",
+      "textSha256": "a435d333ffc4c7556988f1995fd83682c3efc10879a334a87eab21504a045cca",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:a8ae436f02b607faf549c7613474d7992a27e0648aa95f19f9ec5e37e3740edc",
+      "text": "High-throughput sequencing and multi-omic technologies have substantially expanded the molecular characterization of postharvest litchi pericarp browning. Single-molecule long-read sequencing combined with RNA-seq revealed extensive transcriptome complexity, including storage-responsive isoforms and alternative-splicing events that distinguish the early senescence-associated changes from the later browning-related responses [10]. Small-RNA analyses across cultivars with contrasting storability identify the miRNA regulation of anthocyanin-related LcMYB genes and energy-associated targets [11]. RNA-seq, proteomic, and LC-MS analyses further show that anthocyanin biosynthesis and degradation remain dynamically regulated during postharvest fruit browning [96]. Integrated transcriptome-proteome analysis of citric acid plus L-cysteine treatment also identified the coordinated responses in redox and phenylpropanoid/flavonoid pathways [97].",
+      "textSha256": "a8ae436f02b607faf549c7613474d7992a27e0648aa95f19f9ec5e37e3740edc",
+      "section": "9.1. Transcriptomic and Gene-Family",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:ab038050f22b7d420287068a0fc3f12712854ce0cb652a7a1edc153f2c8dbb3b",
+      "text": "MicroRNA-mediated post-transcriptional regulation represents an increasingly well-supported layer in postharvest litchi browning. Comparative analyses across cultivars with contrasting storability show that several miRNAs target anthocyanin- and energy-metabolism-related genes, including multiple LcMYB genes and energy-associated targets, suggesting a coordination between pigment retention and cellular energy status [11]. Recent transcriptome-degradome analysis identifies a gene regulatory network involving four major pigment groups and validates LcKFB14, a Kelch-repeat-containing F-box component of the SCF E3 ubiquitin-ligase system, as a direct target of LcmiR2111, and this LcmiR2111-LcKFB14 module contributes to delayed fruit senescence and browning [3]. An additional validated module, LcmiR482e-LcACA2, links miRNA regulation with Ca2+-ATPase activity and energy homeostasis involved in postharvest litchi senescence [13]. Long-read sequencing also reveals extensive transcript isoform diversity, lncRNAs, and alternative-splicing events associated with storage, indicating additional post-transcriptional complexity whose individual functional contributions remain largely unresolved ",
+      "textSha256": "ab038050f22b7d420287068a0fc3f12712854ce0cb652a7a1edc153f2c8dbb3b",
+      "section": "9.3. Post-Transcriptional Regulation by microRNAs",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:acec5379e15ab06aa8ccb72862a0f35676625f6f2cc44d7c15dfc49f97a288b0",
+      "text": " salicylic-acid coatings have preserved antioxidant properties and reduced internal browning in pear under cold-storage and retail-simulation conditions [118,119]. Collectively, these findings indicate that water status should be conceptualized as a multi-scale phenomenon encompassing surface evaporation, internal transport and physicochemical state transitions, each of which may contribute to browning susceptibility.",
+      "textSha256": "acec5379e15ab06aa8ccb72862a0f35676625f6f2cc44d7c15dfc49f97a288b0",
+      "section": "10.2. Relative Humidity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:ada686f9e588e5b972a08607230a6f971a183fc52412ebbc14b216323d9241ff",
+      "text": "In summary, Table 2 presents the major factors in the various roles of pericarp browning in relation to the proposed mechanism of postharvest litchi during storage.",
+      "textSha256": "ada686f9e588e5b972a08607230a6f971a183fc52412ebbc14b216323d9241ff",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:ae8138236674bf2f7d10c22d6cab9b10a72028c761e313575ed886a6a89c2133",
+      "text": "ion, pigment retention, and oxidative enzyme activity.",
+      "textSha256": "ae8138236674bf2f7d10c22d6cab9b10a72028c761e313575ed886a6a89c2133",
+      "section": "10. Environment Storage Factors",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:b9a88cb3c3998f38ff753aaa59257234a89724b7bf1bb59fdf0f902fd96ec460",
+      "text": "[1]. Cultivar-specific optimization should therefore consider temperature together with relative humidity, atmosphere composition, and storage duration rather than individual cultivars [1,15,50,110,111]. Practical postharvest management should also account for cumulative cold exposure and integrate rapid precooling, humidity control, and CA/MAP where appropriate. Direct cold storage experiments show that browning risk during subsequent shelf life rises with storage duration as membrane permeability increases and ATP/energy charge declines, while integrated omics analysis after cold storage implicates energy deficiency, respiratory burst, and oxidative damage in the accelerated browning phenotype in postharvest fruit [87].",
+      "textSha256": "b9a88cb3c3998f38ff753aaa59257234a89724b7bf1bb59fdf0f902fd96ec460",
+      "section": "10.1. Temperature",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:ba8c8661e493c373e84fa670083746e68daa0affdc791ad7181fb01f3711c2b3",
+      "text": "Synergistic combinations of atmosphere management with antioxidant or acidifying treatments can provide additional browning control, while L-cysteine treatment suppresses lipid peroxidation, maintains antioxidant capacity, and delays litchi pericarp browning [126]. Under controlled atmosphere, combined ascorbic and oxalic acids reduce browning, PPO/POD activity, ROS accumulation, weight loss, and membrane damage while maintaining levels of anthocyanins and phenolics, antioxidant ability, and sensory quality [37]. Likewise, malic acid plus lycopene treatment delays browning, reduces MDA levels and membrane leakage, maintains contents of anthocyanins, flavonoids, and total phenolics, and suppresses PPO and POD activities [38]. In addition, methyl jasmonate treatment preserves anthocyanins and (–)-epicatechin contents [127]. These results support that gas composition, antioxidant capacity, membrane stability, and pigment retention act in a mutually dependent way in determining color retention.",
+      "textSha256": "ba8c8661e493c373e84fa670083746e68daa0affdc791ad7181fb01f3711c2b3",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:c339826c76ee3f815707d2532922bf722eb23f70c2365aa5babbb3f7e195d89b",
+      "text": "Three oxidative enzymes, PPO, POD, and LAC, are consistently implicated in enzymatic browning of litchi pericarp (Figure 3). Numerous studies have established that elevated browning index correlates consistently with increased PPO and POD activities, whereas some treatments that effectively delay litchi browning can reduce these enzyme activities and maintain high levels of phenolic compounds and anthocyanins [2,36,37,38]. This treatment-effect pattern supports an important role for metabolic balance in litchi browning control. LAC has emerged as a particularly significant enzyme in recent mechanistic studies, challenging the traditional dominance of PPO and POD in the litchi browning paradigm. Recent research indicates that an intracellular LAC mediates anthocyanin- or epicatechin-dependent anthocyanin degradation in litchi pericarp, providing direct biochemical support for the LAC-catalyzed oxidation of epicatechin and related flavan-3-ols as a contributor to pigment breakdown [5]. Cross-species studies also suggest that related oxidative pathways may operate in other Sapindaceae fruits, but such evidence should be distinguished from direct litchi-specific validation. Genome-wide",
+      "textSha256": "c339826c76ee3f815707d2532922bf722eb23f70c2365aa5babbb3f7e195d89b",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:cb6dfdc6d983cb4ac3ad7cf19b7aa3b906bbe1631f0e0549702ad62b37649b46",
+      "text": "Multi-omic approaches are most informative when they prioritize testable nodes within the physiological network rather than being treated as a separate browning mechanism [10,11,33,87,90]. Accordingly, this review distinguishes a candidate layer (differential expression, co-expression, enrichment, and metabolite correlation) from a functional validation layer (targeted perturbation, promoter binding, protein interaction, localization, enzyme biochemistry, or postharvest phenotype). Across litchi studies, recurring candidate modules involve anthocyanin/flavonoid and phenylpropanoid metabolism, ROS and antioxidant systems, lipid remodeling, carbohydrate and energy metabolism, and hormone signaling pathways [10,11,15,33,87]. Omics convergence raises prioritization confidence when independent datasets recover the same module. As stable transformation and CRISPR/Cas9 editing have been established in ‘Feizixiao’, experimental validation rather than additional correlative datasets will help better understand the key role of the multi-omic network in litchi browning.",
+      "textSha256": "cb6dfdc6d983cb4ac3ad7cf19b7aa3b906bbe1631f0e0549702ad62b37649b46",
+      "section": "8. Multi-Omic Approaches",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:cee97c9a7c26b501ddd2f5af22bb8731b57a442df62efb739e57715cbb36ed5f",
+      "text": "From an evidence perspective, support concerns the multiple roles of anthocyanin composition, vacuolar localization, pH sensitivity, membrane compartmentalization, oxidative-enzyme reactions, and treatment-associated pigment retention in litchi browning [5,6,14,29]. Previous studies established that anthocyanin loss during litchi browning is coupled to phenolic oxidation rather than being explained by pigment instability alone [35]. By contrast, the quantitative contributions of co-pigmentation, metal-ion interactions and specific intracellular microenvironments remain less directly resolved in litchi pericarp browning.",
+      "textSha256": "cee97c9a7c26b501ddd2f5af22bb8731b57a442df62efb739e57715cbb36ed5f",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:cf9d0163e0c5557134144df680db4cb8d2f92f4ea997128c72fc6b5807ad6d23",
+      "text": "With regard to respiration-related pathways, carbohydrate-derived substrates enter glycolysis and the mitochondrial tricarboxylic acid (TCA) cycle to support ATP generation (Figure 5), while alternative respiration pathways can be operated when conventional respiration is severely constrained. Tea seed oil treatment maintains ATP and energy charge, enhances H+-ATPase and Ca2+-ATPase activities, preserves membrane integrity, and alters the expression of energy metabolism-related genes while delaying litchi browning by regulating respiration pathways [72,84]. Application of choline chloride maintains a high ATP status, improves antioxidant ability, reduces oxidative damage, and delays programmed cell death and pericarp browning [73,85]. Conversely, DNP-induced energy deficiency reduces cellular energy status, aggravates membrane damage, alters respiratory and sugar metabolism, and accelerates litchi browning during storage [8]. Together, these reciprocal effects provide more evidence for a key role of energy availability than correlation alone in postharvest fruit browning.",
+      "textSha256": "cf9d0163e0c5557134144df680db4cb8d2f92f4ea997128c72fc6b5807ad6d23",
+      "section": "7. Energy Homeostasis",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:cfa0215481d90916f221e6585e04b81a08dcc3aa301455ef59df23902732e807",
+      "text": "ials, require further evaluation in terms of the efficacy and feasibility for commercial application in postharvest litchi during storage.",
+      "textSha256": "cfa0215481d90916f221e6585e04b81a08dcc3aa301455ef59df23902732e807",
+      "section": "12. Conclusions and Prospects",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:d396d322e40459f29e824e291c08eeb158ecb51faa5ac87fa5aac3759a15e46c",
+      "text": "Postharvest litchi browning is associated with various interacting activities that include anthocyanin loss, phenolic oxidation, membrane deterioration, redox imbalance, and energy metabolism [1,2,14,15]. It is most useful for validation rather than for the number of reported candidates. A series of regulators exhibit direct or perturbation-based support, including selected MYB/bHLH, NAC, and WRKY factors, laccase-family components, and experimentally validated miRNA-target modules [3,10,11,13,70,92]. Figure 7 presents the supported litchi regulators within a broader regulatory hierarchy. MYB-, bHLH-, NAC-, and WRKY-family proteins are of particular interest because they are linked to anthocyanin biosynthesis and postharvest color retention. LcMYB1 is a key regulator of differential anthocyanin accumulation, while LcbHLH proteins interact with LcMYB1 to regulate the late anthocyanin-biosynthetic genes [93,94]. LcNAC90 directly activates anthocyanin-pathway targets in response to abscisic acid (ABA) and gibberellic acid (GA3) [95], while LcWRKY17 directly activates LcPAL3, Lc4CL, and LcANS in melatonin-treated fruit [92]. The same scheme also includes miRNAs, hormone signaling, epig",
+      "textSha256": "d396d322e40459f29e824e291c08eeb158ecb51faa5ac87fa5aac3759a15e46c",
+      "section": "9. Molecular Regulation",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:d49b4226afb0f651c19a4d68ace15fc061f369ec969da619d3b7f055718f9d65",
+      "text": "enetic regulation, post-translational modification, and protein–protein interactions.",
+      "textSha256": "d49b4226afb0f651c19a4d68ace15fc061f369ec969da619d3b7f055718f9d65",
+      "section": "9. Molecular Regulation",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:d4a0cf865a6ea9b4f4299609eb26fae14f5ecea9c572852ffabfcbf17a80e407",
+      "text": "Selected transcription factors have direct or intervention-based evidence linking to pigment regulation in litchi fruit, whereas other transcription factor connections remain candidate network components. LcNAC90 mediates ABA- and GA3-responsive anthocyanin biosynthesis during postharvest storage and directly activates LcPAL and LcCHS, providing functional evidence for a hormone-NAC-anthocyanin module [95,98]. LcWRKY17 similarly mediates melatonin-associated anthocyanin retention and directly activates LcPAL3, Lc4CL and LcANS [92]. Early functional studies establish LcMYB1 as a major regulator of differential anthocyanin accumulation, showing that LcbHLH proteins physically and functionally interact with LcMYB1 to regulate anthocyanin-biosynthetic genes at the later storage stage [93,94]. Beyond litchi, pineapple JUB1 directly regulates these genes involved in respiratory, phenylpropanoid, and ROS pathways and alters postharvest browning, providing cross-species mechanistic plausibility rather than litchi-specific proof [99]. These studies suggest a framework for prioritizing additional transcription factors, but causal assignment should depend on promoter binding, gene perturbatio",
+      "textSha256": "d4a0cf865a6ea9b4f4299609eb26fae14f5ecea9c572852ffabfcbf17a80e407",
+      "section": "9.2. Functionally Supported and Candidate Transcription Factors",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:e0a5619c30bd3acd0b8b66934e56f4eb8b76a862794b041c355d1a11335d4eef",
+      "text": "Postharvest techniques for litchi fruit should be considered rather than pericarp browning: efficacy at a defined maturity and storage temperature, compatibility with the existing cold chain, including cost, equipment and throughput, and effect on aril quality and residue status. Sulfur dioxide fumigation remains the most effective in inhibiting litchi pericarp color, but its residues are restricted in several markets [140]. Edible coatings and modified-atmosphere packaging depend on permeability, fruit load and temperature [48,117,124,125,141,142]. Application of organic acids, amino acids, antioxidants, or signaling compounds is low-cost, but most have been validated only at laboratory scale and over short storage periods [126,127,143,144,145]. Nanomaterial-based systems show potential in laboratory trials but have uncertainty in food-contact safety [115,125,146]. It is also noted that hot water brushing acts as an alternative to sulfur dioxide fumigation for retaining litchi color [140], whereas recently investigated nano-selenium and microbial treatments require additional evaluation of exposure, residual effects, and commercial feasibility [128,129,146]. Furthermore, postharve",
+      "textSha256": "e0a5619c30bd3acd0b8b66934e56f4eb8b76a862794b041c355d1a11335d4eef",
+      "section": "11. Postharvest Management and Techniques",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:e1ec83ac0d19171327164a6327a468fb63fcef3013582b4fda1c2bb50f96f92c",
+      "text": "n, protein interaction, and postharvest phenotype validation. On these bases, LcMYB1, LcbHLH1/2, LcNAC90, LcWRKY17 and LcDML1, together with LcmiR2111-LcKFB14 and LcmiR482e-LcACA2 modules, can be recognized as functionally supported, whereas the remaining MYB, bHLH, NAC, WRKY and LAC-family members are considered as candidates pending perturbation data.",
+      "textSha256": "e1ec83ac0d19171327164a6327a468fb63fcef3013582b4fda1c2bb50f96f92c",
+      "section": "9.2. Functionally Supported and Candidate Transcription Factors",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:e354ac60d2d8424e365916334f30fa345df6bd210e15dd4e0c0a7146c420d4cd",
+      "text": "The phenolic and metabolic profiles in litchi pericarp also vary substantially among cultivars and are associated with browning susceptibility. Comparative metabolomics of four cultivars identified pronounced differences in pericarp metabolites during litchi browning, with the longest storability of ‘Feizixiao’ and the shortest storability of ‘Nuomici’ under the tested conditions [43]. In three litchi cultivar comparisons, slower browning cultivars were associated with better retention of phenolics and anthocyanins, lower activity of PPO, POD, LAC, or anthocyanase, and a more favorable energy status [15]. These observations support close relationships among phenolic metabolism, oxidative enzymes, pigment retention, and energy homeostasis, but cultivar comparisons alone cannot establish that any single metabolite, enzyme, or energy marker causes browning resistance. Therefore, cultivar comparisons are best interpreted as the integrated susceptibility rather than a single causal marker. A cultivar may combine cuticular resistance to water loss, dense pericarp structure, different basal phenolic and anthocyanin profiles, PPO, POD, and LAC activities, membrane system maintenance, and p",
+      "textSha256": "e354ac60d2d8424e365916334f30fa345df6bd210e15dd4e0c0a7146c420d4cd",
+      "section": "4. Browning Susceptibility",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:e77bebf1a1cc145147bea90e12e6557581a5c61fb2b225267707f3f776d2e5bc",
+      "text": "Additional microbial and chemical strategies using MAP warrant better browning control of postharvest fruit. Bacillus amyloliquefaciens LY-1 culture broth has been evaluated for litchi storability and quality by the inhibition of ROS metabolism [128,129]. Pterostilbene has shown activity against the litchi downy blight pathogen Peronophythora litchii [130], and arachidin-2 has been investigated for the suppression of the same pathogen and postharvest decay [131]. Postharvest pathogen control has also been investigated through the litchi-derived PAMP-induced peptide LcPIP1 [132]. Antimicrobial effects of postharvest fruit using MAP are relevant to decay management but should not be interpreted as a direct anti-browning mechanism.",
+      "textSha256": "e77bebf1a1cc145147bea90e12e6557581a5c61fb2b225267707f3f776d2e5bc",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:edc6d4f7b7704efd6c40c39d5666f4b0dd548c95aa66539d2f4ea76dfea188f5",
+      "text": "Modulation of atmospheric gas compositions through CA storage or MAP constitutes a cornerstone strategy for mitigating litchi pericarp browning. CA storage with precisely regulated O2 and CO2 concentrations effectively suppresses PPO and POD activities, preserves anthocyanins and phenolic compounds, and retards browning progression [37,69,120]. Hierarchical response surface methodology has enabled cultivar-specific optimization of CA parameters, with the precise O2 and CO2 modulation significantly enhancing quality retention during cold storage [121,122]. The obtained efficacy is consistent with lower respiratory and oxidative activity without excessive impairment of essential metabolism.",
+      "textSha256": "edc6d4f7b7704efd6c40c39d5666f4b0dd548c95aa66539d2f4ea76dfea188f5",
+      "section": "10.3. Gas Compositions",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:ee31a155582b3d5dde69ed1dfe82027077a6d3d3bdfddc106406b1a1af403e10",
+      "text": "Postharvest environmental conditions are major factors of litchi pericarp browning. Temperature, relative humidity, tissue water status, and atmospheric composition have particularly strong effects on litchi color because they alter respiration, membrane integrity, redox balance, pigment stability, and enzyme-substrate compartmentalization [1,7,29,69]. The three environmental variables differ greatly and exhibit a collaborative role in litchi browning during storage. Temperature has the largest and most reproducible effect by inhibiting respiration rate and affecting water loss. Water loss is one of the well-established environmental factors. Low humidity accelerates dehydration, anthocyanin loss, increases in tissue pH, membrane permeability, and PPO-associated browning, whereas high relative humidity and CA storage reduce these changes [29]. Figure 8 emphasizes temperature, humidity/water status, and atmospheric composition as the external variables, while mechanical injury and light are presented as additional plausible factors. Their effects converge on internal processes that include water balance, respiration and energy demand, antioxidant capacity, membrane compartmentalizat",
+      "textSha256": "ee31a155582b3d5dde69ed1dfe82027077a6d3d3bdfddc106406b1a1af403e10",
+      "section": "10. Environment Storage Factors",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:f0d7363e7a1e2166c7f31aeb4256c27cd47c1af0f1526879d5677ce861fe8c3c",
+      "text": "and zinc oxide nanoparticle treatments are nanomaterial-based approaches for maintaining postharvest litchi quality [45,115]. Beyond surface moisture management, packaging design critically influences both humidity and gas composition within the storage environment. Modified humidity clamshell systems can reduce moisture loss [116], while gas permeation-controllable packaging membranes provide another route for managing the package microenvironment [117]. Low-field NMR technology has revealed that as litchi browning progresses, water mobility undergoes dynamic changes, and in particular, the transition from free water to bound water correlates closely with pericarp color deterioration [54]. Investigation into cuticular wax metabolism under various water statuses further indicates that altered wax composition and structure are associated with changes in water migration patterns [52]. It is also noted that water supply reduces fruit browning, providing evidence that maintaining internal water status contributes to pericarp integrity and color retention [7]. In other postharvest fruit, chitosan treatment has improved the storability and quality of longan fruit, while chitosan-enriched",
+      "textSha256": "f0d7363e7a1e2166c7f31aeb4256c27cd47c1af0f1526879d5677ce861fe8c3c",
+      "section": "10.2. Relative Humidity",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:f33b5652c3d0884a7e94951523b738c6d11fe1f69799e0c9f0d3b635a0ff4a76",
+      "text": " identification has revealed that multiple LAC genes are closely associated with pericarp browning, providing candidate genes for functional studies and marker-assisted breeding [12,39]. Current work characterizes pericarp PPO directly and helps establish the enzymatic browning framework in litchi browning [14,40].",
+      "textSha256": "f33b5652c3d0884a7e94951523b738c6d11fe1f69799e0c9f0d3b635a0ff4a76",
+      "section": "3. Oxidative Browning",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:f470c87c018e61e1189908deac78ee3e9640941f7dd824983d40305528998a1b",
+      "text": "Based on current research progress and limitations from single-cultivar, season experiments and the differences in fruit maturity, treatment dose and storage duration, priority research directions for litchi browning control are proposed. Firstly, water relations and energy homeostasis should be established as the core principle for elucidating the postharvest browning mechanism of litchi fruit during storage. Secondly, it is essential to develop a quantitative multi-scale integrated model that systematically correlates postharvest environmental conditions, internal physiological states, and the ultimate patterns of pericarp browning. Thirdly, the functions of these major genes related to litchi browning (e.g., laccase), pigment-related miRNA-E3 ligase modules, NAC and WRKY transcription factors, and other regulatory nodes) need to be verified further using existing transformation and CRISPR platforms in ‘Feizixiao’. Finally, it is crucial to balance browning resistance with other quality traits (such as flavor and texture). Some promising anti-browning treatments, such as tea seed oil, melatonin, riboflavin, oxalic acid and citric acid, edible organic gels and zinc oxide nanomater",
+      "textSha256": "f470c87c018e61e1189908deac78ee3e9640941f7dd824983d40305528998a1b",
+      "section": "12. Conclusions and Prospects",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:f61469425ad599525a21985070d5fa8c5fc4184495c6ef0cacd32df8e0850ec7",
+      "text": "The confidence of these regulatory links to postharvest fruit browning varies considerably. Evidence is available for selected MYB/bHLH, NAC, WRKY, LAC-family, and experimentally validated miRNA-target modules, whereas some proposed epigenetic, post-translational, and protein-interaction connections remain lacking or are inferred from related species [3,12,13,92,93,94,95]. Figure 7 gives molecular regulatory networks associated with litchi pericarp browning.",
+      "textSha256": "f61469425ad599525a21985070d5fa8c5fc4184495c6ef0cacd32df8e0850ec7",
+      "section": "9. Molecular Regulation",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:f9bfc3ab495cf602ef56cbcef5a0b537da75be0c30e30871b5d57ada5cbee1dc",
+      "text": "Anthocyanin stability is a major component of litchi color retention during shelf life. Pericarp browning encompasses not only the generation of brown polymeric pigments but also the progressive degradation of red anthocyanins. These pigments are strongly influenced by the acidic vacuolar microenvironment, while increasing pericarp pH, membrane deterioration, and oxidative enzyme activity accompany pigment loss during storage [4,14,29,30]. Water loss can increase pericarp pH and membrane permeability while accelerating anthocyanin loss and browning, whereas some treatments that maintain membrane integrity or antioxidant capacity generally improve pigment retention [29,31]. These observations support a close association among vacuolar integrity, membrane compartmentation and anthocyanin stability.",
+      "textSha256": "f9bfc3ab495cf602ef56cbcef5a0b537da75be0c30e30871b5d57ada5cbee1dc",
+      "section": "2. Pigment Stability",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:fa87cf56e920251f1d6e2286aa753943211aef51751240842c8063993bd83926",
+      "text": " with fresh fruit browning control [136,137,138,139].",
+      "textSha256": "fa87cf56e920251f1d6e2286aa753943211aef51751240842c8063993bd83926",
+      "section": "11. Postharvest Management and Techniques",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:fb8751af2b291a75c78c5b5e3af299f19381802bbc766370e7c618f669772ab4",
+      "text": "Litchi is recognized for bright red color, and nutritional, functional and nutraceutical attributes [133]. Successful postharvest treatments should maintain sensory color while preserving edible aril flavor and texture and nutritional quality without unacceptable residues, package migration, or implementation burdens. Commercial quality assessment needs to distinguish organoleptic appearance from the broad nutritional and internal quality value of postharvest fruit. Table 3 summarizes the major postharvest techniques in litchi fruit during storage. Hydrogen-rich water has been reported to delay postharvest pulp breakdown in litchi, in addition to color retention [134], while amino acid treatment delays pulp breakdown and reduces pericarp browning [135], providing a useful whole-fruit quality perspective. Applications of antioxidants, organic acids, signaling compounds, edible coatings, active packaging and nanomaterial-based systems have been evaluated under different cultivars, maturity stages, use doses, storage durations, and browning indices. In addition, processing approaches for litchi products such as beverages address different quality objectives and should not be conflated",
+      "textSha256": "fb8751af2b291a75c78c5b5e3af299f19381802bbc766370e7c618f669772ab4",
+      "section": "11. Postharvest Management and Techniques",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods15224103:fe1c14b8bbdf24fca96687bad9cf251c9c3a4d8f6f1dfd4ea9b865789ed36748",
+      "text": "A comparable multi-omic study conducted for apple has identified browning-associated proteins and metabolic modules, illustrating the value of network-level integration across fruit systems [91]. This evidence derived from apple may be used as cross-species methodological and mechanistic context. Accordingly, co-expression, differential expression, and metabolite correlation are treated as candidate-level evidence unless supported by functional validation or direct biochemical data. Network hubs should be prioritized using enzyme assays, promoter-binding tests, transient or stable gene perturbation, subcellular localization, protein-interaction analysis, and targeted metabolite flux measurements. Cross-species studies can provide methodological or mechanistic plausibility and allow multi-omic findings to strengthen the integrated framework in litchi browning research.",
+      "textSha256": "fe1c14b8bbdf24fca96687bad9cf251c9c3a4d8f6f1dfd4ea9b865789ed36748",
+      "section": "8. Multi-Omic Approaches",
+      "source": {
+        "pmcid": "PMC13804061",
+        "doi": "10.3390/foods15224103",
+        "url": "https://doi.org/10.3390/foods15224103",
+        "title": "Insights into Postharvest Pericarp Browning in Litchi",
+        "authors": [
+          "Dandan Zhang",
+          "Zhuojia Mao",
+          "Shihan Huang",
+          "Yuci Li",
+          "Hong Zhu",
+          "Yueming Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "85a8cd7d5bee0ac2510c023d41a4388c834ffa7199012ae5db65a9a4a4459000",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804061&retmode=xml",
+        "retrievalSha256": "993a22d2c012b82325226eaa223836a99b2ef469f095cf47f4ddb846585912bf"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "source": {
+    "pmcid": "PMC6728034",
+    "doi": "10.1371/journal.pone.0222104",
+    "url": "https://doi.org/10.1371/journal.pone.0222104",
+    "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+    "authors": [
+      "Rui Wang",
+      "Yanbing Qi",
+      "Juan Wu",
+      "Manoj K. Shukla",
+      "Quan Sun"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+    "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0222104:00ee43f218c18cbfaec09aec94586424d55d8ab443671bd1a391a913256a89d3",
+      "text": "and quality remains to be further studied.",
+      "textSha256": "00ee43f218c18cbfaec09aec94586424d55d8ab443671bd1a391a913256a89d3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:109945c0d2dd0c92cc47145c0e3d6c3b69afc0a67aed6d17009bfc72cb1e35b8",
+      "text": "Grape is calciphilous plant, calcium is not only a cell wall component of grape tissue cells but also a major regulator of grape metabolism and development [31]. It has a remarkable impact on the yield and properties of grapes. Therefore, calcium supplementation has been considered as an important measure to increase fruit quality in fruit tree management [32–34]. The results of this study indicated that the application of water-soluble calcium in soil can significantly increase the calcium content of grape leaves. The increase in the leaf calcium content can increases the chlorophyll content of vine leaves and enhances photosynthesis [15], thereby increasing the grape yield. This study showed increased grape yield in all the calcium fertilizer treatments except T3 (Table 4). However, the results of this study also showed that the application of calcium fertilizer significantly reduced the calcium content in the stems and fruits of the grapes, this is possibly because calcium is not easily transferred in plants and calcium oxalate blocks the phloem in the fruit stem in the growth anaphase [35]. Similarly, Montanaro et al. [36] reported that a decrease of calcium content in apricot ",
+      "textSha256": "109945c0d2dd0c92cc47145c0e3d6c3b69afc0a67aed6d17009bfc72cb1e35b8",
+      "section": "Calcium content in wine grape organs",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:116df5aedf2c983781eafbb011d2708ba0b3f4f13a836ddf6e4d52594e6848ed",
+      "text": "As shown in Table 4, the application of water-soluble calcium fertilizer significantly influences the content of anthocyanins and tannins. The anthocyanins content significantly increased at T1, T3, and T4 concentrations, especially at T3 concentration, it was increased 53.32% compared with that of CK. While it was significantly decreased at T2 and T5 concentrations by 43.13% and 26.54% compared with CK, respectively. The tannins content significantly increased at T2 and T5 concentrations by 11.10% and 15.96% compared with that of CK, respectively. While it was significantly decreased by 25.62% and 20.07% at T1 and T4 concentrations compared with that of CK, respectively. No significant difference of tannins content was detected between T3 concentration and CK.",
+      "textSha256": "116df5aedf2c983781eafbb011d2708ba0b3f4f13a836ddf6e4d52594e6848ed",
+      "section": "Properties of wine grapes",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:13328ce486b56e049f1589c4ab44904796765208e2a46d534b523b6d6caf1ccb",
+      "text": "Before grapes were harvested, average berry diameter was calculated by randomly measuring the diameter of 30 grape fruits and average cluster length was calculated by randomly measuring the length of 10 clusters use ruler in the field in each treatment. All the grapes were collected from randomly selected 9 grape trees in each treatment. The average hundred-berry weight was measured and average yield per vine was determined. The theoretical total yield was calculated by multiplying number of trees in each treatment with yield per vine.",
+      "textSha256": "13328ce486b56e049f1589c4ab44904796765208e2a46d534b523b6d6caf1ccb",
+      "section": "Grape properties measurement",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:1c754956de74021f7542550f5c0a8f648d9f368acbdcf7cf35dc8470c2730310",
+      "text": " thereby increasing soluble sugar and vitamin C contents [17, 20–21].",
+      "textSha256": "1c754956de74021f7542550f5c0a8f648d9f368acbdcf7cf35dc8470c2730310",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:2039e626f4da67bd6519ccf13456fe9d3b451fec7e791b9440d81f438e6f6ddf",
+      "text": "All the sample sites (N38°11′ to 38° 12′ and E 105°55′ to 105° 56) were distributed in the Lilan Winery in Minning Town, Yongning County, Ningxia Province, and permission were granted by the land owner in each site. The field studies did not involve endangered or protected species because all the sample sites were in the vineyard.",
+      "textSha256": "2039e626f4da67bd6519ccf13456fe9d3b451fec7e791b9440d81f438e6f6ddf",
+      "section": "Ethics statement",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:241f5b7c2e1534e4d00b1c361a97ba4d2286439da0b38f2f7f5b230cea06f2a1",
+      "text": "Research area has very cold winter, therefore, grape wines were covered with soil to avoid damage due to the cold air and uncovered during spring. 120 kg·ha-1 of urea (with 55.2 kg·ha-1 N) was applied at the end of April, and 225 kg·ha-1 of urea and diammonium phosphate (N: 40.5 kg·ha-1; P2O5: 108 kg·ha-1) were applied after the flowering in late May. Nitrogen, phosphorus, and potassium ternary compound fertilizer was applied at 375 kg·ha-1 (N: 56.3 kg·ha-1; P2O5: 56.3 kg·ha-1; K2O: 56.3 kg·ha-1) during the second half of June, and additional fertilizer of top dressing potassium sulfate was applied at 450 kg·ha-1 (K2O: 225 kg·ha-1) at the end of August. Vines without calcium fertilizer application served as the control (CK). The study was conducted using a completely randomized block design, with 3 replications for each treatment. Each experimental plot had an area of 30 m × 50 m, and at least 3 m buffer space was kept between plots. All plots were planted with four-year-old Cabernet Sauvignon in north south direction. The vines in the same line were tilted in the same direction when bound to the shelves, with the row spacing of 0.8 m×3 m.",
+      "textSha256": "241f5b7c2e1534e4d00b1c361a97ba4d2286439da0b38f2f7f5b230cea06f2a1",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:2c8ca08ed83cf142a46f508faaed28948114d6c9ca65a2de3605f5e3897d6fd8",
+      "text": "As shown in Table 2, calcium fertilizer application significantly shortened the length of the grape cluster. Compared with the CK, all the calcium fertilizer concentration treatments saw a decrease in grape cluster length ranging from 3.06 to 6.96 cm. The shortest and longest cluster length of 11.97cm and 15.87 cm were observed at T2 and T4 concentrations, respectively. The total yield of grapes and berry diameter was higher than that of CK in all the calcium fertilizer concentrations except at T3, although the application of calcium fertilizer shortened the cluster length. Table 2 shows that the yield at T1, T2, T4, and T5 significantly higher than that of CK, and the highest yield was achieved at T5 by 30.72% increment than CK. At T2 and T4 concentrations, the yield increased by about 22% than CK. The yield at T3 concentration was about 8% lower compared with that of CK.",
+      "textSha256": "2c8ca08ed83cf142a46f508faaed28948114d6c9ca65a2de3605f5e3897d6fd8",
+      "section": "Morphological indexes and yield of wine grape",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:310ae5e58db93a9c17a8b69ba94f01b4e512238d5126ed246ce060e52fb2fc78",
+      "text": "Terroir of wine refers to the combination of environmental factors including soil, climate, topography [1–6], as well as farming practices [7–8] and gives wine grapes their distinctive character. All these are complex and comprehensive processes and influence grapes properties significantly. With the rapid increase in wine consumption and the increasing emphasis on wine terroir, various measures, such as fertilization, irrigation, and cultivation techniques are widely explored to improve the quality of wine grapes [9–10]. Among these measures, fertilizer application is a straight forward and rapid measure to improve the yield and property of wine grapes [11]. The normal growth of wine grapes depends not only on macronutrients but also on medium and trace elements [12]. High-end wine grapes are usually grown on coarse soil with poor fertility and mineral nutrient deficiency [13]. Thus, investing a large amount of NPK fertilizer to artificially increase economic output leads to the deficiency of trace elements, such as Ca, Mg, Fe, Zn, and B. This severely inhibit the improvement of wine grapes to achieve high yield and quality. Only small amounts of medium and trace elements are need",
+      "textSha256": "310ae5e58db93a9c17a8b69ba94f01b4e512238d5126ed246ce060e52fb2fc78",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:33adea6c347e77d234a644198f7416e682c22cc1707a1bb040d2b9cbf59464ac",
+      "text": "The experiment was conducted in the vineyards of Lilan Winery with an area of 5.5 ha from April to October 2017. In this study, the water-soluble calcium fertilizer (Ca(NO3)2·4H2O) with calcium oxide (CaO) content of 23.17% was applied. Five concentration treatments applied were 15 (T1), 30 (T2), 45 (T3), 60 (T4), and 75 kg·ha-1 (T5). The calcium fertigated water was applied via drip irrigation at the swelling (July 5) and veraison (August 15) stages at the rate of 3000 m3·ha-1 in each treatment.",
+      "textSha256": "33adea6c347e77d234a644198f7416e682c22cc1707a1bb040d2b9cbf59464ac",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:3436499a303df3e0edb3b220c40b84f9b14ff4dc47cc56d6cc503dac062c9c75",
+      "text": "Table 4 shows that the application of water-soluble calcium fertilizer could significantly reduce the total phenols and soluble solid contents in wine grapes. The lowest total phenols content was detected at T4 concentration and was 63.95% lower than that of CK. At T1 and T5 concentrations were about 30% lower compared with CK. While in T2, the total phenols were not significantly different than CK. The °Brix of the grapes decreased about 14% at T1 and T5 concentrations, about 6% at T2 and T4, and about 10% at T3, compared with the CK.",
+      "textSha256": "3436499a303df3e0edb3b220c40b84f9b14ff4dc47cc56d6cc503dac062c9c75",
+      "section": "Properties of wine grapes",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:379f7966a992cfa63a56955728685e1a632397b46d6fa568752655f27d3d9f7a",
+      "text": "Before harvest on October 2017, 10 representative clusters of the same part of grapes in each experimental plot were randomly collected and washed with distilled water and stored in the refrigerator at 4°C for later analyses. The leaf, stem and root samples were collected consistently from the same tree. Plant samples were dried and ground, and the calcium content of leaf, stem, root and fruit were measured using atomic absorption spectrophotometer (AAS8000, Skyray instrument company) by wet ashing method (digested with HNO3:H2SO4 = 4:1) [24]. After squeezed of the frozen grape fruit, Brix was determined using a Brix refractometer (PR32 Atago Co. Ltd., Japan). The reducing sugar content was measured using titration with Fehling reagent, and titratable acidity was determined using standardized 0.1 N NaOH (end-point pH 8.2). The soluble sugar content was determined by the anthrone method [27]. The total phenols content was determined by Folin–ciocalteu method using a gallic acid meter [28]. The tannin content was determined by Fehling reagent method using a tannic acid meter [29]. The anthocyanins content was determined by pH differential method using a malvidin-3-glucosinometer [30]",
+      "textSha256": "379f7966a992cfa63a56955728685e1a632397b46d6fa568752655f27d3d9f7a",
+      "section": "Grape properties measurement",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:399b57b8cadc6ac575bf518a504fa933accd7777ed16e01f0a123f374cf53035",
+      "text": "Calcium, as a component of plant cell walls and intercellular layers, is essential in plants and affects tissue mechanical strength and tolerance of biotic and abiotic stresses. It is an essential mineral nutrient for growth and development of fruit trees [14–16]. However, calcium is a phloem-immobile nutrient in the plant because of easy precipitation. The calcium absorbed by the roots from the soil flows into fruits through the phloem, and could be intercepted by root, -stem, leaf, and fruit during the flow. Therefore, only a small proportion of calcium can flow into fruits, and calcium accumulation in the fruit only occurs during the early growth stage. The frequent appearance of calcium deficiency symptoms has aroused emphasis on extra calcium application during fruit tree growth in recent years [17–18]. Calcium mainly promotes the growth of plant roots and leaves, thereby balancing the physiological characteristics of plants by controlling external media, enhancing fruit flavor, and increasing disease resistance capability [19]. Several studies have shown that calcium fertilizer application increases the yield of cherries, pears, and mangoes and reduce titratable acid content,",
+      "textSha256": "399b57b8cadc6ac575bf518a504fa933accd7777ed16e01f0a123f374cf53035",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:49b810a7ff679ed33d0c759090a4d3eeaaa414445f71a3ebc6b9b44ec4b9271c",
+      "text": "ed for grape growth, but they significantly influence grape properties. Therefore, the influence of regional trace elements on wine grape properties should be investigated to improve wine quality, create the terroir of regional wine, and guide the regional characteristic industry.",
+      "textSha256": "49b810a7ff679ed33d0c759090a4d3eeaaa414445f71a3ebc6b9b44ec4b9271c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:56aa08772a89f458f9a0faad037abc80da765450fe1fcdff144addb832b4ff5f",
+      "text": "fruit because of the amount of calcium entering the fruits is related to the transpiration rate and the efficiency of the conduit. During the later growth stage, fruit transpiration rate decreased the amount of calcium that entered the fruit [33]. While, most of the researchers have reported calcium application increased the calcium content in the fruits of mango [17], tomato [37] and red globe grape [38], these findings were inconsistent with the results of our study, possibly due to the differences in calcium fertilization method. In our study, calcium fertilizer was applied to the soil via drip irrigation, while calcium in other studies was applied by spraying on plants, and that could have increased uptake by fruits.",
+      "textSha256": "56aa08772a89f458f9a0faad037abc80da765450fe1fcdff144addb832b4ff5f",
+      "section": "Calcium content in wine grape organs",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:59ea6735ab25c5dcd59b49c59779ee528d97f56ff037bb809538e52ca1498487",
+      "text": "Among grape morphological indexes, the correlation between berry diameter and hundred-berry weight was significant (p<0.05). Correlations among the remaining indicators was not significant (Table 3). This finding indicated that the application of water-soluble calcium fertilizer had a complicated effect on the morphological indexes during the growth of wine grapes, which did not show a definite pattern with increasing calcium fertilizer concentration.",
+      "textSha256": "59ea6735ab25c5dcd59b49c59779ee528d97f56ff037bb809538e52ca1498487",
+      "section": "Morphological indexes and yield of wine grape",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:5ea261e1ae0628ead75b04df9ea3502345dbaa55180132a429b16fc8419eb95a",
+      "text": "Appropriate sugar and acid contents and their ratios are important indicators for determining the maturity of grape fruit and essential factors that affect the properties of wine [44–45]. In this study, the application of calcium fertilizer significantly reduced the titratable acid content in T2, T3 and T4 concentration treatments (Table 4), which was beneficial to improve the quality of wine grapes, and this finding was consistent with the results of other researchers [23,41–42]. While the decreased reducing sugar and soluble sugar were also detected by calcium fertilizer application in this research (Table 4), which will decrease sweetness of the wine. Significant decrease of sugar-to-acid ratio was observed by calcium fertilizer application compared with CK further indicating that the effect of calcium nutrient supplement on the quality of grapes has an optimal range. Liu et al. [46] also reported a significant correlation between calcium and sugar-to-acid ratio.",
+      "textSha256": "5ea261e1ae0628ead75b04df9ea3502345dbaa55180132a429b16fc8419eb95a",
+      "section": "Influence of calcium application on the properties of wine grape",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:6a56022784783528535504c8f06b3121ae8cd8d0e8af41d888aa71ef3d1951fc",
+      "text": "ion was 30 kg·ha-1 (T2) to achieve high quality vine.",
+      "textSha256": "6a56022784783528535504c8f06b3121ae8cd8d0e8af41d888aa71ef3d1951fc",
+      "section": "Recommendation of the optimal calcium fertilizer application",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:7c4475f53fcec385b781af2ea7e13c78ea8fe284a92fb196106dfd63a0719585",
+      "text": "In our experiment, application of calcium fertilizer increased the hundred-berry weight, berry diameter, yield per vine, and total yield in certain calcium concentration (Table 2). These results were consistent with those of Gao et al. [39]. The increase of vine morphological characteristics by calcium fertilizer application were due to increased calcium content in the leaves and enhanced photosynthesis to increase the yield. The yield versus calcium treatment responses were similar to Feng and Ling [23]. Feng and Ling reported that the yield increased and reached the maximum when the application of calcium nitrate increased from 0 g to 120 g per red globe grape, however further increase decreased yield.",
+      "textSha256": "7c4475f53fcec385b781af2ea7e13c78ea8fe284a92fb196106dfd63a0719585",
+      "section": "Influence of calcium application on the morphological characteristics and yield of wine grapes",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:7e9229d115d4606197da1c6dc4e0d0d62b713c231d5332b9e71437cef558a43d",
+      "text": "Fig 1 indicated that calcium accumulation differed among grape organs as well as calcium fertilizer treatments. Calcium content in grape root gradually increased from T1 to T3 concentrations (Fig 1(A)). Compared with CK, the calcium content in grape root was lower in T1 and T4 concentrations and higher in other concentrations. Fig 1(B) shows that the application of calcium fertilizer significantly reduced the calcium content in the stem of the grape compared with that in CK, which was reduced by up to 41.90% in the T2 concentration and by at least 17.86% at T5. The calcium content of the grape leaves were always higher than that for CK (Fig 1(C)). At T1 and T2 concentrations, the mean calcium content of leaf was 16.21 g·kg-1 and 7.96 g·kg-1, which responded to 193% and 44% higher compared with the CK, respectively. Increase in leaf calcium content was much higher for T3, T4 and T5 concentrations. Similar to the stem, calcium content in fruit for CK was much higher than those for the fertilizer treatments. In general, application of calcium fertilizer decreased the calcium content by 36.04% to 58.05%, compared with the CK in the grape fruits in all the treatments.",
+      "textSha256": "7e9229d115d4606197da1c6dc4e0d0d62b713c231d5332b9e71437cef558a43d",
+      "section": "Calcium content in wine grapes organs",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:9e19427539662d849f50b8b0b7e371caf11d84bc7b2fa31332516674ce2218d2",
+      "text": "The use of water-soluble Ca(NO3)2·4H2O is an effective way to increase the yield and quality of wine grapes. Calcium fertilizer application improved the calcium absorption by root and leaf, as well as increased vine yield. The recommended optimal calcium fertilizer concentration was 30 kg·ha-1. This calcium fertilizer concentration achieved the lowest °Brix, titratable acidity, anthocyanins, as well as highest total phenols, reducing sugar, sugar-to-acid ratio, and the soluble sugar and tannins have an acceptable content. Therefore, appropriate calcium fertilizer application is recommended to reduce the limitation on wine grape quality due to micronutrient deficiency in the vineyard of the eastern foot of Helan Mountain.",
+      "textSha256": "9e19427539662d849f50b8b0b7e371caf11d84bc7b2fa31332516674ce2218d2",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:9eeea9bf667d6acfecbbfd0af54fa7d106d84b276e4564fa4a7b819062e64b6b",
+      "text": "The soils of this area are mainly ustic cambosols with aeolian sandy texture. While some soils contain gravels, which are suitable for the growth of wine grapes. The sand, silt, clay, and gravel contents are 85%–90%, 5%–8%, 6%–10%, and about 10%, respectively. The sandy loam soil texture has high-drainage permeability and soil temperature regulation ability, which is conducive to the growth of wine grapes. As shown in Table 1, soil in the vineyard has low nutrient contents with the average SOM content of about 10 g·kg−1.The contents of available N, P, and K are also low. Therefore, large amounts of NPK fertilizer are applied to achieve higher wine grape yield.",
+      "textSha256": "9eeea9bf667d6acfecbbfd0af54fa7d106d84b276e4564fa4a7b819062e64b6b",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:a0702f73a9984637fe2d097f3de6613a5c240ee59e95d71cf92e344668cb08b7",
+      "text": "The analysis of the calcium content in organs, morphological characteristics and yield, and properties of vine fruit by setting different calcium fertilizer concentrations indicated that calcium application was beneficial to the improvement of the quality of wine grapes. However, the results also indicated that higher calcium fertilizer application did not improve the vine quality. From the perspective of the morphological characteristics and yield of grapes, the hundred-berry weight, and the total yield increased initially at low concentrations. However, when the concentration was increased to T3, these indicators had the tendency to decrease. Therefore, on the basis of morphological characteristics and yield, T2 should be recommended as an optimal concentration application. From the perspective of the quality index of wine grapes, the lowest °Brix, titratable acidity, anthocyanins, as well as highest total phenols, reducing sugar, sugar-to-acid ratio, were observed at T2 concentration compared with other calcium fertilizer treatments. And at this concentration, the soluble sugar and tannins have an acceptable content. Thus, we recommended the optimal calcium fertilizer concentrat",
+      "textSha256": "a0702f73a9984637fe2d097f3de6613a5c240ee59e95d71cf92e344668cb08b7",
+      "section": "Recommendation of the optimal calcium fertilizer application",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:a245603b699aff358b2c264b942fac2688d7a21846d8a987400a33d629b659b2",
+      "text": "Some research have reported climate, terrain and soil at the eastern foot of Helan mountain to be one of the rare production areas for high-quality wines worldwide [13, 22]. While micronutrient deficiency symptom, especially calcium deficiency has been investigated by the researchers because of the excessive NPK fertilizer application with no attendant improvement in the quality of wine [22]. This study was conducted in a vineyard situated at the eastern foot of Helan Mountain, which has the most widely cultivated 4-year-old Cabernet Sauvignon as the reference of grape quality in the area. The water-soluble calcium fertilizer (Ca(NO3)2·4H2O), with five different concentration treatments were applied by drip irrigation. The objectives of this research were to: (1) investigate influences of calcium fertilizer on grape calcium accumulation in organs, growth and yield, and grape properties, and (2) recommend the optimal calcium fertilizer concentration application.",
+      "textSha256": "a245603b699aff358b2c264b942fac2688d7a21846d8a987400a33d629b659b2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:b73013f85f2589b67771bb5b741a2e97f78b3d6cb30ee4e4df11446969dc9ace",
+      "text": "Table 2 shows that the application of water-soluble calcium fertilizer via root irrigation affected the morphological indexes and yield of wine grapes, but the effects varied with different concentrations. At T1 calcium fertilizer concentration, the hundred-berry weight of the grape was 33% higher than that of CK. For calcium concentration of T2 and T3, no significant differences were found of the hundred-berry compared with CK. At T4, the hundred-berry weight increased to 204.93 g and was 63% higher than that of CK. The effect of calcium application on the berry diameter of grapes was consistent with the hundred-berry weight. The grape berry diameter significantly increased at T1 and T4 concentrations compared with that of CK, but no significant change was observed at other concentrations.",
+      "textSha256": "b73013f85f2589b67771bb5b741a2e97f78b3d6cb30ee4e4df11446969dc9ace",
+      "section": "Morphological indexes and yield of wine grape",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:ba8dd6ab84af63ca60054e218319341c26a0d47a78d4a3c01e5573e11ee153e0",
+      "text": "The influence of calcium fertilizer application on the wine and grape properties showed that the application of multiple elements (calcium, magnesium, iron, manganese, copper, zine and boron) fertilizer can increase not only the yield of wine grapes but also the content of tannins, total phenols, and anthocyanins, thereby improving the terroir of wine [22]. Calcium fertilizer application in soil can decrease the rate of dehiscent fruit in Red Globe grapes [23]. The moderate spraying application of calcium fertilizer remarkably contributes to the improvement of the quality of Centennial seedless table grapes by considerably increasing vitamin C and titratable acid contents and fruit firmness, while reducing soluble solid content [24]. Calcium application can also prolong grape storage time after harvest [25–26]. These studies have laid the foundation for the further research of calcium-based micro-fertilizers to enhance fruit tree yield and quality. However, current studies mainly focus on calcium fertilizer application by spreading and spraying. With the development of water and fertilizer integration technology, the influence of water and fertilizer drip irrigation on grape yield ",
+      "textSha256": "ba8dd6ab84af63ca60054e218319341c26a0d47a78d4a3c01e5573e11ee153e0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "storage": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:cc5ce329f32485e017c1587e22fc7d18d5dcbec6ec00b5149793a82d765357b5",
+      "text": "Statistical analysis was performed using Microsoft Excel 2013, and Duncan’s multiple range was used to carry out the significance test on the calcium content of plant organs, as well as morphological and chemical properties of grapes among the treatments. The correlation analysis among morphological properties was performed using the SPSS software.",
+      "textSha256": "cc5ce329f32485e017c1587e22fc7d18d5dcbec6ec00b5149793a82d765357b5",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:dbec4bdf6bcee5018e3eef88350187b403406625b01eac046537121b8e90b39a",
+      "text": "Table 4 shows that the effects of different concentrations of calcium fertilizer on titratable acid significantly varied. The titratable acidity was increased significantly at T5 concentration by 1 g·L-1 compared with that of CK, conversely it was decreased significantly at T2, T3 and T4 concentrations, especially at T2 concentration, it was decreased by 0.9 g·L-1 compared with that of CK. Compared with CK, all the calcium fertilizer treatments decreased the reducing and soluble sugar significantly. The lowest reducing sugar was fond in T3 concentration by reduction of 18% compared with CK. At T2 concentration, the reducing sugar slightly decreased by 5%, and it decreased about 13% at T1, T4 and T5 concentrations compared with CK. The soluble sugar content significantly decreased as the calcium fertilizer concentration increased. No significant difference of soluble sugar content was observed at T1 concentration, while it was decreased by 50% at T5 concentration compared with CK. Table 4 showed that all the calcium fertilizer concentration treatments significant decreased the sugar-to-acid ratio, except at T2 concentration by significant increased by 4.99 compared with CK.",
+      "textSha256": "dbec4bdf6bcee5018e3eef88350187b403406625b01eac046537121b8e90b39a",
+      "section": "Properties of wine grapes",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:f8b26ca156574f5825077b8fc4f511df01a1a8af8d8c985d8d48cbe90ecd8867",
+      "text": "The eastern foot of Helan Mountain in Ningxia is located between the 37°43′N and 39°23′N and 105°45′E and 106°47′E. The area is in the mild temperate semi-arid climate zone. This area is the alluvial fan in front of Helan Mountain located in the transition zone of Helan Mountain and Yinchuan Basin. Helan mountain is approximately 200 km long from north to south with a total area of approximately 200 000 ha. It is tilted from the southwest to the northeast, and the ground is relatively flat, with an altitude of 1100–1120m. The average annual temperature ranges from 8.6°C to 10°C, the effective accumulated temperature from 3135°C to 3272°C, diurnal temperature from 10°Cto 15°C, and annual precipitation from 180 to 200mm. The annual sunshine duration is 3032h with the sunshine rate of 67%.",
+      "textSha256": "f8b26ca156574f5825077b8fc4f511df01a1a8af8d8c985d8d48cbe90ecd8867",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222104:ff4554d8a5131d2ac852e4a0bb0f86f92501767f6d3195e5aa9b413a004d0031",
+      "text": "The influence of calcium nutrition on grape quality has been extensively investigated in recent years, because it is one of the most important factors that determine fruit quality [40]. Numerous studies have shown that the quality of grapes can be improved through spraying and soil application of calcium fertilizer [8, 37–38, 40–41]. Soluble solids (°Brix) are a reflection of total sugar in wine grapes. The results showed that the application of calcium fertilizer significantly reduced soluble solid content by 6%–14% compared with that of CK (Table 4). These findings were consistent with those of Liu et al. [25] on Red Globe grapes, Su and Yang [24] on ‘Centennial seedless’ grapes, and Li et al. [17] on mangoes. In contrast, some researchers reported that calcium application increased the content of soluble solids in grapes [23, 41–42], and this observation was inconsistent with the results of this study. This is possible because application of calcium fertilizer significantly decreased the calcium content in fruits (Fig 1), which thereby caused a decrease in the Ca/N ratio as well as a reduction of the utilized Ca2+, and weakened sugar metabolism of fruits [43].",
+      "textSha256": "ff4554d8a5131d2ac852e4a0bb0f86f92501767f6d3195e5aa9b413a004d0031",
+      "section": "Influence of calcium application on the properties of wine grape",
+      "source": {
+        "pmcid": "PMC6728034",
+        "doi": "10.1371/journal.pone.0222104",
+        "url": "https://doi.org/10.1371/journal.pone.0222104",
+        "title": "Influence of the application of irrigated water-soluble calcium fertilizer on wine grape properties",
+        "authors": [
+          "Rui Wang",
+          "Yanbing Qi",
+          "Juan Wu",
+          "Manoj K. Shukla",
+          "Quan Sun"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0412ae0d6d4a52f54333b09d2ef8497881a03ae5955c055764da8a21e944aa18",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6728034&retmode=xml",
+        "retrievalSha256": "7ac3f8125e8965e025340a0a11441dad5b1d11aab92e9653c91f26154c43e3e5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

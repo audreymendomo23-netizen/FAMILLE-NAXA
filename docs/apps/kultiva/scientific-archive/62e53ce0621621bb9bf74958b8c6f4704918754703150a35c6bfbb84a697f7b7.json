@@ -1,0 +1,1116 @@
+{
+  "source": {
+    "pmcid": "PMC7971479",
+    "doi": "10.1371/journal.pone.0248772",
+    "url": "https://doi.org/10.1371/journal.pone.0248772",
+    "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+    "authors": [
+      "Mieczysława Irena Boguś",
+      "Anna Katarzyna Wrońska",
+      "Agata Kaczmarek",
+      "Martyna Boguś-Sobocińska"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+    "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0248772:0116628ea6a49178572c95708ea6da8382e6d33cfc9868d84e94051434d1f1a8",
+      "text": "Fig 3 shows examples of characteristic mycotoxin-induced morphological changes observed in Sf-9 and Caco-2 cells. The Sf-9 cultures were found to display disintegrating cells and varying degrees of cell fragmentation following treatment with all 65 tested mycotoxins. In addition, malformed cells were frequently seen, including swollen oval cells (patulin treatment), elongated cells with some kind of bubbles on the surface (stachybotrylactam treatment), swollen shapeless cells (alternariol-9-methyl ether treatment), cells with irregular shapes (stachybotrylactam and verruculogen treatments), cells with enlarged, shapeless nuclei (alternariol treatment), spread cells with irregular shaped protrusions (3-acetyldeoxynivalenol treatment), and spindle cells (fumonisin B2 and neosolaniol treatments). It should be noted that some examples of mitotic divisions of Sf-9 cells were observed in cultures containing disintegrated and distorted cells. Dividing cells were observed after administration of aflatoxin B2 and alternariol. Intensive cell vacuolization was seen after verruculogen administration.",
+      "textSha256": "0116628ea6a49178572c95708ea6da8382e6d33cfc9868d84e94051434d1f1a8",
+      "section": "Mycotoxin-induced morphological changes in insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:0b1d6e3bdf6cdded5f15f0337f9eb777ef54c3f67d2221a7d5c992c68a5a3e98",
+      "text": "Entomopathogenic fungi are natural enemies of insects, and their role in the regulation of insect populations is relatively well described [7]. In response to the need to reduce the amount of chemical insecticides, interest has been growing in the use of entomopathogenic fungi as bio-insecticides [8]. This interest stems from the fact that these organisms are naturally present in the environment, typically have a narrow host range, and as the mycotoxins produced in insect hosts have limited ways to enter the environment, there is little chance that they may contaminate foodstuffs [7–9]. Few mycotoxins produced by entomopathogenic fungi are currently commercially available: beauvericin produced by Beauveria bassiana, cytochalasin C produced by Metarhizium anisopliae, and cyclosporin H produced by Tolypocladium inflatum. A single mold species may produce many different mycotoxins, and several species may produce the same mycotoxin [3–5]; in addition, there are reports on the insecticidal properties of several mycotoxins [10–12] for which there is currently no information about their relationship with entomopathogenic fungi. Therefore, the present study examines whether commercially-a",
+      "textSha256": "0b1d6e3bdf6cdded5f15f0337f9eb777ef54c3f67d2221a7d5c992c68a5a3e98",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:0c12425e990129be36d81734ec097a7cd16c1612690499f4cb28e431cd1e1f23",
+      "text": "The Sf-9 cell line from Spodoptera frugiperda pupal ovarian tissue (Thermo Fisher Scientific) was cultured in Gibco Grace’s Insect Medium (Thermo Fisher Scientific) supplemented with 10% Fetal Bovine Serum (FBS; Thermo Fisher Scientific), 10 mg/ml gentamycin (Sigma Aldrich) and 250 μg/ml amphotericin B (Sigma Aldrich). To examine the effect of the mycotoxins, the cells were transferred to 24-well plates (Nest). The cell density was 1 x 106 cells/well in 400 μl. After 24-hour incubation at 27°C, the mycotoxins dissolved in ethanol were added to the cells. The final concentration of toxin in the well was 1 ng/ml. The dose was selected on the basis of pilot studies in which various concentrations (0.1–50 ng/ml) were tested on SF-9 cells (not shown). The cells were incubated for 24 hours in optimal conditions. After that time, the effect of the toxins on the cells was examined. Two negative controls were used: C1- untreated cells and C2—cells that received only ethanol (1% per well). Each control was performed in 20 independent replications. The effect of each mycotoxin on Sf-9 cell line was tested in 3 independent replications performed separately for proliferation assays and for micr",
+      "textSha256": "0c12425e990129be36d81734ec097a7cd16c1612690499f4cb28e431cd1e1f23",
+      "section": "Culture of Sf-9 cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:1c6143d3d07b6e0997debe08c2b11b183e5a98e379decbc68fda272dd7b5719d",
+      "text": "Our research has shown that the THP-1 cells are extremely resistant to most tested mycototoxins. Furthermore, some mycotoxins, including 3-acetyldeoxynivalenol, beauvericin, brefeldin A, skyrin and T2 tetraol, stimulate the proliferation of THP-1 cells. The THP-1 cell line has been reported to be resistant to several drugs, and monocytic THP-1 human cell lines display different susceptibility to engineered nanoparticles compared to intestinal epithelial Caco-2 [36, 37]. Caco-2 has also been found to be more sensitive to cyclopiazonic acids than THP-1 cells [38], which is consistent with our observations (Table 1). However, more research is required to fully identify the reasons for the considerable difference observed between insect cells and the two types of mammalian cells to the same mycotoxins; despite progress in this area, the mechanisms underlying the disruptive influence of mycotoxins on the cellular machinery remain unraveled [39, 40].",
+      "textSha256": "1c6143d3d07b6e0997debe08c2b11b183e5a98e379decbc68fda272dd7b5719d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:2a92b2cbb0df13cb6da90c58b32ca28bcdb73dab41450ecdf1a858a6750d774d",
+      "text": "Mycotoxins constitute a group of varied compounds produced naturally by fungi as secondary metabolites which pose a risk to human and animal health and can cause a variety of ill effects from allergic responses to immunosuppression and cancer. They are typically not essential to the growth and reproduction of the producing organism [1]. Many mycotoxins suppress the immune functions of mammals by decreasing the proliferation of activated lymphocytes, impairing the phagocytic function of macrophages, modulating apoptosis, and suppressing cytokine production. Their impairment of immune-related organs alters the susceptibility of the host to the pathogens [1, 2]. In turn, many secondary metabolites produced by fungi play a role as pathogenicity or virulence factors in plants [3]. Fortunately, of over the 300 mycotoxins which have been identified, only a few regularly contaminate food and animal feed, and pose any serious risk to human and animal health. Hence, a number of studies are available on the occurrence and detection of the toxic effects of aflatoxins, ochratoxins, fumonisins, patulin and zearalenone, as well as trichothecenes such as deoxynivalenol and T2 toxin, and their mode",
+      "textSha256": "2a92b2cbb0df13cb6da90c58b32ca28bcdb73dab41450ecdf1a858a6750d774d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:31707b594e695f306ff7249b0b15289d2a6408852a11e1260296f5df2cba4bad",
+      "text": "As the THP-1 cells displayed high resistance to mycotoxins administered at a concentration of 1 ng/ml during preliminary studies, four randomly-selected mycotoxins (alternariol, deoxynivalenol, aflatoxin G2 and HC toxin) were added at various concentrations to determine appropriate test concentrations. The mycotoxins, dissolved in ethanol, were added to the cells to give the following final concentrations per well: 1 ng/ml, 100 ng/ml, 200 ng/ml, 400 ng/ml, 500 ng/ml and 1 μg/ml. The results of this trial (Fig 1) indicated that 1 μg/ml would be an appropriate concentration for testing cell proliferation and viability. After addition of 1μg/ml mycotoxins, the THP-1 cells were incubated for 24 hours under optimal conditions (37°C in a humidified atmosphere of 5% CO2). Following this, the effect of the toxins on the cells was examined. Two negative controls were used: C1- untreated cells, and C2—cells that received only ethanol (1% per well). Each control was performed in 20 independent replications. The effect of each mycotoxin on THP-1 cell line was tested in 3 independent replications performed separately for proliferation and viability assays as well as for microscopy.",
+      "textSha256": "31707b594e695f306ff7249b0b15289d2a6408852a11e1260296f5df2cba4bad",
+      "section": "Culture of THP-1 cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:353b8110b9afef2600696334a9e0b1785b34c9c4d7a8bd2489839988594e7c32",
+      "text": " of action against humans and animals [4–6]. Data on other identified mycotoxins appear sporadically.",
+      "textSha256": "353b8110b9afef2600696334a9e0b1785b34c9c4d7a8bd2489839988594e7c32",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:3b343cc36c459bead18172f007ca69124c4436b23df8d0ec8ec5489db1c6020d",
+      "text": "h the estrogen hormones, the major target of zearalenone is the mammalian reproductive system [40, 43]. Fumonisins, neurodegenerative mycotoxins, interfere with the biosynthesis of sphingolipids by inhibiting ceramide synthase, which impairs the metabolism of arachidonic acid and leads to degeneration of the sphingolipid-rich tissues [40]. Beauvericin, a cyclic hexadepsipeptide showing antimicrobial, antiviral, anti-tumor, cytotoxic, ionophoric, apoptotic and immunosuppressive activities, also demonstrates strong insecticidal activity against a broad spectrum of insects. Beauvericin increases the permeability of biological membranes by forming a complex with essential cations (Ca2+, Na+, K+) and/or cation-selective channels in lipid membranes, which affects cell homeostasis and the uncoupling of oxidative phosphorylation [40, 44]. The molecular mechanism of action of moniliformin is still obscure; however, its structural similarity to pyruvate suggests that moniliformin affects energy metabolism via the inhibition of mitochondrial pyruvate and α-ketoglutarate oxidation during the Krebs cycle [40]. The major effect of T2 toxin is inhibition of protein synthesis leading to disruption",
+      "textSha256": "3b343cc36c459bead18172f007ca69124c4436b23df8d0ec8ec5489db1c6020d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:3ee0d9434c80cecb553e387d989569b4175e808a4c1b6244d6588a9d694ad77f",
+      "text": "Of the tested cells, only the THP-1 line is non-adherent. Therefore, it was possible to check the viability of these cells with propidium iodide (PI; Invitrogen). The final concentration of the reagent in the wells of culture plates was 10 μg/ml. After a 10-minute incubation period at room temperature, an Arthur cell counter (NanoEnTek) was used to calculate the number of cells. The results are presented as a percentage of dead cells. Similar attempts to detach adherent Sf-9 and Caco-2 cells, both mechanically and enzymatically, resulted in very high mortality, which prevented the measurement of cell viability in these cultures.",
+      "textSha256": "3ee0d9434c80cecb553e387d989569b4175e808a4c1b6244d6588a9d694ad77f",
+      "section": "Study of the mycotoxin effects on insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:3f5c9b029e0560833a3c0730a14e792eda02adb94c4b4fba429187d811fd21aa",
+      "text": "In the case of Caco-2 cells, no effect on cell proliferation was found after application of aflatoxin M2, alternariol (which exerted potent effect on Sf-9 cells), γ-ammanitin, cyclosporine B, cytochalasin A or diacetoxyscripenol. It is noteworthy that verruculogen, which inhibited the proliferation of Sf-9 cells to 16 ± 3%, had the opposite effect on Caco-2 (140 ± 12% of cell proliferation). The lowest values of Caco-2 cell proliferation were measured after the application of T2 tetraol (35 ± 3%), stachybotrylactam (37 ± 6%), cytochalasin B (39 ± 4%) or wortmannin (39 ± 2%). Application of these four mycotoxins to Sf-9 cells exerted either a similar effect, i.e. strong inhibition of cell proliferation (T2 tetraol, stachybotrylactam), or slightly decreased proliferation (cytochalasin B, wortmannin). The following mycotoxins strongly decreased the proliferation of Sf-9 cells (drop to 13–30%) but displayed a moderate or no effect on the proliferation of Caco-2 cells: 3-acetyldeoxynivalenol, alternariol, alternariol-9-methyl ether, brefeldin A, cyclosporines B and C, ochratoxin A, paxilline, sterigmatocystin, and verruculogen (which stimulated proliferation of Caco-2 cells; Table 1).",
+      "textSha256": "3f5c9b029e0560833a3c0730a14e792eda02adb94c4b4fba429187d811fd21aa",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:41e4b8343c4138f1a8d54e51c51bb38c5cc34e98729fb1ee280836f871e2d98f",
+      "text": "The damage caused to crops and stored food by harmful insects, as well as their transmission of pathogens causing serious diseases for humans, animals and plants require more effective control of pest populations. The insecticides currently used for this purpose are typically synthetic ones based on non-selective chemical compounds which accumulate in the environment and pose a serious threat to bio-diversity; growing pressure to minimize these deleterious effects has led to increased interest in the potential to harness the natural enemies of insects. Among various potential biocontrol agents, entomopathogenic fungi seem to be the most promising [18, 19].",
+      "textSha256": "41e4b8343c4138f1a8d54e51c51bb38c5cc34e98729fb1ee280836f871e2d98f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:449ef9e937bf3e116a5bfdb6ec284581d6801fd0c5dd29106f69783ecedfbd51",
+      "text": "Elevated THP-1 cell mortality was induced by 33 mycotoxins (Table 1), with the highest mortality associated with diacetoxyscirpenol (69 ± 2%), cyclosporine C (45 ± 2%), and cytochalasin C (39 ± 1%).",
+      "textSha256": "449ef9e937bf3e116a5bfdb6ec284581d6801fd0c5dd29106f69783ecedfbd51",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:5417baf7f8ad59101fb3b01aef7064f0c45e447b57ee0287b485c53aa34c1410",
+      "text": "Alternariol, ochratoxin A, patulin, and sterigmatocystin cannot be considered as future myco-insecticides, as despite being mycotoxins displaying high cytotoxicity against Sf-9 cells with minor impact on Caco-2 and THP-1 cells, they are nevertheless known to display high toxicity and carcinogenicity in animals and humans [54–57]; the same applies to fumonisin, proposed by Zand and co-workers as bio-insecticide [33]. In addition, brefeldin and T2 tetraol show little potential for the control of insect pests as they have been found to stimulate the proliferation of human monocytic leukemia THP-1 cells (Table 1). The next step, therefore, in the identification of possible insecticidal candidates would be to perform a series of in vivo tests investigating the action of cyclosporins B and D, cytochalasin E, gliotoxin, HC toxin, paxilline, penitrem A, stachybotrylactam, and verruculogen against a range of insect pests.",
+      "textSha256": "5417baf7f8ad59101fb3b01aef7064f0c45e447b57ee0287b485c53aa34c1410",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:55c1cb4d754f125d04e589103caa0c0327502c34ca35d067aec01532a263ca08",
+      "text": "Cell Counting Kit-8 (CCK-8, Abbkine) was used to measure cell proliferation. This reagent based on WST-8 (water-soluble tetrazolium salt) is reduced by the dehydrogenases in cells to give an orange colored product (formazan). The amount of the formazan in cells was directly proportional to the number of living cells. Briefly, 40 μl of CCK-8 reagent was added to each well containing cell cultures (test or control), the plates were then incubated for four hours under the described above optimal conditions for each cell type. Absorbance readings were taken at 450 nm using a Synergy HT Multi-Mode Microplate Reader (BioTek). The results are presented as a percentage of control (C2) findings, assumed to be 100%.",
+      "textSha256": "55c1cb4d754f125d04e589103caa0c0327502c34ca35d067aec01532a263ca08",
+      "section": "Study of the mycotoxin effects on insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:5cf7493c5433274e5e9e342888ffc4545adda54c5a7f2fa67b2477217998cb07",
+      "text": "erol content and correspondingly low cholesterol to phospholipid ratio [34]. In vitro cultured insect cells have also demonstrated higher sensitivity to cholera toxin than tested mammalian cells [35].",
+      "textSha256": "5cf7493c5433274e5e9e342888ffc4545adda54c5a7f2fa67b2477217998cb07",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:635f1a1ce5dc06b2c3730306d6b81ac42255bc971d6ba67068e7630b705bb7f7",
+      "text": "The insect cell line Sf-9 is widely used to express recombinant proteins as the cultures are inexpensive and easy to scale up. However, care should be taken while growing Sf-9 cells, as they are extremely sensitive to fluctuations in temperature, cell density and agitation [32]. The application of fumonisin B2 to the Sf-9 cell cultures in the present study inhibited cell proliferation and resulted in the appearance of spindle cells (Table 1, Fig 2). Similar effects were reported by Zhang and co-workers, who report Sf-9 cell growth to be arrested at the G2/M phase, loss of adhesion, swelling and vacuole formation, depolarization of the cell membrane potential and hyperpolarization of the mitochondrial membrane potential following fumonisin B1 treatment [33]. The difference in susceptibility of the insect Sf-9 cells against the tested mycotoxins compared with that of the mammalian Caco-2 and THP-1 cells can be attributed to differences in cell lipid composition. Compared to mammalian cells, Sf-9 cells have reduced levels of sphingomyelin and elevated levels of phosphatidylethanolamine, and even when grown in mammalian serum, the plasma membranes of Sf-9 cells display very low cholest",
+      "textSha256": "635f1a1ce5dc06b2c3730306d6b81ac42255bc971d6ba67068e7630b705bb7f7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:6501cc21fdb2e8ec80f5636bd6a224392817d770fe17ae79b3f448ef136cfd9a",
+      "text": "In the case of THP-1 cells, the tested mycotoxins had to be applied at 1000-times higher doses (1 μg/ml versus 1 ng/ml applied to Sf-9 and Caco-2 cell cultures) before significant effect on cell viability was observed. A significant decrease in THP-1 cell viability was observed only after the administration of the 0.5 and 1 μg/ml doses for four mycotoxins randomly selected from the 65 tested compounds: alternariol, deoxynivalenol, aflatoxin G2 and HC toxin (Fig 1, S1 Table).",
+      "textSha256": "6501cc21fdb2e8ec80f5636bd6a224392817d770fe17ae79b3f448ef136cfd9a",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:67c79305272ac008dab39424f8af057d700ba8ad898817b37e6b974aff9a92bf",
+      "text": "THP-1 cells were found to be much more resistant to mycotoxins than Sf-9 and Caco-2 cells, as a 1000-fold greater dose was typically required to elicit a response. Typical mycotoxin-induced changes in THP-1 cell morphology are presented in Fig 4. Such swollen and deformed cells were seen after treatment with aflatoxicol, aflatoxin B2, cyclosporin C, cyclosporin H, cytochalasin C, diacetoxyscripenol, patulin and paxilline. Disintegrated and distorted cells were observed in cultures treated with aflatoxin G2, cytochalasin C, diacetoxyscripenol, fumigaclavine A, moniliformin, patulin, paxilline and sterigmatocystin. Vacuolized THP-1 cells appeared after the application of aflatoxicol, fumigaclavine A, moniliformin, patulin, paxilline and sterigmatocystin. Treatment with aflatoxin G2 resulted in the mass disintegration of cells, while the administration of ochratoxin A caused the cells to clump together. Moniliformin treatment induced vacuolization and cell disintegration, but cell divisions appeared to continue.",
+      "textSha256": "67c79305272ac008dab39424f8af057d700ba8ad898817b37e6b974aff9a92bf",
+      "section": "Mycotoxin-induced morphological changes in insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:6ccd678c5ea49c663b34336a9554bf1acb6961213c827cc50eeede8e4aa77f94",
+      "text": "To examine the effects of the mycotoxins, the cells were seeded in 24-well plates (Nest) at a density of 1.2 × 105 cells/well and allowed to grow in 400 μl medium until confluence. Mycotoxins dissolved in ethanol were added to the cells at a final concentration of 1 ng/ml. The dose was selected on the basis of pilot studies in which various concentrations (0.1–50 ng/ml) were tested on Caco-2 cells (not shown). The cells were incubated for 24 hours under optimal conditions (37°C in a humidified atmosphere with 5% CO2). After that time, the effect of toxins on cells was examined. Two negative controls were used: C1- untreated cells, and C2—cells that received only ethanol (1% per well). Each control was performed in 20 independent replications. The effect of each mycotoxin on Caco-2 cell line was tested in 3 independent replications performed separately for proliferation assays and for microscopy.",
+      "textSha256": "6ccd678c5ea49c663b34336a9554bf1acb6961213c827cc50eeede8e4aa77f94",
+      "section": "Culture of Caco-2 cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:6f137620bea628dd3b02a5f1691b1cb28e1a3772c9bb085c71dfab5175a0fb60",
+      "text": "After 24h incubation of Sf-9, Caco-2, and THP-1 cells with tested mycotoxins, the ability of cells to proliferate were investigated and morphological changes were analyzed. In the THP-1 cultures, cell viability was additionally tested.",
+      "textSha256": "6f137620bea628dd3b02a5f1691b1cb28e1a3772c9bb085c71dfab5175a0fb60",
+      "section": "Study of the mycotoxin effects on insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:8abc1d6e08dcfd2c6c14251df3d1c9e4b26c61b77dbba5ae7ffc1f8763722c5d",
+      "text": " of DNA and RNA synthesis. The mechanisms of action of the T2 toxin and its metabolites against animals and humans are still not clearly understood [40].",
+      "textSha256": "8abc1d6e08dcfd2c6c14251df3d1c9e4b26c61b77dbba5ae7ffc1f8763722c5d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:8b3b5b54fb6b72b3ecade74dd9992161648e3799e9950694b6a7194908146aad",
+      "text": "Numerous mycotoxins, with various chemical structures, show strong insecticidal activity against insect pests. Four decades ago, the insecticidal activities of aflatoxin B1, rubratoxin B, patulin and diacetoxyscirpenol have been examined in contact tests against Drosophila melanogaster [23], as has beauvericin against Calliphora erythrocephala, Aedes aegypti, Lygus spp., Spodoptera frugiperda and Schizaphis graminum [24]. Fungal ribotoxins, i.e. extracellular highly specific ribonucleases, were found to efficiently kill Galleria mellonella larvae and to display toxicity against two different insect cell lines: Sf-9 from Spodoptera frugiperda and Tni High Five from Trichoplusia ni [25]. In addition, tolypin, produced by two Tolypocladium species, was toxic to insects upon injection [26], leucinostins and efrapeptins, linear peptide toxins showing ATPase inhibitory activity, were active in foliar spray assays against Leptinotarsa decemlineata [27], and destruxins were found to display a strong lethal action against insects acting through a range of harmful processes on the cellular level [19]. Another study found a range of 22 mycotoxins to have a strong influence on the growth and m",
+      "textSha256": "8b3b5b54fb6b72b3ecade74dd9992161648e3799e9950694b6a7194908146aad",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:8ce75a42eb9ce6553d95bde48f10a0f6d672c3420e5f33f65f3ac597e3319bba",
+      "text": "o check whether the commercially-available mycotoxins could affect the morphology and in vitro proliferation of insect cells. The study evaluates the sensitivity of the Sf-9 cell line from fall armyworm, Spodoptera frugiperda, an important crop pest, toward 65 mycotoxins and compares the findings with those obtained from two human cell lines, Caco-2 and THP-1, which are commonly used as in vitro mammalian models.",
+      "textSha256": "8ce75a42eb9ce6553d95bde48f10a0f6d672c3420e5f33f65f3ac597e3319bba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:9b3ae137fb9ce79453ec34ccdc0c9383b14cee95572c5da300195d344397139e",
+      "text": "The fungal pathogenesis of insects typically follows a series of events comprising conidial adhesion to the insect host cuticle, followed by penetration of the cuticle via fungal enzymes, the impairment of host immune responses, dissemination within the host and transmission from the host [19, 20]. Toxic metabolites released by the fungus into the hemocoel of the insect play an important role in this multi-step process; although the exact function of these fungal toxins is not always clear, it has been proposed that mycotoxins could be released directly to poison and kill the infected host or to suppress its immune system, thus facilitating the development of the mycosis [21]. Mycotoxins can also enter the interior of the insect body through the digestive tract, as fungi are desirable sources of food rich in proteins and sterols [22].",
+      "textSha256": "9b3ae137fb9ce79453ec34ccdc0c9383b14cee95572c5da300195d344397139e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:9d157b14116869e75d350126763b850e5f49b681773ba05db121045654b34358",
+      "text": "A Caco-2 continuous line of heterogeneous human epithelial colorectal adenocarcinoma cells were purchased in Sigma Aldrich. The cells were cultured in Dulbecco modified Eagle medium (DMEM; Merck) supplemented with 10% Fetal Bovine Serum (FBS; Merck), 10 mg/ml gentamycin (Sigma Aldrich) and 250 μg/ml amphotericin B (Sigma Aldrich). The cells were grown in 25 cm2 culture flasks (Nest) and incubated at 37°C in a humidified atmosphere with 5% CO2. The cell line was subcultured at 70–80% confluence. Briefly, the cells were detached with 0.25% trypsin / 0.02% sodium EDTA solution (Merck) and split 1: 3–1: 6 (i.e., seeded at a density of 2–4 × 105 cells/cm2).",
+      "textSha256": "9d157b14116869e75d350126763b850e5f49b681773ba05db121045654b34358",
+      "section": "Culture of Caco-2 cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:9f8e621212ec8166d665da07bdc60ae4ffa198e322c32250d2dd26fe8ec594c4",
+      "text": "ential of mycotoxins are needed. As it is costly and time-consuming to use insects to test the insecticidal potential of mycotoxins, screening studies can be conducted more efficiently in vitro using insect cell lines [31].",
+      "textSha256": "9f8e621212ec8166d665da07bdc60ae4ffa198e322c32250d2dd26fe8ec594c4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:a1198ab9afbabfbcc7be9b35f783c8ccc7517d0d39fbd058f97e922284db382c",
+      "text": "Statistical analysis was performed using STATISTICA 6.1 software (StatSoft Polska). Any statistical relationships were evaluated using the one-way ANOVA, t test and Dunnett test for post hoc analysis. The Kolmogorov-Smirnov (K-S) test, skewness and kurtosis were used to check normality of controls. All data are shown as means ± SD, and values of p ≤ 0.05 were considered as significant.",
+      "textSha256": "a1198ab9afbabfbcc7be9b35f783c8ccc7517d0d39fbd058f97e922284db382c",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:a88f2a715cfbb8a88f08c5f707d9cd37b8f86090d5edb4b4d20219dc104b7756",
+      "text": "Our comparison of the impact of individual mycotoxins on the three examined cell lines has allowed the selection of several promising candidates for further evaluation as potential insecticides. The mycotoxins cyclosporin B and D, cytochalasin E, gliotoxin, HC toxin, paxilline, penitrem A, stachybotrylactam and verruculogen significantly decreased Sf-9 cell proliferation while displaying rather mild effects on mammalian cells. The best candidate for mycotoxin-based insecticide appears to be cyclosporin B, which is known to be toxic to mosquito larvae [45]. In contrast, nothing is known of the insecticidal activity of cyclosporin D: a weak immunosuppressor, as well as a potent inhibitor of tumor-promoting phorbol ester in vivo and Ca2+/calmodulin dependent elongation factor 2 phosphorylation in vitro [46]. A similar lack of insecticidal data exists regarding cytochalasin E, an actin microfilament depolymerizing agent which inhibits angiogenesis and tumor growth [47], as well as for gliotoxin, which has a range of cytotoxic activities: blockage of membrane thiol groups, inhibition of the chymotrypsin-like activity of the 20S proteasome, induction of apoptosis in macrophages and thymo",
+      "textSha256": "a88f2a715cfbb8a88f08c5f707d9cd37b8f86090d5edb4b4d20219dc104b7756",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:b0f62b302cb371fd525d217416b5c7bee665d2782ead19ee6030a2d847b4f5dc",
+      "text": "Control Caco-2 cells showed a typical confluent monolayer appearance i.e. an adherent cell culture in which all cells were in contact with other cells. Mitotic Caco-2 cells were observed in untreated cells (C1) only. In Caco-2 cells, mycotoxin treatments resulted in changes in the shape of the cells, loss of cellular junctions and the loss of cell adherence to the growth surface. Detached and disintegrated cells were seen after administration of aflatoxin B1, antibiotic PF 1052, HT-2 toxin and wortmannin. Treatment of Caco-2 cells with roquefortine C resulted in complete disintegration of the monolayer and very rapid cell fragmentation. The addition of zearalenone induced monolayer disintegration and the appearance of highly-vacuolized cells which displayed a range of shapes, including characteristic starfish-like cells. The most frequently-observed change was the formation of monolayer surface protrusions: convex structures similar to blisters. Such structures, of various shapes and sizes, were observed after the administration of aflatoxicol, 3- acetyldeoxynivalenol, aflatoxin G2, α-amanitin, antibiotic PF 1052, cyclosporin H, cytochalasin B, stachybotrylactam, T2 tetraol, and wo",
+      "textSha256": "b0f62b302cb371fd525d217416b5c7bee665d2782ead19ee6030a2d847b4f5dc",
+      "section": "Mycotoxin-induced morphological changes in insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:bb66b96f8881c73edb1de4b104a984662396e327e321f003fcd82118416396b6",
+      "text": "The enormous resistance of THP-1 cells to mycotoxins is evidenced by the fact that the increase in mortality after administration of T2-toxin was observed only at concentrations of 400 ng/ml and more, and the complete lack of cell mortality elevation after administration of aflatoxin M1, even at the concentration of 1 μg/ml (Fig 2, S2 Table).",
+      "textSha256": "bb66b96f8881c73edb1de4b104a984662396e327e321f003fcd82118416396b6",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:c26401532cc9bbef59249f33d13ea7cf4386c6cdf003d302a62acdef2a8a01b9",
+      "text": "Phase contrast microscope images of control and treated Sf-9, Caco-2, and THP-1 cells were taken at various time points (from five minutes up to 24 hours after treatment) using a Axio Vert.A1 fluorescence inverted microscope (Zeiss) equipped with Axio Cam ICc 5 camera (Zeiss) and Zen lite 2012 software (Zeiss).",
+      "textSha256": "c26401532cc9bbef59249f33d13ea7cf4386c6cdf003d302a62acdef2a8a01b9",
+      "section": "Study of the mycotoxin effects on insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:c904f32904a73d471dac16fb63c5e49f7a88b89f73adf97312b47617236841de",
+      "text": "vailable mycotoxins have the potential to be used as insecticides to control populations of harmful insects. It should be noted that several mycotoxins have already found applications in clinical medicine as antibiotics, growth promoters, and various drugs [13]. Most mycotoxins are very stable [14, 15]; however, while this may be an advantage when used in field conditions to combat insect pests, this may be associated with a risk of excessive accumulation in the environment. Fortunately, significant progress have been made in identifying microorganisms and microbial enzymes that can effectively degrade mycotoxins in an environmentally-friendly manner [16, 17], which offers hope for solving the problem of such accumulation. Although in vivo studies using insects provide useful information on toxicity toward the target organism, they are time consuming and demand the use of high levels of tested compounds. In contrast, in vitro cytotoxicity tests are less expensive, more reproducible, and much faster. The aim of this study was to identify commercially-available mycotoxins that could act as promising candidates for further studies on potential insecticides. A testable hypothesis was t",
+      "textSha256": "c904f32904a73d471dac16fb63c5e49f7a88b89f73adf97312b47617236841de",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:ca6765bcad2af0d171bb97779280abb6af77008320eb2a5dc0b982320ea129c8",
+      "text": "No effect on THP-1 cell proliferation was observed for 22 mycotoxins administered at such a high concentration: aflatoxins B2 and M2, antibiotic PF 1052, cyclopiazonic acid, cyclosporine B and H, cytochalasin B, fumonisin B1 and B2, fusarenon X, HT-2 toxin, moniliformin, mycophenolic acid, ochratoxin A, patulin, phomopsin A, strobilurin B, T2 triol, territrem B, verruculogen, zearalenone and α-zearalanol (Table 1). THP-1 cell proliferation was found to be stimulated following administration of 3-acetyldeoxynivalenol, beauvericin, brefeldin A, skyrin, and T2 tetraol. Inhibition of THP-1 cell proliferation was only associated with aflatoxicol, cytochalasin C and diacetoxyscirpenol.",
+      "textSha256": "ca6765bcad2af0d171bb97779280abb6af77008320eb2a5dc0b982320ea129c8",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:de647b143a6a07a0d9c335e2d64d2c164fd1b637ce8023c23caadd6f7af3c525",
+      "text": "s observed on whole organisms. This difference could be due to a number of possible reasons such as a lack of mycotoxin key receptors expressed on the surface of the cultured cells, which are present in differentiated cells, or that mycotoxins which can easily penetrate the cell membrane in vitro are not able to bypass the cuticle/peritrophic membrane, or that mycotoxins may not be processed by host enzymes in vitro or in vivo. Deleterious side effects, such as carcinogenic effects may also interfere with the response of the whole organism. Further experiments are necessary to analyze all these parameters. Using of another insect cell line and hemocytes (insect immunocompetent cells) will explain if the insecticidal effect is insect cell line and/or cell type specific.",
+      "textSha256": "de647b143a6a07a0d9c335e2d64d2c164fd1b637ce8023c23caadd6f7af3c525",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:e2b51128c8f31b0533064912ebc7886473cb8f6cd9df78a876a37bfbd3e22778",
+      "text": "The following mycotoxins on were administered to the Sf-9, Caco-2, and THP-1 cells cultures: 3-acetyldeoxynivalenol, aflatoxicol, aflatoxin B1, aflatoxin B2, aflatoxin G1, aflatoxin G2, aflatoxin M1, aflatoxin M2, alternariol, alternariol-9-methyl ether, α-amanitin, β-amanitin, γ-amanitin, antibiotic PF 1052, apicidin, beauvericin, brefeldin A, chaetocin, citreoviridin, citrinin, cyclopiazonic acid, cyclosporin A, cyclosporin B, cyclosporin C, cyclosporin D, cyclosporin H, cytochalasin A, cytochalasin B, cytochalasin C, cytochalasin D, cytochalasin E, deoxynivalenol, diacetoxyscirpenol, fumagillin, fumigaclavine A, fumonisin B1, fumonisin B2, fusarenon X, gliotoxin, HC toxin, HT-2-toxin, moniliformin, moniliformin sodium salt, mycophenolic acid, neosolaniol, ochratoxin A, ochratoxin B, patulin, paxilline, penitrem A, phomopsin A, roquefortine C, skyrin, stachybotrylactam, sterigmatocystin, strobilurin B, T2 tetraol, T2 toxin, T2 triol, tenuazonic acid, territrem B, verruculogen, wortmannin, zearalenone, and α-zearalanol. Mycotoxins were purchased via Axxora platform (http://www.axxora.com). All mycotoxins were dissolved in 99.8% ethanol (POCH) for use in in vitro tests.",
+      "textSha256": "e2b51128c8f31b0533064912ebc7886473cb8f6cd9df78a876a37bfbd3e22778",
+      "section": "Mycotoxins",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:e5c0bb345d262c43fd6a197e36c54e5d7dd6cb743e8a29967f95272dc04449cf",
+      "text": "cytes, and the activation of transcription factor NF-κB in response to a variety of stimuli in lymphocytes, and displays anti-inflammatory and anti-tumor activity in vivo [48], HC toxin, a potent, cell-permeable histone deacetylase inhibitor which displays antiprotozoal and antineoplastic activity and induces cell cycle arrest and apoptosis in tumor cells [49], and paxilline, penitrem, stachybotrylactam and verruculogen which all act as selective K+ channel blockers [50–53].",
+      "textSha256": "e5c0bb345d262c43fd6a197e36c54e5d7dd6cb743e8a29967f95272dc04449cf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:e92d773155e30d28550ea7221fdcfdc1801e0204bbd3fb78121e39e34e876991",
+      "text": "ortality of Helicoverpa zea and Spodoptera frugiperda: aflatoxin B1, ochratoxin A, sterigmatocistin, citrinin, cyclopiazonic acid, penicillic acid, deoxynivalenol, diacetoxyscripenol, dihydrodeoxynivalenol, dihydroxycalonectrin, hydroxycalonectrin, moniliformion, sambucinol, T2 toxin, zearalenone, chaetoglobosin C, cytochalasin H, paspaline, paxilline, penitrem A, roseotoxin B, and verruculogen [22]. The action of aflatoxin B1 and T2 toxin against insects has been particularly widely studied; it has been found that while cockroaches are relatively resistant to aflatoxin B1, stored-product insects are relatively resistant to T2 toxin, and while Drosophila melanogaster is susceptible to aflatoxin B1, the larvae of Bombyx mori, Heliotis zea and Spodoptera frugiperda are sensitive to both aflatoxin B1 and T2 toxin [22]. Interestingly, many mycophagous species of Drosophila can tolerate the fungal poison α-amanitin in wild mushrooms and in artificial diet [28]. The activities of other lesser known insecticidal mycotoxins have been reviewed in other papers [29, 30]. Due to the tremendous variety of secondary metabolites produced by fungi, intensive studies concerning the insecticidal pot",
+      "textSha256": "e92d773155e30d28550ea7221fdcfdc1801e0204bbd3fb78121e39e34e876991",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:f29b8635df23c4c6ad7dc7fd56693dcbba8a8107fc73a1f5019f07716a003bd5",
+      "text": "Our data clearly show that all 65 tested mycotoxins significantly reduced the proliferation of insect Sf-9 cells in vitro. Sixteen of the mycotoxins used in the present study against the Sf-9 cells, including beauvericin, deoxynivalenol, diacetoxyscripenol, fusarenon X, fumonisin B1, gliotoxin, moniliformin, ochratoxin A and zearalenone (Table 1), have previously been tested by Fornelli and co-workers [31]. After converting our doses (1 ng/ml) to the micromolar concentrations used in the previous study, it was found that similar results were yielded only for beauvericin and gliotoxin; our Sf-9 cultures seem to be less sensitive to diacetoxyscripenol and fusarenon X than observed by Farnelli et al [31]. However, our cells were much more sensitive to deoxynivalenol, fumonisin B1, moniliformin, ochratoxin A and zearalenone. These discrepancies might result from the use of different tests to measure cell proliferation: although both tests are based on the activity of the mitochondrial succinate–tetrazolium reductase system, the two studies used different substrates (MTT versus WST-8).",
+      "textSha256": "f29b8635df23c4c6ad7dc7fd56693dcbba8a8107fc73a1f5019f07716a003bd5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:f2b55a4158546775a11573be92754b1be4fd880044c5a463a15285a50c1cb41b",
+      "text": "It is worth mentioning the limitations of research carried out on cell lines. The observed differences between the insect cell line and mammalian cell lines cannot be interpreted as true differences between insects and mammals and the characteristics of the cell lines might be not representative of those of the organism they originate from. Furthermore, while the genomes of wild insect populations are typically highly heterogeneous, the Sf-9 cell line derived from ovarian tissues of the fall army worm might be genetically homogeneus as it is in the case of Hi5 cells originating from Trichoplusia ni ovaries [58]. A comparative genomic analysis of T. ni with Bombyx mori revealed high levels of genome synteny; however, genome synteny analysis of T. ni and Hi5 (a T. ni-derived cell line) indicated the presence of extensive genome rearrangements in the cell line and provided the first genomic evidence of a high degree of instability in chromosomes in lepidopteran cell lines [59]. For this reason, studies carried out only on cell lines may not reflect the true insecticidal activity of the tested mycotoxins, as the findings, or lack of such, observed on cell lines might not reflect effect",
+      "textSha256": "f2b55a4158546775a11573be92754b1be4fd880044c5a463a15285a50c1cb41b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:f64c05f6ccf581cb06ff56f113b305109ed623bb5d4f56c68b027feea9d7b5af",
+      "text": "From the data presented in Table 1, it appears that all tested mycotoxins significantly reduced in vitro proliferation of Sf-9 cells as compared with control cells (C2) which received an appropriate amount of solvent (ethanol). Regarding the Sf-9 cells the strongest effect (a fall in cell proliferation to 13–30% of that observed in control C2) was observed in the case of 24-hour incubation with 1 ng/ml of 19 mycotoxins: 3-acetyldeoxynivalenol, aflatoxins B1 and B2, alternariol, alternariol-9-methyl ether, beauvericin, brefeldin A, cyclosporin D, cytochalasin E, fumonisin B2, gliotoxin, ochratoxin A, patulin, paxilline, penitrem A, stachybotrylactam, sterigmatocystin, T2 tetraol, and verruculogen. In contrast, the weakest effect (cell proliferation drop to 70–91% of that observed in control C2) was detected in the case of 13 mycotoxins: aflatoxicol, aflatoxin M1, γ-amanitin, antibiotic PF 1052, citrinin, cytochalasin D, fumagillin, HT-2-toxin, roquefortine C, T2 triol, wortmannin, zearalenone, and α-zearalanol.",
+      "textSha256": "f64c05f6ccf581cb06ff56f113b305109ed623bb5d4f56c68b027feea9d7b5af",
+      "section": "Effects of 65 tested mycotoxins on the proliferation and viability of insect and mammalian cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:fbdd29143cf259ec7be44d6d1ae2f6a920a99ad98a475eec1b4e5b7f3965ffc2",
+      "text": "Most studies focus on the major Fusarium mycotoxins which have been shown to cause a broad variety of toxic effects in animals. Trichothecenes, small amphipathic molecules that passively move across cell membranes, display multiple inhibitory effects on the primary metabolism of eukaryotic cells, including the inhibition of protein, DNA and RNA synthesis; in tissues with high cell turnover rates, such inhibition results in the alteration in cell proliferation [40, 41]. At the cellular level deoxynivalenol activates mitogen-activated protein kinase (MAPK) by a mechanism called the ribotoxic stress response, which drives both cytokine gene expression and apoptosis in macrophages [42]. Nivalenol and deoxynivalenol, which regularly co-occur in nature, share highly similar chemical structures and many toxicological properties, such as the inhibition of cell proliferation, induction of interleukin-8 secretion, and the involvement of MAPKs and nuclear factor κΒ in the signal transduction pathways associated with toxicities [40]. Zearalenone has been shown to be immunotoxic, hepatotoxic and nephrotoxic and an enhancer of lipid peroxidation; however, because of its structural similarity wit",
+      "textSha256": "fbdd29143cf259ec7be44d6d1ae2f6a920a99ad98a475eec1b4e5b7f3965ffc2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0248772:fc79cabaf8dc93bb2b45886ddcab3312b89b1d510e8d9928ee5cfd1f785483a8",
+      "text": "THP-1 cells (Sigma Aldrich), a pro-monocytic cell line, were cultured in RPMI 1640 (Merck) supplemented with 10% Fetal Bovine Serum (FBS; Merck), 10 mg/ml gentamycin (Sigma Aldrich) and 250 μg/ml amphotericin B (Sigma Aldrich). The cells were seeded at a density of 7 x 105 per well in a 24-well plate (Nest), to a total of 400 μl medium and incubated at 37°C in a humidified atmosphere of 5% CO2 for 24 hours. After this time, the test mycotoxins diluted in ethanol were added to the cells.",
+      "textSha256": "fc79cabaf8dc93bb2b45886ddcab3312b89b1d510e8d9928ee5cfd1f785483a8",
+      "section": "Culture of THP-1 cells",
+      "source": {
+        "pmcid": "PMC7971479",
+        "doi": "10.1371/journal.pone.0248772",
+        "url": "https://doi.org/10.1371/journal.pone.0248772",
+        "title": "In vitro screening of 65 mycotoxins for insecticidal potential",
+        "authors": [
+          "Mieczysława Irena Boguś",
+          "Anna Katarzyna Wrońska",
+          "Agata Kaczmarek",
+          "Martyna Boguś-Sobocińska"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d13074544e81ad3d1a1ba1058336a2451b08d7d9a80feb4954ff2d13fc41c2fc",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7971479&retmode=xml",
+        "retrievalSha256": "9dc860001a614a5f6ffdf790cb516aee46989949cdd1b925ad83e54a58bb7bd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

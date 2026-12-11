@@ -1,0 +1,1348 @@
+{
+  "source": {
+    "pmcid": "PMC13847598",
+    "doi": "10.1093/tas/txag183",
+    "url": "https://doi.org/10.1093/tas/txag183",
+    "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+    "authors": [
+      "Taylor A Kauk",
+      "Garland R Dahlke",
+      "Denise L Schwab",
+      "Daniel U Thomson",
+      "Abigail J Carpenter"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+    "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+  },
+  "fragments": [
+    {
+      "id": "10.1093/tas/txag183:064c39609d0b8e273172441da27c12e0e00ffb2b0217f1a152f3528d884e5bd7",
+      "text": "In the calf study, 121 Angus × Holstein bull calves were alternately assigned at enrollment to a high starch (HS: 29% starch, 11% sugar, 23% protein, 18% NDF) or low starch (LS: 19% starch, 10% sugar, 23% protein, 26% NDF) starter. Calves were assigned to treatments across three consecutive experimental groups, hereafter referred to as periods, each comprising approximately 40 calves (n = 40, 41, and 40 for periods 1 to 3, respectively). Calves in period 1 were raised from November 2022 to February 2023; calves in period 2 were raised from February 2023 to May 2023; and calves from period 3 were raised from July 2023 to October 2023. Enrollment was completed within 19, 17, and 27 d for periods 1 to 3, respectively. One calf in the first group and two calves in the second group died after enrollment concluded but before calves began consuming meaningful amounts of starter, so these mortalities were not related to experimental treatment. The remaining 118 calves (HS n = 61; LS n = 57) were included in the analysis.",
+      "textSha256": "064c39609d0b8e273172441da27c12e0e00ffb2b0217f1a152f3528d884e5bd7",
+      "section": "Nursery stage",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:160fc12989a27cd29120a6346ae513090832f8b74cfeb939999cbf51f9a97b13",
+      "text": "Liver abscesses are formed when low integrity of the rumen wall allows for Fusobacterium necrophorum to pass from the rumen to the portal vein, ultimately travelling to the liver where localized infections are formed (Nagaraja and Chengappa 1998). Typically, this is attributed to ruminitis caused by acidosis from feeding high-grain diets; however, it is feasible that any mechanism that causes a failure of gut integrity would result in more escape of F. necrophorum with or without clinical symptoms. Considering that only one HS-TMR steer and two LS-TMR steers had condemned rumens (Table 5), this may be evidence of subclinical differences in rumen wall development and ultimate integrity rather than clinical ruminitis. Thus, one hypothesis of a mode of action between the HS-TMR and LS-TMR groups is that HS and LS starters differentially impacted rumen development, resulting in different responses to the TMR receiving diet either due to physiological differences, behavioral differences (eg sorting behavior), or a combination of these impacts, and ultimately lowering liver abscess incidence in steers that received both LS and TMR.",
+      "textSha256": "160fc12989a27cd29120a6346ae513090832f8b74cfeb939999cbf51f9a97b13",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:1babd3cb24ce8ca165930e3a75ec385c59442e10a99c083f4e1ac5e807b3a2ca",
+      "text": "Beef prices have increased dramatically in recent years due to a shrinking national cow herd (Franken 2025). This phenomenon has corresponded with an increased use of sex-sorted semen in the dairy industry, which has led dairy producers to utilize more beef semen in their dairy animals (Basiel and Felix 2022). The concurrent use of beef semen and higher beef prices has made BXD a lucrative source of income for dairy producers, and BXD continues to represent a growing proportion of the beef animals harvested in the United States.",
+      "textSha256": "1babd3cb24ce8ca165930e3a75ec385c59442e10a99c083f4e1ac5e807b3a2ca",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:278ac96c9d32fc06f7be4a52a7a082814792d9ca27a7f9dce80571a993d04175",
+      "text": "Liver abscesses are an economically important trait in beef cattle, estimated conservatively by some at $60 million in viscera losses alone (Herrick et al. 2022), and at up to $378 million in total losses to the beef industry annually (Taylor et al. 2025). The presence of liver abscesses is a multifaceted condition that is further complicated by the lack of a consistent pre-harvest detection method (Broadway et al. 2024). Researchers have investigated blood-based biomarkers that may provide some predictive value with further research (Wilson et al. 2024). Furthermore, because liver abscesses are thought to be transient and can only be reliably diagnosed postmortem, most research has focused on the final stage. To our knowledge, this is the first study to demonstrate the potential of early-life feeding strategies to mitigate liver abscess incidence in BXD cattle. Notably, no liver abscess-control antibiotics were included in any ration, and monensin was the only feed additive with antimicrobial classification. Additionally, feedlot management, including diets and resulting monensin inclusion, were consistent across treatments. Differences in abscess incidence therefore reflect early",
+      "textSha256": "278ac96c9d32fc06f7be4a52a7a082814792d9ca27a7f9dce80571a993d04175",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:288d0ddd34ae86540b479b95f272f0a82764d03594eb6e89739c6960d2a54f3b",
+      "text": "All calves were housed in individual pens within a hoop shed with concrete flooring, a curtain on the north side with adjustable openings at the top or bottom, straw bales stacked on the south side, which were removed as the temperature increased, and ceiling fans. Individual pens were 1.8 m × 1.2 m per calf. Before the calves arrived, lime was applied to the bottom of each pen, a bale of shavings was added on top of the lime, and straw was then added on top of the shavings. Additional straw bedding was added as needed. After each group, the concrete floor and all pen pieces were hot-water pressure-washed and disinfected with chlorine dioxide.",
+      "textSha256": "288d0ddd34ae86540b479b95f272f0a82764d03594eb6e89739c6960d2a54f3b",
+      "section": "Nursery stage",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:302d33544fa43fcf2d58f995813613ceeb1aa6f662d68119e1412a52cbdc96a3",
+      "text": "Total cost of production per head, carcass value per head, and net return per head were calculated and are presented in Table 6. Steers fed TMR had a lower total cost of production than steers fed PEL ($2042 vs. $2167; P < 0.01), with no difference in carcass value (P = 0.69), and tended to have greater net return ($510 vs. $405; P = 0.1046). A starter × receiving diet interaction affected net return (P = 0.053); HS-TMR steers had the greatest net return ($573) and HS-PEL steers the lowest ($341; P = 0.01), while net return did not differ between LS-TMR and LS-PEL steers ($448 vs. $469; P = 0.82). Starter and period did not affect any economic measure (P ≥ 0.12).",
+      "textSha256": "302d33544fa43fcf2d58f995813613ceeb1aa6f662d68119e1412a52cbdc96a3",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:34f97333531c38ff42e3bbf245ce1c7390bcc98565b882e4aee333672c28e53d",
+      "text": "An animal’s phenotype is a function of both its genetic potential and its environment. However, given the dramatically different early-life housing, nutrition, and management in traditional dairy and traditional beef systems, there is still a substantial gap in understanding the relative influence of genetics versus environment on BXD animals and the portion of the challenges in raising and finishing these animals contributed by each. Some authors have addressed this by comparing animals with different genetic backgrounds within similar management systems. Bowman (2024) demonstrated that BXD calves, compared to purebred Angus, conceived through embryo transfer in dairy cattle and raised under similar conditions, demonstrated some differences in performance. They showed that Angus cattle were more feed-efficient than their BXD cohorts and had a higher dressing percentage. Furthermore, BXD steers tended to have a lower incidence of abscessed livers and less frequent adhesions than Angus steers. Conversely, when Holstein steers and BXD steers were raised similarly and compared by Pimentel-Concepción et al. (2024), they reported that BXD steers were more efficient than Holsteins. Clear",
+      "textSha256": "34f97333531c38ff42e3bbf245ce1c7390bcc98565b882e4aee333672c28e53d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:400eccea1dbd1c80f4a3a4e44cb8833b263185d11ec6268fb948c25c7b0b161c",
+      "text": "wise comparisons when the slice was significant. Carcass characteristics and economic outcomes were analyzed using PROC MIXED with period, starter, receiving diet, and starter × receiving diet as fixed effects. The proportions of steers grading Prime or CAB and the incidence of liver abscesses, condemned lungs, and condemned rumens were analyzed using PROC GLIMMIX with a binomial distribution, a logit link, and the same fixed effects. Period was omitted from the model for condemned lungs because no condemned lungs were observed in period 1, which prevented estimation. Too few carcasses graded Select to permit analysis.",
+      "textSha256": "400eccea1dbd1c80f4a3a4e44cb8833b263185d11ec6268fb948c25c7b0b161c",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:47c71b62ebfe4516a50133a105ead994136dc160ddf72b87fe10876eccde42fb",
+      "text": "The second phase was to evaluate the impact of a grain-versus-forage-based receiving diet on receiving performance, finishing performance, health, and carcass merit. The 117 weaned calves from the ISU Dairy were transported to the ISU Beef Nutrition Farm (BNF) at 57 to 87 d of age (mean 69 d), placed in pens equipped with the Feed Intake Monitoring System (FIMS; GrowSafe Systems Ltd., Airdrie, AB, Canada) and alternately allocated within starter to either PEL or TMR for 60 days (Table 2). Periods were housed and fed separately throughout the growing and finishing phases. The FIMS pens were modified by installing a chute-type system to allow only one young calf to enter the feeder at a time, and a raised floor level so the small calves could reach into the bunks. Initially, some calves were hesitant to enter the feeder, so an additional bunk was used for about a week to teach them to eat and increase their feeding aggression. Individual daily feed intake was monitored throughout the feeding period.",
+      "textSha256": "47c71b62ebfe4516a50133a105ead994136dc160ddf72b87fe10876eccde42fb",
+      "section": "Growing and finishing stages",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:49393f76355286c9536ddeded72df1cc2b836cb5dd5bbd50e1664b4ac35bab90",
+      "text": "Gaps in understanding are difficult to address, as there is no established norm for the management of BXD calves in early life. Many are raised on calf ranches, where management practices vary dramatically depending on factors including region, cattle flow, and labor availability. One study that attempted to characterize BXD calf management practices was conducted by Bigelow et al. (2025), who summarized management practices across 15 calf ranches in the High Plains, Midwest, and West. Most ranches fed a pelleted or texturized starter (87%), but although this survey reported the ingredients used, neither the amounts of each ingredient nor the nutrient composition were reported. Weaning age varied from 42 to 72 d. This range may matter for how strongly starter composition shapes later performance. In the current experiment, calves were weaned at 56 d, and differences in grain intake between starters did not emerge until approximately 5 to 6 wk of age. Calves weaned at 42 d may therefore consume relatively little starter before weaning, whereas calves weaned at 72 d would have greater exposure; whether the long-term effects of starter composition differ with weaning age warrants inve",
+      "textSha256": "49393f76355286c9536ddeded72df1cc2b836cb5dd5bbd50e1664b4ac35bab90",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:4d8948bd136eaab6627c078a50790f865196aa3b7d783d40d84e94fdfffcbca3",
+      "text": "Forage feeding in the post-weaning phase has been studied extensively by previous authors for traditional beef systems. Robison et al. (2023) compared diets ranging from 15% to 45% roughage and reported that diets with as low as 15% roughage could be fed without compromising health. Importantly, this experiment did not track long-term performance, unlike ours. Scilacci et al. (2024) compared an ad libitum roughage-based diet to a limit-fed high-energy diet in newly received beef cattle. They reported few long-term carryover effects of treatments in the growing phase on feedlot performance or carcass characteristics, including liver abscesses. Similarly, Crawford et al. (2022) placed beef cattle either directly onto a finishing diet or onto a transition diet. They reported that cattle placed directly on the finishing diet had a higher HCW, but there were no other differences in carcass characteristics, including liver abscesses. Taken together, these three recent experiments are examples of scenarios in beef cattle in which feeding additional roughage during the receiving phase did not provide additional benefits. In contrast, in the current experiment, feeding TMR during receiving ",
+      "textSha256": "4d8948bd136eaab6627c078a50790f865196aa3b7d783d40d84e94fdfffcbca3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:55b7b072ada0301fa5922a1ff27c8eec4a17d8958284b5817e55b05813a91d5c",
+      "text": "The increasing use of sexed semen and genomic technologies in the dairy industry to generate replacements from animals with high genetic potential has coincided with a trend toward using beef semen for dairy cows with lower genetic potential (Basiel and Felix 2022). As a result, the beef supply from dairy farms is transitioning rapidly from straight-bred dairy to beef × dairy (BXD) crosses. Crossbreeding strategies are being implemented on many dairy farms to increase the income generated from straight-bred dairy bull calves. Because dairy steers have lower dressing percentage and red meat yield than beef steers, BXD crossbreeding strategies can improve feed efficiency and red meat yield of beef produced from the U.S. dairy herd (Foraker et al. 2022).",
+      "textSha256": "55b7b072ada0301fa5922a1ff27c8eec4a17d8958284b5817e55b05813a91d5c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:59a62411fcb3d27c58ebf62bbb1ae998cc96266571a97d36acfdc4c5a9433853",
+      "text": "Incidences of liver abscesses, condemned lungs, and condemned rumens by dietary treatment are presented in Table 5. Starter (P = 0.053) and the starter × receiving diet interaction (P = 0.06) influenced liver abscess incidence. Steers fed LS-TMR had the lowest liver abscess incidence (2.5%), differing from HS-TMR (24.9%; P = 0.03) and tending to differ from HS-PEL (15.8%; P = 0.09) and LS-PEL (15.3%; P = 0.09). Liver abscess incidence also differed by period (P = 0.04). Treatments did not affect the incidence of condemned lungs or condemned rumens (P ≥ 0.13); 7 of the 8 condemned lungs were observed in period 3.",
+      "textSha256": "59a62411fcb3d27c58ebf62bbb1ae998cc96266571a97d36acfdc4c5a9433853",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:614a5897a0c48157886ee7ea73ec5d5ecc05753ba92a4e87bda373b7a4ae4afe",
+      "text": "According to the consensus standards set by Lombard et al. (2020) for passive immunity in dairy calves [10% poor (<8.1), 20% fair (8.1 to 8.8), 30% good (8.9 to 9.3), and 40% excellent (≥9.4)], 10.2% (n = 12) of calves fell into the poor category, slightly exceeding the target of 10%; 27.1% (n = 32) classified as fair, exceeding the target of 20%; 31.4% (n = 37) classified as good, meeting the target of 30%; and 31.4% (n = 37) classified as excellent, missing the target of 40%. Counts of calves in each TPI category by source are presented in Table 3.",
+      "textSha256": "614a5897a0c48157886ee7ea73ec5d5ecc05753ba92a4e87bda373b7a4ae4afe",
+      "section": "Pre-weaning",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:64c306b87d6d483c81bd667ce722d2d5a0b91273fde4a3f07677ccef751ed769",
+      "text": "This transition to BXD crossbreeding has not come without its challenges. While the tight inbreeding of the Holstein breed has resulted in consistent growth, performance, and carcass traits in straight-bred steers, BXD crosses exhibit greater variation. Primary challenges related to BXD crosses include susceptibility to health challenges and a high prevalence of liver abscesses. The direct causes of such challenges are poorly understood, and it is unclear how much can be attributed to early-life management versus genetics. A large body of research on dairy calves reared in dairy systems has demonstrated that feeding and management in the first weeks of life can influence long-term performance, including milk yield (Van Niekerk et al. 2021), but similar literature in BXD crossbreds raised in dairy systems is lacking.",
+      "textSha256": "64c306b87d6d483c81bd667ce722d2d5a0b91273fde4a3f07677ccef751ed769",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:664603732eda4c8602aac8ce27dedad642b6a7169667e4fd493a27a6c0d5aaf3",
+      "text": "G:F is presented in Fig. 1D. Steers fed TMR had greater G:F than steers fed PEL (0.218 vs. 0.198; P = 0.052), and G:F differed by period (P = 0.01) and day (P < 0.01). A starter × receiving diet interaction tended to affect G:F (P = 0.08), as feeding TMR improved G:F in HS steers (0.226 vs. 0.186) but not in LS steers (0.211 vs. 0.209). Starter and the starter × receiving diet × day interaction did not affect G:F (P ≥ 0.47).",
+      "textSha256": "664603732eda4c8602aac8ce27dedad642b6a7169667e4fd493a27a6c0d5aaf3",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:670afabc7c20b9ef9e57a5a69839b5cdc955807d9fc5275668997f1aaeebec87",
+      "text": "Research in dairy cattle has repeatedly demonstrated that early-life plasticity can influence long-term performance, and that improvements in growth and health in the pre-weaning phase can influence milk production once the animal has entered the lactating herd (Van Niekerk et al. 2021). Fernandes et al. (2025) reported that lung consolidation at weaning around 57 d of age impacted marbling and quality grades in BXD cattle, indicating that early-life health and management also have a long-term impact on BXD crosses raised pre-weaning in dairy systems as well. These early-life differences may extend even earlier than the milk-feeding stage. In the current experiment, period, which was partially confounded with source dairy, influenced USDA marbling, IMF, KPH, yield grade, the proportion of steers grading CAB, liver abscess incidence, and post-weaning BW, ADG, and G:F, and 7 of the 8 condemned lungs were observed in period 3. Because source dairy and period were partially confounded, these effects likely reflect a combination of farm-level factors, such as genetics, colostrum management, and early care, and seasonal or temporal factors that this experiment was not designed to separat",
+      "textSha256": "670afabc7c20b9ef9e57a5a69839b5cdc955807d9fc5275668997f1aaeebec87",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:671096d02a666ed069b4bb7879161696968e3a24143e779c86f1d7482747f2e1",
+      "text": "reduced DMI and ADG during that phase, and TMR steers remained lighter across the post-weaning period (306 vs. 320 kg); however, TMR improved G:F (0.218 vs. 0.198) and reduced total cost of production by $124/head without reducing carcass value, and tended to increase net return by $105/head. This contrast may reflect the difference between post-weaning BXD calves and post-weaning beef cattle. Average initial BW from these experiments ranged from 225 kg to 279 kg, which is more than double the average initial BW of calves enrolled in our experiments receiving diets (101.8 kg ± 13.48 SD). BXD calves raised in dairy systems are weaned substantially earlier than traditionally raised beef calves, typically around 8 weeks of age compared to 6 months or older.",
+      "textSha256": "671096d02a666ed069b4bb7879161696968e3a24143e779c86f1d7482747f2e1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:6e639313167ec5e941a9c3723751d4553c2450e425795b0ee92c65766ab23e0e",
+      "text": "Carcass characteristics are presented in Table 5. Period affected USDA marbling score, IMF, KPH, and yield grade (P ≤ 0.03). Steers fed PEL tended to have greater eye muscle area than steers fed TMR (12.54 vs. 12.18 in2; P = 0.1048). Starter, receiving diet, and their interaction did not affect any other carcass characteristic (P ≥ 0.11). Period affected the proportion of steers grading CAB (P = 0.010), but treatments did not affect the proportion grading Prime or CAB (P ≥ 0.19).",
+      "textSha256": "6e639313167ec5e941a9c3723751d4553c2450e425795b0ee92c65766ab23e0e",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:70ac05d274f9b5f9912149ac14c734572f6756f4fee265e41b93f14ceddfcba1",
+      "text": "To our knowledge, our study is the first to investigate whether pre-weaning starter composition influences long-term performance in BXD steers. Pre-weaning, starter did not affect average grain intake, BW, or ADG, although HS calves increased grain intake more rapidly with age and consumed 15% more starter than LS calves by d 56. After weaning, the long-term effects of starter depended on the receiving diet that followed. For example, liver abscess incidence was lowest in LS-TMR steers (2.5%) and highest in HS-TMR steers (24.9%), and starter tended to modify the response to receiving diet for G:F and net return, with TMR improving G:F in HS but not LS steers and HS-TMR steers having the greatest net return. Notably, HS-TMR steers had both the greatest net return and the highest liver abscess incidence; because carcass value in the current experiment was calculated from HCW and quality grade, it did not capture the loss of liver or offal value associated with abscesses. The starter × receiving diet × age interactions for DMI and ADG were driven by the receiving phase, when PEL steers consumed more DM and gained faster than TMR steers regardless of starter, with no differences therea",
+      "textSha256": "70ac05d274f9b5f9912149ac14c734572f6756f4fee265e41b93f14ceddfcba1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:70af2a4761e7e438268023f17794c7112a53f9e04caebf846bb3f5b1a67e46cb",
+      "text": "Starter did not affect pre-weaning BW (61.9 vs. 61.5 kg; P = 0.58) or ADG (0.74 vs. 0.71 kg/d; P = 0.25). BW was affected by initial BW and age (P < 0.01), tended to differ by period (P = 0.09), and showed a tendency for a starter × age interaction (P = 0.08); TPI score did not affect BW (P = 0.43). ADG was affected by period (P = 0.03) and initial BW (P = 0.02) but not TPI score (P = 0.34).",
+      "textSha256": "70af2a4761e7e438268023f17794c7112a53f9e04caebf846bb3f5b1a67e46cb",
+      "section": "Pre-weaning",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:814ee628cff4f2a0db8a63b202b28815884ee5b455d260ff39b8ee05fd3ccaef",
+      "text": "Frame measurements were collected once, before calves left the nursery. Calves within a period were measured on the same calendar day rather than at the same age, so age at measurement was included in the model. Starter did not affect L, WH, HH, or HW (P ≥ 0.20), but HS calves tended to have greater heart girth than LS calves (109.2 vs. 108.0 cm; P = 0.103). Initial BW and age at measurement affected all five measurements (P < 0.01). Period affected heart girth, withers height, hip height, and hip width (P < 0.01) and tended to affect body length (P = 0.09). TPI score affected heart girth (P = 0.054) but did not affect the other measurements (P ≥ 0.12).",
+      "textSha256": "814ee628cff4f2a0db8a63b202b28815884ee5b455d260ff39b8ee05fd3ccaef",
+      "section": "Pre-weaning",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:821fd768e3be2e0f1161bd9de4bf3f53505629137fb45a9b73fc6e0edab088d9",
+      "text": "fter. Thus, our results provide further evidence that pre-weaning nutrition can influence long-term performance in BXD animals, particularly in combination with differences in post-weaning nutrition. Future research should also explore the role of fiber digestibility in starter composition for BXD calves. It is possible that the performance of calves fed the LS starter could be further optimized through the inclusion of more digestible fiber sources than those used in the current experiment.",
+      "textSha256": "821fd768e3be2e0f1161bd9de4bf3f53505629137fb45a9b73fc6e0edab088d9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:85492c362f242597bdd414e9fc4ddd113cb2daa4d7375e894994ef2a7b27102f",
+      "text": "e. This entanglement is likely common in commercial BXD production, where calves are sourced from multiple dairies with differing management and move through the system at different times of year; designs that explicitly separate farm-of-origin and seasonal effects would help clarify their relative contributions to long-term outcomes.",
+      "textSha256": "85492c362f242597bdd414e9fc4ddd113cb2daa4d7375e894994ef2a7b27102f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:88e59ea5b4681b9b8864d01714d77c2170a24894928491b46dd42281a0283544",
+      "text": "The objectives of the current experiment were to investigate the impact of pre- and post-weaning nutritional strategies on long-term performance and carcass characteristics of BXD steers. We hypothesized that different pre-weaning starter starch contents, combined with different roughage levels post-weaning, would result in differences in the economic performance of BXD steers.",
+      "textSha256": "88e59ea5b4681b9b8864d01714d77c2170a24894928491b46dd42281a0283544",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:890554dc3ebb78ecb43264aab588f34f248fe37200ae414eaaf580d141326bd9",
+      "text": "Source farm and period were partially confounded due to enrollment constraints, as a third source farm (LOC2) contributed calves only in period 3. To determine which variable to include, models containing source, period, or both were compared using AIC for carcass weight and liver abscess incidence. Period provided the lowest AIC for both outcomes, and including both terms did not improve fit relative to period alone; period was therefore included in all post-weaning models. Period was retained as a fixed effect in all models because only three periods were available to estimate a random variance component; treating period as random did not change treatment conclusions for pre-weaning grain intake or BW.",
+      "textSha256": "890554dc3ebb78ecb43264aab588f34f248fe37200ae414eaaf580d141326bd9",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:8db2813e714ad37b1973b7573a2728bdbfe8483e5a8a907b7570b2e6647a8c0c",
+      "text": "long-term performance implications for BXD cattle. Some of the disagreement in the literature surrounding the long-term impact of roughage diets post-weaning, as it relates to BXD, may stem from differences in the stage of development at enrollment into dietary treatments post-weaning, which do not align with traditional receiving weights for beef cattle.",
+      "textSha256": "8db2813e714ad37b1973b7573a2728bdbfe8483e5a8a907b7570b2e6647a8c0c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:9a889f624eae1707363b8933b8ee1eb87cf4c76b7de3b5b0c0cb851c9be63068",
+      "text": "Overall, this research demonstrates that early-life nutritional management influences economically important outcomes in BXD cattle. Feeding a forage-based TMR during receiving reduced intake and gain during that phase but improved feed efficiency and reduced total cost of production by $124/head without reducing carcass value. Pre-weaning starter composition had limited effects on performance but interacted with receiving diet to influence liver abscess incidence, with the combination of a low-starch starter and a forage-based receiving diet resulting in the lowest incidence. Because relatively few animals had liver abscesses, this finding should be confirmed before it is used to guide management recommendations. Future research should continue to examine how pre- and post-weaning nutrition interact with management systems, source-related factors, and genetics to shape the lifetime performance of BXD cattle.",
+      "textSha256": "9a889f624eae1707363b8933b8ee1eb87cf4c76b7de3b5b0c0cb851c9be63068",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:a79251421e55dfda19130a321d5390b06b8c7346ad47cb3d6eb97875a247f39b",
+      "text": "ADG is presented in Fig. 1C. ADG differed by period and day (P < 0.01), and a starter × receiving diet × day interaction was detected (P < 0.01). At d 60, steers fed PEL gained faster than steers fed TMR (1.03 to 1.11 vs. 0.74 kg/d; P < 0.01), with no difference between starters within receiving diet (P ≥ 0.41), and ADG did not differ among treatments at later days (P ≥ 0.30). Starter, receiving diet, and the starter × receiving diet interaction did not affect ADG (P ≥ 0.17).",
+      "textSha256": "a79251421e55dfda19130a321d5390b06b8c7346ad47cb3d6eb97875a247f39b",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:abe910280ac7cc7a2ca1e0aa04c88af83f6edcc600424f8bf20a55e5ade8bfcf",
+      "text": "Of the 118 calves included in pre-weaning analyses, one calf in period 1 died after weaning and before transfer, and 117 calves were transported to the BNF (HS-PEL n = 31, HS-TMR n = 29, LS-PEL n = 27, LS-TMR n = 30). Ten steers died or were euthanized during the post-weaning period (receiving, n = 7; growing, n = 2; finishing, n = 1). Causes included pneumonia (n = 4), Histophilus somni infection (n = 1), and single cases of enterotoxemia, ulcer, bloat, urinary obstruction, and a stifle injury requiring euthanasia. Deaths were distributed across treatments (HS-PEL, 4; HS-TMR, 1; LS-PEL, 1; LS-TMR, 4). The remaining 107 steers were harvested and included in carcass analyses.",
+      "textSha256": "abe910280ac7cc7a2ca1e0aa04c88af83f6edcc600424f8bf20a55e5ade8bfcf",
+      "section": "Growing and finishing stages",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:afdf933b69dda65b37b1bf6932186a99b99670b45637153a21745e77cd6eee85",
+      "text": "Results were analyzed using SAS 9.4 (Cary, NC). Pre-weaning grain intake and BW were analyzed as repeated measures using PROC MIXED with a first-order autoregressive covariance structure and calf as the subject; model effects included starter, period, initial BW, TPI score, age, and starter × age. Because age was a continuous covariate interacting with starter, starter effects were evaluated at the mean age of calves (27 d), and the starter × age interaction was described using LS means at selected ages. Pre-weaning ADG and frame measurements (one observation per calf) were analyzed using PROC GLM with starter, period, initial BW, and TPI score as effects; age at measurement was also included for frame measurements. Post-weaning BW, DMI, ADG, and G:F were analyzed as repeated measures using PROC MIXED with a random intercept for steer and a spatial power covariance structure to account for unequally spaced measurements; model effects included period, starter, receiving diet, day, starter × receiving diet, and starter × receiving diet × day. When the starter × receiving diet × day interaction was significant, treatments were compared within day using sliced F-tests, followed by pair",
+      "textSha256": "afdf933b69dda65b37b1bf6932186a99b99670b45637153a21745e77cd6eee85",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:b5f7cfc3e512dd2685adb4bb86024eeda05ecad41c6f16bb463defc2e89daac5",
+      "text": "There is precedent in the literature for long-term impacts of early-life nutrition and management on rumen health and function. These impacts can include microbial imprinting early in life (Diao et al. 2019), and the colonization of the rumen by microbes is essential for development of the rumen (Ghaffari et al. 2025). Developmental programming of the rumen is understood to have the potential to have long-term impacts on health and production in dairy cattle (Ghaffari et al. 2025). Thus, although liver abscesses themselves are transient in nature, it is possible that programming of the rumen in early life may have long-term impacts on the animal’s predisposition to developing liver abscesses due to programmed differences in rumen development, even on a common finishing diet; however, we cannot draw any further conclusions on the mode of action based on the data collected in this study. There were a relatively small number of animals diagnosed with the presence of liver abscesses at harvest in the current experiment, and therefore, future research should focus on whether this effect is maintained under similar conditions.",
+      "textSha256": "b5f7cfc3e512dd2685adb4bb86024eeda05ecad41c6f16bb463defc2e89daac5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:b6cc93e1be3563f81424e8d15c5eba07aaa7103774102ee346e2a46df882db58",
+      "text": "Calves were weighed at day 0, 30, and 60 days on the receiving diet. After the 60-d receiving phase, all calves were fed the TMR used as the receiving diet (Grower 1) for 30 d and were then transitioned to a common grower diet (Grower 2) at d 90.",
+      "textSha256": "b6cc93e1be3563f81424e8d15c5eba07aaa7103774102ee346e2a46df882db58",
+      "section": "Growing and finishing stages",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:bdb39195d02715cb7944963f90fd544a58ebf7f6e6a871d56aeb89ab7cd0867b",
+      "text": "Receiving strategies for BXD calves are an area of active research. As mentioned previously, there are few established norms for post-weaning management of BXD calves. Bigelow et al. (2025) reported that, among the ranches that retained calves post-weaning, calves were moved into group housing between 42 and 100 days after weaning and remained there for 28–180 days. Of the 15 calf ranches surveyed, 12 fed a transition diet. Of the ranches feeding a transition diet, 58% fed one transition diet, while 25% fed two diets. One ranch fed 3 transition diets, and one fed a diet with the same ingredients but different protein levels during transition. Additionally, the behavioral adaptation of BXD calves at weaning represents an understudied area worthy of future investigation. Unlike traditionally raised beef calves, BXD calves transition abruptly from individual housing and bottle or bucket feeding to group pens and bunk feeding at a relatively young age, and anecdotal observations suggest this transition may be more challenging for some calves than others.",
+      "textSha256": "bdb39195d02715cb7944963f90fd544a58ebf7f6e6a871d56aeb89ab7cd0867b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:c3e104ac7ae770018d90815b2a010325a5b6e6191f418cb922e726f79f7a9e21",
+      "text": " dietary treatment rather than differences in antibiotic exposure.",
+      "textSha256": "c3e104ac7ae770018d90815b2a010325a5b6e6191f418cb922e726f79f7a9e21",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:c40cf451ed1a8c4b20d146d1225067eb095d5e5fe85dfcf40d2d9525a890151b",
+      "text": "DMI is presented in Fig. 1B. Receiving diet affected DMI (P = 0.05), and DMI changed with day (P < 0.01), with a starter × receiving diet × day interaction (P < 0.01). This interaction was driven by the receiving phase. At d 60, steers fed PEL consumed more DM than steers fed TMR (5.6 to 5.8 vs. 3.1 to 3.2 kg/d; P < 0.01), with no difference between starters within receiving diet (P ≥ 0.77), and DMI did not differ among treatments at later days (P ≥ 0.47). Period, starter, and the starter × receiving diet interaction did not affect DMI (P ≥ 0.24).",
+      "textSha256": "c40cf451ed1a8c4b20d146d1225067eb095d5e5fe85dfcf40d2d9525a890151b",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:cb8841e9dad2a1b30ce388a6a18481be7dd4622b66cdcf66215abb4c1c18a7d6",
+      "text": "Calves were sourced from the Iowa State University Dairy Research & Teaching Unit (ISU; n = 29), and two local dairies (LOC1; n = 80, LOC2; n = 12), and initial body weights (BW) were recorded. ISU calves were moved into the calf barn immediately after processing. Calves from LOC1 (≤24 hr of age) were delivered once per day, and calves acquired from LOC2 were delivered upon availability. Blood samples were collected via jugular vein at 24 to 48 hr of age, and Transfer of Passive Immunity (TPI) was estimated using a Brix refractometer. All calves received the same milk replacer diet of 22% protein and 20% fat milk replacer (MR; Land O’ Lakes Amplifier MAX, Land O’ Lakes Animal Milk Solutions, Arden Hills, MN) via bottle at a rate of 13.5% solids per feeding. Calves were fed 3 quarts of milk 2x/d for the first five days, d 5 to 48 calves were fed 4 qt 2x/d, d 49 to 55 calves were fed 4 qt 1x/day, and completely weaned on day 56. Calves were alternately assigned to either the HS or LS starter upon arrival, resulting in similar numbers of calves per treatment within each period (HS: LS = 20:19, 21:18, and 20:20 for periods 1 to 3, respectively). Starter was offered free choice beginnin",
+      "textSha256": "cb8841e9dad2a1b30ce388a6a18481be7dd4622b66cdcf66215abb4c1c18a7d6",
+      "section": "Nursery stage",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:cd3dc227d98fc2e6ac363b93c886a4ad65b3b0daf6b457747ba1d1ba4844e793",
+      "text": "BW from receiving to finishing is presented in Fig. 1A. Steers fed PEL were heavier than steers fed TMR across the post-weaning period (320 vs. 306 kg; P = 0.04), and BW differed by period and increased with day (P < 0.01). Starter and its interactions with receiving diet and day did not affect BW (P ≥ 0.39).",
+      "textSha256": "cd3dc227d98fc2e6ac363b93c886a4ad65b3b0daf6b457747ba1d1ba4844e793",
+      "section": "Post-weaning and receiving",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:d11f2faae871865c3befa89ec8cb8b9e4ef1cd526ceec663b1cb09628cf4836f",
+      "text": "Grimes Francis (2025) fed a 30% roughage diet to receiving BXD calves for 28, 56, or 84 days. They found no differences in carcass characteristics, except a tendency toward lower fat thickness in steers fed the receiving diets for 84 d. The authors also noted a numerical reduction in minor abscesses with increasing time spent on a 30% roughage receiving diet, but this did not reach significance (P = 0.13). Initial BW for these steers was 192 kg ± 17.1 SEM, which was heavier than the calves enrolled in our experiment and possibly indicated that these calves were older and more developed than the current calves. Information about the management of these calves at the grower was not provided. In contrast, Grote et al. (2025) placed young BXD calves on pasture for a growing phase or directly into finishing at 157 kg of BW ± 3.06 SEM. These authors reported a number of long-term performance differences and differences in carcass characteristics between grazed animals, noting that performance and certain carcass characteristics could be improved with this practice. Taken together with our findings, these results support the broader conclusion that post-weaning management strategies have ",
+      "textSha256": "d11f2faae871865c3befa89ec8cb8b9e4ef1cd526ceec663b1cb09628cf4836f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:d4d5e74d75ed87cf6ade116d8bf6ceeaf53e0ec4f5da05bdee31887c98c26af3",
+      "text": "The existing literature provides evidence on the impact of post-weaning nutrition and management on finishing performance in traditional beef systems. Snider et al. (2025) reported that several factors, including resource availability and producer goals, affect stocker management practices in the traditional beef system and that these variations could influence performance in the feedlot. As called for in the review by Rivera and Beck (2025), data collected to connect long-term impacts of calf and stocker performance to feedlot performance must be standardized across research locations for consistency. This need for consistency is just as important in BXD systems.",
+      "textSha256": "d4d5e74d75ed87cf6ade116d8bf6ceeaf53e0ec4f5da05bdee31887c98c26af3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:dcc5fc6363152a3be5da9546e47f4f5da2d979c925c83eb0d97110b5af6dc882",
+      "text": "g d 1 (Table 1), and intake was measured daily. Water was offered free choice via a bucket. Calves were weaned by d 57 following a 1-week step-down protocol but held at the dairy until the youngest calf in the group was weaned. BW was collected for all calves on Tuesdays and Fridays after the morning milk feeding. Frame size measurements (body length (L), heart girth (HG), withers height (WH), hip height (HH), hip width (HW)) were added to the protocol during the first period and were therefore collected once, before calves departed the nursery; the same approximate timing was applied in subsequent periods for consistency. In period 3, ISU calves and LOC1/LOC2 calves were measured on separate dates. Calves were aged 61 to 80 d at measurement.",
+      "textSha256": "dcc5fc6363152a3be5da9546e47f4f5da2d979c925c83eb0d97110b5af6dc882",
+      "section": "Nursery stage",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:e694f60ffbc255eed747e9d25916787d466064113a30503950f33eb0420f4098",
+      "text": "ly, genetics plays a substantial role within management systems. However, the best management and nutritional practices for BXD animals remain largely unexplored.",
+      "textSha256": "e694f60ffbc255eed747e9d25916787d466064113a30503950f33eb0420f4098",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:ea654ab50d807244310112e15a1e37edaade1a7ebb62e20f77607da1cad6ea6e",
+      "text": "Results of grain intake, BW, frame measurements, and ADG are presented in Table 4. Starter did not affect grain intake averaged across the pre-weaning period (HS 0.45 vs. LS 0.43 kg/d at a mean age of 27 d; P = 0.50); however, grain intake increased more rapidly with age in HS than LS calves (0.029 vs. 0.024 kg/d per d; starter × age, P < 0.01). Grain intake did not differ between starters through d 28 (P ≥ 0.29), tended to be greater for HS calves at d 35 (0.67 vs. 0.61 kg/d; P = 0.10), and was greater for HS calves from d 42 onward, reaching 1.27 vs. 1.11 kg/d at d 56 (P < 0.01). Grain intake increased with TPI score (0.08 kg/d per unit Brix; P < 0.01) and was greater in period 1 (0.54 kg/d) than in periods 2 and 3 (0.37 and 0.40 kg/d; P < 0.01), but was not affected by initial BW (P = 0.52).",
+      "textSha256": "ea654ab50d807244310112e15a1e37edaade1a7ebb62e20f77607da1cad6ea6e",
+      "section": "Pre-weaning",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:f705d89a76d623e92494dfdc3b2bbf331c326a35ed00831b005e2a8d6e728999",
+      "text": "On day 90 in the post-receiving phase, calves were weighed, implanted, and revaccinated according to BQA guidelines. On day 200 post-receiving (approximately 257 to 287 d of age), calves were shipped to the Armstrong Research Farm in southwest Iowa, weighed, reimplanted, dewormed, and revaccinated, beginning the finishing phase. Each period was fed a common finishing diet in a single FIMS pen for approximately 200 d. Cattle received a growing ration containing monensin (Rumensin; Elanco Animal Health, Greenfield, IN) at 150 to 200 mg per head per day, followed by a finishing ration containing monensin at 300 to 350 mg per head per day. No other antibiotics were included in any ration. All cattle received a Synovex Choice implant (Zoetis, Parsippany, NJ) approximately 100 days post-weaning and a Synovex One implant approximately 200 days post-weaning at the time of transition to the finishing lot.",
+      "textSha256": "f705d89a76d623e92494dfdc3b2bbf331c326a35ed00831b005e2a8d6e728999",
+      "section": "Growing and finishing stages",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:fabe7a37d9133af2040515ef3b51705fa6bdb31a928a394f17b77a44b2b6e356",
+      "text": "This feeding study was comprised of three phases of production: a pre-weaning nursery phase comparing a high starch (HS) vs low starch (LS) calf starter diets, a receiving phase comparing a pellet (PEL) vs a forage-based total mixed ration (TMR), and a common finishing phase, evaluating the impact of early life nutrition on lifetime growth, performance, health and carcass merit. This arrangement pre- and post-weaning resulted in four dietary treatments: HS-TMR, HS-PEL, LS-TMR, and LS-PEL.",
+      "textSha256": "fabe7a37d9133af2040515ef3b51705fa6bdb31a928a394f17b77a44b2b6e356",
+      "section": "Materials and methods",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:fddb807ee378c0c69a18e2c67623774785df95b8da7d9777171c95c8a52a02df",
+      "text": "Cattle were weighed on day 86 of finishing. Cattle were harvested at approximately 465 d of age at Upper Iowa Beef in Lime Springs, IA. Harvest data collected included hot carcass weight, KPH, liver, lung, and rumen scores. Camera data collected ribeye area, back fat, and marbling score/quality grade.",
+      "textSha256": "fddb807ee378c0c69a18e2c67623774785df95b8da7d9777171c95c8a52a02df",
+      "section": "Growing and finishing stages",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/tas/txag183:fe0dee8e7725af14592d847890997ac0701e4f9ba32ca8dca742616c4fa59d6e",
+      "text": "Significant differences were declared at P ≤ 0.05, and tendencies were noted at 0.10 ≥ P > 0.05. Because the interaction between starter and receiving diet was of primary interest and the direction of effects was not specified a priori, two-tailed tests were used throughout. Pre-weaning and post-weaning results are presented separately due to differences in data collection and recording, and because post-weaning interventions, by definition, do not apply to pre-weaning.",
+      "textSha256": "fe0dee8e7725af14592d847890997ac0701e4f9ba32ca8dca742616c4fa59d6e",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847598",
+        "doi": "10.1093/tas/txag183",
+        "url": "https://doi.org/10.1093/tas/txag183",
+        "title": "Early-life feeding strategies influence performance and carcass characteristics in beef × dairy steers",
+        "authors": [
+          "Taylor A Kauk",
+          "Garland R Dahlke",
+          "Denise L Schwab",
+          "Daniel U Thomson",
+          "Abigail J Carpenter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "435b35964c9fc7d373ea2c209bd5cac241f02d8d17f73895de3ef104569e984d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847598&retmode=xml",
+        "retrievalSha256": "49a2e8e03d4b4d492d7e48a0a6bf5328abd4e8dce5dd0f65591175b97468cd55"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

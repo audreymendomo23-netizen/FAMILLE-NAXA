@@ -1,0 +1,1238 @@
+{
+  "source": {
+    "pmcid": "PMC13842309",
+    "doi": "10.3389/fpls.2026.2005220",
+    "url": "https://doi.org/10.3389/fpls.2026.2005220",
+    "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+    "authors": [
+      "Hongju Sun",
+      "Usman Ijaz",
+      "Jun Ye",
+      "Waqas ud Din Khan",
+      "Dejian Zhang",
+      "Muhammad Noman"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+    "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2005220:11ffc0aa93263fa3d04cb39fc257a83c12b3a116cffc273edc00875bcbf64eb5",
+      "text": "These interactions also influence soil aggregation, microbial activity, and SOC dynamics through root growth and turnover. Collectively, they affect plant resource acquisition, soil resilience, and the restoration of degraded drylands (Kanjana et al., 2026). However, the relationships among specific root exudates, microbial taxa, and phytohormonal signals under arid and semi-arid conditions remain poorly understood. Integrating root phenotyping, rhizosphere metabolomics, microbiome profiling, transcriptomics, and stable-isotope tracing could provide more understanding of these interactions and support the development of strategies for improving plant resilience and arid soil restoration. A mechanistic framework should therefore be aimed at linking stress perception, hormone crosstalk, root anatomical barriers and exudation, and microbial metabolites in a single process rather than multiple steps.",
+      "textSha256": "11ffc0aa93263fa3d04cb39fc257a83c12b3a116cffc273edc00875bcbf64eb5",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:13b0280865da5685f5fcda0b9524510cce515044d918d1a9ad8d9033f4a76d73",
+      "text": "However, there are also potential disadvantages associated with the use of cover crops in water-limited systems. The growth of cover crops will utilize the soil water and may deplete the stored water supply for future crops, especially if precipitation is low or the crop is not terminated (Garba et al., 2022). The impacts are also related to species choice, growth rate, precipitation, soil water holding capacity, and time of harvesting. In dryland systems, the value of cover crops should be assessed based on their net impact on soil water balance (Wang et al., 2021). Crop residues may also serve competing purposes, such as in mixed crop–livestock systems, as livestock feed, which may reduce the amount of residue available for soil amendment or surface cover (Jaleta et al., 2013).",
+      "textSha256": "13b0280865da5685f5fcda0b9524510cce515044d918d1a9ad8d9033f4a76d73",
+      "section": "Conservation agriculture adapted to aridity",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:16fd3904cfd646e09a78a44bc45de123b884f8efbd89315a5f96740057170404",
+      "text": "The size distribution and stability of soil aggregates influence pore structure, water movement, infiltration, and surface crust formation (Khedim et al., 2023). Plant roots regulate these properties through physical entanglement, adhesion, and interactions with soil particles. They also influence soil organic matter aggregation and turnover, affecting its protection, decomposition, and cycling, while contributing to the stabilization of carbon deposited in the rhizosphere (Callesen et al., 2016). Overall, the rhizosphere represents a critical interface where root activity, soil aggregation, water movement, and carbon dynamics interact, with important implications for soil fertility, erosion resistance, and long-term SOC sequestration.",
+      "textSha256": "16fd3904cfd646e09a78a44bc45de123b884f8efbd89315a5f96740057170404",
+      "section": "Soil aggregation",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:192b1bd099eafaacb0966ef41fe5ec714727b44d3fef65b43d71cd7ba494d423",
+      "text": "Water management is essential for maintaining rhizosphere processes in dry environments (Zhang et al., 2026). Precision irrigation systems, including drip and subsurface drip irrigation, deliver water directly to the root zone, reducing evaporative losses and improving water-use efficiency (Figure 2; Huang and Zhai, 2023). Compared with conventional irrigation, these systems can reduce runoff and deep percolation when appropriately designed and managed. They also help maintain suitable soil moisture conditions for root growth and microbial activity (Yao et al., 2021).",
+      "textSha256": "192b1bd099eafaacb0966ef41fe5ec714727b44d3fef65b43d71cd7ba494d423",
+      "section": "Precision water management",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:2025f0d23764c6d0c08ca67bec8cc9a88b5535685e1dd361973a74226d4c3b47",
+      "text": "acillus and Pseudomonas promote plant growth and health by producing phytohormones and improving nutrient availability (Tariq et al., 2022; Noman et al., 2021). Furthermore, the release of organic acids by roots lower rhizosphere pH, alter redox conditions, and increase the solubility of phosphorus and certain micronutrients (Noman et al., 2023).",
+      "textSha256": "2025f0d23764c6d0c08ca67bec8cc9a88b5535685e1dd361973a74226d4c3b47",
+      "section": "Root exudates and rhizosphere microbiology in nutrient-poor soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:20d15cc0b8a21d752e74f08d23b450508ccfe4ee8fe8a7c1d4e651feea414d75",
+      "text": "The rhizosphere is a dynamic signalling hub, where environmental stimuli are perceived and translated into coordinated responses among plant roots, microorganisms, and the surrounding soil (Ayangbenro et al., 2022). Under arid and semi-arid conditions, variations in water availability, salinity, temperature, and nutrient supply can alter root growth, carbon allocation, and the composition of root exudates (Hrynkiewicz and Baum, 2011). These changes influence microbial recruitment and activity, thereby affecting plant adaptation and soil functioning (Figure 1). Root exudates, including sugars, amino acids, organic acids, and secondary metabolites, play important roles in shaping rhizosphere microbial communities (Handakumbura et al., 2021; Wen et al., 2022). Their composition varies with plant developmental stage and environmental conditions.",
+      "textSha256": "20d15cc0b8a21d752e74f08d23b450508ccfe4ee8fe8a7c1d4e651feea414d75",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:22d5f5399bb45256723e1b17f6dc5a9cd6ea595f0a5ec5bba0cec1ee8e1f245c",
+      "text": "Soil degradation in arid and semi-arid regions is a self-reinforcing process driven by unsustainable land-use practices and environmental stresses (Zhou et al., 2018). It is often associated with vegetation loss, overgrazing, or poor land management, which reduces ground cover and exposes the soil to wind and direct solar radiation. These pressures accelerate the depletion of already limited soil organic carbon (SOC) stocks, increase soil erosion, and further reduce soil fertility and productivity (Kopittke et al., 2025). Climate change, urbanization, and industrial pollution further boost environmental pressures, contributing to soil compaction, salinization, crust formation, and biodiversity loss in dryland ecosystems (Dragović and Vulević, 2020).",
+      "textSha256": "22d5f5399bb45256723e1b17f6dc5a9cd6ea595f0a5ec5bba0cec1ee8e1f245c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:23923c1c691eb842c8dfdf2e310151176f14f995259095e8bbab070f5c611a05",
+      "text": "Plants release sugars, amino acids, organic acids, phenolics, and other metabolites that serve as microbial substrates and chemical signals. Beneficial microorganisms, including plant-growth-promoting bacteria and arbuscular mycorrhizal fungi (AMF), can influence nutrient mobilization, root growth, water uptake, and plant defence (Li et al., 2021b; Chai and Schachtman, 2022). These interactions are also linked with phytohormones that control root plasticity and stress responses, including abscisic acid (ABA), auxins, cytokinins (CKs), jasmonic acid (JA), salicylic acid (SA), and ethylene (Kaya, 2024; Altaf et al., 2025; Sharma et al., 2023). Therefore, the rhizosphere is a potential hub for plant–microbe interaction and communication in response to environmental signals. Recent reviews have reported on rhizosphere microorganisms in dryland ecosystems (Kumar et al., 2023), dryland restoration (Thapa et al., 2023), rhizosphere exudation (Sharma et al., 2021), and conservation agriculture (Stapleton et al., 2024). However, an integrated understanding of the connection between root structure, exudation, microbial attraction, phytohormonal signalling, root turnover, soil aggregation, an",
+      "textSha256": "23923c1c691eb842c8dfdf2e310151176f14f995259095e8bbab070f5c611a05",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:25b91815ea1a4af017a2d0e2039a0dde811164df4aa2a54c6e3e666d3ebd8e5d",
+      "text": "Future research should move beyond single-factor approaches towards integrated, field-based experiments that examine root traits, exudate chemistry, microbial community dynamics, phytohormonal signalling, soil carbon, and water movement. Combining root phenotyping and rhizosphere microbiome analysis with metabolomics, transcriptomics, proteomics, and stable-isotope tracing could clarify how plant–microbe signalling changes over time and contributes to soil recovery. These links should be examined under combined stresses using experiments integrating root anatomy, endodermal-barrier phenotyping, exudate metabolomics, microbiome profiling, and transcriptomic and proteomic analyses of osmotic perception and CrRLK1L–RALF signalling. Targeted mutants or gene editing, hormone measurements, and isotope tracing could help in exploring the roles of exudation and microbial signals in plant responses.",
+      "textSha256": "25b91815ea1a4af017a2d0e2039a0dde811164df4aa2a54c6e3e666d3ebd8e5d",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:25ca61f713a4b36ddbe36739add8419784cbb1b8b9efc307f8477c5f156741f1",
+      "text": "Under stress, changes in root exudation may selectively recruit beneficial microorganisms that improve nutrient availability and plant stress tolerance (Vives-Peris et al., 2017; Kumar et al., 2023; Li et al., 2021a). Root exudation therefore represents an active mechanism of plant–microbe communication rather than simply a pathway of carbon loss. PGPRs and AMF can enhance nutrient uptake, regulate root architecture, improve water acquisition, and modify plant hormone metabolism (Noman et al., 2021; Alzate Zuluaga et al., 2024). AMF hyphae can also extend soil exploration beyond the root surface, improving access to water and nutrients. In return, microbial metabolites and signalling compounds influence plant growth, defence, and stress responses (Steinkellner et al., 2007). A further layer of defence comes from root anatomy. It has been demonstrated that when the endodermal barrier is compromised, the spatial structure of root microbial colonization is affected, and glutamine exudation also contributes to microbiome assembly to maintain protection (Lu et al., 2026). Salinity and drought are known to remodel suberin and lignin barriers, which affect the selection of microbial commu",
+      "textSha256": "25ca61f713a4b36ddbe36739add8419784cbb1b8b9efc307f8477c5f156741f1",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:2cdb0c9a90503dcd21bbb77a34e2189f90878511a24852fd6c198b80e0e43121",
+      "text": "y, improves soil aggregate stability, and reduces drought stress to cropping systems (Mjokwe et al., 2025).",
+      "textSha256": "2cdb0c9a90503dcd21bbb77a34e2189f90878511a24852fd6c198b80e0e43121",
+      "section": "Conservation agriculture adapted to aridity",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:3079cd4d25a8bb0c55c9cddc0998363ffaff6ccd847152989fad6e360c547877",
+      "text": "Plant roots release exudates into the rhizosphere, where they modify soil properties, enhance nutrient mobilisation and availability, improve stress tolerance (Table 1), and support long-term plant adaptation (Sun et al., 2021; Sharma et al., 2021). Root exudates also promote the mobilization of soil organic matter (SOM) and mineral uptake by stimulating beneficial microbial populations under stress conditions (Upadhyay et al. 2025; Wen et al., 2022). Plants release approximately 11–40% of their photosynthetically fixed carbon through root exudation (Zhalnina et al., 2018). For example, legumes release flavonoids that facilitate nodule formation (Ndakidemi and Dakora, 2003), while Ocimum basilicum L. secretes rosmarinic acid, which can inhibit certain undesirable microorganisms associated with septal disruption (Sun et al., 2021). Root exudates contain amino acids, sugars, enzymes, and secondary metabolites that serve as nutrient sources and chemical signals for soil microorganisms (Handakumbura et al., 2021). These compounds also attract beneficial microorganisms, including plant growth-promoting rhizobacteria (PGPR) and mycorrhizal fungi (Ijaz et al., 2024). PGPR genera such as B",
+      "textSha256": "3079cd4d25a8bb0c55c9cddc0998363ffaff6ccd847152989fad6e360c547877",
+      "section": "Root exudates and rhizosphere microbiology in nutrient-poor soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:4064d246701dd83412bc375c14e780209d4e787ad2362c14f0c6fb471ac7c074",
+      "text": "Several studies have reported changes in root exudate composition that help plants in alleviating salinity stress (Kumar et al., 2023). Although salinity stress has been associated with reduced amino acid concentrations in root exudates, proline typically accumulates within plant tissues as part of the plant adaptive response to osmotic and oxidative stress (Ijaz et al., 2026; Li et al. 2022a). Proline concentrations in root exudates also change in response to stress, depending on the plant species and experimental conditions (Vives-Peris et al., 2017). Salinity stress has also been associated with changes in the release of fatty acids, including stearic acid and palmitoleic acid, as well as increased secretion of phenolic compounds (Li et al., 2021a; Ijaz et al., 2023; Li et al., 2022a). In Limonium sinense, the release of organic acids and benzene derivatives under salinity stress has been reported to promote the growth of Bacillus flexus KLBPM 491, potentially contributing to salinity stress mitigation (Xiong et al., 2020).",
+      "textSha256": "4064d246701dd83412bc375c14e780209d4e787ad2362c14f0c6fb471ac7c074",
+      "section": "Root exudates and rhizosphere microbiology in nutrient-poor soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:40ac4ebea293abb2ab443d68b1986f4eb262ca7c2b2f3ac8de7245fe7cc408ad",
+      "text": "Fine roots are thin roots that grow underground and play an important role in water and nutrient uptake. They also contribute substantially to net primary productivity (NPP), reflecting their growth, turnover, and allocation of photosynthetically derived carbon belowground (Song et al., 2022). Fine roots can account for approximately 22% of forest NPP, highlighting their significant contribution to plant carbon allocation and belowground productivity (McCormack et al., 2015). Fine-root biomass also provides valuable insights into how plants allocate biomass to roots relative to other organs to support growth and survival (McCormack et al., 2015). Fine roots are generally concentrated near the soil surface, although their distribution varies considerably with water and nutrient availability, plant species, rooting characteristics, soil structure, and physical barriers (Liu et al., 2022b). Fine roots can be broadly classified into two groups based on their function: short-lived absorptive roots and longer-lived transport roots. Absorptive fine roots are typically lower-order roots that primarily facilitate water and nutrient uptake. In contrast, higher-order transport roots generally",
+      "textSha256": "40ac4ebea293abb2ab443d68b1986f4eb262ca7c2b2f3ac8de7245fe7cc408ad",
+      "section": "Fine roots",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:592de01e7686847275f6801b2cd39254ad5cc509ba97728c170bacfd7192cdb6",
+      "text": "ding soil moisture, bulk density, pH, electrical conductivity, and temperature, influence root production, mortality, decomposition, and turnover (Pausch and Kuzyakov, 2018).",
+      "textSha256": "592de01e7686847275f6801b2cd39254ad5cc509ba97728c170bacfd7192cdb6",
+      "section": "Root turnover as primary pathway for SOC in arid zone",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:5ccf082ed1c1921aa4daa37a9e005ab077d2c314a51acb2ba714c545ea3029b0",
+      "text": "Desertification is a major form of land degradation in arid regions that can disrupt soil pore structure and connectivity, increase susceptibility to compaction, and reduce water infiltration (Roy et al., 2024; Maia et al., 2025). In recent decades, dryland ecosystems have experienced an increase in the extent and severity of desertification due to climatic variability and human activities, raising the risk of potentially irreversible land degradation (Huang et al., 2020). Land degradation currently affects approximately one-quarter of the world’s land surface and more than one billion people globally, with desertification projected to affect up to 78% of drylands by 2030 (Jain et al., 2024). Continued dependence on dryland resources places additional pressure on these fragile ecosystems, contributing to the annual loss of nearly 15 billion tons of soil and threatening global food security and environmental sustainability (Ali et al. 2017; Huang and Zhai, 2023).",
+      "textSha256": "5ccf082ed1c1921aa4daa37a9e005ab077d2c314a51acb2ba714c545ea3029b0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:5f289fe2dfd1c1fd529c4bd8fc87221eabd75b019b67882b7b4f861102d5d318",
+      "text": "The rhizosphere represents a critical interface linking plant adaptation, microbial interactions, and soil restoration in arid and semi-arid environments. Root architecture, root exudation, microbial recruitment, phytohormonal signalling, root turnover, and soil aggregation are interconnected processes through which plants respond to environmental stress and influence soil properties. These interactions regulate water and nutrient uptake, microbial activity, soil aggregation, carbon stabilization, and ecosystem resilience. The rhizosphere can therefore be viewed as a potential signalling hub linking plant-level adaptation with soil-level restoration. Environmental stress-induced changes in root development and exudation can alter microbial recruitment and activity, while root growth and turnover contribute carbon and structural inputs to soil. In turn, microbial signals and metabolites can influence nutrient availability, hormone metabolism, and root development.",
+      "textSha256": "5f289fe2dfd1c1fd529c4bd8fc87221eabd75b019b67882b7b4f861102d5d318",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:6a6fcc7a807e7bc7a8f27c9804ef832f2a48d2c2ebf2c7b5da7f72de0cdf634b",
+      "text": "In drylands, fine-root turnover is an adaptive mechanism that allows plants to respond rapidly to drought and nutrient deficiencies. Fine-root mortality and regrowth facilitate nutrient recycling and supply organic matter to the soil (Lin et al., 2023). In arid-zone plant species, high rates of fine-root production and turnover have been reported, contributing to carbon and nutrient inputs through root decomposition (Tian et al., 2022). Fine-root turnover rates of 1.28–2.12 times per year have been reported in the arid regions of northwestern China, highlighting the potential importance of fine-root dynamics in SOC accumulation under water-limited conditions (Gao et al., 2023).",
+      "textSha256": "6a6fcc7a807e7bc7a8f27c9804ef832f2a48d2c2ebf2c7b5da7f72de0cdf634b",
+      "section": "Root turnover as primary pathway for SOC in arid zone",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:6b87c82f9998d293c3b24befa11abb8e32a24c4dfc45e3ec486cd4ecfbe2adfb",
+      "text": "The effectiveness of management practices, including native perennial revegetation, conservation agriculture, organic amendments, biochar application, crop diversification, and precision irrigation, depends on local environmental conditions. Potential trade-offs must also be considered. For example, biochar may increase soil pH in already alkaline soils, crop residues used as amendments may compete with livestock feed requirements, and cover crops may consume scarce soil water. Similarly, excessive irrigation in poorly drained soils can promote salt accumulation, while deep-rooted trees may improve soil structure and carbon inputs but compete with other vegetation for limited water. Restoration strategies should therefore be selected according to soil characteristics, water availability, salinity, climate, vegetation composition, and socioeconomic constraints.",
+      "textSha256": "6b87c82f9998d293c3b24befa11abb8e32a24c4dfc45e3ec486cd4ecfbe2adfb",
+      "section": "Conclusion and future perspectives",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:73641f2941de613117840f3d38acee6d182054ea7960ba1f668ff7f20d9fe828",
+      "text": "Crop rotation is vital in arid regions for viable production. A combination of deep-rooted and shallow-rooted species enables the utilization of more than one soil layer to ensure water and nutrient availability for crop growth, resulting in greater resource-use efficiency (Thapa et al., 2023). Crop rotation also brings benefits to soil health through increased nutrient cycling and biodiversity in the soil ecosystem, as well as pest and disease control. Legume seeding enhances nitrogen enrichment, and deep-rooted crops promote recovery of nutrients from subsoil horizons (Yang et al., 2024). Therefore, diversified rotations can enhance soil health, increase system resilience, and promote long-term productivity in dryland agriculture (Gorooei et al., 2023). Phytoremediation using native deep-rooted perennials and conservation agriculture practices are supplementary practices that can be used to help restore degraded arid soils, sequester soil organic carbon, improve water-use efficiency, and promote a more sustainable production system in water-limited environments (Wang et al., 2026b; Yihune et al., 2026; Padmavathiamma et al. 2014).",
+      "textSha256": "73641f2941de613117840f3d38acee6d182054ea7960ba1f668ff7f20d9fe828",
+      "section": "Conservation agriculture adapted to aridity",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:768b50e88ce4792ec022912b1b32cfbf314014a91de16f7e012201a9c1c17e7b",
+      "text": ", salinity, heat, and nutrient stress influence hormonal networks, root plasticity, and exudation, linking stress perception to the rhizosphere microbial community.",
+      "textSha256": "768b50e88ce4792ec022912b1b32cfbf314014a91de16f7e012201a9c1c17e7b",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:79047d9158a44e68d6b453454fed45f7f432393b6b930463d10ab287972e70bb",
+      "text": "SOC originates from various plant-derived inputs, including aboveground litter, roots, and mycorrhizal fungi (Jackson et al., 2017). Belowground carbon inputs are particularly important for SOC accumulation in arid and semi-arid ecosystems, where aboveground biomass production is often limited due to drought stress (Iizumi and Wagai, 2019). Root-derived carbon contributes to soil health and carbon storage, while intensive land use can accelerate grassland degradation and reduce soil fertility (Dijkstra et al., 2021). Soil carbon sequestration is influenced by root turnover, root exudation, and root decomposition, all of which contribute substantially to belowground carbon inputs (Bardgett et al., 2014). An estimated 22–60% of photosynthetically fixed carbon is allocated belowground to root growth and rhizosphere processes (McCormack et al., 2015). Consequently, root turnover and decomposition can provide substantial organic matter inputs to the soil, complementing those derived from aboveground litter. Root-derived carbon is also stabilized in long-term SOC pools through its interactions with soil minerals and physical protection within soil aggregates. Environmental factors, inclu",
+      "textSha256": "79047d9158a44e68d6b453454fed45f7f432393b6b930463d10ab287972e70bb",
+      "section": "Root turnover as primary pathway for SOC in arid zone",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:8002aabcf5ee6e19896d05e7df50bc4403815e1ed3b25355e3833dc9c88d7718",
+      "text": "Organic matter can interact with mineral particles and become physically protected within soil aggregates, thereby reducing its accessibility to decomposers and enhancing SOC persistence (Yao et al., 2020). Root activity modifies the physical and chemical properties of the surrounding soil through root growth, nutrient uptake, and the release of organic compounds (Holz et al., 2024). Root exudates can promote soil particle aggregation, facilitate aggregate formation and stabilization, and increase the deposition of plant-derived carbon in the rhizosphere (Qiao et al., 2025). Roots also influence aggregation by altering the chemical and osmotic conditions of the rhizosphere through nutrient uptake and the release of root-derived compounds. These processes can strengthen aggregate stability and improve resistance to erosion, thereby supporting soil and water conservation (Witzgall et al., 2024; Zhang et al., 2023; Wei et al., 2017).",
+      "textSha256": "8002aabcf5ee6e19896d05e7df50bc4403815e1ed3b25355e3833dc9c88d7718",
+      "section": "Soil aggregation",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:8962959a8552308c2cc6c9193d392d74c2ab973a64a7ed38931cf43abf211e61",
+      "text": "One of the fundamental concepts of conservation agriculture in arid areas is the idea of minimum or zero tillage. Over-disturbing soils will break down soil aggregates, impairs AMF networks, breakdown organic matter, which resulted in greater loss of soil moisture (Thapa et al., 2023). Reduced tillage can improve soil aggregate stability and support soil organic carbon retention, although its effects on water infiltration and evaporation depend on soil and climatic conditions. Minimizing soil disturbance can also preserve AMF networks, which facilitate phosphorus acquisition and may enhance crop nutrient uptake and productivity under drought stress (Haddaway et al., 2017). In dry farming, fallow conditions can be used for multiple benefits with the use of drought-tolerant cover crops (Blanco‐Canqui and Ruis, 2020). Cover crops help prevent soil erosion, retain soil moisture, inhibit the growth of undesirable weed species, and provide soil organic matter by intercepting plant growth and breaking down plant material (Yan and Arthur, 2025). Leguminous cover crops also enhance soil fertility by fixing nitrogen. Cover crops provide soil cover, which helps maintain soil microbial activit",
+      "textSha256": "8962959a8552308c2cc6c9193d392d74c2ab973a64a7ed38931cf43abf211e61",
+      "section": "Conservation agriculture adapted to aridity",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:8b8fde55b720d823b9c4b7a0e2a28141ff1d2e8074e34ccfd2d385546f8d4b39",
+      "text": "High soil salinity restricts water uptake and induces hyperosmotic stress in salt-sensitive plants. It also disrupts ion distribution and homeostasis across the plasma membrane, leading to nutrient imbalances and oxidative stress-induced cellular damage (Arif et al., 2020; Sun et al., 2025). Root exudates help in alleviating salinity stress by attracting beneficial microorganisms, modifying the rhizosphere environment, and supporting plant defence mechanisms (Kumar et al., 2023). Salinity stress also alters rhizosphere microbial communities. For example, changes include increases in specific bacterial populations, including an increase in fluorescent bacteria in rice plants (Wang et al., 2025). Root exudates contribute to physiological and ecological processes by supplying nutrients and mediating interactions between plants and soil microorganisms (Li et al., 2018). Arbuscular mycorrhizal fungi (AMF) can further improve plant water uptake under salinity stress by increasing root hydraulic conductivity (Evelin et al., 2019).",
+      "textSha256": "8b8fde55b720d823b9c4b7a0e2a28141ff1d2e8074e34ccfd2d385546f8d4b39",
+      "section": "Root exudates and rhizosphere microbiology in nutrient-poor soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:8d13b1eaf0f553ca1c50e353b4819c935e0156673ed0e4f1b7d1545516109144",
+      "text": "However, precision irrigation does not necessarily reduce salinity risks (Wang et al., 2018). Although drip irrigation can reduce evaporative water loss, it may redistribute dissolved salts towards the margins or lower boundaries of the wetted soil volume. Under conditions of inadequate drainage or leaching, prolonged use can result in spatially heterogeneous salt accumulation around the root zone. Its effectiveness therefore depends on irrigation-water quality, soil texture, drainage conditions, crop water requirements, irrigation scheduling, and the need for periodic leaching (Anjum et al., 2023; Xing and Wang, 2024; Huang et al., 2024). Installation, maintenance, and energy costs may also limit adoption by farmers with restricted resources. Consequently, precision irrigation should be considered a strategy for improving water-use efficiency and supporting rhizosphere functioning, rather than a standalone solution for salinity management. Its long-term benefits depend on integrating appropriate irrigation practices with effective drainage and salinity monitoring.",
+      "textSha256": "8d13b1eaf0f553ca1c50e353b4819c935e0156673ed0e4f1b7d1545516109144",
+      "section": "Precision water management",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:b057e185fe439d51b943f6e48bcc916e589c5ee49cf7bc1e152690713ac8fe65",
+      "text": "d SOC dynamics remains limited. Therefore, addressing this gap is important for improving soil function in degraded arid environments.",
+      "textSha256": "b057e185fe439d51b943f6e48bcc916e589c5ee49cf7bc1e152690713ac8fe65",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:c55052ffe0caa2f4f0fe1573ca3a925ee547640c330152a0bfd329f9c143ad09",
+      "text": "pends on soil mineralogy, microbial activity, and environmental conditions. In drylands, root turnover, soil moisture, temperature, and decomposition rates collectively determine the contribution of root-derived carbon to SOC accumulation (Tian et al., 2022). Therefore, promoting plant species with extensive root systems and relatively persistent root residues may help enhance carbon sequestration and improve soil resilience in dryland ecosystems.",
+      "textSha256": "c55052ffe0caa2f4f0fe1573ca3a925ee547640c330152a0bfd329f9c143ad09",
+      "section": "Root turnover as primary pathway for SOC in arid zone",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:cb12c248eeb4655f1fac297d7d78e4f2da7955ec05d202f440fc9be81af61623",
+      "text": "The rhizosphere is a dynamic environment shaped by root systems, where plants interact with microorganisms and their surrounding physical and chemical environment (Noman et al., 2023). Root growth modifies soil structure and pore connectivity, while root exudates release carbon compounds and chemical signals that influence microbial recruitment, nutrient mobilization, and microbial activity (Zhalnina et al., 2018). Rhizosphere microorganisms, in turn, can affect nutrient availability, produce plant growth-promoting substances, modulate phytohormone metabolism, and influence plant responses to environmental stress (Hrynkiewicz and Baum, 2011; Handakumbura et al., 2021; Alzate Zuluaga et al., 2024). Thus, the rhizosphere represents a dynamic interface where physical, chemical, microbial, and plant processes interact through the exchange of resources and signals.",
+      "textSha256": "cb12c248eeb4655f1fac297d7d78e4f2da7955ec05d202f440fc9be81af61623",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:d966d652fef92f29bec5cccf8f7734d46873ab79efb08f258aa43dfc1b02af98",
+      "text": "Phytohormones provide an additional regulatory layer in this signalling network. Auxin and ABA regulate root development and drought responses, while cytokinins influence root–shoot growth balance (Sharma et al., 2023; Nishiyama et al., 2011; Ahmad et al., 2023). JA and SA contribute to defence and stress signalling (Ghorbel et al., 2021). These hormonal pathways interact with root development and metabolism, while microbial signals can modify plant hormone networks, and plant hormonal status can influence root exudation. This reciprocal communication connects environmental stress perception with root plasticity, microbial recruitment, and hormonal regulation (Mhlongo et al., 2018; Li et al., 2024; Ghosh and Roychoudhury, 2024; Li et al., 2026; Zhang et al., 2022). The perception of stress through phase separation has been proposed as a mechanism by which plant cells sense water deficiency and osmotic changes and activate downstream signalling (Deng and Ouyang, 2026). CrRLK1L receptor-like kinases, which monitor cell-wall status, are involved in biotic and abiotic stress signalling in crops (Wang et al., 2026a). These sensing mechanisms provide common pathways through which drought",
+      "textSha256": "d966d652fef92f29bec5cccf8f7734d46873ab79efb08f258aa43dfc1b02af98",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:def85618e4ba06a49985d3d584c33a1b1a5a9e22d9e026c6a71da297441f7031",
+      "text": "Arid soils face various interrelated constraints that severely limit agricultural productivity and plant growth, mainly due to highly variable water availability and evaporation rates (Naorem et al., 2023). Poor soil fertility is also common, as these soils generally contain low levels of organic matter, resulting in reduced microbial activity, limited nutrient availability, and impaired nutrient cycling (Nyuma and Churu, 2022; Stapleton et al., 2024). Salinity stress is a major constraint in the root zone, where the evaporative concentration of salts causes ion toxicity and osmotic stress in plants (Maghchiche et al., 2010; Ijaz et al., 2026). In addition, poor soil structure reduces water infiltration, porosity, and root penetration, which further intensifies drought stress. The removal of vegetation, combined with high temperatures, increases soil vulnerability to wind and water erosion, contributing to long-term topsoil degradation and loss (Nielsen and Ball, 2015; Naorem et al., 2023).",
+      "textSha256": "def85618e4ba06a49985d3d584c33a1b1a5a9e22d9e026c6a71da297441f7031",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:e781076655abbb084195697d516c2ae7aa14d3eb03f5c1a38a848c5a063b7b91",
+      "text": "nities linked with plant roots under stress. Root microbiota can shape developmental traits, including tillering, linking microbial signals at the root zone to facilitate shoot growth and sustainable crop management (Shi et al., 2025).",
+      "textSha256": "e781076655abbb084195697d516c2ae7aa14d3eb03f5c1a38a848c5a063b7b91",
+      "section": "Rhizosphere as a signalling hub linking plants, microorganisms and soil",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:e87e79f38074dbceba33f6c63f36f41e54f25d6a3e1c04dd166f065bf6669bdc",
+      "text": "Therefore, this review explores the rhizosphere as a potential functional and signalling interface linking plant adaptation with soil rehabilitation in arid and semi-arid environments. Moreover, root architecture, root exudation, microbial interactions, root turnover, and soil carbon dynamics, and the integration of plant–microbe interactions with phytohormonal signalling under arid soil conditions are also explored.",
+      "textSha256": "e87e79f38074dbceba33f6c63f36f41e54f25d6a3e1c04dd166f065bf6669bdc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:e8dcb3ea40c4d61966b2318f01faa4fde09df0572b76aaba28e99218f8f5f6f4",
+      "text": "Root size and architecture are important determinants of a plant’s ability to access water and nutrients efficiently from the soil (Rabbi et al., 2018). The root system plays a fundamental role in plant growth and development by anchoring plants in the soil and facilitating the uptake of water and dissolved nutrients (Kou et al., 2022). Root system architecture (RSA) describes the spatial arrangement and distribution of roots within the soil profile (Pandey and Bennett, 2024). It is characterized by several traits, including root length, branching patterns, growth angle, and diameter. Other important RSA traits include rooting depth, root-to-shoot ratio, root length density (RLD), root surface area, root volume, root distribution, root tip frequency, and root hair development (Zhang et al., 2020; Siddiqui et al., 2021). These traits influence how plants respond to variations in water availability and nutrient supply by regulating soil exploration and resource acquisition under changing environmental conditions. In particular, root distribution throughout the soil profile and RLD are closely associated with the efficiency of water and nutrient uptake (Kou et al., 2022).",
+      "textSha256": "e8dcb3ea40c4d61966b2318f01faa4fde09df0572b76aaba28e99218f8f5f6f4",
+      "section": "Root-mediated mechanisms for arid soil remediation",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:f0fb61c82464f95d117a61b80803be898eaf888e5e27e9e8ab124d767bdd2870",
+      "text": "Soil aggregates are naturally occurring groups of soil particles that play a crucial role in soil structure and function (Liu et al., 2023). The physical binding of soil particles by plant roots contributes to aggregate formation, while root growth and decay create pores and channels that provide sites for aggregate development and stabilization. Understanding plant–root–soil interactions across different spatial scales is therefore essential for explaining the formation and modification of soil structure in the rhizosphere (Rötzer et al., 2023). Soil aggregation is also closely associated with the stabilization and sequestration of soil organic carbon (SOC). Approximately 90% of SOC in the surface soils of terrestrial ecosystems has been estimated to be associated with soil aggregates (Chen et al., 2024).",
+      "textSha256": "f0fb61c82464f95d117a61b80803be898eaf888e5e27e9e8ab124d767bdd2870",
+      "section": "Soil aggregation",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:f20126ee47d97d1b81788af0cde158e199d2012ee8e7f231730d310e059d405a",
+      "text": "The restoration value of deep-rooted vegetation, however, depends strongly on local water availability, species characteristics, and landscape hydrology (Tariq et al., 2024). Deep-rooted species are not always beneficial in water-limited environments because their water uptake may intensify competition with neighboring vegetation and reduce groundwater recharge under certain hydrological conditions (Li et al., 2021a). The use of potentially invasive or non-native species may also pose additional ecological risks. Therefore, species selection should consider not only rooting depth but also water-use strategies, drought tolerance, invasiveness, groundwater dependence, and local plant communities. Assessing the effectiveness of vegetation restoration should consequently consider both soil-building benefits and water demands. Species such as Leptochloa fusca and Panicum turgidum have been investigated for saline-soil reclamation and their ecological roles in arid environments, respectively (Akhter et al., 2003; Heneidy and Halmy, 2009). However, the suitability of candidate restoration species depends on regional nativeness, soil conditions, climate, and hydrological characteristics. L",
+      "textSha256": "f20126ee47d97d1b81788af0cde158e199d2012ee8e7f231730d310e059d405a",
+      "section": "Vegetation-based restoration with native, deep-rooted perennials",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:f662a7f64a1c8eff542dbef69c373e025d515016ba240405db2b2849b522f17b",
+      "text": "Lignin is a complex phenolic polymer that provides structural strength to plant tissues and contributes to the regulation of water and solute transport in roots (Reyt et al., 2021). It is associated with cellulose and hemicellulose in plant cell walls and can reduce the biodegradability of structural carbohydrates, thereby slowing decomposition (Higuchi, 2006). During decomposition, lignin can release aromatic and polyphenolic compounds that contribute to the formation of persistent soil organic matter and long-term carbon storage. Root residues, particularly those of woody species, can contain 18–25% lignin and may therefore contribute to relatively stable soil carbon pools (Almendros and González-Pérez, 2025). Similarly, suberin, a hydrophobic biopolymer found in root tissues, is relatively resistant to microbial decomposition. Its complex chemical structure can limit microbial and enzymatic accessibility, slow decomposition, and potentially increase the residence time of root-derived carbon in soil (Harman-Ware et al., 2021). Consequently, plant species with lignin- and suberin-rich roots may contribute to persistent SOC pools, although the extent of carbon stabilization also de",
+      "textSha256": "f662a7f64a1c8eff542dbef69c373e025d515016ba240405db2b2849b522f17b",
+      "section": "Root turnover as primary pathway for SOC in arid zone",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:fbc7ce177c109a3184c7c34c722a21644152cdfe92421d6e1c3e37103a52690e",
+      "text": "Deep roots are found in a wide range of plant species and play an important role in accessing water from deeper soil layers (Fan et al., 2017). Hydraulic redistribution, also known as hydraulic lift, is a process through which plants passively transfer water from moist, deeper soil layers to drier, shallower layers via their root systems (Tariq et al., 2025). Deep roots facilitate this process and improve access to water stored in deeper soil horizons (Lilley and Kirkegaard, 2016). Water transferred from moist to drier soil layers through deep roots has several functions: (i) mobilizing nutrients that are otherwise inaccessible in dry soil; (ii) reducing soil resistance to root penetration; and (iii) helping roots survive in extremely dry soil horizons and resume activity when rainfall returns (Bachofen et al., 2024; Ahuja, 2022). Therefore, deep roots are essential for accessing water and nutrients from deeper soil layers. Some plant species develop deep root systems rapidly; for example, fig trees can extend their roots downward by approximately 0.55 m within 1–10 months after planting (Negahban et al., 2026).",
+      "textSha256": "fbc7ce177c109a3184c7c34c722a21644152cdfe92421d6e1c3e37103a52690e",
+      "section": "Deep root",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:fd55b40ec4e543d1cb94cbc73c8889290083e7f3f88f87505fb2a5970a49f518",
+      "text": "Native, deep-rooted perennial grasses, shrubs, and trees contribute to the restoration of degraded arid landscapes by modifying soil structure, increasing belowground carbon inputs, reducing erosion, and improving water and nutrient acquisition (Tariq et al., 2024; Xiong et al., 2022). Their extensive root systems provide physical stability, create biopores, promote rhizodeposition, and stimulate microbial activity. Deep-rooted species can also access water and nutrients from soil layers unavailable to shallow-rooted annual crops, while root turnover can increase long-term SOC accumulation (Schenk and Jackson, 2005; Zhou et al., 2012).",
+      "textSha256": "fd55b40ec4e543d1cb94cbc73c8889290083e7f3f88f87505fb2a5970a49f518",
+      "section": "Vegetation-based restoration with native, deep-rooted perennials",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:fe9b62ed4ee7884e080074732eca25ff234e222971e0c0e6e65176cb8502845e",
+      "text": " have longer lifespans and function in water and nutrient transport, resource storage, and structural support (Li et al., 2021b; Xing et al., 2024; Li et al., 2022b).",
+      "textSha256": "fe9b62ed4ee7884e080074732eca25ff234e222971e0c0e6e65176cb8502845e",
+      "section": "Fine roots",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005220:feffdc641bf4acce33acdf3f0d7bec8c911f1e86481801d569df44f85f620ae8",
+      "text": "ong-term restoration assessments should therefore monitor soil water balance, soil organic carbon (SOC), microbial community composition, vegetation diversity, and ecosystem water use to evaluate both soil-building benefits and potential ecological trade-offs.",
+      "textSha256": "feffdc641bf4acce33acdf3f0d7bec8c911f1e86481801d569df44f85f620ae8",
+      "section": "Vegetation-based restoration with native, deep-rooted perennials",
+      "source": {
+        "pmcid": "PMC13842309",
+        "doi": "10.3389/fpls.2026.2005220",
+        "url": "https://doi.org/10.3389/fpls.2026.2005220",
+        "title": "Rhizosphere as a potential signalling hub for plant adaptation and restoring degraded arid soil",
+        "authors": [
+          "Hongju Sun",
+          "Usman Ijaz",
+          "Jun Ye",
+          "Waqas ud Din Khan",
+          "Dejian Zhang",
+          "Muhammad Noman"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "09df16c128212498622ff47fef4684f84b15402e3561763b8ff1b68f7fb6e7db",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13842309&retmode=xml",
+        "retrievalSha256": "a7d5398fa7770ff51cfea18a353e08db4f5154923957756678a9a31fcc5dc861"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

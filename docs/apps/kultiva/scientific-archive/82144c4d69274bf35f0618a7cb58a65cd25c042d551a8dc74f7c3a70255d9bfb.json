@@ -1,0 +1,2231 @@
+{
+  "source": {
+    "pmcid": "PMC13844600",
+    "doi": "10.3389/fpls.2026.1976463",
+    "url": "https://doi.org/10.3389/fpls.2026.1976463",
+    "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+    "authors": [
+      "Deming Zhang",
+      "Yuxin He",
+      "Haichao Zhang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+    "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1976463:0532dc17204228f90f5f78b46a7126112762fc12189f7cd60bf0f2515b0f33f8",
+      "text": "me on the basis of UAVs’ flight speed and scanning width for UAV coverage task allocation and path preplanning, and developed an integrated framework (Chen et al., 2026) combining MCR allocation, rotation strategy for irregular polygonal regions and improved ant colony algorithm to assign tasks rationally; both methods effectively enhanced the multi-region coverage efficiency for multiple UAVs.",
+      "textSha256": "0532dc17204228f90f5f78b46a7126112762fc12189f7cd60bf0f2515b0f33f8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:07571b1ca6c0854c133c4329be2f6327537a3cbfb96fca7f220697b5da4c8bf9",
+      "text": "When one UAV is assigned multiple subregions, a nearest-neighbor greedy strategy is used to optimize the visiting order. Starting from the exit of the previous subregion, the nearest unvisited subregion is selected as the next target until all assigned subregions have been visited. This reduces inter-region transfer distance without changing the region assignment result.",
+      "textSha256": "07571b1ca6c0854c133c4329be2f6327537a3cbfb96fca7f220697b5da4c8bf9",
+      "section": "Multi-region operation order optimization",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:07c3a25eb4a57362e5838ad7835caef51a5d73414eabea58485287fe74dea611",
+      "text": "The influence of subregion granularity was evaluated by varying the maximum boundary-cutting number in the task-assignment stage. As shown in Table 7, when no boundary cutting is allowed, the final number of subregions is 7 and CVT is 21.812412%. When the maximum boundary-cutting number is increased to 1, the final number of subregions becomes 8 and CVT decreases to 3.137861%. Further increasing the maximum boundary-cutting number to 2, 3, 4, 5, 6, or 8 does not change the result. Therefore, the selected value of 6 is not an over-tuned parameter; the assignment performance becomes stable once sufficient boundary-cutting flexibility is provided.",
+      "textSha256": "07c3a25eb4a57362e5838ad7835caef51a5d73414eabea58485287fe74dea611",
+      "section": "Parameter sensitivity analysis",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0a52dc6eaf01c4a23f78152fee14601078763504fd30b68a82d3aec698c41d57",
+      "text": "In summary, existing studies (Gao et al., 2019; Aggarwal and Kumar, 2020; Xi and Lin, 2024; Yang et al., 2024; Li et al., 2025; Zhang et al., 2025; Lu et al., 2026) have formed a relatively complete technical system for multi-UAV coverage path planning. Nevertheless, for large-area farmland remote-sensing acquisition with heterogeneous UAV teams and irregular concave plots, existing methods still suffer from some limitations include the lack of boundary-coverage optimization based on strip-wise image acquisition during decomposition, incomplete endurance accounting during assignment, and insufficient consideration of imaging swath width.",
+      "textSha256": "0a52dc6eaf01c4a23f78152fee14601078763504fd30b68a82d3aec698c41d57",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0bf32f19bcb0433393b5c085e5678ae423cd2d91b3db8eafc9dd4788384eba2b",
+      "text": "To ensure the coverage quality, endurance safety of the Heterogeneous UAVs in the decomposition region, the following constraints should be satisfied simultaneously.",
+      "textSha256": "0bf32f19bcb0433393b5c085e5678ae423cd2d91b3db8eafc9dd4788384eba2b",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0ccc5ea6d40e0af9fd1d9e637bfe7a687be99949a2734b38de3f5eb0f9105469",
+      "text": "To connect the swath setting with realistic imaging hardware, the practical parameters of an integrated multispectral gimbal camera (DJI P4 Multispectral) is adopted. The physical ground swath is derived from the following camera relation (Equation 19)",
+      "textSha256": "0ccc5ea6d40e0af9fd1d9e637bfe7a687be99949a2734b38de3f5eb0f9105469",
+      "section": "Imaging swath derivation and heterogeneous UAV parameters",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0ebc7a97969f8df07888c6c56c8982a1a94a6b8bb94723ded40fc9bf8d396274",
+      "text": "Multi-UAV coverage path planning generally contains three key components: region decomposition, task assignment, and trajectory planning. The performance of each component directly determines the efficiency and feasibility of the final operation plan.",
+      "textSha256": "0ebc7a97969f8df07888c6c56c8982a1a94a6b8bb94723ded40fc9bf8d396274",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0f39d8ee32a21030889a8a32054fb2c756c140d5de80e882838ed9bb188443ef",
+      "text": "This work studied coverage path planning for cooperative heterogeneous remote-sensing UAVs in complex concave farmland. Focusing on irregular field decomposition, heterogeneous UAV fleet load balancing, imaging coverage quality, and sortie-level endurance safety, a planning model was established with heterogeneous UAVs fleet makespan minimization as the global objective and single-sortie full-route distance minimization as the local objective. A two-step concave polygon convex decomposition algorithm based on AIP-GCD and WS-ATS was then proposed. Simulation results show that the proposed method achieves lower width sums than GA-GP in all three irregular fields, reducing the total width sum from 7.99 km to 7.93 km, and substantially reduces the number of convex subregions, providing a more regular geometric basis for subsequent boustrophedon coverage. Since UAV deconfliction is not considered in the proposed planner, future work has two directions: theoretical research on collision avoidance among UAVs and between UAVs and obstacles, and practical real UAV field experiments to verify the robustness and applicability of the proposed method in complex farmland.",
+      "textSha256": "0f39d8ee32a21030889a8a32054fb2c756c140d5de80e882838ed9bb188443ef",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:0f90c89ad578177ee79f653555bd61980b73f17b6c1df52c61d5bbe43638eed6",
+      "text": "Overall, the proposed method achieves lower width sums than GA-GP and greatly fewer subregions and smaller width sums than ear clipping in all three fields. Under identical fleet parameters, it also outperforms equal-area and performance-index assignment in load balance and makespan. The width sum, CVT, and Tmakespan jointly confirm its superior integrated planning performance for complex concave farmland.",
+      "textSha256": "0f90c89ad578177ee79f653555bd61980b73f17b6c1df52c61d5bbe43638eed6",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:150c27021db63097cbcdb7d971bcf46fcf485994a9541647676e7053820dfa25",
+      "text": "For each multispectral band of the considered camera, the sensor width is Ws=6.16 mm, the focal length is f=4.0 mm, and the pixel pitch is p=3.45μm. Three planned altitudes of 80 m, 100 m, and 120 m are assigned to the three heterogeneous UAVs, yielding physical swaths of 123.2 m, 154.0 m, and 184.8 m, and corresponding GSDs of 6.90 cm, 8.63 cm, and 10.35 cm per pixel, respectively, which lie in the centimeter-level range (approximately 6–10.4 cm/px) commonly used for field-scale crop monitoring. The lateral imaging-overlap ratio is set to ηmin=75%, which is the minimum overlap required for reliable feature-point matching and radiometric seam correction in multispectral orthophoto stitching. Consequently, the effective operating spacings of the three UAVs are 30.8 m, 38.5 m, and 46.2 m, respectively. Therefore, the acquisition speed, effective lateral spacing, transfer speed, physical imaging swath width, unit-time acquisition capacity, and maximum endurance distance of the heterogeneous UAVs are listed in Table 2.",
+      "textSha256": "150c27021db63097cbcdb7d971bcf46fcf485994a9541647676e7053820dfa25",
+      "section": "Imaging swath derivation and heterogeneous UAV parameters",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:17cb93a2dafbec698e4fb2dcbc6c589664ec2109180a0f85d231917e304cbbe0",
+      "text": "To provide a reasonable initial solution for the neighborhood search, a performance weight is first generated according to each UAV’s unit-time coverage capability. The normalized operation-performance index of UAV ui is defined as",
+      "textSha256": "17cb93a2dafbec698e4fb2dcbc6c589664ec2109180a0f85d231917e304cbbe0",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:1c8b771f3e6799a2ae743d281c4946a6fb3f5adabafd2bcc3886212906804165",
+      "text": "(1) Full-area assigned completeness: the union of all collection areas assigned to UAVs must completely cover the target farmland area, it is defined in Equation 8.",
+      "textSha256": "1c8b771f3e6799a2ae743d281c4946a6fb3f5adabafd2bcc3886212906804165",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:1d96f22bcf78df2e5de44a2919acc25e69eeb4ed340fbc4e003f63f7f9d5b6e7",
+      "text": "The coefficients of variation of task duration and heterogeneous UAV fleet makespans of the three assignment methods are shown in Figure 8; the complete numerical results are listed in Table 8, and the operation time and sortie number of each UAV obtained by the proposed method are further detailed in Table 9. The proposed method achieves the lowest CVT and Tmakespan in all three fields.",
+      "textSha256": "1d96f22bcf78df2e5de44a2919acc25e69eeb4ed340fbc4e003f63f7f9d5b6e7",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:1e5137610fb23d9cdc4816a217b73965a0dac0596ad84312cf984a5a04440db9",
+      "text": "UAV-based remote sensing has become an important data-acquisition technology in smart agriculture (Zhao et al., 2026). Visible-light, multispectral, thermal-infrared, and other sensors mounted on UAV platforms can rapidly acquire high-resolution farmland imagery and support crop-growth monitoring, pest and disease identification, yield estimation, and precision-management decisions (Xu et al., 2023; Zhang et al., 2023; Shan et al., 2024; Sun et al., 2024). In particular, multirotor UAVs equipped with gimbal imaging systems can perform stable low-altitude flight and collect multi-angle, high-precision images, providing a data foundation for fine-grained agricultural-condition perception in complex field scenarios. However, a single UAV is constrained by endurance, payload capacity, and imaging swath width, making it difficult to meet the rapid acquisition requirements of large farmland. Multi-UAV cooperative operation has therefore become a key direction for scalable precision-agriculture remote sensing. In practical field acquisition, UAV teams are often heterogeneous, and operation plots are frequently irregular concave polygons. Conventional manual route planning and experience-b",
+      "textSha256": "1e5137610fb23d9cdc4816a217b73965a0dac0596ad84312cf984a5a04440db9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2253c40c0dec82b541af0b3949495733cb5bac20fb6de57aab36840cc6e985cf",
+      "text": "Let Psub={P1,P2,…,PM} be the set of M non-overlapping convex subregions obtained from the previous section, and let Aq be the area of subregion Pq. A binary decision variable xi,q∈{0,1} is defined, where xi,q=1 means that subregion Pq is fully assigned to UAV ui. A continuous cutting-ratio variable λq∈(0,1) denotes the area proportion assigned to the current UAV after subregion Pq is cut along the width direction.",
+      "textSha256": "2253c40c0dec82b541af0b3949495733cb5bac20fb6de57aab36840cc6e985cf",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2458d972e4720736a328afe4d9e6b79ba30c96ace3f410b5b103ef7787668150",
+      "text": "(2) Spatial non-overlap of acquisition regions: the interiors of acquisition regions assigned to different UAVs are mutually disjoint, avoiding redundant imagery and unnecessary processing load, it is defined in Equation 9.",
+      "textSha256": "2458d972e4720736a328afe4d9e6b79ba30c96ace3f410b5b103ef7787668150",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:25c67f0df19795f7821a0bf9bd5ddde2aa68a8150418a084e3bda764921dde3d",
+      "text": "For non-convex operation areas with complex shapes, exact convex decomposition methods based on computational geometry have been widely used. (Georgy et al., 2025) used constrained Delaunay triangulation for initial decomposition and iteratively merged adjacent triangles through convexity checking, producing stable decompositions with fewer blocks even for complex polygons with holes. (Tang et al., 2021) proposed an optimal-region-decomposition-based coverage path-planning method for UAVs in port environments, in which an improved depth-first search algorithm merges decomposed subregions and a genetic algorithm optimizes the traversal sequence. (Lu et al., 2026) proposed a two-step construction strategy combining recursive decomposition and variable-neighborhood simulated annealing, achieving regular decomposition of concave polygonal subregions with globally minimized width sum and shortening coverage path length at the geometric level. For dynamic scenarios including disaster reconnaissance and incremental mapping, (Zerrouk et al., 2025) proposed a three-stage pipeline of fleet analysis, region decomposition, and trajectory generation for balanced region splitting and complete ar",
+      "textSha256": "25c67f0df19795f7821a0bf9bd5ddde2aa68a8150418a084e3bda764921dde3d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:25cbbec7ed412c0c2afb60e2b5d34b4f090517bf32af17292f52e43614d68ca1",
+      "text": "where ηoverlap,i,q≥ηmin is the actual lateral overlap ratio when UAV ui covers subregion Pq.",
+      "textSha256": "25cbbec7ed412c0c2afb60e2b5d34b4f090517bf32af17292f52e43614d68ca1",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:27a2603f90a96439cdd3c054f872deb5bfd9f6559309da9001f8a0c5d62af029",
+      "text": "where Hi is the flight altitude above ground, Ws is the sensor width, f is the focal length, p is the pixel pitch, GSDi is the ground sampling distance, and di is the effective lateral strip spacing after overlap.",
+      "textSha256": "27a2603f90a96439cdd3c054f872deb5bfd9f6559309da9001f8a0c5d62af029",
+      "section": "Imaging swath derivation and heterogeneous UAV parameters",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2a93828ae16c8dfe777d25066f0d7a64cd7327a111035f7312433694df7bac23",
+      "text": "The area-allocation statistics show that the proposed method uses the performance differences among UAVs. The UAV with the highest unit-time coverage capacity, u3 ( 2217.6 m2/s), is assigned a larger farmland area, while its flight time remains balanced through transfer-distance-aware neighborhood search; u2, with the lowest coverage capacity and narrower effective imaging capability, is assigned the smallest area. The proposed strategy transforms heterogeneous UAV capability into reduced completion time.",
+      "textSha256": "2a93828ae16c8dfe777d25066f0d7a64cd7327a111035f7312433694df7bac23",
+      "section": "Homogeneous-fleet ablation for heterogeneity utilization",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2c394c45521357b09de2e029b2fca01717e8b966714f8b5b0dba2e0687f49126",
+      "text": "A forward greedy strategy is used for multi-sortie splitting. Subregions are first sorted according to spatial proximity, and acquisition distance and inter-region transfer distance are accumulated in sequence. During accumulation, the algorithm checks whether the remaining endurance can support the next imaging strip and safe return to the base point. If the next strip would cause an endurance violation, the current sortie ends at the endpoint of the current imaging strip and a return route is planned. The next sortie resumes from the break point. Splitting preferentially occurs at strip endpoints, which preserves route integrity and reduces the difficulty of real UAV execution. The valid-sortie constraint is checked simultaneously to ensure that each sortie contains an effective acquisition segment.",
+      "textSha256": "2c394c45521357b09de2e029b2fca01717e8b966714f8b5b0dba2e0687f49126",
+      "section": "Multi-sortie splitting under full-route endurance constraints",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2c79bcd55ed58185928f81d9d8e5fe7c0aa1cfe7d794d80db94ef1aeeef10b66",
+      "text": "The baseline assigned area of each UAV is Ai*=ηi∑q=1MAq. A larger ηi means that UAV ui can cover a larger effective area per unit time and should therefore undertake a larger baseline workload. A greedy accumulation strategy is used to construct the initial assignment. Convex subregions are sorted by area in ascending order and accumulated for the current UAV. If the accumulated area remains below Ai*, the subregion is fully assigned; if it exceeds Ai*, the subregion is cut along the width direction so that the assigned area better matches the baseline value. After one UAV’s assignment is completed, the algorithm switches to the next UAV until all subregions are assigned. This initial solution is then refined by adaptive neighborhood search to correct load deviations caused by spatial position and transfer distance.",
+      "textSha256": "2c79bcd55ed58185928f81d9d8e5fe7c0aa1cfe7d794d80db94ef1aeeef10b66",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2ddd283d5f40041aa30284dfb9b88bce6e698cb5c8936c024676c2512d35f47a",
+      "text": "A three-level gradient neighborhood operator system is constructed to adaptively switch search behavior according to the current optimization state, balancing global exploration and local convergence accuracy.",
+      "textSha256": "2ddd283d5f40041aa30284dfb9b88bce6e698cb5c8936c024676c2512d35f47a",
+      "section": "Three-level gradient neighborhood operators",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2e86162a7d9931ed9bc96310ea38760c0c6fc7288795087493917c1c66245f32",
+      "text": "The outer-layer search is handled by a width-sum-guided adaptive tabu search algorithm, named WS-ATS. All improvement mechanisms are oriented toward minimizing the total subregion width, with the aim of improving global search ability and convergence stability.",
+      "textSha256": "2e86162a7d9931ed9bc96310ea38760c0c6fc7288795087493917c1c66245f32",
+      "section": "Width-sum-guided adaptive tabu search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2f801babb29f9cf30fb39088c062d36e0d5da9b313e34e910c4d89f51ba93c44",
+      "text": "Region decomposition is a prerequisite for decoupling a complex coverage task into single-UAV subtasks, and its quality directly affects the computational efficiency and energy consumption of subsequent path planning. For cooperative coverage in regular scenarios, (Gao et al., 2019) proposed an initial-position-based region partitioning algorithm that divides operation areas according to UAV initial positions, decomposing a multi-UAV coverage problem into several independent single-UAV subproblems and reducing solution complexity. (Yang et al., 2024) adopted a multi-directional rectangular partitioning strategy and incorporated detection-range and coverage-overlap constraints during partitioning to ensure effective coverage without blind zones in the resulting subregions.",
+      "textSha256": "2f801babb29f9cf30fb39088c062d36e0d5da9b313e34e910c4d89f51ba93c44",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:2fe49f4b6deb19e15483132f5e6589567bccc5de82ab7f4de25a2661a3cac976",
+      "text": "In terms of load balance, compared with the performance-index method, the proposed method reduces CVT from 28.492%, 21.812%, and 10.234% to 2.935%, 3.138%, and 1.614% for Fields 1, 2, and 3, respectively. The CVT values of all three fields are below 3.14%, indicating that transfer-distance-aware neighborhoods and width-direction boundary cutting effectively overcome the spatial load deviation caused by assigning area only according to vwork,iwi.",
+      "textSha256": "2fe49f4b6deb19e15483132f5e6589567bccc5de82ab7f4de25a2661a3cac976",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:35bf36d21f6f3fc0d8a62d18a6c6c4fe36e423d33ea6cb53f7b3ee465aa93cf0",
+      "text": "In GA-GP, each generation is divided into excellent, good, and ordinary strata according to fitness. Excellent individuals are fully retained, while good and ordinary individuals are inherited at rates of 20% and 25%, respectively. The remaining individuals are generated by roulette-wheel selection, single-point crossover, and gene-wise mutation. For reproducible results, the reference run uses the fixed random seed 20260717 in the first simulation. To evaluate stochastic robustness, both WS-ATS and GA-GP are additionally repeated with 30 paired independent seeds drawn from 20260700 to 20260800 in the second simulation. A time-matched GA-GP comparison is also performed by allowing repeated GA-GP restarts within the single-run computation budget of the proposed method.",
+      "textSha256": "35bf36d21f6f3fc0d8a62d18a6c6c4fe36e423d33ea6cb53f7b3ee465aa93cf0",
+      "section": "Comparative simulation settings",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:3edf55f118e8ab2403d37913a67adbf6655b46674bd53ac1219ba76c86d9bddd",
+      "text": "where L0 is the initial tabu length, γ is the adjustment coefficient, and Sold and Snew are the width sums of the previous and current generations, respectively.",
+      "textSha256": "3edf55f118e8ab2403d37913a67adbf6655b46674bd53ac1219ba76c86d9bddd",
+      "section": "Dynamic tabu mechanism driven by width sum",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:40916ff758d07fd9caaf7281f03d50449199c47ca84c26331f19e9960fe802f7",
+      "text": "The tabu-list length is adjusted dynamically according to the decrease rate of the width sum. During rapid convergence, the tabu length is shortened to encourage multi-directional exploration. During search stagnation, it is extended to avoid redundant cycles:",
+      "textSha256": "40916ff758d07fd9caaf7281f03d50449199c47ca84c26331f19e9960fe802f7",
+      "section": "Dynamic tabu mechanism driven by width sum",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:4105ed791eb807683493af4f0c24e301cae81c5f19b23c89af43b01059af4951",
+      "text": "To verify that the proposed assignment method actively exploits UAV heterogeneity rather than merely tolerating different UAV parameters, two homogeneous-fleet ablation references were constructed. In the first virtual homogeneous fleet, the three UAVs were forced to be identical, with vwork=10 m/s, vtrans=14 m/s, w=150.92 m, and Smax=30 km, so that each UAV had a unit-time coverage capacity of 1509.2 m2/s and the fleet total capacity ( 4527.6 m2/s) exactly equaled that of the heterogeneous fleet; all parameters except the imaging swath were identical to those of u1. In the second reference, all three UAVs used the u1 parameters ( w=123.2 m, fleet capacity 3696 m2/s). The same decomposition, assignment, and multi-sortie path-planning procedure was applied to the three fields in both cases. The results are summarized in Table 10.",
+      "textSha256": "4105ed791eb807683493af4f0c24e301cae81c5f19b23c89af43b01059af4951",
+      "section": "Homogeneous-fleet ablation for heterogeneity utilization",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:497b01f45cce5a39b716b86a909b9c50f1e0e220a72ceb065ab81ea8afdb597e",
+      "text": "The convergence curves of the best width sum obtained by WS-ATS and GA-GP are shown in Figures 3a, b. Because Field 1 has fewer concave vertices, WS-ATS obtains a stable solution from its initial sequence. For Fields 2 and 3, convergence occurs after approximately 28 and 18 generations, respectively, indicating that the 80-generation upper limit covers the main convergence process. GA-GP stabilizes within about 30 generations for all three fields, but its final width sums remain higher than those of the proposed method. This indicates that increasing the number of angle-chromosome iterations cannot fully compensate for the search-space restriction caused by a fixed decomposition order. A direct comparison of the width sums is shown in Figure 4.",
+      "textSha256": "497b01f45cce5a39b716b86a909b9c50f1e0e220a72ceb065ab81ea8afdb597e",
+      "section": "Comparative simulations with single fixed random seed",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:5384135388610fbe27a1d90d54009423c6e2ea4a46b7b52f50a3f99feb8ae443",
+      "text": "where β is the cutting-line inclination angle and αj is the legal cutting-angle interval of the jth concave vertex. By searching different concave-vertex cutting orders, the global optimal decomposition width sum is obtained as (Equation 5)",
+      "textSha256": "5384135388610fbe27a1d90d54009423c6e2ea4a46b7b52f50a3f99feb8ae443",
+      "section": "Performance index",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:55c033e7881db133738cf841aea756bf0c4ccb705b4e311acbeca4b011e98a03",
+      "text": "For an arbitrary concave vertex vjc, the cutting line can split the current subpolygon into two convex polygons only when its inclination angle lies within a specific interval. This interval is called the legal cutting-angle interval and is denoted by αj=[αj,min,αj,max], where αj,min and αj,max are determined by the included angles between the two adjacent edges of vjc and the x-axis. The cutting-line angle βj must satisfy αj,min≤βj≤αj,max; otherwise, the decomposition result does not satisfy convexity requirements.",
+      "textSha256": "55c033e7881db133738cf841aea756bf0c4ccb705b4e311acbeca4b011e98a03",
+      "section": "Legal cutting-angle interval",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:5a506a8b375ea9a21ab1f83ce5f2722148d06278ac79e60a881d7e7e5a6024e6",
+      "text": "(1) Discrete pre-evaluation layer: three reference angles are uniformly selected within the legal interval: the left endpoint αj,min, the interval midpoint (αj,min+αj,max)/2, and the right endpoint αj,max. The width sums of the two resulting subregions are calculated and recorded as Sleft, Smid, and Sright.",
+      "textSha256": "5a506a8b375ea9a21ab1f83ce5f2722148d06278ac79e60a881d7e7e5a6024e6",
+      "section": "Three-layer pruning search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:5d057c015db80f4be2d5fa686b0a05350a2fccb000fa5fdfd3cbb992ec2ab269",
+      "text": "To evaluate stochastic robustness, both the propsed method and GA-GP were additionally repeated with 30 paired independent seeds drawn from 20260700 to 20260800. As shown in Table 5, the proposed method converged to the same width-sum value at the reported precision in all 30 runs, while GA-GP showed clear run-to-run variation. In all 30 paired seeds, the proposed method produced a smaller width sum than GA-GP for each field. For Fields 1 and 2, the proposed method converges to the same width-sum value at the reported precision in all 30 runs. For Field 3, a small run-to-run variation appears, but all proposed runs remain better than the corresponding GA-GP runs. In all 30 paired seeds, the proposed method gives a smaller width sum than GA-GP for the corresponding field; a two-sided exact sign test gives p=1.86×10−9<0.001 for each field. Under the matched-time setting, GA-GP is restarted 6, 35, and 54 times for Fields 1–3, respectively, according to the single-run runtime ratio in Table 4. Its best matched-time width sums remain larger than those of the proposed method, indicating that the gap is not solely caused by unequal computation time.",
+      "textSha256": "5d057c015db80f4be2d5fa686b0a05350a2fccb000fa5fdfd3cbb992ec2ab269",
+      "section": "Comparative simulations with 30 random seeds",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:5d7326b64a8e30be0056c2466c06ecc185ce81e4dee09e993ac343878aa53a3f",
+      "text": "Task assignment is the core step for balancing workloads among heterogeneous UAVs has attracted widespread attention from scholars (Lyu et al., 2023). It must match UAV performance differences with task demands and allocate operation resources efficiently under endurance and time constraints (Aggarwal and Kumar, 2020). For load balancing in agricultural UAV scenarios, (Ompusunggu et al., 2020) proposed an improved ant colony optimization algorithm that quantifies the matching degree between UAV capability and task demand, reducing resource redundancy by 25.2%. (Zhang et al., 2025) improved the sparrow search algorithm by combining chaotic initialization and multi-objective Pareto optimization, enhancing global search ability and avoiding local optima. For emergency scenarios such as forest fire suppression, (Zhu et al., 2025) established a multi-objective integrated model for minimizing flight duration, attitude cost, and environmental threat and solved it using improved multi-population grey wolf optimization and NSGA-II.",
+      "textSha256": "5d7326b64a8e30be0056c2466c06ecc185ce81e4dee09e993ac343878aa53a3f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:621865dbc544a4b591de662fb64c37cff6b42a9ee5bbf54dab755973d8a85a88",
+      "text": "For concave polygonal farmland, directly generating strip-coverage routes tends to produce frequent turns, uneven strip lengths, and difficult downstream assignment. Therefore, the complex region is first decomposed into several convex subregions. The optimization objective is to minimize the total width of the decomposed subregions: a smaller width sum usually means fewer boustrophedon imaging strips and a more compact acquisition route. This section proposes a decomposition strategy that combines angle-interval pruning greedy convex decomposition with width-sum-guided adaptive tabu search.",
+      "textSha256": "621865dbc544a4b591de662fb64c37cff6b42a9ee5bbf54dab755973d8a85a88",
+      "section": "Convex decomposition strategy for concave farmland",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:65e6d0d626a33272db52aa748d5df304dea157b54b2cc1c1297dd1a4c0127236",
+      "text": "Let the target concave polygon P contain n vertices, among which the number of concave vertices is r. The concave-vertex set is denoted by Vc={v1c,v2c,…,vrc}. By sequentially cutting all concave vertices, the original concave polygon can be decomposed into M=r+1 mutually non-overlapping convex subpolygons. The convex subregion set is denoted by {P1,P2,…,PM}, and the width of the qth convex subregion along its optimal boustrophedon coverage direction is denoted by sq.",
+      "textSha256": "65e6d0d626a33272db52aa748d5df304dea157b54b2cc1c1297dd1a4c0127236",
+      "section": "Performance index",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:67311641cb155a6b3cba17a052b0e551ead98056f706d9c39b21c8a976e87e4d",
+      "text": "To demonstrate the superiority of the proposed method, comparisons are conducted in stages. In the convex decomposition stage, the gene-pool genetic algorithm (GA-GP) (Li et al., 2024a) and an ear-clipping triangulation method without width-sum-based order optimization are selected as comparison methods. In the comparison, all three methods use the same feasible-ray judgment and width-sum objective function, and their main parameters are list in Table 3.",
+      "textSha256": "67311641cb155a6b3cba17a052b0e551ead98056f706d9c39b21c8a976e87e4d",
+      "section": "Comparative simulation settings",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:6a33e68dc258f4d1cb206c74d9820b3c263480eff69954a25ddf6bccdfea79a6",
+      "text": "Scholars have also proposed various frameworks for complex assignment scenarios with temporal constraints and multi-objective optimization (Zhang et al., 2024). (Tang et al., 2025) proposed a temporal task-allocation method based on an improved contract-net protocol by considering task requirements, temporal constraints, and execution duration. (Xi and Lin, 2024) designed a cooperative assignment mechanism based on the SparseEA sparse multi-objective optimization algorithm, enabling efficient and accurate matching between UAVs and task points. (Rahim et al., 2023) designed a two-stage framework consisting of initial assignment and dynamic reassignment, combining minimum-cost, minimum-distance, and distributed swarm strategies to extend feasible time windows and improve acceptance of unassigned tasks. For smart-agriculture tasks with a unified deadline, (Chen et al., 2024) proposed a reinforcement-learning-based memetic algorithm with the objective of maximizing operation area, improving UAV utilization and reducing task conflicts. For multi-UAV multi-region full coverage path planning, (Chen et al., 2023) proposed a minimum-consumption-ratio (MCR)-based multi-region allocation sche",
+      "textSha256": "6a33e68dc258f4d1cb206c74d9820b3c263480eff69954a25ddf6bccdfea79a6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:6ad2aff8daee7460f6b2186a0fccf8312efc5463df3601daabd3ddabc536cb99",
+      "text": "For each convex region, the long-edge direction of the minimum rotated bounding rectangle is used as the strip direction, and the strip spacing is calculated as wi(1−ηmin). The visiting order of regions is optimized by the nearest-neighbor strategy. Sortie splitting accumulates working segments, inter-region connection segments, return segments, and fixed takeoff/landing distance strip by strip. A route segment is added to the current sortie only if Stotal,i,k≤Smax,i. Coverage rate is obtained by buffering all acquisition centerlines using the physical imaging swath width and intersecting the buffered region with the farmland region. The computation times reported in the tables correspond to one fixed-seed run of the current Python implementation and indicate only the computational scale, not cross-hardware performance.",
+      "textSha256": "6ad2aff8daee7460f6b2186a0fccf8312efc5463df3601daabd3ddabc536cb99",
+      "section": "Experimental procedure and reproducibility",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:6d161f8b5f771a135c5c35a5db300421500eed06df39bcfb4cda6c1d6259ef8c",
+      "text": "where Δα=αj,max−αj,min is the span of the original interval. The rationale is that subregion width varies continuously with cutting angle, so the local optimum is likely to lie near the reference angle with the smallest width sum.",
+      "textSha256": "6d161f8b5f771a135c5c35a5db300421500eed06df39bcfb4cda6c1d6259ef8c",
+      "section": "Three-layer pruning search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:6e24dedff314a295566ebcdbf2ae42188ee01b1b09c88080c6fe98a0653b7fcf",
+      "text": "The subregion-exchange operator selects two subregions with similar areas from two UAVs and exchanges them. Without changing the total workload significantly, it improves spatial layout and reduces transfer distance; it is a small-perturbation operator.",
+      "textSha256": "6e24dedff314a295566ebcdbf2ae42188ee01b1b09c88080c6fe98a0653b7fcf",
+      "section": "Three gradient neighborhood operators",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:74928b86572d1fa0b8149f48fcd4794d321ef7ccce2d591690c791b6eb080de3",
+      "text": "ased task allocation can lead to redundant imaging, boundary omission, and endurance-limit violations, which seriously restrict the efficiency and completeness of remote-sensing data acquisition (Chen et al., 2021; Wang et al., 2022). Therefore, coverage path planning for multiple heterogeneous UAVs in farmland remote sensing is of important engineering value for improving large-area image acquisition efficiency, ensuring coverage completeness, and supporting precision-agriculture applications (Lockhart et al., 2025).",
+      "textSha256": "74928b86572d1fa0b8149f48fcd4794d321ef7ccce2d591690c791b6eb080de3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:76bd0911a065745c2693133241275272433ca1b67e527cc5222fdfb205540e92",
+      "text": "The coverage completeness is defined by (Equation 17)",
+      "textSha256": "76bd0911a065745c2693133241275272433ca1b67e527cc5222fdfb205540e92",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:779db2a68f8cde63b59f1a11cf4ac883016eed16923cf20ebd83c3cd8687e943",
+      "text": "(3) Fine optimization layer: in αcandidate, angles are sampled at a fixed step Δβ. The width sum of each sampled cutting scheme is calculated, and the angle producing the minimum value is selected as the optimal cutting angle βj* for that concave vertex.",
+      "textSha256": "779db2a68f8cde63b59f1a11cf4ac883016eed16923cf20ebd83c3cd8687e943",
+      "section": "Three-layer pruning search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:7941745fd4d15a321f3e9622fb1a92cd98ed588052ba17b5dcec8bee36a5db29",
+      "text": "The direct objectives of region assignment are to minimize the latest UAV completion time and to reduce the difference in operation time among UAVs. These correspond to the heterogeneous UAV fleet makespan and task-balance degree (Equation 14):",
+      "textSha256": "7941745fd4d15a321f3e9622fb1a92cd98ed588052ba17b5dcec8bee36a5db29",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:79fa5b84ec1d22e1b324d9be214eeae7ab24567f2b3aba6e5dd25fc6af270da4",
+      "text": "The boundary-cutting adjustment operator selects a boundary subregion shared by two adjacent UAVs assignments and slightly adjusts the cutting ratio λq. It performs moderate perturbation and finely adjusts the assigned areas of the two UAVs.",
+      "textSha256": "79fa5b84ec1d22e1b324d9be214eeae7ab24567f2b3aba6e5dd25fc6af270da4",
+      "section": "Three gradient neighborhood operators",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:819ed982d422b1b5caf3ffadf431973b703e80a14528e0cba8faf0533c6f66b1",
+      "text": "For reproducible simulation results, the reference run uses the fixed random seed 20260717. The convex decomposition results of the three methods for Fields 1–3 are shown in Figures 2a–i. The proposed method generates feasible cutting rays at each original concave vertex. After AIP-GCD angle pruning and 1∘ fine verification, WS-ATS optimizes the concave-vertex processing order; the resulting internal boundaries are marked in red. GA-GP fixes the concave-vertex processing order and genetically searches the cutting angles; its boundaries are shown in blue. The ear-clipping results are shown in green. The different internal boundaries generated by the proposed method and GA-GP demonstrate that the difference in search variables indeed changes the final decomposition structure.",
+      "textSha256": "819ed982d422b1b5caf3ffadf431973b703e80a14528e0cba8faf0533c6f66b1",
+      "section": "Comparative simulations with single fixed random seed",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:82470c59b43fe2a303e054ec091e865c429904ded95d95914bb6462289ac0f83",
+      "text": "For a given concave-vertex cutting sequence, the inner angle optimization obtains the minimum width sum under that sequence (Equation 4):",
+      "textSha256": "82470c59b43fe2a303e054ec091e865c429904ded95d95914bb6462289ac0f83",
+      "section": "Performance index",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:8359a68da4fefe0a18bf34a8d4983e575198de70540b9dbe006e0d19a43b5916",
+      "text": "The GA-GP population size was varied as 50, 100, 150, and 200. Each setting was repeated with 30 independent random seeds. As shown in Table 6, increasing the population size improves the mean width sum of GA-GP from 2.711318 km to 2.649720 km. However, the best GA-GP result under all tested population settings is 2.633397 km, which is still larger than the proposed method’s width sum of 2.626810 km for Field 2. This indicates that the superiority of the proposed decomposition strategy is not caused by an insufficient GA-GP population size.",
+      "textSha256": "8359a68da4fefe0a18bf34a8d4983e575198de70540b9dbe006e0d19a43b5916",
+      "section": "Parameter sensitivity analysis",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:8364a8a577ea33ab310b4e34ba8fbcae1c77739e3b621b7c984db877e6660beb",
+      "text": "To avoid the high computational cost of traversing all cutting angles in conventional recursive convex decomposition, an angle-interval pruning greedy convex decomposition algorithm, named AIP-GCD, is proposed. A three-layer search framework consisting of pre-evaluation, pruning, and fine optimization is used to greatly reduce the computational burden of solving a single sequence while preserving decomposition accuracy.",
+      "textSha256": "8364a8a577ea33ab310b4e34ba8fbcae1c77739e3b621b7c984db877e6660beb",
+      "section": "Angle-interval pruning greedy decomposition",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:8c8021c57319570e18c38058149efe208195933af9f66fde0eceef50a2e22414",
+      "text": "The task assignment and UAV-by-UAV routes generated by the proposed method for Fields 1–3 are shown in Figures 5a–e, 6a–e, 7a–e. Subfigure (a) gives the convex decomposition input, subfigure (b) uses different textures to identify the task ownership of the three UAVs, and subfigures (c)–(e) show the multi-sortie routes of each UAV. The star marker denotes the shared takeoff and landing base point, and different colors within the same subfigure denote different sorties.",
+      "textSha256": "8c8021c57319570e18c38058149efe208195933af9f66fde0eceef50a2e22414",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:8dad166b1afca33c3bbf60b3a3eb3a999d887da2169205a5919849aae635ebe0",
+      "text": "Given a concave-vertex processing sequence, the algorithm processes the concave vertices one by one. For each vertex, it locates the current subpolygon containing that vertex, determines the optimal cutting angle through the three-layer pruning search, splits the subpolygon into two convex subregions, and updates the subregion set. This process is repeated until all concave vertices have been processed. The output is the minimum width sum and the corresponding convex subregion set under the specified decomposition sequence.",
+      "textSha256": "8dad166b1afca33c3bbf60b3a3eb3a999d887da2169205a5919849aae635ebe0",
+      "section": "Algorithm procedure",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:8fee386564634196831ab78762245acfdb25a0b05ece20d966889df72298ce7a",
+      "text": "A two-stage aspiration criterion is also introduced. If the width sum of a candidate solution is smaller than the current global best value, it is accepted and the global best is updated regardless of whether it is tabu. If all candidate solutions are tabu, the tabu candidate with the smallest width sum is accepted to maintain search continuity.",
+      "textSha256": "8fee386564634196831ab78762245acfdb25a0b05ece20d966889df72298ce7a",
+      "section": "Dynamic tabu mechanism driven by width sum",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:92a25f4d6c56d8daff33dfd534a0cbba9763097b49b1a0e5f36be9144a9701ee",
+      "text": "Trajectory planning is the final implementation step of a task plan and directly determines the energy consumption, duration, and acquisition quality of single-UAV operation. For large-field agricultural UAV operation, (Li et al., 2022) minimized total operation duration under endurance and payload constraints, decomposed the overall task into sorties that can be completed by a single UAV, and optimized the assignment plan using particle swarm optimization. For orchards, hills, and other complex scenes, (Tian et al., 2023) constructed a multi-objective optimization model integrating turning cost and distance cost, and proposed a multi-source ant colony route-planning method that improves solution quality by screening poor paths. (Yu et al., 2023) incorporated a flight-power model, dynamic payload variation, and terrain undulation into a low-energy three-dimensional trajectory-planning method, making the model better suited to non-flat scenes.",
+      "textSha256": "92a25f4d6c56d8daff33dfd534a0cbba9763097b49b1a0e5f36be9144a9701ee",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:998895ce1c3b435d620c3e0e82f5200651941c1f3b44adc172e6e5d82c075142",
+      "text": "(2) Potential-interval pruning layer: the reference angle with the smallest width sum, denoted by βbest, is taken as the center. The search interval is extended by one sixth of the original interval length on each side to form a potential search interval with one third of the original length, while the remaining two thirds are pruned (Equation 6):",
+      "textSha256": "998895ce1c3b435d620c3e0e82f5200651941c1f3b44adc172e6e5d82c075142",
+      "section": "Three-layer pruning search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a0376d3d5235c276eeb411341daa0a9f52902a9b84b8c6b27515e9cff8471745",
+      "text": "Here, Ttakeoff,i is the fixed takeoff/landing time for one sortie. The duration of UAV remote-sensing acquisition is directly related to acquisition distance, transfer distance, and takeoff/landing consumption. Therefore, under complete regional coverage and safe return, the local objective is to reduce the acquisition and transfer distance of each sortie, i.e., min{Stotal,i,k}, where",
+      "textSha256": "a0376d3d5235c276eeb411341daa0a9f52902a9b84b8c6b27515e9cff8471745",
+      "section": "Objective function",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a1d9d85c279357416c977db2d6df7ca3b6d1551181dc63be7b1b5c0e4cef8c6d",
+      "text": "(6) Valid sortie: every executed sortie must contain an effective acquisition segment (Equation 13):",
+      "textSha256": "a1d9d85c279357416c977db2d6df7ca3b6d1551181dc63be7b1b5c0e4cef8c6d",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a336fc23404736a4cbf7d7088e6ae7e5b8ce7fad3192d23466ba75f25da14dec",
+      "text": "For a single concave vertex, the optimal cutting angle is searched without enumerating all feasible angles. Instead, a layered pruning process narrows the search range as follows.",
+      "textSha256": "a336fc23404736a4cbf7d7088e6ae7e5b8ce7fad3192d23466ba75f25da14dec",
+      "section": "Three-layer pruning search",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a3d67513dcf3043db455af8d8717d874bffe5f9cb8089a10de7bb43ce89e5f7e",
+      "text": "The algorithm takes the convex subregion set as input. It first generates an initial assignment using performance weights and then obtains the optimized assignment through adaptive neighborhood search. Subsequently, for the subregions assigned to each UAV, coverage paths satisfying imaging-swath constraints are generated, and multi-sortie splitting is completed based on full-route endurance accounting. The final output includes the acquisition routes of all UAVs, the total operation duration of each UAV, and the heterogeneous UAV fleet makespan.",
+      "textSha256": "a3d67513dcf3043db455af8d8717d874bffe5f9cb8089a10de7bb43ce89e5f7e",
+      "section": "Region assignment and path-generation workflow",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a3fca0eb1fb3a920fd816d6e0b27610ab6aa608d682b41ed6e7ea89e00dfb7ad",
+      "text": "Because different concave-vertex decomposition sequences may correspond to multiple local optima, an elite-set backtracking restart mechanism is introduced. An elite set with capacity K stores the K distinct sequences with the smallest width sums encountered during the search. When the search stagnates for many generations and upgrading the neighborhood operator still fails to update the global best solution, a non-current sequence is randomly selected from the elite set as the new current solution. The tabu list and stagnation counter are then reset, and a new search round starts from the local fine-tuning neighborhood. This mechanism improves search continuity while preserving the progressive nature of the neighborhood hierarchy.",
+      "textSha256": "a3fca0eb1fb3a920fd816d6e0b27610ab6aa608d682b41ed6e7ea89e00dfb7ad",
+      "section": "Elite-set backtracking restart",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:a77de86c9f5cccf67b269c3acb58c74f58d8db976c971d516564991bf1540c11",
+      "text": "where I(·) is the indicator function, which equals 1 if the condition in parentheses is true and 0 otherwise. Task balance is evaluated using CVT in Equation 15, while overall operation efficiency is jointly evaluated using heterogeneous UAV fleet makespan Tmakespan, total flight distance ∑i∑kStotal,i,k, and total sortie number ∑i|Ki|.",
+      "textSha256": "a77de86c9f5cccf67b269c3acb58c74f58d8db976c971d516564991bf1540c11",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:ab52cd8cc6c2afc083b79fea2ffa8b6c0692d7757c967c7e9bcdd06e49ce7004",
+      "text": "A parameter-sensitivity analysis was conducted using representative Field 2. This field contains six concave vertices and presents the largest workload-balancing challenge among the tested fields. Two parameter groups were analyzed: the GA-GP population size in the convex decomposition comparison and the maximum boundary-cutting number in the task-assignment stage.",
+      "textSha256": "ab52cd8cc6c2afc083b79fea2ffa8b6c0692d7757c967c7e9bcdd06e49ce7004",
+      "section": "Parameter sensitivity analysis",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:adcd037da0b88f9577f1d610e4aa7eafdb59ce1f79095ae05df9496be9ca93d0",
+      "text": "In terms of overall efficiency, compared with the performance-index method, the proposed method shortens the makespan by 15.57%, 15.87%, and 10.29% in the three fields, respectively. The total flight distances increase by 8.52%, 2.04%, and 3.26%, respectively. This occurs because the proposed objective prioritizes shortening the operation time of the last completed UAV rather than simply minimizing the total distance of the entire heterogeneous UAV fleet. A small increase in transfer and takeoff/landing distance is exchanged for a much lower makespan and lower task-duration dispersion, which is consistent with the scheduling requirement of heterogeneous UAVs cooperation, where shortening the overall operation window is the main goal.",
+      "textSha256": "adcd037da0b88f9577f1d610e4aa7eafdb59ce1f79095ae05df9496be9ca93d0",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b00203f2b1013ef8469c206adc0caaae1c09f001e611a81486a2d5fda470e498",
+      "text": "Because heterogeneous UAVs start their first sorties simultaneously, the completion time of the whole task is determined by the UAV that returns to the base point last. The global objective is to minimize the heterogeneous UAV fleet makespan, thereby shortening the image-acquisition cycle of the entire farmland while encouraging balanced workloads among UAVs, it is given in Equation 1.",
+      "textSha256": "b00203f2b1013ef8469c206adc0caaae1c09f001e611a81486a2d5fda470e498",
+      "section": "Objective function",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b03fd849c6f8e6b84c9f101a74bffde4be464f0a40939049a26b45d28208a85b",
+      "text": "This section addresses two questions: which UAV should cover each subregion, and how each UAV should split its route into multiple sorties. UAVs with different capabilities are first assigned workloads that match their imaging acquisition capacity so that total operation times are close. Then, for each UAV, boustrophedon routes satisfying imaging-strip overlap and full-route endurance constraints are generated, preventing endurance underestimation caused by considering only working segments.",
+      "textSha256": "b03fd849c6f8e6b84c9f101a74bffde4be464f0a40939049a26b45d28208a85b",
+      "section": "Load-balanced region assignment and path generation for heterogeneous UAVs",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b13f2812441a3ca98a360d926f1efa466f015b64f27cc245187d1b241482924c",
+      "text": "As shown in Table 4, compared with GA-GP, the proposed method reduces the width sums of Fields 1, 2, and 3 by 0.312%, 1.589%, and 0.447%, respectively. The total width sum of the three fields decreases from 7.993985 km with GA-GP to 7.931264 km, corresponding to an overall reduction of 0.785%. This shows that even when GA-GP sufficiently searches angle combinations with a population size of 100 and 100 iterations, its fixed concave-vertex order still limits solution quality. The advantage of jointly optimizing decomposition order and cutting angle is more evident in complex fields with six concave vertices. Compared with ear clipping, the proposed method reduces the width sums by 53.45%, 59.75%, and 57.70%, respectively, while reducing the numbers of subregions from 10, 13, and 13 to 4, 7, and 7. Fewer convex subregions with smaller width sums reduce boustrophedon strips and unnecessary transfer distance, providing a geometric basis for shorter downstream completion time. The current implementation includes 1∘ full-angle fine verification and sequence-level backtracking, so its computation time is higher than that of GA-GP; the planning solution quality is improved to some extent.",
+      "textSha256": "b13f2812441a3ca98a360d926f1efa466f015b64f27cc245187d1b241482924c",
+      "section": "Comparative simulations with single fixed random seed",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b53e5ff6b4c7d1ed7fe68a3c6e0b01b61c5940f7ba79823c7d5e64c5dad07806",
+      "text": "where Ωimage is the actual image-covered area produced by all acquisition strips and Area (·) means getting the area of a region. The missed-acquisition rate measures the area ratio of the target region not effectively covered by image acquisition Rmiss=1−Rcov. The endurance-violation rate is the proportion of sorties that do not satisfy the full-route endurance constraint (Equation 18):",
+      "textSha256": "b53e5ff6b4c7d1ed7fe68a3c6e0b01b61c5940f7ba79823c7d5e64c5dad07806",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b55773dcb945bfa5447eb75b6336ff5a7574c7fd519ee0b23b75f535e4b61b46",
+      "text": "where T¯ is the mean operation time of the heterogeneous UAV fleet. A smaller CVT indicates a more balanced region assignment.",
+      "textSha256": "b55773dcb945bfa5447eb75b6336ff5a7574c7fd519ee0b23b75f535e4b61b46",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:b91e16b2cd4e22d22093952c34a029c0158b0a69eb44357d8ca165f8e5143d7c",
+      "text": "In terms of coverage quality, the proposed method achieves coverage completeness values of 99.949%, 99.943%, and 99.830% for the three fields, respectively, and missed-acquisition rates below 0.18%. It arises because, in the implementation, sweep lines are first clipped to each assigned subregion, and the sensor footprint is then approximated by buffering these finite line segments. Near irregular outer boundaries, sharp corners, and some internal decomposition boundaries, this finite-segment buffering may leave very small wedge-shaped areas uncovered. All 21 planned sorties satisfy the endurance constraint that includes acquisition distance, transfer distance, return distance, and fixed takeoff/landing distance, giving Rrange=0. This confirms that the 75% lateral imaging overlap and full-route splitting jointly ensure coverage continuity and return-flight safety.",
+      "textSha256": "b91e16b2cd4e22d22093952c34a029c0158b0a69eb44357d8ca165f8e5143d7c",
+      "section": "Task assignment and multi-sortie path results",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:bcfbbacb1df5a572d71594780b58730216203e6bb2c6a3994a02194b20e5febc",
+      "text": "where Nperm is the total number of possible concave-vertex permutations. Therefore, the region decomposition problem is transformed into a bi-level nested combinatorial optimization problem: the outer layer optimizes the concave-vertex processing order, with r! possible sequences, while the inner layer continuously optimizes the cutting angle for a given order.",
+      "textSha256": "bcfbbacb1df5a572d71594780b58730216203e6bb2c6a3994a02194b20e5febc",
+      "section": "Performance index",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:be802f2bc70968bf57256565c171b8afda4fb4f001f404196f7b2ae7a06cd6ee",
+      "text": "After each neighborhood change, three constraint checks are performed. Coverage checking ensures that the difference between the total assigned area and the original field area is less than 10−4, avoiding omissions and repetitions. Spatial feasibility checking ensures that cut subregions remain convex and that the interiors of regions assigned to different UAVs do not overlap. Endurance pre-checking ensures that the estimated full route of the largest single subregion assigned to each UAV does not exceed the UAV’s maximum endurance distance, avoiding infeasible splitting in the path-generation stage.",
+      "textSha256": "be802f2bc70968bf57256565c171b8afda4fb4f001f404196f7b2ae7a06cd6ee",
+      "section": "Constraint checking",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:c1b098697951bd40cfa3e6f6ba605424ca674c9abe3b606efd7d7a8b9aea6dbc",
+      "text": "Traditional performance-index assignment considers mainly operation area and may ignore transfer-distance differences caused by spatial layout. To address this problem, an adaptive neighborhood search assignment algorithm considering transfer distance is proposed. Starting from the performance-weighted initial solution, the assignment is iteratively optimized using three gradient neighborhood operators under full-area coverage and spatial non-overlap constraints.",
+      "textSha256": "c1b098697951bd40cfa3e6f6ba605424ca674c9abe3b606efd7d7a8b9aea6dbc",
+      "section": "Neighborhood search and constraint checking",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:c309825f8da7fa1f95e59fb763a527b0e46a7d052cc19257c319e546c1365b20",
+      "text": "(5) Common takeoff and landing point: all sorties start from and return to the same ground base point (Equation 12):",
+      "textSha256": "c309825f8da7fa1f95e59fb763a527b0e46a7d052cc19257c319e546c1365b20",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:c33a7e7b377da38fabf5b677603a41fefbf95ddaba3b907bbb72ea7477b9205c",
+      "text": "To avoid distorted endurance estimation and coverage-quality loss caused by considering only acquisition segments, a full-route multi-sortie path-planning method under imaging-swath matching constraints is proposed. The lateral imaging-overlap ratio is embedded into the boustrophedon path-generation process, and full-route distance is used as the basis for endurance checking and sortie splitting. The assignment and path-generation procedure is summarized in Algorithm 2.",
+      "textSha256": "c33a7e7b377da38fabf5b677603a41fefbf95ddaba3b907bbb72ea7477b9205c",
+      "section": "Route path generation under imaging-overlap constraints",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:c4c765fc9926f28a29c62a5d20c0d23848a1d987c8cb73b62d79f59002bacc5a",
+      "text": "The proposed strategy takes the concave polygon vertex coordinates and the concave-vertex set as inputs. The outer WS-ATS iteratively optimizes the concave-vertex processing order. For each candidate order, the inner AIP-GCD calculates the minimum subregion width sum as the fitness. The current solution, global best solution, and elite set are updated according to tabu and aspiration rules until the maximum number of iterations or the convergence criterion is reached. The pseudocode is shown in Algorithm 1.",
+      "textSha256": "c4c765fc9926f28a29c62a5d20c0d23848a1d987c8cb73b62d79f59002bacc5a",
+      "section": "Decomposition algorithm for concave farmland",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:ca915e0fba46f5c80e4c7244a7f945da9f2d41a3b2ab2130f39d5a1c5f2e2c3e",
+      "text": "ea coverage within minimal time. (Fikri and Matsunaga, 2025) built a Voronoi-based partitioning framework and proposed an adaptive B-FAME algorithm that integrates connectivity-constrained load balancing and dynamic reassignment for cooperative exploration and incremental mapping.",
+      "textSha256": "ca915e0fba46f5c80e4c7244a7f945da9f2d41a3b2ab2130f39d5a1c5f2e2c3e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:d09ce5073098b206e0b63a1a19b4c2eefd0c2b0f7b64812d4c58e23c398a6150",
+      "text": "In the region assignment stage, an equal-area assignment method allocates the decomposed convex subregions evenly among UAVs without considering speed, imaging swath width, or endurance differences. A performance-index assignment method allocates task area according to vwork,iwi (Lu et al., 2026). All assignment methods use the same convex decomposition input, heterogeneous UAV fleet parameters, base point, and full-route distance calculation, so that the comparison focuses on heterogeneous performance utilization, transfer-distance awareness, and boundary-cutting balance.",
+      "textSha256": "d09ce5073098b206e0b63a1a19b4c2eefd0c2b0f7b64812d4c58e23c398a6150",
+      "section": "Comparative simulation settings",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:d18a24c0d33a7d14681c294c5bac91b39a59d66f2ec7b878fe64300b482470ba",
+      "text": "For subsequent modeling, the notation is defined as follows. Ω denotes the farmland region to be acquired, and Atotal is its area. U={u1,u2,…,uU} denotes the heterogeneous UAVs set, where U is the number of UAVs and i is the UAV index. Ωi denotes the acquisition region assigned to UAV ui, and Ai is its area. Ki={1,2,…,ki} denotes the sortie set of UAV ui, and k is the sortie index. vwork,i, vtrans,i, wi, and Smax,i denote the acquisition cruise speed, transfer-flight speed, effective imaging swath width, and maximum endurance distance of UAV ui, respectively. O(x0,y0) is the common takeoff and landing base point. Swork,i,k, Strans,i,k, Stakeoff,i, and Stotal,i,k denote the acquisition-segment distance, transfer-segment distance, fixed takeoff/landing distance, and total flight distance of the kth sortie of UAV ui, respectively. Ttakeoff,i is the fixed takeoff/landing time of one sortie of UAV ui, Ti,k is the total duration of its kth sortie, Ti=∑k∈KiTi,k is the total operation duration of UAV ui, Tmakespan is the heterogeneous UAV fleet makespan, and ∑ represents the standard summation operator. min and max represent the operators to extract the minimum and maximum values of a func",
+      "textSha256": "d18a24c0d33a7d14681c294c5bac91b39a59d66f2ec7b878fe64300b482470ba",
+      "section": "Notation",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:d4dcd24b48faa103748e27236b9aa02dcb34f2b316a8185430f63c32e28317f3",
+      "text": "Three concave farmland scenarios from (Lu et al., 2026) are used as the basis of the simulation. Their outlines and concave vertices are shown in Figures 1a–c, and the scenario settings are given in Table 1. The ground base point is placed 50 m outside the lower-left boundary of each field. All UAVs take off from this point and return to it for replenishment. For all UAVs types, the missed-acquisition rate Rmiss<0.5%, and the fixed takeoff/landing time is 35 s. The lateral imaging-overlap ratio of each UAV is fixed at ηmin=75%.",
+      "textSha256": "d4dcd24b48faa103748e27236b9aa02dcb34f2b316a8185430f63c32e28317f3",
+      "section": "Simulation scenarios and basic parameters",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:d8c9d8bbe793874e53a9bde23a83b9bb9bd8ebaa92a1910c97aabef8f1e1fda6",
+      "text": "(4) Imaging-swath matching and minimum overlap: the width of each subregion must be compatible with the effective imaging swath width of the assigned UAV. Adjacent strips must preserve a lateral overlap ratio not lower than the threshold to reduce boundary omission caused by attitude disturbance, positioning error, and image-mosaicking error. If convex subregion Pq is acquired by UAV ui and its width along the normal direction of the imaging strip is sq, the strip number nstrip,i,q must satisfy",
+      "textSha256": "d8c9d8bbe793874e53a9bde23a83b9bb9bd8ebaa92a1910c97aabef8f1e1fda6",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:d996af66906a36332f3c64f7d0126b44168064f7f51e9304206951882d80945c",
+      "text": "The coefficient of variation of task duration, CVT, describes the dispersion of UAVs operation times:",
+      "textSha256": "d996af66906a36332f3c64f7d0126b44168064f7f51e9304206951882d80945c",
+      "section": "Performance indices",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:dc9fb23a585cb50fc042834955861f4326a18aba40ad9c37f34bf36f20e66641",
+      "text": "This work considers remote-sensing image acquisition over irregular concave polygonal farmland. Multiple UAVs with different performance parameters and gimbal imaging systems take off synchronously from a common ground base point and cooperatively acquire full-area imagery of the target field. Through target-region decomposition, task assignment, and path planning, the planning task determines the acquisition subregion and flight route of each UAV. Under all acquisition constraints, the objective is to shorten the overall completion time as much as possible while ensuring coverage quality and flight safety.",
+      "textSha256": "dc9fb23a585cb50fc042834955861f4326a18aba40ad9c37f34bf36f20e66641",
+      "section": "Coverage path planning model for heterogeneous UAVs remote sensing",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:e1551afaa99d8cc756e7e275ea97244a05c2b8d31600d1c400750b5d3bbe59ef",
+      "text": "The core objective of optimal convex decomposition is to find a suitable concave-vertex cutting order and corresponding cutting-line angles so that the sum of all convex subregion widths is minimized as Equation 3.",
+      "textSha256": "e1551afaa99d8cc756e7e275ea97244a05c2b8d31600d1c400750b5d3bbe59ef",
+      "section": "Performance index",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:e19951340ab185107ebcb2c03d8c1f157dbe29e6317f4d8f18f5b21095575cb2",
+      "text": "(3) Full-route endurance: acquisition segments, inter-region transfer segments, and takeoff/landing distance are all included in the single-sortie distance calculation. Each sortie must not exceed the maximum endurance distance of the corresponding UAV:",
+      "textSha256": "e19951340ab185107ebcb2c03d8c1f157dbe29e6317f4d8f18f5b21095575cb2",
+      "section": "Constraint modeling",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:e53bb1b84c34ae8581daec7c31a8c4d633b4ab22ddea863122e7daa9e67cfc6d",
+      "text": "Even under the capacity-matched comparison (the virtual homogeneous fleet), the heterogeneous fleet shortens the makespan from 103.76, 99.26, and 81.05 min to 99.54, 97.12, and 80.60 min for Fields 1–3, respectively (improvements of 4.1%, 2.2%, and 0.6%), and reduces the total flight distance by 2.0%, 3.8%, and 1.6%. Because this homogeneous fleet shares the same total capacity and otherwise-identical parameters, this improvement can only be attributed to the active exploitation of UAV heterogeneity. Against the u1 homogeneous fleet, the makespan improvements grow to 9.2%, 6.6%, and 2.5% and the distance savings to 11.4%, 10.9%, and 5.7%. Owing to identical performance parameters, the fully homogeneous fleets achieve lower task-time variation in some fields; however, this balance is obtained at the cost of a longer completion time. By contrast, the heterogeneous fleet maintains a low task-time variation ( CVT<3.2%) while substantially shortening the fleet makespan, as shown in Table 9.",
+      "textSha256": "e53bb1b84c34ae8581daec7c31a8c4d633b4ab22ddea863122e7daa9e67cfc6d",
+      "section": "Homogeneous-fleet ablation for heterogeneity utilization",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:ec1335aaa5574c3b6ef05fa1687f8be35c7ecc73dc23ac7e9339613d72375eb1",
+      "text": "To improve adaptability and robustness in complex environments, hybrid optimization and deep reinforcement learning have been widely applied (Zhang et al., 2026). (Cheng and Wang, 2026) combined improved particle swarm optimization with deep deterministic policy gradient and proposed the DDPG-IPSO hybrid optimization algorithm. (Fu et al., 2025. proposed an MoE-D3QN algorithm that integrates a mixture-of-experts mechanism and a bidirectional long short-term memory network, improving farmland trajectory-planning efficiency. (Xie et al., 2025) embedded an A* heuristic mechanism into a deep Q-network and combined it with prioritized experience replay to enhance coverage operation performance. For multi-plot and precision-fertilization scenarios, (Liu et al., 2022) proposed an ant-colony binary iterative optimization algorithm to improve convergence accuracy in multi-tea-garden route planning, while (Li et al., 2024b) improved a double deep Q-network and integrated long short-term memory to build a coverage path-planning framework for precision fertilization.",
+      "textSha256": "ec1335aaa5574c3b6ef05fa1687f8be35c7ecc73dc23ac7e9339613d72375eb1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:f4d67bce07361ef246d6f8d83735725ac07603c34d4168cd57ce96f0a687bba7",
+      "text": "tion or a set, respectively. ηmin denotes the minimum lateral overlap ratio between adjacent imaging strips.",
+      "textSha256": "f4d67bce07361ef246d6f8d83735725ac07603c34d4168cd57ce96f0a687bba7",
+      "section": "Notation",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:f6972d0b51089953ce10ae3ef90a8aaae78b07356681528952be64accbf624cb",
+      "text": "To this end, this work proposes a heterogeneous-UAV bi-level coverage path-planning framework considering imaging swath width, lateral overlap, multi-sortie endurance verification, and UAV heterogeneous capabilities for agricultural farmland remote sensing. The main contributions are as follows:",
+      "textSha256": "f6972d0b51089953ce10ae3ef90a8aaae78b07356681528952be64accbf624cb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:fd68b59310369ccee34a0fc6b2bed8ddfe587e442d718b9951a3c59696dd90ea",
+      "text": "The block-transfer operator selects one complete subregion from the UAV with the longest operation time and transfers it to the UAV with the shortest operation time. It is a large-perturbation operator used to rapidly narrow load differences.",
+      "textSha256": "fd68b59310369ccee34a0fc6b2bed8ddfe587e442d718b9951a3c59696dd90ea",
+      "section": "Three gradient neighborhood operators",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1976463:fdb98a236e41bfdb32399adf48ce52e03dd5ca392b43e5212dc855e35ec37091",
+      "text": "The operator is selected dynamically according to CVT. When CVT>10%, load balance is poor and the block-transfer operator is preferred. When 5%<CVT≤10%, the boundary-cutting adjustment operator is preferred. When CVT≤5%, the assignment is close to balanced and the subregion-exchange operator is used to shorten transfer distance while maintaining balance. In each iteration, several neighborhood candidate solutions are generated, and their total operation times and CVT values are calculated. The best feasible candidate satisfying all constraints updates the current solution. If the best solution is not updated for multiple generations, the neighborhood level is automatically upgraded.",
+      "textSha256": "fdb98a236e41bfdb32399adf48ce52e03dd5ca392b43e5212dc855e35ec37091",
+      "section": "Adaptive switching",
+      "source": {
+        "pmcid": "PMC13844600",
+        "doi": "10.3389/fpls.2026.1976463",
+        "url": "https://doi.org/10.3389/fpls.2026.1976463",
+        "title": "Coverage path planning of heterogeneous UAVs for crop remote sensing monitoring in irregular farmlands",
+        "authors": [
+          "Deming Zhang",
+          "Yuxin He",
+          "Haichao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844600/fullTextXML",
+        "retrievalSha256": "8574f5969d39ad2022b5c55173834903d03df40e63e515eae92afe99a0f97a46"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,1588 @@
+{
+  "source": {
+    "pmcid": "PMC13845499",
+    "doi": "10.1039/d6na00910g",
+    "url": "https://doi.org/10.1039/d6na00910g",
+    "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+    "authors": [
+      "Mahtab Yaghubzadeh",
+      "Sedigheh Alavinia",
+      "Farhad Shirini",
+      "Hasan Tajik"
+    ],
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+    "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+  },
+  "fragments": [
+    {
+      "id": "10.1039/d6na00910g:0349243e6a46bff4946225d6441c7af941e40d05d99254bd7a8c98f658908f0c",
+      "text": "According to Fig. 5, with temperature increasing, the speed of movement of drug molecules in solution increases, and as a result, they gain enough energy to be adsorbed on the adsorbent surface; therefore, the adsorption process is more efficient at high temperatures. Due to the negligible difference in adsorption capacity across the temperatures and the higher energy consumption at elevated temperatures, a temperature of 25 °C was selected for the experiments.",
+      "textSha256": "0349243e6a46bff4946225d6441c7af941e40d05d99254bd7a8c98f658908f0c",
+      "section": "Effect of temperature and thermodynamics",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:0884dedb59135411f0f7fb5e993f634fc601be5882089e3e140c86394ff11829",
+      "text": "Considering these results, the adsorption of AMX onto CS-TA@RH-IRMOF-3 can be described as a process involving multiple contributions. Initially, AMX molecules are rapidly transferred from the bulk solution toward the accessible adsorption sites on the external surface of the adsorbent. As the adsorption process proceeds, the gradual occupation of these sites and the decreasing concentration gradient result in a reduction in the adsorption rate. Meanwhile, the diffusion of AMX molecules into the porous structure may also contribute to the overall adsorption process. The non-zero intercept obtained from the IPD model further suggests that boundary-layer resistance plays a role in the adsorption kinetics. The kinetic results indicate that adsorption-site availability, external mass transfer, and intraparticle diffusion may collectively influence AMX adsorption onto CS-TA@RH-IRMOF-3, while intraparticle diffusion is not the sole rate-controlling step.27",
+      "textSha256": "0884dedb59135411f0f7fb5e993f634fc601be5882089e3e140c86394ff11829",
+      "section": "Contact time effect and kinetics models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:19890133e317f964fb7d7f86439bfc88b64f9faad752166f0a1f6bc26764d4a4",
+      "text": "Electrostatic interactions also play a crucial role in regulating adsorption behavior. As mentioned previously, the point of zero charge (pHpzc) of CS-TA@RH-IRMOF-3 is 11. At solution pH values lower than pHpzc, the adsorbent surface is positively charged, allowing negatively charged AMX species to be electrostatically attracted to the surface. This electrostatic attraction significantly contributes to the adsorption process. Additionally, hydrogen bonding interactions between hydroxyl or amino groups present in CS-TA@RH-IRMOF-3 and functional groups such as –NH2, –OH, and carbonyl groups in the AMX molecules further enhance adsorption efficiency. The adsorption of AMX onto CS-TA@RH-IRMOF-3 can be attributed to the cooperative effects of multiple factors, including (i) superior surface hydrophilicity and pore accessibility, (ii) size-matched porous structures enabling rapid diffusion, (iii) π–π stacking interactions between the aromatic structures of CS-TA@RH-IRMOF-3 and AMX molecules, (iv) pH-dependent electrostatic attraction, and (v) hydrogen bonding interactions. These are all important factors influencing the adsorption capacity of CS-TA@RH-IRMOF-3 for the removal of AMX from ",
+      "textSha256": "19890133e317f964fb7d7f86439bfc88b64f9faad752166f0a1f6bc26764d4a4",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:198fdbec335267289726d575a600609e23712032d9cbcafde9236393204af311",
+      "text": "Based on the points mentioned above, we can say that the adsorption of AMX on CS-TA@RH-IRMOF-3 results from the synergistic contribution of structural characteristics and multiple intermolecular interactions (Fig. S10). An important factor is the superior surface hydrophilicity and wettability of the adsorbent. As evidenced by rapid droplet infiltration analysis, the high surface energy that is related to the abundant polar functional groups of chitosan and the modified framework facilitates the penetration of the aqueous solution into the porous matrix of the CS-TA@RH-IRMOF-3 nanocomposite. This excellent wettability ensures that the liquid phase overcomes interfacial resistance, allowing AMX molecules immediate access to internal active sites through capillary-driven mass transfer. Additionally, chemical interactions significantly contribute to the adsorption mechanism. The RH@IRMOF-3 framework contains electron-rich aromatic rings, while AMX is a conjugated aromatic compound with multiple π-electron systems. Therefore, π–π stacking interactions between the aromatic domains of the adsorbent and AMX molecules serve as an important driving force for adsorption. Furthermore, the pre",
+      "textSha256": "198fdbec335267289726d575a600609e23712032d9cbcafde9236393204af311",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:19aeafc8509b12af4caced446d8af15180e6ee6cff4bbfaa329b51194e007640",
+      "text": "The thermal stability of the synthesized CS-TA@RH-IRMOF-3 nanoadsorbent was investigated using TGA/DTG analysis under a nitrogen atmosphere (Fig. S8). The thermal degradation profile exhibits three distinct stages: a minor mass loss of approximately 5% primarily attributed to the evaporation of physically adsorbed water molecules and residual solvents trapped within the porous structure of RH-IRMOF-3 and the chitosan matrix. This is further supported by the corresponding endothermic peak in the DTG curve around 100–110 °C. The TGA curve then exhibits a relatively stable plateau at 150–450 °C, indicating the high thermal stability of the nanocomposite. This suggests that the CS-TA and its subsequent integration with the IRMOF-3 structure effectively enhance the thermal resistance of the composite. A significant and rapid mass loss begins above 450 °C, reaching a residual mass of approximately 72% at 600 °C. This sharp decline in the TGA curve, along with the broad, intense peak in the DTG profile, signifies the main thermal decomposition of the organic components.",
+      "textSha256": "19aeafc8509b12af4caced446d8af15180e6ee6cff4bbfaa329b51194e007640",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:1a1eccdcb5629656d7dd6634d8a6795499b4c11261a78f5a14e293b35cf47c8e",
+      "text": "teractions promote efficient adsorption of AMX onto the CS-TA@RH-IRMOF-3 nanohybrid, particularly under near-neutral pH conditions.",
+      "textSha256": "1a1eccdcb5629656d7dd6634d8a6795499b4c11261a78f5a14e293b35cf47c8e",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:1d9b3fd306b531a8105addde0ad1845eb2708651a6946b552628f3ae94fcde98",
+      "text": "Furthermore, the intraparticle diffusion (IPD) model proposed by Weber and Morris was applied to evaluate the contribution of pore diffusion to the overall adsorption process. The obtained fitting results showed a correlation coefficient of 0.90, with an intraparticle diffusion rate constant Kidp of 11.44 mg g−1 min−1/2 and an intercept of 14.82 mg g−1. The relatively positive and non-zero intercept indicates the presence of a boundary-layer effect, suggesting that external mass transfer also contributes to the adsorption process. Moreover, the relatively lower correlation coefficient of the IPD model compared with those of the PFO and PSO models indicates that intraparticle diffusion alone does not adequately describe the overall adsorption kinetics.",
+      "textSha256": "1d9b3fd306b531a8105addde0ad1845eb2708651a6946b552628f3ae94fcde98",
+      "section": "Contact time effect and kinetics models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:1f2dd01fbbeae1073532ecc7bdf5add370e5742037f60b3cd3f23b5fb018db31",
+      "text": "The morphologies of raw RH, RH-IRMOF-3, and the CS-TA@RH-IRMOF-3 nanocomposite are shown in Fig. S3. The FE-SEM images of raw RH (Fig. S3a and b) display irregular roughness, a porous structure, and spherical particles with a relatively uniform size distribution. After IRMOF-3 incorporation, the RH-IRMOF-3 composite (Fig. S3c and d) exhibits a distinct three-dimensional porous network in which MOF particles are tightly embedded within the RH matrix. The CS-TA@RH-IRMOF-3 sample (Fig. S3e and f) shows aggregated particles with rougher surfaces and enhanced porosity, suggesting that the integration of the RH-IRMOF-3 nanocomposite introduces lattice distortion and promotes the development of more open frameworks. This architecture facilitates efficient mass transfer and exposure of active sites. The porous skeleton, enriched with –CN, –OH, –NH2, and –COOH groups, further enhances interactions. The hierarchical architecture of this bio-based adsorbent not only improves the AMX uptake through increased porosity but also contributes to its outstanding stability and reusability in water treatment.",
+      "textSha256": "1f2dd01fbbeae1073532ecc7bdf5add370e5742037f60b3cd3f23b5fb018db31",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:211be5e9ef8a842a267686542fb512a3ffff1776ecfc1bdbee728167ed712677",
+      "text": "It is important to note that the dimensional partition coefficient (Kd = qe/Ce, L g−1) was converted to a dimensionless thermodynamic equilibrium constant (K = Kd × ρ, where ρ is the density of water and equal to 1000 g L−1) prior to taking the natural logarithm. The negative values of ΔG° at all investigated temperatures indicate that the adsorption of AMX onto CS-TA@RH-IRMOF-3 is a spontaneous and thermodynamically favorable process. Furthermore, the positive value of ΔS° suggests an increase in randomness at the solid-solution interface during the adsorption, likely due to the displacement of water molecules by AMX molecules. Also, considering the range of enthalpy values (ΔH°), it can be concluded that the interactions between the adsorbents and pollutants are physical and therefore the adsorbent can be regenerated.",
+      "textSha256": "211be5e9ef8a842a267686542fb512a3ffff1776ecfc1bdbee728167ed712677",
+      "section": "Effect of temperature and thermodynamics",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:2194488919baab7020dca85d214c11f60920f2752f792765d946dab64202408f",
+      "text": "After the preparation and thorough characterization of CS-TA@RH-IRMOF-3, we investigated its efficiency in removing AMX as a pollutant from water media. The results are discussed in the following section.",
+      "textSha256": "2194488919baab7020dca85d214c11f60920f2752f792765d946dab64202408f",
+      "section": "Removal of AMX by CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:23acc14490b44ec05024d788c4ebf0634edcab4f720ec2617ea708bbbef8146b",
+      "text": "Based on the obtained data, the point of zero charge (pHpzc) of the prepared nanohybrid was determined to be 11 (Fig. 2a), indicating that the adsorbent surface remains positively charged at pH values below 11. Under these conditions, electrostatic attraction occurs between the positively charged surface of CS-TA@RH-IRMOF-3 and the negatively charged species of AMX in solution, significantly enhancing the adsorption process. At very acidic pH values, the high concentration of H+ ions may compete with AMX molecules for available adsorption sites, resulting in lower removal efficiency. As the pH approaches neutral conditions, this competition decreases, and the electrostatic interaction between the adsorbent surface and AMX molecules becomes more effective, leading to increased adsorption efficiency. The maximum adsorption capacity observed at pH 9 (Fig. 2b) suggests that electrostatic attraction contributes significantly to the adsorption process.21 In addition to electrostatic interactions, other factors such as hydrogen bonding and π–π interactions between the functional groups of AMX and the organic ligands of the MOF structure may also contribute to adsorption. These combined in",
+      "textSha256": "23acc14490b44ec05024d788c4ebf0634edcab4f720ec2617ea708bbbef8146b",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:2d1f8969d44b24ad781430451453ff757e6e10045b0a20ce9906fbb2248f488f",
+      "text": "Textural properties, including specific surface area and pore size distribution, were determined via N2 adsorption–desorption isotherms at 77 K (Micromeritics TriStar 3020), following a 12-hour degassing period at 80 °C. The N2 adsorption–desorption isotherms of the RH-IRMOF-3 and CS-TA@RH-IRMOF-3 nanocomposites were measured using a BET surface area analyzer (Micromeritics ASAP 2020). Measurements were conducted at 77 K over a relative pressure range of 0.01–0.1.",
+      "textSha256": "2d1f8969d44b24ad781430451453ff757e6e10045b0a20ce9906fbb2248f488f",
+      "section": "Pore size and porosity measurements",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:349e36ecbba5eecdee17f175524eaa32ed76d1324db83b521e2329f932293645",
+      "text": "The effect of solution pH on the adsorption behavior of AMX on CS-TA@RH-IRMOF-3 was investigated in the pH range of 1–13 at 298 K and an initial AMX concentration of 450 mg L−1. As illustrated in Fig. 2, the removal efficiency increases with increasing pH and reaches a maximum at a pH of 9, which is identified as the optimum pH for the adsorption process.",
+      "textSha256": "349e36ecbba5eecdee17f175524eaa32ed76d1324db83b521e2329f932293645",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:35eed554e05e376de1b21cfab095c13e2ec2249687302aa68033936527a9ce04",
+      "text": "The rapid increase in pharmaceutical pollutants poses a significant threat to marine ecosystems and freshwater security. These contaminants disrupt microbial communities and alter food chains through the discharge of untreated wastewater.1,2 Among these micropollutants, amoxicillin (AMX), a widely used β-lactam antibiotic, is frequently detected in surface waters and pharmaceutical effluents due to its incomplete metabolic degradation and chemical stability. Therefore, developing sustainable and effective wastewater treatment strategies is essential for preserving environmental sustainability.",
+      "textSha256": "35eed554e05e376de1b21cfab095c13e2ec2249687302aa68033936527a9ce04",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:39362b46fb50647f48891d6336fac3bce12eae30211a42ab1274ac7928ce1f32",
+      "text": "Temperature is one of the important parameters affecting the adsorption capacity during the adsorption process.28 Thermodynamic parameters of the adsorption process such as enthalpy (ΔH°), entropy (ΔS°) and Gibbs free energy (ΔG°) (Table 4) can be determined from the van's Hoff equation29 (Fig. 6).",
+      "textSha256": "39362b46fb50647f48891d6336fac3bce12eae30211a42ab1274ac7928ce1f32",
+      "section": "Effect of temperature and thermodynamics",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:39a341d7eaff9acf95e512b8998b916614ecbdca564219aa6a52d8281844409e",
+      "text": "The corresponding spectra for CS-TA show new absorption peaks at 3470, 3360, 3348, and 3329 cm−1, attributed to the NH and NH2 functional groups. The absorption peak of aliphatic groups appears at 2780 cm−1. In contrast, the CS-TA spectrum exhibits distinct and sharper absorption bands at 1656 and 1685 cm−1. Regarding spectral overlap, the emergence and shifting of these bands, coupled with the distinct changes in the aliphatic region (2780 cm−1vs. 2874 cm−1 in chitosan) and the O–H/N–H stretching region, provide robust evidence for the successful covalent attachment of the triazine ring skeleton. In the final CS-TA@RH-IRMOF-3 composite, absorptions are observed at 1662, 1711, and 1756 cm−1. These bands should not be assigned exclusively to CN stretching: the band at 1662 cm−1 may include contributions from triazine-ring, amide, and amino-linker vibrations, whereas the bands at 1711 and 1756 cm−1 are more related to carbonyl-region absorptions, potentially involving overlapping contributions from carbonyl-containing components. The low-frequency band at 528 cm−1, attributed to a Zn–O/metal–oxygen vibration, provides additional evidence for the presence of the RH-IRMOF-3 component i",
+      "textSha256": "39a341d7eaff9acf95e512b8998b916614ecbdca564219aa6a52d8281844409e",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:431e9382eb97405a88dedd52f4aec8014f60e655df96656f3f58c74383e9f04b",
+      "text": "as mean ± standard deviation (SD). Statistical analysis was conducted using two-way analysis of variance (ANOVA). Differences between the results were considered statistically significant at a p-value <0.05.",
+      "textSha256": "431e9382eb97405a88dedd52f4aec8014f60e655df96656f3f58c74383e9f04b",
+      "section": "Wetting properties",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:4e4e2a612e72e03bd6f6fd82c1b8d614c59b945b66d904e2421f03c15800104a",
+      "text": "In recent years, chitosan-based nanoadsorbents have garnered increasing attention due to their operational simplicity, high separation efficiency, recyclability, biocompatibility, biodegradability, and the abundance of chemically active amino and hydroxyl groups.7 In this context, chemical modification of chitosan is an effective approach to enhance its structural stability and adsorption performance.8 Surface modification with nitrogen-containing polymers can provide an effective pathway for increasing the density of active adsorption sites. The development of melamine-based polymers can enhance the chemical/thermal stability as well as the rigidity. Therefore, functionalization with melamine groups, often achieved through covalent linkage, strategically increases the density of nitrogen-containing active sites and enhances the chelating capacity of the chitosan matrix, thereby optimizing its performance for pollutant removal.",
+      "textSha256": "4e4e2a612e72e03bd6f6fd82c1b8d614c59b945b66d904e2421f03c15800104a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:51ccc5fde48e911455d9e5ad28bff3305b21d0fa319d32d8228324580473780a",
+      "text": "Equilibrium time is a key parameter in assessing the adsorption performance of an adsorbent, as rapid attainment of equilibrium reflects high efficiency in contaminant removal and wastewater treatment.24 The effect of contact time on the adsorption of AMX was examined at an initial concentration of 450 ppm over time intervals ranging from 10 to 120 min. To investigate the adsorption kinetics of AMX onto CS-TA@RH-IRMOF-3, the experimental data were fitted using the pseudo-first-order (PFO) and pseudo-second-order (PSO) kinetic models (Fig. 4). The adsorption capacity increased rapidly during the initial contact period, reaching approximately 79 mg g−1 within the first 20 min. Subsequently, the adsorption rate gradually decreased, and the adsorption capacity reached approximately 117 mg g−1 after 60 min. Beyond this contact time, only negligible changes in the adsorption capacity were observed, indicating that the adsorption process approached equilibrium after approximately 60 min. This behavior can be attributed to the progressive occupation of available adsorption sites, which gradually reduces the number of vacant sites accessible to AMX molecules.",
+      "textSha256": "51ccc5fde48e911455d9e5ad28bff3305b21d0fa319d32d8228324580473780a",
+      "section": "Contact time effect and kinetics models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:585a46643373b7dbf06dd4f1a680d37914c4a7f1a4402b1e472c988bd606351a",
+      "text": "The reusability of the CS-TA@RH-IRMOF-3 nanoadsorbent was investigated through consecutive adsorption–desorption cycles to evaluate its structural stability and regeneration potential, which are important factors confirming its compatibility with the principles of green chemistry. The nanoadsorbent was recovered by centrifugation, washed well to remove impurities, dried, and reused under the same experimental conditions. The regenerated adsorbent was tested for six successive cycles of AMX removal.",
+      "textSha256": "585a46643373b7dbf06dd4f1a680d37914c4a7f1a4402b1e472c988bd606351a",
+      "section": "Reusability",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:6d7dbeb042b945662eab6741069469c1ccfd96b7c03597cd869757247d0a2984",
+      "text": "The successful fabrication of RH, RH-IRMOF-3, CS-TA, and CS-TA@RH-IRMOF-3 samples was confirmed through EDX analysis (Fig. S4). The EDX spectrum of RH shows the presence of C, O, Si, N, Mg, K, Ca, and Fe (Fig. S4a). The zinc signals in the EDX spectrum of the RH-IRMOF-3 sample provide strong evidence for the successful immobilization of IRMOF-3 onto the RH surface (Fig. S4b). In the case of CS-TA (Fig. S4c), the appearance of chlorine and nitrogen peaks confirms the successful grafting of cyanuric chloride and melamine groups onto the chitosan structure. Finally, the EDX spectrum of the CS-TA@RH-IRMOF-3 nanocomposite (Fig. S4d) exhibits the successful hybridization of CS-TA with RH-IRMOF-3.",
+      "textSha256": "6d7dbeb042b945662eab6741069469c1ccfd96b7c03597cd869757247d0a2984",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:6d8cea3b1f96016218233213597429d21e8718fa88e65cc419016484918467fa",
+      "text": "The authors declare that they have no conflicts of interest.",
+      "textSha256": "6d8cea3b1f96016218233213597429d21e8718fa88e65cc419016484918467fa",
+      "section": "Conflicts of interest",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:6fb883a720c2bf2592b9ae8863a58848eaf7e84f03eae17fb4419a5b38304592",
+      "text": "To further optimize the performance of chitosan-based adsorbents, the incorporation of biomass-derived fillers has emerged as a sustainable strategy, embodying the principles of a “circular economy” by transforming agricultural waste into high-value environmental remediation agents.9 Rice husk, an abundant agricultural by-product composed of cellulose, lignin, and silica, provides a highly porous framework suitable for functionalization.10 In recent years, the engineering of advanced nanocomposites derived from rice husk (RH) has attracted considerable attention as a sustainable approach for agricultural waste valorization and circular bioeconomy development. The presence of lignocellulosic components and high biogenic silica content makes rice husk a renewable precursor for the preparation of silica-based materials, porous carbons, and hybrid nanocomposites. The combination of RH with metal oxides, magnetic nanoparticles, polymeric matrices, or metal–organic frameworks leads to improved surface chemistry, porosity, mechanical stability, and separation performance. These materials have been investigated for the adsorption and photocatalytic removal of heavy-metal ions, synthetic dy",
+      "textSha256": "6fb883a720c2bf2592b9ae8863a58848eaf7e84f03eae17fb4419a5b38304592",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:72e276f97583f84dab6b8b33a2e1aa2b02bae976db50772effbeaac6e3b68ad0",
+      "text": "The performance of the synthesized CS-TA@RH-IRMOF-3 was evaluated against several recently reported adsorbents and photocatalysts for AMX removal, as summarized in Table 5. It is observed that CS-TA@RH-IRMOF-3 exhibits a remarkable maximum adsorption capacity of 197.4 mg g−1. This value is significantly higher than that of silver-grafted magnetic chitosan (43.10 mg g−1) and functionalized zirconium-based MOFs (UiO-66-NH2, 2.3 mg g−1). Although magnetic activated carbon (entry 4) shows a higher theoretical qm (485.4 mg g−1), its slow kinetic rate is a limitation of this method. In contrast, our nanocomposite achieves high efficiency within only 90 minutes, representing a more time-efficient solution for large-scale water treatment.",
+      "textSha256": "72e276f97583f84dab6b8b33a2e1aa2b02bae976db50772effbeaac6e3b68ad0",
+      "section": "Comparison of the adsorption capacity of the CS-TA@RH-IRMOF-3 nanocomposite with values reported for other adsorbents in the literature",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:74ba9e6c39a99fa68d3111921817de74e99a675f4e37576f6013ab5d9727aac5",
+      "text": "Among the three-parameter models, the Redlich–Peterson isotherm is widely used for liquid-phase adsorption systems because it combines characteristics of both the Langmuir and Freundlich formulations. The fitting results show that the Redlich–Peterson and Langmuir models provide higher correlation coefficients than the other isotherm models. Notably, the Redlich–Peterson parameter β is close to unity, which means the equation approaches the Langmuir form. This observation further supports Langmuir-type adsorption behavior. The isotherm analysis indicates that AMX adsorption onto CS-TA@RH-IRMOF-3 occurs as monolayer adsorption on relatively homogeneous active sites. The process likely involves both physical and chemical interactions between AMX molecules and the functional groups present on the adsorbent surface. The fitted Langmuir curve is shown in Fig. 3.",
+      "textSha256": "74ba9e6c39a99fa68d3111921817de74e99a675f4e37576f6013ab5d9727aac5",
+      "section": "Effect of initial concentration and isotherm models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:75f3f77a84c50255deedc92bdd3936a27221e29d99bb48121a9ec699acc362bb",
+      "text": "ings indicate that both kinetic models are capable of describing the experimental adsorption behavior.",
+      "textSha256": "75f3f77a84c50255deedc92bdd3936a27221e29d99bb48121a9ec699acc362bb",
+      "section": "Contact time effect and kinetics models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:7ffe5500a0c3cd122297a391317cabeec796bb2012293c3b8a20a0914c91ebfe",
+      "text": "In-air water contact angle (WCA) measurements of the prepared CS-TA@RH-IRMOF-3 nanoadsorbent are shown in Fig. S7. The images indicate its superior hydrophilic nature. This rapid imbibition behavior results from the synergistic integration of the chitosan structure and melamine moieties, which provide a high density of polar functional groups, such as amines and hydroxyls, facilitating strong hydrogen bonding with the aqueous phase. Furthermore, the incorporation of IRMOF and rice husk introduces a porous architecture for adsorption of AMX solution. These exceptional wetting properties are essential for practical wastewater treatment applications.",
+      "textSha256": "7ffe5500a0c3cd122297a391317cabeec796bb2012293c3b8a20a0914c91ebfe",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:81a7eb7df036d462f4c84f8d13202be2692cadaea435584a8e377b65638d54bb",
+      "text": "of amino groups. The weak absorptions around 2904 and 2837 cm−1 are attributable to aliphatic C–H stretching vibrations. Several prominent bands are observed at approximately 1620, 1596, 1558, 1531, 1502, and 1432 cm−1. These absorptions are associated with vibrations of the aromatic linker and nitrogen-containing functional groups in IRMOF-3. Bands in the 1300–1000 cm−1 region, particularly those near 1243, 1091, and 1031 cm−1, can be assigned to vibrations of the organic framework, including C–N-related modes. At lower wavenumbers, absorptions around 659, 621, 606, and 529 cm−1 may be associated with metal–ligand vibrations. In the spectrum of RH-IRMOF-3, the broad band at 3413 cm−1 is assigned to N–H stretching. The bands reported at 1638 and 1654 cm−1 are associated with vibrations of the amino-functionalized linker, while the absorptions at 612 and 645 cm−1 are attributed to Zn–O/metal–oxygen vibrations. These features, together with the bands of RH, support the incorporation of IRMOF-3 into the rice-husk material.",
+      "textSha256": "81a7eb7df036d462f4c84f8d13202be2692cadaea435584a8e377b65638d54bb",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:8349d17d598d2f838c49c44a4d4b909b78454d1c4c9e86989118e874393ec79c",
+      "text": "Powder X-ray diffraction analysis of RH, RH-IRMOF-3, CS-TA, and CS-TA@RH-IRMOF-3 was performed using a Rigaku Miniflex 600 C instrument (Japan) with Cu Kα radiation (λ = 1.5406 Å) to examine the structural and crystallographic properties of the synthesized samples. The diffractometer was operated at 40 kV and 15 mA, and diffraction patterns were recorded over a 2θ range of 5° to 80° at a scanning rate of 3° per minute. The thermal stability of the CS-TA@RH-IRMOF-3 structure was evaluated by thermogravimetric analysis (TGA) from 25 to 600 °C using a PerkinElmer Pyris 1 instrument.",
+      "textSha256": "8349d17d598d2f838c49c44a4d4b909b78454d1c4c9e86989118e874393ec79c",
+      "section": "Crystallinity and thermal stability",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:8544fcc282922e8917e03598871dd1868046b3be9e0efd184d7915e622d204dc",
+      "text": "tern of CS-TA@RH-IRMOF-3 retains a prominent reflection near 27° but displays an overall change in diffraction intensity and profile relative to the individual components. These changes are consistent with the incorporation of RH-IRMOF-3 into the CS-TA matrix; however, peak-intensity changes alone do not establish encapsulation or prove a specific interaction. The persistence of reflections in the characteristic regions of the IRMOF-3-containing material provides complementary evidence for its presence in the final composite.",
+      "textSha256": "8544fcc282922e8917e03598871dd1868046b3be9e0efd184d7915e622d204dc",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:88251d2433b325ceff0559806e61ff79d842efa3d17b694e9e0d6bd5d5eb6e1d",
+      "text": "The reusability of the CS-TA@RH-IRMOF-3 nanocomposite was evaluated over six consecutive adsorption–desorption cycles. After each adsorption of the AMX pollutant, the CS-TA@RH-IRMOF-3 nanocomposite was recovered by centrifugation, washed with a 20 mL water–ethanol mixture 1 : 1 (v/v) and then oven-dried at 80 °C for 3 hours before the next adsorption cycle. The final composite was prepared using 0.30 g of CS-TA and 0.03 g of RH-IRMOF-3, corresponding to a nominal solid-feed composition of 90.91 wt% CS-TA and 9.09 wt% RH-IRMOF-3 (10 : 1 mass ratio). These values are based on the initial amounts used for synthesis.",
+      "textSha256": "88251d2433b325ceff0559806e61ff79d842efa3d17b694e9e0d6bd5d5eb6e1d",
+      "section": "Reusability of the CS-TA@ RH-IRMOF-3 nanocomposite",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:8b336f98000daa0ccfdfa88db4f1b9835fcbf45d6ed91492d4fe6bc0fabd6a03",
+      "text": "In recent years, adsorption-based separation technologies utilizing porous materials have garnered increasing attention due to their operational simplicity, cost-effectiveness, and high efficiency. However, conventional adsorbents such as activated carbon and natural clays often suffer from limited adsorption capacity, poor regenerability, and the potential for secondary pollution.3 Additionally, many reported porous materials are constrained by insufficient mechanical robustness. These limitations have driven ongoing research toward the development of advanced polymer-based nanocomposite adsorbents with enhanced performance.4 In alignment with the principles of green chemistry and the circular bioeconomy, valorizing agricultural residues and renewable biopolymers into high-performance functional adsorbents has emerged as a promising strategy. The integration of inorganic nanofillers and agricultural residues into a polymer matrix leads to improved mechanical strength, increased specific surface area, and superior interfacial interactions.5,6",
+      "textSha256": "8b336f98000daa0ccfdfa88db4f1b9835fcbf45d6ed91492d4fe6bc0fabd6a03",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:8c9ef3945bbd435bf902adc4d12897b2f8573c6fe7571cb72ca0b421acb62a14",
+      "text": "To address this limitation, we report here the fabrication of a novel bio-based CS-TA@RH-IRMOF-3 nanocomposite. In this composite, RH-IRMOF-3 acts as a functional nanofiller within the CS-TA polymeric matrix. For the first time, we evaluate its performance for the efficient removal of AMX from aqueous solutions. The proposed adsorbent combines the high active-site density of triazine-modified chitosan with the superior surface area of MOF-modified biomass, providing a multifunctional, eco-friendly platform that addresses the dual challenges of agricultural waste management and pharmaceutical pollution. To the best of our knowledge, the synergistic integration of functionalized chitosan (CS-TA) and RH-IRMOF-3 for AMX removal from aqueous solutions has not been previously explored.",
+      "textSha256": "8c9ef3945bbd435bf902adc4d12897b2f8573c6fe7571cb72ca0b421acb62a14",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:8e654481e387639e12ce8b0d1220d16eb757f72190c992f5c444a76c5d1d4086",
+      "text": "Fourier transform infrared spectroscopy (FT-IR; PerkinElmer Spectrum 65) was employed to analyze the chemical structure and surface functional groups of RH, RH-IRMOF-3, CS-TA, and CS-TA@RH-IRMOF-3.",
+      "textSha256": "8e654481e387639e12ce8b0d1220d16eb757f72190c992f5c444a76c5d1d4086",
+      "section": "Chemical characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:9088f724e6303345e9cdd1fe27bc867032de43857c66c62ae85a02cc3c3c4f5b",
+      "text": "The XRD patterns of rice husk (RH), RH-IRMOF-3, triazine-functionalized chitosan (CS-TA), and CS-TA@RH-IRMOF-3 are shown in Fig. S2. The broad diffraction feature of RH is consistent with its predominantly amorphous nature. The XRD pattern of IRMOF-3 contains several distinct reflections, with the most intense peak at 2θ = 19.25° and additional prominent peaks at approximately 24.05°, 26.20°, 32.10°, 35.15°, 36.10°, and 40.90°. These reflections indicate the presence of a crystalline phase in the synthesized IRMOF-3 sample.19 In the RH-IRMOF-3 pattern, reflections are observed at approximately 2θ = 20.5°, 25°, 27°, 28.19°, 32.24°, 34.7°, 36.4°, 41.15°, and 45°. Several of these reflections occur in regions corresponding to prominent reflections in the IRMOF-3 pattern, including those near 26°, 32–36°, and 41°, supporting the presence of an IRMOF-3-related crystalline phase in the RH-IRMOF-3 composite. The broad contribution from RH, particularly in the 15–25° region, may overlap with reflections in this range and thus alter their apparent intensity and shape. The XRD pattern of CS-TA shows reflections at approximately 11.15°, 12.05°, 23.45°, 27.2°, 27.8°, 30.55°, and 33.2°. The pat",
+      "textSha256": "9088f724e6303345e9cdd1fe27bc867032de43857c66c62ae85a02cc3c3c4f5b",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:912049596bae14845864e072237e5b9beaf3b769632e359963f4a10ac3676392",
+      "text": "litates accessibility to the active sites for AMX adsorption.",
+      "textSha256": "912049596bae14845864e072237e5b9beaf3b769632e359963f4a10ac3676392",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:9a4167d6cf56c6a5b9667d07fce28229b2b5c699a94dd32ac3c95d8010a7295d",
+      "text": "A critical advantage of the current work is its optimal performance at pH 6.0. Most reported adsorbents (entry 1 and entry 4) require highly acidic conditions (pH 3.0–4.0) to be effective. Operating at pH 6.0 makes CS-TA@RH-IRMOF-3 more suitable for real-world wastewater applications. Furthermore, the rapid equilibrium time (90 min) compared to entries 1 and 3 indicates higher throughput potential.",
+      "textSha256": "9a4167d6cf56c6a5b9667d07fce28229b2b5c699a94dd32ac3c95d8010a7295d",
+      "section": "Comparison of the adsorption capacity of the CS-TA@RH-IRMOF-3 nanocomposite with values reported for other adsorbents in the literature",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:9d3ce3e45d0278c37e99a82f8ccc3807be33744298908e1f8867c050151716bb",
+      "text": "A stock solution of AMX (200 mg L−1) was prepared using deionized water, and working solutions of various concentrations were subsequently prepared by dilution. Adsorption experiments were conducted in a shaker incubator. The equilibrium adsorption capacity (qe, mg g−1) and removal efficiency (Re, %) were calculated using the following equations:1012where C0 (mg L−1) and Ce (mg L−1) are the initial and equilibrium concentrations of AMX, respectively; V (L) is the solution volume; and W (g) is the mass of the adsorbent.",
+      "textSha256": "9d3ce3e45d0278c37e99a82f8ccc3807be33744298908e1f8867c050151716bb",
+      "section": "Batch adsorption experiments",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:9d783088e02dc052965210652b1ef55180e8196757cb299549ec2cf73e55e4b5",
+      "text": "A mixture of rice husk (0.1 g), zinc nitrate hexahydrate (1.8 g), and 2-aminoterephthalic acid (0.4 g) was added to 25 mL of DMF. The resulting suspension was sonicated for 30 minutes and then sealed in a Teflon-lined stainless steel autoclave. The container was heated to 120 °C for 24 hours. The resulting precipitate was washed with a 50 mL water–ethanol mixture (1 : 1 v/v) and vacuum-dried at 60 °C for 5 hours (Scheme 1). The IRMOF-modified rice husk (RH-IRMOF-3) was used as a nanofiller in the synthesis of the nanoadsorbent.",
+      "textSha256": "9d783088e02dc052965210652b1ef55180e8196757cb299549ec2cf73e55e4b5",
+      "section": "Preparation of IRMOF-modified rice husk (RH-IRMOF-3)",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:a006576cf57baac9172c0650bf3a4c0cb09f4b20668129bebf5e29eba9008b40",
+      "text": "The synthesized nanocomposite was extracted from the reaction medium and collected by centrifugation at the end of the reaction. Then, the nanoadsorbent was washed with a 10 mL ethanol/deionized water mixture (1 : 1, v/v). The recovered material was dried at 80 °C for 24 hours. The dried CS-TA@RH-IRMOF-3 nanocomposite was reused in subsequent reactions to evaluate the catalyst's recyclability.",
+      "textSha256": "a006576cf57baac9172c0650bf3a4c0cb09f4b20668129bebf5e29eba9008b40",
+      "section": "Recycling of the CS-TA@RH-IRMOF-3 nanocomposite",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:aa34d546f3629c781a92ddbdd90540b4c364f7713927af63979aac5fb245a543",
+      "text": "The surface morphologies of RH, RH-IRMOF-3, and CS-TA@RH-IRMOF-3 were characterized using field-emission scanning electron microscopy (FE-SEM; JSM JEOL 840A). To minimize surface charging during imaging, the samples were mounted on conductive carbon tape and sputter-coated with a thin layer of gold prior to analysis. Micrographs were recorded at appropriate accelerating voltages and magnifications to examine the particle size, morphology, and surface features of the prepared materials.",
+      "textSha256": "aa34d546f3629c781a92ddbdd90540b4c364f7713927af63979aac5fb245a543",
+      "section": "Morphology and microstructure",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:afeef001cf00718cd048130b4a4a62f3f7e2d44b5e3632866a9dfe4951c7bcb4",
+      "text": "The FT-IR spectrum of unmodified chitosan exhibits the characteristic functional groups of the polysaccharide backbone. A broad and intense absorption band centered between 3395 and 3447 cm−1 is observed, which is attributed to the overlapping stretching vibrations of the hydroxyl and primary amine groups, participating in hydrogen bonding. The weak absorption peak at 2874 cm−1 corresponds to the C–H aliphatic stretching vibrations of the pyranose ring. In the fingerprint region, the characteristic amide and amine bands are clearly observed: the prominent peaks appearing around 1598–1614 cm−1 are assigned to the N–H bending vibrations of primary amine groups and amide II bands of the partially deacetylated chitosan. Additionally, the skeletal and C–O stretching vibrations appear in the 1000–1100 cm−1 region.",
+      "textSha256": "afeef001cf00718cd048130b4a4a62f3f7e2d44b5e3632866a9dfe4951c7bcb4",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:b085b2e0cf1ca314219d272e86fbd8d669eb71b1a38222009fab30d02cd2c2c9",
+      "text": "Brunauer–Emmett–Teller (BET) analysis was conducted using N2 adsorption–desorption isotherms to investigate the textural properties of RH-IRMOF-3 and CS-TA@RH-IRMOF-3. This analysis provides insights into the porosity and specific surface area of the materials. The obtained isotherms are classified as type IV with an H4 hysteresis loop, indicating the presence of mesoporous structures in both the RH-IRMOF-3 filler and the CS-TA@RH-IRMOF-3 nanocomposite. According to the BET analysis (Fig. S6a), the RH-IRMOF-3 sample shows a specific surface area of 14.41 m2 g−1 and a total pore volume of 0.1345 cm3 g−1. In comparison, the N2 adsorption–desorption isotherm of CS-TA@RH-IRMOF-3 (Fig. S6b) also displays mesoporous characteristics. However, the BET surface area and total pore volume of the hybrid material decrease to 8.17 m2 g−1 and 0.0352 cm3 g−1 (Table S1). This reduction in surface area can be attributed to the incorporation of the RH-IRMOF-3 filler within the CS-TA matrix and the formation of hydrogen bonding interactions between these two networks. Despite the decrease in specific surface area, the preserved mesoporosity of the nanocomposite ensures efficient mass transfer and faci",
+      "textSha256": "b085b2e0cf1ca314219d272e86fbd8d669eb71b1a38222009fab30d02cd2c2c9",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:b6745afea1796f92d821f789fc1593f3c40123f2dfbbf094f8ce3f96edd5509a",
+      "text": "FTIR spectroscopy was used to characterize the functional groups in the structures of RH, IRMOF-3, RH-IRMOF-3, chitosan, CS-TA, and CS-TA@RH-IRMOF-3 (Fig. S1). In the spectrum of RH, the broad band at 3425 cm−1 is attributed to O–H stretching vibrations. The bands in the 1100–1300 cm−1 region are associated mainly with C–O stretching vibrations, while the bands at 1430 and 965 cm−1 are assigned to vibrations of the rice-husk matrix, including C <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g></svg> C and Si–O–Si, respectively.18 The FT-IR spectrum of IRMOF-3 exhibits several absorption bands characteristic of the organic linker and metal–ligand framework. The bands in the region of approximately 3400–3300 cm−1 are associated with N–H stretching vibrations ",
+      "textSha256": "b6745afea1796f92d821f789fc1593f3c40123f2dfbbf094f8ce3f96edd5509a",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:bb1c62fa70f6c17d75be02023e975e243a8486c98bbc16bbf34d081a97327eb1",
+      "text": "A mixture of CS-TA (0.3 g) and RH-IRMOF-3 (0.03 g) was dispersed in ethanol (20 mL), sonicated for 30 minutes and then stirred on a magnetic stirrer at room temperature. After 24 hours of stirring, the product was collected by centrifugation, washed with a 1 : 1 (v/v) water–ethanol mixture (40 mL), and vacuum-dried at 60 °C for 8 hours (Scheme 1).",
+      "textSha256": "bb1c62fa70f6c17d75be02023e975e243a8486c98bbc16bbf34d081a97327eb1",
+      "section": "Synthesis of the CS-TA@RH-IRMOF-3 nanocomposite",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:bd0143f1e97be632350e104130798c75d37bdc5da826263469a025564e16f985",
+      "text": "The water contact angle (WCA) of the membrane was measured using a contact angle goniometer (DSA 100, Krüss GmbH, Germany). Additionally, the water drop penetration time was determined by placing a 5 µL drop of deionized water onto the membrane surface and monitoring its penetration using a digital microscope (1000X USB HD). The WCA measurements were conducted with the same DSA 100 instrument (Krüss GmbH, Germany). Comparatively, values obtained from microphotograph analysis showed deviations of approximately 1–3°, which were slightly higher than the instrumental error range. The oil contact angle (OCA) and water contact angles (WCA) were measured using a contact angle instrument (DSA 100, Krüss Co., Germany). The oil and water drop penetration time tests were conducted by dropping 5 µL of paraffin oil and DI water on the membrane surface and recording the penetration process using a digital microscope (1000X USB HD). The OCA and WCA experiments were performed using a DSA100 instrument (Krüss Co. Ltd, Germany). The standard deviation of the contact angle values obtained using the instrument was below 0.3°. All experiments were performed in triplicate, and the results are presented ",
+      "textSha256": "bd0143f1e97be632350e104130798c75d37bdc5da826263469a025564e16f985",
+      "section": "Wetting properties",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:bed3d75082aedc70ad4ee9c829411070ba8a9917447caa7fe0b8fc7b631416ce",
+      "text": "sence of coordinatively unsaturated metal sites in the MOF framework may provide additional interaction sites for AMX molecules through Lewis acid–base interactions with electron-donating functional groups.",
+      "textSha256": "bed3d75082aedc70ad4ee9c829411070ba8a9917447caa7fe0b8fc7b631416ce",
+      "section": "Effect of pH on the adsorption mechanism of AMX on CS-TA@RH-IRMOF-3",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:c26fc3a3ba4e10993194ed58431eab1e9a674d72ebb24635a92bead4834b8078",
+      "text": "Based on the kinetic fitting results presented in Table 3, both PFO and PSO models exhibited good agreement with the experimental data, with correlation coefficients (R2) of 0.98 and 0.99, respectively. However, a comparison of the calculated and experimental equilibrium adsorption capacities revealed a notable difference between the two models. The PFO model predicted an equilibrium adsorption capacity of 122.5 mg g−1. The PSO model yielded a calculated adsorption capacity of 145.6 mg g−1, which was significantly higher than the experimental value. Therefore, although the PSO model showed a slightly higher correlation coefficient, the PFO model also provided a prediction for the equilibrium adsorption capacity. This model described the diffusion mechanism into pores, and it was a rate controller, which was slowly done, with about 10% of the adsorption being diffused into the pores of CS-TA@RH-IRMOF-3. It should also be noted that the applicability of the PSO model does not necessarily confirm a chemisorption mechanism; this is because the fitting of kinetic models alone cannot determine the precise nature of the interactions between the adsorbent and the adsorbate.25,26 These find",
+      "textSha256": "c26fc3a3ba4e10993194ed58431eab1e9a674d72ebb24635a92bead4834b8078",
+      "section": "Contact time effect and kinetics models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:d50fbc41b243e6baf540369af0ce6b7434bfbdaba2cbe5509be773dc310e9f02",
+      "text": "The equilibrium adsorption behavior of AMX on CS-TA@RH-IRMOF-3 was analyzed by fitting the data to several isotherm models, including Langmuir, Freundlich, Temkin, Dubinin–Radushkevich (D–R), Hill, and the three-parameter Redlich–Peterson model (Fig. 3). The Langmuir isotherm is based on monolayer adsorption on a homogeneous surface with a finite number of identical active sites. Here, qm denotes the maximum monolayer adsorption capacity, whereas KL reflects the affinity between the adsorbent and the adsorbate. From the Langmuir fit, the maximum adsorption capacity was calculated as 197.40 mg g−1, with a Langmuir constant KL of 0.0040 L mg−1.22 The comparatively high correlation coefficient obtained for the Langmuir model (Table 2) indicates a strong agreement between the experimental equilibrium data and the model, suggesting that AMX adsorption primarily occurs through monolayer coverage on uniform adsorption sites. In contrast, the Freundlich isotherm describes adsorption on heterogeneous surfaces with a nonuniform distribution of adsorption energies.23 Here, KF represents the adsorption capacity, while n indicates the favorability of the adsorption process. The calculated KF va",
+      "textSha256": "d50fbc41b243e6baf540369af0ce6b7434bfbdaba2cbe5509be773dc310e9f02",
+      "section": "Effect of initial concentration and isotherm models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:d58bd32f0132760915657bb70213f4a4988cf6d787ce68d92f6aba91baf39bd8",
+      "text": "lue was 4.347, and the corresponding n value falls within the range associated with favorable adsorption. The correlation coefficient (R2 = 0.97) is lower than that obtained for the Langmuir model, indicating that the Freundlich equation describes the adsorption behavior with less precision.",
+      "textSha256": "d58bd32f0132760915657bb70213f4a4988cf6d787ce68d92f6aba91baf39bd8",
+      "section": "Effect of initial concentration and isotherm models",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:d5e253cd03c10b94f174b59cddaaabc36a0e4e44c05f69a4cdac97ff7d0efa81",
+      "text": "All analytical-grade reagents and solvents used in this study were employed without further purification (Table 1). Rice husk samples (Hassani variety) were collected from a local milling facility in Rasht, Guilan Province, Iran. The raw husks were thoroughly washed with distilled water to remove impurities and surface contaminants and then air-dried at room temperature for 48 hours. The dried husks were subsequently milled and sieved to obtain a particle size range of 80–170 mesh. The sieved biomass was washed again with distilled water and dried in an oven at 110 °C for 4 hours. The chemical composition of the rice husk was determined using established literature protocols, yielding the following results: silica (14.2%), cellulose (27.4%), hemicellulose (18.3%), lignin (25.8%), inorganic residues (5.8%), soluble components (3.5%), and moisture (5.0%).18",
+      "textSha256": "d5e253cd03c10b94f174b59cddaaabc36a0e4e44c05f69a4cdac97ff7d0efa81",
+      "section": "Materials",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:d70e2ee6e5b73b433e31859fa131d7e04bda4286a35e042e9f557272fc839f4d",
+      "text": "Sustainability is a key metric for modern materials. The CS-TA@RH-IRMOF-3 nanocomposite demonstrated superior reusability, maintaining its performance over 6 consecutive cycles. This exceeds the stability reported for the silver–chitosan composite (5 cycles). This high level of durability suggests a strong synergistic bonding between the triazine-functionalized chitosan and the RH-IRMOF-3 framework, preventing the leaching of active sites during the regeneration process. Furthermore, the proposed adsorbent can be considered a green and sustainable material because it is prepared using readily available, green, and low-cost raw materials. The synthesis route is also relatively simple and does not require complicated procedures or harsh conditions. Therefore, besides its competitive adsorption efficiency, the accessibility of the starting materials, hydrophilicity, and the simplicity of the synthetic process make CS-TA@RH-IRMOF-3 a promising and environmentally friendly adsorbent for practical water treatment applications.",
+      "textSha256": "d70e2ee6e5b73b433e31859fa131d7e04bda4286a35e042e9f557272fc839f4d",
+      "section": "Comparison of the adsorption capacity of the CS-TA@RH-IRMOF-3 nanocomposite with values reported for other adsorbents in the literature",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:db75e3ffa0a1f3bc615424fb7a60fca48e06e5e3e6972af6f6d1134803fca3c1",
+      "text": "The manuscript was written through the contributions of all authors. All authors have read and approved the final version of the manuscript.",
+      "textSha256": "db75e3ffa0a1f3bc615424fb7a60fca48e06e5e3e6972af6f6d1134803fca3c1",
+      "section": "Author contributions",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:e05db1f5867a03a4b6ed5f306fb8cf2f727b8a6d12539a791bd10b9aceab4b63",
+      "text": "In conclusion, a novel bio-based hybrid nanocomposite, formulated as CS-TA@RH-IRMOF-3, was successfully synthesized by integrating triazine-functionalized chitosan with IRMOF-3-modified rice husk. A well-developed mesoporous structure, a high specific surface area, and an abundance of multifunctional active sites are important factors in excellent performance for AMX removal from aqueous media. The adsorption process followed a pseudo-second-order kinetic model and was governed by film and intraparticle diffusion. Equilibrium data were best described by the Langmuir model with a maximum adsorption capacity of 197.4 mg g−1. This exceptional efficiency is due to the synergistic effects of the porous architecture of the RH-IRMOF-3 filler and the chemical functional groups of the functionalized chitosan. Overall, this study provides valuable insights into the rational design of sustainable, efficient, and recyclable MOF-based bionanocomposites for the effective elimination of pharmaceutical contaminants from wastewater.",
+      "textSha256": "e05db1f5867a03a4b6ed5f306fb8cf2f727b8a6d12539a791bd10b9aceab4b63",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:e11ff1fd4fa2c0e55cb8967b5ee58d6e7293d4d438352547b7d7a29737a53a66",
+      "text": "es, and pharmaceutical contaminants from water.11 In addition, rice-husk-derived silica12 and porous carbon materials13 have attracted interest in heterogeneous catalysis,14 advanced oxidation processes,15 supercapacitors,16 and silicon–carbon anodes for energy storage applications.18 Although a wide range of rice husk-based composites incorporating polymers, metal oxides, and magnetic nanoparticles have been extensively developed for environmental remediation and pollutant removal, reports on the surface functionalization and hybridization of rice husk with metal–organic frameworks (MOFs) remain scarce. Engineering MOF structures with the lignocellulosic/siliceous matrix of rice husk can create a synergistic platform with hierarchical porosity and abundant active sites—an approach that has thus far received relatively little attention.17",
+      "textSha256": "e11ff1fd4fa2c0e55cb8967b5ee58d6e7293d4d438352547b7d7a29737a53a66",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:e8bd8d8e3b2c403ad8303fa51ae3ab2df856d8193e63770070a507ae3f7dd66f",
+      "text": "A mixture of chitosan (0.5 g) and cyanuric chloride (1.3 g, 7 mmol) in ethanol solvent (100 mL) was stirred for 24 hours at room temperature. Subsequently, melamine (1.76 g, 14 mmol) was added. After an additional 24 hours of stirring, the solid product was collected by centrifugation, washed with a 1 : 1 (v/v) mixture of water and ethanol (50 mL), and vacuum-dried at 60 °C for 8 hours (Scheme 1).",
+      "textSha256": "e8bd8d8e3b2c403ad8303fa51ae3ab2df856d8193e63770070a507ae3f7dd66f",
+      "section": "Preparation of triazine functionalized chitosan (CS-TA)",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:f9c0f66780945b049a85413d19c58472fece488ddc4e76edd4cb60607b031bc4",
+      "text": "Elemental mapping analysis was performed to examine the spatial distribution of elements across the nanoadsorbent surface (Fig. S5). The results demonstrate a highly uniform dispersion of key elements derived from both RH-IRMOF-3 and CS-TA, confirming the successful formation of a homogeneous support matrix. This uniform distribution indicates a well-structured architecture that enhances the accessibility of active sites for the target AMX molecules.",
+      "textSha256": "f9c0f66780945b049a85413d19c58472fece488ddc4e76edd4cb60607b031bc4",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6na00910g:fb18fcd942f9a667e20561d5562780c4cd200e1871ce486acb436063bc0a6f02",
+      "text": "Adsorbent dosage is a crucial operational parameter in adsorption processes, as it determines the number of available active sites relative to the initial concentration of the target contaminant. In this study, the influence of adsorbent dosage was evaluated using different amounts of the adsorbent (2–10 mg) at 298 K, pH 9, and a contact time of 120 minutes. The results show that adsorption efficiency increases with increasing adsorbent dosage up to 5 mg (Fig. 1). This behavior can be attributed to the increase in available surface area and the corresponding rise in the number of accessible adsorption sites. In other words, increasing the adsorbent dosage provides a larger number of active sites, facilitating greater adsorption of the adsorbate from the solution. Adsorption efficiency showed no appreciable improvement beyond an adsorbent dosage of 5 mg. The limited increase can be ascribed to particle aggregation, which decreases the effective surface area and restricts further adsorption enhancement.20",
+      "textSha256": "fb18fcd942f9a667e20561d5562780c4cd200e1871ce486acb436063bc0a6f02",
+      "section": "Effect of the dosage",
+      "source": {
+        "pmcid": "PMC13845499",
+        "doi": "10.1039/d6na00910g",
+        "url": "https://doi.org/10.1039/d6na00910g",
+        "title": "A triazine-functionalized chitosan/rice husk-IRMOF-3 nanocomposite as a sustainable bio-adsorbent for amoxicillin removal",
+        "authors": [
+          "Mahtab Yaghubzadeh",
+          "Sedigheh Alavinia",
+          "Farhad Shirini",
+          "Hasan Tajik"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "0684a88036ab06b9a97bc8d740131d3aa380766d6f158301c140e703316f7681",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13845499&retmode=xml",
+        "retrievalSha256": "baf587177084a7584357c176a7b1e561f0447e077b0bc05e85744660b6f2e7da"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

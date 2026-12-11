@@ -1,0 +1,1237 @@
+{
+  "source": {
+    "pmcid": "PMC5567658",
+    "doi": "10.1371/journal.pone.0183293",
+    "url": "https://doi.org/10.1371/journal.pone.0183293",
+    "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+    "authors": [
+      "Olga Szaluś-Jordanow",
+      "Michał Czopowicz",
+      "Lucjan Witkowski",
+      "Marcin Mickiewicz",
+      "Tadeusz Frymus",
+      "Iwona Markowska-Daniel",
+      "Emilia Bagnicka",
+      "Jarosław Kaba"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+    "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0183293:036c4f90debd4817565563260412ec58cf71462d044e4e68d4aee48c30904991",
+      "text": "Following views were obtained: right parasternal long axis view optimized for viewing the atria, right parasternal long axis view optimized for viewing the aorta, right parasternal short axis view optimized for: papillary muscle, chordae tendineae, mitral valve, aorta and main pulmonary artery, left parasternal 4 and 5 chambers view (Fig 1, Fig 2). Measurements of chamber size were obtained from the endocardial surface of the ventricular septum to the endocardial surface of the ventricular wall (inner-edge to-inner edge).",
+      "textSha256": "036c4f90debd4817565563260412ec58cf71462d044e4e68d4aee48c30904991",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:05e40b760fb54d6349785e7c8136fa3a35d6f459da0e239c24b71e0890f80773",
+      "text": "Total number of 150 goats were examined and 20 did not meet medical eligibility criteria: 10 had hydropericardium (less than 10mm wide in all cases), 4 had mitral valve regurgitation, 3 had a heart rate over 150 bpm, 2 had aortic valve regurgitation, and one had a mediastinal tumor.",
+      "textSha256": "05e40b760fb54d6349785e7c8136fa3a35d6f459da0e239c24b71e0890f80773",
+      "section": "Study population",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:0aee940fcf55e56c40cca4160527147673bf0dc7c7a31eab30acfe6cfdc30f6b",
+      "text": "They belonged to two breeds–Polish Fawn Improved (PFI) and Polish White Improved (PWI).",
+      "textSha256": "0aee940fcf55e56c40cca4160527147673bf0dc7c7a31eab30acfe6cfdc30f6b",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:0c38b891b82452ad96efd78872a989079a2211285029b4cafeed0c8b57db850c",
+      "text": "All measurements were taken in triplicate by the same person who performed echocardiography (OSJ) and then an averaged value was used in further calculations.",
+      "textSha256": "0c38b891b82452ad96efd78872a989079a2211285029b4cafeed0c8b57db850c",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:0f15ac8010ab58747e0f6b9d3adf782882f9baf111d67efd0752768c10462aa5",
+      "text": "Obviously, the technique of echocardiographic examination strongly affected the RIs and CoRs provided in our study and they are likely to differ when a different technique is used. To allow for their broadest use, we did our utmost to perform echocardiography according to widely accepted standards.",
+      "textSha256": "0f15ac8010ab58747e0f6b9d3adf782882f9baf111d67efd0752768c10462aa5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:13ddb317896291568a1851fb4ab41f31d3659297dddebc34e19a126f3442297f",
+      "text": "Primary measurements recorded from the two-dimensional echocardiography (2-D) included aortic (AoD) and left atrial diameter (LAD) The frame from right parasternal short axis views optimized for aorta, just after aortic valve closure was selected with three aortic valve cusps seen with symmetry.",
+      "textSha256": "13ddb317896291568a1851fb4ab41f31d3659297dddebc34e19a126f3442297f",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:1518bab0bbd222561e3cd011eac6eaf4a8988cdc6d550325766f6030d9a0e85d",
+      "text": "Secondly, the coefficient of repeatability (CoR) was determined. CoR was calculated from the following equation: within-subject SD×√2×1.96 [21]. Within-subject SD was estimated by fitting a one-way analysis of variance (ANOVA) model to the data containing the repeated measurements made on each subject and it was a square root of the mean within(i.e. error)-sum of squares. 95% CIs were calculated according to Bartlett and Frost [21]. CoR was given in the same units as the relevant measurement and it was defined as the least actual difference which could be detected using echocardiography performed by the examiner involved in this study (i.e. the observed value of the measurement is at least 95% likely to be different from the actual value of the measurement by no more than the value of CoR). To illustrate the actual magnitude of CoRs a percentage of the mean value of the measurement which a given CoR constitutes was also presented.",
+      "textSha256": "1518bab0bbd222561e3cd011eac6eaf4a8988cdc6d550325766f6030d9a0e85d",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:15317e3e2a06b5c1af774ebce205cdecd59c42f67ac1532d89ec985b2f10fd07",
+      "text": "The goats were examined in their own barns and they were held in standing position preferably by their owners to make them as relaxed as possible. No sedation was used.",
+      "textSha256": "15317e3e2a06b5c1af774ebce205cdecd59c42f67ac1532d89ec985b2f10fd07",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:2a327cc1ce072261384a75560a3b789c6f5c1bd6a8f37b0cbff8ef13dfbebc37",
+      "text": "CVs for echocardiographic measurements ranged from 3.7% to 26%, however they mainly belonged to the class indicating low variability (10 of 17 CVs), followed by moderate variability (6 of 17). Only CV for EPSS indicated high variability (Table 2). Mean differences between the repeated examinations were equal to zero for all measurements which allowed calculation of relevant CoRs. CoRs along with their 95% CIs are presented in Table 3.",
+      "textSha256": "2a327cc1ce072261384a75560a3b789c6f5c1bd6a8f37b0cbff8ef13dfbebc37",
+      "section": "Repeatability",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:313715a0a01dbdf31bf02fd515ada3fee8094eabe6e564f30295649a4c29537d",
+      "text": "The study provides echocardiographic RIs for goats determined using the highest so far enrolled group of clinically healthy animals.",
+      "textSha256": "313715a0a01dbdf31bf02fd515ada3fee8094eabe6e564f30295649a4c29537d",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:32cbd8af0a0bfe2324e00cf253e307c3b0f374f6628076d74542b3ef60383469",
+      "text": "RIs with 90% CI were determined for all 17 echocardiographic measurements (Table 1).",
+      "textSha256": "32cbd8af0a0bfe2324e00cf253e307c3b0f374f6628076d74542b3ef60383469",
+      "section": "Reference intervals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:364d1625e1e66ae8f01ce18f6fdca9155fed148e9b1a1e05d4c1363656b21212",
+      "text": "Primary measurements recorded from the Pulsed wave Doppler echocardiography included maximum Left and maximum Right Ventricular Outflow Tract velocity (LVOT Vmax and RVOT Vmax).",
+      "textSha256": "364d1625e1e66ae8f01ce18f6fdca9155fed148e9b1a1e05d4c1363656b21212",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:391fb8988503afab604072ed261d50804363f7cceaf0a0995e4c98ce1761b507",
+      "text": "Hair was clipped from small square areas on both sides of the thorax between the 4-6th intercostal spaces and the skin was cleaned with surgical spirit and covered with ultrasound coupling gel (Aquasonic, Adamed, Poland). All echocardiographic examinations were performed by one examiner (OSJ) using Mindray M7 diagnostic ultrasound system with Phased Array probe (P4-2s). Simultaneously, ECG was recorded using Mindray a built-in ECG module and on its basis diastolic and systolic frames were chosen. Diastolic left and right ventricular dimensions were measured at the beginning of the QRS complex, systolic dimensions were measured at the peak downward point of septal motion.",
+      "textSha256": "391fb8988503afab604072ed261d50804363f7cceaf0a0995e4c98ce1761b507",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:4166ba17f813f411d49ec584b5f271d9cbeb7ad570f34900df662b8e33f5bf14",
+      "text": "Goats of two local Polish breeds were enrolled in the study, which may limit applicability of the results. However, both breeds were developed in last two decades of the 20th century by mating native goats with two popular dairy breeds–French Alpine (for PFI) and Saanen (for PWI) [26]. Actually, many goats included in the study were closely related to either French Alpine or Saanen goats as they came from highly-producing dairy farms, where regular breeding policy aimed to maximize milk productivity by mating with the aforementioned pedigree goats. The share of genes of improving breeds was even up to 80% in the herd in which more than 50% of goats used in this study were kept [27]. The analysis showed that differences between the two breeds could be attributed to different body weights with only three exceptions (RVIDd, LVEF and FS) in which differences although statistically significant were unlikely to be clinically relevant since the RIs computed separately for the two breeds mostly overlapped.",
+      "textSha256": "4166ba17f813f411d49ec584b5f271d9cbeb7ad570f34900df662b8e33f5bf14",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:4f9c5b680692e369881c20b72a61d71555a6e76927ac1500d0ba03cbfd132066",
+      "text": "Primary measurements recorded from the one-dimensional (M-mode) echocardiography included right ventricular internal diameter in diastole (RVIDd), left ventricular internal diameter in systole (LVIDs) and diastole (LVIDd), inter-ventricular septum thickness in systole (IVSs) and diastole (IVSd), left ventricular posterior wall thickness in systole (LVPWs) and diastole (LVPWd) and E-point to septal separation (EPSS)(Fig 3).",
+      "textSha256": "4f9c5b680692e369881c20b72a61d71555a6e76927ac1500d0ba03cbfd132066",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:50e3be283f7e75beacae512b82da15822b5e52f2549c9578fe9e2b18f2b8bd0f",
+      "text": "The numbers of animals enrolled in so far published studies were low: 8 goats [2, 3], 10 goats [5], 12 goats [4], 22 goats [6] and 40 goats [7]. The four latter studies aimed to determine reference values either of two-dimensional and M-mode echocardiographic measurements [4, 6] or pulsed wave Doppler measurements [5] or both [7]. It is obvious that sufficient number of participants is essential to establish reliable reference intervals. A minimum of 120 is typically mentioned as the figure which allows the use of preferable distribution-free nonparametric approach [12, 13]. Even though fewer individuals can also suffice provided that more sophisticated statistical analyses are employed [14] no reference intervals should be calculated unless at least 20 observations are available [15]. As only two of the studies so far conducted met the aforementioned criteria [6, 7] we decided to perform the study which will allow to determine reference intervals of echocardiographic measurements on a large sample of healthy adult dairy goats.",
+      "textSha256": "50e3be283f7e75beacae512b82da15822b5e52f2549c9578fe9e2b18f2b8bd0f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:5119617ce1eed8f66e63ce0d00be5ffdb6cd35a3aa038a4008c4341f2139eab7",
+      "text": "Generally, they are in agreement with RIs for a mixed sample of two breeds (Saanen and Golden Guernsey) previously reported by Hallowell et al. [7], although they are usually wider, which is likely to result, at least partly, from a different method of RIs calculation (non-parametric in our study versus parametric in the previous one). Slight differences in heart wall and chamber dimensions can be attributed to the higher body weight of goats in the current study. The only noteworthy exception is LVEF whose lower reference limit is much lower in the current study (55% vs. 63%). Two measurements are considered as indicators of systolic function in dogs and humans–FS and LVEF. From among them RI for FS obtained in this study is comparable with RIs for dogs [22] and people [23]. On the other hand, LVEF’s lower limit is much closer to the lower limit commonly accepted in dogs and in humans as a critical value indicating abnormally weak heart function and heart failure [22–24].",
+      "textSha256": "5119617ce1eed8f66e63ce0d00be5ffdb6cd35a3aa038a4008c4341f2139eab7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:5323340edf45de10035995bb42100ec3024cf0ea9f5754a6a4c0fae6b5764b69",
+      "text": "One hundred twenty five goats were included in the final analysis. Sixty four (51%) belonged to PFI breed and sixty one (49%) to PWI. Goats’ age ranged from 2 to 9 years and was non-normally distributed (p<0.001) with the median of 4 years, IQR from 3 to 5 years and no difference between the breeds (p = 0.898). Neither did body weight have normal distribution (p<0.001). PWI goats weighed between 48–80 kg (median of 67.9) and were significantly heavier than PFI goats which weighed between 46 and 73 kg (median of 58.5) (p = 0.001).",
+      "textSha256": "5323340edf45de10035995bb42100ec3024cf0ea9f5754a6a4c0fae6b5764b69",
+      "section": "Study population",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:545f228670ad41ba2a7da49be599451f9b62607264e830f28cc80f8077def72c",
+      "text": "The study allowed to determine reference intervals for 17 main echocardiographic measurements. Given the large number of animals enrolled, and the use of both commonly accepted echocardiographic procedures and recommended statistical method, these RIs are very likely to show true normal echocardiographic measurements of clinically healthy goats. All the goats in this study were in lactation, however no differences between echocardiographic measurements taken during lactation, pregnancy or dry period have been so far revealed [2]. Therefore, RIs determined in the current study can be applied to all female adult dairy goats regardless of the production cycle stage.",
+      "textSha256": "545f228670ad41ba2a7da49be599451f9b62607264e830f28cc80f8077def72c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:55a58ff0ad1bd41ed02c0db02d8c2719a528fc5da24421f355648e7dc50b1da7",
+      "text": "In total 6 outliers were found (one in RVIDd, RVOT Vmax, and two in EPSS and RVOT PGmax) and they were removed from a database turning into missing data. As a result five goats were dropped due to missing data and 125 goats were eventually included in the analysis. Twenty two of them lacked one primary measurement– 1 LVOT Vmax (0.8% of all cases), 4 RVOT Vmax (3.2%) and 17 EPSS (13.6%).",
+      "textSha256": "55a58ff0ad1bd41ed02c0db02d8c2719a528fc5da24421f355648e7dc50b1da7",
+      "section": "Study population",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:5e6b0bfd07dc5344a3879e38c8db4a931d1ff225c07f100dfce6f1c5c1dae947",
+      "text": "Most of differences observed between PWI and PFI goats proved to result from the higher body weight of the former breed (Table 4). Only right ventricle was on average significantly wider in PWI goats (p = 0.018; RI from 0.33 to 1.78cm vs. 0.33 to 1.67cm in PFI), more than could be linked to their higher body weight. On the other hand PFI goats had slightly higher average systolic function indices (LVEF and FS), when adjusted by body weight. However, this difference disappeared when RIs were computed separately for the two breeds: LVEF: RI from 54.2% to 86.1% in PFI vs. 55.2% to 86.9% in PWI (p = 0.021), and FS: RI from 27.8% to 54.5% in PFI vs. 28.2% to 56.8% in PWI (p = 0.022).",
+      "textSha256": "5e6b0bfd07dc5344a3879e38c8db4a931d1ff225c07f100dfce6f1c5c1dae947",
+      "section": "Differences between the two breeds",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:78d2c16569e8e89428c67524d7a8a2d6fd1d39b40872d8a3cf819dff48313cd2",
+      "text": "cluding 2-year practice in goats, before the current study commenced. Hence, blaming the examiner for high CoRs would be unjustified. More likely is the conception that this is how the reality of a daily echocardiography practice appears when limited cooperation of a patient can be expected. In the current study we tried to reproduce natural conditions in which the echocardiography is performed in animals routinely examined cardiologically such as dogs or cats–examinations were performed carefully, in barns were animals regularly live and in the presence of their everyday caretakers but in a routine manner with attention paid not only to precision but also to efficiency of the whole procedure. Goats differed with respect to their cooperation (despite our efforts to reduce their stress some showed marked excitement and had to be held tightly by their caretakers) as well as their body conformation (body score from 2 to 4), and these factors could have affected the precision of measurements obtained and resulted in quite wide RIs. Moreover, we had to spend quite long time on examining each goat (three goats nearly 40 minutes to acquire acceptable images). However, we believe that sele",
+      "textSha256": "78d2c16569e8e89428c67524d7a8a2d6fd1d39b40872d8a3cf819dff48313cd2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:78fb658a15df9454ca0cc7a6ad873eac43aeb16eb00f382e545ab76aeab3236d",
+      "text": "In 19 cases primary measurements could not be taken due to the low quality of views (1 LVOT Vmax, 3 RVOT Vmax and 15 EPSS). RIs for echocardiographic measurements were calculated on 125 goats except for EPSS for which RI was determined on 108 goats as more than 10% of goats lacked this measurement.",
+      "textSha256": "78fb658a15df9454ca0cc7a6ad873eac43aeb16eb00f382e545ab76aeab3236d",
+      "section": "Reference intervals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:7a31164e6f98d3109b6dfcbaa005e89546f14f1a53ed2c84049f8f34a28be49a",
+      "text": "Derived values computed using the aforementioned primary measurements were:",
+      "textSha256": "7a31164e6f98d3109b6dfcbaa005e89546f14f1a53ed2c84049f8f34a28be49a",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:897e2c4fa147ecb46e0adcd4f14b4f3bf51e67a76e1239e81eb1ab3137017021",
+      "text": "Guidelines for obtaining echocardiograms based on external anatomical landmarks were adapted from the ones previously described [17]. Time required for image acquisition was recorded.",
+      "textSha256": "897e2c4fa147ecb46e0adcd4f14b4f3bf51e67a76e1239e81eb1ab3137017021",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:8fb2ccb32c942b7843eb026e08748c0371a972fcdd94dd9af33de724efd3900e",
+      "text": "Variability of measurements in the current study was comparable with results of Leroux et al. [4,5] when expressed as CV. However, this study is the first in which repeatability of echocardiographic examination was also assessed according to commonly acknowledged statistical rules [21, 25] i.e. using the coefficient of repeatability. This measure has more intuitive medical interpretation than CV, since it is simply the prediction interval in which the actual value of the measurement is 95% certain to lie given a particular observed value of this measurements. Undeniably, CoRs provide considerably less optimistic view of precision assured by the echocardiography than other measures of variability previously presented such as intra-class correlation coefficient [7] or coefficient of variation [4, 5]. CoRs are much wider e.g. FS whose RI is 28–54% is actually given with ±11% precision. Obviously repeatability strongly depends on the echocardiographer’s professional expertise and manual skills and such huge imprecision may easily be attributed to the lack these virtues. However, the examiner involved in the current study had intensively practiced as an echocadiographer for 10 years, in",
+      "textSha256": "8fb2ccb32c942b7843eb026e08748c0371a972fcdd94dd9af33de724efd3900e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:9745a9dd2fb11c87f5dc712df6b4eb259a43e0fd51439e764fd9d119fb7dc0c0",
+      "text": "Numerical variables were given as an arithmetic mean and standard deviation (SD) if normally distributed, otherwise as a median and interquartile range). Normality of variable distribution was assessed using a Shapiro-Wilk W test. The range of values was always reported. Age and body weight were compared between the two goat breeds as well as between goats selected for repeatability assessment and the remaining goats using a Mann-Whitney U test. Analysis of covariance (ANCOVA) was used for comparison of echocardiographic measurements between the two breeds with control for the role of body weight. A p-value below 0.05 was considered to indicate statistical significance. Statistical analysis was performed in Statistica 10 (StatSoft Inc.).",
+      "textSha256": "9745a9dd2fb11c87f5dc712df6b4eb259a43e0fd51439e764fd9d119fb7dc0c0",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:989b104ae5ef921a222b2672bcb6935a21bbac9ba9970238eb6046023ef87eed",
+      "text": "Each measurement was investigated for extreme observations (outliers) using Tukey's rule and an observation was identified as extreme if its value was <Q1–3×IQR or >Q3 + 3×IQR. If a goat lacked more than one primary measurement it was excluded from the analysis. Unless missing data constituted more than 10% of all observations for a given measurement they were replaced with a respective arithmetic mean. Reference intervals (RIs) were calculated in the Reference Value Advisor [18] with the nonparametric method and presented as the lower and upper reference limit along with their 90% confidence intervals (90% CI) calculated using bootstrap method for EPSS [12] or nonparametric method in all the remaining cases. For these measurements which turned out to differ significantly between the two goat breeds when adjusted by the body weight, RIs were computed separately for each breed.",
+      "textSha256": "989b104ae5ef921a222b2672bcb6935a21bbac9ba9970238eb6046023ef87eed",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:a24ed2a199ec49465ce1e80dd5dc1eb48f0b5dc74f5a99c79b15b40e716ca1c8",
+      "text": "Since the use of echocardiography in a goat was first reported in 1992[1] six studies regarding this subject have been carried out–one on Swedish domestic goats[2], one on Philippines native goats[3], three on Saneen goats [4–6] and one on a mixed sample of Saneen and Golden Guernsey goats[7]. They all proved that echocardiography was as a safe and convenient diagnostic test in goats like in any other animal species. Echocardiography plays little role in medical practice of farm animals. Heart diseases are rarely diagnosed and diseased animals remain in a herd as long as they are able to maintain an expected level of productivity. Emergence of clinical signs of the heart disease results rather in culling then medication. However, goats are not rarely kept for companionship as well as they are used as experimental animals [8, 9] also in human cardiology studies [10, 11]. This compels more individual approach to this species.",
+      "textSha256": "a24ed2a199ec49465ce1e80dd5dc1eb48f0b5dc74f5a99c79b15b40e716ca1c8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:ade938a958882d3dc8886065331e18f4f19f91fa5aa0930fe57400c709ac8ede",
+      "text": "All animals were weighed and their age was recorded.",
+      "textSha256": "ade938a958882d3dc8886065331e18f4f19f91fa5aa0930fe57400c709ac8ede",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:c062ee0c461f2dd42a56222d635a37923ef79c05d76b55e31b828e8548a87552",
+      "text": "Animals with valvulopathy, hydropericardium or hydrothorax, heart wall deformation, any inclusions in the heart cavities (whose origin was not a subject of any further investigation) and turbulent blood flow inside the heart visible in the echocardiography were excluded from the study.",
+      "textSha256": "c062ee0c461f2dd42a56222d635a37923ef79c05d76b55e31b828e8548a87552",
+      "section": "Echocardiographic examinations",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:c78b23775ebc358ea5eb1af08baa376d07dfad8507aedb8a7de3835294a734d8",
+      "text": "The study was carried out between June and August 2013 and 2014, and was approved by the III Local Ethics Commission regarding Experiments in Animals at the Warsaw University of Life Sciences-SGGW (Approval number: 89/2012/2012).",
+      "textSha256": "c78b23775ebc358ea5eb1af08baa376d07dfad8507aedb8a7de3835294a734d8",
+      "section": "Materials and methods",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:da3c493c62097719df9c4330f41fe1f8473f245382802f140c1a63a47befb6b2",
+      "text": "ction of only the most cooperative goats would bias the results, especially would it falsely inflate the repeatability coefficients.",
+      "textSha256": "da3c493c62097719df9c4330f41fe1f8473f245382802f140c1a63a47befb6b2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:e240352a503e9b787d442165b67c91ca26d01b94282ec09a11cab851211206d9",
+      "text": "Female dairy goats from four dairy farms were enrolled in the study. Two farms were located in the Wielkopolska province (52.551464, 15.646461; 52.676207,16.876352) and two were located in Mazovia province (52.031759, 20.828227; 51.773386. 21.362042). All the herd owners gave permission to conduct the study in their farms.",
+      "textSha256": "e240352a503e9b787d442165b67c91ca26d01b94282ec09a11cab851211206d9",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:e65d0555e4676b86cf5df8182842f8c370358c094b402e9cb1116306343b64f5",
+      "text": "In 20 goats randomly selected (simple random sampling), the entire echocardiographic examination was repeated twice at one-day interval by the same echocardiographer (OSJ) to determine repeatability of measurements.",
+      "textSha256": "e65d0555e4676b86cf5df8182842f8c370358c094b402e9cb1116306343b64f5",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:ecb3ee6de801bd38da1ed9261bcd806208b333fddbdae5c09a84e45708dcb25e",
+      "text": "Time required for image acquisition ranged from 11 to 39 min. with the median of 19 min.",
+      "textSha256": "ecb3ee6de801bd38da1ed9261bcd806208b333fddbdae5c09a84e45708dcb25e",
+      "section": "Reference intervals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:f0c43a0a77a80bea65d813efe26a3d923f57c8fe569d4c90ff7466e84e8555a3",
+      "text": "To be initially enrolled in the study goats had to be more than 2 and less than 10 year-old, currently in lactation and apparently healthy at the moment of examination (normal appetite and milk yield, sternal and lumbar body score between 2 and 4 when score of 0–1 signified emaciation and score of 5 signified obesity [16], and no signs of subclinical mastitis). A complete physical examination and electrocardiography (ECG) using AsCARD Mr. Silver electrocardiograph (Aspel S.A., Poland) were performed in each goat before the echocardiography. Goats must have had a sinus heart rhythm in ECG, a heart rate from 70 to 150 bpm, and no cardiac murmurs on auscultation.",
+      "textSha256": "f0c43a0a77a80bea65d813efe26a3d923f57c8fe569d4c90ff7466e84e8555a3",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:f4bca773152688d2e171e983d6caf1c45276179424e71b0b3247954fc02ed632",
+      "text": "Twenty goats selected for the repeatability assessment had neither different body weight (p = 0.985) nor age (p = 0.491) compared to the remaining 105 goats.",
+      "textSha256": "f4bca773152688d2e171e983d6caf1c45276179424e71b0b3247954fc02ed632",
+      "section": "Study population",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0183293:fc3b2a9cb7ce09508b10551680d0a1aba1bbc807b577625807754d478a253221",
+      "text": "To assess the repeatability of the echocardiographic examination performed by the examiner involved in this study (OSJ) two approaches were applied. First, between-day coefficient of variation (CV) was calculated by dividing the overall standard deviation of the two repetitions by their mean [19] with its CI computed according to Zar[20]. Variability was classified as very low (<5%), low (5–15%), moderate (15–25%) and high (>25%) following classes proposed by Leroux et al. [4]. The upper limit of the 95% CI for CV determined the class to which CV belonged.",
+      "textSha256": "fc3b2a9cb7ce09508b10551680d0a1aba1bbc807b577625807754d478a253221",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC5567658",
+        "doi": "10.1371/journal.pone.0183293",
+        "url": "https://doi.org/10.1371/journal.pone.0183293",
+        "title": "Reference intervals of echocardiographic measurements in healthy adult dairy goats",
+        "authors": [
+          "Olga Szaluś-Jordanow",
+          "Michał Czopowicz",
+          "Lucjan Witkowski",
+          "Marcin Mickiewicz",
+          "Tadeusz Frymus",
+          "Iwona Markowska-Daniel",
+          "Emilia Bagnicka",
+          "Jarosław Kaba"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5567658/fullTextXML",
+        "retrievalSha256": "8078457caafb5e65476f35d78f4b8a755cf6f812e52556e4fea4c21a4adbccaf"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,1580 @@
+{
+  "source": {
+    "pmcid": "PMC4014548",
+    "doi": "10.1371/journal.pone.0096728",
+    "url": "https://doi.org/10.1371/journal.pone.0096728",
+    "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+    "authors": [
+      "Smaragda Tsairidou",
+      "John A. Woolliams",
+      "Adrian R. Allen",
+      "Robin A. Skuce",
+      "Stewart H. McBride",
+      "David M. Wright",
+      "Mairead L. Bermingham",
+      "Ricardo Pong-Wong",
+      "Oswald Matika",
+      "Stanley W. J. McDowell",
+      "Elizabeth J. Glass",
+      "Stephen C. Bishop"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+    "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0096728:04d541b85f6f2fe76dd708b40e345cb40503fab9bf05f6ff4b1d1ebc2ca021f6",
+      "text": "Bovine tuberculosis eradication in the UK is impaired by limitations of the available diagnostic and control methods. Diagnosis is based on tuberculin skin testing (Single Intradermal Comparative Cervical test (SICCT) for the UK [2]), post-mortem examination in the abattoir and bacteriological confirmation of infection, all of which suffer imperfect sensitivity. Laboratory confirmation of tuberculin test reactors or suspect abattoir lesions is based on a combination of histology and mycobacterial culture; however, this is complicated by the highly specific requirements of the bacterium in vitro. Although the γ-interferon blood test (an alternative diagnostic test) has reportedly higher sensitivity than the standard interpretation SICCT, it has substantially lower specificity. Vaccination using Bacillus Calmette Guerin (BCG) is precluded because vaccinated animals would currently be indistinguishable from infected animals using standard tuberculin tests [3]. Eradication strategies may also be compromised by the presence of a wildlife reservoir, for example the Eurasian badger (Meles meles) in the UK and Ireland. Studies on the effectiveness of culling badgers in the UK to reduce bTB",
+      "textSha256": "04d541b85f6f2fe76dd708b40e345cb40503fab9bf05f6ff4b1d1ebc2ca021f6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:0808031802beb535daf22c4c90aba9f5770945c928418a935234c43dc2d9fda1",
+      "text": "For the purpose of estimating the heritability of bTB resistance from the full dataset, the fixed and random effects were fitted simultaneously in ASReml as follows:(3)where all the fixed effects (β) from model (1) were fitted as before and the relationship information from the G matrix was incorporated as random effects.",
+      "textSha256": "0808031802beb535daf22c4c90aba9f5770945c928418a935234c43dc2d9fda1",
+      "section": "3. Full mixed model",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:0cf58146031ba8df7306c4d7fc9dac32d967bd21a61487f40db8957b3508c80f",
+      "text": "For the data-set in the present study the disease prevalence was 0.51 (592 cases out of 1,151 animals in total) and hL2 was estimated to be 0.34 for a heritability on the observed scale of 0.23. For a prevalence p = 0.5, the selection intensity (iq) would be 0.798 [25]. An AUCmax = 0.77 and AUChalf = 0.69, can then be obtained using the online calculator provided by Wray et al. (2010). Therefore, the maximum achievable accuracy in this dataset would be 0.77. Our AUC value of 0.58 is somewhat less than AUChalf, i.e. this is consistent with the accuracy value which also was less than 0.5.",
+      "textSha256": "0cf58146031ba8df7306c4d7fc9dac32d967bd21a61487f40db8957b3508c80f",
+      "section": "AUC values",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:0f971b95b32f1fe15e80d752a90509a5d7ea8ebd660a09244d0081300f622e86",
+      "text": "Three slightly different datasets were used in this analysis. Firstly, the full dataset comprising all 1151 individuals was used. Secondly, a reduced dataset was derived from the full dataset, removing the 40 individuals that were identified as outliers by the PCA and for which there was information that they could be crossbreds. This was done in order to address the hypothesis that the presence of beef cross-bred animals may introduce genetic structure to the population and hence alter prediction accuracy. Finally, the analysis was repeated using only animals designated as being Holsteins, after having removed the animals reported by the farmers as Friesians (n = 164). For each analysis and dataset a new G matrix was calculated and the corresponding adjusted phenotypes and estimated heritability were obtained (for the analyses excluding the Friesians see details in Supplementary material).",
+      "textSha256": "0f971b95b32f1fe15e80d752a90509a5d7ea8ebd660a09244d0081300f622e86",
+      "section": "Definition of Datasets",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:10f1ac07c82277226aa206dc03014e14f2bca7bbd6d22ac24c0f677c043ddef4",
+      "text": "Previous studies have confirmed the presence of potentially exploitable genetic variation in bTB susceptibility among dairy cattle [11], [12]. The hypothesis in the present study is that genetic selection for disease resistance may offer a complementary bTB control strategy, by reducing infection risks and hence contributing to a reduction in herd-level incidence. The aim of this study was to estimate DGVs for bTB resistance by using dense SNP chip data on UK dairy cattle and to test these genomic predictions in the absence of disease phenotype. This is the first step in the investigation of the feasibility of genomic selection for bTB resistance on the basis of predicted DGVs.",
+      "textSha256": "10f1ac07c82277226aa206dc03014e14f2bca7bbd6d22ac24c0f677c043ddef4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:1433de1e48c6d31fb0d40dbea0dfe74bb6e07a2c219e439238a00614570ab967",
+      "text": "To construct G, SNPs found only in the homozygote state in the sample and those found on the X chromosome were removed (601,280 SNPs were finally retained in the analysis). From that, the inverse G matrix was obtained and used in the random effects model, fitted using the ASReml package, with the following model:(2)where m is the overall mean, y i is the residual effect for the ith individual as calculated from model (1), ui is it is genomic estimated breeding value with u ∼ MVN (0, Gσa 2) and ei is its residual value with e ∼ MVN (0, Iσe 2).",
+      "textSha256": "1433de1e48c6d31fb0d40dbea0dfe74bb6e07a2c219e439238a00614570ab967",
+      "section": "2. Random effects model",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:1d67f50f8d01254b5e47f7663716aeede69a3786bb602a4248852e6c28260d75",
+      "text": " 3, detailed tables can be found in the Supplementary Material, Tables S4, S5 in file S1). These values are close to the expected value of 1.0.",
+      "textSha256": "1d67f50f8d01254b5e47f7663716aeede69a3786bb602a4248852e6c28260d75",
+      "section": "GBLUP and Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:1e9e0036b8261983bb2b774d3b3ef2f0e7311baf5e7cd671acbf9f33bcddc55e",
+      "text": "Random error due to sampling effects was minimized by averaging the accuracies across several replications with different randomizations so that the individuals comprising each of the five groups were different each time. The differences observed between the randomizations indicate that even with ca. 1000 individuals, random sampling effects still contribute significantly to the cross validation outcomes. Conducting more randomisations was preferred to increasing the number of groups i.e. cross validation folds, because the test set would be reduced, increasing variability across the cross validation folds.",
+      "textSha256": "1e9e0036b8261983bb2b774d3b3ef2f0e7311baf5e7cd671acbf9f33bcddc55e",
+      "section": "Cross Validation Prediction Accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:3c3309e3dc184612b1c6f821c9374802c32224f5b5b3b2c70f2617949b15b352",
+      "text": "The predictive accuracy of the DGVs is at levels that justify further studies on larger populations in order to obtain predictions that could be used in evaluation of selection candidates for their bTB resistance. In order to obtain an accuracy of 0.7, the theoretically required number of animals needed in the training population can be calculated by rearranging formula (4). Given a heritability of 0.23 and with Ne = 50, ∼2,670 individuals would be needed in the training population. But if the Ne were to increase to 100, the size of the required training population would increase to ∼4747 individuals, as might be expected. However, if the Ne was 100 but we targeted a prediction accuracy of 0.5, then the size of the training population needed would reduce to ∼1647. Although in our study, the size of the training population (920.8) was somewhat smaller, the outcomes of the analyses suggest that genomic selection is potentially feasible. However, implementation of genomic selection should wait until we have a greater number of individuals in the training population, to enable us to achieve higher accuracy.",
+      "textSha256": "3c3309e3dc184612b1c6f821c9374802c32224f5b5b3b2c70f2617949b15b352",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:5cb4b1004a9cd3700e9625b4a4953064a865e36ffc406320d1337e0829482c40",
+      "text": "Secondly using the GBLUP model (2), predicted DGVs were calculated for each validation-set in turn based on the G matrix alone, i.e. information recorded from the training-set animals, (ŷ2|y1) [20]–[22].",
+      "textSha256": "5cb4b1004a9cd3700e9625b4a4953064a865e36ffc406320d1337e0829482c40",
+      "section": "Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:5dab07318fb0fe76dcbe4b4053f14548e9765f97f34b3b9cc95557ef487ac2e8",
+      "text": "Expected accuracies of the genomic predictions are shown in Table 4. With NP being the average number of individuals in the training population (920.8), h2 the heritability on the observed scale (0.23), the number of independent chromosome segments Me was calculated for different values of effective population size (Table 4). If ΔFg is the rate of inbreeding per generation, then for a rate of inbreeding per year ΔFy = 0.0017 [26] and a five years generation interval for dairy cattle, ΔFg ≈ 0.01, and thus, a suggestive value for the effective population size would be Ne ≈ 50. Using formulas 4 and 5 with Ne ≈ 50 (Me = 639.79), the expected accuracy would be rgĝ = 0.50. Reversing the calculations, an expected accuracy of rgĝ = 0.34, gives an effective population size of Ne ≈ 150. This value may not be an unreasonable value for the Holstein-Friesian cows in this sample, given that the population under study is a sample derived as a random selection of non-pedigree dairy cattle and hence possibly not as highly selected as cattle recorded in pedigree databases, and there are likely to be Friesian cows in the dataset along with the possibility of a small number of crossbred animals.",
+      "textSha256": "5dab07318fb0fe76dcbe4b4053f14548e9765f97f34b3b9cc95557ef487ac2e8",
+      "section": "Prediction accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:72e7edea0d6326ee2dbd619d111cd26257cb500598fcff3dffb24fc796a44bbc",
+      "text": "Principal component analysis (PCA) was used to explore data structure with principal components in R (R version 2.14). PCA allows discrimination of sample classes and identification of outlier groups representing subpopulations that are genetically distinct. PCA on the 1151×1151 identity-by-state (IBS) matrix of pairwise relatedness, followed by plotting the first principal component values against the second principal component revealed the presence of two clusters, the main one, and a secondary smaller cluster comprising 40 individuals (Figure S1 in [13]) none of which were described as Friesians. By using the BovineHD BeadChip genotypes no sub-structure due to designated animal breed was identified by PCA. Identification of the outliers showed that 39 of them originated from the same herd. Further enquiries revealed that crossbreeding with beef cattle breeds may have taken place in this herd. Thus, to address the possibility of breed differences these animals, along with one additional animal from a different herd that was also clustering with this group, were deleted in some of the following analyses as described in the definition of datasets, below.",
+      "textSha256": "72e7edea0d6326ee2dbd619d111cd26257cb500598fcff3dffb24fc796a44bbc",
+      "section": "Structure Exploration",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:74804d68474afd33ceda22a53c478055b0e4b602fdd60741043318f639aa3295",
+      "text": "The animal study was licensed by the Department of Health, Social Security and Public Safety for Northern Ireland (DHSSPSNI) under the UK Animals (Scientific Procedures) Act 1986 [ASPA], following a full Ethical Review Process by the Agri-Food & Biosciences Institute (AFBI) Veterinary Sciences Division (VSD) Ethical Review Committee. The study is covered by DHSSPSNI ASPA Project Licence (PPL-2638 ‘Host Genetic Factors in the Increasing Incidence of Bovine Tuberculosis’), and scientists and support staff working with live animals during the studies all hold DHSSPSNI ASPA Personal Licences.",
+      "textSha256": "74804d68474afd33ceda22a53c478055b0e4b602fdd60741043318f639aa3295",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:79aad9962f8fe2c315c077dffc78c55116d07c1f59f45cc2ac49a5e4fcfb4fed",
+      "text": "Bovine tuberculosis (bTB) is caused by Mycobacterium bovis, an aerobic Gram+ bacillus and member of the M. tuberculosis complex. Cattle (Bos taurus) predominantly become infected through the respiratory route and the main lesions observed are tubercles formed in the lungs and draining lymph nodes. BTB is a zoonotic disease and has the potential to impact on animal performance and welfare, causing significant financial losses to the dairy cattle industry worldwide due to production losses and the cost of eradication programmes [1].",
+      "textSha256": "79aad9962f8fe2c315c077dffc78c55116d07c1f59f45cc2ac49a5e4fcfb4fed",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:7e80141079048be3ddd8c4584f25bc77eeb476a499eb4e1b13b082a3b06fc2e2",
+      "text": "All individuals were genotyped using BovineHD Illumina Bead Chip. After quality control, 617,885 SNPs were retained for subsequent analysis. Quality control parameters applied included a minimum Gentrain Call (GC) score of 0.60, a minimum minor allele frequency of 0.05 and a minimum call rate of 0.90 for all loci. Animals with a call rate <90% were excluded. The map of the SNP positions was also available (bovine genome assembly Bos taurus UMD 3.0).",
+      "textSha256": "7e80141079048be3ddd8c4584f25bc77eeb476a499eb4e1b13b082a3b06fc2e2",
+      "section": "Genotyping",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:806b77c12513589f9fa9e9b377cc3ef13dbc8baa72238e8666edde1b429b6158",
+      "text": "In contrast to phenotypic selection, genomic selection is a new technology that addresses the problem of identifying relatively resistant individuals by obtaining EBVs for animals without observing phenotypes. Therefore, exposure to infection is not required, at least for several rounds of selection. Genomic selection utilises genomic EBVs estimated directly from SNP data rather than pedigree data (DGVs), calculated as the sum of the effects of genetic markers (Single Nucleotide Polymorphisms, SNPs) across the genome. One method for calculating DGVs is using genomic BLUP (GBLUP) [7], [8]. Through genomic prediction methodology, DGVs may be estimated by combining knowledge on genotypes of the selection candidates and marker effects, and these can then be used as predictors of disease susceptibility for every animal. Genomic prediction in dairy cattle breeding presents certain advantages over phenotypic selection. In particular it improves the rate of genetic gain by shortening the generation intervals, since the DGVs can be calculated as soon as DNA samples are available. Hence, it also allows differentiation between full-sibs, (i.e. prediction of the Mendelian segregation term), wi",
+      "textSha256": "806b77c12513589f9fa9e9b377cc3ef13dbc8baa72238e8666edde1b429b6158",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:8438caa3024ed99d39350520643127820a1d5c1004baed534d0c706c89b86a0c",
+      "text": "For the dataset with the animals designated as Friesians excluded, the expected accuracies were slightly lower, and the observed accuracy was consistent with an effective population size of ca. 100 individuals.",
+      "textSha256": "8438caa3024ed99d39350520643127820a1d5c1004baed534d0c706c89b86a0c",
+      "section": "Prediction accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:878bd2620580f508c4498a9407ce5998af8cdd12fbadfeba1b8600e6c182823d",
+      "text": "Phenotypic data for 1,151 cows from 165 dairy cattle herds in Northern Ireland were collected in a case-control study design, with a sample prevalence of 0.51 in the compiled dataset [13]. Information available included bTB skin test data, as described below, the age of the cow on the day of the test, the year when the herd was tested, the season of the test, the reason for which the herd was tested and assigned breed. Animals were tested between August 2008 and September 2009, at a mean age of 4.8 years (ranging from 1 to 11 years); either as part of the annual herd test, herd check tests or reactor herd tests [14]. Most animals were assigned as Holstein adult females, with a small number designated as Friesians (n = 164). A breakdown of data by these variables is given in Table 1.",
+      "textSha256": "878bd2620580f508c4498a9407ce5998af8cdd12fbadfeba1b8600e6c182823d",
+      "section": "Animals",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:92292fb9461c2ed79bbe6c59a235651aafd0e113894631ebcd0a333f8c68d5e4",
+      "text": "A ROC curve is a representation of the different combinations of sensitivity and specificity for successive thresholds between a positive and a negative test result. For a pair of infected and healthy individuals, the probability of correctly identifying the case is represented by the AUC [30]. Although the ROC curves and their AUCs based on genotypic information in this study show only a modest increase in the probability of correctly classifying cases or controls compared to random expectations, these values should also be considered relative to the AUCmax [24]. This represents an upper limit of predictive ability given the properties of the dataset and the trait under study, assuming that the classifier (i.e. the DGVs) were a perfect predictor of genetic risk. Since AUCmax depends on disease prevalence and trait heritability, the authors argue that prediction accuracy measure should be preferred for genomic prediction evaluation [31], as it is independent of the epidemic properties.",
+      "textSha256": "92292fb9461c2ed79bbe6c59a235651aafd0e113894631ebcd0a333f8c68d5e4",
+      "section": "ROC Curves Properties",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:969e0af991c1b1a3d7305a4bb79bc9b39f963e02e73700210162b666e22d4ce5",
+      "text": "For each of the five test-sets the correlation between the cross-validated predicted DGVs (ŷ) and the adjusted phenotypes (y), i.e. r(y,ŷ), was calculated. The expected accuracy (r(g,ĝ)) between the breeding value of an individual (g) and its estimate (ĝ), was derived from the correlation as E[r(g,ĝ)] ≈ r(y, ŷ)/h, where h is the square root of the heritability [20], [23]. The accuracy for each test set was calculated using the heritability obtained for each corresponding cross validation fold and then the average accuracy across all the individuals was obtained.",
+      "textSha256": "969e0af991c1b1a3d7305a4bb79bc9b39f963e02e73700210162b666e22d4ce5",
+      "section": "Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:9b151694fd5c86443467ef4afcaaae802d97ea2c1777e3834784e739653eb1ed",
+      "text": "Firstly, to create the training set in each of the three datasets the individuals were partitioned into five random groups of near-equal size, with the randomization performed separately within the case and control sub-populations. Phenotypes were then masked for each subset in turn, creating five datasets (or folds) in which four-fifths of the animals had a phenotype (training-set, y1), and one-fifth had no phenotype (validation-set, y2).",
+      "textSha256": "9b151694fd5c86443467ef4afcaaae802d97ea2c1777e3834784e739653eb1ed",
+      "section": "Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:a2352396d35d1bf9010168b964c7f73e0b84c70c9c0485d93c5cc04a76e95968",
+      "text": "Following exposure to M. bovis only a proportion of animals develop disease, implying variability among individuals in terms of response to infection [5]. Traditional selective breeding requires both phenotypes (i.e. bTB state) and pedigree information. Estimated breeding values (EBVs) can then be calculated using statistical techniques such as best linear unbiased prediction (BLUP). However, such selection would work only on the subset of animals in herds affected by bTB, or their close relatives, and it would require that the population be undergoing an epidemic. Even then, selection intensity would be low if only a small proportion of herds were affected [6]. Therefore, in the case of bTB resistance, it is appealing to be able to identify relatively resistant animals in the absence of phenotypic data from an epidemic.",
+      "textSha256": "a2352396d35d1bf9010168b964c7f73e0b84c70c9c0485d93c5cc04a76e95968",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:a515f517a1f9d519b39e8dda549350f5323620c86175d8a3f4cbf0295c63a543",
+      "text": "thout the delay of phenotypic recording [9], [10].",
+      "textSha256": "a515f517a1f9d519b39e8dda549350f5323620c86175d8a3f4cbf0295c63a543",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:a6788a936d4167ea04fc5fb86c4621eaadd517f18bae1c587b6c77cbffd6d71c",
+      "text": "Phenotypic selection based on EBVs remains a possibility for bTB, but collection of enough phenotypic data to accurately estimate EBVs across an entire population is challenging since it requires the presence of an epidemic. Even if pedigree-recorded herds were affected, providing complete and good quality data, as is the case in the UK, analysing these data would only provide results with an application to specific sub-populations, i.e. animals that are more closely related to the herd. For animals that are more distantly related by pedigree to the ones in the epidemic, accuracy of the pedigree-based EBVs would be poor. Genomic selection for bTB resistance overcomes this problem and thus is potentially very useful, even if prediction accuracy is only modest.",
+      "textSha256": "a6788a936d4167ea04fc5fb86c4621eaadd517f18bae1c587b6c77cbffd6d71c",
+      "section": "Cross Validation Prediction Accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:a68c569885dbebc7a5f4f61315cb979aa48c4e9e3ca70558618f344e02c760f5",
+      "text": "AUCmax. Insight into the information obtained by calculating the ROC curves and their corresponding AUC can be gained by considering these values relative to the theoretical maximum AUC value that could be obtained given the characteristics of the trait and the population under study. Wray et al. (2010) [24] introduced the idea of a maximum AUC value (AUCmax) that would be achieved if the test classifier was a perfect predictor of genetic risk. This maximum is unique for each disease trait, since it depends on the disease prevalence (q) and the heritability of the trait on the underlying liability scale (hL2). hL2 can be estimated from the approximation ho2 ∼ hL2q2iq2[q(1–q)]−1 as introduced by Robertson and Lerner (1949), where ho2 is the heritability on the observed scale, q is the disease prevalence in the sample and iq is the mean in standard deviation units of the proportion q of the population, assuming a normal distribution. The online calculator provided [24] was used to obtain expected values for AUCmax and AUChalf, which is defined as the AUC expected from a genomic profile that accounts for only a half of the known genetic variance. These values can be used as a basis of",
+      "textSha256": "a68c569885dbebc7a5f4f61315cb979aa48c4e9e3ca70558618f344e02c760f5",
+      "section": "Theoretical Expectations",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:aaf8bacc45f41ff461431c89bb863b51a76bf19288ab627e4ae22635f5e05532",
+      "text": "Finally it has been estimated that the basic reproductive number (R0), i.e. the average number of cases generated by one infectious individual, for bTB in the UK is only slightly greater than 1 (1.07) and so even a modest intervention would be sufficient to substantially reduce the risks or severities of bTB breakdowns [32]. Similarly, even when R0 is substantially greater than one as in the case of the UK foot-and-mouth disease epidemic, a combination of intervention strategies can substantially contribute towards bringing the epidemic under control [33]. Selection to make animals more resistant would help to reduce R0 for bTB.",
+      "textSha256": "aaf8bacc45f41ff461431c89bb863b51a76bf19288ab627e4ae22635f5e05532",
+      "section": "Cross Validation Prediction Accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:b25d60c98c77670ec832878ce2f0c00b7ff7a918c2fedcdd3096824f913d7f6c",
+      "text": "The data set of UK dairy cattle analysed in this study through the GBLUP approach, provided a heritability estimate of 0.23 (0.34 on the liability scale) for the trait of tuberculosis resistance. This value indicates stronger evidence for genetic variation than previous estimates [11], [12]. However, direct comparison between studies with and without pedigree information should be undertaken with caution. Our estimate is lower than the value reported for deliberately challenged red deer [29]. Health traits often have low heritability due to problems of data collection and interpretation [6]. However, the intermediate heritability of tuberculosis resistance makes genomic selection for tuberculosis resistance an appealing approach to assist in bTB control.",
+      "textSha256": "b25d60c98c77670ec832878ce2f0c00b7ff7a918c2fedcdd3096824f913d7f6c",
+      "section": "Estimated Heritability",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:b2a08f68ad414251c98132a6505091c6c4b7c81933cdc6012c58d80e39f1e113",
+      "text": "An initial fixed effects model was used to obtain adjusted phenotypes, corrected for identifiable non-genetic factors. The fixed effects model included animal age, test year, season, test reason and breed as fixed effects, and was fitted using the ASReml package [17]:(1)where Yijkmpq represents the binary bTB status (0: control, 1: case) of the qth individual, µ is the overall mean, ai is the age of the individual, Dj is the effect of the year of testing, Sk is the season of testing, Rm is the reason for which testing was initiated in the herd, Bp is the individual’s breed and eijkmpq is the residual error. Since all the animals were female and since the controls were selected to originate from herds of higher prevalence, sex and herd of origin were not included in the fixed effects. The residual effects, which are independent of the fixed effects, were obtained and used as phenotypes for the subsequent analyses.",
+      "textSha256": "b2a08f68ad414251c98132a6505091c6c4b7c81933cdc6012c58d80e39f1e113",
+      "section": "1. Fixed effects model",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:b819e65df6c79593dfe90c32303853eee45e8936696dd0d498db34bd09b32cb6",
+      "text": "The aim of the analysis was to estimate the DGVs and then assess their predictive accuracy. To conduct a cross validation analysis, as described below, and to ensure that the sampling of phenotypes would not be biased by the fixed (non-genetic) effects, a two-step approach was used to calculate DGVs. Firstly, the data were pre-corrected for fixed effects, and then random genetic effects, or DGVs, were estimated using the pre-adjusted data [16].",
+      "textSha256": "b819e65df6c79593dfe90c32303853eee45e8936696dd0d498db34bd09b32cb6",
+      "section": "Calculating Direct Genomic Estimated Breeding Values (DGV)",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:b8c67abcfeac9ea04bf86cf860e468a35b0a60b5b537a9fb0c0b362d9138ea06",
+      "text": "When the full dataset was used, the accuracy obtained was consistent with the theoretical accuracy obtained using the formula by Daetwyler et al. (2008) for an effective population size of Ne = 150, given the properties of the dataset (i.e. sample size and trait heritability). This Ne value is somewhat higher than that often suggested for the Holstein cattle population (c.f. Ne ca. 50 [27]), but may have been inflated due to the structure present in the dataset revealed by PCA, and also from the designation of several individuals as Friesian. Both factors would increase the apparent Ne. Further, the population under study is not a pedigree or a highly selected population, with the animals included in the study sampled from random commercial farms.",
+      "textSha256": "b8c67abcfeac9ea04bf86cf860e468a35b0a60b5b537a9fb0c0b362d9138ea06",
+      "section": "Cross Validation Prediction Accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:ba11bdea156d67ca11ea237d4a7f5b6e6f95268a1b260f63f14db113fc5901b9",
+      "text": "Genomic predictions can be further assessed through the properties of the Receiver Operator Characteristic (ROC) curves and the corresponding area-under-the-ROC-curve (AUC). A ROC curve is the plot of the probability of a positive test result given that the individual is diseased (sensitivity) versus the probability of a positive test result given that the individual is healthy (1-specificity) [24], for all successive thresholds. AUC represents the probability of correct assignment of individuals in the class of diseased or in the class of healthy on the basis of their genotype alone [24]. Using the R package, the predicted DGVs for each of the omitted (validation) groups from the cross validation procedure and the binary phenotype for all the 1,151 individuals were used to calculate the ROC curves, along with their corresponding AUC values, for each of the six randomisations for the full dataset.",
+      "textSha256": "ba11bdea156d67ca11ea237d4a7f5b6e6f95268a1b260f63f14db113fc5901b9",
+      "section": "Assessing Predictive Ability using ROC Curves",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c07b85b559d25dc34725703cd664d8f3050515836d8a8a625e32671c533bfa46",
+      "text": "(5) Me depends on the genome length in Morgans L and on the effective population size Ne. Formulae (4) and (5) were applied to different putative effective population sizes for this sample of animals in order to obtain estimates for the number of independent chromosome segments and the expected corresponding prediction accuracy, for the full dataset and the dataset without the Friesians.",
+      "textSha256": "c07b85b559d25dc34725703cd664d8f3050515836d8a8a625e32671c533bfa46",
+      "section": "Prediction accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c37bd63d5b1871c9787e333d0ee027d5f758b70b720868e8074617af2dec675a",
+      "text": "Our results demonstrate that genomic selection is potentially feasible for bTB resistance even in populations with no pedigree data available, and it can be applied to animals lacking bTB phenotypes. Potentially this technique could also be applied to other diseases such as Paratuberculosis (Johne’s disease). Access to a greater number of animal phenotypes, thereby creating larger training sets, would help to improve potential prediction accuracies and open up opportunities for implementation.",
+      "textSha256": "c37bd63d5b1871c9787e333d0ee027d5f758b70b720868e8074617af2dec675a",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c6acb345e31e74d8492211a7d2a4e6a0a330f1acf7f910b41ebb76ab2aa3ad98",
+      "text": "The genomic estimated breeding values were calculated for all individuals using the adjusted phenotypes from model (1). As pedigree relationships were unknown in this population, genetic similarities between animals were described using the marker-based IBS genomic kinship (G) matrix which has the following elements:where xik (xjk) is the genotype of the ith (jth) animal at the kth SNP, n the total genomic SNPs, and pk is the frequency of the B allele at the kth SNP. Obs(#hom)ik and E(#hom)k are the observed and expected number of homozygous genotypes for the ith animal at the kth SNP [18].",
+      "textSha256": "c6acb345e31e74d8492211a7d2a4e6a0a330f1acf7f910b41ebb76ab2aa3ad98",
+      "section": "2. Random effects model",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c6cdc2ac141346a9de502c29cade1c43860d57a7c8c303cddf464ca95fc97254",
+      "text": "It should be noted that results from the different variations of the datasets used were coherent across the analyses. When the cows designated as Friesians were removed, in addition to giving slightly increased accuracy, the dataset behaved more consistently across replicates, and the corresponding implied Ne was reduced (Ne ca. 100). This was despite the fact that the dataset was smaller; presumably reflecting a more uniform population with linkage disequilibrium extending across longer chromosomal regions. Removing the PCA outliers had little impact on the prediction accuracy, however the number removed (14 cases and 26 controls) may have been too few to affect the results.",
+      "textSha256": "c6cdc2ac141346a9de502c29cade1c43860d57a7c8c303cddf464ca95fc97254",
+      "section": "Cross Validation Prediction Accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c73c0876fdaeba33dae56c4b038bf76d858f4dcaf4c9eb38d57a5737666b960a",
+      "text": "Daetwyler at al. (2010) presented a formula for estimating the expected GBLUP accuracy [8]:(4)where NP is the number of individuals in the training population, h2 is the heritability on the observed scale, and Me is defined as the number of independent chromosome segments which satisfies",
+      "textSha256": "c73c0876fdaeba33dae56c4b038bf76d858f4dcaf4c9eb38d57a5737666b960a",
+      "section": "Prediction accuracy",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:c8defc92479d8343b7c01153ec3e75f40bcc509d0888b7fcce36d8b678c2b1a2",
+      "text": " prevalence in cattle have shown both positive and negative effects [4].",
+      "textSha256": "c8defc92479d8343b7c01153ec3e75f40bcc509d0888b7fcce36d8b678c2b1a2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:cef60e40a9384ba0102594b85817a8f78b8e4097e41ad10d5e8b10cf236e2de8",
+      "text": "The GBLUP analysis gave an estimate for the heritability of bTB susceptibility of 0.23±0.06 on the observed scale (hL2 = 0.34) for the full data set, 0.23±0.07 (hL2 = 0.34) for the dataset after removing the 40 individuals identified as a distinct sub-population from the PCA and 0.21±0.07 (hL2 = 0.34) for the reduced data set with the Friesian individuals excluded. Table 2 shows the correlations between the adjusted phenotypes and the predicted DGVs, the corresponding heritability estimates and accuracy values with their standard deviations obtained as averages across the five cross validation groups for each of the six replications (detailed tables can be found in the supplementary material, Tables S1, S2, S3 in file S1). Accuracies of 0.33 (95% C.I.: 0.26, 0.40), 0.33 (95% C.I.: 0.28, 0.37), and 0.36 (95% C.I.: 0.33, 0.38) were obtained for the three datasets, respectively. As discussed below, these values are in line with theoretical expectations given the size of the dataset. Further, for each of the cross validation folds and across the six replications, both for the full and the dataset without the Friesians, the observed phenotypes were regressed on the predicted DGVs (Table",
+      "textSha256": "cef60e40a9384ba0102594b85817a8f78b8e4097e41ad10d5e8b10cf236e2de8",
+      "section": "GBLUP and Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:d95132dafc1a1ba07425c548c7f0ab33e59eae4d4de793dc32aa0ca8c3d8f334",
+      "text": "Cattle that showed a positive reaction to the Single Intradermal Comparative Cervical test (SICCT), that had TB lesions confirmed by post-mortem examination of carcasses at slaughter and were confirmed as M. bovis positive by culture and molecular tests, were defined as cases (592 animals). In this study a positive SICCT was defined as a skin test reaction to M. bovis antigens (skin-fold thickness) that, after 72 h exceeds the reaction to M. avium antigens by at least 4 mm [2]. Controls were repeatedly SICCT negative and resident >6 months into the episode (559 animals), in herds where cases were observed [13]. Controls were age-matched and preferentially selected from herds with higher disease prevalence in order to increase their probability of exposure to the pathogen [15].",
+      "textSha256": "d95132dafc1a1ba07425c548c7f0ab33e59eae4d4de793dc32aa0ca8c3d8f334",
+      "section": "Phenotype Definitions",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:e02901948a0ba40b6d5ce3788fd8fc3eb4b0655c5eb75e751b2dcdbf15a3bcf1",
+      "text": " comparison for the actual AUC values obtained in the present study.",
+      "textSha256": "e02901948a0ba40b6d5ce3788fd8fc3eb4b0655c5eb75e751b2dcdbf15a3bcf1",
+      "section": "Theoretical Expectations",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:e29fd814478b8f8d8d28d1c8605d79b6544c33e4b3b5b93b2a7b04653e6e6f12",
+      "text": "Genomic prediction accuracy can be assessed through cross validation, a non-parametric method that allows assessment of the predictive ability of a classifier [19]. By partitioning the data into a training set and a validation set, DGVs can be predicted for the validation set without reference to phenotypic information. Prediction accuracy can then be calculated by correlating the predicted breeding values and the observed phenotypes, corrected for trait heritability [20]. A five-fold cross validation was conducted as follows.",
+      "textSha256": "e29fd814478b8f8d8d28d1c8605d79b6544c33e4b3b5b93b2a7b04653e6e6f12",
+      "section": "Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:f124e7cf7f2163687faf5629d05cb25c4a7dbb7e446c0b119eb7ab66da9bafe1",
+      "text": "In order to reduce random sampling effects and assess the sampling properties of the accuracy, the cross validation analysis as described above was replicated six times, where for each replicate a new randomisation was performed so that the individuals comprising each of the groups were different. Finally the average accuracy across all six replications with its empirical 95% confidence interval was obtained, where the confidence interval was calculated from a one sample t-test for the six accuracy values obtained from the six replications.",
+      "textSha256": "f124e7cf7f2163687faf5629d05cb25c4a7dbb7e446c0b119eb7ab66da9bafe1",
+      "section": "Cross Validation",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:f3793397cd02cfecdbd3803ccf9f44b840f861fc5098f371612c91bbecadd0c1",
+      "text": "This study provides evidence that genomic selection for bTB resistance is potentially feasible in populations where phenotypic information in unavailable for selection candidates, and even when no pedigree is available. Genomic selection can be considered as a two-step procedure. Initially, on a reference population with both phenotypic and genotypic information, DGVs can be calculated as the genome-wide sum of marker effects [21]. Then, for selection candidates the DGVs can be predicted without the need for phenotypes, since the marker effects have already been calculated in the relevant population [28]. With this design, the results of the present study are important in the context of bTB control. Predicting DGVs in the absence of phenotypes is highly beneficial in the case of bTB, since collection of appropriate phenotypic information requires that a population undergoes an epidemic and that all animals (including controls) are exposed to the pathogen [6]. These conditions can only be met for a subset of animals in the national population and will become increasingly difficult to satisfy as disease prevalence decreases.",
+      "textSha256": "f3793397cd02cfecdbd3803ccf9f44b840f861fc5098f371612c91bbecadd0c1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0096728:f41e54d5022723eaff2612de0b4b287095637605c25ee413d7f99c0466a9a687",
+      "text": "ROC curves, showing the utility of DGVs as predictors of the binary phenotype, are shown in Figure 1. In these ROC curve plots, the comparison of interest is with the outcome that would be expected by chance (diagonal line of no discrimination). The curves for all randomisations lie above this diagonal line. Therefore, for the population under study the use of genotypes provides information in the prediction of disease state, i.e. the markers help to predict resistance. The AUC values were 0.56, 0.59, 0.58, 0.57, 0.57 and 0.59 for the six different randomizations applied (Figure 1). Hence, there was a probability close to 0.58 of correctly classifying cows based on SNP chip genotype alone using these data. Examples of individual ROC curves for each of the five cross validation test sets within one cross validation run are shown in Figure S1 in file S1.",
+      "textSha256": "f41e54d5022723eaff2612de0b4b287095637605c25ee413d7f99c0466a9a687",
+      "section": "ROC Curves and AUC Values",
+      "source": {
+        "pmcid": "PMC4014548",
+        "doi": "10.1371/journal.pone.0096728",
+        "url": "https://doi.org/10.1371/journal.pone.0096728",
+        "title": "Genomic Prediction for Tuberculosis Resistance in Dairy Cattle",
+        "authors": [
+          "Smaragda Tsairidou",
+          "John A. Woolliams",
+          "Adrian R. Allen",
+          "Robin A. Skuce",
+          "Stewart H. McBride",
+          "David M. Wright",
+          "Mairead L. Bermingham",
+          "Ricardo Pong-Wong",
+          "Oswald Matika",
+          "Stanley W. J. McDowell",
+          "Elizabeth J. Glass",
+          "Stephen C. Bishop"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4014548/fullTextXML",
+        "retrievalSha256": "db1cfc5c7f9830083714b80a76e7d4696870186f36905ae1cc8b83a083419470"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "source": {
+    "pmcid": "PMC8274871",
+    "doi": "10.1371/journal.pone.0254328",
+    "url": "https://doi.org/10.1371/journal.pone.0254328",
+    "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+    "authors": [
+      "Akindele Oluwole Ogunfunmilayo",
+      "Shakiru Adewale Kazeem",
+      "Joy Ejemen Idoko",
+      "Raphael Abiodun Adebayo",
+      "Elizabeth Yetunde Fayemi",
+      "Okuyinka Bosola Adedibu",
+      "Qudrah Olaitan Oloyede-Kamiyo",
+      "Joy Oluchi Nwogwugwu",
+      "Oluwafolake Adenike Akinbode",
+      "Shina Salihu",
+      "Lisa Clare Offord",
+      "Alan Graham Buddie",
+      "Thomas Inomisan Ofuya"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+    "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0254328:06836878b19cfb86b9cccf2affb9b447e174dd9f0eff95620732d98b33245dfb",
+      "text": "oduction, killing the FAW host within 3 days. Brown pupae with loosely woven silken cells (cocoons) were observed at the 4th days post-introduction and these emerged into adults by 7–8 days post-introduction.",
+      "textSha256": "06836878b19cfb86b9cccf2affb9b447e174dd9f0eff95620732d98b33245dfb",
+      "section": "3.1. Parasitoids identification and generation",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:1088f155e5fcd59fe3d0b07723d6f7ff5680bf0b2609d52720e3c461e3155911",
+      "text": "The parasitoids that emerged from FAW eggs and larvae were sampled, then introduced to the corresponding non-infested FAW eggs and larvae of FAW 24 hr after emergence. Ten unsexed adults of egg-parasitoid were exposed for 24 hr to 1 to 2 days old eggs of FAW obtained from laboratory reared adults. The FAW eggs (100) in four replicates were mounted on a 2 x 2 cm white cardboard painted with 20% (v/v) gum arabic (20:80 gum:water) to prevent them from falling-off. This process was repeated daily for 5 days with newly emerged parasitoids and 24–48 hr FAW eggs. After exposure, cards containing the eggs were placed in 170 ml containers under laboratory conditions until adult parasitoid or FAW larvae emerge as observed with a 10x magnifying lens. Developmental time from egg to adult parasitoid, number of dark (black) FAW eggs and emerged individuals relative to the number of eggs mounted on the cardboard was used to estimate the level of parasitism. Numbers of dark (i.e. parasitized) FAW eggs were counted by placing the card from the 4th day after exposure under a stereomicroscope. The numbers of either emerged FAW larvae or adults parasitoids weredetermined by first killing them in the f",
+      "textSha256": "1088f155e5fcd59fe3d0b07723d6f7ff5680bf0b2609d52720e3c461e3155911",
+      "section": "2.2 Efficacy of parasitoids and predators on FAW",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:12057c33f1e0732c2102c0e25978133846a0335fdb41cf96d1944845e3db9334",
+      "text": "Different species of parasitoid and predator are known to attack FAW [2, 5, 9] in the Americas and the Caribbean islands [5]. In Africa, parasitoids such as Cotesia icipe Fernandez-Triana & Fiobe (Hymenoptera: Braconidae), Palexorista zonata (Curran) (Diptera: Tachinidae), Charops ater Szepligeti (Hymenoptera: Ichneumonidae), Chelonus curvimaculatus Cameron (Hymenoptera: Braconidae) and Coccygidium luteum (Brulle) (Hymenoptera: Braconidae), Trichogramma spp. (Hymenoptera: Trichogrammatidae) and Telenomus spp. attack FAW [2–4, 11–13]. Prasanna et al. [2] also listed Coleomegilla maculata De Geer (Coleoptera: Coccinellidae); Hippodamia convergens Guerin-Meneville (Coleoptera: Coccinellidae); Cycloneda sanguinea Linneaus (Coleoptera: Coccinellidae); Zelus spp. Fabricius (Hymenoptera: Reduviidae); Euborellia annulipes Lucas (Dermaptera: Anisolabididae); Doru luteipes Scudder (Dermaptera: Forficulidae); Podisus maculiventris Say (Hemiptera: Pentatomidae); Calosoma granulatum Perty (Coleoptera: Carabidae); Geocoris punctipes Say (Hemiptera: Geocoridae) and Orius insidiosus Say (Hemiptera: Anthocoridae) as predators of FAW.",
+      "textSha256": "12057c33f1e0732c2102c0e25978133846a0335fdb41cf96d1944845e3db9334",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:14ec7c12b9cc8117451ed24ea2a827fbe1e08d5b33de6057061fceb22f799800",
+      "text": "Despite knowledge of, and access to, information from the organization regulating the importation of bio-control agents for Nigeria, there is no record of Telenomus sp. introduction through importation. Thus, we can only hypothesize that it might have arrived in Nigeria either through neighboring countries from the sequence analysis in this study and as recorded by [13] or that it might have been present in the country prior to the FAW introduction. The fact that T. remus also attacks other Spodoptera species present in Nigeria support the latter hypothesis. The findings from this study therefore agrees with the suggestion of Kenis et al. [13] on investigating the host range of Telenomus spp. because this will assist in the understanding of potential deployment strategies for the parasitoid against FAW.",
+      "textSha256": "14ec7c12b9cc8117451ed24ea2a827fbe1e08d5b33de6057061fceb22f799800",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:266218fbe8345e64491178c6a1e112d6e6d8245a426b7924646539133f5e5536",
+      "text": "Sequences of the parasitoids submitted in NCBI GenBank were assigned accession Nos. MT949366 (Telenomus remus) and MT949366 (Eulophidae). After manually correcting the sequences obtained in the present study, each was compared with authenticated sequences obtained from the Barcoding of Life Datasystem (BOLD; http://www.boldsystems.org/ [17]). This database includes publicly available and ‘private’ sequences that are not available for download.",
+      "textSha256": "266218fbe8345e64491178c6a1e112d6e6d8245a426b7924646539133f5e5536",
+      "section": "3.2 Sequence analysis",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:2b3bc55c39e372b9811ff5b9540d3f51ce16eb166540af6c11df39e2340856ab",
+      "text": "Due to inadequate mite samples and the need to further assess their role as natural enemies of FAW, only the parasitoids were sent for molecular analysis. Molecular identifications were carried out at CABI, UK on the parasitoids using cytochrome c oxidase subunit I (COI) DNA barcoding. A proprietary formulation [microLYSIS®- PLUS (MLP), Microzone, UK] was subjected to the rapid heating and cooling of a thermal cycler (An initial step of 65°C for 45 minutes, was followed by heating further to 96°C / 2 min; cooling to 65°C / 4 minutes; 96°C / 1 min; 65°C / 2 min; 96°C / 30 s and a final holding step at 20°C), to lyse cells and release ‘total’ cellular deoxyribonucleic acid (DNA). Following DNA release, Polymerase Chain Reaction (PCR) was employed to amplify copies of the COI barcode from the mitochondrial DNA (mtDNA) using standard primers LCO1490 and HCO2198 (5′-GGTCAACAAATCATAAAGATATTGG-3′ and 5′-TAAACTTCAGGGTGACCAAAAAATCA-3′, respectively; [14]. Amplifications were undertaken in 0.5 ml microcentrifuge tubes in 20 μl reactions containing: 1 μl MLP DNA extract; primers each at 150 nM; and 10 μl of mastermix solution (MegaMix-Royal [Microzone Ltd, UK], containing optimised mixture of",
+      "textSha256": "2b3bc55c39e372b9811ff5b9540d3f51ce16eb166540af6c11df39e2340856ab",
+      "section": "2.3.2. Sequence and phylogenetic analyses of parasitoids",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:383be46c02e327395580e1b18515209cb120eb5a3597084170ad223191334442",
+      "text": "In conclusion, this study has confirmed the existence in Nigeria of two parasitoids (Euplectrus laphygmae and Telenomus remus) and a parasitic/predatory mite (Trombidium sp.) attacking FAW which makes them candidates for inclusion in IPM tactics for the sustainable management of FAW. Field trials to validate the laboratory results along with mass production and release of these biological control agents should be considered to keep the FAW pest below economically damaging population levels. The use of these natural enemies would also help limit the use of synthetic insecticides that are hazardous to human health and the environment.",
+      "textSha256": "383be46c02e327395580e1b18515209cb120eb5a3597084170ad223191334442",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:3d6a38d637a5a5bc9f0551a5f2ac62324dd534464878dd47ab3fcf313dfdccf3",
+      "text": "A 7–8 days developmental cycle (egg to adult emergence) was recorded for E. laphygmae after the parasitoid was introduced to FAW larvae. Euplectrus laphygmae adults typically oviposit on FAW larvae cuticles, depositing its non-apparently visible eggs in the process (Goergen Georg. IITA, personal communication). Based on the number of gregarious E. laphygmae larvae that emerged from the parasitized FAW, it was found that the larger the FAW instars, the greater the number of E. laphygmae larvae. At 1 day post-introduction (1DPI), only the number of eggs laid by E. laphygmae per instar increased, though not significantly compared to 2 days post-introduction (Table 2). The mean number of E. laphygmae eggs ranged from 1.50 on 2nd instar to 5.00 on 4th instar FAW larvae which was significantly different (P≤0.05) at 1DPI. At 2DPI, number of eggs laid per instar was significantly higher at the 3rd and 4th instar than 1st, 2nd, 5th and 6th instar stages. At 1st, 5th and 6th instars stages, parasitism did not occur and was low at 1DPI and 2DPI respectively (Table 2). The hatched eggs of E. laphygmae developed into gregarious green-yellowish green parasitoids larvae between 1–2 days post-intr",
+      "textSha256": "3d6a38d637a5a5bc9f0551a5f2ac62324dd534464878dd47ab3fcf313dfdccf3",
+      "section": "3.1. Parasitoids identification and generation",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:3e890624e3f3cc65277b29e16b774a5243d524fcb9b06c5c668345402df59072",
+      "text": "Morphological identification of the parasitoids and parasitic mite was conducted by Dr. G. Goergen at the Biodiversity Resource Center, International Institute of Tropical Agriculture (IITA), Cotonou, Benin. Voucher specimens of egg- parasitoids, larval-parasitoids, and parasitic mites were archived in the Nigeria Agricultural Quarantine Service and Biodiversity Resource Center, International Institute of Tropical Agriculture (IITA), Cotonou, Benin.",
+      "textSha256": "3e890624e3f3cc65277b29e16b774a5243d524fcb9b06c5c668345402df59072",
+      "section": "2.3.1 Morphological identification of parasitoids and mite",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:41147f1d6d718dccf78f682eb54cbeed432c4258363a46f8aee9b4bcdd3c2a23",
+      "text": "Responses to the invasion of FAW in Nigeria and other countries in Africa have been focussed largely on advising farmers to deploy synthetic insecticides [13, 20–23] hitherto not used in maize cultivation. Unfortunately, synthetic insecticides are cost-prohibitive for the largely subsistent farmers, hence most have adopted different local practices to curtail the pest. Some farmers have also observed anecdotally that stoppage of insecticide application may promote the build-up of natural enemies to take over the management of FAW [20–24]. Since FAW is new to Nigeria and other African countries, identifying parasitoids and predators of S. frugiperda occurring in Nigeria, and documenting their life cycle and direct impacts will provide bases for actions required to ensure effective, sustainable, safe and easily adoptable FAW integrated pest management.",
+      "textSha256": "41147f1d6d718dccf78f682eb54cbeed432c4258363a46f8aee9b4bcdd3c2a23",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:43d1e55c59fa0ee03f9842c3ac7e3ce53ba1dd8b90b2f017b11fcb15ce417ba8",
+      "text": "Following initial screening via BOLD which gave all matches >99% to be Telenomus remus (including top matches of 99.65% identity), phylogenetic analysis was undertaken to compare this sequence against selected voucher specimen-derived sequences of T. remus and related taxa and were downloaded from BOLD. The evolutionary history was inferred by using the Maximum Likelihood method based on the Tamura-Nei model [18]. The tree with the highest log likelihood (-1893.59) is shown (Fig 2). The percentage of trees in which the associated taxa clustered together is shown next to the branches. Initial tree(s) for the heuristic search were obtained automatically by applying Neighbor-Join and BioNJ algorithms to a matrix of pairwise distances estimated using the Maximum Composite Likelihood (MCL) approach, and then selecting the topology with superior log likelihood value. The tree is drawn to scale, with branch lengths measured in the number of substitutions per site. The analysis involved 33 nucleotide sequences. Codon positions included were 1st+2nd+3rd+Noncoding. All positions containing gaps and missing data were eliminated. There were a total of 379 positions in the final dataset. Evolut",
+      "textSha256": "43d1e55c59fa0ee03f9842c3ac7e3ce53ba1dd8b90b2f017b11fcb15ce417ba8",
+      "section": "3.2.1. Identification and phylogenetic analysis of DAS-006-20-1 (MT949366)",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:454e82c1a9c18013d46372ffef476185f42794828f40af7837c6433b75e95780",
+      "text": "The FAW individuals were also inspected for apparent signs of natural enemy attacks (Fig 1) and subsequently collected in separate containers.",
+      "textSha256": "454e82c1a9c18013d46372ffef476185f42794828f40af7837c6433b75e95780",
+      "section": "2.1. Insect collection and rearing",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:4de049d44928eed795f2c3783e9a509031ff44dee5395a10763b43eaf4a68e93",
+      "text": "Since FAW is a relatively new insect pest in Nigeria, there is a dearth of information on its natural enemies in the country. The goal of this study is to determine the occurrence of FAW natural enemies in Nigerian maize fields and assess their effectiveness under laboratory conditions for the purpose of designing biological control and IPM options.",
+      "textSha256": "4de049d44928eed795f2c3783e9a509031ff44dee5395a10763b43eaf4a68e93",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:54d5e9a7cd808757b6113c40183c98538c115e4f2869bc46a3e3cae59f4d1218",
+      "text": "Individuals of Trombidium sp., a parasitic mite, were observed to infest 1-3rd instar of FAW larvae in the field. In the laboratory, the mites were initially found to be ectoparasitic on their FAW host but they were later observed to drop off the host after 4–8 days and were mobile. The ectoparasitic stages reduced the feeding, development and movement of FAW larvae, resulting in increasing paleness of the FAW larvae host. The mobile stage of the mites appears to be predatory resulting in the death of FAW 1st instars within 24 hours of introduction.",
+      "textSha256": "54d5e9a7cd808757b6113c40183c98538c115e4f2869bc46a3e3cae59f4d1218",
+      "section": "3.1. Parasitoids identification and generation",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:54ef5d9c7a6f85ba22c45a3ce9d215ad0dcf4f0c2f685b8118d95805d7971cea",
+      "text": "Data collected were analysed using the general linear model procedure of Statistical Analysis System [16]. Means of treatments and replicates were compared using Student-Neuman-Keuls and Least Significant differences (LSD) at 5%.",
+      "textSha256": "54ef5d9c7a6f85ba22c45a3ce9d215ad0dcf4f0c2f685b8118d95805d7971cea",
+      "section": "2.4 Data analysis",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:5b3d04fc3d9b7efd03e067587490eb7d178c0af0e0ca4943ca9122b3b93edb7c",
+      "text": "The larval parasitoid observed in this study will be referred to as Euplectrus laphygmae (Eulophidae) based on the morphological identification, since the information provided by the molecular analysis could only identify it only to the family level mainly due to inaccessibility of the private sequence in the GenBank. This also demonstrates the need for further taxonomic research and DNA barcoding of authenticated material to increase the coverage of definitive barcodes for arthropod species in the global databases. Euplectrus laphygmae, another FAW parasitoid detected in this study, has been recorded previously as existing naturally in Nigeria, Benin, Kenya, Congo, Cameroon, Cote d’voire, Uganda, Senegal, Sudan, Malawi, Zimbabwe and Tanzania, [26–29]. The genus Euplectrus are found all over the world with 209 species described so far [26, 30]. The larvae of Euplectrus species develop as gregarious ectoparasitoids on the lepidopterans Arctiidae, Erebidae, Geometriidae, Hesperiidae, Lasiocampidae, Limacodidae, Noctuidae, Papilionidae, Pyralidae and Tortricidae [28, 29]. Euplectrus laphygmae is also associated with several noctuid moths e.g. Spodoptera littoralis [31], S. exigua, S. ",
+      "textSha256": "5b3d04fc3d9b7efd03e067587490eb7d178c0af0e0ca4943ca9122b3b93edb7c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "cameroon": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:63e6562c8c2ef33bc2bc654602c53bbdccb35f543a8de57a37c9a4ae0e12706a",
+      "text": "Maize fields intercropped with one or more combinations of cassava (Manihot esculenta), cocoyam (Colocasia esculentus), African spinach (Celosia argentea) and jute mallow (Corchorus olitorius) were visited at three-day intervals in different randomly selected locations in Ibadan, Oyo State, Nigeria (Table 1). An average of three farms per location were visited during the late rainy season after the initial detection of FAW parasitoids in the Gada location (Table 1). Fall armyworm (FAW) larvae and egg masses were sampled from 7 to 21 days old maize plants, with or without FAW damage signs, at 2–6 leaves (early whorl) stage. On each visit to the farms, less than 3 egg masses of approximately 75–185 eggs were observed and collected by cutting the part of the leaf on which the respective egg mass was laid, without dislodging the eggs. The eggs in the mass were counted using 10x electrical magnifying lens. Also an average of 100–150 larvae at different instar stages were randomly removed from the maize plants at the respective farms during each visit.",
+      "textSha256": "63e6562c8c2ef33bc2bc654602c53bbdccb35f543a8de57a37c9a4ae0e12706a",
+      "section": "2.1. Insect collection and rearing",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:6c3840a5b0a8a97a2298a5d62032a9b7d6c50f31ddd977084f67676dced052f5",
+      "text": "ze plant in providing simple adoptable techniques for farmers in order to discourage the use of synthetic insecticides.",
+      "textSha256": "6c3840a5b0a8a97a2298a5d62032a9b7d6c50f31ddd977084f67676dced052f5",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:6c42a7d94a07b7fac29f8431966affca44ff9ff1ff2863529980a28233649246",
+      "text": "After sequencing, identifications were undertaken by comparing the reverse complement of the sequence obtained, with those available from the Barcode of Life Data System (BOLD) (http://www.boldsystems.org/index.php/databases). Sequences were submitted to NCBI GenBank (https://submit.ncbi.nlm.nih.gov/subs/genbank/) and numbers assigned.",
+      "textSha256": "6c42a7d94a07b7fac29f8431966affca44ff9ff1ff2863529980a28233649246",
+      "section": "2.3.2. Sequence and phylogenetic analyses of parasitoids",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:700095efc2049e640f2609d8e48f9186ef7883a445131d7b1d3638ef374c26f8",
+      "text": "Of the over 150 parasitoids and predators reportedly used for biological control of FAW in its native tropical and subtropical regions of the Americas [5, 8], this study was able to provide evidence for the first time of the occurrence of two parasitoids and a parasitic/predatory mite in Nigeria. Telenomus remus, an egg parasitoid; Euplectrus laphygmae, a larval parasitoid and Trombidium sp. (tentative identification), a parasitic/predatory mite were observed suppressing the population of Spodoptera frugiperda in the field, as similarly reported in other African countries [2, 3, 11–13].",
+      "textSha256": "700095efc2049e640f2609d8e48f9186ef7883a445131d7b1d3638ef374c26f8",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:7154cbf29a0b4ac509ad1740ae2682880406ca52a97c5e299fd4bad0e46cdb8f",
+      "text": " Taq polymerase in 2 × Buffer (6 mM MgCl2), with 400 μM dNTPs and blue MiZN loading dye. Reactions were made up to a final volume of 20 μl sterile molecular grade H2O. PCR reactions were preincubated for 5 min at 95°C followed by 39 cycles of: 30 s at 94°C; 30 s at 51°C; 75 s at 72°C. This was followed immediately by a final extension step of 10 min at 72°C and then cooled to 10°C. The quality of the PCR product was assessed by undertaking gel electrophoresis. PCR purification step was carried out using microCLEAN purification solution (Microzone Ltd., UK) in accordance with the manufacturer’s instructions to remove unutilised dNTPs, primers, polymerase and other PCR mixture compounds and obtain a highly purified DNA template for sequencing. Purified PCR products were resuspended in 15 μl sterile molecular grade H2O. This procedure also allows concentration of low yield amplicons. Sequencing reactions were undertaken using BigDye® Terminator v3.1 kit from Applied Biosystems (Life Technologies, UK) and contained the following, in 0.5 ml microcentrifuge tubes: 2.68 μl of template DNA prepared as above; Primer HCO2198 at 320 nM; 5x BigDye® Terminator Sequencing Buffer; BigDye® Termina",
+      "textSha256": "7154cbf29a0b4ac509ad1740ae2682880406ca52a97c5e299fd4bad0e46cdb8f",
+      "section": "2.3.2. Sequence and phylogenetic analyses of parasitoids",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:73429a7694e5cfbe3bdd6afb020f707324bf8555d83905bfa66a9c20a1fadd4a",
+      "text": "ionary analyses were conducted in MEGA7 [19]. This showed that T. remus from Nigeria is closely related to those from Nigeria’s neighbour (Benin and Niger) as well as South Africa, amongst other locations (Fig 2).",
+      "textSha256": "73429a7694e5cfbe3bdd6afb020f707324bf8555d83905bfa66a9c20a1fadd4a",
+      "section": "3.2.1. Identification and phylogenetic analysis of DAS-006-20-1 (MT949366)",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:7f8a45031b6471153d93da217f4f9aee1f280ed79c47b2e03243557343d35595",
+      "text": "Kenis et al. [13] recommended that the present distribution of T. remus on the Africa continent should be assessed and the parasitoid could be introduced/imported into countries where it is absent. The results of this study showed the natural occurrence of T. remus in Nigerian maize fields and a demonstration of their parasitism efficacy, thus rendering a new introduction of the egg-parasitoid into the country unnecessary. The efficacy of T. remus was previously demonstrated by Queiroz et al. [25] with 5 females to 100±20 FAW eggs with nearly 100% parasitism irrespective of age of the parasitoid and FAW eggs, and duration of exposure. A similar conclusion was reached from the present study despite using 10 unsexed egg-parasitoids but similar number of FAW eggs: that T. remus can maintain their parasitism and efficiency irrespective of their age and number. This phenomenon is due to the ability of T. remus to adjust egg production based on host availability [25].",
+      "textSha256": "7f8a45031b6471153d93da217f4f9aee1f280ed79c47b2e03243557343d35595",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:9c29dcef607fc5f90ad2c0fd1c637a2a55e709e54ac2cb85e7f3f13513b05fbf",
+      "text": "Ten unsexed adult larval-parasitoids were introduced to ten (10) 1st-2nd instar, 3–4 days old FAW larvae. After 24 hr post-introduction, the FAW larvae were removed into another 250 ml container. This was repeated with another set of 10 FAW larvae and an equal number of parasitoids for 48 hr. The parasitized FAW larvae were kept singly in containers and fed with fresh maize leaves daily until their mortality. The dead parasitized FAW larvae were kept in these same containers under laboratory conditions until adult parasitoid emergence. The parasitoids were also exposed to the different instars of FAW larvae as described above but because of cannibalistic behaviour of the pest, the 3rd - 6th FAW instars were placed singly in containers. Developmental time of the parasitoids from eggs to adults, number of parasitoids larvae on FAW larvae (used to estimate number of eggs laid by the parasitoid), and time of death of parasitized FAW larvae were recorded. The eggs and larvae from the same batches as the parasitized life stages that were not introduced to parasitoids were used as controls. Mites were introduced to 1st -2nd FAW larvae instars to determine the rate of parasitism or predati",
+      "textSha256": "9c29dcef607fc5f90ad2c0fd1c637a2a55e709e54ac2cb85e7f3f13513b05fbf",
+      "section": "2.2 Efficacy of parasitoids and predators on FAW",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:9eb175ab92ae7840507fde1de2f9bf631143031163dd50b359eda8a5221e9072",
+      "text": "The fall armyworm (FAW) (Spodoptera frugiperda JE Smith (Lepidoptera: Noctuidae) is a pest of more than 80 different crops that was previously confined to native regions in North and South America and was recorded in Nigeria for the first time in 2016 [1]. It has also been reported in several other sub-Saharan African countries [2, 3]. In the absence of proper control measures of FAW, maize yield loss is estimated to be about US$13 billion per annum throughout sub-Saharan Africa [4].",
+      "textSha256": "9eb175ab92ae7840507fde1de2f9bf631143031163dd50b359eda8a5221e9072",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:a63907b37bbfe02cad473019aa51dfe2f45c72e253ac1adfffd6be11eea5e4df",
+      "text": "Based on morphological characteristics, Euplectrus laphygmae (Hymenoptera.: Eulophidae)—a larval parasitoid, Telenomus remus, Nixon (Hymenoptera: Platygastridae)—an egg parasitoid, and Trombidium sp. (Acari.: Trombidiidae)—a parasitic mite, were each identified from infested field-collected FAW life stages (Fig 1). Cotesia or Apanteles spp. were also inferred to occur since Stictopisthus sp. (Hym.: Ichneumonidae), a secondary parasitoid, that attacks cocoons of Microgasterinae (e.g. Cotesia, Apanteles etc.) emerged from cocoon of larvae collected from the field (data not included). Numerous species of yet to be identified predators such as ladybird beetles, ants, earwigs, praying mantis were also observed occupying whorl and leaves of FAW damaged and undamaged maize plants (data not included).",
+      "textSha256": "a63907b37bbfe02cad473019aa51dfe2f45c72e253ac1adfffd6be11eea5e4df",
+      "section": "3.1. Parasitoids identification and generation",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:abf39836c85062a91e8df619193764b641b4e69752a9ec1a6c4828c6f54e3ad3",
+      "text": "Screening against the contents of BOLD did not result in a species-level identification for this specimen. Indeed, there was a single match at 99.33% to a sequence from a private sequence from the family Eulophidae. There were no other matches >95%. All matches >93% were to other sequences from the Eulophidae. As all the top matches were ‘private’ and are not present in GenBank, it is not possible to undertake a sensible phylogenetic analysis. Instead, the results of the BOLD identification are shown below (Table 3). However, the larva parasitoids are most likely to belong to the family Eulophidae as recorded by the high similarity with the private sequence from BOLD.",
+      "textSha256": "abf39836c85062a91e8df619193764b641b4e69752a9ec1a6c4828c6f54e3ad3",
+      "section": "3.2.2 Identification of DAS-006-20-2 (MT949367)",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:ac2b0feb2afd23c9ff8783b49b215b7b7596bd87bb5e53c3a3c7f18d139f3fe5",
+      "text": "The development cycle of Telenomus remus. and Euplectrus laphygmae resulted in mortality of the FAW eggs and larvae respectively within the 1st three days. In contrast, the mites mainly caused paleness, reduced feeding and growth (parasitic stage) and death (predatory stage) of the FAW larvae as previously documented [36, 37]. Even though the data presented herein were obtained under laboratory conditions, our results indicate the potential importance of these natural control agents in reducing the population density of S. frugiperda, which could be exploited in the field under appropriate conditions.",
+      "textSha256": "ac2b0feb2afd23c9ff8783b49b215b7b7596bd87bb5e53c3a3c7f18d139f3fe5",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:bca88b26279a7b70e97edee440e90dd1dafe1d010ad6807139b1e43c4002cba1",
+      "text": "The use of natural enemies for biological control of insect pests has not been fully explored. Natural enemies of key agricultural pests offer an economically sustainable and environmentally safer alternative to synthetic insecticides, if they can be identified and incorporated into an integrated pest management (IPM) system. A wide array of natural enemies such as entomopathogens, parasitoids and predators have been reported for biological control of FAW in its native region and several other host countries [2–11]. Augmentative release of native species or introduction of imported exotic species of parasitoids and predators are environmentally safe management options for introduced exogenous insect pests. Parasitoids spend at least one stage of their life in an intimate association with specific life stages of the host pest. They attack either the eggs (egg parasitoids) or larvae (larval parasitoids) of the host. The development of larvae stage of the parasitoids results in death of the insect host [2, 4]. Predators can kill all insect life stages but they do not live on the host [2].",
+      "textSha256": "bca88b26279a7b70e97edee440e90dd1dafe1d010ad6807139b1e43c4002cba1",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:c3a428e5af622bc75d37162fa9ae36b4e37d431b6703a43c5994a9ebaeb1569e",
+      "text": "Appropriate conducive conditions provided in the field such as farm practices, biodiversity of the natural flora, shelter, food source, no or limited use of synthetic pesticides, etc. are important for the survival of diverse natural enemies and their attraction to and colonization of the host habitat location [6, 40, 41]. The above-mentioned conditions might constitute a “Push-Pull” strategy that led to the ecological niche occupation of the natural enemies found in this study. Also, the majority of the parasitoids were collected in maize plants with signs of FAW damage relative to the undamaged and slightly damaged plants. Interestingly, the heavily damaged plants were often occupied by larvae in the 5-6th instar, which are stages not preferred by the parasitoid. Herbivore-induced plant volatiles emitted by caterpillar-damaged maize have been suggested to function as indirect defence signals that attract natural enemies to the microhabitat of herbivores [42–44]. This odour (volatiles) production could be further exploited in future studies as lures in attracting parasitoids especially using suitable maize varieties, frass and other wastes resulting from FAW consumption of the mai",
+      "textSha256": "c3a428e5af622bc75d37162fa9ae36b4e37d431b6703a43c5994a9ebaeb1569e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:c946ff4dded983960e6c3ba95acf47beffe77c3227f703ad83ff32df4566b6c9",
+      "text": "Since its first detection in Nigeria in 2016 [1], several efforts have been devoted to creating awareness of the pest problem and implementing control measures, with emphasis on the use of synthetic insecticides hitherto not used in maize cultivation. These efforts have lessened the yield impact of FAW compared to the level of damage during the early period of its introduction into Nigeria (Ogunfunmilayo et al. unpublished data). Unlike the intensively farmed commercial scale fields, maize farms owned by subsistence farmers have little or no input of synthetic insecticide due to affordability. Hence, we hypothesize that some other agents, such as natural enemies, may be contributing to the reduced FAW damage observed in these subsistence farms.",
+      "textSha256": "c946ff4dded983960e6c3ba95acf47beffe77c3227f703ad83ff32df4566b6c9",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:e0a90f1c5cf269c55e3c66390bf63015345909ce5ad3cb3ddd8ba1e3d0de2357",
+      "text": "The sampled egg masses were reared directly on the leaves on which they were laid in 170 mL plastic containers covered with meshed (< 0.1mm) lid at the Entomology laboratory of the Nigeria Agricultural Quarantine Service. The rearing conditions consisted of a mean temperature and relative humidity of 30±2°C and 82±2%, respectively under 12 hr ambient light conditions. The collected larvae were also reared individually in 250 mL glass containers with meshed lid and fed daily with 5–10 pieces of 2–3 cm maize leaves (depending on the life stage) until pupation. The eggs and larvae were observed daily for mortality and the emergence of natural enemies. The emerged FAW adults were visually identified and fed daily with 10% glucose solution in cotton wool and used for mass production of eggs and larvae. The egg parasitoids that emerges from FAW were fed with small droplets of honey placed at the side of the container while larval parasitoids were fed with a combination of 10% (w/v) glucose and 0.01% (w/v) ascorbic solution [2] in cotton wool. Some of the emerged egg and larval parasitoids were sampled and preserved in 70% (v/v) ethanol at room temperature for identification purpose.",
+      "textSha256": "e0a90f1c5cf269c55e3c66390bf63015345909ce5ad3cb3ddd8ba1e3d0de2357",
+      "section": "2.1. Insect collection and rearing",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:e2a978a5c6ee9cde634ab8df64e34a7ecf32c57fc5b52344bf1d764b2d56bfd3",
+      "text": "A complete generation of T. remus from egg to adult emergence took 9–10 days after introduction to FAW eggs as recorded for five generations under laboratory conditions. In the laboratory, 100% parasitism by the introduced 10 unsexed egg-parasitoid occurred on the 100 FAW eggs with the emergence of Telenomus adults irrespective of the duration of exposure and parasitoid generation used. FAW larvae did not emerge from any of the already parasitized eggs collected from the field or those newly exposed to the parasitoid in the laboratory.",
+      "textSha256": "e2a978a5c6ee9cde634ab8df64e34a7ecf32c57fc5b52344bf1d764b2d56bfd3",
+      "section": "3.1. Parasitoids identification and generation",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:e79f99c59eea278ff4637d12e48b96281ff7e97a57919f79c1808cd11d4dc2b0",
+      "text": "tor. The sequencing reactions were preincubated for 1 min at 96°C followed by 25 cycles of: 20s at 96°C; 10s at 50°C; 4 min at 60°C. Samples were finally chilled at 10°C. Removal of excess unincorporated dye terminators was carried out using DyeEx™ 2.0 (Qiagen, UK). Dye removal was followed by suspension of the purified products in 16ml of highly deionised formamide Hi-Di™ (Life Technologies, UK) to prevent rapid sample evaporation and secondary structure formation [15]. Samples were loaded onto an AB 3130 Genetic Analyzer (Life Technologies, UK) and sequencing undertaken. Sequence trace files were assessed for quality using Sequencing Analysis Software v5.4 (Life Technologies, UK) and exported as text files.",
+      "textSha256": "e79f99c59eea278ff4637d12e48b96281ff7e97a57919f79c1808cd11d4dc2b0",
+      "section": "2.3.2. Sequence and phylogenetic analyses of parasitoids",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:f0b356d9f4c4b7b283be8f489e8623f3b23b71ea1cb660f86c6f87c17e2bc51f",
+      "text": "In addition to the FAW parasitoids, mites of the family Trombidiidae and Erythraeidae (Acari: Prostigmata) are ectoparasitic in their larval stage and predatory in their deutonymphal and adult stages on insects [36–38]. There are no records of larvae of Trombidiidae parasitising thrips, although several species of Trombidium Fabricius were collected on Coleoptera, Orthoptera, Diptera, Lepidoptera, Hemiptera, Homoptera, Hymenoptera, Opilionides, Pseudoscorpionides and Araneae [37, 39] such as Beetles, Aphids, Housefly, Grasshopper, Cricket etc. [36, 38] and arachnids [38]. This mite, Trombidium sp. (Acari.: Trombidiidae), to the best of our knowledge has never been recorded on S. frugiperda anywhere in the world until now. Molecular characterization will commence as soon as we fully understand its biology and mode of parasitism which will require us to obtain additional samples.",
+      "textSha256": "f0b356d9f4c4b7b283be8f489e8623f3b23b71ea1cb660f86c6f87c17e2bc51f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0254328:fd5e515d9c910b63b47bbbb4d280daeb383914a65378968db8d56b542733c9f8",
+      "text": "exempta, Helicoverpa sp and Chrysodeixis acuta [27, 29, 31, 32], all common insect pests of vegetable crops in Nigeria. However, E. laphygmae had not yet been described in association with larvae of S. frugiperda globally. Previous studies reported E. plathypenae [33] and E. ronnai [34] on maize and E. furnius on rice [35] and maize [8], causing mortality of S. frugiperda larvae. This is the first report of E. laphygmae parasitizing S. frugiperda larvae on maize in Nigeria.",
+      "textSha256": "fd5e515d9c910b63b47bbbb4d280daeb383914a65378968db8d56b542733c9f8",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC8274871",
+        "doi": "10.1371/journal.pone.0254328",
+        "url": "https://doi.org/10.1371/journal.pone.0254328",
+        "title": "Occurrence of natural enemies of fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) in Nigeria",
+        "authors": [
+          "Akindele Oluwole Ogunfunmilayo",
+          "Shakiru Adewale Kazeem",
+          "Joy Ejemen Idoko",
+          "Raphael Abiodun Adebayo",
+          "Elizabeth Yetunde Fayemi",
+          "Okuyinka Bosola Adedibu",
+          "Qudrah Olaitan Oloyede-Kamiyo",
+          "Joy Oluchi Nwogwugwu",
+          "Oluwafolake Adenike Akinbode",
+          "Shina Salihu",
+          "Lisa Clare Offord",
+          "Alan Graham Buddie",
+          "Thomas Inomisan Ofuya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4dda691e274cfc93dcde3f873a07cf238235dda6e2f087cbf0bd3327c7251e24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8274871&retmode=xml",
+        "retrievalSha256": "85654d59ebbe2cfc4e06985b016d9f205161e684c578f25bb02f5211a6ca7eb3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

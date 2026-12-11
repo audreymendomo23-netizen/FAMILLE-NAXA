@@ -1,0 +1,1114 @@
+{
+  "source": {
+    "pmcid": "PMC3760911",
+    "doi": "10.1371/journal.pone.0073450",
+    "url": "https://doi.org/10.1371/journal.pone.0073450",
+    "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+    "authors": [
+      "Shenzhong Tian",
+      "Yu Wang",
+      "Tangyuan Ning",
+      "Hongxiang Zhao",
+      "Bingwen Wang",
+      "Na Li",
+      "Zengjia Li",
+      "Shuyun Chi"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+    "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0073450:1f99792343b4be504c44d2bcdfd901f08e420c0cb19948124f87f02ad2307a2a",
+      "text": "The diurnal flux variations of CH4 uptake and N2O emission significantly differed between the CT and NT treatments (Figure 4). In both of the treatments, the CH4 uptake exhibited the lowest and highest fluxes at 6 a.m. and 2 p.m., respectively, but the lowest and highest values of CH4 absorption were 12.99 and 23.77 µg m−2 h−1, respectively, under CT and 12.23 and 23.03 µg m−2 h−1, respectively, under NT (Figure 4a). The emission troughs and peaks of N2O under CT and NT were observed at 4 a.m. and 4 p.m., respectively, with flux values of 16.90 and 41.89 µg m−2 h−1 under CT and 13.57 and 34.38 µg m−2 h−1 under NT, respectively (Figure 4b).",
+      "textSha256": "1f99792343b4be504c44d2bcdfd901f08e420c0cb19948124f87f02ad2307a2a",
+      "section": "Diurnal Variations of CH4 and N2O Under CT and NT",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:1f9fb8649fe5937a7cf40e6aa76efe68dd2fcea3552bdf469aabe20708933f13",
+      "text": "for oxidation in dry-land farming systems [32]–[35]. However, others opposite results also indicated that NT could increase CH4 oxidation because the reduced disturbance of soil could increase the activity of methane-oxidizing bacteria [36], [37], while disturbance may negatively affect CH4 uptake by the soil [38], but sometimes this effect from disturbance is small and can largely be ignored [9], [38]. Because the variations of these factors are important driving factors for soil microflora and also responded sensitive by the changed soil structure by tillage.",
+      "textSha256": "1f9fb8649fe5937a7cf40e6aa76efe68dd2fcea3552bdf469aabe20708933f13",
+      "section": "Tillage Effect on CH4 Uptake and N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:210ae1ada775d463b5c96c00b9a05a67b1e06476cf53ae9ed95e3489b959ba70",
+      "text": "The emitting of N2O from the soil was observed under the different treatments (Figure 3), but the differences were small among the treatments in the same sampling time. However, the peak N2O emission coincided with the irrigation and fertilization periods, which had the highest emission fluxes of all of the periods (P<0.01), and the flux did not accord with the trend of atmospheric temperature. Meanwhile, the flux in all of the samples of N2O ranged from 14.07 to 130.39 µg m−2 h−1 under CT, from 14.20 to 126.43 µg m−2 h−1 under ST, from 12.68 to 134.93 µg m−2 h−1 under HT, from 10.81 to 126.42 µg m−2 h−1 under RT, and from 13.04 to 128.29 µg m−2 h−1 under NT.",
+      "textSha256": "210ae1ada775d463b5c96c00b9a05a67b1e06476cf53ae9ed95e3489b959ba70",
+      "section": "Seasonal Variation of N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:265ded4d31409e128e3230ce4f096f7e22ff067e5417511f1d51231d3a08633e",
+      "text": "When the wheat and maize were harvested, the amount of residue retuned to each plot at an equal level according to the crop biomass and water content of residue, in order to ensure their amount and C content of the residue among treatment had no significant difference. The residue equal quality returned to the field, then pulverized using a residue chopper and mixed with the soil in the tillage operations. The operations of tillage and residue-management are shown in Table 1.",
+      "textSha256": "265ded4d31409e128e3230ce4f096f7e22ff067e5417511f1d51231d3a08633e",
+      "section": "Experimental Design",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:2747a34c869574f5719f4446731414109e0efd94f84e71937cd1aa09638176e0",
+      "text": "In general, appropriate soil tilling may reduce GHG emissions because the emissions from soil are strongly affected by tilling, results that have been found by many studies [8]–[10], most of which, have reported the emissions of CH4 and N2O under conventional tillage (CT) and no-tillage (NT) systems in different sites [5], [9]. However, the both generally revealed two extremes in maintenance the soil organic carbon stock and crop productivity, agricultural environment protection, the results in these aspects showed the regional character and sometimes they did not suit for agricultural sustainable development [8], [9], [11]. In which case, some reduced tillage systems such as subsoiling (ST), harrow tillage (HT) and rotary tillage (RT) have been introduced [11], and sometimes they as more important tillage practices combination with no tillage were used to in rotation-tillage systems, which changed some soil environment factors and crop yield [12]. Although these reduced systems were frequently used and developed rapidly due to they are not only advantageous to improve crop yield but also increase the utilization efficiency of soil, water and fertilizer [13], [14], the emissions of",
+      "textSha256": "2747a34c869574f5719f4446731414109e0efd94f84e71937cd1aa09638176e0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:2790d0c9eaa3a07ee47c537d8ffdb523349888c5cbc03aa8393e11d5ef993319",
+      "text": "The absorption of CH4 by the soil in different tillage systems was strongly affected by the soil temperature and soil moisture, and the uptake flux showed a positive correlation with the soil temperature (R2 = 0.44, P<0.01; Figure 6a), and a negative correlation was observed with the soil moisture (R2 = 0.36, P<0.01; Figure 6b).",
+      "textSha256": "2790d0c9eaa3a07ee47c537d8ffdb523349888c5cbc03aa8393e11d5ef993319",
+      "section": "Regression Analysis between CH4, N2O and Soil Factors",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:285f0904c0a48d0b0cdf46751eaa63f436af5bcf674f4b829ebb4bb8a5d6f2b0",
+      "text": "Sometimes, the seasonal characteristics of N2O emission exhibit varied trends in different sites, generally affected by temperature, N fertilization or irrigation in a significant linear relationship [27], [31], and higher NO3-N concentrations in wet soils promote the activity of nitrification and denitrification [18]. The higher moisture of the soil in this study promoted N2O emission (Figures 5b and 7a), and the emission also increased with N fertilizer application (Figures 5c and 7b). In addition, there was no significant correlation between the N2O emission and soil temperature in the seasonal variation in this study, similar results also found by other studies [32].",
+      "textSha256": "285f0904c0a48d0b0cdf46751eaa63f436af5bcf674f4b829ebb4bb8a5d6f2b0",
+      "section": "Effects of Soil Factors on CH4 Uptake and N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:37d29b55c35c29f0202c94d906b2bba40d748a112fe66dbe7489f559ae88f634",
+      "text": "The study based on a 10-year tillage experiment, began in 2002, included no tillage (NT) and three reduced tillage systems involving subsoiling (ST), harrow tillage (HT), rotary tillage (RT), with the conventional tillage (CT) as the control. The treatments were arranged in a randomized block design with three replications. Each plot was 35 m long and 4 m wide.",
+      "textSha256": "37d29b55c35c29f0202c94d906b2bba40d748a112fe66dbe7489f559ae88f634",
+      "section": "Experimental Design",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:394a34d5c440be094eb96fb987d84de5dfa6a8418631033f22003b72f41b21d7",
+      "text": " CH4 and N2O under these systems were remain unclear.",
+      "textSha256": "394a34d5c440be094eb96fb987d84de5dfa6a8418631033f22003b72f41b21d7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:3d6f30ec19508038334b3a4e657bdca85136c88c79c2f3d33f84c9d000087bb3",
+      "text": "The experimental site was cropped with a rotation of winter wheat (Triticum aestivum Linn.) and maize (Zea mays L.). Winter wheat (Jimai-22) was sown at a rate of 90 kg ha−1, on 12 October 2007 and 15 October 2008, and was harvested 6 June 2008 and 10 June 2009. The basal fertilizer was added before sowing and contained with 225 kg N ha−1, 150 kg P2O5 ha−1 and 105 kg K2O ha−1, and 100 kg N ha−1 was used as topdressing at the jointing stage with 160 mm of irrigation water. The maize was sown on 20 June 2008 and 22 June 2009, which included 66600 plants ha−1 and was harvested 8 October 2008 and 10 October 2009. For the maize, 120 kg N ha−1, 120 kg P2O5 ha−1 and 100 kg K2O ha−1 were used as a basal fertilizer, and 120 kg N ha−1 was used as topdressing at the jointing stage.",
+      "textSha256": "3d6f30ec19508038334b3a4e657bdca85136c88c79c2f3d33f84c9d000087bb3",
+      "section": "Experimental Design",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:43e1e36aeecf8b4e35f0d3220c4d9d9b9d8c914df9bfa9d8cad59a41591e6860",
+      "text": "The cumulative fluxes of CH4 and N2O under the different tillage systems in the two rotation cycle of wheat-maize systems were shown in Table 2. The highest cumulative uptake flux of CH4 presented in the RT treatment with 1.85 t ha−1 year−1 in the first rotation cycle of wheat-maize system (10/2007–10/2008), which was higher 8.3%, 13.7%, 22.5% and 60.9% than CT, ST, HT and NT treatments, respectively. But in the second rotation cycle (10/2008–10/2009), the highest one was the ST treatment. The order of total cumulative uptake fluxes of CH4 under five tillage systems in two years was RT>ST>CT>HT>NT. The cumulative emission flux of N2O ranged from 4.18 to 4.63 t ha−1 year−1 in the first year and from 4.15 to 4.67 t ha−1 year−1 in the second year, the total cumulative emission flux of N2O ordered of NT>HT>CT>ST>RT, the flux under NT was only higher 7.2% than that of under RT.",
+      "textSha256": "43e1e36aeecf8b4e35f0d3220c4d9d9b9d8c914df9bfa9d8cad59a41591e6860",
+      "section": "Cumulative Emissions of CH4 and N2O",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:4ab93695cbdf769c913d81ed79dfba029f7a197d37b8da90c80e1cc926104342",
+      "text": "Methane (CH4) and nitrous oxide (N2O) play a key role in global climate change [1]. The global warming potential of these gases are respectively 25 and 298 times that of carbon dioxide (CO2) [2]; thus, the release of these gases is a crucial contributory factor to increasing loads of greenhouse gases (GHG). According to estimations of the IPCC [3], the fluxes of CH4 and N2O from agricultural sources account for 50% and 80% of the total emission of these gases, respectively. There have been many studies on CO2 emission in different ecosystems [4]–[6]; however, emissions of CH4 and N2O emission have been researched incompletely, especially in agricultural ecosystems [7], [8].",
+      "textSha256": "4ab93695cbdf769c913d81ed79dfba029f7a197d37b8da90c80e1cc926104342",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:5490fd71c8effce7ca2a541f7beec4e5b57772195f571decd33062aa45876700",
+      "text": "The emission measurements of CH4 and N2O for each treatment were conducted using the static-chamber method [19]. According to some studies, there is optimal gas-sample collection duration in a day during which the sample can show the mean gas flux of the day [20]–[22]. Our previous study have showed that the ratios of the CH4 flux between 9 a.m. and 10 a.m. and N2O flux between 9 a.m. and 12 p.m. to the daily mean flux, respectively, verged 1 by the correction coefficient and regression analysis [23]. So, the CH4 and N2O were collected between 9 a.m. and 10 a.m. and between 9 a.m. and 12 p.m. respectively from October 2007 to August 2009 at approximately 1-month intervals [12], [23]. Both CH4 and N2O were sampled at 5 minutes, 20 minutes and 35 minutes using a needle tube. The diurnal variations of CH4 and N2O in this study were collected from 2nd to 4th of May at 2-hour interval in 2009. All gases samples were collected at same time in order to avoid the order difference of sampling time. The atmospheric temperature, the temperature in the static chamber, the soil surface temperature and the soil temperature at a depth of 5 cm were determined simultaneously.",
+      "textSha256": "5490fd71c8effce7ca2a541f7beec4e5b57772195f571decd33062aa45876700",
+      "section": "Gas Sampling and Analysis",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:576099d4f322ffd10ca52e7fb05e5051ecceb63dcc735a13cf4acc21db72812e",
+      "text": "The soil acted an absorption sink for CH4 in all tillage systems, which significantly varied by different soil tillage (Figure 2). The CH4 flux during the sampling period (10/2007∼10/2009) ranged from 6.31 to 41.36 µg m−2 h−1 under CT, from 4.03 to 33.45 µg m−2 h−1 under ST, from 5.30 to 35.21 µg m−2 h−1 under HT, from 6.78 to 32.54 µg m−2 h−1 under RT, and from 1.10 to 26.21 µg m−2 h−1 under NT. Moreover, the fluxes tended to respond to the change of atmospheric temperature during the sampling time (Figure 2), with higher uptake fluxes in the summer and lower in the winter in the different tillage systems.",
+      "textSha256": "576099d4f322ffd10ca52e7fb05e5051ecceb63dcc735a13cf4acc21db72812e",
+      "section": "Seasonal Variation of CH4 Uptake",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:5b6ef37ebedb309501495d721a2e2bda188a9071a86e3119a2ce58dd632744ac",
+      "text": "The data were mapped using Sigma Plot 10.0, and all of the statistical analyses were performed using SPSS statistical software (SPSS Inc., Chicago, IL). The standard deviation (S.D.) and least significant difference (LSD) were calculated to compare the treatment means.",
+      "textSha256": "5b6ef37ebedb309501495d721a2e2bda188a9071a86e3119a2ce58dd632744ac",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:5e2ab0588d819360a8e516567031fe7a3e97d2ab904434fc947ea5a0849a72cd",
+      "text": "Little information was reported on reduced tillage systems effect on crop yields. Sometimes, subsoiling was regarded an effective method to increase wheat production [41]–[43]. In this study, the highest crop productivity of two rotation periods was shown under the ST and RT systems (Table 3). However, the NT system in this study had the lowest crop total yield, and a similar trends were reported by other studies [5], [10]. However, the yields under NT showed dissimilar results in different sites, in which generally reported with the NT increase crop yields compared to conventional tillage [44], [45]. Furthermore, relative to other tillage systems, no-tillage grain yields and profits are often dramatically lower during the first few years of adoption. In fact, no tillage have not been widely applied in the world or at least China, because there are actual or perceived problems in crop grown using the NT, it may have limited adoption by growers. Some specific problems include lower early-season soil temperatures, reduced seed germination and emergence, below-optimal plant populations, poorer weed control, delayed plant development and maturity, increased grain moisture content, and ",
+      "textSha256": "5e2ab0588d819360a8e516567031fe7a3e97d2ab904434fc947ea5a0849a72cd",
+      "section": "Tillage Effect on Crop Yield",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:799797ea9d1f8607ffc286095b58c39d4b7c2ffcece9a8aa27516c1611755ddf",
+      "text": "The fluxes of CH4 uptake and N2O emission were related to some soil factors (Figures 6 and 7), and these related soil factors general varied by the different tillage systems (Figure 5), because the changed soil structure and microflora by tillage would further drive emissions of the N2O and CH4 from soil [8], [15]. For example, a soil with better permeability was a larger absorption sink of CH4 [5]. In this study, the highest uptake flux of CH4 was observed in the RT treatment (Table 2), which also contained the highest averaged soil temperature (Figure 5a). The regression analysis showed that there was a significant positive correlation between CH4 uptake and soil temperature (Figure 6a). In contrast, under the five tillage systems used in this study, the lowest flux of CH4 uptake was observed under NT (Figure 2), which was consistent with many previous studies [13], [14]. The highest moisture and the lowest temperature conditions were also found in the soil of the NT treatment (Figures 5a and 5b). Some previous studies have indicated that the excessive wet condition of soil generally led to compaction of the soil surface without tillage, which blocked CH4 from entering into soil ",
+      "textSha256": "799797ea9d1f8607ffc286095b58c39d4b7c2ffcece9a8aa27516c1611755ddf",
+      "section": "Tillage Effect on CH4 Uptake and N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:7e617ff773fd75ca047448879d41bf2856faad707b68ab2878296da6ed6b1881",
+      "text": "A significant difference of the soil temperature at 5 cm depth was measured in the different periods. The changes under the different tillage systems were related to the atmospheric temperature (Figure 5a). The averaged soil temperature in all of the periods under RT was higher than under the other tillage methods. The soil moisture of the 0–20 cm layer varied among the different treatments and was related to precipitation or irrigation (Figure 5b). The averaged moisture level of the 0–20 cm layer was highest in the NT treatment. Similarly, higher nitrate contents were measured under the HT, NT, RT and ST treatments (Figure 5c); the levels in the NT, RT and ST treatments were higher than in the CT treatment by 4.21%, 2.42% and 1.40%, respectively.",
+      "textSha256": "7e617ff773fd75ca047448879d41bf2856faad707b68ab2878296da6ed6b1881",
+      "section": "Seasonal Variations of the Soil Temperature, Moisture and NO3 –N",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:8620b722255fcc382b5a8d972404f9db0db775cdacc273292ee267aa03c71e3c",
+      "text": "The emission fluxes of CH4 and N2O were calculated using the following formula [19]:where F is the gas emission flux or uptake flux (µg m−2 hour−1), 60 is the conversion coefficient of minutes and hours, H is the height of the static chamber (m), M is the molar mass of gas (g mol−1), P is the atmospheric pressure (Pa), 8.314 is the ideal gas constant (J mol−1 K−1), T is the average temperature in the static chamber (°C), and dc/dt is the slope of the line of the gas-concentration change over time.",
+      "textSha256": "8620b722255fcc382b5a8d972404f9db0db775cdacc273292ee267aa03c71e3c",
+      "section": "Gas Sampling and Analysis",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:8e27a70c938fac5e26d701b886b7461ab197bee5d050c91c0ab66f8795321d5d",
+      "text": "Winter wheat and maize were harvested at maturity, and the both harvest area was 9 m2 in the central area of each plot to exclude edge effects. After air-drying, the grains were separated from the plants and oven-dried at 65°C for 48 h, and the dry weight was determined.",
+      "textSha256": "8e27a70c938fac5e26d701b886b7461ab197bee5d050c91c0ab66f8795321d5d",
+      "section": "Crop Yield",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:8f17d7145691c9d4e1d76a37ee08ac6a07fedf543945b2530e983c5d5b49e29f",
+      "text": "The samples were measured using a Shimadzu GC-2010 gas chromatograph. CH4 was measured using a flame ionization detector with a stainless-steel chromatography column packed with a 5A molecular sieve (2 m long); the carrier gas was N2. The temperatures of the column, injector and detector were 80°C, 100°C and 200°C, respectively. The total flow of the carrier gas was 30 ml min−1, the H2 flow was 40 ml min−1, and the airflow was 400 ml min−1. N2O was measured using an electron-capture detector with a Porapak-Q chromatography column (4 m long); the carrier gas was also N2. The temperatures of the column, injector and detector were 45°C, 100°C and 300°C, respectively. The total flow of the carrier gas was 40 ml min−1, and the tail-blowing flow was 40 ml min−1. The gas fluctuations were calculated based on the gas-concentration change over time per unit area.",
+      "textSha256": "8f17d7145691c9d4e1d76a37ee08ac6a07fedf543945b2530e983c5d5b49e29f",
+      "section": "Gas Sampling and Analysis",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:9722366850d1646df39b8eebf58dbc21aa937966a2cb3a78307bdffbc72a7f09",
+      "text": "The N2O emission flux and soil temperature were not significantly correlated in this study. However, the N2O emission flux was significantly related to the soil moisture (R2 = 0.63, P<0.01; Figure 7a) and the content of nitrate (R2 = 0.50, P<0.01; Figure 7b), which promoted the N2O emission.",
+      "textSha256": "9722366850d1646df39b8eebf58dbc21aa937966a2cb3a78307bdffbc72a7f09",
+      "section": "Regression Analysis between CH4, N2O and Soil Factors",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:a29768de5f89c4c06502f4f4b02530f92ba3fbccefb95f38787ee21047f55938",
+      "text": "The cumulative fluxes of CH4 and N2O were calculated by summing the products of the daily mean flux of two neighboring observations multiplying the days [6], [24], the calculation formula as follows: where, Fcumulative is the cumulative flux of CH4 or N2O (t ha−1 year−1); Fi is the daily flux of observation i (t ha−1 d−1); Fi+1 is the daily flux of observation i+1 (t ha−1 d−1); d is the days; Favg is the mean flux of CH4 or N2O, which able to represent daily mean flux of CH4 or N2O according to the correction coefficient and regression analysis between the gas flux in observation duration and the daily total fluxes in diurnal variation.",
+      "textSha256": "a29768de5f89c4c06502f4f4b02530f92ba3fbccefb95f38787ee21047f55938",
+      "section": "Gas Sampling and Analysis",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:a37880681d05d49fefffb8aeb54a212ebf6cf7b7bc2daa24587c09e31f65e504",
+      "text": "Therefore, the aim of the present study was to quantify the emissions of CH4 and N2O under no tillage and three reduced tillage systems in the wheat-maize cropping system and to analyze the correlations between the two gas emissions and the soil temperature, moisture and nitrate content. The crop productivity of the wheat-maize cropping system during two crop-rotation periods was also analyzed.",
+      "textSha256": "a37880681d05d49fefffb8aeb54a212ebf6cf7b7bc2daa24587c09e31f65e504",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:a653c1718c0c9c6a79d351f5f2ed7308cfe4dc088b803432fd1031f9b43cb689",
+      "text": "In general, the emissions of CH4 and N2O in different seasons are affected by the soil temperature [26], [27]. In this study, the CH4 uptake and N2O emission were lower in winter and higher in summer (Figures 2 and 3) and significantly related with the change of the soil temperature (Figures 2 and 6a). Similar results have been indicated in previous studies [28], [29]. However, the CH4 uptake flux usually decreased with the irrigation (Figures 3 and 6b). Many studies reported that soil moisture was a limiting factor for CH4 absorption by the soil [16], [30], leading to reduced rates of gas and O2 diffusion [17].",
+      "textSha256": "a653c1718c0c9c6a79d351f5f2ed7308cfe4dc088b803432fd1031f9b43cb689",
+      "section": "Effects of Soil Factors on CH4 Uptake and N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:aab50b5f4505470d24876cca03aaa501da18295a1eb6efedfed50d9d9145f2b0",
+      "text": "The crop productivity of the wheat-maize rotation in the two years differed among the tillage systems (Table 3). The highest total productivity in two crop-rotation periods were measured in the ST treatment, with 34.63 t ha−1, which was higher 2%, 6.2%, 0.2% and 25.7% than in the CT, HT, RT and NT treatment. The NT system showed the lowest productivity, only producing 27.54 t ha−1 yield in two crop-rotation periods.",
+      "textSha256": "aab50b5f4505470d24876cca03aaa501da18295a1eb6efedfed50d9d9145f2b0",
+      "section": "Crop Yields",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:c2e8e97f5f54455e3cd88095d2f824dc7da520f68ef8da478f2ac8b20730ea30",
+      "text": "lower grain yield potential [46]–[51]. Yet no tillage system effects on yield are highly dependent upon soil type, drainage, climate/latitude, and crop rotation [52].",
+      "textSha256": "c2e8e97f5f54455e3cd88095d2f824dc7da520f68ef8da478f2ac8b20730ea30",
+      "section": "Tillage Effect on Crop Yield",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:cbfc77d79a13843239ff7700f883c3ef0554a9247d0ff3ea333a3365747c7860",
+      "text": "The fluxes of CH4 and N2O were significantly affected by no tillage and reduced tillage systems, which also impacted soil factors, such as the soil temperature, moisture and nitrate content. These factors were related with the changes of CH4 and N2O fluxes. No-tillage did not reveal a better result for mitigating emissions of CH4 and N2O, as well as maintaining a high level of crop yield in this cropping rotation system. Comparison to the conventional tillage and no tillage, under the reduced tillage systems such as subsoiling and rotary tillage, may mitigate emissions of CH4 and N2O, and also gain a high level of crop productivity in the wheat-maize cropping rotation system. Sometimes, the both also as an important rotation tillage systems was applied in this region, in particular the subsoiling. The results also provide information on optional tillage in rotation tillage systems for mitigating GHG emissions and improving crop yield.",
+      "textSha256": "cbfc77d79a13843239ff7700f883c3ef0554a9247d0ff3ea333a3365747c7860",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:d01c087bdb0e542b9dd20cd99fb6235e90293959af39d0fec89a499997ca61c0",
+      "text": "This experiment was established in a long-term tillage and residue-management experiment site of Shandong Agricultural University. The farming operations of this experiment were similar to the rural farmers’ operations and did not involve endangered or protected species; the operations were approved by the State Key Laboratory of Crop Biology, Shandong Key Laboratory of Crop Biology and National Engineering Laboratory for Efficient Utilization of Soil and Fertilizer Resources, Shandong Agricultural University.",
+      "textSha256": "d01c087bdb0e542b9dd20cd99fb6235e90293959af39d0fec89a499997ca61c0",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:d2adb28fb74a4d3af3fc07ff0ed7e1204cb125998cda348cc7c0cd13e0f67ab0",
+      "text": "The production, consumption and transport of CH4 and N2O in soil are strongly influenced by some soil factors. Many studies demonstrated that CH4 uptake by soil is correlated with soil temperature [15], [16] and the N2O emission. The conditions of soil moisture and N concentration were also shown as two major driving factors of the emission of N2O: the emission generally peaked during N fertilizer application and irrigation [17], [18]. However, the effects of those factors on the emissions of CH4 and N2O under different tillage systems in the North China Plain are still not fully understood among available results.",
+      "textSha256": "d2adb28fb74a4d3af3fc07ff0ed7e1204cb125998cda348cc7c0cd13e0f67ab0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:e129398241c39b309783f49278492197721fdf88b0d8d5da0a6d68a64e1d79fc",
+      "text": "The study site was located at Tai’an (Northern China, 36°09′N, 117°09′E), which has the typical characteristics of the North China Plain. The average annual precipitation is 697 mm, and the average annual temperature is 13.0°C, with the minimum (−2.6°C) and maximum (26.4°C) monthly temperatures in January and July, respectively. The annual frost-free period is approximately 170–196 d in duration, and the annual sunlight time is 2627.1 hours. The soil is a loam with 40% sand, 44% silt, 16% clay. The characteristics of the surface soil (0–20 cm) were measured as follows: pH 6.8; soil bulk density 1.43g cm−3; soil organic matter 1.36%; soil total nitrogen 0.13%; and soil total phosphorous 0.13%. The meteorological data during the experiment is shown in Figure 1.",
+      "textSha256": "e129398241c39b309783f49278492197721fdf88b0d8d5da0a6d68a64e1d79fc",
+      "section": "Experimental Site",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:fa27d293c0dbfd4d618f6fcde40a03a48588bb7188c32c9eb69f768448598810",
+      "text": "Similarly, the HT treatment, which had the highest emission of N2O from the soil because the content of NO3-N was the highest compared with the other treatments (Figures 5c and 7b). The emission flux of N2O usually peaked after the stage of N-fertilizer application or irrigation [10], and the highest flux was observed in reduced systems (HT treatment). In some cases, there was a risk of increasing the emission of N2O under NT or reduced tillage [9]. These methods mostly produced decreased N2O emission relative to that reported by many previous studies [39], [40] because little N2O was generally produced with a better mixture of soil and residue, and the predominant form of nitrogen was NO3-N or NH4-N [14].",
+      "textSha256": "fa27d293c0dbfd4d618f6fcde40a03a48588bb7188c32c9eb69f768448598810",
+      "section": "Tillage Effect on CH4 Uptake and N2O Emission",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0073450:ffccb28afd6b18f629e03ccc3d4802a407943c79f16e4824751f262571f4f876",
+      "text": "The meteorological data during the experiment (10/2007–10/2009) were by the agricultural meteorological station approximately 500 m from the experiment field. We measured soil temperature at a depth of 5 cm and the soil moisture in the 0–20 cm soil layers using a WET Sensor (WET brand, made in the UK). Soil samples (0–10 cm, 10–20 cm and 20–30 cm) were collected at five random positions of each plot and air dried to a constant weight, triturated and passed through a 2 mm sieve after thorough incorporation; they were then used to determine NO3 –N using the UV colorimetric method [25].",
+      "textSha256": "ffccb28afd6b18f629e03ccc3d4802a407943c79f16e4824751f262571f4f876",
+      "section": "Soil Sampling and Analysis",
+      "source": {
+        "pmcid": "PMC3760911",
+        "doi": "10.1371/journal.pone.0073450",
+        "url": "https://doi.org/10.1371/journal.pone.0073450",
+        "title": "Greenhouse Gas Flux and Crop Productivity after 10 Years of Reduced and No Tillage in a Wheat-Maize Cropping System",
+        "authors": [
+          "Shenzhong Tian",
+          "Yu Wang",
+          "Tangyuan Ning",
+          "Hongxiang Zhao",
+          "Bingwen Wang",
+          "Na Li",
+          "Zengjia Li",
+          "Shuyun Chi"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3760911/fullTextXML",
+        "retrievalSha256": "b17d120434ad8a89e3396a75d1aabcac98128744af9a34905cf1324c0faca7eb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

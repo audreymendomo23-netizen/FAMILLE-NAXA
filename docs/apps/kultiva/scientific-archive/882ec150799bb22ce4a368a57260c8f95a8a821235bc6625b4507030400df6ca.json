@@ -1,0 +1,699 @@
+{
+  "source": {
+    "pmcid": "PMC5338809",
+    "doi": "10.1371/journal.pone.0173377",
+    "url": "https://doi.org/10.1371/journal.pone.0173377",
+    "title": "Competition of three species of Sitophilus on rice and maize",
+    "authors": [
+      "Christos G. Athanassiou",
+      "Nickolas G. Kavallieratos",
+      "James F. Campbell"
+    ],
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+    "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0173377:0d760a8ee5bdeea7129a369a22b58030f82d8d9c0a7c1bf6ff90fb660f82d543",
+      "text": "There are very few data regarding competition among the species of the genus Sitophilus, although there are several reports that show coexistence in storage facilities. Athanassiou and Buchelos [19] noted the coexistence of S. zeamais with either S. oryzae or S. granarius in the same sample was not very common, but the coexistence of S. oryzae and S. granarius was common. Moreover, the type of commodity appeared to influence Sitophilus species composition within a sample, perhaps due to its influence on basic population growth parameters. Gökçe [20] noted that in laboratory bioassays using S. oryzae and S. granarius, the former species was always dominant, but this level of dominance was highly moderated by the type of product. Still, to our knowledge, there are no data generated using the same protocols available on competition among the three Sitophilus species typically found infesting grain. In the present study, we examined, under laboratory conditions, the coexistence patterns of S. granarius, S. oryzae and S. zeamais on rice and maize.",
+      "textSha256": "0d760a8ee5bdeea7129a369a22b58030f82d8d9c0a7c1bf6ff90fb660f82d543",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:2327760b58b2ae8af3efa91480f66e4c2816a15d42283fc2bef54e20a57e4939",
+      "text": "For S. oryzae, both main effects and their interaction were significant (Table 1), with the number of S. oryzae being greater on rice than maize, and also tending to be reduced when combined with other species (Table 2). On rice, progeny production was greatest when 30 S. oryzae were added alone, with a 19 fold increase from initial number. There were no significant differences in S. oryzae progeny production when paired with either S. granarius or S. zeamais, individually or all three species combined. Even though the total number of progeny was reduced, the proportion increase was similar or greater (22 fold increase in pairs and 28 fold increase when three species present) to that obtained when 30 individuals of the same species were added. On maize, progeny production of S. oryzae was significantly lower than that on rice for all treatments: only a 2-fold increase when alone and increases ranging between 2.2 and 2.6 fold. Significantly more S. oryzae adults were recorded when this species was alone than in any other treatment, except when combined with S. granarius where progeny number was not different from any of the other treatment combinations (Table 2).",
+      "textSha256": "2327760b58b2ae8af3efa91480f66e4c2816a15d42283fc2bef54e20a57e4939",
+      "section": "Insect counts",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:3254c1509f3d205dac8ec5e17b5bdd66d24b7d5659509e14e1b4d277fa55fa11",
+      "text": "For S. zeamais both main effects and their interaction were significant (Table 1), and number of progeny was greater on rice than on maize for all combinations tested (Table 2). On rice, progeny production was greatest when this species was alone and lowest when combined with S. granarius or when all three species were present, but the combination of S. oryzae and S. zeamais was not different from any of the treatment combinations. When alone there was a 12-fold increase and when combined with other species the increase ranged between 10 and 16 fold. On maize, progeny production was similar in all treatments, except that progeny production was greater when S. zeamais was alone compared to when three species were present (Table 2). There was no increase in numbers when 30 S. zeamais were held on maize, but when in combination with other species the increase was about 2 fold.",
+      "textSha256": "3254c1509f3d205dac8ec5e17b5bdd66d24b7d5659509e14e1b4d277fa55fa11",
+      "section": "Insect counts",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:48a9552c1d2a2fa7c2b8bdb0d255a47e4433eb3b065b620fb6ac0eaf9926b1c5",
+      "text": "Based on the above, at least in the first stage of colonization, S. oryzae is more likely to become the dominant species, but at a later stage, under the influence of density-dependent conditions, such as moisture constraints due to elevated temperatures or dispersal potential, S. zeamais may be prevalent [15,29], a fact that is particular important since both species share the same resources. Due to the limited food sources used in our tests, the competition outcome should be directly related to life table characteristics and population growth parameters, rather than behavioral and dispersal responses, but the outcome of the competition might have been different in commercial storage facilities [29,38].",
+      "textSha256": "48a9552c1d2a2fa7c2b8bdb0d255a47e4433eb3b065b620fb6ac0eaf9926b1c5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:6a38846c0318b33dabd514dfe9484070ef9776acb7c76777f3464f24cb4ce6e3",
+      "text": "Differences in biological parameters and life table characteristics are, apparently, responsible for the dissimilar population growth patterns recorded here for the three species tested. Based on our data, S. granarius had the lowest numbers from the three weevil species tested, regardless of the type of the commodity and the species combination examined. When held alone there was essentially no population increase on both maize and rice. While the comparable studies of life table characteristics of the three weevil species are very few, it is known that mated S. granarius adult females can lay ~200 eggs [21], while oviposition of the other species can reach ~400 eggs per female [21,22], which is consistent with the results of our study although the progeny production was much less than half that of the other species. Also, S. granarius has a slower developmental rate in comparison with the other two Sitophilus species [15]. For example, at 25°C S. granarius needs 45 days for egg to adult development, while for S. oryzae and S. zeamais this interval is 40 days or shorter. This difference between S. granarius and the other species is wider with the increase of temperature to 30°C [1",
+      "textSha256": "6a38846c0318b33dabd514dfe9484070ef9776acb7c76777f3464f24cb4ce6e3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:6e963602cd92ed472d3e8fe1b0ada354e26330a42e704b537d80a5de6cf210d8",
+      "text": "Regarding both S. oryzae and S. zeamais, at least at the range of the combinations tested here, progeny production of each species was not affected by the simultaneous presence of another species, and weevils that had emerged from vials that contained 30 parental adults were, with one exception, always more than the ones that had been emerged with vials with 10 or 15 parental adults of a given species. In contrast, there were no differences in progeny production counts between vials containing 15 and vials containing 10 parental adults. Also, Danho et al. [34] indicated that, under laboratory conditions, S. zeamais progeny emergence was analogous to the maize quantity. Earlier studies suggest that, under similar conditions, S. oryzae is able to produce more eggs than S. zeamais [15]. Hence, Birch [35,36] and Segrove [37] showed that S. oryzae lays approximately 33% more eggs than S. zeamais, which supports the results of the current study, regarding progeny production patterns of these two species. In fact, regarding S. zeamais adult numbers, there were no significant differences between vials that contained S. zeamais alone with those that contained both S. zeamais and S. oryzae. ",
+      "textSha256": "6e963602cd92ed472d3e8fe1b0ada354e26330a42e704b537d80a5de6cf210d8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:72d011daa57a6913f3d1aef964b0daddeb02155f11bb4cd2c1367f77dba10a8e",
+      "text": "Fifty grams of either rice or maize was placed in plastic vials (11 cm in height, 5.3 in diameter). Then, a total of 30 weevils were introduced into each vial, in the following combinations: 30 S. granarius, 30 S. oryzae, 30 S. zeamais, 15 S. granarius+15 S. oryzae, 15 S. granarius+15 S. zeamais, 15 S. oryzae+15 S. zeamais and 10 S. granarius+10 S. oryzae+10 S. zeamais. All vials were placed in an incubator chamber set at 30°C, 65% relative humidity and continuous darkness. For each species-grain combination, there were nine replicate vials for each treatment, performed in three blocks of three replicates each. After 62 days of having insects in the grains, all vials were removed from the chamber and placed in a freezer at -5°C for 7 days to kill all insects, and then the adults in each vial were identified to species and counted. The number of insect damaged kernels (IDK) (i.e., kernels with exit holes and/ or chewings) per sample of 30 kernels per vial was also recorded. The weight of all kernels within each vial, as well as weight of the frass and fine materials, were also measured. The weight of kernels was determined after sieving to remove frass and fine materials.",
+      "textSha256": "72d011daa57a6913f3d1aef964b0daddeb02155f11bb4cd2c1367f77dba10a8e",
+      "section": "Competition tests",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:73d6d5bde5df9edaf22d519fb07db211234de5b08078f72dc439e10300f53535",
+      "text": "Typically only one individual will develop to adulthood and emerge from a kernel in cases where more than one egg is laid per kernel [15,23–26]. Although we did not measure immature developmental rates, the faster development of S. oryzae and S. zeamais larvae could lead to larger larvae of those species competing with smaller S. granarius larvae. When two tunneling larvae encounter each other in a kernel the larger larva typically kills the smaller individual [27]. Additional studies would be needed to evaluate the relative contribution of larval competition versus reduced oviposition to explain the low numbers of S. granarius adults recorded here.",
+      "textSha256": "73d6d5bde5df9edaf22d519fb07db211234de5b08078f72dc439e10300f53535",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:93073ef1ba0c4388f8c7ec8cd4ad32f6b42fedde6c9378269ff68f5c8e2374e5",
+      "text": "adults recorded at the end of the experimental period were close to the number of parental individuals, which means that the species did not produce progeny or progeny production was extremely limited. Historically, both S. oryzae and S. zeamais have been found to be associated with rice before the onset of agriculture, while maize-S. zeamais association was initiated more recently, i.e., after maize became a global crop [30,31]. Also, S. zeamais is generally more abundant than the other two Sitophilus species in warmer zones [31,32]. Laboratory studies such as ours can provide a clearer picture of host associations based on food suitability, which can be difficult to detect in field surveys where other factors such environmental conditions might also influence predominance of a species. For example, Cordeiro et al. [33] noted that the application of insecticides shifted the outcome of the competition between S. zeamais and R. dominica.",
+      "textSha256": "93073ef1ba0c4388f8c7ec8cd4ad32f6b42fedde6c9378269ff68f5c8e2374e5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:9fa5954250a46cbb6fd1cbedbdabe0e1dc55b9ea0bf432c0af4ad4c753cfc70d",
+      "text": "Sitophilus granarius and S. oryzae were reared on whole wheat kernels, while S. zeamais was reared on whole maize kernels, at 27°C and 65% relative humidity. Both species were maintained in culture at CGAHR for more than 30 years. Adults, less than 2 weeks-old, were used in the tests. Untreated, clean, rice (mixture of varieties) and maize (mixture of varieties) used in the experiments were held at subzero temperatures prior to the initiation of the experiments to eliminate any prior infestation. The rice and maize were warmed to room temperature and adjusted to 13% moisture content before the tests.",
+      "textSha256": "9fa5954250a46cbb6fd1cbedbdabe0e1dc55b9ea0bf432c0af4ad4c753cfc70d",
+      "section": "Insects and commodities",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:a2825c8ffe0433aadd1a4ac00601e7e5dfec8e56bc735dce4e78d118cd3e58eb",
+      "text": "In summary, our work showed that the three Sitophilus species differ in their ability to exploit rice and maize and this is likely to lead over time to one species becoming dominant. However, over the time of the experiment all species maintained similar rates of increase even when exposed to one or more other species. Based on our results, S. granarius should be considered as the inferior competitor and S. oryzae as the superior competitor, in a “scramble competition” [18,40]. When there are restrictions in food availability, as in the case of laboratory-based competition studies with stored-product insects, the outcome of the competition can be expressed more rapidly [11]. On the other hand, on maize, which is the less preferred commodity by all three tested Sitophilus species, the outcome of the competition may be more gradual or even uncertain. Although S. zeamais is considered as a serious pest of stored-maize [15], previous reports have documented that maize may not favor its development. For example, Nwosu et al. [41] found that progeny production of a Nigerian S. zeamais population ranged from 0 to 10 adult individuals as determined at 56 days post-infestation on 20 Nigeria",
+      "textSha256": "a2825c8ffe0433aadd1a4ac00601e7e5dfec8e56bc735dce4e78d118cd3e58eb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:b1e5f767fd87edf7548cbed02885019343dfeb39266560f4e2e8aecb29cbfe53",
+      "text": "The coexistence of different stored product insect species at the same time with a given grain storage facility can be due to their roles in ecological succession and a direct consequence of differences in the way that each insect infests the commodity. Primary colonizers are able to exploit intact grain kernels, secondary colonizers exploit broken kernels or kernels already damaged by primary colonizers, and fungus feeders exploit grain that has undergone further deterioration [1,2]. In a grain storage structure or a facility that contains whole kernels of grain, colonization is expected to start with primary colonizers, whose adult feeding damage and immature stage development within grain kernels, increases the suitability of the grain to infestation by species with different trophic functions [2]. It is commonly reported that different species of secondary colonizers occur together in grain, but it is less common to find co-occurrence of different primary colonizing species [3,4]. For example, Nansen et al. [5] conducted sampling in a maize facility for 13 consecutive weeks, and found high densities of secondary colonizers such as the red flour beetle, Tribolium castaneum, the ",
+      "textSha256": "b1e5f767fd87edf7548cbed02885019343dfeb39266560f4e2e8aecb29cbfe53",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:b424b72aeaf5e549871a4480db24032904d54dcb0d5e862c7d4769d9c7ff72ad",
+      "text": "Although primary colonizers can all exploit intact kernels of grain, there is variation in the strategies used to infest the grain kernel. For example, the females of R. dominica, oviposit externally to the kernel and newly hatched larvae chew into the kernel with all subsequent development completed inside the kernel, while, in contrast, females of S. oryzae, S. zeamais and the granary weevil, Sitophilus granarius, chew a hole into the kernel and oviposit directly inside the kernel [15–17]. These adaptation characteristics give certain advantages in competition outcome, but there are disproportionally few studies on the competition of primary colonizers that belong to the same genus, using similar strategies to lay eggs, develop and infest the commodity. Due to similarities in infestation patterns, competition may be expressed more vigorously in the case of relative species than on primary colonizers that belong to different genera. For example, in a competition study, Giga and Smith [18] found that the hatchability of eggs of the southern cowpea weevil, Callosobruchus maculatus was significantly reduced compared with the adzuki bean weevil, Callosobruchus rhodesianus as the adult",
+      "textSha256": "b424b72aeaf5e549871a4480db24032904d54dcb0d5e862c7d4769d9c7ff72ad",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:be6076726ff47e2dd9d0b3f5c65dcbb3b2f09a67ec14462d46be53f657580b39",
+      "text": "The data for insect counts were submitted to a two-way ANOVA with weevil species and grain type as main effects, with weevil counts as the response variable. For IDK, frass production and grain weight, two-way ANOVA was used, with number of IDK, weight (g) of frass and weight of grains (g) without the frass, as the response variables, with commodity and weevil species as main effects. The associated interactions of the main effects were also incorporated in the analyses. For analysis of grain characteristics, we excluded vials where grain was so heavily damaged that fungal growth due to high moisture was excessive. All analyses were conducted using the JMP 11 software (SAS Institute Inc., Cary, NC, U.S.A.). Means were separated by using the Tukey-Kramer HSD test at α = 0.05.",
+      "textSha256": "be6076726ff47e2dd9d0b3f5c65dcbb3b2f09a67ec14462d46be53f657580b39",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:c5600340ace36dedd597679c425151d5621393e52dff09ef49832c15e4172a81",
+      "text": "With maize, the number of IDK did not exceed 15 IDK out of 30 kernels and there were limited significant differences among the species combinations (Table 4). Frass weight did not exceed 0.7 g per vial for any of the species combinations evaluated using maize. In this commodity, the lowest amount of frass was noted in vials that contained either S. granarius or S. zeamais alone (Table 5). The greatest weight reduction was noted in any of the species combinations containing S. oryzae (ranging between 29 and 30%), except for the combination of S. granarius and S. zeamais that was not different from any of the species combinations (Table 6).",
+      "textSha256": "c5600340ace36dedd597679c425151d5621393e52dff09ef49832c15e4172a81",
+      "section": "Grain damage",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:c9d3ac57e03f66986f476abbd3d00a2ba37b44d5bba71695abb39e47eaba04e5",
+      "text": "Competition of stored product insects, especially in beetle species, has been thoroughly examined in numerous publications. In fact, stored product beetles have been used extensively as model species to shape the theoretical background regarding the fundamentals of the ecology of competition. Crombie [12] showed how primary and secondary colonizers can coexist for a long time by evaluating the simultaneous presence of R. dominica and the sawtoothed grain beetle, Oryzaephilus surinamensis under laboratory conditions. Birch [13] examined the competition between two primary colonizers, R. dominica and S. oryzae, at different temperature and moisture content levels and found that the superior competitor was influenced by both variables. For example, on wheat with 14% moisture content, R. dominica was the superior competitor at 32°C, while S. oryzae was the superior competitor at 29°C. Giga and Canhao [14] found that on maize, S. zeamais can outcompete the larger grain borer, Prostephanus trunctatus at 25°C, but the outcome of this competition is uncertain at 30°C. All these studies documented that competition that leads to extinction is extremely common in primary insects.",
+      "textSha256": "c9d3ac57e03f66986f476abbd3d00a2ba37b44d5bba71695abb39e47eaba04e5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:d0d57f8726bd96d33eca667e3cd4d0b42ad2b6e152cc3c27569422625e61c09f",
+      "text": "For S. granarius, both main effects were significant, but the interaction was not (Table 1). On rice, the largest number of S. granarius adults occurred when it was the only species present, although the mean number was only four individuals more than the starting number so reproduction was limited (Table 2). When combined with S. oryzae and S. zeamais, significantly fewer individuals were recovered than when reared alone. Interestingly, although the total numbers of S. granarius were lower, the proportional increase in numbers was greater than when only 30 S. granarius were added (~2 fold increase). On maize, significantly more S. granarius adults were found in the vials that contained only S. granarius, as compared with the other combinations (Table 2). Unlike on rice, the numbers of individuals at the end of the study was similar to the number added for all species combinations. When alone or with S. zeamais, more progeny were produced by S. granarius on rice than on maize.",
+      "textSha256": "d0d57f8726bd96d33eca667e3cd4d0b42ad2b6e152cc3c27569422625e61c09f",
+      "section": "Insect counts",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:d2638940ded162f9118d441e134c84e3b0ac8dbbfbeb9681971c00476a768a5c",
+      "text": "n maize varieties. Soderstrom and Wilbur [42] reported that S. zeamais population originating from Arkansas (USA) produced 11–52 offspring individuals on maize while its progeny production was 80–481 individuals on wheat, all cultured in Kansas. Reasons that moderate S. zeamais development on maize run to kernel hardness, morphology of the pericarp and lipid, protein, amylose, sugar or phenolic contents [43–46]. Kiritani [47] also showed that among geographical strains of S. zeamais there is considerable variation in the number of progeny produced on maize, rice and wheat. Therefore, our results correspond to the certain strains and commodities used and generalizations should be avoided. Additional experimental work is required at longer experimental intervals, in order to indicate if some species would become extinct due to competition or coexistence can be continued for prolonged periods. Apparently, the initial number of adults used here can be considered as the main parameter that determined progeny production and the concomitant grain damage.",
+      "textSha256": "d2638940ded162f9118d441e134c84e3b0ac8dbbfbeb9681971c00476a768a5c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:d672d4e61d5c921d81e343e0b5e6c6a8278a26f804498cd9419b2c65694c9432",
+      "text": "rusty grain beetle, Cryptolestes ferrugineus and the foreign grain beetle, Ahasverus advena, but only one primary colonizer, the maize weevil, Sitophilus zeamais. These observations indicate that inter-specific competition of primary stored product insect species may be stronger than that for secondary insect species. However, a number of other studies have found different species of primary colonizers co-occurring in grain [6–11]. For example, Buchelos and Athanassiou [8] in a horizontal facility with stored barley, recorded that the rice weevil, Sitophilus oryzae and the lesser grain borer, Rhyzopertha dominica, co-occurred during an one-year sampling period. However, direct competition may be avoided if there is finer scale spatial separation in the grain mass, and typically the sampling protocols used in the studies reported above are not fine enough so that this could be evaluated [10].",
+      "textSha256": "d672d4e61d5c921d81e343e0b5e6c6a8278a26f804498cd9419b2c65694c9432",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:d6db7f05439f3f70a4b5af771bf0f7cffcf27b6577951cba38935bb7513544ed",
+      "text": "To our knowledge, this is the first report in which competition among the three Sitophilus species was examined. The species differed in their reproductive rate which impacted competitive outcomes, but this was moderated by the type of grain. For all three species, regardless of the treatment combinations, rice was much more suitable for progeny production than maize. This was more evident for S. oryzae and S. zeamais, where weevil emergence was often 10 fold or greater on rice than on maize. This highlights that although the common names for these species are associated with specific grains, that does not mean that these grains are the most suitable for development. In contrast, S. granarius had lower progeny production on both commodities, although progeny production was slightly greater on rice than on maize.",
+      "textSha256": "d6db7f05439f3f70a4b5af771bf0f7cffcf27b6577951cba38935bb7513544ed",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:da863b40865637808661b5a104cfa37e121c251a130fd89ea7a8409fb9a2378b",
+      "text": "5,21]. It is interesting that S. zeamais did better when in some of the species combinations than when alone, but it is unclear if this is a shift in the number of eggs laid or development rate and if this is due to some change in the grain characteristics or some recognition of the beetles of other weevil species presence or lower density of conspecifics.",
+      "textSha256": "da863b40865637808661b5a104cfa37e121c251a130fd89ea7a8409fb9a2378b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:de7faf090e2719cb4f5b4e66800489501cc0133aa70e7bce9ed70c4ff26f59c3",
+      "text": "The more rapid rate of population growth of S. oryzae on rice was evident based on the damage that it caused to grain. Among the three species tested here, S. oryzae had the highest contribution to kernel damage. This is related with the life table characteristics mentioned above. Ryoo and Cho [39] tested a wide range of temperatures and found that S. oryzae egg-to-adult development was only 29 days at 28°C. Thus, we assume that the duration of our experiment was sufficient for this insect to complete two generations, which in total resulted on a high number of individuals and damaged kernels. However, on maize the number of damaged kernels was considerably lower. Still, on maize, increased IDK is not directly associated with increased progeny production, at least in the degree that this was found on rice. Furthermore, frass was considerably lower on maize than on rice, which is an additional indicator that rice was the preferred commodity.",
+      "textSha256": "de7faf090e2719cb4f5b4e66800489501cc0133aa70e7bce9ed70c4ff26f59c3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:e04bb4ed27270ced02845978b0cb3f796c577f44d7ada66907ac1413dd69f17e",
+      "text": "On rice, the number of IDK was significantly higher in all combinations that contained S. oryzae (~30 IDK out of 30 kernel sub-sample), as compared with the combinations that did not contain S. oryzae (Table 4). This suggests that reproduction on rice may have been limited for this species because all the kernels had been exploited. On rice, frass was generally greater when S. oryzae and S. zeamais were present, with the exception of S. oryzae+S. zeamais (Table 5). In contrast, the lowest amount of frass was recorded in vials that contained S. granarius alone. Grain weight was significantly lower in all combinations with S. oryzae, as compared to the species combinations that did not contain S. oryzae (Table 6). In these vials, the grain weight ranged between 17–22 g per vial, which was less than one half of the initial grain weight. In contrast, the highest grain weight was recorded in vials that contained S. granarius alone (22% reduction in weight), followed by those that contained S. granarius+S. zeamais and S. zeamais alone.",
+      "textSha256": "e04bb4ed27270ced02845978b0cb3f796c577f44d7ada66907ac1413dd69f17e",
+      "section": "Grain damage",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:eaa150f61aaa2ddd46016b6c93ae5d6708f6393408448afc55a3f84009c42609",
+      "text": "Reduction in number of progeny produced by each species when paired with another species and when all three are together is partially due to reduction in the number of founding individuals added to the vials. However, differences between the grain types and differences in increase relative to number of founders does indicate that other factors are influencing progeny production. Commodity played a critical role. Both S. oryzae and S. zeamais, can be found in a variety of grains, and are known to be abundant on both maize and rice [16,21,24,28]. For storage facilities in Greece, Athanassiou and Buchelos [19] noted that S. zeamais was more frequently found on maize than on wheat or barley; however, in that study, the authors did not examine rice stores. Throne and Cline [29] monitored the seasonal abundance of S. oryzae and S. zeamais in storage facilities with different grains in South Carolina and noted that the latter species was found in greater numbers at all sites at the same periods of year, regardless of the type of the commodity that was stored. In light of our findings, maize can be considered as by far the less preferred commodity for S. granarius, since the number of the ",
+      "textSha256": "eaa150f61aaa2ddd46016b6c93ae5d6708f6393408448afc55a3f84009c42609",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0173377:f9f9f22ab80813fcb08aa52073301fe9a2f53a195e44f97dcc8e68159d74f4ed",
+      "text": "For IDK, frass, and grain weight, both main effects and their interactions were significant (Table 3). Mean numbers of IDK were greater on rice than on maize for all species either held individually or in combination (Tables 4–6). Similarly, significantly more amount of frass was produced on rice than on maize in all cases except when S. oryzae was combined with S. zeamais (Table 5). After removing frass, mean rice weight was significantly lower than maize either when the three species were kept alone or in any combination (Table 6). Overall, S. oryzae caused the greatest amount of damage, increased IDK and frass and decreased grain weight, and S. granarius caused the least amount of damage.",
+      "textSha256": "f9f9f22ab80813fcb08aa52073301fe9a2f53a195e44f97dcc8e68159d74f4ed",
+      "section": "Grain damage",
+      "source": {
+        "pmcid": "PMC5338809",
+        "doi": "10.1371/journal.pone.0173377",
+        "url": "https://doi.org/10.1371/journal.pone.0173377",
+        "title": "Competition of three species of Sitophilus on rice and maize",
+        "authors": [
+          "Christos G. Athanassiou",
+          "Nickolas G. Kavallieratos",
+          "James F. Campbell"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "309f94e7660ff2270e96fb6c691fb79d41428f45580f9b455a96603a33456c05",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5338809&retmode=xml",
+        "retrievalSha256": "2a973bee315f7fc9a299f7349917980113e985876bace30185bc599cf95432d3"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

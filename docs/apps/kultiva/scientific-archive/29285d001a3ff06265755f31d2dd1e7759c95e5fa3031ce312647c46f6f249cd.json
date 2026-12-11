@@ -1,0 +1,777 @@
+{
+  "source": {
+    "pmcid": "PMC5225016",
+    "doi": "10.1371/journal.pone.0168624",
+    "url": "https://doi.org/10.1371/journal.pone.0168624",
+    "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+    "authors": [
+      "Scott B. Williams",
+      "Larry L. Murdock",
+      "Dieudonne Baributsa"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+    "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0168624:01965e34b1f252e410d244e00f46e4e2773130739a9b244fe87d5a4d7280c26e",
+      "text": "Oxygen data was collected at regular intervals throughout the treatment period. Measurements were at first taken multiple times a day and then the interval was gradually increased with time, with readings eventually becoming separated by one week. Oxygen data was collected over the entire trial period.",
+      "textSha256": "01965e34b1f252e410d244e00f46e4e2773130739a9b244fe87d5a4d7280c26e",
+      "section": "Oxygen readings",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:058121f35b34e7cba3665e18b17ee13dcc48a5021c135d1cb02ebc365d9bb26c",
+      "text": "ze. This arrangement prevented possible contamination of non-infested bags by individual S. zeamais escaping from infested woven bags.",
+      "textSha256": "058121f35b34e7cba3665e18b17ee13dcc48a5021c135d1cb02ebc365d9bb26c",
+      "section": "Experimental setup",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:0b5e77cd8cec45ff3eb642cb12f110f1fff550d4170885932a1df3ba176c1a40",
+      "text": "Overall, the oxygen and moisture conditions within PICS triple-layer bags appear to maintain the quality of stored maize. Both PICS bag treatments had similar germination rates to the non-infested woven bag treatment group and higher rates than the infested woven group. This agrees with previous observations for maize stored in PICS bags at similar moisture ranges [23].",
+      "textSha256": "0b5e77cd8cec45ff3eb642cb12f110f1fff550d4170885932a1df3ba176c1a40",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:101bad422c04b56bc280b4297f1326e6bfaba70e1d3163e685b78580290cbf41",
+      "text": "Insect damage to the stored maize varied greatly with time (Fig 5) and we found no consistency in terms of the level of damage in response to the treatment conditions (Table 4). Damage levels showed no trends over time and there was high variability among the samples. Due to the lack of any clear statistical trends or relationships, we are hesitant to make any sort of hard conclusions.",
+      "textSha256": "101bad422c04b56bc280b4297f1326e6bfaba70e1d3163e685b78580290cbf41",
+      "section": "Relative damage",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:1668d35512aa6a81a6ced2458da341a82adbddf351a6ee123c5e7471750c1690",
+      "text": "Maize is one of the most important cereal grains grown worldwide and it is the basis for a significant portion of Sub-Saharan Africa’s diet. The cultivation of maize in Africa has increased, eclipsing traditional grains like millet and sorghum [1], but its production is still constrained by a number of factors. Insect pests of stored maize like Sitophilus zeamais (Motschulsky) are capable of inflicting serious damage to it after harvest, resulting in 20–50% loss after 3–6 months and even total loss under worst-case conditions [2–5].",
+      "textSha256": "1668d35512aa6a81a6ced2458da341a82adbddf351a6ee123c5e7471750c1690",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:43f5265eae24fdf4582a1d36ba81979100b880d7981f40943a257d926b69d759",
+      "text": "Each 600 mL pooled grain sample had four, 50 mL subsamples removed to evaluate the level of grain damage. The number of damaged and undamaged kernels in each subsample were visually counted and separated. Subsamples of each were dried to 0% moisture by heating in an oven at 60°C for 5 days. The dry weight of the damaged and undamaged grain for each subsample was then determined. Relative percent damage was calculated using the following equation [15]: Xrel=[(Wu*Nd)−(Wd*Nu)Wu*(Nu+Nd)]*100(1)Nd = Number of damaged grainsNu = Number undamaged grains,Wu = Dry weight of undamaged grains,Wd = Dry weight of damaged grains",
+      "textSha256": "43f5265eae24fdf4582a1d36ba81979100b880d7981f40943a257d926b69d759",
+      "section": "Relative damage",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:4a19c55c1f4ea5a355648be09a16f3def6ed75332696c2d6599d1cbaec64757c",
+      "text": "Preventing water vapor transmission is another valuable trait of triple layer bags. PICS bags had higher internal R.H. and maintained grain moisture better than woven bags, in which the grain dried out as ambient R.H. dropped over the 8 month storage period. This is consistent with previous observations showing the PICS bags have a more stable R.H. environment than other bag types [7, 21]. A stable moisture environment is beneficial from a farmer’s perspective, as it creates an expectation that initial grain moisture conditions will remain the same so long as the bag is closed. For tropical regions, having a barrier against water vapor transmission would prevent stored maize from absorbing water when humidity is high [22] and from losing water when it is low.",
+      "textSha256": "4a19c55c1f4ea5a355648be09a16f3def6ed75332696c2d6599d1cbaec64757c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:533da2fdb19fcf657da42861c21ea2e6a1e80af7f14e8db54bc1c0cca234a4cd",
+      "text": "Internal oxygen was measured using an Oxysense 5250i® oxygen reader (Oxysense, Dallas, TX). The Oxysense uses a combination of fluorescent yellow dots and an ultraviolet light pen to detect oxygen levels. The dots can be placed on the inside of any transparent container prior to it being closed. Once the dot is placed, the light pen shines ultraviolet light onto its surface that excites the fluorescent pigment of the yellow dot. This excitation of the pigment causes the dot to “flash”. Oxygen “quenches” this reaction, so in environments with normal atmospheric oxygen, the dot only emits a few flashes. As oxygen declines in the environment, there is less oxygen to suppress the yellow dot’s reaction to the UV light and the oxysense records more flashes. The Oxysense can then translate the number of flashes it records into an estimate of the percent oxygen level within the container.",
+      "textSha256": "533da2fdb19fcf657da42861c21ea2e6a1e80af7f14e8db54bc1c0cca234a4cd",
+      "section": "Oxygen readings",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:5517d275b441e7a6d7f16215afeccee9719360906973ed726cf17b69fd7941e1",
+      "text": "Internal temperatures of all bags stored in the primary quarantine room correlated closely with environmental temperature (Table 1) (Fig 2A and 2B). The association between non-infested woven bags’ temperature and ambient temperature was weaker, but still present. Relative humidity in both woven bag treatment groups also correlated well with environmental conditions (Table 2) (Fig 2C and 2D). Relative humidity in both triple bag treatments remained constant for the entire testing period and the association between the R.H. of the infested (Pearson’s correlation, P = 0.42) and non-infested triple bags (Pearson’s correlation, P = 0.37) and room R.H. was much lower than what we observed in the woven bags.",
+      "textSha256": "5517d275b441e7a6d7f16215afeccee9719360906973ed726cf17b69fd7941e1",
+      "section": "Temperature and humidity",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:57542db324d0b7ef7d91921b12a52ee562e0b9812ee16ceb44a289aa24f71c85",
+      "text": "Two samples of 50 seeds were removed from each bag sample. The grain was bathed in a 10% bleach solution for two minutes and then rinsed three times with water. Each sample of grain was wrapped with wet paper towels and stored at ambient room temperature (~24°C) in a dark drawer. After one week, the samples were removed and the number of grains with at least part of the radicle breaking through the seed coat was counted as germinated. Data were recorded as a percentage of the number of germinated kernels out of the total number of kernels sampled.",
+      "textSha256": "57542db324d0b7ef7d91921b12a52ee562e0b9812ee16ceb44a289aa24f71c85",
+      "section": "Germination rate",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:57ca7b5c7f4abeda9a0866c4875c8167536f7ce01f3db5ed4b767d8a522b28b1",
+      "text": "The Purdue Improved Crop Storage (PICS) bag has proven to be an effective alternative to chemical pesticides for stored grain. This bag uses two liners of high-density polyethylene (HDPE) and an outer layer composed of woven polypropylene. Together, they create low-oxygen environments that reduce insect development [10]. As much as 98% of all insect pests can be eliminated within just 1 month of storage, reducing damage and weight loss caused by feeding [11].",
+      "textSha256": "57ca7b5c7f4abeda9a0866c4875c8167536f7ce01f3db5ed4b767d8a522b28b1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:62c1b05d9871d7c24be20196a427e0cbdee1a8df2ec5f515899bb140a5572993",
+      "text": "PICS triple bags possess several properties that allow them to maintain grain quality. First, the plastic liners greatly hinder transmission of oxygen into and out of the grain bulk. When oxygen levels fall rapidly in the infested PICS bag group, this creates a negative feedback loop on the insect population that was driving this decline. Consumption of oxygen by the insects led to conditions that were unfavorable for further population growth. Once oxygen levels fell to around 5%, oxygen, consumption noticeably slowed down and feeding activity ceased. Even after the bags were opened and resealed during the bimonthly sample collection, the surviving insects drove the oxygen below sustainable levels again.",
+      "textSha256": "62c1b05d9871d7c24be20196a427e0cbdee1a8df2ec5f515899bb140a5572993",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:70a82d4a8f171f77cc3c6df837b385d57fdf67bc4300c1ba3ab5855f05828dfc",
+      "text": "This equation compares the number of damaged and undamaged grains based on their weighted proportions. Using combined physical grain damage and weight takes into account both visible insect damage and hidden damage caused by insect larvae feeding inside the grain. The equation is an effective alternative to estimate grain damage that avoids collecting and weighing dust generated by insect feeding [15].",
+      "textSha256": "70a82d4a8f171f77cc3c6df837b385d57fdf67bc4300c1ba3ab5855f05828dfc",
+      "section": "Relative damage",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:72171a0120cfb341cc9ac7bf0f0b29a0cd4372c194ad1427408c966f1b576941",
+      "text": "PICS bags are an effective method of controlling insects on maize for smallholder farmers. Not only is the damage inflicted by insects severely limited, but other values of grain quality are preserved. New insights, such as the buffering properties of the inter-liner space, improve our understanding of how PICS bags create low-oxygen environments.",
+      "textSha256": "72171a0120cfb341cc9ac7bf0f0b29a0cd4372c194ad1427408c966f1b576941",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:74c28acc2e04c20581bcb047229e12fe344fe75ed031806a4cd2d702f1b0b750",
+      "text": "Temperature and humidity readings from data loggers kept within PICS bags were compared against ambient environmental conditions using Pearson’s correlation. Between-treatment effects on average oxygen level were compared using Analysis of Variance (ANOVA). Differences in oxygen levels between the inter-liner space and the inner liner were assessed using a paired t-test. Effects of treatment conditions on grain moisture, relative damage, and germination rate were also compared using ANOVA. Post-hoc comparisons were made between groups using Fisher’s exact test where applicable. Significant values were reported at the α = 0.05 level unless noted otherwise.",
+      "textSha256": "74c28acc2e04c20581bcb047229e12fe344fe75ed031806a4cd2d702f1b0b750",
+      "section": "Analysis",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:8cc3cf13c47cf0d817eedbf28ab159484b86f4fe15cea304f0ab6b56cb92cb97",
+      "text": "We observed significant differences in the oxygen levels recorded within the innermost liner and the space between the inner and middle liners for infested PICS bags (t = -10.43; d.f. = 312; P < 0.001). Oxygen levels within the innermost liner were on average 3.82 ± 0.36% lower than levels observed between the liners. This difference in oxygen levels could be as great as 8.16% in some cases. There was no significant difference in the oxygen levels between middle and inner liners for non-infested PICS bags, (t = -0.84, d.f. = 282; P = 0.404).",
+      "textSha256": "8cc3cf13c47cf0d817eedbf28ab159484b86f4fe15cea304f0ab6b56cb92cb97",
+      "section": "Internal oxygen levels",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:900dce970ad971df857c0a3ec3429803c8b10ee66cfa62a403d657cb84bf937a",
+      "text": "Grain moisture was measured using a DICKEY-JOHN (Auburn, IL) mini GAC® plus Grain Moisture tester. After first taking a blank reading of the empty container, the unit was filled with approximately 400 mL of maize. Any excess at the top was brushed off and the moisture measurements then taken. Moisture level was recorded as the percentage of the total grain mass.",
+      "textSha256": "900dce970ad971df857c0a3ec3429803c8b10ee66cfa62a403d657cb84bf937a",
+      "section": "Moisture content",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:9511a11ffeebde43bae20ee34a71472c42d2ac62f5a9cba7a37fdedb1fc78545",
+      "text": "We observed different average levels of oxygen between our four treatment groups throughout the study (F = 456.52; d.f. = 3,767; P < 0.001) (Fig 3). Infested PICS bags had internal oxygen levels that were substantially lower than the other three treatment groups throughout the eight month time period. Even when bags were opened briefly at each sampling period, infested PICS bags continued to have lower levels of oxygen than the other treatment groups. There was no substantial difference in oxygen levels between the other treatment groups.",
+      "textSha256": "9511a11ffeebde43bae20ee34a71472c42d2ac62f5a9cba7a37fdedb1fc78545",
+      "section": "Internal oxygen levels",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:9f6103498f23c8d17512223f394c7ee891bebc4983703480dcd88bcc386c6d82",
+      "text": "Overall, germination rates for maize stored in triple bags were almost equal to rates observed in non-infested controls. Maize germination rates ranged between 70 and 95% across our eight month study period (Fig 6). Germination of maize stored in triple bags was lower compared to rates observed in woven, non-infested bags after two months (F = 3.28, d.f. = 3, 31, P = 0.036). However, these differences disappeared by the four month mark (F = 0.6, d.f. = 3, 31, P = 0.62) and continued for the remainder of the trial (F = 0.61, d.f. = 3, 31, P = 0.61). After 8 months, germination rates for maize stored in the infested woven bags were statistically lower than rates observed in non-infested woven bags (9% lower) and all triple bags (30% lower) (F = 4.41, d.f. = 3, 31, P = 0.011).",
+      "textSha256": "9f6103498f23c8d17512223f394c7ee891bebc4983703480dcd88bcc386c6d82",
+      "section": "Germination",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:ae1b261ddc18fb3ed9aa9e0021241b94091bd8767759e349b9dc2e7dd7f72bd0",
+      "text": "Two oxydots were used per bag, each bonded to a plastic petri dish and then attached with tape to the inner walls of both liners for each PICS bag. A small window was cut from the woven mesh layer of each PICS bag so that the oxydots were visible. Petri dishes were attached directly to the woven mesh layer in control bags. Each of the mesh bags had a small hole cut into the material just large enough to take readings with the oxysense reader.",
+      "textSha256": "ae1b261ddc18fb3ed9aa9e0021241b94091bd8767759e349b9dc2e7dd7f72bd0",
+      "section": "Oxygen readings",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:af38bbac7ed506dd447b06c9678fed2874986f6e333fd8873a7251ce3a525ad1",
+      "text": "Prevention of pests is important as losses during storage reduce food availability, quality, and the stability of farmers’ food supply and income [4]. Options to prevent insect damage are fewer for smallholder farmers in Africa than for their counterparts elsewhere. Synthetic pesticides are expensive, may not be available in the market regularly, and may be illegally blended with other compounds [6, 7]. Even when applied properly, damage can occur and the need to repeatedly apply chemical agents increases the chance of human or environmental toxicity [8, 9]. Synthetic pesticides are a non-preferred option for most smallholder farmers seeking to control grain pests.",
+      "textSha256": "af38bbac7ed506dd447b06c9678fed2874986f6e333fd8873a7251ce3a525ad1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:bd0c955c310438a9f3c89930cfbbbd3ee2f5ee55909dec8a25ecce5eda01c69e",
+      "text": "Data was collected every two months. At each interval, 600 mL of cowpea were removed from each bag. These samples were collected as 20, 30 mL subsamples, randomly collected using a probe. All samples were stored in individual glass Mason jars and stored in a freezer until needed. The following data were collected: 1) internal oxygen level, 2) grain moisture content, 3) percent germination rate, and 4) relative damage as described below.",
+      "textSha256": "bd0c955c310438a9f3c89930cfbbbd3ee2f5ee55909dec8a25ecce5eda01c69e",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:ce4a6dc9ab6fb197724fffa8fcd3f69470b7a0004c5abc37eb7477678ae3e97f",
+      "text": "Storing maize in either triple or woven bags had a significant effect on grain moisture over time (Fig 4). The moisture content of maize stored in triple bags was consistent throughout the course of the study (Table 3). Maize stored in woven bags lost significant amounts of moisture across the study period and was much drier than maize stored in triple bags. This was true regardless of whether the bags were infested or not. Overall, maize stored in woven bags lost 5% of their total grain moisture between 4 and 8 months. Grain moisture in both triple bag treatments, in contrast, remained relatively constant across the entire study period, losing only 1–2% moisture over 8 months, which was not a statistically-significant change.",
+      "textSha256": "ce4a6dc9ab6fb197724fffa8fcd3f69470b7a0004c5abc37eb7477678ae3e97f",
+      "section": "Grain moisture",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:d65dbaafd8809b1e1d6eaf33357e2a62afce1e90f45e076c7c33690a40d56830",
+      "text": "Yellow maize grain (Yellow Trucker’s Favorite, Lot#502) was purchased from the Wax Seed Co. (Armory, Alabama). A total of 320 kg of grain was stored as 20 kg units in sixteen bags. Bags were stored in a sealed room on the outside corner of Whistler Hall at Purdue University (West Lafayette, IN) for 8 months between May 2014 and January 2015. Eight units were stored in hermetically-sealed PICS triple bags and another eight were stored in woven mesh bags as a control. One kilogram of maize, infested with S. zeamais, was added to the top layer of four bags from each treatment group prior to closing. The remaining bags were left non-infested. Wireless data loggers (EL-USB-2, Lascar, Erie, PA, United States) were put into the bags to measure the internal temperature and relative humidity every 12 h (Fig 1). Additional data loggers were kept inside the storage room for comparison. Each bag was tied and sealed and placed in a quarantine room that featured a double-layer of plastic sheeting to prevent escaping insects inside the enclosure for the duration of the study. A separate room, located in the central portion of Whistler Hall was used to store woven bags filled with non-infested mai",
+      "textSha256": "d65dbaafd8809b1e1d6eaf33357e2a62afce1e90f45e076c7c33690a40d56830",
+      "section": "Experimental setup",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:ec4b29bb9d0fc59217bf13ceef56326903297da36ab3bcbd43c4d8f11dba23a4",
+      "text": "The quality of maize grain stored in PICS bags was either equal to or superior to the quality of maize stored in the woven, polypropylene bags over the eight month storage period. Whether clean or infested with S. zeamais, maize in PICS triple bags remained consistent for benchmarks of quality, such as stable moisture content and germination. This was not the case for maize stored in woven bags, especially those infested by the weevil. These results are consistent with the results of other studies focused on PICS bags, which demonstrated better outcomes for grain stored in the triple bags than for grain stored in other ways [10, 11, 16–21].",
+      "textSha256": "ec4b29bb9d0fc59217bf13ceef56326903297da36ab3bcbd43c4d8f11dba23a4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:ef57d5a12ca1881407f21f017707ef46091a30c6e441a2578bcc81765783d0f4",
+      "text": "In the present experiment, we did not find a significant difference in insect damage between triple and woven bags. This may have been a consequence of the relatively low levels of infestation used and other factors, such as cooler environmental temperatures in the later periods of the study. Even so, germination rates were significantly lower in infested woven bags versus triple bags. This effect is possibly due to the maize weevil adults and larvae destroying the germ in the seed at higher rates in woven bags than in PICS bags.",
+      "textSha256": "ef57d5a12ca1881407f21f017707ef46091a30c6e441a2578bcc81765783d0f4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:f547b95e54ecc1f03b5f887db798ca3c6b4debe5b3361ef51e871b4fe3191d80",
+      "text": "Murdock et al. [19] have pointed out that the PICS bags’ ability to create low-oxygen environments is the key to their protective nature. Contributing to this protection is the higher level of oxygen within the space between the two polyethylene liners. While a plastic membrane like the polyethylene liners can permit minimal diffusion of oxygen, this process is slow and dependent on the difference in concentrations of oxygen on either side of the membrane. Our current results show for the first time that oxygen levels in the inter-liner space can be 3–4% higher than the inner grain environment. Thus, as originally suggested [20] this space of higher oxygen creates a buffer zone that discourages oxygen movement across both liners, as it reduces the difference in oxygen concentration on either side. The result is slower movement of the oxygen into the grain environment from the ambient air than if there were a single layer, even if that layer were thicker than typical for PICS bags. This fact establishes the value of the double-layer of HDPE as part of the triple bag configuration.",
+      "textSha256": "f547b95e54ecc1f03b5f887db798ca3c6b4debe5b3361ef51e871b4fe3191d80",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0168624:fdb1081b720a37dcc062cfb169e68b3adb8da36f9ef09a382f3ab69db8c3f5dd",
+      "text": "PICS bags have been successfully demonstrated to protect cowpea against its most common pest, the cowpea bruchid, Callosobruchus maculatus (F.). Close to 50% of the cowpea not sold at harvest in West Africa is now stored in simple hermetic containers [12–14]. The success of PICS bags with cowpea encourage industrious farmers to store other types of grain, like maize, in PICS bags. Bauoa et al. [11] demonstrated that PICS bags protect maize against insect pests during field trials with no loss of quality over 6 months. To confirm Bauoa et al.’s observations, we performed additional trials under laboratory-controlled conditions to provide additional support for the use of PICS bags to store maize.",
+      "textSha256": "fdb1081b720a37dcc062cfb169e68b3adb8da36f9ef09a382f3ab69db8c3f5dd",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5225016",
+        "doi": "10.1371/journal.pone.0168624",
+        "url": "https://doi.org/10.1371/journal.pone.0168624",
+        "title": "Storage of Maize in Purdue Improved Crop Storage (PICS) Bags",
+        "authors": [
+          "Scott B. Williams",
+          "Larry L. Murdock",
+          "Dieudonne Baributsa"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5225016/fullTextXML",
+        "retrievalSha256": "fd576c98eaa0fc84cb686bb0ff1f543ed97ac69d81791ef664a04b0c64a2db04"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

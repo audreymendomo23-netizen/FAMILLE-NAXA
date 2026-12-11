@@ -1,0 +1,1087 @@
+{
+  "source": {
+    "pmcid": "PMC13725569",
+    "doi": "10.1002/anie.2211678",
+    "url": "https://doi.org/10.1002/anie.2211678",
+    "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+    "authors": [
+      "Alexis H. Murray",
+      "Sohan Hazra",
+      "Ryan W. Mull",
+      "Erinn M. O'Neill",
+      "Bo Li"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+    "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+  },
+  "fragments": [
+    {
+      "id": "10.1002/anie.2211678:15ad4d1435306cd0a0d67ee6bee9ef1e26b09eb4cd7716c02a670880b107e35c",
+      "text": "The Leu–Ala–Xaa tripeptides produced in the MboC and MboD reactions were then incubated with MboA and MboB. LC‐HRMS analysis showed that MboA and MboB catalyzed the conversion of Leu–Ala–HArg, Leu–Ala–NMMA, and Leu–Ala–Lys to the four‐electron oxidation products (5, 6, and 7, respectively) (Figure 4B, C). MS fragmentation analysis confirmed the oxidation to be located on the variable C‐terminal amino acid, HArg, NMMA, or Lys (Figures S24–S26). The retention time shift of the oxidized product from the substrate was similar to the difference between Leu–Ala–Argalkyne and Leu–Ala–Arg and consistent with alkyne formation (Figures 4C, S22, and S23). Only the two‐electron oxidized species for the tripeptides, including Leu–Ala–Agm, Leu–Ala–Cit, and Leu–Ala–Orn, were detected, which likely correspond to the alkene (Figures 4B and S23). No MboA and MboB‐dependent oxidation products were observed for Leu–Ala‐d–Arg, Leu–Ala–Can, Leu–Ala–ADMA, Leu–Ala–NOHA, Leu–Ala–Dab, or Leu–Ala–Nle (Figure 4B).",
+      "textSha256": "15ad4d1435306cd0a0d67ee6bee9ef1e26b09eb4cd7716c02a670880b107e35c",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:16685edd68b6c4585181e64a4912ab6b783e378d1662e0a9350d6c610ce75bf5",
+      "text": "ioxygenase reductase is the redox partner of a Rieske‐type dioxygenase, constituting a two‐component oxygenase involved in the degradation of aromatic compounds [40, 41]. The presence of similar domains in MboB as phthalate dioxygenase reductase suggests that MboB facilitates catalysis by MboA as the redox partner.",
+      "textSha256": "16685edd68b6c4585181e64a4912ab6b783e378d1662e0a9350d6c610ce75bf5",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:346250ea15b86a6c6f4db1fe114c7d28c7189d77ff073c225098fe3a40a24622",
+      "text": "Here, we compared the metabolomes of Pss wildtype (WT) with the mutant deficient in inducing mangotoxin production (Δmgo) to identify compounds corresponding to mangotoxin activity. This approach enabled us to isolate mangotoxin from the native producer Pss and to determine that mangotoxin is an alanine–citrulline dipeptide containing an internal alkyne moiety. The isolated dipeptide inhibits the growth of E. coli, consistent with the reported bioactivity of mangotoxin. Additionally, we demonstrate that mangotoxin inhibits the growth of multidrug‐resistant human pathogen Klebsiella pneumoniae. In vitro characterization of the substrate specificity of the ATP‐grasp enzymes MboC and MboD revealed the roles of these enzymes in producing a tripeptide biosynthetic intermediate, and we propose a complete biosynthetic pathway in the native producer. Further, we demonstrate that the MboA and MboB enzyme pair can catalyze the oxidation of unactivated C─C bonds to alkenes and alkynes in non‐native substrates, shedding light on the substrate scope and catalytic mechanism of the enzyme pair.",
+      "textSha256": "346250ea15b86a6c6f4db1fe114c7d28c7189d77ff073c225098fe3a40a24622",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:3c32a17a6ce74ef28c7bedcd09df3bfdc5345cac4dbc4033ab5396d7ed79fc4f",
+      "text": "acid. Introducing a heteroatom at Cδ (canavanine) stops the reaction, suggesting that the catalysis starts at the Cγ of the substrate. Overall, the ability of MboA and MboB to catalyze alkyne formation on various substrate analogues render them attractive candidates for engineering to generate novel alkyne‐containing molecules.",
+      "textSha256": "3c32a17a6ce74ef28c7bedcd09df3bfdc5345cac4dbc4033ab5396d7ed79fc4f",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:49f3ade9e913273bfe9f0d5525b5e7905c2720fb08edfd26799ba6cc58d6b880",
+      "text": "Having determined the structure of mangotoxin from the native producer, we sought to elucidate its biosynthesis and characterize the functions of biosynthetic enzymes in vitro. We determined the substrate preference of the putative ATP‐grasp amide ligases MboC and MboD, which likely catalyze peptide bond formation in mangotoxin biosynthesis. ATP‐grasp enzymes activate the carboxylate of one substrate using ATP by forming an acyl phosphate intermediate [34, 35]. Nucleophilic attack on the acyl phosphate by the amine of the second substrate results in formation of an amide bond. Unlike adenylation domains in nonribosomal peptide synthetases, it is difficult to predict the substrate specificity of ligases based on their sequence or structure [36]. Thus, we developed a method to identify preferred substrates of purified MboC and MboD and their peptide products by LC‐HRMS in a one‐pot reaction containing the 20 canonical amino acids (Figures S9, S10, and S11). Analysis of the one‐pot MboC reaction mixture identified an alanine‐arginine dipeptide as the main product (Figure S10). Subsequent MS/MS analysis of this product confirmed its identity and demonstrated that alanine is on the N‐te",
+      "textSha256": "49f3ade9e913273bfe9f0d5525b5e7905c2720fb08edfd26799ba6cc58d6b880",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:4b80b21311528f233c69bc9525de4876852a695f441097b1deed88a9da385428",
+      "text": "The recent report on the in vitro reconstitution of homologous Mbo enzymes from P. syringae PDD‐32b‐74 showed that MboC and MboD catalyzed the formation of the Leu–Ala–Arg tripeptide [27]. The tripeptide was modified by MboA and MboB to Leu–Ala–Argalkyne (4) and further converted to Leu–Ala–Citalkyne by MboE [27]. Our substrate screen also showed that the amide ligases MboC and MboD together preferentially generated a peptide containing alanine, arginine, and leucine or isoleucine (Figure S11). Therefore, we also tested synthetic Leu–Ala–Arg as a substrate for MboA, MboB, and MboE (Figures S19, S20, and Table S4). The Leu–Ala–Citalkyne product was detected in the three‐enzyme reaction (Figure S21). Further, minimal Leu–Ala–Argalkyne intermediate was accumulated in the reaction, suggesting that Leu–Ala–Argalkyne was fully converted to Leu–Ala–Citalkyne by MboE. However, Leu–Ala–Citalkyne was not detected in the native producer Pss under the culturing conditions. Thus, the complete biosynthesis of mangotoxin in the producer likely involves the assembly of a tripeptide by MboC and MboD, subsequent alkyne formation catalyzed by MboA and MboB, followed by MboE‐catalyzed deimination of t",
+      "textSha256": "4b80b21311528f233c69bc9525de4876852a695f441097b1deed88a9da385428",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:4d17d44a30f381fbe0f3c26d92a88b4e23f1d02595e441a0e7d0c9eeb44ce33e",
+      "text": " canonical amino acids. Instead, MS/MS analyses suggest that 1 and 2 are alanine–citrulline (Ala‐Cit) and alanine–arginine (Ala‐Arg) dipeptides, respectively, which had lost four hydrogen atoms (Figure S3).",
+      "textSha256": "4d17d44a30f381fbe0f3c26d92a88b4e23f1d02595e441a0e7d0c9eeb44ce33e",
+      "section": "Comparative Metabolomics Revealed the Potential Chemical Formula of Mangotoxin",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:4e13b04873428e57d3c7003427055102bab984c7ccb88869da98227e9ccc3a4f",
+      "text": "We tested the ability of MboA and MboB to catalyze alkyne formation in mangotoxin biosynthesis. Both proteins were overexpressed in E. coli and purified using a hexahistidine (MboA) or a maltose‐binding protein (MBP) tag (MboB) (Figure S9). Since Ala–Arg is the main product of the MboC reaction, the activity of MboA was tested toward Ala–Arg as a substrate. Incubation of MboA with synthetic Ala–Arg in the presence of ferrous iron and ascorbate yielded products that were 2 daltons less in mass than Ala–Arg (Figures 3A, 3B, S15, S16, and Table S3). These products eluted as a double peak by liquid chromatography and likely contained more than one species that resulted from a two‐electron oxidation of Ala–Arg (3). Inclusion of MboB and reduced nicotinamide adenine dinucleotide (NADH) in the MboA reaction led to the formation of a four‐electron oxidation product of Ala–Arg (Figure 3A, B). The product exhibited the same retention time as 2 extracted from Pss culture (Figure 3B).",
+      "textSha256": "4e13b04873428e57d3c7003427055102bab984c7ccb88869da98227e9ccc3a4f",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:4eb0e3d9c9078612e3e28f893f5370a23b8dd353beb4db062bae127f39290c37",
+      "text": "ATP‐grasp enzymes exhibit a wide substrate scope and have been used to couple non‐natural carboxylates and amines in peptide bonds [60, 61, 62]. We showed that the amide ligases MboC and MboD can accommodate various canonical and noncanonical amino acids, including arginine derivatives such as homoarginine, agmatine, and canavanine, as well as other positively charged amino acids containing an amine group such as lysine, ornithine, and 2,4‐diaminobutyric acid. The substrate permissiveness of MboC and MboD was leveraged to synthesize Leu–Ala–Xaa tripeptides for characterizing the substrate scope of the alkyne‐forming enzyme pair MboA and MboB.",
+      "textSha256": "4eb0e3d9c9078612e3e28f893f5370a23b8dd353beb4db062bae127f39290c37",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:510192c9884bce32763a927f5819eba835073a39b2f0c5a570d6763124015b5e",
+      "text": "er Pseudomonas species (Figure S28, Supporting File 2). This observation suggests that mangotoxin is primarily distributed in plant pathogenic bacteria. Our identification and structural elucidation of mangotoxin will facilitate efforts to understand the mode of action of this phytotoxin and antimicrobial.",
+      "textSha256": "510192c9884bce32763a927f5819eba835073a39b2f0c5a570d6763124015b5e",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:538a679021a51315b60e8af5afdb69c5ec5b4ace536660070de0a5bf0070c945",
+      "text": "Alexis H. Murray: conceptualization, methodology, validation, writing – review and editing, writing – original draft, investigation, data curation, visualization. Sohan Hazra: methodology, validation, writing – review and editing, investigation, data curation, visualization. Ryan W. Mull: methodology, writing – review and editing, data curation. Erinn M. O'Neill: methodology, writing – review and editing, data curation. Bo Li: conceptualization, funding acquisition, writing – original draft, investigation, writing – review and editing, supervision, project administration, resources, methodology.",
+      "textSha256": "538a679021a51315b60e8af5afdb69c5ec5b4ace536660070de0a5bf0070c945",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:53f1ada78965dd223ee4314b2b0322ab25da24898ba5a9ebd9c1fcdb4e44be34",
+      "text": "HDOs catalyze diverse oxidative transformations on amino acids [51]. MboB is required for full four‐electron oxidation by MboA of Leu–Ala–Arg to Leu–Ala–Argalkyne, which is further converted to mangotoxin. The presence of a [2Fe‐2S] ferredoxin domain, an FAD‐binding domain, and an NAD(P)H‐binding domain in MboB is reminiscent of the multi‐component Rieske oxygenase systems, which contain two to four components comprising a flavin reductase, a ferredoxin, the Rieske oxygenase, and an optional effector subunit [52, 53]. The biosynthetic gene clusters of streptozotocin and azomycin encode ferredoxin‐like proteins that are putative electron‐transfer proteins for the HDOs SznF and RohS, respectively [54, 55, 56]. While functions of these ferredoxin‐like proteins have not been characterized, synthetic electron transfer systems containing phenazine methosulfate and NADH were sufficient to enable multiple turnovers by most HDOs characterized to date, including SznF and RohS. A few other HDOs, such as FlcD and FlcE in fluopsin C biosynthesis, catalyze multiple turnovers without the need for external reductants [57, 58]. An estimated 40% of HDO‐containing biosynthetic gene clusters encode a ",
+      "textSha256": "53f1ada78965dd223ee4314b2b0322ab25da24898ba5a9ebd9c1fcdb4e44be34",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:66ce1972b11da54912f69772aebfb0c399b43f116aa3ff41a68a897d6604b727",
+      "text": "The mbo is composed of six genes (mboA‐F), including those encoding a putative heme oxygenase‐like domain‐containing oxidase (mboA), oxidoreductase (mboB), two ATP‐grasp amide ligases (mboC and mboD), an arginine deiminase (mboE), and a transporter (mboF) (Figure 1A). Transposon mutants of mboA, mboB, mboC, and mboD no longer displayed inhibitory activity against E. coli that was reversed by ornithine, and mutants of mboE and mboF exhibited lower inhibitory activity [20]. We and others showed that ATP‐grasp enzymes catalyze amide bond formation in the biosynthesis of various peptide natural products, including phaseolotoxin, tabtoxin, and phevamine A that we identified from P. syringae pv. tomato [24, 25, 26]. We proposed that the ATP‐grasp enzymes MboC and MboD catalyzed peptide bond formation in the biosynthesis of mangotoxin, which is consistent with the reported sensitivity of mangotoxin to proteases [14]. Indeed, a recent, independent report on the in vitro reconstitution of homologous Mbo enzymes from P. syringae PDD‐32b‐74 demonstrated that MboC and MboD catalyze the formation of a tripeptide species containing arginine and that MboA and MboB catalyze alkyne formation on an ",
+      "textSha256": "66ce1972b11da54912f69772aebfb0c399b43f116aa3ff41a68a897d6604b727",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:71b9ffbd21a179076358b6bfaafd18adf8ecee28c0bf0c1d856d08979955198b",
+      "text": "Alkyne formation in mangotoxin biosynthesis requires a novel enzyme pair. Alkyne‐containing natural products have attracted significant attention due to their diverse biological activities and potential use of their biosynthetic enzymes to install alkyne groups in natural products and proteins for bioorthogonal chemistry [46, 47]. We show that a heme oxygenase‐like domain‐containing oxidase (HDO), MboA, catalyzes the oxidation of a Cβ─Cγ single bond to a triple bond with the aid of a multidomain protein, MboB. Our work corroborates the findings from the recent report on in vitro reconstitution of MboA and MboB from a different P. syringae strain [27]. This enzyme pair differs from other alkyne‐forming enzymes, such as membrane‐bound desaturases in fatty acid and polyketide biosynthesis [47], a pyridoxal phosphate‐dependent enzyme in terminal alkyne amino acid biosynthesis [48], and cytochrome P450 enzymes in meroterpenoid biosynthesis [49, 50].",
+      "textSha256": "71b9ffbd21a179076358b6bfaafd18adf8ecee28c0bf0c1d856d08979955198b",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:766e6538a9455d9a60a9c9316f87ea1c313471b838d331cdfafa815ac97ffef5",
+      "text": "Since the initial report of mangotoxin bioactivity over 20 years ago, we elucidated the chemical structure of this phytotoxin from the native producer, Pss UMAF0158. Identification of mangotoxin was achieved by comparative metabolomic analysis using high‐resolution mass spectrometry and bioactivity‐guided fractionation. We determined that mangotoxin is an alanine–citrulline dipeptide containing an alkyne at Cβ─Cγ of citrulline. Its inhibition of E. coli growth and reversal of inhibition by ornithine is consistent with the reported bioactivity of the producing bacterium Pss [14]. In vitro reconstitution of mangotoxin biosynthesis further supports mangotoxin being a product of mbo‐encoded enzymes. While an alkyne‐containing alanine–arginine dipeptide (Ala–Argalkyne) was also detected in the Pss culture supernatant and the in vitro biosynthetic reaction, this metabolite was a minor species in the supernatant and eluted at a different retention time from the fraction exhibiting mangotoxin activity; therefore, Ala–Argalkyne is likely a biosynthetic intermediate or proteolytic product. Other minor species observed in Pss include ions that correspond to standalone Argalkyne and Citalkyne ",
+      "textSha256": "766e6538a9455d9a60a9c9316f87ea1c313471b838d331cdfafa815ac97ffef5",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:7c3f7abb9fb1b0b275f00986ed9f4c885e7a35ff4b523fbfb1350394bbc60ab3",
+      "text": "unactivated C─C bond in arginine [27]. While this work demonstrates that Mbo enzymes catalyze the formation of an alkyne‐containing tripeptide in vitro, the biological activity of the product was not reported, and the structure and biosynthesis of mangotoxin in the native producer remained unknown.",
+      "textSha256": "7c3f7abb9fb1b0b275f00986ed9f4c885e7a35ff4b523fbfb1350394bbc60ab3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:84cdbad8301bee9b586c6a7ffe107e23ce5f4e104d9025c11eac574c49b4d4ae",
+      "text": "We demonstrated that E. coli growth is inhibited by Pss WT, but not the mangotoxin‐deficient Δmgo strain, and inhibition is mostly reversed by supplementing the media with ornithine (Figures 1C and S1). This activity confirmed that Pss produces mangotoxin as reported [14]. Using Pss WT and Δmgo strains, we tested the antimicrobial activity of mangotoxin against another member of the Enterobacteriaceae family, K. pneumoniae. Carbapenem‐resistant E. coli and K. pneumoniae are among the most critical antimicrobial‐resistant global health threats [28, 29]. We found that the mangotoxin producer Pss strongly inhibited the growth of K. pneumoniae ATCC BAA‐2146 that is resistant to multiple antibiotics including carbapenem [29], and the growth inhibition was mostly rescued by ornithine (Figure 1D). Ornithine reversal of inhibition indicates that mangotoxin inhibits K. pneumoniae via a similar antimicrobial mechanism as E. coli.",
+      "textSha256": "84cdbad8301bee9b586c6a7ffe107e23ce5f4e104d9025c11eac574c49b4d4ae",
+      "section": "Mangotoxin Inhibits the Growth of Multidrug‐Resistant Klebsiella pneumoniae",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:8cfe607555315e574fdf597d0b6386952d2bc66f15d858113bac1e0543c2d3eb",
+      "text": "We demonstrated that mangotoxin produced by the plant pathogenic bacterium P. syringae is a rare alkyne‐containing alanine–citrulline dipeptide. The citrulline‐alkyne moiety likely plays a key role in the inhibition of arginine biosynthesis in plants infected by Pss and of other bacteria in the plant microbiome. Our work will enable efforts to elucidate the role of mangotoxin in the development of plant diseases caused by various P. syringae strains. Activity of mangotoxin against a multidrug‐resistant human pathogen highlights the potential of phytotoxins that target metabolic pathways as antimicrobial leads. Complete biosynthesis of mangotoxin in the producer likely involves two ATP‐grasp enzymes for peptide assembly, an enzyme pair for alkyne formation, deiminase for citrullination, and an unknown proteolytic enzyme to remove the N‐terminal leucine. Together with the recent functional and structural characterization of a homologous enzyme pair in a parallel study, our work sets the foundation for understanding the catalytic mechanism of MboA and MboB for acetylenation of an unactivated carbon‐carbon bond. Our findings on the substrate scope of the mangotoxin biosynthetic enzymes",
+      "textSha256": "8cfe607555315e574fdf597d0b6386952d2bc66f15d858113bac1e0543c2d3eb",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:8d8f399151158ea0ca783171ac0cd43cde8c1d1857681a846b012246561eb78a",
+      "text": "he C‐terminal arginine to citrulline and the proteolytic removal of the N‐terminal amino acid to yield the Ala‐Citalkyne dipeptide (Figure 4A).",
+      "textSha256": "8d8f399151158ea0ca783171ac0cd43cde8c1d1857681a846b012246561eb78a",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:9494e8469735bec26361e08a9b40bd8662a3634900ef4382ef83b9e02e53d9fb",
+      "text": "Mangotoxin isolated from the native producer Pss, Ala–Citalkyne, does not contain the amino acid ligated by MboD. However, genetic studies showed that mboD is required in Pss for mangotoxin‐dependent antimicrobial activity [20]. This observation suggests mangotoxin biosynthesis involves a tripeptide intermediate, which is supported by the in vitro biosynthesis of Leu–Ala–Citalkyne tripeptide using purified Mbo enzymes in this study and the recent, parallel report [27]. Our findings suggest that the N‐terminal amino acid of the modified tripeptide is likely removed in Pss to generate the mature mangotoxin dipeptide. Removal of an N‐terminal amino acid was also reported in the biosynthesis of the antibiotic, l‐2‐amino‐4‐methoxy‐trans‐3‐butenoic acid (AMB), by Pseudomonas aeruginosa, where an Ala‐AMB dipeptide is made en route to the single amino acid AMB [59]. The role of the amino acid ligated by MboD in mangotoxin biosynthesis and its relation to bioactivity remains to be elucidated. Removal of the N‐terminal amino acid may occur before or after transport by the putative transporter MboF.",
+      "textSha256": "9494e8469735bec26361e08a9b40bd8662a3634900ef4382ef83b9e02e53d9fb",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:9e475e98c9ad256d35e18416150818bb5ef011f0ad918027f906c58c633593f3",
+      "text": "Our substrate scope studies revealed key moieties of the Xaa side chain required for alkyne formation by MboA and MboB. The enzyme pair can accommodate small variations to the guanidine moiety, such as a single N G‐methyl group (N‐monomethylarginine) or chain length extension to homoarginine. However, changing the steric or electronic properties of the guanidine, as in asymmetric dimethylarginine, N‐hydroxyarginine, citrulline, or changing to the hydrophobic residue norleucine, is not preferred. The inability to convert tripeptides containing agmatine, which is missing the carboxylate, or containing d‐Arg, indicates that the presence and stereochemistry of the carboxylate are important for catalysis. In fact, the recently published substrate‐ and Fe (II)‐bound crystal structure of MboA (PDB: 9YPM) showed that the Arg carboxylate at the C‐terminus of the tripeptide substrate binds iron, supporting a key role of the carboxylate in cofactor binding and catalysis. Swapping the guanidine group for an amine group in the Xaa side chain is also tolerated, but the four‐carbon chain in lysine is preferred over the three‐carbon chain in ornithine or the two‐carbon chain in 2,4‐diaminobutyric ",
+      "textSha256": "9e475e98c9ad256d35e18416150818bb5ef011f0ad918027f906c58c633593f3",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:9fc3a87545651ed5fc761720fa97794ff554ded412a56dcfa4ebaa4d01ef3265",
+      "text": "We isolated mangotoxin from Pss culture supernatant using bioactivity‐guided fractionation and determined its chemical structure. Culture supernatant was separated using reversed‐phase chromatography followed by hydrophilic interaction liquid chromatography (HILIC). Fractions from each purification were tested for antimicrobial activity in the E. coli inhibition assay, and the active fractions were analyzed using LC‐HRMS, pooled, and further purified. Consistently, 1 was identified as the dominant species in the active fractions (Figure 2C). Purified 1 inhibited the growth of K. pneumoniae and E. coli, and this inhibition was partially reversed by ornithine (Figures 2D and S4). The compound was analyzed using one‐ and two‐dimensional NMR spectroscopy (Figures 2E, S5–S8, and Table S2). A triplet proton peak at 4.95 ppm (H5) is shifted downfield from the α‐proton of a canonical amino acid, indicative of a modification at the β‐position (C6). The 13C NMR chemical shifts at 80.27 ppm (C6, β‐position) and 83.06 ppm (C7, γ‐position), and HMBC correlation of H5 to C6 indicate the presence of an alkyne between C6 and C7. The splitting pattern of H5 as a triplet is consistent with known lon",
+      "textSha256": "9fc3a87545651ed5fc761720fa97794ff554ded412a56dcfa4ebaa4d01ef3265",
+      "section": "Isolation and Structure Elucidation of Mangotoxin",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:a645b8068ae4a36c6aa736f2f769b010a0786d779b3557bb28e090c91ec2feb4",
+      "text": "rminus (Figure S12). Similar analysis for MboC and MboD together in a one‐pot reaction using a mixture of amino acids as substrates showed that the main product contained an arginine, alanine, and leucine or isoleucine (Figure S11).",
+      "textSha256": "a645b8068ae4a36c6aa736f2f769b010a0786d779b3557bb28e090c91ec2feb4",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:a8f38b058826e3ae6e8dc48fda959be6a6e5abfcd0e7c37ec9891d734eed0233",
+      "text": "We investigated the substrate scope of MboA and MboB using the amide ligases MboC and MboD to generate a panel of tripeptides that contain different amino acids at the C‐terminus (Leu–Ala–Xaa; Xaa, variable amino acid). The variable amino acid included N G, N G‐dimethyl‐l‐arginine (asymmetric dimethylarginine, ADMA), N G‐hydroxy‐l‐arginine (NOHA), N G‐monomethyl‐l‐arginine (NMMA), d‐arginine (d‐Arg), l‐citrulline (Cit), agmatine (Agm), l‐canavanine (Can), l‐homoarginine (HArg), l‐ornithine (Orn), l‐lysine (Lys), l‐2,4‐diaminobutyric acid (Dab), and l‐norleucine (Nle). The variable amino acid, l‐leucine, and l‐alanine were incubated with MboC and MboD and reactions were analyzed by LC‐HRMS after derivatization using Fmoc‐Cl. The expected Leu–Ala–Xaa tripeptide products were detected for all tested substrates for MboC and MboD (Figures S22, S23).",
+      "textSha256": "a8f38b058826e3ae6e8dc48fda959be6a6e5abfcd0e7c37ec9891d734eed0233",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:c40d87a4c8a755782a9aae591bb0fc5ac22b6d7037a2eb54ee93945007b1c25f",
+      "text": "We used deuterium‐labeled arginine ([2,3,3,4,4,5,5‐D7]‐l‐Arg) to further characterize the oxidation products and the mechanism of the MboA and MboB reaction. The Ala‐[D7]‐Arg dipeptide was first generated using MboC, then the reaction mixture was incubated with MboA and MboB. Two‐ and four‐electron oxidation of Ala‐[D7]‐Arg resulted in the loss of two and four deuterium atoms, respectively (Figure S17). The loss of deuterium demonstrates that the oxidations occur on the carbon chain of arginine, resulting in an alkene (Ala‐[D5]‐Argalkene, 3) and an alkyne (Ala‐[D3]‐Argalkyne, 2) in a stepwise manner. The observation that five deuterium atoms were retained in 3 and three deuterium atoms were retained in 2 indicates that no isomerization steps involving water have occurred during the reaction and that both the alkene and alkyne are positioned at the Cβ─Cγ of the arginine side chain.",
+      "textSha256": "c40d87a4c8a755782a9aae591bb0fc5ac22b6d7037a2eb54ee93945007b1c25f",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:c9cc4a4325fbbfdc50cc6dbe5a8e41e9950b388ccb63c75b1999774693b80dd6",
+      "text": "The structure of mangotoxin is unique among peptide toxins produced by plant‐associated bacteria. These toxins are usually di‐ or tri‐peptides containing various noncanonical amino acids or other moieties, such as sulfodiaminophosphinyl‐ornithine in phaseolotoxin [43], β‐lactam in tabtoxin [5], phosphinothricin in bialophos [44], epoxysuccinate in dapdiamides [45], and amidinospermidine in phevamine A [26]. These noncanonical moieties enable inhibition of bacterial or plant enzymes by directly reacting with active site residues or mimicking enzyme substrates. The acetylene moiety in mangotoxin may react with nucleophilic residues in the active sites of target enzymes. Mangotoxin has been proposed to inhibit the ornithine‐forming step in arginine biosynthesis that is catalyzed by the ornithine N‐acetyltransferase in planta or the N‐acetylornithine deacetylase in E. coli [14]. In addition to inhibiting E. coli, we found that mangotoxin also inhibits multidrug‐resistant K. pneumoniae. Our expanded analysis of mbo genes in all Pseudomonas showed that homologs of mboA‐F are present in 335 organisms (10%) within the Pseudomonas syringae group (taxon ID: 136849) but are present in few oth",
+      "textSha256": "c9cc4a4325fbbfdc50cc6dbe5a8e41e9950b388ccb63c75b1999774693b80dd6",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:cb810080e6844554a96c6acf9ade4568a8dc6ce1aa296f556009831abf6c1c36",
+      "text": "(Figure S27 and Table S1), which may be proteolytic products of Ala–Argalkyne and mangotoxin, respectively.",
+      "textSha256": "cb810080e6844554a96c6acf9ade4568a8dc6ce1aa296f556009831abf6c1c36",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:cceb2799b79da7867f471df00955036f6776fe8a3bb089843eec5ae43ad01e58",
+      "text": "biosynthesis of mangotoxin is critical for understanding the interaction between Pss and plants and for discovering ways to control bacterial apical necrosis. This knowledge will also aid in the development of antimicrobial compounds that target arginine biosynthesis.",
+      "textSha256": "cceb2799b79da7867f471df00955036f6776fe8a3bb089843eec5ae43ad01e58",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:ce97bc03ad0206cd2c6b3a814e1084a50c78d4662645dbe04e8c1f790bd19811",
+      "text": "Genetic studies via transposon mutagenesis identified two operons required for mangotoxin production: the mangotoxin generating operon (mgo) and the mangotoxin biosynthetic operon (mbo) [19, 20]. We and others showed that mgo‐encoded proteins produce the signaling molecule leudiazen, which regulates mangotoxin production in Pss by inducing the expression of mbo (Figure 1A) [20, 21, 22, 23]. Deletion of the entire mgo in Pss (Δmgo) significantly reduced virulence on tomato leaflets and decreased mbo expression [23]. Thus, we used Δmgo as the mangotoxin‐deficient mutant in this study. The mbo was determined to be responsible for mangotoxin biosynthesis by heterologous expression [20]. The mbo is conserved in the genomes of 42 phylogenetically related strains out of 287 P. syringae strains, suggesting a conserved role of mangotoxin in virulence among these organisms (Figure 1B).",
+      "textSha256": "ce97bc03ad0206cd2c6b3a814e1084a50c78d4662645dbe04e8c1f790bd19811",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:d02bea473bfdfecd4e2ab9828d790b1598203537721d1c211506eb7dd1175f44",
+      "text": "To identify mangotoxin, we compared the metabolomes of Pss WT and Δmgo. Cultures of both strains were tested for E. coli inhibition to confirm production of mangotoxin in the WT but not the Δmgo mutant. Cell‐free culture supernatants of these strains were then extracted and analyzed by liquid chromatography coupled with high‐resolution mass spectrometry (LC‐HRMS). Data analysis via XCMS [30] did not yield obvious metabolites present in WT and absent in Δmgo. Based on our hypothesis that mangotoxin is a hydrophilic peptide, we derivatized the extract using fluorenylmethyloxycarbonyl chloride (Fmoc‐Cl) and further analyzed the samples using LC‐HRMS. Comparative analysis revealed several ions unique to the WT, which corresponded to two compounds that eluted at different retention times (Figures 2A, B, S2, and Table S1). Targeted tandem MS (MS/MS) analyses were performed on the main ions, and the molecular formulae of the compounds were assigned using Sum formula Identification by Ranking Isotope patterns Using Mass Spectrometry (SIRIUS) [31] as C9H14N4O4 (1, m/z 465.1769, [Fmoc‐M+H]+) and C9H15N5O3 (2, m/z 464.1928, [Fmoc‐M+H]+). The formulae of 1 or 2 do not match any combinations of",
+      "textSha256": "d02bea473bfdfecd4e2ab9828d790b1598203537721d1c211506eb7dd1175f44",
+      "section": "Comparative Metabolomics Revealed the Potential Chemical Formula of Mangotoxin",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:d09474c05657652ea46f79a79355d5d412c20cd8f1c901101317e65a67796b5b",
+      "text": "The structure of mangotoxin (1) differs from that of 2 at the side chain of citrulline. Modeling of MboE using AlphaFold and search for structural homologs using Dali identified conserved residues involved in arginine binding and catalytic residues involved in arginine deimination (Figure S18). While most known bacterial deiminases modify free arginine, peptidylarginine deiminase from the human pathogen Porphyromonas gingivalis catalyzes citrullination of proteins and peptides [42]. We proposed that MboE converts 2 to mangotoxin (1). Indeed, incubation of 2 produced from the MboA and MboB reaction with MboE led to formation of 1, which exhibited the same retention time as mangotoxin extracted from Pss (Figure 3A, B).",
+      "textSha256": "d09474c05657652ea46f79a79355d5d412c20cd8f1c901101317e65a67796b5b",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:d72b19805de4bece10f263226ef30ea507b599abc2d6acdf65da8adaee3e8530",
+      "text": "putative electron‐transfer protein [51]. Further characterization of the interaction between MboA and MboB will aid in understanding how the metal cofactors of HDOs are regenerated under physiological conditions and in identifying the functions of HDOs that require dedicated redox partners for activity.",
+      "textSha256": "d72b19805de4bece10f263226ef30ea507b599abc2d6acdf65da8adaee3e8530",
+      "section": "Mbo Enzymes Can Catalyze the Formation of Multiple Non‐Native Tripeptides and Oxidation of the C‐Terminal Amino Acid",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:e25e27f257590f5cb035bd0665d13625b3ef9568e562aa7edbffd88a4d2b0047",
+      "text": "The plant pathogen Pseudomonas syringae comprises over 60 pathovars, infects many crops, and causes devastating crop disease outbreaks worldwide [1]. Phytotoxins produced by P. syringae augment plant disease development by directly damaging plant cells or interfering with plant metabolism [2]. These phytotoxins exhibit unusual chemical structures and distinct mechanisms of action. Early examples discovered in the 1970s include the sulfodiaminophosphinyl‐containing tripeptide phaseolotoxin, which drives halo blight of beans by inhibiting ornithine carbamoyltransferase [3, 4], and the β‐lactam‐containing dipeptide tabtoxin, which promotes the highly infectious and destructive wildfire disease in tobacco by targeting glutamine synthetase [5, 6]. Structural elucidation of these toxins was crucial for understanding bacteria–plant interactions and developing disease‐resistant plants [7, 8].",
+      "textSha256": "e25e27f257590f5cb035bd0665d13625b3ef9568e562aa7edbffd88a4d2b0047",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:e26041e4b2a659391873d70447f33c9618746d3e40502842676da785cb8a0160",
+      "text": "g‐range homopropargyl coupling [32, 33]. Further, a doublet proton peak at 3.93 ppm (H8) is correlated to C6, C7, and a urea carbon at C9 in the HMBC spectrum; thus, the alkyne moiety is positioned in the citrulline side chain (Figures 2E and S8). The structural and activity data demonstrate that mangotoxin is an alanine–citrulline dipeptide containing an alkyne at the Cβ─Cγ position of citrulline (Ala‐Citalkyne).",
+      "textSha256": "e26041e4b2a659391873d70447f33c9618746d3e40502842676da785cb8a0160",
+      "section": "Isolation and Structure Elucidation of Mangotoxin",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:f2a140fc8429ae1f1b72a060fe1604589de3236f80128eedd82a7e5ca11b5f3a",
+      "text": "Pseudomonas syringae pv. syringae (Pss) causes bacterial apical necrosis in mango around the globe, and also infects other crops, including beans, lemons, and tomatoes [9, 10, 11]. To prevent Pss infection and bacterial apical necrosis, copper‐based pesticides are commonly used; however, many Pss strains are copper‐resistant [12, 13]. Pss isolated from mango produces mangotoxin. Mangotoxin is proposed to inhibit the plant ornithine N‐acetyltransferase, which catalyzes the transfer of the acetyl group from N‐acetylornithine to glutamate, forming ornithine during arginine biosynthesis [14]. Mangotoxin also inhibited the growth of Escherichia coli and the growth was rescued by ornithine [14, 15]. The initial study in 2003 tracking mangotoxin activity against E. coli suggested that mangotoxin is a hydrophilic peptide less than 3 kilodaltons in size because it was sensitive to protease treatment and passed through filters with a 3‐kilodalton molecular weight cut‐off [14]; however, the chemical structure of mangotoxin remained unknown. De novo arginine biosynthesis in bacteria is distinct from humans and is explored as an antimicrobial target [16, 17, 18]. Knowledge of the structure and ",
+      "textSha256": "f2a140fc8429ae1f1b72a060fe1604589de3236f80128eedd82a7e5ca11b5f3a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:f97f4b63eddae9bfc3afe442afcae6251a2f233d27f4d4cb4038295fd00e8b9c",
+      "text": "Formation of the alkyne likely results from four‐electron oxidation of a compound containing arginine or citrulline. To identify the enzymes responsible for catalyzing alkyne formation and understand the catalytic mechanism, we evaluated mbo‐encoded enzymes with predicted redox activities, namely MboA and MboB. MboA was initially annotated as a protein of unknown function [20]. Our query of the MboA amino acid sequence using InterProScan revealed that MboA is a member of the heme oxygenase‐like domain‐containing oxidases (HDOs) (IPR016084) [37]. AlphaFold 3 [38] model of MboA and alignment of the sequence with known HDOs suggest the presence of a canonical E‐H‐E‐H‐(D/E)‐H motif that binds a dinuclear metal cofactor (Figure S13). MboB harbors multiple domains capable of electron transfer: a [2Fe‐2S] ferredoxin‐like domain, a nicotinamide adenine dinucleotide (phosphate) (NAD(P)H)‐binding domain, and a flavin‐binding domain. An AlphaFold 3 [38] model of MboB was generated and used as a query for a Dali [39] search to identify structural homologs in the Protein Data Bank (PDB). A top hit was the crystal structure of phthalate dioxygenase reductase (PDB: 2PIA) (Figure S14). Phthalate d",
+      "textSha256": "f97f4b63eddae9bfc3afe442afcae6251a2f233d27f4d4cb4038295fd00e8b9c",
+      "section": "In Vitro Characterization of Mangotoxin Biosynthesis",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/anie.2211678:ff254ec8e5374aecf14b8d218a8088efd49860d72ab81303a93fbdf598e19042",
+      "text": " expand the biocatalytic toolbox for peptide coupling and alkyne formation and provide a blueprint for engineering Mbo enzymes to generate non‐native alkyne‐containing molecules. Mangotoxin analogues generated by the Mbo enzymes will facilitate structure–activity relationship studies to understand mangotoxin mode of action and to improve antimicrobial activity. MboA and MboB may also be used as a guide to discover other alkyne‐containing natural products.",
+      "textSha256": "ff254ec8e5374aecf14b8d218a8088efd49860d72ab81303a93fbdf598e19042",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13725569",
+        "doi": "10.1002/anie.2211678",
+        "url": "https://doi.org/10.1002/anie.2211678",
+        "title": "Structure and Biosynthesis of Mangotoxin Produced by the Plant Pathogen Pseudomonas syringae",
+        "authors": [
+          "Alexis H. Murray",
+          "Sohan Hazra",
+          "Ryan W. Mull",
+          "Erinn M. O'Neill",
+          "Bo Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "05f6dd66e0536dd38b8563ef0d6a462194bf32ed3e6c6195ebe583d0b70fb332",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13725569&retmode=xml",
+        "retrievalSha256": "7de9c6ac38eef5b10f152533586d3f538d8bf9a16a330e648088da71cb39ad67"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

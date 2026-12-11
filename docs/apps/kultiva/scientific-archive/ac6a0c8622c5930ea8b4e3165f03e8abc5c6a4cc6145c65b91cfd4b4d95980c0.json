@@ -1,0 +1,759 @@
+{
+  "source": {
+    "pmcid": "PMC12599949",
+    "doi": "10.1371/journal.ppat.1013672",
+    "url": "https://doi.org/10.1371/journal.ppat.1013672",
+    "title": "Mycotoxins: An ongoing challenge to food safety and security",
+    "authors": [
+      "Neriman Yilmaz",
+      "Carol Verheecke-Vaessen",
+      "Chibundu N. Ezekiel"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+    "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.ppat.1013672:02095131c13ccf0db26fa63fa7516c65ed65504dd568308817d70dc84d9f50f3",
+      "text": "Mycotoxins are secondary metabolites produced by fungi in response to environmental or biological stress, where they can function in defense, competition, and communication. The commonly known mycotoxins include aflatoxins (AFB1, AFB2, AFG1, AFG2 and AFM1), fumonisins (FB1, FB2, FB3 and FB4), trichothecenes (deoxynivalenol (DON), diacetoxyscirpenol, T-2 toxin, HT-2 toxin and nivalenol), citrinin, cyclopiazonic acid, ochratoxins (OTA and OTB), ergot alkaloids, patulin, zearalenone (ZEN), and a group of recently classified emerging mycotoxins such as 3-nitropropionic acid, alternariol, beauvericin, enniatins, moniliformin, sterigmatocystin and tenuazonic acid [13].",
+      "textSha256": "02095131c13ccf0db26fa63fa7516c65ed65504dd568308817d70dc84d9f50f3",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:07db2e0b56a1d3241c6565929bb186f7f6186a70868afa4b82bf0b757691eff7",
+      "text": "Mycotoxin contamination remains a global concern in food and feed systems. Recent outbreaks of aflatoxicosis in dairy herds in Pakistan and fatal maize-related poisoning in Tanzania show that exposure persists in both animals and humans [6,7]. To date, more than 400 mycotoxins have been identified; however, only a few are regulated globally. The major agriculturally significant mycotoxin groups include aflatoxins, trichothecenes, zearalenones, ochratoxins, ergot alkaloids, fumonisins and patulin, produced mainly by Aspergillus, Claviceps, Fusarium and Penicillium species [2]. It is estimated that 60–80% of consumed food contains detectable mycotoxins, and about half of these samples include multiple toxins, forming the so-called “mycotoxin cocktail” [8].",
+      "textSha256": "07db2e0b56a1d3241c6565929bb186f7f6186a70868afa4b82bf0b757691eff7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "cattle": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:108db722ff152e35361bec230730cdb8b062532418203cc4eafcc409941fd9e5",
+      "text": "In animals, mycotoxin-contaminated feed impairs growth, fertility, and immunity, leading to economic losses and potential toxin transfer into animal products. Aflatoxins cause liver damage in livestock and poultry, while OTA harms kidney function in pigs and poultry [2]. Fumonisins trigger neurological and respiratory disorders, while ZEN disrupts reproduction in pigs [2]. Beyond the regulated mycotoxins, others such as sporidesmin A, patulin, moniliformin, sterigmatocystin, and citrinin cause severe health issues ranging from gangrene and reproductive problems to kidney and liver toxicity and gastrointestinal disturbances [2,36].",
+      "textSha256": "108db722ff152e35361bec230730cdb8b062532418203cc4eafcc409941fd9e5",
+      "section": "How do mycotoxins threaten human and animal health from a One-Health (OH) perspective?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "poultry": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:159f9e424169f5aff8be332cf14c567e6ac53eb7d5f6f415239fb449c2cc8320",
+      "text": "Given the significant health risks posed by mycotoxins, several global or regional organisations, including the European Food Safety Authority (EFSA), the US Food and Drug Administration (FDA), Codex Alimentarius, the Joint Food and Agriculture Organization (FAO)/WHO Expert Committee on Food Additives (JECFA), have established maximum permissible limits in food and feed, reinforcing the need for reliable detection methods [37,38]. Analytical techniques including liquid chromatography tandem–mass spectrometry (LC–MS/MS), high-performance liquid chromatography, and gas chromatography–mass spectrometry provide high specificity and quantification accuracy. Among these, LC–MS/MS has become the gold standard due to its sensitivity and ability to quantify over 700 mycotoxins and secondary metabolites in complex matrices [39].",
+      "textSha256": "159f9e424169f5aff8be332cf14c567e6ac53eb7d5f6f415239fb449c2cc8320",
+      "section": "What are the most effective methods for detecting and accurately measuring mycotoxin contamination in food?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:2227a0105029faea6c90477e6f2041f6a8a72a890b0bb8a858edbd08bcb664b3",
+      "text": "In conclusion, mycotoxins represent an ongoing and complex challenge to food security, public health and the overall economy. Factors such as evolving fungal populations, the impacts of CC and the widespread occurrence of co-contamination underscore the persistent threats posed by these toxins. Addressing this global issue effectively requires an integrated and multi-pronged approach, encompassing good agricultural practices, improved postharvest handling, stakeholder collaboration, smart investments, gender equality and social inclusion, and responsible data sharing across the entire crop value chain. Given the absence of a single solution, such a comprehensive strategy is crucial for minimising mycotoxin contamination, safeguarding human and animal health through an OH perspective, and ensuring global food security.",
+      "textSha256": "2227a0105029faea6c90477e6f2041f6a8a72a890b0bb8a858edbd08bcb664b3",
+      "section": "Conclusion remarks",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:2cb65214161aba07a00104374b3684948c7f48c108d86e3aea8796069d1d0aa3",
+      "text": "From an OH perspective, mycotoxin contamination not only threatens human and animal health but also impacts food security and the environment. Contaminated crops lead to economic losses, disproportionately affecting low-income regions. For example, large quantities of contaminated feed may need to be disposed of, creating environmental waste management challenges. Furthermore, the impact of fungal growth on crop yields can lead to increased land use pressures as farmers seek to compensate for losses. CC further exacerbates the mycotoxin menace, thereby increasing mycotoxin risks in food and feed.",
+      "textSha256": "2cb65214161aba07a00104374b3684948c7f48c108d86e3aea8796069d1d0aa3",
+      "section": "How do mycotoxins threaten human and animal health from a One-Health (OH) perspective?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:32a1aa1840f0cba6bd43824e5dcf7cad495f05b58497f9c8634129ba2f4a25fd",
+      "text": ", skill empowerment for safe food production; (4) accountability-based smart investment options (e.g., government-development agency-private sector triad partnerships, incentivisation of stakeholders at the primary producer levels including the most vulnerable populations, and capacity-building for field testing and monitoring of crop contamination); (5) promotion of gender equality and social inclusion across all levels of stakeholders and (6) responsible data sharing [41–43]. Implementing these preventive strategies not only protects human and animal health by reducing exposure to harmful mycotoxins, but also contributes to food security by minimising crop losses and reducing economic drain-offs for farmers and the agricultural sector, aligning with the principles of OH. The efficacy of this suggested integrated approach, combined into a mycotoxin mitigation tool-kit, should be evaluated in well-designed, multi-location, multi-year research studies.",
+      "textSha256": "32a1aa1840f0cba6bd43824e5dcf7cad495f05b58497f9c8634129ba2f4a25fd",
+      "section": "What strategies can be adopted to minimise or prevent mycotoxin contamination in crops?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:340d6a68ddaf32fc99ce7dc80ff427d6b918c08587c74820a086e6144d2d6cf4",
+      "text": "While these examples suggest specific roles for mycotoxins such as defense against competitors, virulence enhancement, and anti-herbivory, the full extent and consistency of their roles in the broader ecological interactions amongst microbes and between fungi and crops remain complex, and it is likely that the reasons for production vary depending on the specific mycotoxin and fungal species.",
+      "textSha256": "340d6a68ddaf32fc99ce7dc80ff427d6b918c08587c74820a086e6144d2d6cf4",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:3ed60d2721b4a71b1c227e0907864680fbbe81b2112afe7301ccf222a0380ebd",
+      "text": "Other mycotoxins have been shown to protect fungi against fungivory or microbial competition. Aflatoxin and its precursor sterigmatocystin give A. flavus a selective advantage by deterring insects and suppressing microbial competitors [18]. In feeding trials, the fungivorous springtail Folsomia candida preferred Aspergillus mutants with reduced mycotoxin production, supporting a defensive role for these metabolites [19]. Similarly, ergot alkaloids produced by Claviceps and related endophytic fungi are thought to deter grazing and herbivory [18].",
+      "textSha256": "3ed60d2721b4a71b1c227e0907864680fbbe81b2112afe7301ccf222a0380ebd",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:4d7bca89ddb530f8fc5a50d8ec55257a2f1a746e3f71e30787af1c745e6fee57",
+      "text": "Recent studies have provided evidence that mycotoxins also play ecological roles in defensive or signalling interactions with other microbes or small insects [14]. One of the strongest examples is patulin, and to some degree penicillic acid, which can act as quorum-sensing inhibitors in Gram-negative bacteria by disrupting acyl-homoserine lactone signalling and reducing bacterial coordination and virulence [15,16]. Mycotoxins such as fumonisins and fusarin C have been proposed to function in quorum-like signalling in F. verticillioides, influencing interactions with bacterial endophytes and reducing competition [17].",
+      "textSha256": "4d7bca89ddb530f8fc5a50d8ec55257a2f1a746e3f71e30787af1c745e6fee57",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:583a1c4986e4580964f3a6bbd4d81ada0b0a4aede881eb819b7f9f07bd7ada88",
+      "text": "Although mycotoxin contamination is often associated with poor storage, many fungi infect crops much earlier, and toxin accumulation can begin in the field. Mycotoxin-producing fungi are broadly classified as field or storage fungi. Field fungi, such as Fusarium and Claviceps, infect developing grains and floral tissues, producing trichothecenes, fumonisins, ZEN, and ergot alkaloids under humid or temperature-stressed conditions [2]. Their invasion is often associated with plant stress, insect injury, or excessive moisture. In contrast, storage fungi like Aspergillus and Penicillium grow after harvest on moist or poorly dried and stored grain [2]. However, both genera can also occur in the field, showing that the line between field and storage fungi is not absolute. Contamination can therefore occur at any stage of the supply chain and remains a complex issue to manage.",
+      "textSha256": "583a1c4986e4580964f3a6bbd4d81ada0b0a4aede881eb819b7f9f07bd7ada88",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:5dddcfb97601615e57cb56e0bb7ae71fbc2c6179ab575497b88c4e0569edf59b",
+      "text": "Despite the efforts, it suffices to note that there is no silver bullet strategy to control mycotoxins in crops due to the myriad of climatic, biological, social and economic development factors that influence mycotoxin contamination in crops. Accordingly, adopting an integrated and multi-pronged approach to mycotoxin control has been proposed as the most promising strategy to curb this global menace [10]. This includes sustainable scientific and non-scientific options that cover the entire crop value chain and involve multi-stakeholders such as: (1) crop-tailored good agriculture practices (e.g., adequate land preparation at pre-planting, sowing improved seed varieties, timely weeding, application of crop growth enhancers and safe pest control agents, plant health monitoring, timely harvesting of crops); (2) combined simple and improved postharvest crop handling practices (e.g., drying to safe moisture levels in controlled environments, hand- and optical sorting, grain cleaning, dry milling, nixtamalisation, fermentation and cold-plasma); (3) systematic and coordinated activities of crop value chain stakeholders that result in enhanced and targeted sensitisation of relevant actors",
+      "textSha256": "5dddcfb97601615e57cb56e0bb7ae71fbc2c6179ab575497b88c4e0569edf59b",
+      "section": "What strategies can be adopted to minimise or prevent mycotoxin contamination in crops?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:67012c98df0c19da1487cfca3be40d2823f7de0b241f75fa49a6a30b9e746054",
+      "text": "Over the years, several seemingly fragmented approaches have been proposed and tested towards mycotoxin control in food crops, with some substantial investments disseminated into their implementation. However, the complexity of the global mycotoxin challenge continues to restrict optimum results, posing a wider challenge especially among the economically developing regions where precarious contamination levels occur. An understanding of the intertwined hurdles that span several domains (e.g., biological, agriculture, health, socioeconomics and policy) is required to propose effective control strategies.",
+      "textSha256": "67012c98df0c19da1487cfca3be40d2823f7de0b241f75fa49a6a30b9e746054",
+      "section": "What strategies can be adopted to minimise or prevent mycotoxin contamination in crops?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:6b4c601ec7f354fb764ae76f0adf93cf444ddd8a5201c09f2a6e17b5a9d5942b",
+      "text": "In this review, we address key questions regarding mycotoxins, including identifying the environmental conditions that promote their development, the influence of CC, health impacts from a One Health (OH) perspective, advancements in detection and measurement techniques, and effective strategies to prevent contamination in crops while promoting sustainable solutions that fit within planetary boundaries (Fig 1).",
+      "textSha256": "6b4c601ec7f354fb764ae76f0adf93cf444ddd8a5201c09f2a6e17b5a9d5942b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:7b8ae92aac1563d6635b2c893892e91b0f39cb57b9669f697ecae288226e4875",
+      "text": "The modern era of mycotoxin research began with the “Turkey X disease” outbreak in the United Kingdom in 1960, when contaminated peanut meal caused the deaths of more than 100,000 turkeys. The toxic agents were identified as aflatoxins produced by Aspergillus flavus and Aspergillus parasiticus, leading to the introduction of the term “mycotoxin” in 1962 [1,2]. Around the same period, sporidesmin A, produced by Pseudopithomyces toxicarius (then Sporidesmium bakeri), was identified as the causal agent of facial eczema in livestock in New Zealand [3,4]. The first human fatality from the consumption of aflatoxin-contaminated food was documented in Uganda in 1967 as fatal hepatitis [5]. These events initiated systematic research on fungal toxins in agriculture, food safety, and animal health.",
+      "textSha256": "7b8ae92aac1563d6635b2c893892e91b0f39cb57b9669f697ecae288226e4875",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:869b23ffd1f867b579c3b90f8186a7f2d3c56b1650987d4ea602511fd902316c",
+      "text": "Mycotoxins have influenced human and animal health for centuries, often with serious and sometimes deadly consequences. The earliest known cases are outbreaks of ergotism in medieval Europe, caused by alkaloids from Claviceps purpurea growing on rye. These epidemics, called “St Anthony’s fire”, produced convulsions, gangrene and death. Ergot-infected grain has also been suggested as a possible factor behind the symptoms recorded during the Salem witch trials in 1692 [1]. During the Second World War, people in Russia consumed overwintered grain infected by trichothecene-producing Fusarium species. This led to the alimentary toxic aleukia epidemic, one of the best-documented examples of human mycotoxicosis [1]. Such outbreaks demonstrate the longstanding impact of mycotoxins on societies.",
+      "textSha256": "869b23ffd1f867b579c3b90f8186a7f2d3c56b1650987d4ea602511fd902316c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:8b79ff3139e225b191219c5518df30f1234db3092ce5a363cc5d58f31d256a87",
+      "text": "Mycotoxicosis, diseases caused by mycotoxins, were mostly overlooked until the 1960s. This period marked a turning point when aflatoxins were identified as potent liver toxins, bringing these diseases into focus as major health concerns [2]. Mycotoxin exposure can be acute, causing nausea and immune suppression, or chronic, leading to organ damage, immune dysfunction and several cancers. Aflatoxins, classified as Group 1 carcinogens by the International Agency for Research on Cancer (IARC), play a significant role in hepatocellular carcinoma cases worldwide. They may be responsible for 4.6% to 28.2% of cases, contributing up to 155,000 cases annually, particularly in regions with high hepatitis B prevalence and concomitant food contamination, such as sub-Saharan Africa, Southeast Asia, and China [33]. Fumonisins, classified as Group 2B carcinogens by the IARC, have been linked to liver cancer, with possible associations with oesophageal cancer [34], while trichothecenes suppress the immune system [35].",
+      "textSha256": "8b79ff3139e225b191219c5518df30f1234db3092ce5a363cc5d58f31d256a87",
+      "section": "How do mycotoxins threaten human and animal health from a One-Health (OH) perspective?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:8f28ca1807a74b653b633fb3ebc83eed7156974776e3893c897075200a86136a",
+      "text": "Mycotoxin production is controlled by biosynthetic gene clusters that respond to environmental stress factors such as temperature, humidity, water activity and nutrient limitation [2]. Contamination persists because of fungal diversity, environmental stress and agricultural practices. Climate change (CC) is further shifting the range and ecology of toxigenic species [12]. Although better crop management and storage have reduced contamination in some areas, control remains uneven, and many emerging metabolites are still poorly characterised, making risk assessment difficult [12].",
+      "textSha256": "8f28ca1807a74b653b633fb3ebc83eed7156974776e3893c897075200a86136a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:90db4dab8a062a6fc595d1d60c7116d9ea234a87c46a1549ab91c34ad1d152a3",
+      "text": "CC impacts mycotoxigenic fungi and mycotoxins globally. In northern and central Europe, heavier rainfall has increased Fusarium graminearum contamination, leading to higher DON levels in wheat [29]. This pattern extends to lower-latitude countries like France and Romania, where DON outbreaks have been reported since 2010 [29]. Co-contamination with mycotoxins such as ZEN and T-2 is also on the rise, pointing to shifts in Fusarium populations [12,30]. Meanwhile, warming temperatures in southern Europe favour A. flavus, increasing aflatoxin risks in maize [12,30]. In South Africa, recent studies report frequent co-occurrence of multiple mycotoxins in diseased maize, along with changes in fungal communities compared to earlier findings [31,32]. Despite these findings, large parts of the world remain under-researched, highlighting the urgent need for global monitoring and proactive food safety strategies.",
+      "textSha256": "90db4dab8a062a6fc595d1d60c7116d9ea234a87c46a1549ab91c34ad1d152a3",
+      "section": "Which environmental conditions favour mycotoxin production in fungi, and what role does climate change (CC) play in this process?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:b18481c2aa729731d3a9647f541bdb1c8c6ce301a3f15dfbc13a426f7a22e78c",
+      "text": "The dynamic environmental conditions within the food supply chain are significantly impacted by CC, which is predicted to increase extreme weather events such as extreme temperatures and associated droughts and floods, with global warming expected to range from 1 to 8.5 °C by the 21st century [26]. These changes are predicted to favour certain mycotoxigenic fungi and increase the risk of specific mycotoxins in different regions. Another crucial aspect of CC is the rising concentration of atmospheric carbon dioxide (CO2). A first element of response highlights a potential adaptation of the Fusarium spp. to increased CO2 levels [27]. CC-related stresses such as drought or heat can weaken plant defence mechanisms, making them more susceptible to fungal colonisation and subsequent mycotoxin production. It is also likely that the weakening of crop resistance due to CC will promote colonisation by opportunistic fungi such as A. flavus, which has shown increased aflatoxin production at 37 °C versus 30 °C when exposed to higher CO2 levels [28]. CC, including elevated CO2, is therefore driving a significant shift in mycotoxigenic fungi and their associated mycotoxins, raising new risks for ",
+      "textSha256": "b18481c2aa729731d3a9647f541bdb1c8c6ce301a3f15dfbc13a426f7a22e78c",
+      "section": "Which environmental conditions favour mycotoxin production in fungi, and what role does climate change (CC) play in this process?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "drought": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:ba59b998960e1ac32304a7578d29178dcf40439f0fe057e88dfa2754964d3f7c",
+      "text": "Despite regulatory efforts, mycotoxins remain a major cause of food and feed recalls. Between 2020 and 2024, mycotoxins made up 2,407 notifications (11.6%) in the European Rapid Alert System for Food and Feed, mostly associated with cereals, nuts, and dried fruits imported from tropical regions [9]. Such recalls and rejections have major economic implications for high-, low- and middle-income countries. In Africa, the combined impact of mycotoxin contamination on crop rejection, livestock productivity, and public health has been estimated to cost hundreds of millions of US dollars annually [10]. In the United States, aflatoxin contamination alone has been projected to cause economic losses of up to USD 1 billion per year to the corn industry [11]. Sampling and routine testing also contribute substantially to the overall economic burden, costing the North American agri-food sector more than USD 200 million each year [2]. These studies illustrate how difficult full control remains, even under strict monitoring systems.",
+      "textSha256": "ba59b998960e1ac32304a7578d29178dcf40439f0fe057e88dfa2754964d3f7c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "tropical": 1,
+        "yield": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:c357462c47ae281212c0181560cd8136c32d0f2483217faabeefe5d154964292",
+      "text": "Fungi can grow in xerophilic environments as their unique cellular structures and metabolic adaptations allow them to grow on low water activity food (aw; measure defining the level of water available) food such as 0.647 aw [20]. Such food and feed include most of the grains, nuts, spices and dried fruits and vegetables. This ability is subject to multiple influences, including key complementary environmental conditions such as temperature and gas composition, as well as the local microflora and nutrient availability.",
+      "textSha256": "c357462c47ae281212c0181560cd8136c32d0f2483217faabeefe5d154964292",
+      "section": "Which environmental conditions favour mycotoxin production in fungi, and what role does climate change (CC) play in this process?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:cdc835b8fea2633ad4dac7d8528e98bcaf7dcff4b62ac0767cc1e3de4d3ef54d",
+      "text": "The OH concept, introduced by the World Health Organization (WHO), is defined as “an integrated, unifying approach that aims to sustainably balance and optimise the health of people, animals, and ecosystems”. This framework is particularly relevant in addressing mycotoxin contamination, which poses risks to human and animal health as well as the environment. The WHO has estimated that more than half a billion people, consisting mostly of those living in economically developing regions such as sub-Saharan Africa, are chronically exposed to hazardous mycotoxin levels [10].",
+      "textSha256": "cdc835b8fea2633ad4dac7d8528e98bcaf7dcff4b62ac0767cc1e3de4d3ef54d",
+      "section": "How do mycotoxins threaten human and animal health from a One-Health (OH) perspective?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:d8c8a96034aaf166f88127edbb789f05f681f271436ec0d8dcc5b9e54195d521",
+      "text": "From an OH perspective, effective mycotoxin risk management requires coordinated efforts between agriculture, veterinary and public health sectors to improve detection, reduce contamination and enhance food safety. Preventive measures, such as better storage, biocontrol strategies and the development of resistant crop varieties, play a critical role in limiting exposure. Strengthening research capacity and improving risk assessment are key to developing sustainable, locally relevant solutions. These efforts will build long-term resilience, protect public health, support ecosystems and secure food systems amid growing environmental and socio-economic challenges while fitting into the planetary boundaries.",
+      "textSha256": "d8c8a96034aaf166f88127edbb789f05f681f271436ec0d8dcc5b9e54195d521",
+      "section": "What strategies can be adopted to minimise or prevent mycotoxin contamination in crops?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:e07648b1d6b7541fd031eaec54318b975aac20f84373f74ae9178848ef27d5e7",
+      "text": "The question of why mycotoxins are produced has been the subject of extensive research. The natural environment of food crops is characterised by complex ecological interactions between bacteria, fungi, plants and small invertebrates. Mycotoxins are often produced when fungi sense biological competition for resources or abiotic stress, such as changes in water activity, temperature, or aeration. Under such stress conditions, phyto-signals are triggered, to which the fungi respond, causing the release of secondary metabolites as a stress response.",
+      "textSha256": "e07648b1d6b7541fd031eaec54318b975aac20f84373f74ae9178848ef27d5e7",
+      "section": "What are mycotoxins, and why do fungi produce them?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:e614d32d37e146c5847a60e49ab08d68a2e835c33be5325a717a3c597ed71e47",
+      "text": "Recent advances have shifted toward integrated systems that combine analytical precision with portability and automation. Lateral flow immunoassays, similar to pregnancy tests, use specific antibodies for qualitative detection, offering portability and rapid results. Biosensors with electrochemical, optical, or molecular-based detection systems provide real-time monitoring with high sensitivity. Non-invasive optical techniques, such as hyperspectral imaging, fluorescence, and infrared spectroscopy, can detect compositional changes associated with fungal growth but typically identify indirect indicators rather than mycotoxins themselves.",
+      "textSha256": "e614d32d37e146c5847a60e49ab08d68a2e835c33be5325a717a3c597ed71e47",
+      "section": "What are the most effective methods for detecting and accurately measuring mycotoxin contamination in food?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:e646618dba03599fac75558b523e587e58169370bf6bc8295497a1de37cf9f8f",
+      "text": "Among the genera producing mycotoxins, examples of growth conditions of Aspergillus spp. are warmer (6–55 °C) and potentially drier (aw ≥ 0.77) [21] compared to Fusarium spp. (5–37 °C, aw ≥ 0.88) [22] and Penicillium spp. (2–34 °C, aw > 0.80) [23]. Permissive growth conditions are broader than the specific conditions required for mycotoxin production, which are often mycotoxin-specific. An example is A. flavus production of aflatoxin which only occurred at temperatures of 15–35 °C and aw ≥ 0.83 [24]. In case of multiple mycotoxins produced by the same fungi, the production pattern may differ. A recent example is F. asiaticum with predicted DON production under a broader range of temperature and aw (5–40 °C; 0.89–0.99 aw) compared to ZEN production within more restrictive temperature and aw ranges (17–37 °C; 0.91–0.99 aw) [25]",
+      "textSha256": "e646618dba03599fac75558b523e587e58169370bf6bc8295497a1de37cf9f8f",
+      "section": "Which environmental conditions favour mycotoxin production in fungi, and what role does climate change (CC) play in this process?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.ppat.1013672:fecff7f5b0828f26be3393e57f4b5c5ca8954ac4e35c97558a7434ce19041f7f",
+      "text": "The field of mycotoxin detection is continuously evolving, with a clear trend towards integrating advanced analytical techniques, rapid screening methods, and Artificial Intelligence (AI)-driven tools for more efficient and comprehensive monitoring of mycotoxins. The integration of LC–MS/MS-based screening, biosensors, and AI-assisted workflows promises to transform mycotoxin detection. Specifically, AI-driven hyperspectral imaging and machine learning can enhance automated contamination [38,40]. In addition to improving efficiency, the integrated detection methods will challenge and redirect the status quo of food safety monitoring for regulatory compliance.",
+      "textSha256": "fecff7f5b0828f26be3393e57f4b5c5ca8954ac4e35c97558a7434ce19041f7f",
+      "section": "What are the most effective methods for detecting and accurately measuring mycotoxin contamination in food?",
+      "source": {
+        "pmcid": "PMC12599949",
+        "doi": "10.1371/journal.ppat.1013672",
+        "url": "https://doi.org/10.1371/journal.ppat.1013672",
+        "title": "Mycotoxins: An ongoing challenge to food safety and security",
+        "authors": [
+          "Neriman Yilmaz",
+          "Carol Verheecke-Vaessen",
+          "Chibundu N. Ezekiel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12599949/fullTextXML",
+        "retrievalSha256": "eb63d7fbceb1bf90df32d78c3225e268a2b9c299b19f87c96f92f280cbfcd51c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

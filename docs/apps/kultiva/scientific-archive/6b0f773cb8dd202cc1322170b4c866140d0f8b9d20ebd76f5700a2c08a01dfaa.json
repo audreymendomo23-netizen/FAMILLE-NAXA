@@ -1,0 +1,1373 @@
+{
+  "source": {
+    "pmcid": "PMC8504725",
+    "doi": "10.1371/journal.pone.0252846",
+    "url": "https://doi.org/10.1371/journal.pone.0252846",
+    "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+    "authors": [
+      "Kingkan Saokham",
+      "Nuannapa Hemniam",
+      "Sukanya Roekwan",
+      "Sirikan Hunsawattanakul",
+      "Jutathip Thawinampan",
+      "Wanwisa Siriwan"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+    "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0252846:03741d2e40b1c20b0c8fd9238564fad85f515270ccf55f7321287c137363e627",
+      "text": "Adult whiteflies were collected from cassava fields located in Buriram, Sakaeo, and Surin provinces using an aspirator and transferred to 1.5-ml tubes containing 90% ethanol that were stored at −20°C.",
+      "textSha256": "03741d2e40b1c20b0c8fd9238564fad85f515270ccf55f7321287c137363e627",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:04309563f0f9bafe8f5f18d745c0a727303006abfb013a05f1e6de117465db98",
+      "text": "Disease incidence is related to fluctuations in the whitefly population due to environmental factors such as rainfall, wind, and temperature [10]. We found a large number of whiteflies in Prachinburi and Sakaeo provinces, consistent with the disease incidence rates in these provinces (Table 1). Furthermore, whitefly population size impacts the spread of CMD, as whiteflies can travel distances of up to 100 km a year [8], with an estimated flight speed of approximately 0.2 m/s [10]. During its life cycle of approximately 30–40 days, a female whitefly lays up to 300 eggs on the abaxial surface of leaves [32]. Temperature, humidity, and rainfall influence the population size of adult whiteflies. Conditions that are conducive to an increase in whitefly numbers include temperatures <35°C and a relative humidity of approximately 65–73% [15]. Whitefly density was the highest in May, followed by June and July. May marks the beginning of the rainy season in Thailand, with temperatures <30°C and approximately 64% relative humidity [33]. We therefore propose that farmers should be persuaded to modify their traditional planting practices—which include planting soon after the onset of the rainy ",
+      "textSha256": "04309563f0f9bafe8f5f18d745c0a727303006abfb013a05f1e6de117465db98",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:135db73eac23b07f8f0d255680e1ac0a053d4c6512d79a474c401e1883241d7b",
+      "text": "The complete genomic DNA sequence of the Burirum SLCMV isolate was obtained by RCA, and nucleotides sequences of DNA-A and DNA-B were submitted to the DDBJ under accession numbers LC586845 and LC588395, respectively. A BLAST search revealed that the DNA-A and DNA-B nucleotide sequences of the Burirum isolate were identical to those of previously characterized SLCMV isolates, with the highest sequence identity (99%) to isolates from Prachinburi (MN026159) [16].",
+      "textSha256": "135db73eac23b07f8f0d255680e1ac0a053d4c6512d79a474c401e1883241d7b",
+      "section": "Whole-genome sequence of SLCMV",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:15899d9bc30197b1e61a9762e17f695a53eaa3d6a0a88a5e850e1ac57bfa78b1",
+      "text": "Disease prevalence rate (%) was calculated using the following equation [19]: Diseaseprevalence=NumberoffieldswithvisiblesymptomsTotalnumberoffieldsobserved×100",
+      "textSha256": "15899d9bc30197b1e61a9762e17f695a53eaa3d6a0a88a5e850e1ac57bfa78b1",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:16858d968473a5a58b5dcd46c791f2001a80027edb263a0abad8af14621a1b7c",
+      "text": "The severity of CMD symptoms was scored on a scale ranging from 1 to 5 (1 = no visible symptoms; 2 = mild chlorosis of the entire leaflet or mild distortion at the base of the leaflet, but overall green and healthy leaves; 3 = moderate mosaicism throughout the leaf, and narrowing and distortion of the lower one-third of the leaflet; 4 = severe mosaic and distortion of two-thirds of the leaflets, with general reduction in leaf size; and 5 = severe mosaicism, with distortion of the entire leaf) [20]. Disease severity index (DSI) was calculated using the following equation: Plantdiseaseseverity(PDS)=[Sum(classfrequencyxscoreofratingclass]NumberofPlantAssessed×100MaximumScale",
+      "textSha256": "16858d968473a5a58b5dcd46c791f2001a80027edb263a0abad8af14621a1b7c",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:1fe0058124b2572e63250f27ccb0d39476aa4ed75a431d7da467283621b7ca88",
+      "text": "Infected cassava plants showed at least one of the typical CMD foliar symptoms such as green or yellow mosaic pattern, leaflet curling, and leaflet narrowing with distortion. Disease transmitted through infected stems caused symptoms in the whole plant, whereas transmission by whiteflies caused symptoms in only the top part of the plant (S2 Fig) [17]. Approximately 95% of the CMD incidence was attributable to whiteflies, with stem cuttings being responsible for 5% of infections. Stem cutting- and whitefly-borne infections were observed in the same plot. CMD symptoms typically appear 3–5 weeks after infection [27].",
+      "textSha256": "1fe0058124b2572e63250f27ccb0d39476aa4ed75a431d7da467283621b7ca88",
+      "section": "SLCMV diagnosis and symptom analysis",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:25426371af5d35f8f2e64d49aecf819a89968977c6085b0caf84598ac1ac3088",
+      "text": "teflies moving between or within planting areas after acquiring the virus from cassava plants grown from infected cuttings or infected by whiteflies during growth [29, 31].",
+      "textSha256": "25426371af5d35f8f2e64d49aecf819a89968977c6085b0caf84598ac1ac3088",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:2592a8369f7968f03e158a219234b385ed6a4a2fe55b9050ebb996ca031f271d",
+      "text": "We also conducted a phylogenetic analysis of the whole genome sequence of the Burirum SLCMV isolate. The phylogenetic tree indicated that the SLCMV isolates collected in our study belonged to the same species and were closely related to isolates from Vietnam (GenBank accession numbers LC312131 and LC312130); Cambodia (KT861468 and KT861469); Thailand (MN577578, MN954656, MT017511, MN026160, MN544647, MN577579, MN577575, MN577577, MN026159, MN577580, MN544648, and MN026161), China (MH891840, MN688216, MN688251, and MN688217); and India (AJ890228, KF898349, AJ607394, KC424490, KU550961, MK404226, and AY730036) (Figs 3 and 4).",
+      "textSha256": "2592a8369f7968f03e158a219234b385ed6a4a2fe55b9050ebb996ca031f271d",
+      "section": "Whole-genome sequence of SLCMV",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:33f4649feedc575a76d92d6440d34aae3d30e6a4fe32b59ccdfd21c6bea5781f",
+      "text": "Disease incidence (%) was calculated using the following equation: Plantdiseaseincidence(PDI)=N-nN×100 where N is the total number of observations, and n is the total number of plants with no disease symptoms.",
+      "textSha256": "33f4649feedc575a76d92d6440d34aae3d30e6a4fe32b59ccdfd21c6bea5781f",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:3569d498752d16b1f459584049e4538d222a806821d7b1c1a15be0163ee8e10b",
+      "text": "The survey was conducted from October 2018 to July 2019. Five major cassava-producing provinces of Thailand (Sisaket, Surin, Buriram, Sakaeo, and Prachinburi) located on the border with Cambodia were surveyed. An area of 458 ha planted with cassava (201 cassava fields) was used to sample cassava plantations in the five provinces (Fig 1). A total of thirty 3- to 6-month old cassava plants were randomly sampled from a 1-ha area of the plantation along two paths intersecting in an “X”; leaves were collected from the plants for PCR detection. The precise location of sampled plants was determined using the global positioning system (Compass Deluxe Navigation, a free application) [16]. The cultivar and age of sampled cassava plants, mode of CMD transmission, symptom severity, and number of whiteflies were noted following a previous study [17] with minor modifications. The size of whitefly populations was determined by counting the numbers of adult whiteflies on the five topmost leaves of each sampled plant [18].",
+      "textSha256": "3569d498752d16b1f459584049e4538d222a806821d7b1c1a15be0163ee8e10b",
+      "section": "Survey routes and sample collection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:3cdb5d3bc386a89785bf602e42a7d98c2b64eb7fd6429af721b0aa9076ce0ebf",
+      "text": "The pattern of CMD spread differed depending on the mode of transmission. Most cassava plants infected by whiteflies were located at the edge of the plot, with the infection then spreading inward. Whitefly density was especially high in newly planted cassava stands located close to mature cassava plants. Similar cases have been reported in several countries in East and West Africa, where new cassava plantings were colonized by whitefly populations immigrating from older cassava stands in the area. The immigrant whiteflies reproduced and reached their peak population size within a few months, and before the population declined adults dispersed to younger cassava plants [38–40]. Thus, the whitefly count can be useful for predicting and controlling the spread of CMD, and farmers should frequently monitor their cassava plants and whitefly populations.",
+      "textSha256": "3cdb5d3bc386a89785bf602e42a7d98c2b64eb7fd6429af721b0aa9076ce0ebf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:3d93603a6d995841948329ef664f9c0129efcea30e42038c2f1a5370e07f2776",
+      "text": "Incidence of cassava mosaic disease was calculated as the disease prevalence and incidence using the following formulas:",
+      "textSha256": "3d93603a6d995841948329ef664f9c0129efcea30e42038c2f1a5370e07f2776",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:438983b6db0ef3008083c49c00d35fc21751fe41d0ee408f658a7273a13978eb",
+      "text": "The Buri Ram province isolate was selected as a representative of CMV species diversity. The circular DNA of this isolate was obtained by rolling circle amplification (RCA) using phi29 DNA Polymerase (New England Biolabs, Ipswich, MA, USA), according to the manufacturer’s instructions. The RCA product was digested with restriction endonucleases, and a ~2.7-kb fragment (the expected size of DNA-A and DNA-B fragments of SLCMV) was amplified from the digestion products. The DNA-A and DNA-B fragments were purified and cloned into the pGEM-T Easy vector (Promega, Madison, WI, USA) and then transformed into Escherichia coli strain DH5α cells by the heat shock method. The cloned inserts were sequenced in their entirety by primer walking (S1 Fig).",
+      "textSha256": "438983b6db0ef3008083c49c00d35fc21751fe41d0ee408f658a7273a13978eb",
+      "section": "Complete genome characterization of the SLCMV isolate collected in Thailand",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:44f056ec25e2e4755d845bf2de90860041d93799659c8e59c952f9e896bdc8df",
+      "text": "The survey was conducted from October 2018 to July 2019, which spans the cold season (October–February), summer season (March), and rainy season (July). The number of whiteflies was high from May to July, with an average of 11.77, 10.6, and 6.59 per plant in May, June, and July, respectively; the average numbers were low from December to March.",
+      "textSha256": "44f056ec25e2e4755d845bf2de90860041d93799659c8e59c952f9e896bdc8df",
+      "section": "Assessment of whitefly population size",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:46b7bc32d355acbdafaf220cb5070d06436fb34a4e8af45def362df82774ab0f",
+      "text": "The latent infection rate (%) was calculated as follows: Latentinfection=NumberofasymptomaticplantsTotalnumberofplantscollected×100",
+      "textSha256": "46b7bc32d355acbdafaf220cb5070d06436fb34a4e8af45def362df82774ab0f",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:518b839cc9a7a810be4b92fc18bf3adf75c9a707c222e1274ce9b9c24c20d7d0",
+      "text": "There was also a strong relationship between the mode of infection and whitefly populations. CMD was mainly spread by whiteflies, especially in Sakaeo, Prachinburi, and Buriram provinces, and there was no significant difference in disease incidence between Sisaket and Surin provinces (Table 1).",
+      "textSha256": "518b839cc9a7a810be4b92fc18bf3adf75c9a707c222e1274ce9b9c24c20d7d0",
+      "section": "SLCMV diagnosis and symptom analysis",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:5b7116613bac9ebf3169e01f5e9e20e4f88320138ccd1007367c7fa7e0e979e7",
+      "text": "PCR products were amplified from 1434 of 6120 samples collected from the five provinces using AV1-specific primers (S3 Fig). Of the 1434 PCR-positive samples, 61.7% were collected from Sakaeo, 20% from Prachinburi, 13% from Surin, 4.5% from Buriram, and 0.8% from Sisaket provinces. The PCR results also revealed that 205 samples harbored a latent infection; of these cases, samples from Surin and Buriram provinces showed the highest and lowest percent infection rates, respectively, whereas no latent infection was detected in plant samples from Sisaket province. Additionally, among the different cultivars, latent infection was detected in CMR-89 and Rayong 72 but not in Kasetsart 50, Rayong 9, Rayong 11, and Huaibong 80.",
+      "textSha256": "5b7116613bac9ebf3169e01f5e9e20e4f88320138ccd1007367c7fa7e0e979e7",
+      "section": "PCR-based detection of CMV",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:5cfac683c2351d8b6899d23203db4aa6f3ff804aaf3cd580da28e954e09dee94",
+      "text": "CMD emerged in Southeast Asia in 2015 [13]. In 2017, a survey of CMD was conducted in the Cambodian province of Stung Treng, which experienced an SCLMV outbreak despite its distant location from Ratanakiri [13]. Additionally, the Vietnam Academy of Agricultural Sciences Plant Protection Research Institute reported CMD in Tay Ninh province, where it damaged the established crop spanning more than 1200 ha of land in 2017 [14]. Based on a survey conducted in July and August 2018, the Department of Agriculture (DOA) of Thailand identified 22 plants with CMD symptoms in a 2.27-ha cassava plantation in Sisaket and Surin provinces in northeastern Thailand. According to the DOA, the infected plants were subsequently removed. However, CMD currently (2020–2021) affects more than 45,000 ha of the main cassava production area in Thailand [www.forecast-ppsf.doae.go.th] and has already been reported in South China and Laos [15, 16].",
+      "textSha256": "5cfac683c2351d8b6899d23203db4aa6f3ff804aaf3cd580da28e954e09dee94",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:6174e25913a68c083fb3b3f9e230b8344c87a43c6d50192613062a327bb52a9f",
+      "text": "PCR amplification was performed in a 25-μl reaction volume containing 1× PCR buffer (PCR Biosystems, London, UK), 0.2 μM each of forward and reverse primers, and approximately 50 ng of the DNA template. The thermal cycling conditions for the AV1 gene were as follows: initial denaturation at 94°C for 5 min; 35 cycles of denaturation at 94°C for 40 s, annealing at 55°C for 40 s, and elongation at 72°C for 40 s; and final elongation at 72°C for 5 min. For the mtCO1 gene, the thermal cycling conditions were as follows: initial denaturation at 94°C for 5 min; 35 cycles of denaturation at 94°C for 40 s, annealing at 52°C (mtCO1) for 40 s, and elongation at 72°C for 40 s; and final elongation at 72°C for 5 min.",
+      "textSha256": "6174e25913a68c083fb3b3f9e230b8344c87a43c6d50192613062a327bb52a9f",
+      "section": "DNA extraction and SLCMV detection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:61c27d3f5d45923146471e26de4ee73f8bbca223728afbfb307a03cf5f49419e",
+      "text": "season—to avoid high disease incidence caused by abundant whitefly populations.",
+      "textSha256": "61c27d3f5d45923146471e26de4ee73f8bbca223728afbfb307a03cf5f49419e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:61c61813e99a81bd70c652019ad07e8ad04bf1b42316089af1db3f0dc4322a08",
+      "text": "A general linear model that considered location as fixed was used. Least square means for disease severity and number of whiteflies were estimated for each location and via cassava cultivars and were compared using Bonferroni t-tests. The data were analyzed using SAS software [21].",
+      "textSha256": "61c61813e99a81bd70c652019ad07e8ad04bf1b42316089af1db3f0dc4322a08",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:7439766e62fcab421690dc7c61e418dac804f6f2c9aa01d9a550ccdc4cc667fb",
+      "text": "The nucleotide sequence of the mtCO1 gene amplified from the DNA of whiteflies collected from Surin, Sakaeo, and Burirum provinces have been deposited in the DNA Data Bank of Japan (DDBJ) under accession numbers LC579572, LC579573, and LC579574, respectively. The mtCO1 gene amplified from whiteflies in these provinces showed 99% sequence similarity to that of B. tabaci Asia II 1. Phylogenetic analysis of the mtCO1 sequences of B. tabaci from Thailand showed that they grouped closely with reference sequences determined for a large number of Asia II 1 species collected from other regions in the world (Fig 2).",
+      "textSha256": "7439766e62fcab421690dc7c61e418dac804f6f2c9aa01d9a550ccdc4cc667fb",
+      "section": "Amplification, sequencing, and phylogenetic analysis of the whitefly mtCO1 gene",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:7d5cf3ca722f7748809f5efa15f88532879618226dbff5154a2ebf63ec04155e",
+      "text": "According to the phylogenetic analysis, the partial coding sequence of mtCO1 of B. tabaci from Thailand was classified as an Asia II 1 cryptic species. Asia II 1 whiteflies readily transmit SLCMV, whereas Middle East Asia Minor 1 and Mediterranean whiteflies are poor vectors of the virus [43]. Thus, the potential for virus transmission is associated with the virus and whitefly species. In cassava fields in southern Vietnam, multiple indigenous whitefly species have been identified including Asia 1, Asia II 1, and Asia II 6 [44]. An Asia II 1 cryptic species was shown to efficiently transmit cotton leaf curl Multan virus (CLCuMuV) [45]. Therefore, in an area where Asia II 1 species are predominant, the implementation of phytosanitary measures and rouging may not be sufficient for limiting the spread of the virus. Further research is needed on the control virus transmission by indigenous whitefly species to facilitate the development of durable control strategies. The Asia II 1 species shows a very high level of insecticide resistance [46], which must be taken into account in whitefly population management.",
+      "textSha256": "7d5cf3ca722f7748809f5efa15f88532879618226dbff5154a2ebf63ec04155e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:830685afafd6184079fb77344077568c99328b2f425e80568f0ec931e986370e",
+      "text": "We also surveyed cassava cultivars grown in the study area. Six cassava cultivars were identified on the surveyed route (Huai Bong 80, Rayong 9, Rayong 11, Rayong 72, Kasetsart 50, and CMR-89). Many farmers planted several cultivars in a single plot. The CMR-89 cultivar was the most common in the surveyed area, accounting for approximately 53% of the total area, followed by Rayong 72 (36%) and Kasetsart 50 (5%). Disease severity significantly differed (p<0.05) between cultivars: it was moderate in Huai Bong 80 and CMR-89 but low in Kasetsart 50 and Rayong 72 (Table 2). The main mode of transmission in all cassava cultivars was via whiteflies.",
+      "textSha256": "830685afafd6184079fb77344077568c99328b2f425e80568f0ec931e986370e",
+      "section": "SLCMV symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:8e794d184132f25882c29bd8a5c120eb3ee8a80c93097f4d77424ff0182e0661",
+      "text": "The current study presents the outcome of a CMD survey conducted across cassava plantations in five major provinces along the Thailand–Cambodia border from October 2018 to July 2019. We used appropriate and standardized procedures including PCR and DNA sequencing to detect CMD in the tested samples. The results of this survey provide an estimate of the spread and severity of CMD, data on the prevalence of the whitefly vector, and a classification of whitefly biotypes.",
+      "textSha256": "8e794d184132f25882c29bd8a5c120eb3ee8a80c93097f4d77424ff0182e0661",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:904a786cdd0353c031d18612e380bfc3653defa7c74d45e6b3f8de31bac60110",
+      "text": "Asymptomatic plants were detected in 22 (11%) cassava fields, especially in Surin (12%), Prachinburi (5%), and Sakaeo (0.2%) provinces. The lowest proportion of asymptomatic plants (0.1%) was in Buriram province.",
+      "textSha256": "904a786cdd0353c031d18612e380bfc3653defa7c74d45e6b3f8de31bac60110",
+      "section": "SLCMV symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:9c790617d72fd0da2389fad6aa48bc934a1a5dc9f14dcf878508ad67a27fa18e",
+      "text": "Cassava mosaic disease (CMD) caused by cassava mosaic geminivirus (CMV) is one of the most important diseases in Africa, as CMV is among the top 10 viruses affecting economically important crops [3]. The virus has a twinned icosahedral particle morphology and contains two genomic DNA components (DNA-A and DNA-B) [4]. The genome size of DNA-A and DNA-B components ranges from 2.7 to 3.0 kb [5]. CMV, which was first reported in Tanzania [6], belongs to the genus Begomovirus (family Geminiviridae) [7]. Plants affected by CMD have misshapen leaflets with foliar yellow or green mosaic patterns, curls, distortions, and mottling, which reduce the leaflet size and give a general appearance of stunting [8]. The virus is transmitted by whitefly (Bemisia tabaci) and via infected stem cuttings [9]; in Africa, these were shown to reduce the cassava yield by 35–60% and 55–77%, respectively [10]. Although nine CMV species have been reported across Africa and on islands in the Indian Ocean, only two occur in Asia, Indian cassava mosaic virus (ICMV) and Sri Lankan cassava mosaic virus (SLCMV) [11], with only the latter reported in Southeast Asia [12].",
+      "textSha256": "9c790617d72fd0da2389fad6aa48bc934a1a5dc9f14dcf878508ad67a27fa18e",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:a09d05fad4ba1aaf2075feef4117aa3a052e99990a4a03ca2042b5371fd3ceca",
+      "text": "Nucleotide sequences of the amplified fragments were searched in the National Center for Biotechnology Information database using BLAST (https://blast.ncbi.nlm.nih.gov/Blast.cgi). Multiple sequence alignment of the nucleotide sequences was performed using Molecular Evolutionary Genetics Analysis version X (MEGA X; http://www.megasoftware.net/) [26]. Phylogenetic trees were constructed in MEGA X using the neighbor-joining method with 1000 bootstrap replications.",
+      "textSha256": "a09d05fad4ba1aaf2075feef4117aa3a052e99990a4a03ca2042b5371fd3ceca",
+      "section": "Sequencing and phylogenetic analysis",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:b423582b277544ab42b2990a9c0b054029697f8a2d2f65a88e3257bacee09362",
+      "text": "To detect SLCMV, the AV1 gene (encoding coat protein) was amplified from SLCMV-infected cassava leaf samples by PCR using sequence-specific primers (forward: 5′-GTT GAA GGT ACT TAT TCC C-3′ and reverse: 5′-TAT TAA TAC GGT TGT AAA CGC-3′) designed in our laboratory. A partial fragment of the mitochondrial cytochrome oxidase 1 (mtCO1) gene was amplified from whitefly DNA using the primers C1-J-2195 (5′-TTG ATT TTT TGG TCA TCC AGA AGT-3′) and L2-N-3014 (5′-TCC AAT GCA CTA ATC TGC CAT ATT A-3′) [25], yielding a 1258-bp product.",
+      "textSha256": "b423582b277544ab42b2990a9c0b054029697f8a2d2f65a88e3257bacee09362",
+      "section": "DNA extraction and SLCMV detection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:bbbe911407f3ab01773e206b7b7c3275817b105bf4002de816d4a70605aa2e0b",
+      "text": "Disease severity is affected by virus strain, plant age, plant genotype, and environmental conditions [35]. In CMD-resistant varieties, the appearance of symptoms in leaves is influenced to a greater extent by cooler temperatures than by hot weather [36]. Moreover, symptoms are exacerbated in plants regenerated from infected planting material. In this study, CMR-89 was susceptible to CMD (>70% disease incidence) and showed the highest disease severity among the seven tested cultivars. Although CMR-89 is not a DOA-certified cultivar, it is grown in approximately 22% of cassava plantations in Thailand (Office Agricultural Economics 2018). In one study that screened CMD resistance in cassava cultivars by grafting, CMR-89 and Rayong 11 were found to be susceptible to CMD, whereas Kasetsart 50, Rayong 72, and Huai Bong 60 showed moderate resistance [37]. Discontinuing the cultivation of CMR-89 and promoting the cultivation of CMD-tolerant or moderately resistant cultivars is critical for controlling this disease.",
+      "textSha256": "bbbe911407f3ab01773e206b7b7c3275817b105bf4002de816d4a70605aa2e0b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:c0799ca32a7290e8bcb00044c311931da4370e9ba9f535d71c1e036082a51a70",
+      "text": "We surveyed CMD incidence and whitefly populations in an area where CMD has been previously reported as well as in new cassava plantations along the Thailand–Cambodia border. CMD was detected in some locations in five provinces where the disease was thought to have been eradicated by the DOA. Although the extent of the geographic area is an important factor affecting the eradication of CMD, other factors should also be considered such as planting distance, geographic location, mode of infection, and whitefly numbers [11].",
+      "textSha256": "c0799ca32a7290e8bcb00044c311931da4370e9ba9f535d71c1e036082a51a70",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:cc0fabfc0f73d5d0755ca34c807cd6f7eadba1a06513ddf1df6b468759c368a1",
+      "text": "CMD has been reported in several Southeast Asian countries. SLCMV has been detected in cassava fields in Thailand, and similar viruses have been reported in Cambodia, Vietnam, and China [13, 16, 41]. CMD was reported in Thailand in 2018 after its occurrence in Cambodia and Vietnam. The viral strain identified in this study has the same origin as that first reported in Ratanakiri, Cambodia, and other studies conducted in Thailand [16, 42].",
+      "textSha256": "cc0fabfc0f73d5d0755ca34c807cd6f7eadba1a06513ddf1df6b468759c368a1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:d02573b10bf54a53952548f8b6259f3ba855bab1deed0f927f9c41f20b62a31c",
+      "text": "DNA was extracted from dried cassava leaves (20 mg) using the modified cetyl trimethylammonium bromide (CTAB) method [22]. Briefly, the leaves were crushed in CTAB buffer using metal beads and incubated at 65°C for 30 min. The homogenized mixture was then added to 700 μl of chloroform:isoamyl alcohol (24:1), and DNA was precipitated using isopropanol alcohol for 3 h. The DNA pellet was washed twice with 70% ethanol and then dried at room temperature for approximately 30 min. The DNA was resuspended in water containing 100 μg/ml RNase (Thermo Fisher Scientific, Waltham, MA, USA) and stored at −20°C. The quality and quantity of the isolated DNA were assessed by agarose gel electrophoresis and spectrophotometry [23].",
+      "textSha256": "d02573b10bf54a53952548f8b6259f3ba855bab1deed0f927f9c41f20b62a31c",
+      "section": "DNA extraction and SLCMV detection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:d736d55aa9646af3c808fa7cab78f77e384160c6ebe2bd8fca0cf9c600958854",
+      "text": "We surveyed the spread of CMD in five major cassava-producing provinces of Thailand along the border with Cambodia. This is the first survey to report patterns of CMD spread, disease incidence and severity, and whitefly density in Thailand. This information will aid the development of disease management strategies to reduce the spread of CMD in affected areas. Although conducting surveys is costly and time-consuming, the information that is obtained is critical for disease epidemiology.",
+      "textSha256": "d736d55aa9646af3c808fa7cab78f77e384160c6ebe2bd8fca0cf9c600958854",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:d77da0e240c1502b479f6caf407314763f8b2f19a2d09dc406b30ac7259f4d76",
+      "text": "Whitefly nymphs and adults were collected from the abaxial surface of the five topmost leaves of cassava plants. The nymphs had a flattened oval shape and resembled scaly insects. The average number of whiteflies significantly differed (p<0.05) between provinces. The population density was high in Sakaeo, Buriram, and Prachinburi provinces but low in Sisaket and Surin provinces (Table 1).",
+      "textSha256": "d77da0e240c1502b479f6caf407314763f8b2f19a2d09dc406b30ac7259f4d76",
+      "section": "Assessment of whitefly population size",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:d8ce62c9839c82463d9b910fb5ebbc0fafeb9309ff8d98be695dc988465a05b8",
+      "text": "Based on our results, we propose the following basic approaches for controlling the outbreak and spread of CMD: 1) educate farmers and agricultural extension officers about CMD, including how to distinguish CMD symptoms from mineral deficiency or herbicide toxicity; 2) develop CMD-resistant cassava varieties and cultivate them on a sufficiently large scale; 3) practice phytosanitary techniques such as the use of CMD-free planting material and removal (rouging) of diseased plants; and 4) avoid planting cassava varieties susceptible to CMD such as CMR-89 and Rayong 11, especially in high-risk areas.",
+      "textSha256": "d8ce62c9839c82463d9b910fb5ebbc0fafeb9309ff8d98be695dc988465a05b8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:dace0d8b944fcb8e62ae1becb046bf9e23eab5c997e32ff33a76e541a65a83d8",
+      "text": "To isolate DNA from whiteflies, five adults were randomly selected from among those collected at each location. Genomic DNA was isolated as previously described [24], with minor modifications. Briefly, each whitefly was crushed in lysis buffer (200 mM NaCl and 200 mM Tris-HCl [pH 8.0]) containing β-mercaptoethanol and proteinase K (10 mg/ml), and the mixture was incubated at 65°C for 90 min. DNA was recovered by centrifugation.",
+      "textSha256": "dace0d8b944fcb8e62ae1becb046bf9e23eab5c997e32ff33a76e541a65a83d8",
+      "section": "DNA extraction and SLCMV detection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:e76ff0f0087016d30559ffd216f888c64d622038cc49a8af80846669c1d77281",
+      "text": "The amplified PCR products were separated on a 1% agarose gel alongside a 1-kb DNA ladder (Thermo Fisher Scientific) that was stained with RedSafe Nucleic Acid Staining Solution (iNtRON Biotechnology, Sangdaewon, South Korea) in 1× Tris–acetate–EDTA buffer. The gels were visualized using a Gel Doc imaging system (Syngene, Frederick, MD, USA). Confirmed negative and positive controls were included in all assays.",
+      "textSha256": "e76ff0f0087016d30559ffd216f888c64d622038cc49a8af80846669c1d77281",
+      "section": "DNA extraction and SLCMV detection",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:e83643a3788c6c81b471c0179e2ef99c5a887c344b249ed38060252a4a629116",
+      "text": "The Rep protein encoded by DNA-A of the Burirum SLCMV isolate had seven additional amino residues at its C-terminal end. This 7-amino-acid motif is essential for the accumulation of the Rep protein and virulence of SLCMV [12]. The genomes of SLCMV isolates from Southern India, Sri Lanka, and Southeast Asia were not recombinant but harbored a point mutation [16]. Additionally, SLCMV isolates from Southeast Asia, China, and India clustered together in a separate group from the original SLCMV isolate from Colombo, Sri Lanka (AJ314737) [4] (Fig 3). Further investigation is needed to determine the host range of SLCMV, clarify the mechanisms of transreplication of its DNA components, and identify the genetic determinants of symptoms.",
+      "textSha256": "e83643a3788c6c81b471c0179e2ef99c5a887c344b249ed38060252a4a629116",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:efbb4efcecea4ceb727a0d4a96a3171332f637f98d0ca0a654015ac745ca07b5",
+      "text": "Two categories of infection were recognized and recorded as “cutting-borne” by the presence of symptoms on the lowest earliest-formed leaves) and “whitefly-borne” recognized by the presence of symptoms on upper leaves only (S2 Fig).",
+      "textSha256": "efbb4efcecea4ceb727a0d4a96a3171332f637f98d0ca0a654015ac745ca07b5",
+      "section": "CMD prevalence, incidence, and symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f085f63b2130da474da2a2381614aeccda6895d2a145c0b9155e88f373eff431",
+      "text": "We found that most of the infections were caused by whitefly, which influenced the spread of CMD in the surveyed area. CMV transmitted by whiteflies has caused CMD not only in Thailand but also in Africa since the 16th century [34]. Understanding the ecological and biological characteristics of whiteflies can aid the prediction of future CMD epidemics according to weather data, thereby facilitating disease management [17].",
+      "textSha256": "f085f63b2130da474da2a2381614aeccda6895d2a145c0b9155e88f373eff431",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f1be9a075f79fd72641f9121f0db84fa7c371969cc792b3aceda828af7e354c2",
+      "text": "Cassava is one of the most important food crops cultivated in Southeast Asia [1]. Approximately 55 million tons of cassava are produced in Southeast Asian countries per year, accounting for 30% of the global cassava production and valued at more than 10 million US dollars (USD). Thailand is one of the largest exporters of cassava products in the world and has a production capacity of approximately 31 million tons per year. In 2019, the export value of cassava from Thailand was 2.66 billion USD [2].",
+      "textSha256": "f1be9a075f79fd72641f9121f0db84fa7c371969cc792b3aceda828af7e354c2",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f2b0631b5c3a2b53cfcf5142beeb490d529d4c30daeb5642a672f55c60ca1a74",
+      "text": "Disease severity varied significantly between provinces (p<0.05). Disease severity was highest in Prachinburi and Sakaeo provinces and low in Sisaket province (Table 1). Plant age was correlated with the severity of disease symptoms. For example, 1- to 3-month-old infected plants had an average severity of 3.75 (moderate to severe mosaicism), whereas 5- to 7-month-old plants had an average severity score of 2.58 (mild chlorosis). Symptoms caused by cutting-borne disease were more severe than those caused by whitefly-borne infection.",
+      "textSha256": "f2b0631b5c3a2b53cfcf5142beeb490d529d4c30daeb5642a672f55c60ca1a74",
+      "section": "SLCMV symptom severity",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f66c5abeda94e45d4f65d9d8435a1a1b4beb875f9c517aa52ba0eac76ba07e0a",
+      "text": "Field data collected during the survey are summarized in S1 Table. Survey locations were mapped using QGIS (Fig 1). The CMD prevalence data indicated that 80 cassava fields (40%) were infected with CMV. Severe CMD infection was identified in Prachinburi and Sakaeo provinces, whereas fields in Sisaket, Surin, and Buriram provinces showed mild infection. CMD prevalence was 80% in Prachinburi, 43% in Sakaeo, 37% in Burium, 25% in Surin, and 19% in Sisaket provinces (Table 1). Single leaves were collected from 6,120 cassava plants across 201 fields; 1434 were found to contain the virus by PCR analysis. The highest infection rate was in Sakaeo province (61.7%), followed by Prachinburi (20%), Surin (13%), Buriram (4.5%), and Sisaket (0.8%) provinces.",
+      "textSha256": "f66c5abeda94e45d4f65d9d8435a1a1b4beb875f9c517aa52ba0eac76ba07e0a",
+      "section": "SLCMV diagnosis and symptom analysis",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f91de86a1c8a9191d14e8ce53b95d2007fba29d3148f3307fdc64de0c074956f",
+      "text": "The region bordering Thailand and Cambodia is rich in forests and high mountains, which act as a natural barrier to the movement of whiteflies. It is possible that the incidence of CMD in Thailand near the Cambodian border was caused by the exchange of infected cassava planting material among local populations.",
+      "textSha256": "f91de86a1c8a9191d14e8ce53b95d2007fba29d3148f3307fdc64de0c074956f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0252846:f975b89e8054c0296921cf68737f568028e6524e2fe5c5227fd78ddd4d55bcc3",
+      "text": "A CMD outbreak was reported in Stung Treng province, Cambodia in 2016–2017 [13]. Stung Treng is located approximately 300 km from the Thailand border. Thailand is the main distributor of cassava to Cambodia, Laos, and other Southeast Asian countries [28]. CMD could rapidly spread through infected plant material transported across this region. We determined that the CMD outbreak in Thailand was initially caused by infected stem cuttings (primary infection source), and the second wave of the epidemic was caused by CMV transmitted via whiteflies. In Africa, CMD epidemics have been primarily driven by whiteflies [8, 11, 29, 30]; however, in Asia, whiteflies appear to play a secondary role in the spread of CMD. Nonetheless, the results of epidemiologic studies in Ivory Coast, Kenya, and Uganda support our speculation that the spread of CMD into and within the experimental cassava cultivation area was directly related to the number of adult whiteflies present and to the incidence of CMD, as determined by the locality or administrative district where the trials were carried out and where CMD dissemination was widespread. Any subsequent spread of CMD is attributable to the viruliferous whi",
+      "textSha256": "f975b89e8054c0296921cf68737f568028e6524e2fe5c5227fd78ddd4d55bcc3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8504725",
+        "doi": "10.1371/journal.pone.0252846",
+        "url": "https://doi.org/10.1371/journal.pone.0252846",
+        "title": "Survey and molecular detection of Sri Lankan cassava mosaic virus in Thailand",
+        "authors": [
+          "Kingkan Saokham",
+          "Nuannapa Hemniam",
+          "Sukanya Roekwan",
+          "Sirikan Hunsawattanakul",
+          "Jutathip Thawinampan",
+          "Wanwisa Siriwan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8504725/fullTextXML",
+        "retrievalSha256": "5f8b53960dd28fe1e28706accd6623e35cd1db6e925a9f5ff7896e9db8d7eb6d"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

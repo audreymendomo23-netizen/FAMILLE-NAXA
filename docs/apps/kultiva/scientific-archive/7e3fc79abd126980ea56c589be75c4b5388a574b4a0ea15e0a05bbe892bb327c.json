@@ -1,0 +1,803 @@
+{
+  "source": {
+    "pmcid": "PMC13816852",
+    "doi": "10.1007/s11230-026-10315-6",
+    "url": "https://doi.org/10.1007/s11230-026-10315-6",
+    "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+    "authors": [
+      "João Victor Couto",
+      "André Mota Alves",
+      "Luciano Pereira de Negreiros",
+      "Fabiano Paschoal"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+    "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+  },
+  "fragments": [
+    {
+      "id": "10.1007/s11230-026-10315-6:04522f0d6a093acaf684c47363a789c758dfb9dd941e3e99fdabdef152ef0e01",
+      "text": "The identification of the present specimens as members of Ergasilidae was possible by the second antenna modified into a robust prehensile organ, mandibles with two or three spinulate blades, lack of maxilliped in adult females, and leg 4 with one or two segments, or rarely absent (Boxshall & Halsey, 2004). Also, the presence of a 6-segmented antennule, biramous leg 4 with a 2-segmented exopod and 3-segmented endopod, antenna with a single claw and lack of synapomorphies related to other ergasilid genera on adult females enabled the assignment of the new species as Ergasilus (Boxshall & Halsey, 2004; Suárez-Morales & Santana-Piñeros, 2008; Couto et al., 2024a).",
+      "textSha256": "04522f0d6a093acaf684c47363a789c758dfb9dd941e3e99fdabdef152ef0e01",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:0ea0be87cf4aa0a76af14b947eace27a6971cb0a11e0dfc2327db955c43b1550",
+      "text": "The family Pimelodidae currently comprises 116 species across 32 genera of catfishes, found in rivers and/or estuaries from Central to South America (Froese & Pauly, 2026). Until now, 16 species of parasitic copepods were reported infesting pimelodid fish in Brazil: 14 from Ergasilidae and 2 from Lernaeidae Wilson, 1917 (Luque & Tavares, 2007; Luque et al., 2013; Negreiros et al., 2018). Of the 14 ergasilids already found on pimelodid fish, only an unidentified species of Ergasilus has been reported on the gills of P. blochii in the State of Acre (Negreiros et al., 2018). Thus, the present finding represents the second record of Ergasilus from this host species. The description of E. maltai n. sp. from P. blochii contributes to the knowledge of Neotropical ergasilid richness, representing a further step toward expanding our understanding of ergasilid diversity in pimelodid fishes.",
+      "textSha256": "0ea0be87cf4aa0a76af14b947eace27a6971cb0a11e0dfc2327db955c43b1550",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:15acac6b1a85dc9c4122e5f1262373f902211822ec3e36ed8219636258a18162",
+      "text": "Type-species: Ergasilus sieboldi von Nordmann, 1832 by original designation",
+      "textSha256": "15acac6b1a85dc9c4122e5f1262373f902211822ec3e36ed8219636258a18162",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:2181bf7ecddc0e6420316780e2783a9da77955f4bd19cbc895c5dcfa3ff1fbba",
+      "text": "ZooBank registration: urn:lsid:zoobank.org:act:E341FBEA-4E11-4E7C-836F-B177CE5E67D0",
+      "textSha256": "2181bf7ecddc0e6420316780e2783a9da77955f4bd19cbc895c5dcfa3ff1fbba",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:21aefc34d7dce47e94a25fb4e892b62e75f755c1a2ed8181e3a5e6c8bfd6c033",
+      "text": "Although the artificiality of Ergasilus is well established, some species appear to share morphological and biological traits in a consistent manner, as previously hypothesized by El-Rashidy (1996) for Ergasilus parasitizing Mugilidae Jarocki (Mugiliformes). The present species exhibits characteristics of the hypothetical Ergasilus lizae complex-group, which comprises mainly parasites of Mullets, such as: (1) cephalothorax constricted medially (also called “violin-shaped”), (2) maxillule with 3 setae plus process, (3) spinulate seta on maxilla, (4) a process of variable form on the basis of leg 2 and (5) the pattern of ventral spinules on urosome (El-Rashidy, 1996). However, few other species also displaying this morphological pattern have been found on Siluriformes and other host groups, e.g., E. arthrosis, a parasite of Ictaluridae Gill (Siluriformes), Alosidae Svetovidov (Clupeiformes), Centrarchidae Bleeker (Centrarchiformes) and Cichlidae Bonaparte (Cichliformes) (El-Rashidy, 1996; El-Rashidy & Boxshall, 1999; Jiménez-García & Suárez-Morales, 2017). Therefore, to avoid unfounded assertions, we refrain from inferring any evolutionary relationship between the present new species",
+      "textSha256": "21aefc34d7dce47e94a25fb4e892b62e75f755c1a2ed8181e3a5e6c8bfd6c033",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:256ee8bdbb5d305810c21f5da5ba58e06a706d182f7572fd1357469615acbef5",
+      "text": "Leg 5 (Fig. 2d) 2-segmented; protopodal segment small, with 1 outer naked seta; exopod 1-segmented, ornamented with apical row of spinules, with 1 short inner seta, 1 subapical seta and 1 long apical seta.",
+      "textSha256": "256ee8bdbb5d305810c21f5da5ba58e06a706d182f7572fd1357469615acbef5",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:266dab0aefec3b97af6da27f2eb079ba912b63395482a37e368da9dbe0825140",
+      "text": "It should be observed that the presence of two setae on the first segment of antennule in the new species is also a characteristic of E. barbi. This species was originally described by Rahemo (1982), based on females parasitizing the branchial filaments of the Shabout, Arabibarbus grypus (Heckel) (Cyprinidae), from the Tigris River, City of Mosul, North of Iraq. Subsequently, Ho et al. (1996) analyzed the paratypes of E. barbi and concluded that this species is morphologically close to E. mosulensis, with fine differences between species. Therefore, based on Ho et al. (1996), the new species differs from E. barbi by the second endopodal segments of legs 2 and 3 with two setae (vs. one seta in the second endopodal segments of legs 2 and 3 in the latter).",
+      "textSha256": "266dab0aefec3b97af6da27f2eb079ba912b63395482a37e368da9dbe0825140",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:2efc4d7f01a17a0ee63f8790e55a2ef410dd89664ce4d76640b835929e2c9265",
+      "text": "Molecular analyses, specifically DNA extraction and amplification, were unsuccessful despite repeated attempts. This may be attributed to DNA degradation occurring between field collection and the start of laboratory processing.",
+      "textSha256": "2efc4d7f01a17a0ee63f8790e55a2ef410dd89664ce4d76640b835929e2c9265",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:36bf2010c6c9a5e5ed6c66519a0710f83f4ebbb858c03472fd13fba45c6d224e",
+      "text": " and those mentioned above. On the other hand, we emphasize the importance of employing molecular and phylogenetic tools to test hypotheses of this nature, as such approaches may represent an essential first step toward organizing the systematics of Ergasilus.",
+      "textSha256": "36bf2010c6c9a5e5ed6c66519a0710f83f4ebbb858c03472fd13fba45c6d224e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:3f18aa3955b6af58cc3add59013147cf7d7ce9c2eb834fc630101322bfecdad7",
+      "text": "Type-host: Bloch’s catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae)",
+      "textSha256": "3f18aa3955b6af58cc3add59013147cf7d7ce9c2eb834fc630101322bfecdad7",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:4a13ed2301c35ff9b395d9a80736d108094fcc453ff09be38d8326659f004e23",
+      "text": "Leg 4 (Fig. 3d) coxa unarmed, with row of spinules on outer margin. Basis with outer naked seta and two inner rows of spinules posteriorly. Exopod 2-segmented, first segment plumose on inner margin, and with 2 rows of spinules on outer margin of all segments; first segment with outer spine; second segment with 1 semi-pinnate seta, pinnate on outer margin and plumose on inner margin, and 4 plumose setae. Endopod 3-segmented, first and second segments plumose on outer margins, and with row of spinules on outer margin of all segments; first segment with inner plumose seta; second segment with 2 plumose inner setae; third segment with apical spine bearing denticulation on outer margin only and 3 plumose setae.",
+      "textSha256": "4a13ed2301c35ff9b395d9a80736d108094fcc453ff09be38d8326659f004e23",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:508eca895bf0ca892e21407039c744bd69c53752fbe960aae1f717adf4f63a4e",
+      "text": "In general, the body form, the morphology of antenna and the biramous legs are the most important diagnostic features for species in Ergasilus (Suárez-Morales & Santana-Piñeros, 2008; Couto et al., 2024a). According to Walter and Boxshall (2026), the genus Ergasilus currently comprises 168 species; however, only eight species have the cephalothorax constricted medially, second antenna lacking inflated membranes, leg 1 with 3-segmented endopod and leg 4 with 2-segmented exopod and 3-segmented endopod, as in the new species: Ergasilus arthrosis Roberts, 1969, E. bahiensis Amado & Rocha, 1996, E. barbi Rahemo, 1982, E. brari Battish & Brar, 1990, E. italicus Míč, Hodová, Šimková, Benovics, Šanda, Vukić & Seifertová, 2025, E. lizae Krøyer, 1863, E. mosulensis Rahemo, 1982 and E. parabahiensis El-Rashidy & Boxshall, 1999 (Roberts, 1969; Rahemo, 1982; Battish & Brar, 1990; Amado & Rocha, 1996; El-Rashidy 1996; El-Rashidy & Boxshall, 1999, 2002; Varella et al., 2019; Míč et al., 2025). However, E. maltai n. sp. can be clearly differentiated from these congeners by the outer spine on the last exopodal segment of legs 2 and 3 (vs. absent in the congeners listed above) (Roberts, 1969; Rahemo",
+      "textSha256": "508eca895bf0ca892e21407039c744bd69c53752fbe960aae1f717adf4f63a4e",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:509480e1c1b15cc486eb30e769b671e31828ff0cffee6433d8dd8162d7fb9c79",
+      "text": "Two specimens of P. blochii (total body length 20–24 cm; mean ± standard deviation 22 ± 2.8 cm) were purchased from local fishermen at Amapá Lake (10°03′07″S, 67°50′52″W), municipality of Rio Branco, State of Acre, North Brazil. Copepods were collected either by washing gill filaments under running water or by detaching them with a needle and subsequently preserved in 80% ethanol, for morphological analysis, and in 100% ethanol (and stored at − 20°C) for molecular procedures. For morphological observation under a light microscopy, parasite specimens were cleared in 85% lactic acid. Whenever necessary, some specimens were dissected to allow detailed examination of the armature and/or ornamentation of the appendages (i.e., antenna, antennules, and swimming legs). Whole and dissected copepods were examined using the wooden slide procedure described by Humes and Gooding (1964). Drawings were made using a drawing tube attached to an Olympus CH2 microscope. Measurements were based on 10 adult females and are given by range followed by the mean and standard deviation in parentheses. All measurements are in micrometers unless otherwise stated. The descriptive terminology and classification",
+      "textSha256": "509480e1c1b15cc486eb30e769b671e31828ff0cffee6433d8dd8162d7fb9c79",
+      "section": "Materials and methods",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:5f5e093bc05326df33e0dc2f0eabc5c75fa60190d889b747af7864b4eb0c5219",
+      "text": "In addition, the new species differs from all of the morphologically most similar congeners (except E. barbi), by having the first segment on antennule with two setae (vs. three setae in the congeners listed in the previous paragraph) (Roberts, 1969; Rahemo, 1982; Battish & Brar, 1990; Amado & Rocha, 1996; El-Rashidy, 1996; El-Rashidy & Boxshall, 2002; Varella et al., 2019; Míč et al., 2025). Moreover, Ergasilus maltai n. sp. differs from E. bahiensis, E. brari, E. italicus, E. lizae, E. mosulensis and E. parabahiensis by the basis of leg 2 with a hook-shaped protrusion between insertion of rami (vs. spiniform protrusion on E. lizae and lacking protrusion on E. mosulensis, E. bahiensis, E. brari, E. italicus, and E. parabahiensis) (Roberts, 1969; Rahemo, 1982; Battish & Brar, 1990; Amado & Rocha, 1996; El-Rashidy, 1996; El-Rashidy & Boxshall, 2002; Varella et al., 2019; Míč et al., 2025).",
+      "textSha256": "5f5e093bc05326df33e0dc2f0eabc5c75fa60190d889b747af7864b4eb0c5219",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:70a5bd730421ae777c34e79d6e9cbd5338f35d69b76cd07b6ce832f7df67b20e",
+      "text": "Before this study, Negreiros et al. (2018) examined 160 specimens of P. blochii collected in the Acre river, Municipality of Rio Branco and in the Iaco river, Municipality of Sena Madureira, and reported the presence of Ergasilus sp. from the gills of the type host. The specimens recorded by Negreiros et al. (2018) may correspond to E. maltai n. sp., especially because the type locality (Amapá lake) is part of the Acre River. However, this record needs future confirmation, because the material studied by Negreiros et al. (2018) could not be assessed since it was not deposited in a collection.",
+      "textSha256": "70a5bd730421ae777c34e79d6e9cbd5338f35d69b76cd07b6ce832f7df67b20e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:794854d6c458a499de402f63003c3d15ae25eee68d9db33441b531e3db4dbbaa",
+      "text": "Type-locality: Amapá Lake, State of Acre, North Brazil (10°03′07″S, 67°50′52″W).",
+      "textSha256": "794854d6c458a499de402f63003c3d15ae25eee68d9db33441b531e3db4dbbaa",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:8f166a99af159b322ece4cb233c9e0f089d4f97c87c7ba470649128ba25a1eee",
+      "text": "Etymology: The specific name maltai was given in honor of Dr. José Celso de Oliveira Malta, from the Instituto de Pesquisas da Amazônia (INPA), State of Amazonas, Brazil, for his contributions to the study of fish parasites in the Amazon basin, particularly ergasilid copepods.",
+      "textSha256": "8f166a99af159b322ece4cb233c9e0f089d4f97c87c7ba470649128ba25a1eee",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:92031110a9afa87b323828cdd782823faab6891d402eb8d5907777f1b0678fbf",
+      "text": "During a parasitological survey of specimens of the Bloch's catfish P. blochii from the Brazilian Amazon, several parasitic copepods were recovered from gills. A detailed morphological study of these specimens revealed that they represent a new species of Ergasilus, which is described herein.",
+      "textSha256": "92031110a9afa87b323828cdd782823faab6891d402eb8d5907777f1b0678fbf",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:957a27cf39d7e38d996a5f6c627e5d57d882b1b10574c8274ec465d14d2aed2f",
+      "text": "Type-material: Holotype female (MZUSP-50638) and 9 paratype females (MZUSP-50639).",
+      "textSha256": "957a27cf39d7e38d996a5f6c627e5d57d882b1b10574c8274ec465d14d2aed2f",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:a44bfd1110818cb9f688710fc0d4260a36139123a8f7c4f9067674aa4bdedd67",
+      "text": " of copepods follow Boxshall and Halsey (2004). Prevalence and abundance terminology are according to Bush et al. (1997). Host identification was based on Froese and Pauly (2026) and their nomenclature and classification were updated according to Eschmeyer’s Catalog of Fishes (Fricke et al., 2026). In an attempt to obtain molecular data, DNA isolation and amplification of partial fragments of 18S, 28S (ribosomal DNA) and cox1 (mitochondrial DNA) genes were performed (check Supplementary File 1 for the full protocols). Type specimens were deposited in the Coleção Carcinológica do Museu de Zoologia da Universidade de São Paulo (MZUSP), Brazil.",
+      "textSha256": "a44bfd1110818cb9f688710fc0d4260a36139123a8f7c4f9067674aa4bdedd67",
+      "section": "Materials and methods",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:abf2916d80b976d0730788628c097d56b964fbe42470187e4edf4de374c6821b",
+      "text": "The catfish family Pimelodidae Bonaparte represents one of the most diverse lineages in the Neotropical region, with species richness peaking within the Amazon and Orinoco basins (Nelson et al., 2016; Froese & Pauly, 2026). Pimelodus blochii Valenciennes is a pimelodid fish distributed across all major river systems in the South America continent (Froese & Pauly, 2026). This species commonly occurs in the lower reaches of large rivers, such as the Amazon and Orinoco basins and feeds on small fishes, insects and frequently detritus (Froese & Pauly, 2026). To date, two species of copepods have been reported parasitizing P. blochii in Brazil, namely, Lernaea cyprinacea Linnaeus, 1758 and an unidentified species of Ergasilus (Luque & Tavares, 2007; Luque et al., 2013; Negreiros et al., 2018).",
+      "textSha256": "abf2916d80b976d0730788628c097d56b964fbe42470187e4edf4de374c6821b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:bc42e4ba834488e8b7e30e344be134ad9c9223a4619bf1bdbf29c4df78d33353",
+      "text": "Leg 2 (Fig. 3b) coxa unarmed, with row of spinules on outer margin. Basis with outer naked seta, two inner rows of spinules posteriorly and posterior hook-shaped protrusion between rami insertion (Supplementary File 2). Exopod 3-segmented, first segment plumose on inner margin, and with 2 rows of spinules on outer margin of all segments; first segment longest, with small outer spine; second segment with inner plumose seta; third segment, with small outer spine, 1 semi-pinnate seta, pinnate on outer margin and plumose on inner margin, and 5 plumose setae. Endopod 3-segmented, first and second segments plumose on outer margins, and with row of spinules on outer margin of all segments; first segment with plumose inner seta; second segment with 2 plumose inner setae; third segment with apical spine and 4 plumose setae.",
+      "textSha256": "bc42e4ba834488e8b7e30e344be134ad9c9223a4619bf1bdbf29c4df78d33353",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:d09c74de6fd7b5d7e87f19788a1e5b75e62b809d9caaeeacbabab97474a474d3",
+      "text": "Leg 1 (Fig. 3a) coxa unarmed, with row of spinules on outer margin. Basis with outer naked seta and patch of spinules on posteroventral margin. Exopod 3-segmented, first segment plumose on inner margin, and with 2 rows of spinules on outer margin of all segments; first segment with outer spine; second segment with outer spine and inner plumose seta; third segment with 2 unequal subapical spines bearing denticulation on outer margin only, 1 semi-pinnate seta, pinnate on outer margin and plumose on inner margin, and 4 plumose setae. Endopod 3-segmented, first and second segments plumose on outer margins, and with row of spinules on outer margin of all segments; first and second segments with plumose inner seta each; third segment with 2 unequal spines bearing denticulation on outer margin only and 4 plumose setae.",
+      "textSha256": "d09c74de6fd7b5d7e87f19788a1e5b75e62b809d9caaeeacbabab97474a474d3",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:d2bea965e3052fb14c24210f536aba298cab87da36891310fd597cc8ff3c679d",
+      "text": "Prevalence and mean abundance: 50% (1 fish infested out of 2 examined); mean of 13.5 copepods per fish (range 0–27).",
+      "textSha256": "d2bea965e3052fb14c24210f536aba298cab87da36891310fd597cc8ff3c679d",
+      "section": "Systematics",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:d527456e3db442165ccf8704ca971cd81cd60fd6eef6b6cf64d688c1df694e85",
+      "text": "Leg 3 (Fig. 3c) similar to Leg 2, except by lacking a hook-shaped protrusion between rami insertion.",
+      "textSha256": "d527456e3db442165ccf8704ca971cd81cd60fd6eef6b6cf64d688c1df694e85",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:d9c1b0b002fdf36395601b01f5c12c3c067dcc35674da9e74e7fc36f84e11288",
+      "text": ", 1982; Battish & Brar, 1990; Amado & Rocha, 1996; El-Rashidy, 1996; El-Rashidy & Boxshall, 2002; Varella et al., 2019; Míč et al., 2025).",
+      "textSha256": "d9c1b0b002fdf36395601b01f5c12c3c067dcc35674da9e74e7fc36f84e11288",
+      "section": "Remarks",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:dc5d30f55b6ac2b60d62f3cd1143694a1c99a1f08b906e4d83a5e3b50c5bd5a1",
+      "text": "Antennule 6-segmented (Fig. 1d), tapering distally, aesthetascs present on fourth, fifth and sixth segments; setal formula as follows: 2: 13: 4: 3 + ae: 1 + ae: 5 + ae: all setae naked. Rostrum not observed. Antenna (Fig. 1e) comprising coxobasis and 3-segmented endopod with terminal claw distally recurved. Coxobasis short, armed with distal small naked seta; membrane between coxobasis and first endopodal segment not inflated. First endopodal segment longest, nearly 2.3× longer than coxobasis, armed with spiniform element inserted on cuticular elevation on inner margin; second endopodal segment longer than wide, about 1.7× longer than coxobasis, with 2 spiniform elements along inner margin, both inserted on cuticular elevations; third endopodal segment vestigial, with small outer seta, bearing long claw, curved apically, measuring about half of second endopodal segment.",
+      "textSha256": "dc5d30f55b6ac2b60d62f3cd1143694a1c99a1f08b906e4d83a5e3b50c5bd5a1",
+      "section": "Description",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:e70d9b5f97b44cfcdc6e628f07d17f54c18c5cdf2483979aad476628f234cee5",
+      "text": "The Family Ergasilidae Burmeister, 1835 consists of parasitic copepods generally found on actinopterygian hosts, but also occurring on elasmobranchs and rarely on bivalve mollusks (Boxshall & Halsey, 2004; Boxshall & Defaye, 2008; Couto et al., 2024a). This family includes approximately 280 species across 30 valid genera worldwide, in which the genus Ergasilus being the richest (Walter & Boxshall, 2026). With the exception of Antarctica, ergasilids can be found in all continents, but most of its species’ richness is observed in the Neotropical region (Boxshall & Defaye, 2008; Couto et al., 2024a). In Brazil, ergasilids are the most commonly reported parasitic copepods, currently with 77 species distributed across 18 genera; however, their true diversity and geographical distribution remain poorly understood due to insufficient sampling (Luque & Tavares, 2007; Luque et al., 2013; Couto et al., 2024a, b).",
+      "textSha256": "e70d9b5f97b44cfcdc6e628f07d17f54c18c5cdf2483979aad476628f234cee5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s11230-026-10315-6:ff0dce1300f98565cf0b72f6507b66af5e43e774fb99fdc5df5c82c2d580a8fc",
+      "text": "The majority of the neotropical ergasilids are concentrated in the Amazon river basin (Thatcher, 1998; Couto et al., 2024a, b). Despite the concentration of records in the Amazon, some authors believe that the parasite fauna of many potential fish hosts remains insufficiently investigated, suggesting that a significant fauna of ergasilid copepods is yet to be discovered (Couto et al., 2024a, b; Narciso et al., 2024). It becomes even more relevant given the current vulnerable and impacted status faced by several amazonian water flows (Souza-Costa et al., 2021; Moulatlet et al., 2023). A scenario that warns of the fact that some parasite species may become extinct before they are formally described. Thus, the present description of a new species of Ergasilus from an amazonian catfish enhances the knowledge regarding such interesting group of parasites as well as reinforces the importance of the preservation of the Amazon rainforest and its aquatic environments.",
+      "textSha256": "ff0dce1300f98565cf0b72f6507b66af5e43e774fb99fdc5df5c82c2d580a8fc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13816852",
+        "doi": "10.1007/s11230-026-10315-6",
+        "url": "https://doi.org/10.1007/s11230-026-10315-6",
+        "title": "A new species of ergasilid copepod (Cyclopoida: Ergasilidae) parasitic on the Bloch's catfish Pimelodus blochii Valenciennes (Siluriformes: Pimelodidae) in the western Brazilian Amazon",
+        "authors": [
+          "João Victor Couto",
+          "André Mota Alves",
+          "Luciano Pereira de Negreiros",
+          "Fabiano Paschoal"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13816852/fullTextXML",
+        "retrievalSha256": "058784196d471fac81ea5775c8cd25540c70f23208475a446025cf5c3b59e056"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

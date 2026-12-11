@@ -1,0 +1,542 @@
+{
+  "source": {
+    "pmcid": "PMC4411031",
+    "doi": "10.1371/journal.pone.0124022",
+    "url": "https://doi.org/10.1371/journal.pone.0124022",
+    "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+    "authors": [
+      "Yin Yan",
+      "Yi Qun Zhou",
+      "Cheng Hua Liang"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+    "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0124022:05940fa8153112a2e27674c06dedfb9ad738e6b2e4d139923093d444c926d86d",
+      "text": "The effect of phosphate fertilizer dose on Cd immobilization was tested on two phosphate fertilizers, namely, DAP and MPP, which effectively decrease the TCLP extractable Cd concentration at 44.05% and 48.73% reductions, respectively (Fig 1). The variation of Cd leachability as a function of phosphate dose is presented in Fig 3. As a result, the TCLP extractable Cd concentration in soils with DAP and MPP amendment decreased after 28 d immobilization as phosphate dose (based on the molar ratio of PO4 3- to Cd) increased from 0 (no addition) to 2:3, 3:2, 2:1, and 4:1. The best treatment efficiency was under the PO4/Cd molar ratio of 4:1, and the greatest Cd reduction values were 39.70% and 41.41% (Fig 3). A comparison between DAP and MPP at the most effective dose at 4:1 revealed that MPP was more effective than DAP because the TCLP extractable Cd concentration in MPP-treated soils was lower than that in DAP-treated soils. This finding may be attributed to the soil available phosphate concentration released by fertilizers. It was also found that N fertilization increased the bioavailable of Cd and reduced Cd accumulation [22, 23]. A larger amount of MPP than DAP resulted in greater a",
+      "textSha256": "05940fa8153112a2e27674c06dedfb9ad738e6b2e4d139923093d444c926d86d",
+      "section": "3.3 Dosage of different phosphate fertilizer treatments",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:0d8c99ce7f8800c826dac99284fe3b8f8feb1e542f6b06d441a96533524e764f",
+      "text": "This immobilization mechanism has recently become widely used in the case of Pb-contaminated soils, and phosphates have served an important function in the immobilization of Pb-contaminated soils. Although phosphate amendments have mainly been applied to remediate Pb-contaminated soil, these alterations may also be applicable to other metals, such as Cd [15], which frequently occur simultaneously with Pb in soils. Nevertheless, the effectiveness of the use of phosphate to immobilize other metals, such as Cd, and its mechanisms remain poorly understood.",
+      "textSha256": "0d8c99ce7f8800c826dac99284fe3b8f8feb1e542f6b06d441a96533524e764f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:1ed875363b159e686960b6b8ce77436717cafbbe4620df519678fb6556988e1c",
+      "text": "Following soil treatment with phosphate fertilizers, representative samples from each container were subjected to several leaching tests to evaluate the efficiency of phosphates for Cd immobilization, as well as Cd availability.",
+      "textSha256": "1ed875363b159e686960b6b8ce77436717cafbbe4620df519678fb6556988e1c",
+      "section": "2.3. Chemical tests",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:3bfd8edd6ed36d19ff0d57e17d0b06274fdf083df9a4c85183cc017730eeee48",
+      "text": "The chemical properties of phosphate fertilizers used in the experiment are presented in Table 3. TCP is insoluble in water as compared with three other phosphate fertilizers",
+      "textSha256": "3bfd8edd6ed36d19ff0d57e17d0b06274fdf083df9a4c85183cc017730eeee48",
+      "section": "3.1 Characterization of phosphate fertilizers in the study",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:3dfa6e36078e9f05805f372395fb309063afe3bf9f473127b5744e66280c0e4b",
+      "text": "The soil was prepared by adding cadmium nitrate solution (AR grade) to air-dried soil to yield a concentration of approximately 100 mg/kg. The soil was mixed to achieve homogeneity and then left to stand at 25°C for a week. The soil was then air-dried and stored in plastic containers for physical and chemical characterization, as well as subsequent immobilization tests.",
+      "textSha256": "3dfa6e36078e9f05805f372395fb309063afe3bf9f473127b5744e66280c0e4b",
+      "section": "2.1. Soil preparation and characterization",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:3eb565a9267a38c1eb02360151b3ee3e5a218db5087b73b3915c034b8441674c",
+      "text": "This research showed that the extractable Cd concentration decreased when contaminated soil was immobilized with phosphate fertilizers. Extractable Cd concentration was reduced, as evidenced by the TCLP test and sequential extraction analysis. Of all the treatments, MPP was the most effective stabilizing agent with the highest reduction (48.73%) of Cd concentration compared with the control. The addition of MPP can result in the greatest release of soil available phosphate, which mainly influences immobilization efficiency. DAP was highly effective in stabilizing Cd extracted from contaminated soil with a reduction of 44.05%. It was also found that N fertilization increased the bioavailable of Cd and reduced Cd accumulation. By contrast, SSP and TCP exhibited low efficiency. Potential negative effect of Ca2+ due to fertilizers on Cd stability was found. Both of MPP and DAP were highly effective because they were pure phosphate fertilizers. Meanwhile, SSP and TCP were commercial fertilizers. Pure fertilizers released more soil available phosphate concentration than commercial fertilizers. The extractable Cd concentration decreased by increasing phosphate addition dose. The greatest ",
+      "textSha256": "3eb565a9267a38c1eb02360151b3ee3e5a218db5087b73b3915c034b8441674c",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:635707cdff86b47e639f552539b69213d83caf44c61d49ca36d34f7aa8a5561f",
+      "text": "Research on Cd immobilization with various phosphate fertilizers is still needed, this work thus aims to evaluate the efficiency of four different kinds of phosphate fertilizers, namely, diammonium phosphate (DAP), potassium phosphate monobasic (MPP), calcium superphosphateon (SSP), and calcium phosphate tribasic (TCP), for the immobilization of Cd in contaminated soils. Factors affecting treatment, such as phosphate dose and immobilization time, were also analyzed.",
+      "textSha256": "635707cdff86b47e639f552539b69213d83caf44c61d49ca36d34f7aa8a5561f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:6a656a7ab29651f832a82aac4d008ee6cc242c04bb2276943e70704de8d271b1",
+      "text": "immobilization dose was found to be at 4 molar PO4 to 1 molar Cd. Although DAP and MPP are highly effective in reducing extractable Cd concentration, the addition of both fertilizers did not result in P elution in this work. Co-additions of limiting materials with phosphate fertilizers may be essential to offset potential soil acidification.",
+      "textSha256": "6a656a7ab29651f832a82aac4d008ee6cc242c04bb2276943e70704de8d271b1",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:8a697f15441c65aa3b06b17ad8174bb5dd0f697c706b429eb5e044f92a2fc439",
+      "text": "To investigate the efficiency of applying phosphate fertilizers and to show the effect of phosphate addition on fractions of Cd in soils, sequential extraction analysis was performed. All phosphate additions resulted in a significant decrease in the SE fraction of Cd, and applying phosphate fertilizers increased the other four fractions of Cd. However, this effect was not significant (Fig 2). These findings imply that phosphate fertilizers may be a “bridge” between soil and sorbed heavy metals [21]. The SE fraction of Cd concentration decreased from 85.25 mg/kg (in the control) to 51.96, 71.10, 65.00, and 69.60 mg/kg after 50 d immobilization with TCP, SSP, DAP, and MPP, respectively. Compared with the control, the addition of all used phosphate fertilizers can cause the conversion of mobile forms of Cd into more stable forms.",
+      "textSha256": "8a697f15441c65aa3b06b17ad8174bb5dd0f697c706b429eb5e044f92a2fc439",
+      "section": "3.2 Treatment of different phosphate fertilizers",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:8bacd95c2c54a2d4baf460454ce9c516d5c130fcf2f2c91201f38a7036595d83",
+      "text": "The TCLP extractable Cd concentration in DAP and MPP treated soils at various times is presented in Fig 5. The extractable Cd concentration and soil available phosphate concentration in DAP treated soil decreased with increasing immobilization time from 0 d to 50 d. However, the extractable Cd concentration and soil available phosphate concentration in MPP treated soil initially decreased, but then increased at 28 d, after which it again decreased. The greatest treatment efficiency was achieved at immobilization time of 50 d. Compared with DAP, MPP was more effective as a stabilizing agents.",
+      "textSha256": "8bacd95c2c54a2d4baf460454ce9c516d5c130fcf2f2c91201f38a7036595d83",
+      "section": "3.4 Treatment of immobilization time",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:8e63c3fd479835e8940205efcbeb77173f469826e503ca8b61fc92ffe522343f",
+      "text": "The sequential extraction developed by Tessier et al. [17] was used to estimate the availability and chemical speciation of Cd in treated and untreated soils. This procedure was developed for tropical soils and extracts metal associated with five fractions: (1) soluble—exchangeable, (2) bound to carbonates or weakly specifically adsorbed, (3) bound to Fe-Mn oxides, (4) bound to organic matter, and (5) residual. Sequential extractions were performed in triplicate using 1 g of air-dried soils. Soil samples were then placed in 50 ml polycarbonate centrifuge tubes and mixed with various reagents in a step-wise manner. The suspensions were equilibrated as described in Table 2.",
+      "textSha256": "8e63c3fd479835e8940205efcbeb77173f469826e503ca8b61fc92ffe522343f",
+      "section": "2.3.2. Sequential extraction analysis",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:a5b1955a0a2835ddb8f0d63212b7a29faee75754f7c33ccf76de26b33c31bb4d",
+      "text": "All extractions of treated samples were conducted in triplicate in acid-washed (5% HNO3) polycarbonate centrifuge tubes and filtered through a 0.2 μm membrane (Schleicher & Schuell, Germany). All chemicals used in this study were of analytical grade or better. Double deionized water was used. Soil pH was measured in 1:2.5 soil/water (v/w) suspensions with PHS-3C. Available phosphate in soil was determined by the colorimetric method using Olsen solution [18]. Total cadmium concentrations in soil were determined through a total microwave digestion of 0.5 g of soil with concentrated acids (10 ml of HNO3 and 5 ml of HClO4). The resulting extracts, as well as those from the sequential extraction procedures, and soil leachates from TCLP were filtered through 0.45 μm membrane filters, acidified with HNO3, and stored at 2°C to 5°C until analysis. Cd concentrations were analyzed by flame atomic absorption spectrophotometer (Flame AAS, AA320N).",
+      "textSha256": "a5b1955a0a2835ddb8f0d63212b7a29faee75754f7c33ccf76de26b33c31bb4d",
+      "section": "2.3.3. Analytical methods",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:a7505db045c419682807ac6224e815f481211d81a72938aa787c40b6a381919c",
+      "text": "The influence of phosphate treatment on TCLP extractable Cd and soil-available phosphate is shown in Fig 1. TCLP extractable Cd concentration can be significantly decreased after application of TCP, SSP, DAP, and MPP treatment to the contaminated soils with reductions of 16.52%, 20.51%, 44.05%, and 48.73%, respectively, as compared with the control sample. Variation in efficiency immobilization is attributed to the available phosphate released by each phosphate fertilizer. As shown in Fig 1, treating the soil through the application of phosphate causes a significant increase in available phosphate. The available phosphate concentration increased from 18.04 (controlled) to 113.55, 291.21, 803.02, and 827.61 mg/kg after 50 d immobilization with TCP, SSP, DAP, and MPP, respectively. Among the used phosphate fertilizers, MPP and DAP are pure phosphorus reagents, whereas SSP and TCP are commercial reagents, thus making SSP and TCP less reactive than MPP and DAP in supplying available phosphate to stabilize Cd. Moreover, an influence from calcium ion on the stability of Cd was seen. The important role of Ca2+ in Cd immobilization has been proved by many authors [19, 20].",
+      "textSha256": "a7505db045c419682807ac6224e815f481211d81a72938aa787c40b6a381919c",
+      "section": "3.2 Treatment of different phosphate fertilizers",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:ac9dc4b7c416355efee4ee72122880e82de2b8fc0fc0f72a996b8e1201d9c57f",
+      "text": "The demand for Cd immobilization has increased with its increasing content in soil environment over the last decades [2]. Among the varieties of promising remediation technologies [3–8], in situ chemical immobilization is an effective remediation technology that may reduce the extractable potential of heavy metals. Furthermore, phosphate fertilizers are considered as cost-effective materials for immobilization. The addition of phosphate fertilizers can cause a reaction between metal ions in soils and phosphate [9–11]. Fertilizers could alter soil characteristics, such as pH, available phosphate, and surface charge, or could directly react with metal ions in soils. As a result, phosphate treatment can induce a shift in the mobile forms of heavy metals toward more stable forms. The aim of immobilization is the reduction in the bioavailable fraction of metals, either through increased metal sorption or precipitation or through the formation of discrete minerals [12–14].",
+      "textSha256": "ac9dc4b7c416355efee4ee72122880e82de2b8fc0fc0f72a996b8e1201d9c57f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:b936f91ca64bc6a77bce0e522ed4bd61b8d9eadc1680c3466951478670f69f17",
+      "text": "The TCLP test used in this study was modified from the original methods described by the USEPA (1986). The modified TCLP method is based on soil pH and buffer capacity to develop two kinds extracting solution. No. 1 Extracting solution (used when pH < 5): A 5.7 ml aliquot of glacial acetic acid and 64.3 ml aliquot of sodium hydroxide were diluted to 1.0 L with deionized water. The pH of the extracting solution was 4.93±0.05. No. 2 Extracting solution (used when pH>5): A 5.7 ml aliquot of glacial acetic acid was diluted to 1.0 L with deionized water. The pH of the extracting solution was 2.88±0.05. A 20 ml extracting solution was added to a 50 ml polycarbonate centrifuge tube containing 1.000 g of test soil. The tube was sealed with a cap and placed on an end-over-end shaker at 30±2 r/min for 18 h at 25°C. After extraction, separation was performed via centrifugation (J2-21, Beckman, USA) at 4,000 r/min for 30 min. The buffer solution pH was adjusted using 1 mol·L-1 HNO3 and 1 mol·L-1 NaOH.",
+      "textSha256": "b936f91ca64bc6a77bce0e522ed4bd61b8d9eadc1680c3466951478670f69f17",
+      "section": "2.3.1. TCLP leaching test",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:c654cc233a55d96a3708f49d09cb6ddfec8843ec7665faf055031d6a8acb0f16",
+      "text": "Heavy metal contamination in soils is undoubtedly one of the major issues in modern soil science. Such heavy metal contamination may adversely affect water resources, soil ecology, and agricultural product quality while causing serious health problems for humans and animals. Mining, processing, and smelting activities, industrial wastes, as well as sewage irrigation are all major Cd sources [1]. Therefore, increasing awareness of the public health hazard presented by Cd has necessitated the restoration of Cd-contaminated soils.",
+      "textSha256": "c654cc233a55d96a3708f49d09cb6ddfec8843ec7665faf055031d6a8acb0f16",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:c74ead187fd6bacf270d4388ce77b8c15c002b8ce4ec8812b783d1d89db8aebd",
+      "text": "vailable phosphate of fertilizers to stabilize Cd in soil. The application of phosphate was found to increase the available phosphate efficiently. Furthermore, the change in soil available phosphate was significant when the phosphate dose was increased (Fig 3). The results suggest that TCLP extractable Cd concentration was significantly negatively correlated with soil available phosphate concentration.",
+      "textSha256": "c74ead187fd6bacf270d4388ce77b8c15c002b8ce4ec8812b783d1d89db8aebd",
+      "section": "3.3 Dosage of different phosphate fertilizer treatments",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:da6efd7c5d45883a806804094c37a4c055f18814e139a11bcc03a551bd468918",
+      "text": "The soil used was collected from meadow soil, Yuhong District, Shenyang City, Liaoning Province, China (latitude 41°39′N, longitude 123°05′E). The soil was classified as loam [16]. The amount of total Cd was 0.07 mg/kg, which exceeded the allowed figure. The experiment was initiated in 2013. Before this period, the field was an open vegetable plot. No specific permissions were required for this location. In October 2012, the soil sample was excavated from the surface layer (0–0.2 m), transferred to plastic bags, and transported to the laboratory. The samples were mixed prior to analysis. The air-dried samples were passed through a 2 mm sieve, and the visible crop residue and roots were removed. The most important characteristics are presented in Table 1.",
+      "textSha256": "da6efd7c5d45883a806804094c37a4c055f18814e139a11bcc03a551bd468918",
+      "section": "2.1. Soil preparation and characterization",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:e570b60ad5bd8ff7bca1bac92219113c410ff6483c507940dd7a0956dc2f72dd",
+      "text": "The results of sequential extraction of Cd are shown in Fig 4. Both phosphate amendments (DAP and MPP) resulted in a significant shift in the mobile forms of Cd to stable forms. Fig 4 shows the changes in the fractions of five operationally defined Cd species in the soils treated with five different doses of fertilizers. In the control sample, the most abundant fraction of Cd was the soluble—exchangeable (SE) fraction, which was 87.90 mg/kg (87.9% of the total Cd content). This result is in line with that of Sungur et al. [19] who found that the quantity of the mobile fractions of Cd was higher than that of the immobile fractions. Compared with that in the control sample, the Cd concentration of SE was decreased, whereas an increase in Cd associated with the four other fractions was observed in both DAP and MPP treated soils. Furthermore, the shift of Cd speciation was obviously observed once the phosphate dose (based on the molar ratio of PO4 to Cd) increased from 0 (no addition) to 2:3, 3:2, 2:1, and 4:1.",
+      "textSha256": "e570b60ad5bd8ff7bca1bac92219113c410ff6483c507940dd7a0956dc2f72dd",
+      "section": "3.3 Dosage of different phosphate fertilizer treatments",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124022:f85e5012f491c93d7a171849f3093bf3c65aefa075dd5db95a0fd11d749e833a",
+      "text": "Four chemical treatment materials, namely, DAP, MPP, SSP, and TCP, were evaluated in terms of TCLP extractable Cd extraction. The phosphate dose was calculated on the basis of the molar ratio of PO4 3- in fertilizer to the total concentration of Cd in soil, i.e., 100 mg Cd per kg of soil. The addition of phosphates at a molar ratio 2 mole/mole corresponds to 4.7 g of DAP per kg of soil for this particular soil sample. Each immobilization test included 50 g soil, a predetermined weight ratio of phosphate fertilizer to dry soil weight, and amounts of water sufficient to reach soil saturation level. All materials were thoroughly mixed in a plastic container. Five molar ratios of PO4/Cd were tested: 0 (no addition), 2:3, 3:2, 2:1, and 4:1. Soil samples were collected five times over a 50 d testing period. To promote the chemical reactions between Cd ions retained in soil and the phosphate additive, the containers were systematically hydrated and kept saturated for approximately 50 d.",
+      "textSha256": "f85e5012f491c93d7a171849f3093bf3c65aefa075dd5db95a0fd11d749e833a",
+      "section": "2.2. Chemical immobilization treatments",
+      "source": {
+        "pmcid": "PMC4411031",
+        "doi": "10.1371/journal.pone.0124022",
+        "url": "https://doi.org/10.1371/journal.pone.0124022",
+        "title": "Evaluation of Phosphate Fertilizers for the Immobilization of Cd in Contaminated Soils",
+        "authors": [
+          "Yin Yan",
+          "Yi Qun Zhou",
+          "Cheng Hua Liang"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4411031/fullTextXML",
+        "retrievalSha256": "ea791cb5b37d9f47269018aa261e22585c3ec8bb40591021cea89e626d67ec18"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

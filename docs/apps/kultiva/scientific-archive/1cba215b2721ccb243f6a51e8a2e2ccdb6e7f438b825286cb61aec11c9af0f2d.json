@@ -1,0 +1,2087 @@
+{
+  "source": {
+    "pmcid": "PMC13755280",
+    "doi": "10.3389/frai.2026.1913825",
+    "url": "https://doi.org/10.3389/frai.2026.1913825",
+    "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+    "authors": [
+      "Hira Batool",
+      "Mohsin Murad",
+      "Sultan Daud Khan",
+      "Amr Munshi",
+      "Majid Alotaibi",
+      "Muhammad I. Masud"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+    "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/frai.2026.1913825:024e7cdb8674c2f190892a81d6a34d3f49c4f2fb3cb40a712d948551e067ebfb",
+      "text": "The curl class behaves differently. Its F1-score of 0.82 is the lowest of the four and falls below the 0.88 obtained by the CNN-only and hybrid baselines. The precision and recall for this class are 0.83 and 0.81, so the errors are split between missed curl patches and other classes predicted as curl, rather than concentrated on one side. Curl is represented by only 25 patches in the locked test set, which places a 95% confidence interval of roughly [0.61, 0.91] on its recall. The corresponding interval for slug, with 810 test patches, spans about [0.98, 0.99]. The curl figure is therefore an unstable estimate, and the difference between 0.82 and the 0.88 of the baseline configurations is well inside the range that this sample size can resolve. Curl is also the rarest class in the original dataset, with 54 source images, so few examples are available at either training or test time.",
+      "textSha256": "024e7cdb8674c2f190892a81d6a34d3f49c4f2fb3cb40a712d948551e067ebfb",
+      "section": "Per-class performance analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:02a6c22e909384ec47d77ebd66c437536b90835136401982c1c3a5af647888d2",
+      "text": "Comparing to previous framework, proposed framework offer the following advantages and contributions:",
+      "textSha256": "02a6c22e909384ec47d77ebd66c437536b90835136401982c1c3a5af647888d2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:0e00079f015fb7b2ba07e7887d90b0dcd517131d88980d1b2f0a8a5d8512c0b6",
+      "text": "The real world dataset introduces the following practical challenges.",
+      "textSha256": "0e00079f015fb7b2ba07e7887d90b0dcd517131d88980d1b2f0a8a5d8512c0b6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:0e61706cbacb69f59b0d65ad7745b8b3f5c66e8a3fa074a51e09a1558cbf64cc",
+      "text": "Let D=(Ii,Ai)i=1N represent the original image-level dataset, where Ii is a real-field RGB image and Ai=(bij,yij)j=1Mi contains the annotated regions in image Ii. Here, bij is the bounding box of the j-th annotated region, while yij∈1, 2, …, C is its class label. The value C represents the total number of target classes, and Mi is the number of annotated regions in image Ii. In conventional whole-image classification, each image is treated as a single training sample. However an image taken in real-field scenario may contain multiple leaves with various diseases, healthy tissue, background clutter, and several symptomatic regions. So training directly such images may introduce a mixture of different visual information into the learned features.",
+      "textSha256": "0e61706cbacb69f59b0d65ad7745b8b3f5c66e8a3fa074a51e09a1558cbf64cc",
+      "section": "Problem formulation",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:141085cad51ce2ea2e58193ceba7c4f05f162bab90a7428814f38a7587420b39",
+      "text": "For each training mini-batch, the confusable class pairs are determined from the classes included in that mini-batch. Up to 8 samples are randomly chosen from each class to form the pair-wise contrastive objective for each selected pair. If the selected confusable class is not in the current mini-batch, the pair is skipped and the contrastive loss is calculated from the remaining valid pairs. If there is no valid confusable pair, then the value of the contrastive contribution is set to zero.",
+      "textSha256": "141085cad51ce2ea2e58193ceba7c4f05f162bab90a7428814f38a7587420b39",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:157e0f0e102a578e792a85e3b85da3d3ad469be2986e53d6e8306266dc03fb6e",
+      "text": "The matched regions are then cropped from the original image and resized to 256 × 256, from which 224 × 224 classifier inputs are obtained by random cropping during training and center cropping at evaluation. In this way, not the entire field image is passed to the classifier, but just the areas of disease or healthy leaves, which minimizes any feature mixing that can occur from background leaf areas, overlapping leaves, or multiple diseased areas.",
+      "textSha256": "157e0f0e102a578e792a85e3b85da3d3ad469be2986e53d6e8306266dc03fb6e",
+      "section": "Disease instance localization and patch extraction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:17d13dfe054aa383bda53cf99bc9c77921c1bcdfb9c70e7e43334397247f086c",
+      "text": "The test set and development pool were first split at image level using stratified sampling with a fixed random seed of 42, creating 15% test set and 85% development pool. The detector was trained only using the development images, so the test images were kept completely separate. The development images were divided into 5 folds, while keeping all patches from the same image in the same fold. The classifier was trained a maximum of 30 epochs with early stopping on. The validation macro-F1 is used and the patience of five epochs is adopted. Only the training partition was augmented. The locked test set was not involved in training or model selection, and only used for the final evaluation. Following results are reported on the test set that is locked. Each of the five models was evaluated separately providing a mean and standard deviation that indicate fold-to-fold variation and an ensemble prediction was used based on averaging the logits across the five models. Values are presented the mean ± sample standard deviation, fold-wise.",
+      "textSha256": "17d13dfe054aa383bda53cf99bc9c77921c1bcdfb9c70e7e43334397247f086c",
+      "section": "Experimental setup",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:1934c4d360baaba5ed21a28d50712dae68c2a09adb319839a0c7511c194eebed",
+      "text": "The baseline configurations show uneven class-wise behavior. In particular, the spot class obtains the lowest F1-scores across several configurations, ranging from 0.78 to 0.81. This indicates that the class remains difficult to classify when the model is trained using conventional full-image or non-localized representations. The healthy and curl classes also show variation across experiments, reflecting the difficulty caused by limited samples and visual overlap with other categories.",
+      "textSha256": "1934c4d360baaba5ed21a28d50712dae68c2a09adb319839a0c7511c194eebed",
+      "section": "Per-class performance analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:1e11ade9eda4b836743c291494ef40ed6fd06e6133259fa8815be6e793d0a663",
+      "text": "To complement the overall accuracy and macro F1 score assessment of the proposed framework, two additional analyses were conducted: embedding space visualization and prediction-level confusion analysis. The learned test embeddings are plotted in Figure 5a, and the normalized confusion matrix is displayed in Figure 5b, based on the final predictions.",
+      "textSha256": "1e11ade9eda4b836743c291494ef40ed6fd06e6133259fa8815be6e793d0a663",
+      "section": "Confusion matrix and embedding-space analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:1e4134bcd75f1ae277722eccd1050d6d319d904963848a45f21f7a145882c2ea",
+      "text": "Prototypical networks were introduced by Snell et al. (2017) to learn the prototypes of each class. Supervised contrastive learning (Khosla et al., 2020) was introduced as a method to learn samples belonging to the same class and separate samples from different classes. Zbontar et al. (2021) introduced the concept of redundancy reduction to mitigate embedding dimensions that lead to redundant representations and to enhance the quality of the representation. These methods inspire the proposed framework to adopt prototype-based similarity estimation, similarity-weighted contrastive learning and decorrelation regularization.",
+      "textSha256": "1e4134bcd75f1ae277722eccd1050d6d319d904963848a45f21f7a145882c2ea",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:224af16f42223b94c7a29646c4a2d3fa131769cbc8c6c900de04b47dffb07747",
+      "text": "Table 2 compares the proposed framework with the re-implemented methods. The purpose is not to reproduce the results these methods reported on their own datasets, but to see how each design performs on the DiaMOS Plant leaf dataset when every method is given the same data, the same folds, and the same training budget.",
+      "textSha256": "224af16f42223b94c7a29646c4a2d3fa131769cbc8c6c900de04b47dffb07747",
+      "section": "Comparison with re-implemented inter-class similarity methods",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:22522cb233c930e5592315c926cfc2e6bad7af919cb27e916cd55cb906ca4d32",
+      "text": "There are also significant variations in stability between folds. The proposed framework is much more stable with a difference of not more than one point for macro F1-score whereas Gao et al. (2025) and Khan et al. (2025) deviate by more than 10% points in macro F1-score, depending on the fold. The whole image is processed by the baseline methods, which include background, healthy areas, and different symptoms before attempting to separate the classes. As a consequence, their outcomes may vary significantly based on the images utilized for training. The variation at the input stage is reduced in the proposed framework, as each patch has one disease instance. This provides the contrastive learning step with cleaner information and results in more stable results. This is the central theme of the study and the improvements over methods that primarily address class similarity via features or loss functions validates this claim.",
+      "textSha256": "22522cb233c930e5592315c926cfc2e6bad7af919cb27e916cd55cb906ca4d32",
+      "section": "Comparison with re-implemented inter-class similarity methods",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:23754542ccbc7e422d1b2ee773e01523fc24d3ed1bb796906e7f10838ead8585",
+      "text": "The first stage constructs instance-level samples from the original field images. A lightweight YOLOv8n-based localization model is used to identify relevant plant regions before classification. The detector is trained using coarse localization labels rather than fine-grained disease labels. In this stage, visually diseased regions are localized as disease-region instances, while representative healthy leaf regions are also used to support the healthy class in the patch-level classification setting. This separates the localization task from the fine-grained disease classification task: the detector identifies where relevant plant regions are located, and the classifier later determines the final class of each cropped patch. The locked test images are separated at the source-image level before patch extraction, ensuring that patches originating from the same source image remain within the same data partition. The detector is trained using only the development pool images, so the locked test images are unseen by both the localization and the classification stages. For patch construction in the development pool, each predicted bounding box is matched with the original four-class annot",
+      "textSha256": "23754542ccbc7e422d1b2ee773e01523fc24d3ed1bb796906e7f10838ead8585",
+      "section": "Disease instance localization and patch extraction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:23804b81bcbf3e3f38345a3f19ce51690cdea2cb397ea032511f7d6d2ae8cd62",
+      "text": "The cross-entropy loss LCE maintains direct classification supervision, the similarity-weighted contrastive loss LSWC strengthens the separation of visually confusable classes, and the decorrelation term Ldecor encourages different embedding dimensions to encode complementary information. The cross-entropy loss uses inverse-frequency class weights computed from the training fold only, so that the class imbalance of the patch dataset does not bias the supervised term. Together, these objectives guide the model toward an embedding space that is compact within classes, separated between confusable classes, and less redundant across feature dimensions.",
+      "textSha256": "23804b81bcbf3e3f38345a3f19ce51690cdea2cb397ea032511f7d6d2ae8cd62",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:24ebda4fe42e99fd57163fd2c3089f97edab71684cee565bbf8b2038cacf7680",
+      "text": "categories are combined into a single foreground class in the detection stage, and a new patch-level disease category classifier modeled by similarity-aware optimization is used to classify the disease category. This decoupling enables similarity estimation in the prototyping method and separation of similarity and contrastiveness in the localized instances, which is not possible when the classification is performed within the detection head. These studies reveal the need to go beyond image level classification and toward a more realistic disease localization and recognition setting.",
+      "textSha256": "24ebda4fe42e99fd57163fd2c3089f97edab71684cee565bbf8b2038cacf7680",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:287ab20880c5aa2aeca0d56273d8435b0b2e0fea333b93792cec69582bb6bbce",
+      "text": "The DiaMOS Plant dataset is well suited for evaluating plant disease classification under real-field conditions because its images were captured in uncontrolled outdoor environments during the growing season. The dataset contains natural variations in illumination, camera viewpoint, leaf orientation, background clutter, symptom size, occlusion, and disease severity.",
+      "textSha256": "287ab20880c5aa2aeca0d56273d8435b0b2e0fea333b93792cec69582bb6bbce",
+      "section": "Dataset",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:28b54da35ce40c25c948bdccc088a8165d9634e6ace798b362107c7e1b1dec28",
+      "text": "Egusquiza et al. (2022) is the strongest baseline, with 89.93 ± 1.34% accuracy and 87.08 ± 1.60% macro F1-score. The proposed framework achieves 97.49 ± 0.73% accuracy and 94.82 ± 0.81% macro F1-score giving an improvements of 7.56 and 7.74 percentage points. The Welch t-test confirms that this difference is larger than the variation between folds for both accuracy (t = 11.08, p < 0.001) and macro F1-score (t = 9.65, p < 0.001). Most of the comparison methods show much higher accuracy than macro F1-score. For example Sunday et al. (2025) achieves 86.16 ± 5.41% accuracy but only 43.91 ± 0.47% macro F1-score, and both Xiang et al. (2025) variants show a similar pattern. A model can have high accuracy by correctly predicting majority classes like slugh and spot while performing poorly on minority classes such as curl and healthy in this case. Macro F1-score avoids this imbalance by giving equal importance to all four classes, making it a useful metric for imbalanced dataset like this one.",
+      "textSha256": "28b54da35ce40c25c948bdccc088a8165d9634e6ace798b362107c7e1b1dec28",
+      "section": "Comparison with re-implemented inter-class similarity methods",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:35e303327de8f814ea21139d43a2ff504230649fdb7a56295c4d2715237ba305",
+      "text": "where WQ, WK, and WV are learnable projection matrices, dh is the feature dimension of each attention head, and An is the cross-attended representation. There are 8 heads in cross attention module. The spatial positions of the CNN feature map are first flattened and used to create the query, the transformer tokens serve as keys and values. The output of all heads are concatenated and fed into a learnable output projection WO. The fusion operation is a residual fusion between the projected attention output and the CNN feature map, as in Equation 3",
+      "textSha256": "35e303327de8f814ea21139d43a2ff504230649fdb7a56295c4d2715237ba305",
+      "section": "Hybrid feature learning with cross-attention fusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:3b0580269d2aeea83182ca55c094e00d37c621ead3089ceaee4bca9270c4b38f",
+      "text": "where V denotes the set of valid confusable class pairs available in the current mini-batch.",
+      "textSha256": "3b0580269d2aeea83182ca55c094e00d37c621ead3089ceaee4bca9270c4b38f",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:3c09d22aa89cafa46f6144da22b2e0ed7330252dd31c592c78f3f0400b1283bf",
+      "text": "The proposed framework handles plant disease classification on two complementary levels. At the input level, it converts images into localized instance-level patches so that the classifier receives cleaner visual evidence. At the embedding level, it improves the separability between visually similar classes by applying higher penalty on the classes. The entire workflow is shown (Figure 1).",
+      "textSha256": "3c09d22aa89cafa46f6144da22b2e0ed7330252dd31c592c78f3f0400b1283bf",
+      "section": "Overview of the proposed framework",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:3c8cb3aa8960428ba84d146bf9c7525747f525bd98b0ffc58f0a5573a2c9b0f7",
+      "text": "However, most attention and transformer based classification models process the complete image before generating the final prediction. Although attention mechanism can suppress irrelevant regions, and transformers can capture broader spatial dependencies, these mechanisms do not necessarily separate individual disease instances before feature learning. Consequently, if multiple symptomatic regions or leaves are present in the same image, the extracted representation may still combine disease evidence, healthy tissue, and background information into single global descriptor. In contrast, the proposed framework first constructs localized disease or healthy leaf patches before classification, thereby reducing input-level feature mixing before applying similarity-aware representation learning.",
+      "textSha256": "3c8cb3aa8960428ba84d146bf9c7525747f525bd98b0ffc58f0a5573a2c9b0f7",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:40a07cebff1409908a54c4db6a79d40a353e93ed6f4ab3e351dd9e207fc376d9",
+      "text": "Here, p^c is the current prototype estimate, pc(t) is the prototype of class c at epoch t, α is the momentum coefficient, and Sc, d denotes the similarity between classes c and d. In this study, α is set to 0.9. The prototypes are initialized directly from the class-wise mean embeddings obtained after the first training epoch, and the moving average is applied from the second epoch onwards. The contrastive term is therefore inactive during the first epoch, when the embedding space is not yet informative. For each class, the top-K most similar classes are selected from the similarity matrix and treated as the confusable class set Kc. In this study, K = 2.",
+      "textSha256": "40a07cebff1409908a54c4db6a79d40a353e93ed6f4ab3e351dd9e207fc376d9",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:417f8a01247dd819bcaf4cc40edb3192dfed044822e583b717252baa6f11bda3",
+      "text": "The normalized confusion matrix in Figure 5b provides prediction-level support for the same observation. The strong diagonal dominance shows that most samples are correctly assigned to their corresponding classes, with only limited confusion between categories. This behavior is consistent with the high macro F1-score reported in Table 2 and the improved class-wise F1-scores shown in Table 4. Together, the t-SNE visualization and confusion matrix demonstrate that the proposed framework improves both the structure of the learned embedding space and the reliability of final class predictions.",
+      "textSha256": "417f8a01247dd819bcaf4cc40edb3192dfed044822e583b717252baa6f11bda3",
+      "section": "Confusion matrix and embedding-space analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:44408e351689c144876c30203e8a0dfd491327d31b2600387399e01aaff874e2",
+      "text": "Although the original DiaMOS annotations provide useful image-level class information, they are limited for the objective of this study because each image is assigned a dominant label rather than separate labels for individual symptomatic regions. To support the proposed instance-level framework, the selected leaf images were re-annotated using bounding boxes around visible disease regions. For the healthy class, representative healthy leaf regions were also annotated to maintain a consistent patch-level formulation across all four classes. This re-annotation converts the original image-level dataset into an instance-level dataset suitable for detection-guided classification, as shown in Figure 3.",
+      "textSha256": "44408e351689c144876c30203e8a0dfd491327d31b2600387399e01aaff874e2",
+      "section": "Dataset",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:459b89885fbccb784b7d0f1c87e359d09096ddaec62d13bbadb1b2a16cb2053a",
+      "text": "In order to overcome these shortcomings, this study introduces a unified framework for plant disease classification. The framework employs instance-level disease localization and similarity-aware representation learning to overcome the above challenges. Generally, a lightweight YOLOv8n detector is trained to locate the regions of disease. Then patches corresponding to these regions and extracted. During this stage, we treat all the disease as one class. This avoids the problem of feature mixing due to the presence of multiple different regions with disease in the same image, and enables the classifier to work on one instance of the disease at a time. Then hybrid CNN-Transformer architecture is designed to extract local lesion texture, color variations, edge-level details as well as global contextual information from the every patch of the image. A cross-attention mechanism is used to fuse these complementary representations. Lastly, dynamically evolving class prototypes and a Similarity-Weighted Contrastive loss metric is utilized to select the most confusable disease pairs for training. In order to reduce the redundancy in the embedding space, also a decorrelation regularization t",
+      "textSha256": "459b89885fbccb784b7d0f1c87e359d09096ddaec62d13bbadb1b2a16cb2053a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:481ce24d919651e8a4433f1996a0e81b3f6ceb3abb67c212aeb0e7f9293d0e2a",
+      "text": "the original images. These annotations are of varying quality and consistency, which can affect the localized samples and thus the learned representations. Further research may explore the framework with more extensive independently annotated data sets and varying field conditions.",
+      "textSha256": "481ce24d919651e8a4433f1996a0e81b3f6ceb3abb67c212aeb0e7f9293d0e2a",
+      "section": "Limitations",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:495966646f58b4682d116a0e60f7e94d90fd9ef32c7f13014d0597f18eede041",
+      "text": "The framework consists of three main stages. First a lightweight YOLO model is used to identify and extract the lesion region. These regions are then converted to sample patches which are processed by a hybrid CNN-Transformer feature extractor, where convolutional features capture local lesion patterns and transformer features capture broader contextual dependencies. These representations are then fused using cross-attention to obtain a shared embedding. Third, the learned embeddings are improved using a similarity-based contrastive loss that is guided by class prototypes that are updated during training. Cross-entropy loss is also used to directly guide the model toward the correct class, while decorrelation regularization helps reduce repeated or unnecessary information in the embeddings. The final embedding is then used for class prediction and for learning representations based on similarity.",
+      "textSha256": "495966646f58b4682d116a0e60f7e94d90fd9ef32c7f13014d0597f18eede041",
+      "section": "Overview of the proposed framework",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:4d22f106f14b3e6994859c38755247abddbc490606150da541b59aef618e4cca",
+      "text": "where γ controls the effect of the similarity-based weighting and is set to 1 in this study. Class pairs whose prototypes lie close together in the embedding space therefore receive a proportionally larger contrastive weight, while pairs that are already well separated contribute less to the objective. Together with the top-K selection, this ensures that optimization effort is concentrated on the most confusable decision boundaries rather than distributed uniformly over all class pairs. The similarity-weighted contrastive loss is obtained as by using Equation 7",
+      "textSha256": "4d22f106f14b3e6994859c38755247abddbc490606150da541b59aef618e4cca",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:50f241f31f020981e1a973f68340888280cffed472006c841806308be6d201f9",
+      "text": "ation using intersection-over-union (IoU). The predicted region is assigned the class label of the ground-truth annotation with the highest IoU if the matching score satisfies the threshold of 0.3. A threshold of 0.3 is used rather than the conventional 0.5 because lesion regions are small and irregular, so a stricter criterion would discard a large number of correctly localized symptomatic regions. For the development pool, regions that do not satisfy this criterion are discarded because a ground-truth class label is required for classifier training.",
+      "textSha256": "50f241f31f020981e1a973f68340888280cffed472006c841806308be6d201f9",
+      "section": "Disease instance localization and patch extraction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:55e4e60f56976ae3d87b02c70ea61f7b48abb8107042dc0863d3098e27aaaa88",
+      "text": "Several studies have attempted to address inter-class similarity problem through metric learning (Lakehal et al., 2024), (Singh V. et al., 2020), prototype similarity (Liang et al., 2024), contrastive learning (Mu et al., 2024), or class-separation losses (Uzhinskiy, 2025). Egusquiza et al. (2022) analyzed few-shot and metric-learning strategies, including contrastive and triplet-based losses, for fungal plant disease classification and showed that embedding-space learning can improve class separability. Sunday et al. (2025) introduced a Weighted Cluster Loss to reduce overfitting and improve inter-class separation in tomato disease severity classification. Yang et al. (2022) explicitly evaluated inter-class similarity using prototype distances and used this information to identify informative samples for plant disease classification. Xiao et al. (2025) proposed class-agnostic contrastive learning with supervised organizational mapping to improve inter-class feature separation in citrus leaf disease recognition. Kaur et al. (2024) also addressed disease separability through a hybrid CNN-based framework that combines convolutional feature extraction, attention, and SVM-based classif",
+      "textSha256": "55e4e60f56976ae3d87b02c70ea61f7b48abb8107042dc0863d3098e27aaaa88",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:571fbd88c7202da07933830488bb6110c5c055ff06de0dfb1c2721ba0e57bffc",
+      "text": "Experimental results on the re-annotated DiaMOS Plant leaf dataset show that the proposed framework achieves 97.49 ± 0.73% accuracy and 94.82 ± 0.81% macro F1-score across the five fold models on a locked hold-out test set, and 98.0% accuracy and 93.9% macro F1-score for the logit-averaged ensemble, outperforming the reimplemented inter-class similarity methods evaluated under the same experimental protocol. The ablation study indicates that the largest performance gain comes from reformulating the task as instance-level disease-region classification, while the t-SNE visualization and confusion matrix further support the improved separability of the learned feature space. Future work will focus on validating the framework across additional crops and larger multi-class datasets, improving the robustness of the localization stage, and exploring adaptive strategies for selecting visually confusable class pairs during contrastive learning.",
+      "textSha256": "571fbd88c7202da07933830488bb6110c5c055ff06de0dfb1c2721ba0e57bffc",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:590f486197ade14e3de406376a8a8c652b1503cd000fff44878f2a9ee8ad1ac6",
+      "text": "Overall, the proposed framework gives balanced performance on three of the four classes and does not rely on the majority classes alone to raise its aggregate scores. Curl remains the weakest category, and reliable evaluation of this class would require a larger annotated sample.",
+      "textSha256": "590f486197ade14e3de406376a8a8c652b1503cd000fff44878f2a9ee8ad1ac6",
+      "section": "Per-class performance analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:5c1b67ed88209bf2936325f95efe1290927217ec26c8f831e4f83155145492ba",
+      "text": "The experimental results show that addressing inter-class similarity only at the feature or loss level may be insufficient when the input image contains mixed visual information. The ablation study demonstrates that CNN and transformer features are individually useful, but their direct combination does not provide a major improvement. Similarly, applying the similarity-weighted contrastive loss without instance-level localization does not improve performance. This suggests that, for real-field plant disease images, the quality of the input representation is a critical factor. By first localizing disease or healthy leaf regions, the proposed framework reduces background influence and co-occurring visual patterns before feature learning. The similarity-aware contrastive objective can then be applied to the resulting embeddings to improve class separation.",
+      "textSha256": "5c1b67ed88209bf2936325f95efe1290927217ec26c8f831e4f83155145492ba",
+      "section": "Limitations",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:5c8c7a422c7c835e328fc93abc2d709771183c4e559d4c4e6078982efff0f7de",
+      "text": "This research uses DiaMOS Plant dataset (Fenu and Malloci, 2021) which is composed of the RGB images obtained by a smartphone camera and DSLR camera. This work considers only leaf-based disease classification, with the original dataset comprising of leaf and fruit images. Thus, only the leaf images were chosen for the experiments. There are four categories in the selected subset: curl, healthy, slug damage, and spot. A total of 3006 leaf images were used including 43 healthy, 884 spot, 54 curl and 2025 slug damage images. There is a high class imbalance in this distribution, with most samples being slug damaged or spot, and a relatively small number of healthy and curl. Figure 2 presents the original dataset structure used in this study, including representative samples from the four classes and the annotation format provided by the DiaMOS Plant dataset.",
+      "textSha256": "5c8c7a422c7c835e328fc93abc2d709771183c4e559d4c4e6078982efff0f7de",
+      "section": "Dataset",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:5cabba18cb205e1a71dba9c7f61f39179b0a48e08c0a1e3b5b352ad308e1f84c",
+      "text": "where τ is the contrastive temperature. Minimizing this objective increases the similarity of same-class embeddings while decreasing the similarity between the two selected classes, so the pair (c, d) is driven apart in the embedding space.Since the objective is to concentrate separation effort on the class pairs that are hardest to distinguish, the pair-wise weight increases monotonically with prototype similarity. The cosine similarity is first mapped from [−1, 1] to [0, 1] so that the weight remains non-negative, giving by Equation 6",
+      "textSha256": "5cabba18cb205e1a71dba9c7f61f39179b0a48e08c0a1e3b5b352ad308e1f84c",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:63d34aa4ccb56a9ff56e0870b22fca9d0ac12afa2658e171562d8bda44f02181",
+      "text": "The values reported here are ensemble predictions on the locked test set and therefore differ slightly from the fold-wise means in Table 2, where each fold model is scored individually.",
+      "textSha256": "63d34aa4ccb56a9ff56e0870b22fca9d0ac12afa2658e171562d8bda44f02181",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:64aa1b396a5e4ea548f621ac79ddec319d3c7fe7d44ca13df60aaef6268bc52e",
+      "text": "erm is employed. Therefore, the proposed framework directly tackles both the real-field multi-disease complexity and inter-class visual similarity to attain a more compact, separable and interpretable feature space for reliable plant disease classification.",
+      "textSha256": "64aa1b396a5e4ea548f621ac79ddec319d3c7fe7d44ca13df60aaef6268bc52e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:66e8027f39c7a12a827f3980c9154dfabe19c860d55f44436bcab2ed5c0d40d7",
+      "text": "Deep learning has become the dominant approach for plant disease classification because it can automatically learn disease-relevant visual features from leaf images without relying on hand-crafted descriptors. Several studies focused on using CNN for plant disease detection across different crops. Gautam et al. (2024) proposed an ensemble stacked deep neural network for classification of mango leaf diseases. Dubey and Choubey (2024) used color and texture descriptors and feature selection technique with MBi-LSTM classifier for recognizing paddy diseases. Jha et al. (2024) applied the stacking ensemble of MobileNet, Inception and ResNet for potato leaf disease classification and Deeba et al. (2024) explored a capsule-network-based disease monitoring system for muskmelon. Ghafar et al. (2025) applied deep transfer learning for the diagnosis of cotton leaf pathologies, reporting high classification accuracy across multiple disease categories.",
+      "textSha256": "66e8027f39c7a12a827f3980c9154dfabe19c860d55f44436bcab2ed5c0d40d7",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:6be740db9ae2307bf0f1aed502a15aee131e878a89dd95558b13bf4615d7bfbe",
+      "text": "so that the globally contextualized information carried by An is added to the local convolutional representation. This helps keep the fine-grained lesion detail while also giving long-range context. The g(·) denotes the representation head consisting of global pooling and a fully connected projection layer. Global average pooling is then applied to the fused feature map, followed by a fully connected layer that produces a 256-dimensional embedding. The resulting embedding zn is used for both final classification and similarity-aware contrastive learning. A linear classifier is applied on top of zn to generate the class logits used by the cross-entropy loss.",
+      "textSha256": "6be740db9ae2307bf0f1aed502a15aee131e878a89dd95558b13bf4615d7bfbe",
+      "section": "Hybrid feature learning with cross-attention fusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:704248bc985b8fbbe01c0c5794717b8f25e64640b0bda36b14a80eb1e5519ee4",
+      "text": "The proposed framework raises the F1-score for healthy, slug, and spot to between 0.97 and 0.99. The gain on spot is the clearest, moving from 0.78–0.81 in the baseline configurations to 0.98, which matters because this class was consistently the weakest before localization was introduced. Slug and spot together account for the majority of the test patches, so these two classes largely determine the overall accuracy reported in Table 3.",
+      "textSha256": "704248bc985b8fbbe01c0c5794717b8f25e64640b0bda36b14a80eb1e5519ee4",
+      "section": "Per-class performance analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:7621faf7bed4dcd6a1164ad6a844fb60ece472dba897d23956a6880f3104cf07",
+      "text": "To address this issue, the proposed framework treats plant disease classification as an instance-level learning problem. Instead of assigning a single label to the entire image, the original dataset is converted into a patch-level dataset using Equation 1.",
+      "textSha256": "7621faf7bed4dcd6a1164ad6a844fb60ece472dba897d23956a6880f3104cf07",
+      "section": "Problem formulation",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:7da54cfe49bbec4d1d891341b7665ba01462b0502260ff1c34e61db7d9f4f358",
+      "text": "Following localization, the selected images were converted into an instance-level patch dataset containing a total of 9,761 localized patches, including 8,020 patches from the development pool and 1,741 patches from the locked test set. The development pool patches included 189 curl, 189 healthy, 4,732 slug damage, and 2,910 spot patches. The locked test set contained 25 curl, 31 healthy, 810 slug damage, and 449 spot patches with ground-truth matches, while an additional 426 detected regions did not satisfy the IoU matching criterion and were retained for test-time inference. The development pool and locked test set contained 2,555 and 451 source images, respectively, with an average of 3.14 and 3.86 localized patches per image.",
+      "textSha256": "7da54cfe49bbec4d1d891341b7665ba01462b0502260ff1c34e61db7d9f4f358",
+      "section": "Dataset",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:7dd8b89d1bec1552703c01768e958d6b6d36cda4899a103b692307d22a308230",
+      "text": "As shown in Figure 5a, the learned embeddings form compact and clearly separated clusters for the four classes. This indicates that the proposed similarity-aware objective encourages intra-class compactness while reducing overlap between visually confusable categories. The separation between clusters provides embedding-level evidence that the model learns discriminative representations rather than relying only on final classification scores.",
+      "textSha256": "7dd8b89d1bec1552703c01768e958d6b6d36cda4899a103b692307d22a308230",
+      "section": "Confusion matrix and embedding-space analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:7dedb9e24be9c2f02d2dd9479413eeb3c17ed7f1f3143c50d6116bb2b0aaeee2",
+      "text": "For a selected pair of classes (c, d), let M embeddings be sampled from each class and normalized to unit length, giving a contrastive set of 2M embeddings. For an anchor zi in this set, the positive set P(i) contains the remaining embeddings of the same class as zi, while the embeddings of the opposing class act as negatives. The pair-wise objective is the supervised normalized temperature-scaled cross-entropy loss computed as in Equation 5.",
+      "textSha256": "7dedb9e24be9c2f02d2dd9479413eeb3c17ed7f1f3143c50d6116bb2b0aaeee2",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:81af3c564f253d4d03c72a823effe8406a549d597c89d6e49c13d98513366d33",
+      "text": "However, the results should be interpreted within the scope of the current study. First, it was only tested on the DiaMOS Plant pear leaf dataset. However, its applicability to other crops, disease types and larger multi-class data sets is yet to be proven. Evaluation on independent datasets with different imaging conditions would be a better assessment of generalizability in the future. Secondly, there is significant imbalance in the dataset, especially between the healthy and curl classes. While macro F1-score and per-class results offer a more balanced evaluation, the number of minority class samples may impact the stability of the performance estimates. Future assessments might become more reliable with more varied samples and more sophisticated data-generation plans for underrepresented classes.Thirdly, the quality of the classification stage is dependent on the quality of the previous localization stage. The inadequate or misleading visual information due to incorrect or incomplete localization can influence the end result of the prediction made by the classifier. Lastly, the disease regions which were used to create the instance-level dataset were manually re-annotated from ",
+      "textSha256": "81af3c564f253d4d03c72a823effe8406a549d597c89d6e49c13d98513366d33",
+      "section": "Limitations",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:83579e0bc3d32d5606c786c390c8b8522287868f615cc286b5d34c021ae48d41",
+      "text": "The addition of the Similarity-Weighted Contrastive loss to the whole-image hybrid representation further reduces performance to 0.823 accuracy and 0.856 macro F1-score. This result is important because it shows that a stronger metric-learning objective is not automatically beneficial when the underlying input representation still contains mixed visual information. If the model receives full images containing multiple leaves, background clutter, and mixed symptomatic regions, contrastive separation may become unstable because the embeddings do not correspond to clean disease instances. Therefore, the ablation study indicates that embedding-level separation alone cannot fully compensate for input-level ambiguity.",
+      "textSha256": "83579e0bc3d32d5606c786c390c8b8522287868f615cc286b5d34c021ae48d41",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:865a273b6a8aa31eab1c66bfa6a3884dc10e1cdd0a6663c6c0be64b7a30099c3",
+      "text": "This study presented an instance-aware and similarity-aware framework for plant disease classification under real-field imaging conditions. The proposed method addresses inter-class visual similarity from two complementary perspectives. First, disease or healthy leaf regions are localized before classification, allowing the model to learn from instance-level patches rather than complete images containing mixed background, healthy tissue, and multiple symptomatic regions. Second, dynamically updated class prototypes are used to identify visually confusable disease classes, and a Similarity-Weighted Contrastive Loss is applied to strengthen separation between difficult class pairs in the embedding space.",
+      "textSha256": "865a273b6a8aa31eab1c66bfa6a3884dc10e1cdd0a6663c6c0be64b7a30099c3",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:86e239448a2dce6f99f857b2dbe152e1c7771aa5be92fc9ba5bec125e48b61a0",
+      "text": "For each class c, a prototype is computed from the embeddings of samples belonging to that class. At the end of every training epoch, the current prototype estimate p^c is obtained as the mean embedding of all training samples of class c in the corresponding fold, computed in evaluation mode. Since the embedding space changes throughout training, the stored prototype is then updated using an exponential moving average, which stabilizes the estimate against epoch-to-epoch fluctuation. Pairwise class similarity is then estimated using cosine similarity using Equation 4:",
+      "textSha256": "86e239448a2dce6f99f857b2dbe152e1c7771aa5be92fc9ba5bec125e48b61a0",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:88e35fb0c7e13fe6f7e0aed98a17c8816e5f7d8d6c403dee21b167d5b7462a12",
+      "text": "Crop disease is one of the major threat to food security in the world. Various crop diseases lead to 20–40% loss in yield every year and cause billions of dollars in economic losses (Savary et al., 2012), especially in developing countries where economies are mainly based on agricultural (United Nations, 2019). Early and accurate diagnosis of plant diseases is thus important to control the damage (Kundu et al., 2022) by maintaining a balanced pesticide usage. Traditionally, plant disease diagnosis has relied on visual inspection by farmers or agricultural experts. Although expert-based diagnosis can be useful, it is time-consuming, subjective, dependent on human expertise, and difficult to scale over large agricultural regions (Upadhyay et al., 2025; Dong et al., 2023). These limitations have motivated the development of automated image-based disease recognition systems, where deep learning has emerged as a promising solution for fast, scalable, and cost-effective plant disease diagnosis (Hridoy et al., 2022; Mohanty et al., 2016).",
+      "textSha256": "88e35fb0c7e13fe6f7e0aed98a17c8816e5f7d8d6c403dee21b167d5b7462a12",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:8ef4d4ce5ffb86dc0f64be658720e1a9847588dcd5500b0696b488541a13c95d",
+      "text": "Table 4 reports the class-wise F1-scores for each experimental configuration. This analysis is significant because the dataset is highly unbalanced, and accuracy could be misleading if the performance on minority or difficult-to-identify classes is under-performing.",
+      "textSha256": "8ef4d4ce5ffb86dc0f64be658720e1a9847588dcd5500b0696b488541a13c95d",
+      "section": "Per-class performance analysis",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:93cb69a2a7b89d64739d3b454de3bddd8d7a4b861145e25c1f614d8a64cb365f",
+      "text": "All reimplemented comparison methods were trained and evaluated under exactly this protocol. Each method used the same source-image split, the same five folds, the same locked test set, and the same optimizer, learning-rate schedule, epoch budget, early-stopping criterion, input resolution, augmentation, normalization statistics, and class-imbalance handling as listed in Table 1; only the network architecture and the training objective differed. No per-method hyperparameter search was carried out, so the comparison reflects how each design performs under a common training budget rather than the best achievable result for each method. The main implementation and training configurations are summarized in Table 1.",
+      "textSha256": "93cb69a2a7b89d64739d3b454de3bddd8d7a4b861145e25c1f614d8a64cb365f",
+      "section": "Experimental setup",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:96013225f70b93635759e21b9ef7aad597228cb53b1cb6fbfe86739e7b33ec1a",
+      "text": "Let Fncnn and Fntr denote the feature representations extracted from the CNN and transformer branches for patch xn, respectively. In order to combine these representations a cross-attention fusion module is used. The CNN features are projected as queries and the transformer features are used as keys and values. The attended representation and final embedding are computed as in Equation 2",
+      "textSha256": "96013225f70b93635759e21b9ef7aad597228cb53b1cb6fbfe86739e7b33ec1a",
+      "section": "Hybrid feature learning with cross-attention fusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:964aaaa2de604754f96ac738f2a77068b9ccb2cc73c2e4dbfe6746fb49b02603",
+      "text": "All experiments were conducted using PyTorch and run on Kaggle cloud on NVIDIA default GPUs. To ensure reproducibility, a fixed random seed of 42 was used. The training pipeline was as follows: (1) YOLOv8n was trained on the re-annotated bounding-box dataset with coarse localization labels, and (2) instance-level patches were cropped and fed to the proposed hybrid CNN–Transformer classifier.",
+      "textSha256": "964aaaa2de604754f96ac738f2a77068b9ccb2cc73c2e4dbfe6746fb49b02603",
+      "section": "Experimental setup",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:96927325c87e297174e0cb518c02e1c46d4bce121ea47cba551fffbe0909f341",
+      "text": "Several attempts have been made to address the above mentioned challenges. One of the popular solution is the attention based mechanism. Attention mechanism guides the network to focus on disease-relevant features rather than treating the whole leaf uniformly. For example, Lee et al. (2020) presents RNN-based approach for plant disease classification. Similarly, Bera et al. (2024) proposes an attention-based network for plant disease classification. The network integrates high level CNN feature with attention mechanism to focus on discriminating regions of the leaf. Saini et al. (2022) develops an IoT-based plant disease monitoring system. The system is based on multi-input multi-output neural network integrated with attention mechanism to predict fungal disease. Wang et al. (2021) proposed an attention-base network with backbone of MobileNet. The network employs depthwise separable neural nework with Bayesian optimization for rice disease classification. Furthermore, Few-shot and metric-learning methods have also been introduced to improve inter-class similarity. Argüeso et al. (2020) presented few-shot learning for plant disease classification using deep Siamese networks.",
+      "textSha256": "96927325c87e297174e0cb518c02e1c46d4bce121ea47cba551fffbe0909f341",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:98204cbd4e23259d3b2f789f59a3324fbb3d5197542b5072eb01446d3eeb3931",
+      "text": "The accuracy and macro F1-score were used as the performance measures for the proposed framework. All the comparison methods were reimplemented and trained under the same protocol as described in Section 5 with the same source-image split, the same five-folds and the same locked test set, with the following results. All results reported in this section are on the locked hold-out test set that was not used for training or model selection. The five fold models were tested separately on the locked test set for each method and the results are given as mean ± sample standard deviation. This standard deviation is not a reflection of the uncertainty of the test data since all five models are tested on the same images. The comparison thus reflects the average performance of each method as well as the consistency of performance across training partitions.",
+      "textSha256": "98204cbd4e23259d3b2f789f59a3324fbb3d5197542b5072eb01446d3eeb3931",
+      "section": "Evaluation protocol",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:a2ba2c1ba6ed6c3d1001399d81475cbe0f4201c94047351d79e1ef59e053347c",
+      "text": "The contrastive temperature is set to τ = 0.1, and the maximum number of samples used from each selected class pair is set to eight. To reduce redundancy among embedding dimensions, a decorrelation regularization term is applied to the batch embedding matrix Z∈ℝB×dz after mean normalization. The covariance matrix, decorrelation loss, and final training objective are written compactly as Equation 8 and Equation 9",
+      "textSha256": "a2ba2c1ba6ed6c3d1001399d81475cbe0f4201c94047351d79e1ef59e053347c",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:a2ff997fd94f4971570023478b23ffc84502223c0ae0468fbc1f9e54de55336a",
+      "text": "where xn denotes a localized disease or healthy leaf patch and yn is its corresponding class label. Here, Np represents the total number of localized patches generated from the original image-level dataset. The goal is to train a classifier that predicts the class of each localized patch instead of the class of complete field image. This will help model to focus on the most relevant visual information in each region and reduces the effect of irrelevant background content.",
+      "textSha256": "a2ff997fd94f4971570023478b23ffc84502223c0ae0468fbc1f9e54de55336a",
+      "section": "Problem formulation",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:afe0badf654dfa6ed57db6361bd655ad4833167f4edf796de5086b8a08f1fee4",
+      "text": "The last stage enhances the embedding space organization by learning the visually confusing disease classes. In general, conventional contrastive learning assumes that the negative class pairs have equal visual similarity, which is not the case for the plant disease classes. Some class pairs are already well separated and others have similar lesion shape, color, texture or symptom structure. To compensate for this, the proposed framework dynamically estimates the similarity between classes by class prototypes and applies the strongest contrastive pressure to the most similar class pairs.",
+      "textSha256": "afe0badf654dfa6ed57db6361bd655ad4833167f4edf796de5086b8a08f1fee4",
+      "section": "Similarity-weighted contrastive learning",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:b2b5f8684000242eae47eaf8d23947b7ce5774967dbfb4d17cdaf9d1a43af9b3",
+      "text": "Although the above mentioned methods have improved plant disease classification, they still do not fully address the two major challenges discussed above due to following reasons:",
+      "textSha256": "b2b5f8684000242eae47eaf8d23947b7ce5774967dbfb4d17cdaf9d1a43af9b3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:bb903596729c4548f8534064249652edb8fc54aba717b04e2bef97425d1d7d1b",
+      "text": "The rest of the paper is organized as follows: Section 2 presents related literature on the classification of plant diseases, including approaches that deal with the multi-disease co-occurrence and inter-class visual similarity. Section 3 outlines the suggested methodology, including the detection-guided patch extraction approach, hybrid CNN-Transformer feature learning framework, and similarity-conscious optimization framework. The data set is discussed in Section 4. Section 5 describes the details of the training strategy and implementation. Section 6 discusses the experimental results and analysis, comparing it with the baseline techniques, ablation, and embedding space assessment. Section 7 concludes the paper.",
+      "textSha256": "bb903596729c4548f8534064249652edb8fc54aba717b04e2bef97425d1d7d1b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:be1f81775e056ad8b7f47df7dfab373083f41e6f4e06050f017e2d005d365b7d",
+      "text": "In plant disease classification task, deep learning models have achieved remarkable success on benchmark datasets. Deep learning models, including MobileNet (Sinha and El-Sharkawy, 2019), Inception (Szegedy et al., 2016), and ResNet (He et al., 2016) have achieve good performance on potato disease classification (Jha et al., 2024). DenseNet-SVM hybrid (Bhola and Kumar, 2025) models and multi-scale convolutional models (Elfatimi et al., 2024) reported high performance on corn, wheat, and tomato datasets. Despite good performance of these model on various datasets, they share one common limitation associated. Most of these models are trained and evaluated on controlled data sets in which only one leaf of a plant is captured from frontal view with uniform background in the indoor environment. This setting is substantially different from the real-world agriculture settings, where multiple leaves, occlusion, variable illumination, complex background, multiple disease in one image can occur.",
+      "textSha256": "be1f81775e056ad8b7f47df7dfab373083f41e6f4e06050f017e2d005d365b7d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:c0f5bcaee6460fc0d278d75d7fa5084994baea685ffb47cc7584f4c76050c9f2",
+      "text": "To improve robustness under complex visual conditions, several studies have introduced attention mechanisms, transformer architectures, and hybrid CNN–Transformer models. These methods aim to enhance feature discrimination by emphasizing disease-relevant regions, capturing multi-scale lesion patterns, or modeling long-range dependencies within leaf images. Wang et al. (2024) proposed TC-MRSN, a texture-color dual-branch network with multiscale residual shrinkage for maize leaf disease recognition under complex backgrounds. Gao et al. (2025) introduced DSTANet, which combines CNN and transformer components through decomposed spatial feature modeling and multi-scale token aggregation to suppress background noise and handle lesion-size variation. Khan et al. (2025) developed a Dense-Inception architecture with CBAM attention to improve feature discrimination under inter-class similarity and intra-class variability. Similarly, Sharma et al. (2025) proposed SoyaTrans, a CNN–Swin Transformer framework for fine-grained soybean disease classification, while Xiang et al. (2025) introduced DWTFormer to combine frequency-domain and spatial features for tomato leaf disease identification.",
+      "textSha256": "c0f5bcaee6460fc0d278d75d7fa5084994baea685ffb47cc7584f4c76050c9f2",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:c4bcec62b14f1cf2e4dd8b766c882412e217ff92c304c780f7adddf770c96ceb",
+      "text": "After localizing the extracted patch, each patch is fed to a hybrid CNN-Transformer feature learning module. CNN branch is based on ResNet-18 and is used for the detection of local features of the disease such as lesion boundaries, spot texture, color variations, and fine-grained edge patterns. These local details are important because diseases that look alike can have only slight variations in the features of the symptoms.The ResNet-18 backbone is pretrained on ImageNet and the last classification layers are discarded. A 1 × 1 convolution is then applied to project the resulting CNN feature map to 512 channels. The transformer branch simultaneously works on the same patch as a series of image tokens and learns long-range spatial relationships using self-attention. This enables the model to capture more general context relationships in the local area of the plant. The transformer branch operates on 224 × 224 input patches using 16 × 16 tokenization patches. This produces 196 image tokens and ach token is represented using a 512-dimensional embedding. Transformer consists of four encoder layers, with eight attention heads and a feed-forward dimension of 1024.",
+      "textSha256": "c4bcec62b14f1cf2e4dd8b766c882412e217ff92c304c780f7adddf770c96ceb",
+      "section": "Hybrid feature learning with cross-attention fusion",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:cfcf3d3af43f8de8f8f15b6e274eb94bcb5d26ae62c94646e9a6f39d10955cb7",
+      "text": "To analyze the contribution of different components, an ablation study was conducted using different architectural and loss configurations. We conduct the ablation study using the following four configurations in addition to the proposed method: 1) CNN only (ResNet-18) + CE loss, 2) Transformer only (ViT) + CE loss, 3) ResNet-18 + ViT + CE loss, 4) ResNet-18 + ViT + CE loss + SWC loss. The first four configurations receive the complete field image as input, while the proposed framework receives localized instance-level patches, so the comparison isolates the effect of the input representation as well as the architectural and loss components. The results are shown in Table 3. The CNN-only and transformer-only configurations achieve comparable performance, with the ResNet-18 model obtaining 0.882 accuracy and 0.869 macro F1-score, while the ViT model obtains 0.867 accuracy and 0.866 macro F1-score. The results show that local convolutional features, along with transformer-based contextual features, are both helpful for this dataset, but neither type is enough to completely overcome the classification challenge. Interestingly, it is observed that the accuracy of the combined model Res",
+      "textSha256": "cfcf3d3af43f8de8f8f15b6e274eb94bcb5d26ae62c94646e9a6f39d10955cb7",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:d44aad4c959b308dc57133dd182b1b2328e7556e564ce718786eb20f12ebe32d",
+      "text": "The complete proposed framework achieves a substantial improvement, reaching 0.980 accuracy and 0.939 macro F1-score. The large gain demonstrates that the most important design choice is the reformulation of the classification problem from whole-image learning to instance-level disease-region learning. Once the classifier receives localized patches, the hybrid CNN-Transformer representation and similarity-aware optimization can operate on cleaner disease-specific features. Thus, the ablation results show that the strength of the proposed method does not come from adding architectural components alone, but from combining instance-level localization with similarity-aware representation learning.",
+      "textSha256": "d44aad4c959b308dc57133dd182b1b2328e7556e564ce718786eb20f12ebe32d",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:d4ca12e91ff88471b87c90be7885e6aa0628ea94f5e38d64dc31b34c52f7e008",
+      "text": "For the locked test images, the detector predictions are processed without using ground-truth bounding boxes. Detected regions are cropped and passed directly to the classifier, including detections that do not match a ground-truth region. Thus, the test-time pipeline performs localization followed by classification without access to ground-truth bounding boxes. Images for which the detector produces no region are retained as detection failures in the end-to-end evaluation.",
+      "textSha256": "d4ca12e91ff88471b87c90be7885e6aa0628ea94f5e38d64dc31b34c52f7e008",
+      "section": "Disease instance localization and patch extraction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:d900caef37486dabb154598a31faed1de4c363b65da85e1b04b40a3d5f8c53ee",
+      "text": "Region-focused disease recognition methods have also been explored through object-detection-based approaches. Fuentes et al. (2017) used deep learning detectors for real-time tomato disease and pest recognition in images captured under practical conditions. Singh D. et al. (2020) introduced PlantDoc, a real-world plant disease detection dataset containing annotated images across multiple plant species and disease categories. In recent years, the direct use of YOLOv8 detectors in plant diseases recognition has been proposed. Ghafar et al. (2024) fine-tuned a custom YOLOv8 model for single-stage detection and classification stages, and tested its transferability on external images of plant conditions. The fine-grained disease classification is done within the detector itself, and in these approaches, localization and category discrimination are jointly optimized in one detector (multi-class detection head). For the detector, there is thus a need to distinguish between disease classes that are visually similar only by their box-level features, and the more diseases that are added, the more classes the detector must distinguish between. The proposed framework is different: all disease ",
+      "textSha256": "d900caef37486dabb154598a31faed1de4c363b65da85e1b04b40a3d5f8c53ee",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:db9ab131ef95d8e46b0154c05566470679f1c62fcb78e414b5745eb183b801f3",
+      "text": "Net-18 and ViT with the cross entropy loss is not improved, but it is reduced to 0.860 and the macro F1 score is slightly increased to 0.874. This indicates that the use of local and global features is not enough to improve the classification, if the input representation and the optimization goal are not appropriately designed.",
+      "textSha256": "db9ab131ef95d8e46b0154c05566470679f1c62fcb78e414b5745eb183b801f3",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:e09719fa88adfe86914e8df066b69e369a896a8cd1a1d7881418040ee8fd2357",
+      "text": "Since unmatched detections carry no ground-truth class label, the patch-level classification metrics reported in Section 6 are computed over the 1,315 labeled test patches. The remaining 426 detected regions are retained within the locked test partition for completeness but are excluded from the labeled-patch metrics.",
+      "textSha256": "e09719fa88adfe86914e8df066b69e369a896a8cd1a1d7881418040ee8fd2357",
+      "section": "Disease instance localization and patch extraction",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:e789b1c88d94040712b9e4777defa808521da339d98df9820de4929dfad31e45",
+      "text": "Figure 4 shows the comparisons of different configurations.",
+      "textSha256": "e789b1c88d94040712b9e4777defa808521da339d98df9820de4929dfad31e45",
+      "section": "Ablation study",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/frai.2026.1913825:ec24263416f44fa990721150d41b02a05e9b28618ee1e1b67f0714dee1c516cc",
+      "text": "While these methods have shown good performance, most of these methods follow whole-image classification approach, in which a single class label is assigned to the entire image. This formulation works well where there is one main leaf with clearly visual symptom. However, these methods may not be achieve reliable results in real-world scenarios, where, multiple leaves, complex backgrounds, occlusion, or multiple disese symptoms present. Moreover, a few models with high accuracy are tested primarily on controlled data sets (PlantVillage), where the background is simple and the disease is typically located in the center of the image. However, their performance may not reflect the challenges of the real-world scenarios. The DiaMOS Plant dataset was used by Alshammari et al. (2024) and improved the pear disease classification by using CycleGAN augmentation.",
+      "textSha256": "ec24263416f44fa990721150d41b02a05e9b28618ee1e1b67f0714dee1c516cc",
+      "section": "Deep learning-based plant disease classification",
+      "source": {
+        "pmcid": "PMC13755280",
+        "doi": "10.3389/frai.2026.1913825",
+        "url": "https://doi.org/10.3389/frai.2026.1913825",
+        "title": "Instance-level localization and similarity-aware contrastive learning for robust plant disease classification",
+        "authors": [
+          "Hira Batool",
+          "Mohsin Murad",
+          "Sultan Daud Khan",
+          "Amr Munshi",
+          "Majid Alotaibi",
+          "Muhammad I. Masud"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "939c07be5573194e6251cc3be17d57e213618ec3e3911a5950ddc3b91d34b66f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13755280&retmode=xml",
+        "retrievalSha256": "7981011c37feb9244874788972af0e4f2e7af5e9b7eba6545b4722bfc3b53d0d"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}
