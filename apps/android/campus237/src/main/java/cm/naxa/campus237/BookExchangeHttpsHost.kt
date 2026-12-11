@@ -17,8 +17,8 @@ class BookExchangeHttpsHost(
     private val clock:()->Long=System::currentTimeMillis
 ):BookExchangeNativeHost,NativeWorkspaceHost by delegate {
     private val base=URI(origin).also{require(it.scheme=="https"&&it.host!=null&&it.userInfo==null&&it.rawQuery==null&&it.rawFragment==null&&it.path in listOf("","/"))}
-    private val parentActions=setOf("meeting","planMeeting","offerModeration","reportOffer","appealOffer","catalogue","browse","mine","publish","propose","transition","withdraw","subscribe","unsubscribe","alerts","sendMessage","conversation","reportExchange","stagePhoto","photosForOffer","photoContent","removePhoto")
-    private val moderationActions=setOf("offerReviewQueue","reviewOfferReport","reviewOfferAppeal","networkHoldQueue","reviewNetworkHold","moderationQueue","moderationPhotoContent","reviewPhoto","reviewExchangeReport")
+    private val parentActions=setOf("appealExchangeReport","meeting","planMeeting","offerModeration","reportOffer","appealOffer","catalogue","browse","mine","publish","propose","transition","withdraw","subscribe","unsubscribe","alerts","sendMessage","conversation","reportExchange","stagePhoto","photosForOffer","photoContent","removePhoto")
+    private val moderationActions=setOf("exchangeAppealQueue","reviewExchangeAppeal","offerReviewQueue","reviewOfferReport","reviewOfferAppeal","networkHoldQueue","reviewNetworkHold","moderationQueue","moderationPhotoContent","reviewPhoto","reviewExchangeReport")
     override suspend fun bookRequest(scope:OutboxScope,action:String,args:JSONObject):JSONObject? {
         val permission=when(action){in parentActions->"campus.books.access";in moderationActions->"campus.books.moderate";else->return null}
         val initial=session.value?:return null
