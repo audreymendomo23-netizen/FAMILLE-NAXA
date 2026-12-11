@@ -12,13 +12,16 @@ const toDb=x=>[x.school,x.kind,x.id??x.event,x.recipient??'',x.digest??'',x.body
 const fromDb=x=>({school:x.school_id,kind:x.kind,...(x.kind==='notices'?{event:x.record_id,recipient:x.recipient}:{id:x.record_id}),...(x.kind==='events'?{digest:x.digest}:{}),body:x.body});
 // Real verified Supabase claims and family identity in the SAME transaction as ledger operations.
 // Credential provider is a trusted server cookie/session resolver, not a browser payload.
-export function createBookParentAuthorizer({authClient,issuer,readCredential,moderator=false,clock=Date.now}={}){
+export function createBookParentAuthorizer({authClient,issuer,readCredential,allowNative=false,moderator=false,clock=Date.now}={}){
  if(typeof readCredential!=='function')throw Error('CREDENTIAL_PROVIDER');
  return async(db,req)=>{
-  const c=await readCredential(req,'campus237');if(!c||!id(c.organizationId)||!id(c.siteId))return null;
+  // Native transport is opt-in at the host. The bearer and selected scope are
+  // verified by the SAME family identity resolver as the browser session.
+  const native=req?.headers?.get('x-campus-native')==='1';
+  const c=native?(()=>{if(!allowNative)return null;const h=req.headers.get('authorization')??'',m=/^Bearer ([A-Za-z0-9._-]{20,8192})$/.exec(h);if(!m)return null;return {token:m[1],organizationId:req.headers.get('x-campus-organization'),siteId:req.headers.get('x-campus-site'),actorId:req.headers.get('x-campus-actor'),deviceId:req.headers.get('x-campus-device')}})():await readCredential(req,'campus237');if(!c||!id(c.organizationId)||!id(c.siteId))return null;
   const claims=await verifySupabaseClaims({client:authClient,token:c.token,issuer,now:clock()});if(!claims)return null;
   const scope={appId:'campus237',organizationId:c.organizationId,siteId:c.siteId,action:moderator?'campus.books.moderate':'campus.books.access'};
-  const session=await resolveIdentity(db,claims,scope,clock());if(!session||!session.roles.includes(moderator?'director':'parent'))return null;
+  const session=await resolveIdentity(db,claims,scope,clock());if(!session||!session.roles.includes(moderator?'director':'parent')||native&&(c.actorId!==session.userId||c.deviceId!==session.deviceId))return null;
   return {appId:'campus237',role:moderator?'moderator':'parent',verified:true,actorId:session.userId,schoolId:c.siteId,organizationId:c.organizationId,deviceId:session.deviceId,expiresAt:session.expiresAt};
  };
 }
