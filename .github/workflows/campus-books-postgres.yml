@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/campus-books-postgres.yml'
       - 'supabase/drafts/campus_books_industrial_candidate.sql'
+      - 'supabase/drafts/campus_books_role_catalog_candidate.sql'
       - 'apps/web/campus237/server/book-exchange*.mjs'
       - 'apps/web/campus237/src/book-exchange.mjs'
       - 'apps/web/campus237/src/parent-access.mjs'
