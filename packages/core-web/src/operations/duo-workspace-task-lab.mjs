@@ -6,9 +6,15 @@ const kinds={'naxa-hotel':{cleaning:['housekeeping','governor'],maintenance:['ma
 const leads={'naxa-hotel':['manager'],campus237:['director','academic_supervisor']};
 const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(Date.parse(x+'T00:00:00Z')).toISOString().slice(0,10)===x;
 // Isolated SQLite task ledger. All identities, source events and completion evidence resolved by a trusted host.
-export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompletion,clock=Date.now}={}){
+export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompletion,clock=Date.now,initialSnapshot}={}){
  if(![resolveSource,resolveStaff,resolveCompletion,clock].every(f=>typeof f==='function'))throw Error('HOST_CONFIGURATION');
  const db=new DatabaseSync(filename);db.exec("PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS tasks(app TEXT,org TEXT,site TEXT,id TEXT,source TEXT,body TEXT NOT NULL,PRIMARY KEY(app,org,site,id),UNIQUE(app,org,site,source)); CREATE TABLE IF NOT EXISTS events(app TEXT,org TEXT,site TEXT,id TEXT,digest TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(app,org,site,id)); CREATE TABLE IF NOT EXISTS reminders(app TEXT,org TEXT,site TEXT,task TEXT,version INTEGER,kind TEXT,body TEXT NOT NULL,PRIMARY KEY(app,org,site,task,version,kind)); CREATE TABLE IF NOT EXISTS briefings(app TEXT,org TEXT,site TEXT,day TEXT,slot TEXT,body TEXT NOT NULL,PRIMARY KEY(app,org,site,day,slot))");
+ // Only server-owned snapshots from a scoped PostgreSQL transaction may be imported.
+ const tables={tasks:['app','org','site','id','source','body'],events:['app','org','site','id','digest','body'],reminders:['app','org','site','task','version','kind','body'],briefings:['app','org','site','day','slot','body']};
+ if(initialSnapshot!==undefined){
+  if(filename!==':memory:'||!initialSnapshot||Object.keys(initialSnapshot).sort().join(',')!==Object.keys(tables).sort().join(','))throw Error('SNAPSHOT');
+  db.exec('BEGIN');try{for(const [table,cols] of Object.entries(tables)){const rows=initialSnapshot[table];if(!Array.isArray(rows)||rows.length>10000)throw Error('SNAPSHOT_LIMIT');const stmt=db.prepare('INSERT INTO '+table+' VALUES('+cols.map(()=>'?').join(',')+')');for(const row of rows)stmt.run(...cols.map(k=>row[k]));}db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');db.close();throw e}
+ }
  const key=s=>[s.appId,s.organizationId,s.siteId],scope=s=>s&&Object.hasOwn(kinds,s.appId)&&uuid(s.organizationId)&&uuid(s.siteId),same=(s,x)=>scope(s)&&x?.appId===s.appId&&x.organizationId===s.organizationId&&x.siteId===s.siteId;
  const actorOK=(s,a)=>same(s,a)&&a.verified===true&&uuid(a.id)&&typeof a.role==='string';
  const lead=(s,a)=>actorOK(s,a)&&leads[s.appId].includes(a.role);
@@ -63,6 +69,7 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
   if(notices.length>200)return deny('LIMIT');return {status:'available',notices};
  },
  prepareBriefing({scope:s,actor,businessDate,slot}={}){if(!lead(s,actor)||actor.role==='academic_supervisor'||!date(businessDate)||!['morning','evening'].includes(slot))return deny('SCOPE');return atomic(()=>{const now=clock();const prior=db.prepare('SELECT body FROM briefings WHERE app=? AND org=? AND site=? AND day=? AND slot=?').get(...key(s),businessDate,slot);if(prior)return {status:'committed',report:JSON.parse(prior.body),replayed:true};const report={businessDate,slot,asOf:now,metrics:summarize(all(s),now),deliveryConfirmed:false};db.prepare('INSERT INTO briefings VALUES(?,?,?,?,?,?)').run(...key(s),businessDate,slot,JSON.stringify(report));return {status:'committed',report}})},
+ exportSnapshot(){return Object.fromEntries(Object.entries(tables).map(([table,cols])=>[table,db.prepare('SELECT * FROM '+table+' ORDER BY '+cols.slice(0,-1).join(',')).all()]))},
  close(){db.close()}
  };
 }
