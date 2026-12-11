@@ -58,6 +58,48 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  };
  const holdView=(kind,x)=>({kind,id:x.id,state:x.state,version:x.version,mediation:x.networkMediation?.state??'required',reviewRef:x.networkMediation?.reviewRef??null});
  return {
+ // Local listing moderation, distinct from a transaction dispute. A reserved lot cannot
+ // be released by a listing reviewer; it must follow the existing dispute process.
+ offerModeration({schoolId:s,actorId,offerId}={}){
+  const o=id(offerId)&&parent(s,actorId)?read('offers',s,offerId):null;if(!o||o.ownerId!==actorId)return deny('OFFER_SCOPE');
+  return {status:'available',state:o.state,version:o.version,decision:o.moderation?.decision??null,appeal:o.moderation?.appeal??null};
+ },
+ reportOffer({schoolId:s,actorId,offerId,reportId,reason}={}){
+  if(!parent(s,actorId)||![offerId,reportId].every(id)||!['book_condition','wrong_edition','privacy','fraud','other'].includes(reason))return deny('REPORT');
+  return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId===actorId||!parent(s,o.ownerId)||o.state!=='published'||!recheck(s,o))return deny('OFFER_SCOPE');
+   const prior=read('reports',s,reportId);if(prior)return prior.offerId===offerId&&prior.actorId===actorId&&prior.reason===reason?{status:'committed',reportId,replayed:true}:deny('REPORT_COLLISION');
+   if(rows('reports',s).some(v=>v.offerId===offerId&&v.actorId===actorId&&v.state==='pending'))return deny('REPORT_PENDING');
+   const v={id:reportId,offerId,actorId,reason,state:'pending',version:0,at:clock()};db.prepare('INSERT INTO reports VALUES(?,?,?)').run(s,v.id,JSON.stringify(v));return {status:'committed',reportId};
+  });
+ },
+ offerReviewQueue({schoolId:k,actor}={}){
+  if(!moderator(k,actor))return deny('MODERATION_SCOPE');
+  const reports=rows('reports',k).filter(v=>v.offerId&&v.state==='pending'&&v.actorId!==actor.id).flatMap(v=>{const o=read('offers',k,v.offerId);return o&&o.ownerId!==actor.id?[{id:v.id,offerId:v.offerId,reason:v.reason,version:v.version,offerState:o.state,offerVersion:o.version}]:[]});
+  const appeals=rows('offers',k).filter(o=>o.state==='suspended'&&o.ownerId!==actor.id&&o.moderation?.appeal==='pending'&&o.moderation.reviewerId!==actor.id).map(o=>({id:o.id,version:o.version,reason:o.moderation.reason}));
+  return {status:'available',reports:reports.slice(0,50),appeals:appeals.slice(0,50),hasMore:reports.length>50||appeals.length>50};
+ },
+ reviewOfferReport({schoolId:k,actor,reportId,expectedVersion,offerVersion,outcome,reviewRef}={}){
+  if(!moderator(k,actor)||![reportId,reviewRef].every(id)||!['dismissed','suspended'].includes(outcome))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const v=read('reports',k,reportId),o=v?.offerId&&read('offers',k,v.offerId);if(!o||v.state!=='pending'||v.version!==expectedVersion||o.version!==offerVersion||[o.ownerId,v.actorId].includes(actor.id)||outcome==='suspended'&&o.state!=='published')return deny('MODERATION_SCOPE');
+   v.state='closed';v.outcome=outcome;v.version++;v.reviewRef=reviewRef;v.reviewerId=actor.id;save('reports',k,v);
+   if(outcome==='suspended'){o.state='suspended';o.version++;o.moderation={decision:'suspended',reason:v.reason,reviewerId:actor.id,reviewRef,appeal:null};save('offers',k,o)}
+   return {status:'committed',offerState:o.state,offerVersion:o.version};
+  });
+ },
+ appealOffer({schoolId:s,actorId,offerId,expectedVersion,eventId}={}){
+  if(!parent(s,actorId)||![offerId,eventId].every(id))return deny('OFFER_SCOPE');
+  return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId!==actorId)return deny('OFFER_SCOPE');const d=hash(['appeal',s,actorId,offerId,expectedVersion]),old=replay(s,eventId,d);if(old)return old;
+   if(o.state!=='suspended'||o.version!==expectedVersion||o.moderation?.appeal!=null)return deny('APPEAL_STATE');
+   o.moderation.appeal='pending';o.version++;save('offers',s,o);return record(s,eventId,d,{status:'committed',appeal:'pending',offerVersion:o.version});
+  });
+ },
+ reviewOfferAppeal({schoolId:k,actor,offerId,expectedVersion,outcome,reviewRef}={}){
+  if(!moderator(k,actor)||![offerId,reviewRef].every(id)||!['upheld','restored'].includes(outcome))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const o=read('offers',k,offerId);if(!o||o.state!=='suspended'||o.version!==expectedVersion||o.moderation?.appeal!=='pending'||[o.ownerId,o.moderation.reviewerId].includes(actor.id)||outcome==='restored'&&(!parent(k,o.ownerId)||!recheck(k,o)||terms(o).visibility==='network'&&!grant(k)))return deny('MODERATION_SCOPE');
+   o.moderation.appeal=outcome;o.moderation.appealReviewRef=reviewRef;o.moderation.appealReviewerId=actor.id;o.version++;if(outcome==='restored')o.state='published';save('offers',k,o);
+   return {status:'committed',offerState:o.state,offerVersion:o.version,alertsQueued:outcome==='restored'?notifyOffer(k,o):0};
+  });
+ },
  networkHoldQueue({schoolId:k,actor}={}){
   if(!moderator(k,actor))return deny('MODERATION_SCOPE');
   const holds=[...rows('exchanges',k).filter(x=>networkHold(k,'exchanges',x)&&![x.proposer,x.recipient].includes(actor.id)).map(x=>holdView('exchanges',x)),...rows('offers',k).filter(x=>networkHold(k,'offers',x)&&x.ownerId!==actor.id).map(x=>holdView('offers',x))];
