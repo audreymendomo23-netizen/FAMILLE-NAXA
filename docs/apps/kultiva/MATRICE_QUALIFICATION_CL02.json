@@ -6853,9 +6853,24 @@
       "scienceValidated": false
     },
     "scientificIncremental": {
-      "base": "18c9881beabf2a51a06996da3946a8041219f775",
-      "status": "candidate_pending_ci",
-      "targetAdditional": 54
+      "run": 48738981848,
+      "archiveSha": "aaee85c56b6dee9f1eac7044b7a25e1ed0888e57",
+      "articles": 141,
+      "fragments": 7390,
+      "status": "archive_success_verdict_failed",
+      "scienceValidated": false
+    },
+    "scientificApis": {
+      "run": 48739891834,
+      "sourceSha": "3a63e0cba29651a061d20f6e59ac045d70a68228",
+      "agrovoc": "4/4",
+      "gbif": 10,
+      "inaturalist": 10,
+      "openalex": "429",
+      "unpaywall": "email_required",
+      "core": "authorization_and_key_required",
+      "faostat": "token_required",
+      "scienceValidated": false
     }
   }
 }

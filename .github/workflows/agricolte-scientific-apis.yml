@@ -1,0 +1,32 @@
+name: AGRICOLTE — scientific API qualification
+on:
+  push:
+    branches: ['work/agricolte-scientific-apis','work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/scientific_apis*.py','.github/workflows/agricolte-scientific-apis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Adapter contracts
+        run: python3 apps/kultiva/backend-candidate/scientific_apis_test.py
+      - name: Public API samples and guarded fulltext recovery
+        env:
+          AGRICOLTE_UNPAYWALL_EMAIL: ${{ secrets.AGRICOLTE_UNPAYWALL_EMAIL }}
+          AGRICOLTE_CORE_API_KEY: ${{ secrets.AGRICOLTE_CORE_API_KEY }}
+          AGRICOLTE_CORE_AUTHORIZED: ${{ vars.AGRICOLTE_CORE_AUTHORIZED }}
+          AGRICOLTE_FAOSTAT_TOKEN: ${{ secrets.AGRICOLTE_FAOSTAT_TOKEN }}
+        run: python3 apps/kultiva/backend-candidate/scientific_apis.py --archive docs/apps/kultiva/scientific-archive --out /tmp/agricolte-apis
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-api-candidates
+          path: /tmp/agricolte-apis
+          if-no-files-found: error
+          retention-days: 30
