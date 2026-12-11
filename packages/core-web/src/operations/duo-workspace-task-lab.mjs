@@ -24,6 +24,7 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
  const all=s=>db.prepare('SELECT body FROM tasks WHERE app=? AND org=? AND site=? ORDER BY id').all(...key(s)).map(x=>JSON.parse(x.body));
  const project=t=>({id:t.id,kind:t.kind,state:t.state,version:t.version,assigneeId:t.assigneeId,dueAt:t.dueAt});
  const activeStaff=(s,a)=>{const staff=resolveStaff(s,a.id);return same(s,staff)&&staff.verified===true&&staff.active===true&&staff.id===a.id&&staff.role===a.role};
+ const sourceActive=(s,t)=>{const r=resolveSource(s,t.sourceId);return same(s,r)&&r.id===t.sourceId&&r.verified===true&&r.kind===t.kind&&r.state==='requires_action'};
  const owns=(s,a,t)=>t.assigneeId===a.id&&kinds[s.appId][t.kind].includes(a.role)&&activeStaff(s,a);
  const visible=(s,a)=>all(s).filter(t=>kindOK(s,a,t.kind)||owns(s,a,t));
  const summarize=(rows,now)=>({total:rows.length,open:rows.filter(t=>t.state==='open').length,assigned:rows.filter(t=>t.state==='assigned').length,inProgress:rows.filter(t=>t.state==='in_progress').length,completed:rows.filter(t=>t.state==='completed').length,overdue:rows.filter(t=>t.state!=='completed'&&t.dueAt<=now).length});
@@ -39,6 +40,7 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
   return atomic(()=>{const t=read(s,taskId);if(!t)return deny('TASK');const isLead=kindOK(s,actor,t.kind),own=owns(s,actor,t);if(event.action==='assign'?!isLead:!own)return deny('PERMISSION');
    const h=digest([actor.id,taskId,event.action,event.expectedVersion,event.assigneeId??null,event.evidenceId??null]);const prior=db.prepare('SELECT digest,body FROM events WHERE app=? AND org=? AND site=? AND id=?').get(...key(s),event.id);if(prior)return prior.digest===h?{...JSON.parse(prior.body),replayed:true}:deny('EVENT_COLLISION');
    if(t.version!==event.expectedVersion||t.version>=Number.MAX_SAFE_INTEGER)return deny('VERSION');
+   if(event.action!=='complete'&&!sourceActive(s,t))return deny('SOURCE_WITHDRAWN');
    const next={...t,version:t.version+1};
    if(event.action==='assign'){if(!['open','assigned'].includes(t.state)||!uuid(event.assigneeId))return deny('STATE');const staff=resolveStaff(s,event.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==event.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))return deny('ASSIGNEE');next.assigneeId=staff.id;next.state='assigned'}
    if(event.action==='start'){if(t.state!=='assigned')return deny('STATE');next.state='in_progress'}
@@ -50,8 +52,8 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
   if(!Array.isArray(staffRefs)||!Array.isArray(evidenceRefs)||staffRefs.length>200||evidenceRefs.length>200)return deny('REFERENCES');
   const rows=visible(s,actor).filter(t=>t.state!=='completed').map(t=>{
    const options=[];
-   if(kindOK(s,actor,t.kind)&&['open','assigned'].includes(t.state))for(const ref of new Set(staffRefs)){if(!uuid(ref))continue;const x=resolveStaff(s,ref);if(same(s,x)&&x.verified===true&&x.active===true&&x.id===ref&&kinds[s.appId][t.kind].includes(x.role))options.push({action:'assign',referenceId:ref})}
-   if(owns(s,actor,t)&&t.state==='assigned')options.push({action:'start'});
+   if(sourceActive(s,t)&&kindOK(s,actor,t.kind)&&['open','assigned'].includes(t.state))for(const ref of new Set(staffRefs)){if(!uuid(ref))continue;const x=resolveStaff(s,ref);if(same(s,x)&&x.verified===true&&x.active===true&&x.id===ref&&kinds[s.appId][t.kind].includes(x.role))options.push({action:'assign',referenceId:ref})}
+   if(sourceActive(s,t)&&owns(s,actor,t)&&t.state==='assigned')options.push({action:'start'});
    if(owns(s,actor,t)&&t.state==='in_progress')for(const ref of new Set(evidenceRefs)){if(!uuid(ref))continue;const x=resolveCompletion(s,ref);if(same(s,x)&&x.verified===true&&x.id===ref&&x.taskId===t.id&&x.sourceId===t.sourceId&&x.state==='completed')options.push({action:'complete',referenceId:ref})}
    return {id:t.id,kind:t.kind,state:t.state,version:t.version,dueAt:t.dueAt,options};
   });
@@ -59,11 +61,11 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
   return {status:'available',rows};
  },
  dashboard({scope:s,actor}={}){if(!actorOK(s,actor)||(!lead(s,actor)&&!activeStaff(s,actor)))return deny('SCOPE');const rows=visible(s,actor);return {status:'available',metrics:summarize(rows,clock()),tasks:rows.map(project)}},
- queueReminders({scope:s,actor}={}){if(!lead(s,actor))return deny('SCOPE');return atomic(()=>{let queued=0;const now=clock();for(const t of all(s)){if(!kindOK(s,actor,t.kind)||!t.assigneeId||t.state==='completed'||t.dueAt>now)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;const notice={taskId:t.id,recipientId:t.assigneeId,kind:'overdue',status:'queued',deliveryConfirmed:false};queued+=db.prepare('INSERT OR IGNORE INTO reminders VALUES(?,?,?,?,?,?,?)').run(...key(s),t.id,t.version,'overdue',JSON.stringify(notice)).changes}return {status:'committed',queued,deliveryConfirmed:false}})},
+ queueReminders({scope:s,actor}={}){if(!lead(s,actor))return deny('SCOPE');return atomic(()=>{let queued=0;const now=clock();for(const t of all(s)){if(!sourceActive(s,t)||!kindOK(s,actor,t.kind)||!t.assigneeId||t.state==='completed'||t.dueAt>now)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;const notice={taskId:t.id,recipientId:t.assigneeId,kind:'overdue',status:'queued',deliveryConfirmed:false};queued+=db.prepare('INSERT OR IGNORE INTO reminders VALUES(?,?,?,?,?,?,?)').run(...key(s),t.id,t.version,'overdue',JSON.stringify(notice)).changes}return {status:'committed',queued,deliveryConfirmed:false}})},
  pendingReminders({scope:s,actor}={}){
   if(!lead(s,actor))return deny('SCOPE');
   const rows=db.prepare('SELECT task,version,body FROM reminders WHERE app=? AND org=? AND site=? ORDER BY task,version').all(...key(s)),notices=[];
-  for(const row of rows){const t=read(s,row.task),n=JSON.parse(row.body);if(!t||!kindOK(s,actor,t.kind)||t.version!==row.version||t.state==='completed'||t.dueAt>clock()||t.assigneeId!==n.recipientId)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;
+  for(const row of rows){const t=read(s,row.task),n=JSON.parse(row.body);if(!t||!sourceActive(s,t)||!kindOK(s,actor,t.kind)||t.version!==row.version||t.state==='completed'||t.dueAt>clock()||t.assigneeId!==n.recipientId)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;
    notices.push({dedupeKey:digest([...key(s),t.id,t.version,'overdue']),taskId:t.id,version:t.version,recipientId:t.assigneeId,template:'task_overdue',deliveryConfirmed:false});
   }
   if(notices.length>200)return deny('LIMIT');return {status:'available',notices};
