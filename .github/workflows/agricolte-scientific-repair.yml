@@ -1,0 +1,90 @@
+name: AGRICOLTE — scientific corrective BULK
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/scientific_repair*.py','.github/workflows/agricolte-scientific-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agricolte-openalex-free-budget
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Diagnostic and rights regression
+        run: python3 apps/kultiva/backend-candidate/scientific_repair_test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-tei-candidate
+          run-id: 48779553217
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-prior
+      - name: Diagnose 11 attempts, recover 540 DOI and enrich graph
+        env:
+          AGRICOLTE_OPENALEX_API_KEY: ${{ secrets.AGRICOLTE_OPENALEX_API_KEY }}
+        run: python3 apps/kultiva/backend-candidate/scientific_repair.py --archive docs/apps/kultiva/scientific-archive --graph docs/apps/kultiva/scientific-graph/agrovoc.json --prior /tmp/agricolte-prior --out /tmp/agricolte-repair --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-repair-candidate
+          path: /tmp/agricolte-repair
+          retention-days: 30
+          if-no-files-found: error
+  archive:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-repair-candidate
+          path: /tmp/agricolte-repair
+      - name: Validate and preserve archive, graph and diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/work/kultiva
+          python3 apps/kultiva/backend-candidate/corpus_archive.py /tmp/agricolte-repair/snapshot.json docs/apps/kultiva/scientific-archive
+          cp /tmp/agricolte-repair/agrovoc-graph.json docs/apps/kultiva/scientific-graph/agrovoc.json
+          cp /tmp/agricolte-repair/summary.json docs/apps/kultiva/scientific-graph/latest-repair-summary.json
+          cp /tmp/agricolte-repair/prior-diagnostics.json docs/apps/kultiva/scientific-graph/tei-diagnostics.json
+          cp /tmp/agricolte-repair/retrieval-smoke.json docs/apps/kultiva/scientific-graph/retrieval-smoke.json
+          git add -- docs/apps/kultiva/scientific-archive/ docs/apps/kultiva/scientific-graph/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(agricolte): preserve corrective research archive and graph"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/work/kultiva
+          git rev-parse HEAD
+  verdict:
+    needs: [collect,archive]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-repair-candidate
+          path: /tmp/agricolte-repair
+      - name: Contradictory closure gate
+        run: |
+          python3 - <<'PY'
+          import json
+          s=json.load(open('/tmp/agricolte-repair/summary.json'))
+          print(json.dumps(s))
+          checks={'all_prior_dois':s['metadataConsidered']==540 and s['fallbackWindows']==6,'fulltext_fallback':s['fallbackAccepted']>0,'direct_tei':s['acceptedTEI']>0,'all_concepts':s['agrovocUnresolved']==0,'no_graph_regression':s['agrovocMappedFragments']>=5109,'retrieval_smoke':s['retrievalPairs']==6}
+          print(json.dumps(checks))
+          assert all(checks.values()),'corrective targets still open'
+          PY

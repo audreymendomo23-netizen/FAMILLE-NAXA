@@ -6907,6 +6907,19 @@
       "agrovocMappedFragments": 5109,
       "artifactId": 16521385389,
       "scienceValidated": false
+    },
+    "scientificRepair": {
+      "base": "92917d3546216b583dbe27c8a79189a23089cfab",
+      "priorRun": 48779553217,
+      "baselineArticles": 142,
+      "baselineFragments": 7459,
+      "baselineMapped": 5109,
+      "priorDois": 540,
+      "maxFallbackArticles": 24,
+      "maxDirectAttempts": 12,
+      "status": "pending_ci",
+      "dailyScheduleActive": false,
+      "scienceValidated": false
     }
   }
 }
