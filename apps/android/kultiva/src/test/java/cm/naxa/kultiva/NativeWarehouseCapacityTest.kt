@@ -3,9 +3,9 @@ import org.junit.Test
 import org.junit.Assert.*
 class NativeWarehouseCapacityTest{
  @Test fun scopedCapacityAndReplay(){
-  var s=FarmState();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  var s=FarmState();fun add(c:FarmCommand){val result=Agriculture.apply(s,c);s=checkNotNull(result.state){"${c.kind} / ${c.id}: ${result.reason}"}}
   add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"));add(FarmCommand("g","farm.create","g","g",name="G",structure="individual"))
-  add(FarmCommand("i","input.create","f","i",name="Semences",unit="g",reference="S"))
+  add(FarmCommand("i","stock.create","f","i",name="Semences",unit="g",reference="S",date="2026-12-01"))
   add(FarmCommand("r","inputlot.receive","f","l",plotId="i",name="L",buyerAlias="S",crop="2026-12-31",studioValue=200,date="2026-12-01",reference="R",expectedVersion=1))
   fun w(id:String,name:String,unit:String,cap:Long,farm:String="f")=FarmCommand(id,"inputlot.warehouseCreate",farm,id,name=name,unit=unit,studioValue=cap,date="2026-12-02",reference=id,structure="confirmed")
   add(w("w","A","g",100));add(w("v","B","g",200));add(w("ml","A","ml",1));add(w("other","A","g",1,"g"));assertNull(Agriculture.apply(s,w("dup","a","g",200)).state)
