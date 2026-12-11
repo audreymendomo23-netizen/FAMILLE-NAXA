@@ -1,4 +1,4 @@
-import {untrackedQuantity,applyInputLots,nextLot} from './input-lots.mjs';
+import {untrackedQuantity,applyInputLots,nextLot,locationWithdrawalAllowed} from './input-lots.mjs';
 import {applyOperations} from './operations.mjs';
 import {applyLedger} from './ledger.mjs';
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);
@@ -28,9 +28,10 @@ export function applyProcurement(s,c){
   const dateOk=typeof p.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&Number.isFinite(Date.parse(p.date))&&new Date(p.date).toISOString().slice(0,10)===p.date;
   if(!receipt||!purchase||!member||!item||!dateOk||p.date<receipt.date||member.statusDate&&p.date<member.statusDate||item.version!==p.inputVersion||!Number.isSafeInteger(item.version+1)||!Number.isSafeInteger(p.quantityG)||p.quantityG<=0||p.quantityG>(receipt.lotId?(physical?.remaining??0):untrackedQuantity(s,item))||allocated+BigInt(p.quantityG)>BigInt(receipt.quantityG)||!text(p.reference)||rows.some(x=>x.id===c.entityId||x.farmId===c.farmId&&x.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_ALLOCATION');
   if(receipt.lotId&&(!physical||p.date<physical.received||p.date>physical.expiry||nextLot(s,item,p.date)?.id!==physical.id||(s.inputLotMoves??[]).some(x=>x.farmId===c.farmId&&x.inputId===item.id&&(x.date>p.date||x.reference.toUpperCase()===p.reference.trim().toUpperCase()))))return no('EXPIRED_OR_FEFO_REQUIRED');
+  if(physical&&!locationWithdrawalAllowed(s,physical,p.quantityG,Object.hasOwn(p,'origin'),p.origin))return no('INVALID_DISTRIBUTION_LOCATION');
   const row={id:c.entityId,farmId:c.farmId,receiptId:receipt.id,memberId:member.id,inputId:item.id,date:p.date,quantityG:p.quantityG,reference:p.reference.trim(),paymentState:'unverified'};
   const movement={id:c.id,farmId:c.farmId,inputId:item.id,type:'distribution',quantity:p.quantityG,unit:'g',date:p.date,reference:row.reference,cycleId:null,supplier:null,receiptId:receipt.id,memberId:member.id};
-  const lotProjection=physical?{inputLots:s.inputLots.map(x=>x.id===physical.id?{...x,remaining:x.remaining-p.quantityG}:x),inputLotMoves:[...(s.inputLotMoves??[]),{...movement,lotId:physical.id}]}:{};
+  const lotProjection=physical?{inputLots:s.inputLots.map(x=>x.id===physical.id?{...x,remaining:x.remaining-p.quantityG}:x),inputLotMoves:[...(s.inputLotMoves??[]),{...movement,lotId:physical.id,...(Object.hasOwn(p,'origin')?{origin:p.origin}:{})}]}:{};
   if(physical)movement.lotId=physical.id;
   return {ok:true,state:{...s,...lotProjection,inputs:s.inputs.map(x=>x.id===item.id&&x.farmId===c.farmId?{...x,quantity:x.quantity-p.quantityG,version:x.version+1}:x),movements:[...(s.movements??[]),movement],procurementAllocations:[...rows,row],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
  }

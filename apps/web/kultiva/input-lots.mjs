@@ -9,16 +9,41 @@ const own=(s,item)=>(s.inputLots??[]).filter(x=>x.farmId===item.farmId&&x.inputI
 export const untrackedQuantity=(s,item)=>Math.max(0,item.quantity-own(s,item).reduce((n,x)=>n+x.remaining,0));
 export function nextLot(s,item,date){return own(s,item).filter(x=>x.remaining>0&&x.received<=date&&date<=x.expiry).sort((a,b)=>a.expiry.localeCompare(b.expiry)||a.received.localeCompare(b.received)||(a.id<b.id?-1:a.id>b.id?1:0))[0]??null}
 // Whole remaining lot relocation; no second receipt, issue, or financial posting.
-export function lotLocation(s,lot){return (s.inputLotMoves??[]).filter(x=>x.farmId===lot.farmId&&x.inputId===lot.inputId&&x.lotId===lot.id&&x.type==='relocation').at(-1)?.destination??null}
+// Reconstruct only from the first location movement, preserving legacy pre-location records.
+export function lotLocations(s,lot){
+ const all=(s.inputLotMoves??[]).filter(x=>x.farmId===lot.farmId&&x.inputId===lot.inputId&&x.lotId===lot.id);
+ const first=all.findIndex(x=>['relocation','transfer'].includes(x.type));
+ if(first<0)return [{location:null,quantity:lot.remaining}];
+ const rows=all.slice(first),debits=new Set(['issue','loss','distribution']);
+ const balances=new Map([[null,lot.remaining+rows.filter(x=>debits.has(x.type)).reduce((n,x)=>n+x.quantity,0)]]);
+ for(const m of rows){
+  if(['relocation','transfer'].includes(m.type)){
+   const q=balances.get(m.origin)??0;if(q<m.quantity)return [];
+   balances.set(m.origin,q-m.quantity);balances.set(m.destination,(balances.get(m.destination)??0)+m.quantity);
+  }else if(debits.has(m.type)){
+   const active=[...balances].filter(([,q])=>q>0);
+   const origin=Object.hasOwn(m,'origin')?m.origin:active.length===1?active[0][0]:undefined;
+   const q=balances.get(origin)??0;if(q<m.quantity)return [];balances.set(origin,q-m.quantity);
+  }
+ }
+ const result=[...balances].filter(([,q])=>q>0).map(([location,quantity])=>({location,quantity}));
+ if(result.reduce((n,x)=>n+x.quantity,0)!==lot.remaining)return [];
+ return result.length?result:[{location:rows.filter(x=>['relocation','transfer'].includes(x.type)).at(-1)?.destination??null,quantity:0}];
+}
+export function lotLocation(s,lot){const rows=lotLocations(s,lot);return rows.length===1?rows[0].location:null}
+export function locationWithdrawalAllowed(s,lot,quantity,selected,origin){
+ const rows=lotLocations(s,lot);return selected?rows.some(x=>x.location===origin&&x.quantity>=quantity):rows.length===1&&rows[0].quantity>=quantity;
+}
 export function applyInputLots(s,c){
  if(s?.schema!==1||![c?.id,c?.entityId,c?.farmId].every(id))return no('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(stable(prior.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  const p=c.payload??{},item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId),lots=s.inputLots??[],moves=s.inputLotMoves??[];
  if(!item||item.version!==c.expectedVersion||!Number.isSafeInteger(item.version+1)||!day(p.date)||!positive(p.quantity)||!label(p.reference)||moves.some(x=>x.farmId===c.farmId&&x.inputId===item.id&&(x.date>p.date||x.reference.toUpperCase()===p.reference.trim().toUpperCase())))return no('INVALID_LOT_MOVEMENT');
- if(c.kind==='inputlot.relocate'){
-  const lot=lots.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.inputId===item.id),origin=lot&&lotLocation(s,lot);
-  if(!lot||p.date<lot.received||p.quantity!==lot.remaining||p.quantity>item.quantity||!label(p.destination)||p.confirm!==true||p.origin!==origin||(origin!==null&&origin.toUpperCase()===p.destination.trim().toUpperCase()))return no('INVALID_LOT_RELOCATION');
-  const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId:lot.id,type:'relocation',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),origin,destination:p.destination.trim()};
+ if(['inputlot.relocate','inputlot.transfer'].includes(c.kind)){
+  const lot=lots.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.inputId===item.id),origin=p.origin;
+  if(!lot||p.date<lot.received||(c.kind==='inputlot.relocate'&&p.quantity!==lot.remaining)||p.quantity>item.quantity||!label(p.destination)||p.confirm!==true||!locationWithdrawalAllowed(s,lot,p.quantity,true,origin)||(origin!==null&&origin.toUpperCase()===p.destination.trim().toUpperCase()))return no('INVALID_LOT_RELOCATION');
+  const destination=lotLocations(s,lot).find(x=>x.location!==null&&x.location.toUpperCase()===p.destination.trim().toUpperCase())?.location??p.destination.trim();
+  const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId:lot.id,type:c.kind==='inputlot.relocate'?'relocation':'transfer',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),origin,destination};
   return {ok:true,state:{...s,inputs:s.inputs.map(x=>x.id===item.id?{...x,version:x.version+1}:x),inputLotMoves:[...moves,movement],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
  }
  let nextLots,quantity,lotId,cycleId=null,supplier=null,type;
@@ -28,11 +53,11 @@ export function applyInputLots(s,c){
   nextLots=[...lots,{id:lotId,farmId:c.farmId,inputId:item.id,code:p.code.trim(),received:p.date,expiry:p.expiry,remaining:p.quantity,initial:p.quantity}];
  }else if(['inputlot.issue','inputlot.loss'].includes(c.kind)){
   const lot=lots.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.inputId===item.id);
-  if(!lot||p.date<lot.received||p.quantity>lot.remaining||p.quantity>item.quantity)return no('INVALID_LOT');
+  if(!lot||p.date<lot.received||p.quantity>lot.remaining||p.quantity>item.quantity||!locationWithdrawalAllowed(s,lot,p.quantity,Object.hasOwn(p,'origin'),p.origin))return no('INVALID_LOT');
   type=c.kind==='inputlot.issue'?'issue':'loss';
   if(type==='issue'){const cycle=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId&&x.status==='active'&&p.date>=x.start);if(!cycle||nextLot(s,item,p.date)?.id!==lot.id)return no('EXPIRED_OR_FEFO_REQUIRED');cycleId=cycle.id;}
   lotId=lot.id;quantity=item.quantity-p.quantity;nextLots=lots.map(x=>x.id===lot.id?{...x,remaining:x.remaining-p.quantity}:x);
  }else return no('UNKNOWN_KIND');
- const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId,type,quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId,supplier};
+ const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId,type,quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),cycleId,supplier,...(type!=='receipt'&&Object.hasOwn(p,'origin')?{origin:p.origin}:{})};
  return {ok:true,state:{...s,inputs:s.inputs.map(x=>x.id===item.id?{...x,quantity,version:x.version+1}:x),inputLots:nextLots,inputLotMoves:[...moves,movement],movements:[...(s.movements??[]),movement],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
 }
