@@ -1,8 +1,8 @@
-name: AGRICOLTE — qualification
+name: AGRICOLTE — Android only qualification
 on:
   push:
     branches: ['work/kultiva']
-    paths: ['apps/web/kultiva/**','apps/android/kultiva/**','apps/kultiva/**','.github/workflows/kultiva-gate.yml','.github/workflows/agricolte-instrumented.yml','docs/apps/kultiva/MATRICE_QUALIFICATION_CL02.json']
+    paths: ['apps/android/kultiva/**','apps/kultiva/**','.github/workflows/kultiva-gate.yml','.github/workflows/agricolte-instrumented.yml','docs/apps/kultiva/MATRICE_QUALIFICATION_CL02.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,55 +11,6 @@ concurrency:
   group: kultiva-general-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  web:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: apps/web/kultiva
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm test
-      - name: Export individual CL02 evidence worklist at exact SHA
-        run: node ../../kultiva/backend-candidate/qualification-worklist.mjs "$GITHUB_SHA" /tmp/agricolte-cl02-worklist.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: agricolte-cl02-worklist
-          path: /tmp/agricolte-cl02-worklist.json
-          retention-days: 7
-      - name: V09-V15 release evidence fail-closed tests
-        run: node --test ../../kultiva/backend-candidate/release-readiness.test.mjs
-      - name: Syntax check all local modules
-        run: |
-          set -e
-          for module in *.mjs sw.js; do node --check "$module"; done
-      - run: node --check app.mjs && node --check domain.mjs && node --check farm.mjs && node --check farm-ui.mjs && node --check market.mjs && node --check market-ui.mjs && node --check twin.mjs && node --check sync.mjs && node --check operations.mjs && node --check operations-ui.mjs && node --check lab.mjs && node --check sectors.mjs && node --check sectors-ui.mjs && node --check geo.mjs && node --check supply.mjs && node --check supply-ui.mjs && node --check studio.mjs && node --check studio-ui.mjs && node --check advanced.mjs && node --check knowledge.mjs && node --check launch.mjs && node --check launch-ui.mjs && node --check overview.mjs && node --check overview-ui.mjs && node --check field.mjs && node --check field-ui.mjs && node --check intelligence.mjs && node --check sw.js
-      - run: python3 -m pip install playwright==1.56.0 && python3 -m playwright install --with-deps chromium
-      - name: Browser offline qualification
-        run: |
-          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/kultiva-http.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
-          python3 test/commerce_e2e.py
-          python3 test/sectors_e2e.py
-          python3 test/supply_e2e.py
-          python3 test/production_operations_e2e.py
-          python3 test/land_source_e2e.py
-          python3 test/studio_e2e.py
-          python3 test/launch_e2e.py
-          python3 test/deep_e2e.py
-          python3 test/field_e2e.py
-          python3 test/pass3_e2e.py
-          python3 test/pass5_e2e.py
-          python3 test/pass14_receipts_e2e.py
-          python3 test/pass15_session_e2e.py
-          python3 test/cl01_shell_e2e.py
-          python3 test/cl01_recovery_e2e.py
   android:
     # Avoid a burst of Gradle downloads across consecutive revisions.
     concurrency:
@@ -289,3 +240,31 @@ jobs:
           /tmp/agricolte-vision/bin/pip install transformers==4.51.3 pillow==11.2.1
       - name: Research only model integrity and synthetic negative inference
         run: /tmp/agricolte-vision/bin/python apps/kultiva/backend-candidate/vision_smoke.py
+
+  alpha-release:
+    if: github.event_name == 'push'
+    needs: android
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-exact-sha-apks
+          path: /tmp/apks
+      - name: Publish verified Android-only test APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/apks
+          grep -Fx "sha=$GITHUB_SHA" build-scope.txt
+          grep -Fx 'kind=debug-only' build-scope.txt
+          sha256sum -c SHA256SUMS
+          cp app.apk AGRICOLTE-Alpha-0.2.0.apk
+          sha256sum AGRICOLTE-Alpha-0.2.0.apk > AGRICOLTE-Alpha-0.2.0.sha256
+          tag="agricolte-alpha-0.2.0-${GITHUB_SHA:0:8}"
+          gh release create "$tag" AGRICOLTE-Alpha-0.2.0.apk AGRICOLTE-Alpha-0.2.0.sha256 --target "$GITHUB_SHA" --prerelease --latest=false --title "AGRICOLTE Alpha 0.2.0 — Android First" --notes "APK de test debug. Navigation par cartes et écrans métiers. Pas une version commerciale. Vérifier l'ergonomie sur appareil; revue scientifique humaine en attente."
+          gh release view "$tag" --json url,assets,isPrerelease

@@ -15,7 +15,7 @@ import java.util.UUID
 import kotlinx.coroutines.launch
 
 private fun uid()=UUID.randomUUID().toString()
-@Composable fun FarmScreen(state:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?){
+@Composable fun FarmScreen(state:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?,page:String="cycles"){
     var error by rememberSaveable{mutableStateOf<String?>(null)}
     var form by rememberSaveable{mutableStateOf("")}
     var farmId by rememberSaveable{mutableStateOf("")}
@@ -50,22 +50,24 @@ private fun uid()=UUID.randomUUID().toString()
             }
         }){Text("Enregistrer")}},dismissButton={TextButton(onClick={form=""}){Text("Annuler")}})
     LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        item{Text("Mon exploitation",style=MaterialTheme.typography.headlineMedium);Text("Carnet fictif local · non synchronisé");Button(enabled=enabled,onClick={start("farm")}){Text("Créer une exploitation")}}
+        item{Text(AgrNavigation.title("farm:"+page),style=MaterialTheme.typography.headlineMedium);if(state.farms.isEmpty()||page=="cycles")Button(enabled=enabled,onClick={start("farm")}){Text("Créer une exploitation")};if(state.farms.isNotEmpty())Text("Choisir une exploitation",style=MaterialTheme.typography.titleMedium)}
         items(state.farms,key={it.id}){f->OutlinedButton(onClick={farmId=f.id;plotId="";cycleId=""},modifier=Modifier.fillMaxWidth()){Text((if(farmId==f.id)"✓ " else "")+f.name)}}
         if(farm!=null){
-            item{NativeLedgerPanel(state,farm.id,enabled&&!saving,::submit)}
-            item{NativeCycleCostsPanel(state,farm.id,enabled&&!saving,::submit)}
-            item{NativeProductionPanel(state,farm.id,enabled&&!saving,::submit)}
-            item{NativeInputLotsPanel(state,farm.id,enabled&&!saving,::submit)}
-            item{NativeProcurementPanel(state,farm.id,enabled&&!saving,::submit);if(form.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+            if(page=="ledger")item{NativeLedgerPanel(state,farm.id,enabled&&!saving,::submit)}
+            if(page=="costs")item{NativeCycleCostsPanel(state,farm.id,enabled&&!saving,::submit)}
+            if(page=="production")item{NativeProductionPanel(state,farm.id,enabled&&!saving,::submit)}
+            if(page=="inputs")item{NativeInputLotsPanel(state,farm.id,enabled&&!saving,::submit)}
+            if(page=="procurement")item{NativeProcurementPanel(state,farm.id,enabled&&!saving,::submit);if(form.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+            if(page=="cycles"){
             item{Text("Parcelles",style=MaterialTheme.typography.titleLarge);Button(enabled=enabled,onClick={start("plot")}){Text("Nouvelle parcelle")}}
             items(state.plots.filter{it.farmId==farm.id},key={it.id}){p->OutlinedButton(onClick={plotId=p.id;cycleId=""},modifier=Modifier.fillMaxWidth()){Text((if(plotId==p.id)"✓ " else "")+p.name+" · "+p.areaM2+" m²")}}
+            }
         }
-        if(plot!=null){
+        if(page=="cycles"&&plot!=null){
             item{Text("Cycles",style=MaterialTheme.typography.titleLarge);Button(enabled=enabled,onClick={start("cycle")}){Text("Ouvrir un cycle")}}
             items(state.cycles.filter{it.plotId==plot.id},key={it.id}){c->OutlinedButton(onClick={cycleId=c.id},enabled=c.end==null,modifier=Modifier.fillMaxWidth()){Text((if(cycleId==c.id)"✓ " else "")+c.crop+(if(c.end==null)" · Actif" else " · Clôturé"))}}
         }
-        if(cycle!=null){
+        if(page=="cycles"&&cycle!=null){
             item{Text("Journal du cycle",style=MaterialTheme.typography.titleLarge);listOf("observation" to "Observation","harvest" to "Récolte","expense" to "Dépense","input" to "Intrant").forEach{(key,name)->OutlinedButton(enabled=enabled,onClick={eventType=key;start("event")},modifier=Modifier.fillMaxWidth()){Text(name)}};OutlinedButton(enabled=enabled,onClick={start("close")}){Text("Clôturer")}}
             items(state.events.filter{it.cycleId==cycle.id},key={it.id}){e->Text(e.date+" · "+e.note+(e.quantity?.let{" · "+it+" "+e.unit}?:""))}
         }

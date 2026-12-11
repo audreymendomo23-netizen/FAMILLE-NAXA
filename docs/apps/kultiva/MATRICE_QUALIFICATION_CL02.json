@@ -6953,6 +6953,17 @@
       "hostedPreview": "pending_ci",
       "scienceValidated": false,
       "adviceAuthorized": false
+    },
+    "androidOnlyRedesign": {
+      "base": "5540ec768687ce06596ddb7e8c38116e66e8e201",
+      "scope": "android_only",
+      "version": "0.2.0",
+      "status": "pending_ci",
+      "studioDestinations": 18,
+      "marketDestinations": 5,
+      "farmHubOptions": 9,
+      "webPwaOutOfScope": true,
+      "commercialSigning": false
     }
   }
 }

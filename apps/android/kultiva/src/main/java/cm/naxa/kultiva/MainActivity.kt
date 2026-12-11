@@ -20,6 +20,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.ArrowBack
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Info
@@ -134,22 +137,25 @@ class MainActivity : ComponentActivity() {
     val stack = stacks[selected]
     val holder = rememberSaveableStateHolder()
     var shellEnglish by rememberSaveable { mutableStateOf(context.getSharedPreferences("agricolte-ui",0).getBoolean("shellEnglish",false)) }
-    val labels = if(shellEnglish) listOf("Today","Farm","Market","Assistant") else listOf("Aujourd’hui", "Exploitation", "Marché", "Assistant")
+    val labels = if(shellEnglish) listOf("Today","Farm","Market","Assistant") else listOf("Accueil", "Exploitation", "Marché", "Assistant")
     val icons = listOf(Icons.Default.Home, Icons.Default.List, Icons.Default.ShoppingCart, Icons.Default.Info)
     var input by rememberSaveable { mutableStateOf("") }
     var showTask by rememberSaveable { mutableStateOf(false) }
     val open: (String) -> Unit = { if (stack.lastOrNull() != Detail(it)) stack.add(Detail(it)) }
+    val drawerState=rememberDrawerState(DrawerValue.Closed)
+    val drawerScope=rememberCoroutineScope()
     if (showTask) AlertDialog(onDismissRequest = { showTask = false }, title = { Text("Nouvelle tâche de démonstration") },
         text = { OutlinedTextField(value = input, onValueChange = { input = it.take(120) }, label = { Text("Libellé fictif") }) },
         confirmButton = { TextButton(enabled = input.isNotBlank(), onClick = {
             tasks = tasks + DemoTask(UUID.randomUUID().toString(), input.trim(), createdAt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())); store.save(tasks); input = ""; showTask = false
         }) { Text("Enregistrer") } }, dismissButton = { TextButton(onClick = { showTask = false }) { Text("Annuler") } })
+    ModalNavigationDrawer(drawerState=drawerState,drawerContent={ModalDrawerSheet{Column(Modifier.verticalScroll(rememberScrollState()).padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){Text("AGRICOLTE",style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.primary,modifier=Modifier.padding(12.dp));(AgrNavigation.spaces+AgrNavigation.market.take(1)).forEach{o->NavigationDrawerItem(label={Text(o.title)},selected=false,icon={Icon(o.icon,null)},onClick={open(o.route);drawerScope.launch{drawerState.close()}})};HorizontalDivider();NavigationDrawerItem(label={Text("Sauvegarde")},selected=false,onClick={open("Local backup");drawerScope.launch{drawerState.close()}})}}}) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
         val enlargedText = LocalDensity.current.fontScale >= 1.5f
         Scaffold(containerColor = MaterialTheme.colorScheme.background,
             topBar = { Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                Column(Modifier.weight(1f)) { Text("AGRICOLTE", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); Text(farmError ?: if (farmEnabled) "Carnet local" else "Chargement du carnet") }
+                IconButton(onClick={if(stack.size>1)stack.removeAt(stack.lastIndex) else drawerScope.launch{drawerState.open()}}){Icon(if(stack.size>1)Icons.Default.ArrowBack else Icons.Default.Menu,if(stack.size>1)"Retour" else "Menu")}; Column(Modifier.weight(1f)) { Text("AGRICOLTE", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary); farmError?.let{Text(it,color=MaterialTheme.colorScheme.error)} }
                 Row { IconButton(onClick = { open("Notifications") }) { Icon(Icons.Default.Notifications, "Notifications") }; IconButton(onClick = { open("Profil") }) { Icon(Icons.Default.Person, "Profil") } }
             } },
             bottomBar = { if (!wide) {
@@ -169,12 +175,17 @@ class MainActivity : ComponentActivity() {
                         NavDisplay(backStack = stack, onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
                             entryProvider = entryProvider {
-                                entry<Today> { Dashboard(tasks, shellEnglish, { showTask = true }, { target -> when(target) { "Observer" -> selected=1; "Vendre" -> selected=2; else -> open(target) } }, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
-                                entry<Farm> { FarmScreen(farmState, farmEnabled, applyFarm) }
-                                entry<Market> { MarketScreen(farmState, farmEnabled, applyFarm) }
-                                entry<Assistant> { NativeStudioScreen(farmState, farmEnabled, applyFarm, { open("Local backup") }) { open("Farm Twin") } }
+                                entry<Today> { Dashboard(tasks, shellEnglish, { showTask = true }, open, { id -> tasks = tasks.map { if (it.id == id) it.copy(completed = !it.completed) else it }; store.save(tasks) }) }
+                                entry<Farm> { AgrHub("Mon exploitation","Choisissez une activité",AgrNavigation.farm,open) }
+                                entry<Market> { AgrHub("Marché agricole","Vendre et gérer vos échanges",AgrNavigation.market,open) }
+                                entry<Assistant> { AgrHub("Assistant agricole","Vos services et outils intelligents",AgrNavigation.groups.getValue("hub:assistant"),open) }
                                 entry<Detail> { key ->
-                                    if (key.section == "Local backup") {
+                                    if (key.section in AgrNavigation.groups) {
+                                        AgrHub(AgrNavigation.title(key.section),"Choisissez une option",AgrNavigation.groups.getValue(key.section),open)
+                                    } else if(key.section.startsWith("farm:")) { FarmScreen(farmState,farmEnabled,applyFarm,key.section.substringAfter(":")) }
+                                    else if(key.section.startsWith("market:")) { MarketScreen(farmState,farmEnabled,applyFarm,key.section.substringAfter(":")) }
+                                    else if(key.section.startsWith("studio:")) { NativeStudioScreen(farmState,farmEnabled,applyFarm,{open("Local backup")},{open("Farm Twin")},key.section.substringAfter(":")) }
+                                    else if (key.section == "Local backup") {
                                         NativeBackupScreen(shellEnglish, farmEnabled, exportNotebook, restoreNotebook) { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
                                     } else if (key.section == "Farm Twin") { FarmTwinScreen(farmState) } else if (key.section == "Profil") {
                                         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -205,34 +216,17 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    }
 }
 @Composable private fun Dashboard(tasks: List<DemoTask>, english: Boolean, add: () -> Unit, open: (String) -> Unit, toggle: (String) -> Unit) {
-    var reveal by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { delay(40); reveal = true }
-    LazyColumn(state = rememberLazyListState(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text(if(english) "Hello, grower" else "Bonjour, cultivateur", style = MaterialTheme.typography.headlineMedium); Text(if(english) "Your day at a glance" else "Votre journée, en un regard") }
-        item {
-            AnimatedVisibility(reveal, enter = fadeIn() + slideInVertically(animationSpec = spring()) { it / 4 }) {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary), shape = RoundedCornerShape(28.dp)) {
-                    Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(if(english) "MY FARM" else "MON EXPLOITATION", color = MaterialTheme.colorScheme.onPrimary)
-                        Text(if(english) "Prepare the next action" else "Préparer la prochaine action", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.headlineSmall)
-                        Text(if(english) "Demo data • no live measurements" else "Données fictives • aucune mesure en direct", color = MaterialTheme.colorScheme.onPrimary)
-                    }
-                }
-            }
-        }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(onClick = { open("Observer") }, modifier = Modifier.weight(1f)) { Text(if(english) "Observe" else "Observer") }
-            OutlinedButton(onClick = add, modifier = Modifier.weight(1f)) { Text(if(english) "Task" else "Tâche") }
-            OutlinedButton(onClick = { open("Vendre") }, modifier = Modifier.weight(1f)) { Text(if(english) "Sell" else "Vendre") }
-        } }
-        item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text(if(english) "Pending tasks" else "Tâches à faire"); Text(tasks.count { !it.completed }.toString(), style = MaterialTheme.typography.headlineMedium) } }
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text(if(english) "Harvest" else "Récolte"); Text("—", style = MaterialTheme.typography.headlineMedium) } }
-        } }
-        item { Text(if(english) "My local journal" else "Mon journal local", style = MaterialTheme.typography.titleLarge); if (tasks.isEmpty()) Text(if(english) "No tasks recorded." else "Aucune tâche enregistrée.") }
-        items(tasks, key = { it.id }) { task -> Row { Checkbox(task.completed, { toggle(task.id) }); Text(task.title, Modifier.padding(top = 12.dp)) } }
+    var showJournal by rememberSaveable { mutableStateOf(false) }
+    LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+        item{AgrHero()}
+        item{Text("Mes actions rapides",style=MaterialTheme.typography.titleLarge);Spacer(Modifier.height(8.dp));AgrQuickActions(add,open)}
+        item{Text("Mes espaces",style=MaterialTheme.typography.titleLarge)}
+        item{AgrMenuGrid(AgrNavigation.spaces,open)}
+        item{Card(onClick={showJournal=!showJournal},modifier=Modifier.fillMaxWidth(),shape=RoundedCornerShape(20.dp)){Row(Modifier.padding(16.dp),horizontalArrangement=Arrangement.SpaceBetween){Text("Mes tâches",style=MaterialTheme.typography.titleMedium);Text(tasks.count{!it.completed}.toString())}}}
+        if(showJournal){if(tasks.isEmpty())item{Text("Aucune tâche enregistrée.")};items(tasks,key={it.id}){task->Row{Checkbox(task.completed,{toggle(task.id)});Text(task.title,Modifier.padding(top=12.dp))}}}
     }
 }
 @Composable private fun Module(title: String, body: String, action: () -> Unit, label: String = "Ouvrir") {

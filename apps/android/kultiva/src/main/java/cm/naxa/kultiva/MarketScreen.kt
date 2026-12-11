@@ -13,7 +13,7 @@ import java.util.UUID
 import kotlinx.coroutines.launch
 
 private fun commerceId()=UUID.randomUUID().toString()
-@Composable fun MarketScreen(s:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?){
+@Composable fun MarketScreen(s:FarmState,enabled:Boolean,commit:suspend (FarmCommand)->String?,page:String="lots"){
     var action by rememberSaveable{mutableStateOf("")}
     var selection by rememberSaveable{mutableStateOf("")}
     var label by rememberSaveable{mutableStateOf("")}
@@ -43,9 +43,14 @@ private fun commerceId()=UUID.randomUUID().toString()
         if(!saving){saving=true;scope.launch{try{error=if(c==null)"Élément indisponible" else commit(c);if(error==null)action=""}finally{saving=false}}}
     }){Text("Enregistrer")}},dismissButton={TextButton(onClick={action=""}){Text("Retour")}})
     LazyColumn(state=rememberLazyListState(),contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        item{Text("Marché agricole",style=MaterialTheme.typography.headlineMedium);Text("Carnet local fictif. Aucun paiement confirmé ni publication externe.")}
+        item{Text(AgrNavigation.title("market:"+page),style=MaterialTheme.typography.headlineMedium);Text("Paiements non vérifiés");error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+        if(page=="recall"){
         item{NativeRecallPanel(s,enabled&&!saving,commit)}
+        }
+        if(page=="exchange"){
         item{NativeExchangePanel(s,enabled&&!saving){command->if(!saving){saving=true;scope.launch{try{error=commit(command)}finally{saving=false}}}};if(action.isEmpty())error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+        }
+        if(page=="lots"){
         item{Text("Lots disponibles",style=MaterialTheme.typography.titleLarge)}
         items(s.events.filter{it.type=="harvest"&&(Commerce.availableLot(s,it.farmId,it.id)?:0)>0},key={"lot-"+it.id}){h->
             Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -54,6 +59,8 @@ private fun commerceId()=UUID.randomUUID().toString()
                 Button(enabled=enabled,onClick={start("offer.create",h.id)}){Text("Préparer une offre")}
             }}
         }
+        }
+        if(page=="offers"){
         item{Text("Mes offres",style=MaterialTheme.typography.titleLarge)}
         items(s.offers,key={"offer-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(o.title,style=MaterialTheme.typography.titleMedium);Text(o.state+" · "+Commerce.availableOffer(s,o)+" g libres · "+o.priceXafPerKg+" FCFA/kg")
@@ -61,6 +68,8 @@ private fun commerceId()=UUID.randomUUID().toString()
             if(o.state=="open"&&s.orders.none{it.offerId==o.id&&it.state in setOf("reserved","partial")})OutlinedButton(enabled=enabled,onClick={start("offer.close",o.id)}){Text("Clôturer l’offre")}
             if(o.state=="open"&&s.orders.none{it.offerId==o.id&&it.state!="cancelled"})OutlinedButton(enabled=enabled,onClick={start("offer.cancel",o.id)}){Text("Annuler l'offre")}
         }}}
+        }
+        if(page=="orders"){
         item{Text("Commandes locales",style=MaterialTheme.typography.titleLarge)}
         items(s.orders,key={"order-"+it.id}){o->Card{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             Text(o.state+" · "+o.quantityG+" g · "+o.totalXaf+" FCFA");Text("Paiement non vérifié");o.deliveryReference?.let{Text("Référence déclarée : "+it)}
@@ -73,6 +82,7 @@ private fun commerceId()=UUID.randomUUID().toString()
             if(o.state=="partial")OutlinedButton(enabled=enabled,onClick={start("order.cancelRemainder",o.id)}){Text("Annuler le reliquat")}
             if(o.state=="reserved"){Button(enabled=enabled&&!held,onClick={start("order.deliver",o.id)}){Text("Déclarer une livraison")};OutlinedButton(enabled=enabled,onClick={start("order.cancel",o.id)}){Text("Annuler la réservation")}}
         }}}
+        }
     }
 }
 @Composable fun FarmTwinScreen(s:FarmState){
