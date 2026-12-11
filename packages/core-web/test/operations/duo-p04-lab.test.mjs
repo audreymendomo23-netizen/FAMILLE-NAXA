@@ -376,3 +376,15 @@ test('CDC C32-35 C32-36: committed arrival and authorized exit, revoked badge an
  assert.equal(q.inspect(site).scans.length,2);
  }finally{q.close()}
 });
+
+test('CDC C32-84/C49-10: connector refuses malformed stale forged and remapped replay',async()=>{
+ let now=100,link={...studentLink};const q=openConnectP04Lab({filename:':memory:',clock:()=>now,resolveKey:async()=>key,resolveStudent:async()=>link});
+ try{q.seedGrant(cg);const a=signed({id:'cdc-connect',version:1,record:rec});
+ assert.equal((await q.ingest({...a,signature:'v1='+'0'.repeat(64)})).reason,'SIGNATURE');
+ const raw=Buffer.from('{invalid');assert.equal((await q.ingest({raw,keyId:'key-lab',signature:'v1='+createHmac('sha256',key.secret).update(raw).digest('hex')})).reason,'JSON');
+ assert.equal((await q.ingest(a)).status,'recorded');assert.equal((await q.ingest(a)).replayed,true);
+ link={...link,studentId:id(999)};assert.equal((await q.ingest(a)).reason,'REFERENCE_SCOPE');
+ link={...studentLink,active:false};assert.equal((await q.ingest(a)).reason,'SCOPE_OR_MAPPING');
+ link={...studentLink};now=201;assert.equal((await q.ingest(a)).reason,'FRESHNESS_OR_FORMAT');
+ }finally{q.close()}
+});
