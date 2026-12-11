@@ -46,6 +46,7 @@ fun NativeBusinessWorkspaceScreen(appId:String,host:NativeWorkspaceHost?,onBack:
     Text("Suivi des opérations")
     for(row in p04Rows.filter{"p04.read."+it.kind in live.permissions}){Text(when(row.kind){"folio"->"Folio";"invoice"->"Facture";"loyalty"->"Fidélité";"event"->"Événement";"group"->"Groupe";"portfolio"->"Livret scolaire";"transfer"->"Transfert";"gate"->"Accès";"bus"->"Transport";"recovery"->"Rattrapage";else->"Communauté"}+" — "+when(row.state){"committed"->"Confirmé par le serveur";"pending"->"En attente";"cancelled"->"Annulé";"expired"->"Expiré";"review_required"->"À vérifier";else->"Indisponible"})}
    }
+   if(host is NativeTaskActionsHost&&(if(appId=="naxa-hotel")"hotel.tasks.read" else "campus.tasks.read") in live.permissions){key(live){NativeTaskActionsPanel(host,live)}}
    if(online!=null){
     Text("Opérations en ligne")
     for(ref in onlineRefs.filter{it.action in live.permissions}){Text(label(ref.action));Button(enabled=!busy,onClick={run{onlineNotice=null;onlineNotice=online.execute(ref)}}){Text("Valider en ligne")}}
@@ -55,4 +56,29 @@ fun NativeBusinessWorkspaceScreen(appId:String,host:NativeWorkspaceHost?,onBack:
   }
   if(error)Text("Opération indisponible",color=MaterialTheme.colorScheme.error)
  }
+}
+
+@Composable
+fun NativeTaskActionsPanel(host:NativeTaskActionsHost,session:NativeWorkspaceSession){
+ val scope=session.scope
+ val engine=remember(host,scope){NativeTaskActions(host,scope)}
+ val coroutine=rememberCoroutineScope()
+ var rows by remember(session){mutableStateOf(emptyList<NativeTaskRow>())}
+ var notice by remember(session){mutableStateOf<String?>(null)}
+ var busy by remember(session){mutableStateOf(false)}
+ var fr by remember{mutableStateOf(true)}
+ fun run(action:suspend ()->Unit){if(busy)return;busy=true;notice=null;coroutine.launch{try{action();rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}finally{busy=false}}}
+ LaunchedEffect(engine,session){try{rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}}
+ if(host.session.value!=session||session.expiresAt<=System.currentTimeMillis())return
+ Text(if(fr)"Actions opérationnelles" else "Operational actions",style=MaterialTheme.typography.titleMedium)
+ OutlinedButton(onClick={fr=!fr}){Text(if(fr)"English" else "Français")}
+ OutlinedButton(enabled=!busy,onClick={run{}}){Text(if(fr)"Actualiser les tâches" else "Refresh tasks")}
+ val labels=mapOf("cleaning" to ("Nettoyage" to "Cleaning"),"maintenance" to ("Maintenance" to "Maintenance"),"booking_conflict" to ("Conflit de réservation" to "Booking conflict"),"cash_review" to ("Contrôle de caisse" to "Cash review"),"lesson_recovery" to ("Rattrapage de cours" to "Lesson recovery"),"admission_conflict" to ("Conflit d’admission" to "Admission conflict"),"library_return" to ("Retour bibliothèque" to "Library return"),"administrative_followup" to ("Suivi administratif" to "Administrative follow-up"))
+ for(row in rows){val label=labels[row.kind];Text((if(fr)label?.first else label?.second).orEmpty()+" · "+row.id.takeLast(8))
+  for(option in row.options){val action=when(option.action){"assign"->if(fr)"Affecter" else "Assign";"start"->if(fr)"Démarrer" else "Start";else->if(fr)"Clôturer avec preuve" else "Complete with evidence"}
+   Button(enabled=!busy,onClick={run{engine.execute(row,option);notice="committed"}}){Text(action+(option.referenceId?.let{" · "+it.takeLast(8)}?:""))}
+  }
+ }
+ if(notice=="committed")Text(if(fr)"Action confirmée par le serveur" else "Action confirmed by server")
+ if(notice=="review")Text(if(fr)"Action indisponible ou à vérifier" else "Action unavailable or requires review",color=MaterialTheme.colorScheme.error)
 }
