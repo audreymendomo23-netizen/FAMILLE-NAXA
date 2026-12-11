@@ -62,12 +62,14 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     var busy by remember{mutableStateOf(false)}
     var status by remember{mutableStateOf("")}
     var online by remember{mutableStateOf(false)}
+    var serverExpiry by remember{mutableLongStateOf(session.expiresAt)}
+    LaunchedEffect(serverExpiry){delay((serverExpiry-System.currentTimeMillis()).coerceAtLeast(0));catalogue=null;mine=null;results=emptyList();alerts=emptyList();online=false;status=t("Session expirée. Actualisez.","Session expired. Refresh.") }
     fun live()=host.session.value?.let{it.scope==scope&&it.expiresAt==session.expiresAt&&it.expiresAt>System.currentTimeMillis()&&"campus.books.access" in it.permissions}==true
     suspend fun call(action:String,args:JSONObject=JSONObject()):JSONObject{
         check(live());val r=host.bookRequest(scope,action,args)?:error("UNAVAILABLE")
         check(live()&&r.optString("status") in setOf("available","committed"))
         val expiry=r.optLong("sessionExpiresAt",session.expiresAt)
-        check(expiry>System.currentTimeMillis());return r
+        check(expiry>System.currentTimeMillis());serverExpiry=minOf(session.expiresAt,expiry);return r
     }
     suspend fun reload(){
         catalogue=call("catalogue",JSONObject().apply{if(selectedYear.isNotBlank())put("yearId",selectedYear)})
