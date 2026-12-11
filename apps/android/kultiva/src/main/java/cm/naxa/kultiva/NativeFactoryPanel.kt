@@ -33,6 +33,7 @@ private fun factoryId()=UUID.randomUUID().toString()
    val blocked=NativeFactory.storageBlocked(s,x);Text(x.location+" · "+x.remainingG+" g · "+(if(blocked)"sortie bloquée" else "sortie possible"))
    x.history.filter{it.type=="count"}.forEach{Text(it.date+" · comptage "+it.quantityG+" g · écart "+it.differenceG+" g · "+it.reference)}
    val last=x.history.lastOrNull()
+   if(x.collectionStopId!=null&&x.quarantine&&x.remainingG>0)NativeReceiptQualityPanel(x,farmId,date,reference,enabled&&confirmStorage){command->submit(command);confirmStorage=false}
    if(last?.type=="count"&&(last.differenceG?:0)<0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.approveLoss",farmId,x.id,name=lossReason,offerId=last.reference,date=date,reference=reference,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Approuver la perte déclarée")}
    if(last?.type=="count"&&(last.differenceG?:0)>0)Text("Surplus à investiguer : aucune création de stock.")
    x.history.filter{it.type=="loss"}.forEach{loss->val status=NativeFactory.lossLedgerStatus(s,x,loss);Text("Perte "+loss.quantityG+" g · "+status)
@@ -51,4 +52,14 @@ private fun factoryId()=UUID.randomUUID().toString()
    s.nativeCold.filter{it.farmId==farmId&&it.batchId==b.id}.forEach{Text(it.date+" · "+it.temperatureDeciC/10.0+" °C · conformité non évaluée")}
   }
  }
+}
+
+@Composable private fun NativeReceiptQualityPanel(x:NativeFoodStorage,farmId:String,date:String,reference:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var actor by rememberSaveable(x.id){mutableStateOf("")};var evidence by rememberSaveable(x.id){mutableStateOf("")};var reason by rememberSaveable(x.id){mutableStateOf("")}
+ Text("Contrôle qualité déclaré · aucune certification sanitaire")
+ OutlinedTextField(actor,{actor=it.take(120)},label={Text("Alias contrôleur / approbateur")});OutlinedTextField(evidence,{evidence=it.take(120)},label={Text("Référence preuve externe")});OutlinedTextField(reason,{reason=it.take(120)},label={Text("Observations ou motif")})
+ listOf("acceptable_declared" to "Déclarer contrôle acceptable","rejected_declared" to "Déclarer contrôle rejeté").forEach{(v,title)->OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.storage.inspect",farmId,x.id,type=v,name=actor,offerId=evidence,buyerAlias=reason,date=date,reference=reference,studioValue=x.remainingG,structure="confirmed",expectedVersion=x.version))}){Text(title)}}
+ val review=x.history.lastOrNull()
+ if(x.sourceKind=="harvest"&&review?.type=="quality_inspection"&&review.decision=="acceptable_declared")OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.storage.releaseReturn",farmId,x.id,name=actor,offerId=review.reference,buyerAlias=reason,date=date,reference=reference,structure="confirmed",expectedVersion=x.version))}){Text("Lever localement l’isolement du retour")}
+ if(x.sourceKind=="collection")Text("Stock tiers bloqué : transfert de propriété et autorisation non établis.")
 }

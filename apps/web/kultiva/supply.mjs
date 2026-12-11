@@ -9,7 +9,7 @@ const no=reason=>({ok:false,reason});
 export const supplyState=s=>({boundaries:s.boundaries??[],batches:s.batches??[],coldEvents:s.coldEvents??[],equipment:s.equipment??[],bookings:s.bookings??[]});
 // Food store is a reservation of canonical harvest/output, not another receipt or sale.
 export function foodStorageStatus(s,row){
- if(row.sourceKind==='collection'||row.quarantine===true)return {blocked:true,quality:lotHeld(s,row.originFarmId??row.farmId,row.originLotId??row.sourceId)?'held_by_recall':'receipt_quarantine_declared'};
+ if(row.sourceKind==='collection'||row.quarantine===true)return {blocked:true,quality:lotHeld(s,row.originFarmId??row.farmId,row.originLotId??row.sourceId)?'held_by_recall':row.history.filter(h=>h.type==='quality_inspection').at(-1)?.decision==='acceptable_declared'?'reviewed_declared_still_held':'receipt_quarantine_declared'};
  const batch=row.sourceKind==='batch'?(s.batches??[]).find(x=>x.id===row.sourceId&&x.farmId===row.farmId):null;
  const held=lotHeld(s,row.farmId,batch?.lotId??row.sourceId);
  return {blocked:held||row.sourceKind==='batch'&&batch?.quality!=='released_declared',quality:held?'held_by_recall':batch?.quality??'not_certified'};
@@ -50,10 +50,17 @@ function applyFoodStorage(s,c,p){
   next=[...rows,{id:c.entityId,farmId:c.farmId,sourceKind:p.sourceKind,sourceId:source.id,location:warehouse?.name??p.location.trim(),initialG:p.quantityG,remainingG:p.quantityG,date:p.date,lastDate:p.date,reference:p.reference.trim(),version:1,history:[]}];
  }else{
   if(!x||x.version!==c.expectedVersion||!Number.isSafeInteger(x.version+1)||p.date<x.lastDate||rows.some(r=>r.farmId===c.farmId&&r.sourceKind===x.sourceKind&&r.sourceId===x.sourceId&&r.lastDate>p.date))return no('STORAGE_VERSION_OR_DATE');
-  let remainingG=x.remainingG,entry,lossG=x.lossG??0;
+  let remainingG=x.remainingG,entry,lossG=x.lossG??0,quarantine=x.quarantine;
   if(c.kind==='batch.storageOut'){
    if(!pos(p.quantityG)||p.quantityG>x.remainingG||foodStorageStatus(s,x).blocked)return no('STORAGE_OUT_BLOCKED');
    remainingG-=p.quantityG;entry={type:'out',quantityG:p.quantityG};
+  }else if(c.kind==='batch.storageInspect'){
+   if(!x.collectionStopId||!x.quarantine||x.remainingG<=0||p.quantityG!==x.remainingG||!['acceptable_declared','rejected_declared'].includes(p.decision)||!label(p.inspector)||!label(p.evidenceReference)||!label(p.reason))return no('QUALITY_INSPECTION_REQUIRED');
+   entry={type:'quality_inspection',quantityG:x.remainingG,decision:p.decision,inspector:p.inspector.trim(),evidenceReference:p.evidenceReference.trim(),reason:p.reason.trim()};
+  }else if(c.kind==='batch.storageReleaseReturn'){
+   const review=x.history.at(-1);
+   if(x.sourceKind!=='harvest'||!x.collectionStopId||!x.quarantine||x.originFarmId!==x.farmId||x.originLotId!==x.sourceId||!review||review.type!=='quality_inspection'||review.decision!=='acceptable_declared'||review.quantityG!==x.remainingG||review.reference!==p.inspectionReference||!label(p.approver)||p.approver.trim().toUpperCase()===review.inspector.toUpperCase()||!label(p.reason)||lotHeld(s,x.farmId,x.sourceId))return no('RETURN_RELEASE_BLOCKED');
+   quarantine=false;entry={type:'quality_release_declared',quantityG:x.remainingG,inspectionReference:review.reference,approver:p.approver.trim(),reason:p.reason.trim()};
   }else if(c.kind==='batch.storageCount'){
    if(!Number.isSafeInteger(p.quantityG)||p.quantityG<0)return no('INVALID_COUNT');
    entry={type:'count',observedG:p.quantityG,expectedG:x.remainingG,differenceG:p.quantityG-x.remainingG};
@@ -69,7 +76,7 @@ function applyFoodStorage(s,c,p){
    if(!loss||!ledger||!manual||ledger.reversalOf||ledger.date<loss.date||p.date<ledger.date||!pos(ledger.amountXaf)||(s.ledgerEntries??[]).some(e=>e.farmId===c.farmId&&e.reversalOf===ledger.id)||rows.some(r=>r.farmId===c.farmId&&r.history.some(h=>h.type==='loss_link'&&(h.ledgerId===ledger.id||r.id===x.id&&h.lossReference===loss.reference))))return no('LOSS_LEDGER_SOURCE');
    entry={type:'loss_link',lossReference:loss.reference,ledgerId:ledger.id,amountXaf:ledger.amountXaf,verification:'declared_match'};
   }else return no('INVALID_STORAGE');
-  next=rows.map(r=>r.id===x.id?{...r,remainingG,...(c.kind==='batch.storageApproveLoss'?{lossG}:{}),lastDate:p.date,version:r.version+1,history:[...r.history,{...entry,date:p.date,reference:p.reference.trim()}]}:r);
+  next=rows.map(r=>r.id===x.id?{...r,remainingG,...(c.kind==='batch.storageApproveLoss'?{lossG}:{}),...(c.kind==='batch.storageReleaseReturn'?{quarantine}:{}),lastDate:p.date,version:r.version+1,history:[...r.history,{...entry,date:p.date,reference:p.reference.trim()}]}:r);
  }
  return {ok:true,state:{...s,foodStorage:next,outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
 }
@@ -78,7 +85,7 @@ export function applySupply(s,c){
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canon(prior.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  if(!s.farms.some(x=>x.id===c.farmId))return no('UNKNOWN_FARM');
  const p=c.payload??{};if(['batch.warehouseCreate','batch.warehouseResize'].includes(c.kind))return applyFoodWarehouse(s,c,p);
- if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss'].includes(c.kind))return applyFoodStorage(s,c,p);
+ if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss','batch.storageInspect','batch.storageReleaseReturn'].includes(c.kind))return applyFoodStorage(s,c,p);
  const n=supplyState(s);
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);

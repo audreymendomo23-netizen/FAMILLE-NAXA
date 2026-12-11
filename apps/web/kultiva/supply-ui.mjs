@@ -35,6 +35,11 @@ export function mountSupply(host,s,commit,enabled){
    const status=foodStorageStatus(s,row);card(d,row.location,row.sourceKind+' · '+row.remainingG+' g réservés · '+(status.blocked?'sortie bloquée':'sortie possible')+' · '+status.quality);
    for(const h of row.history)if(h.type==='count')d.append(el('p',h.date+' · comptage '+h.observedG+' g · écart '+h.differenceG+' g · '+h.reference));
    const last=row.history.at(-1);
+   if(row.collectionStopId&&row.quarantine&&row.remainingG>0){
+    form(d,'Contrôle qualité déclaré · '+row.location,[['decision','Constat',[['acceptable_declared','Acceptable déclaré'],['rejected_declared','Rejet déclaré']]],['inspector','Alias contrôleur'],['evidenceReference','Référence preuve externe'],['reason','Observations'],day('date','Date'),['reference','Référence contrôle'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageInspect',farm.id,row.id,{...v,quantityG:row.remainingG,confirm:v.confirm==='yes'},row.version));
+    if(row.sourceKind==='harvest'&&last?.type==='quality_inspection'&&last.decision==='acceptable_declared')form(d,'Lever localement l’isolement du retour (pas une certification sanitaire)',[['approver','Alias approbateur distinct'],['reason','Motif'],day('date','Date'),['reference','Référence décision'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageReleaseReturn',farm.id,row.id,{...v,inspectionReference:last.reference,confirm:v.confirm==='yes'},row.version));
+    if(row.sourceKind==='collection')d.append(el('p','Stock tiers bloqué : transfert de propriété et autorisation non établis.'));
+   }
    if(last?.type==='count'&&last.differenceG<0)form(d,'Approuver la perte déclarée · '+(-last.differenceG)+' g',[['reason','Motif'],day('date','Date'),['reference','Référence décision'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageApproveLoss',farm.id,row.id,{...v,countReference:last.reference,confirm:v.confirm==='yes'},row.version));
    if(last?.type==='count'&&last.differenceG>0)d.append(el('p','Surplus à investiguer : aucune création de stock.'));
    for(const loss of row.history.filter(h=>h.type==='loss')){

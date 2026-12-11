@@ -15,6 +15,7 @@ object NativeLogistics {
   fun score(a:NativeCollectionStop,b:NativeCollectionStop):Long{val dy=a.latitudeE6-b.latitudeE6;val raw=kotlin.math.abs(a.longitudeE6-b.longitudeE6);val dx=minOf(raw,360000000L-raw);return dx*dx+dy*dy}
   while(pending.isNotEmpty()){var best=0;for(i in 1 until pending.size)if(score(out.last(),pending[i])<score(out.last(),pending[best]))best=i;out.add(pending.removeAt(best))};return out
  }
+ fun receiptRemaining(r:NativeCollectionRoute,stop:NativeCollectionStop)=(r.history.find{it.type=="handover"&&it.stopId==stop.id}?.quantityG?:0L)-r.history.filter{it.type=="receipt"&&it.stopId==stop.id}.sumOf{it.quantityG?:0L}
  private fun collection(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_COLLECTION_ROUTE")
   val rows=s.nativeCollectionRoutes;val r=rows.find{it.id==c.entityId&&it.farmId==c.farmId}
@@ -48,23 +49,25 @@ object NativeLogistics {
      stops=stops.map{if(it.id==stop.id)it.copy(custody="quarantined_transit")else it};NativeCollectionEvent("quarantine",c.date,c.reference.trim(),stopId=stop.id,reason=c.name.trim())
     }
     "logistics.route.return","logistics.route.receive"->{
-     val stop=stops.find{it.id==c.offerId}?:return no();val q=stop.collectedG?:return no();val returning=c.kind=="logistics.route.return"
-     if(q<=0||c.quantity!=q||!label(c.name)||!label(c.buyerAlias))return no()
+     val stop=stops.find{it.id==c.offerId}?:return no();val collected=stop.collectedG?:return no();val q=c.quantity?:return no();val returning=c.kind=="logistics.route.return"
+     if(q<=0||q>(if(returning)collected-stop.returnedG else receiptRemaining(r,stop))||!label(c.name)||!label(c.buyerAlias))return no()
      val hand=r.history.find{it.type=="handover"&&it.stopId==stop.id}
      val targetFarm=if(returning)stop.sourceFarmId else c.plotId
+     val remaining=if(returning)collected-stop.returnedG else receiptRemaining(r,stop)
+     if(!returning&&r.history.any{it.type=="receipt"&&it.stopId==stop.id&&it.destinationFarmId!=targetFarm})return no()
      if(if(returning)status!="started"||stop.custody !in setOf("in_transit","quarantined_transit") else status !in setOf("started","closed")||stop.custody!="handed_over_declared"||hand?.recipient!=c.name.trim())return no()
      val w=s.nativeFoodWarehouses.find{it.farmId==targetFarm&&it.id==c.lotId}?:return no()
      if(s.farms.none{it.id==targetFarm}||c.date<w.date||storage.any{it.id==c.id||it.farmId==targetFarm&&(it.lastDate>c.date||it.reference.equals(c.reference.trim(),ignoreCase=true)||it.history.any{h->h.reference.equals(c.reference.trim(),ignoreCase=true)})})return no()
      if(NativeFactory.warehouseUsed(s,targetFarm,w.name)+java.math.BigInteger.valueOf(q)>java.math.BigInteger.valueOf(w.capacityG))return no()
      val quarantine=!returning||stop.custody=="quarantined_transit"||NativeRecall.held(s,stop.sourceFarmId,stop.lotId)
      storage=storage+NativeFoodStorage(c.id,targetFarm,if(returning)"harvest" else "collection",if(returning)stop.lotId else stop.id,w.name,q,q,c.date,c.date,c.reference.trim(),originFarmId=stop.sourceFarmId,originLotId=stop.lotId,collectionRouteId=r.id,collectionStopId=stop.id,quarantine=quarantine)
-     stops=stops.map{if(it.id==stop.id)it.copy(custody=if(returning)"returned_declared" else "received_declared",returnedG=if(returning)q else it.returnedG,receiptStorageId=c.id)else it}
+     stops=stops.map{if(it.id==stop.id)it.copy(custody=if(q==remaining){if(returning)"returned_declared" else "received_declared"}else it.custody,returnedG=if(returning)it.returnedG+q else it.returnedG,receiptStorageId=c.id)else it}
      NativeCollectionEvent(if(returning)"return" else "receipt",c.date,c.reference.trim(),stopId=stop.id,quantityG=q,recipient=c.name.trim(),reason=c.buyerAlias.trim(),destinationFarmId=targetFarm,warehouseId=w.id,storageId=c.id)
     }
     "logistics.route.handover"->{
      val stop=stops.find{it.id==c.offerId}?:return no()
-     if(status!="started"||stop.custody!="in_transit"||!label(c.name)||c.quantity!=stop.collectedG||NativeRecall.held(s,stop.sourceFarmId,stop.lotId))return no()
-     stops=stops.map{if(it.id==stop.id)it.copy(custody="handed_over_declared")else it};NativeCollectionEvent("handover",c.date,c.reference.trim(),stopId=stop.id,quantityG=stop.collectedG,recipient=c.name.trim())
+     if(status!="started"||stop.custody!="in_transit"||!label(c.name)||c.quantity==null||c.quantity<=0||c.quantity!=(stop.collectedG?:0L)-stop.returnedG||NativeRecall.held(s,stop.sourceFarmId,stop.lotId))return no()
+     stops=stops.map{if(it.id==stop.id)it.copy(custody="handed_over_declared")else it};NativeCollectionEvent("handover",c.date,c.reference.trim(),stopId=stop.id,quantityG=c.quantity,recipient=c.name.trim())
     }
     "logistics.route.step"->{
      status=when{c.type=="started"&&status=="planned"&&stops.isNotEmpty()&&c.date>=r.plannedDate&&stops.all{ready(s,it)}->"started";c.type=="cancelled"&&status=="planned"->"cancelled";c.type=="closed"&&status=="started"&&stops.all{it.status!="planned"&&it.custody !in setOf("in_transit","quarantined_transit")}->"closed";else->return no()}

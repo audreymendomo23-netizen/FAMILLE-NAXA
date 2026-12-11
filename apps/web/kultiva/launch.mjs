@@ -1915,6 +1915,7 @@ export function suggestedStopOrder(stops){
  const score=(a,b)=>{const dy=BigInt(a.latitudeE6-b.latitudeE6),raw=Math.abs(a.longitudeE6-b.longitudeE6),dx=BigInt(Math.min(raw,360000000-raw));return dx*dx+dy*dy};
  while(pending.length){let best=0;for(let i=1;i<pending.length;i++)if(score(out.at(-1),pending[i])<score(out.at(-1),pending[best]))best=i;out.push(pending.splice(best,1)[0]);}return out;
 }
+export function routeReceiptRemaining(r,stop){return (r.history.find(x=>x.type==='handover'&&x.stopId===stop.id)?.quantityG??0)-r.history.filter(x=>x.type==='receipt'&&x.stopId===stop.id).reduce((n,x)=>n+x.quantityG,0)}
 function applyCollectionRoute(s,c,p){
  const rows=s.collectionRoutes??[],r=rows.find(x=>x.farmId===c.farmId&&x.id===c.entityId);
  if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!routeLabel(p.reference)||p.confirm!==true)return reject('INVALID_ROUTE');
@@ -1947,23 +1948,26 @@ function applyCollectionRoute(s,c,p){
    entry={type:'quarantine',stopId:stop.id,reason:p.reason.trim()};
   }else if(['launch.routeReturn','launch.routeReceive'].includes(c.kind)){
    const stop=stops.find(x=>x.id===p.stopId),returning=c.kind==='launch.routeReturn';
-   if(!stop||!routePos(stop.collectedG)||p.quantityG!==stop.collectedG||!routeLabel(p.recipient)||!routeLabel(p.reason))return reject('INVALID_CUSTODY_RECEIPT');
+   if(!stop||!routePos(stop.collectedG)||!routePos(p.quantityG)||!routeLabel(p.recipient)||!routeLabel(p.reason))return reject('INVALID_CUSTODY_RECEIPT');
    const hand=r.history.find(x=>x.type==='handover'&&x.stopId===stop.id);
+   const remaining=returning?stop.collectedG-(stop.returnedG??0):routeReceiptRemaining(r,stop),q=p.quantityG;
+   if(q>remaining)return reject('CUSTODY_QUANTITY');
    const targetFarm=returning?stop.sourceFarmId:p.destinationFarmId;
+   if(!returning&&r.history.some(x=>x.type==='receipt'&&x.stopId===stop.id&&x.destinationFarmId!==targetFarm))return reject('RECEIPT_DESTINATION_CHANGED');
    if(returning?status!=='started'||!['in_transit','quarantined_transit'].includes(stop.custody):!['started','closed'].includes(status)||stop.custody!=='handed_over_declared'||!hand||hand.recipient!==p.recipient.trim())return reject('INVALID_CUSTODY_STATE');
    const w=(s.foodWarehouses??[]).find(x=>x.farmId===targetFarm&&x.id===p.warehouseId);
    const existing=s.foodStorage??[];
    if(!w||!s.farms.some(x=>x.id===targetFarm)||p.date<w.date||existing.some(x=>x.id===c.id||x.farmId===targetFarm&&(x.lastDate>p.date||x.reference.toUpperCase()===p.reference.trim().toUpperCase()||x.history.some(h=>h.reference.toUpperCase()===p.reference.trim().toUpperCase()))))return reject('INVALID_RECEIVING_WAREHOUSE');
    const occupied=existing.filter(x=>x.farmId===targetFarm&&x.location.trim().toUpperCase()===w.name.trim().toUpperCase()).reduce((n,x)=>n+BigInt(x.remainingG),0n);
-   if(occupied+BigInt(stop.collectedG)>BigInt(w.capacityG))return reject('RECEIVING_CAPACITY');
+   if(occupied+BigInt(q)>BigInt(w.capacityG))return reject('RECEIVING_CAPACITY');
    const quarantine=(!returning||stop.custody==='quarantined_transit'||lotHeld(s,stop.sourceFarmId,stop.lotId));
-   storage=[...existing,{id:c.id,farmId:targetFarm,sourceKind:returning?'harvest':'collection',sourceId:returning?stop.lotId:stop.id,location:w.name,initialG:stop.collectedG,remainingG:stop.collectedG,date:p.date,lastDate:p.date,reference:p.reference.trim(),version:1,history:[],originFarmId:stop.sourceFarmId,originLotId:stop.lotId,collectionRouteId:r.id,collectionStopId:stop.id,quarantine}];
-   stops=stops.map(x=>x.id===stop.id?{...x,custody:returning?'returned_declared':'received_declared',...(returning?{returnedG:stop.collectedG}:{}),receiptStorageId:c.id}:x);
-   entry={type:returning?'return':'receipt',stopId:stop.id,quantityG:stop.collectedG,recipient:p.recipient.trim(),reason:p.reason.trim(),destinationFarmId:targetFarm,warehouseId:w.id,storageId:c.id};
+   storage=[...existing,{id:c.id,farmId:targetFarm,sourceKind:returning?'harvest':'collection',sourceId:returning?stop.lotId:stop.id,location:w.name,initialG:q,remainingG:q,date:p.date,lastDate:p.date,reference:p.reference.trim(),version:1,history:[],originFarmId:stop.sourceFarmId,originLotId:stop.lotId,collectionRouteId:r.id,collectionStopId:stop.id,quarantine}];
+   stops=stops.map(x=>x.id===stop.id?{...x,custody:q===remaining?(returning?'returned_declared':'received_declared'):stop.custody,...(returning?{returnedG:(stop.returnedG??0)+q}:{}),receiptStorageId:c.id}:x);
+   entry={type:returning?'return':'receipt',stopId:stop.id,quantityG:q,recipient:p.recipient.trim(),reason:p.reason.trim(),destinationFarmId:targetFarm,warehouseId:w.id,storageId:c.id};
   }else if(c.kind==='launch.routeHandover'){
    const stop=stops.find(x=>x.id===p.stopId);
-   if(status!=='started'||!stop||stop.custody!=='in_transit'||!routeLabel(p.recipient)||p.quantityG!==stop.collectedG||lotHeld(s,stop.sourceFarmId,stop.lotId))return reject('INVALID_HANDOVER');
-   stops=stops.map(x=>x.id===stop.id?{...x,custody:'handed_over_declared'}:x);entry={type:'handover',stopId:stop.id,quantityG:stop.collectedG,recipient:p.recipient.trim()};
+   if(status!=='started'||!stop||stop.custody!=='in_transit'||!routeLabel(p.recipient)||p.quantityG!==stop.collectedG-(stop.returnedG??0)||!routePos(p.quantityG)||lotHeld(s,stop.sourceFarmId,stop.lotId))return reject('INVALID_HANDOVER');
+   stops=stops.map(x=>x.id===stop.id?{...x,custody:'handed_over_declared'}:x);entry={type:'handover',stopId:stop.id,quantityG:p.quantityG,recipient:p.recipient.trim()};
   }else if(c.kind==='launch.routeStep'){
    if(p.to==='started'&&status==='planned'&&stops.length>0&&p.date>=r.plannedDate&&stops.every(x=>routeSourceReady(s,x)))status='started';
    else if(p.to==='cancelled'&&status==='planned')status='cancelled';
