@@ -345,3 +345,34 @@ for(const [appId,kind,leadRole,staffRole] of [['naxa-hotel','cleaning','manager'
   }finally{lab.close()}
  });
 }
+
+test('CDC H14-04: full hotel role and assigned-room permission matrix, positive and negative',()=>{
+ const own={...room,status:'vacant_dirty',version:2,assignedHousekeeperId:actor.id,guestName:'private'},other={...own,id:id(910),assignedHousekeeperId:id(911)},foreign={...own,id:id(912),organizationId:id(913)};
+ const hk={...actor,role:'housekeeping'},reception={...actor,role:'reception'},security={...actor,role:'security'},accountant={...actor,role:'accountant'};
+ assert.deepEqual(projectHotelRooms({actor:hk,rooms:[own,other,foreign]}),[{id:own.id,status:own.status,version:2}]);
+ assert.equal(hotelPermission({actor:hk,action:'room.clean',row:own}),true);
+ assert.equal(hotelPermission({actor:hk,action:'room.clean',row:other}),false);
+ assert.equal(hotelPermission({actor:reception,action:'rate.write',row:own}),false);
+ assert.equal(hotelPermission({actor:actor,action:'rate.write',row:own}),true);
+ assert.equal(hotelPermission({actor:security,action:'finance.read',row:own}),false);
+ assert.equal(hotelPermission({actor:accountant,action:'finance.read',row:own}),true);
+ for(const a of [hk,reception,security,accountant,actor])for(const action of ['room.read','room.clean','rate.write','finance.read'])assert.equal(Boolean(hotelPermission({actor:a,action,row:foreign})),false);
+ assert.equal(hotelPermission({actor:{...actor,verified:false},action:'rate.write',row:own}),false);
+});
+test('CDC C32-35 C32-36: committed arrival and authorized exit, revoked badge and revoked role refuse replay',()=>{
+ const keys=generateKeyPairSync('ed25519'),token=randomP04(32).toString('base64url'),badge={id:'cdc-badge',schoolId:site,studentId:child.id,status:'active',expiresAt:1000},signature=sign(null,badgeSigningBytes(badge),keys.privateKey);
+ const agent={id:'cdc-guard',schoolId:site,role:'gate_agent',deviceId:'cdc-device',verified:true};
+ let revoked=false,pickup=true;
+ const q=openGateTransportP04Lab({filename:':memory:',clock:()=>100,resolveBadge:h=>h===hashP04('sha256').update(token).digest('hex')?{badge:{...badge,status:revoked?'revoked':'active'},signature,publicKey:keys.publicKey,pickupRequired:true}:null,resolveRecipients:()=>[],resolvePickup:()=>pickup});
+ try{
+ const entry={id:'cdc-entry',gateId:'gate',badgeId:badge.id,deviceId:agent.deviceId,direction:'entry',at:90,visualChecked:true,online:true};
+ const exit={...entry,id:'cdc-exit',direction:'exit',at:91};
+ assert.equal(q.scan({actor:agent,event:entry,token}).status,'committed');
+ assert.equal(q.scan({actor:{...agent,role:'teacher'},event:entry,token}).reason,'ACTOR_SCOPE');
+ pickup=false;assert.equal(q.scan({actor:agent,event:exit,token}).reason,'PICKUP_NOT_VERIFIED');
+ pickup=true;assert.equal(q.scan({actor:agent,event:exit,token}).status,'committed');
+ assert.deepEqual(q.inspect(site).scans.map(x=>x.direction),['entry','exit']);
+ revoked=true;assert.equal(q.scan({actor:agent,event:entry,token}).reason,'BADGE');assert.equal(q.scan({actor:agent,event:{...entry,id:'cdc-new',at:92},token}).reason,'BADGE');
+ assert.equal(q.inspect(site).scans.length,2);
+ }finally{q.close()}
+});
