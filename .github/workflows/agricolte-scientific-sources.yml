@@ -1,0 +1,43 @@
+name: AGRICOLTE — scientific source diversification
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/corpus_sources*.py','.github/workflows/agricolte-scientific-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agricolte-scientific-sources
+  cancel-in-progress: false
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic source and rights contracts
+        run: python3 apps/kultiva/backend-candidate/corpus_sources_test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-oa-research-corpus
+          run-id: 48733385404
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-first
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-industrial-candidate
+          run-id: 48734559419
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-industrial
+      - name: Reconcile 42 candidates then discover and acquire
+        run: python3 apps/kultiva/backend-candidate/corpus_sources.py --baseline docs/apps/kultiva/CORPUS_CATALOG.json --first /tmp/agricolte-first --industrial /tmp/agricolte-industrial --out /tmp/agricolte-sources --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-sources-candidate
+          path: /tmp/agricolte-sources
+          retention-days: 30
+          if-no-files-found: error
