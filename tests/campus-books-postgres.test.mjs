@@ -7,6 +7,7 @@ import {createBookSourceSync} from '../apps/web/campus237/server/book-exchange-s
 import {normalizeBookPhoto} from '../apps/web/campus237/server/book-exchange-photo.mjs';
 import {createBookNoticeAuthorization} from '../apps/web/campus237/server/book-exchange-notice-authorization.mjs';
 import {createBookNoticeScheduler} from '../apps/web/campus237/server/book-exchange-notice-scheduler.mjs';
+import {createBookFamilyInbox} from '../apps/web/campus237/server/book-exchange-family-inbox.mjs';
 import {createBookNoticeWorker} from '../apps/web/campus237/server/book-exchange-notice-worker.mjs';
 import {createBookExchangeHttp} from '../apps/web/campus237/server/book-exchange-http.mjs';
 const require=createRequire(import.meta.url),{Pool}=require('pg');
@@ -72,7 +73,7 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query('SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2',[b,rejectedId])).rowCount,0);
   console.log('BOOKS_HD_PRIVATE PASS 1280x720, binary isolation, quarantine, content scope, deletion');
   assert.equal((await go(A,'alerts')).alerts.length,1);
-  let sends=0,verified=false,noticeNow=Date.now();const worker=createBookNoticeWorker({clock:()=>noticeNow,pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:createBookNoticeAuthorization(),transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
+  let sends=0,verified=false,noticeNow=Date.now();const worker=createBookNoticeWorker({clock:()=>noticeNow,pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:createBookNoticeAuthorization(),transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef','schoolId']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
   const pending={schoolId:a,eventId:'match:'+b+':'+offer+':'+watch,recipientId:buyer};assert.equal((await worker.dispatch(pending)).status,'pending');verified=true;assert.equal((await worker.dispatch(pending)).status,'pending');assert.equal(sends,1);
   const scheduler=createBookNoticeScheduler({pool:runtime,worker,clock:()=>noticeNow,authorizeSchool:async(db,s)=>s===a});assert.equal((await scheduler.tick({schoolIds:[a]})).scanned,0);noticeNow+=31000;const batch=await scheduler.tick({schoolIds:[a,c]});assert.equal(batch.delivered,1);assert.equal(batch.denied,1);assert.equal((await worker.dispatch(pending)).replayed,true);assert.equal(sends,2);
   assert.equal((await worker.dispatch({...pending,schoolId:c})).status,'denied');
@@ -103,6 +104,21 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   await pool.query('UPDATE campus_books_candidate.parent_grants SET active=false WHERE school_id=$1 AND actor_id=$2',[a,buyer]);assert.equal((await go(A,'mine')).reason,'PARENT_GRANT');
   const http=createBookExchangeHttp({origin,service:{execute:(req,action,args)=>go(A2,action,args)}});const res=await http(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({action:'mine'})}));assert.equal(res.status,200);
 
+  // Isolated schema fixture mirrors the audited hosted family inbox contract; never contacts production.
+  await pool.query("CREATE SCHEMA famille_core; CREATE TABLE famille_core.applications(id uuid PRIMARY KEY,code text,status text); CREATE TABLE famille_core.memberships(user_id uuid,organization_id uuid,app_id uuid,status text); CREATE TABLE famille_core.notification_preferences(user_id uuid,app_id uuid,channel text,enabled boolean,PRIMARY KEY(user_id,app_id,channel)); CREATE TABLE famille_core.notifications(id uuid PRIMARY KEY,user_id uuid,app_id uuid,event_code text,title_key text,body_key text,payload jsonb)");
+  const app=id(74);await pool.query("INSERT INTO famille_core.applications VALUES($1,'campus237','active')",[app]);
+  await pool.query("INSERT INTO famille_core.memberships VALUES($1,$2,$3,'active')",[buyer2,org,app]);
+  await pool.query("INSERT INTO famille_core.notification_preferences VALUES($1,$2,'in_app',true)",[buyer2,app]);
+  const inbox=createBookFamilyInbox({pool,authorizeRecipient:async(db,{schoolId,recipientId})=>schoolId===a&&recipientId===buyer2?{verified:true,schoolId,recipientId,organizationId:org}:null});
+  const outbound={schoolId:a,recipientRef:buyer2,idempotencyKey:'b'.repeat(64),message:'Nouvelle information disponible dans CAMPUS237.'};
+  const receipt=await inbox.transport(outbound);assert.equal(receipt.channel,'in_app');assert.equal(await inbox.verifyReceipt(receipt),true);
+  assert.equal((await inbox.transport(outbound)).receiptRef,receipt.receiptRef);
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM famille_core.notifications')).rows[0].n,1);
+  assert.equal((await inbox.transport({...outbound,schoolId:c})).status,'denied');
+  assert.equal(await inbox.verifyReceipt({...receipt,receiptRef:id(999)}),false);
+  await pool.query('UPDATE famille_core.notification_preferences SET enabled=false');
+  assert.equal((await inbox.transport({...outbound,idempotencyKey:'c'.repeat(64)})).status,'denied');
+  assert.equal(await inbox.verifyReceipt(receipt),false);console.log('BOOKS_FAMILY_INBOX PASS verified insertion, idempotence, recipient scope and preference');
   // Dedicated read-path scalability fixture, after mutation assertions. No production data.
   const template=(await pool.query("SELECT body FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='offers' AND record_id=$2",[b,id(100)])).rows[0].body;
   await pool.query("INSERT INTO campus_books_candidate.ledger(school_id,kind,record_id,body) SELECT $1,'offers',k,jsonb_set($2::jsonb,'{id}',to_jsonb(k))::text FROM (SELECT '00000000-0000-4000-8000-'||lpad(n::text,12,'0') AS k FROM generate_series(1000,2199) n) q",[b,template]);
