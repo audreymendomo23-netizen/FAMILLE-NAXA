@@ -87,4 +87,32 @@ class BookNativeUiInstrumentedTest {
   click("Appeal status");click("Appeal")
   assertEquals(id(11),calls.last{it.first=="appealOffer"}.second.getString("offerId"))
  }
+
+ @Test fun directorAppealAndRevocation(){
+  val sessions=MutableStateFlow<NativeWorkspaceSession?>(NativeWorkspaceSession(scope,setOf("campus.books.moderate"),System.currentTimeMillis()+600000))
+  var reviewed=false
+  val host=object:BookExchangeNativeHost{
+   override val session=sessions
+   override suspend fun refresh(){}
+   override suspend fun references(scope:OutboxScope)=emptyList<CommandV2>()
+   override suspend fun send(command:CommandV2):CommandV2Receipt?=null
+   override suspend fun bookRequest(scope:OutboxScope,action:String,args:JSONObject):JSONObject?{
+    check(scope==this@BookNativeUiInstrumentedTest.scope);calls.add(action to JSONObject(args.toString()))
+    val res=when(action){
+     "moderationQueue"->bookArgs("photos" to JSONArray(),"reports" to JSONArray())
+     "exchangeAppealQueue"->bookArgs("appeals" to if(reviewed)JSONArray() else array(bookArgs("id" to id(20),"version" to 2,"reason" to "book_condition","transactionState" to "accepted")))
+     "reviewExchangeAppeal"->{reviewed=true;bookArgs()}
+     else->error(action)
+    }
+    return res.put("status",if(action=="reviewExchangeAppeal")"committed" else "available").put("sessionExpiresAt",sessions.value!!.expiresAt)
+   }
+  }
+  rule.setContent{MaterialTheme{BookExchangeNativeScreen(host){}}};rule.waitForIdle();click("English")
+  rule.onNodeWithTag("director-transaction-appeals").performScrollTo().performClick();rule.waitForIdle()
+  click("Reopened")
+  assertEquals("reopened",calls.last{it.first=="reviewExchangeAppeal"}.second.getString("outcome"))
+  assertEquals(id(20),calls.last{it.first=="reviewExchangeAppeal"}.second.getString("reportId"))
+  rule.runOnIdle{sessions.value=null};rule.waitForIdle()
+  rule.onNodeWithTag("director-transaction-appeals").assertDoesNotExist()
+ }
 }
