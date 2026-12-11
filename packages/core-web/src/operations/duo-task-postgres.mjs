@@ -11,7 +11,8 @@ const scopeKey=s=>[s.appId,s.organizationId,s.siteId];
 const setScope=(db,k)=>db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",k);
 // Reuses the existing qualified engine. PostgreSQL is the only durable ledger.
 // Bounded per-site snapshots are an initial industrial candidate, not the final high-volume storage model.
-export function createDuoTaskPostgres({pool,authorize=async(db,a)=>resolveIdentity(db,a.claims,{...a.scope,action:permission(a.scope)},Date.now()),clock=Date.now}={}){
+export function createDuoTaskPostgres({pool,authorize,clock=Date.now}={}){
+ authorize??=(db,a)=>resolveIdentity(db,a.claims,{...a.scope,action:permission(a.scope)},clock());
  if(typeof pool?.connect!=='function'||typeof authorize!=='function')throw Error('TASK_CONFIGURATION');
  const transact=async(a,operation,write=false)=>{
   const s=a?.scope;if(!validScope(s)||!uuid(a?.session?.userId)||!uuid(a?.session?.deviceId)||a.session.expiresAt<=clock())return deny('SESSION');
