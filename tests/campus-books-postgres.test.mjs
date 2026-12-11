@@ -308,6 +308,27 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,heldPhoto])).rowCount,1);
   assert.equal((await retention.run({schoolId:b,dryRun:false})).erased,0);
   console.log('BOOKS_RETENTION PASS dry-run, school deny, photo bytes erased, legal hold preserved and replay tombstone');
+  // Durable notification delivery tombstone survives removal of its old message body.
+  const oldNotice='retention-fixture-'+id(3424);
+  await pool.query("INSERT INTO campus_books_candidate.ledger(school_id,kind,record_id,recipient,body) VALUES($1,'notices',$2,$3,$4)",[b,oldNotice,seller,JSON.stringify({template:'book_exchange_match',lockScreenText:'Nouvelle information disponible dans CAMPUS237.',deliveryConfirmed:false})]);
+  await pool.query("INSERT INTO campus_books_candidate.delivery_attempts(school_id,event_id,recipient,state,attempts,lease_token,lease_until,receipt_ref) VALUES($1,$2,$3,'delivered',1,$4,now()-interval '90 days','fixture-receipt')",[b,oldNotice,seller,id(3425)]);
+  const noticeRetention=createBookRetention({pool,authorizeSchool:async(db,s)=>({verified:s===b,schoolId:s,expiresAt:Date.now()+600000}),readPolicy:async(db,s)=>({approved:true,schoolId:s,revision:id(3423),noticeDays:30,photoDays:30}),canErase:async(db,q)=>q.kind==='notice'&&q.recordId===oldNotice});
+  assert.equal((await noticeRetention.run({schoolId:b,dryRun:false})).erased,1);
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='notices' AND record_id=$2",[b,oldNotice])).rowCount,0);
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.delivery_attempts WHERE school_id=$1 AND event_id=$2 AND state='delivered'",[b,oldNotice])).rowCount,1);
+  console.log('BOOKS_NOTICE_RETENTION PASS delivery tombstone preserved');
+  // Listing abuse: replay is allowed, repeat of a closed report on the same listing version is not.
+  const abuseOffer=id(3430),abuseReport=id(3431);
+  assert.equal((await go(B,'publish',{offer:{id:abuseOffer,yearId:year,mode:'donation',items:[item(bookB)],wanted:[]}})).status,'committed');
+  const abuseArgs={offerId:abuseOffer,reportId:abuseReport,reason:'privacy'};
+  assert.equal((await go(B2,'reportOffer',abuseArgs)).status,'committed');
+  assert.equal((await go(B2,'reportOffer',abuseArgs)).replayed,true);
+  assert.equal((await go(modB,'reviewOfferReport',{reportId:abuseReport,expectedVersion:0,offerVersion:0,outcome:'dismissed',reviewRef:id(3432)})).status,'committed');
+  assert.equal((await go(B2,'reportOffer',{...abuseArgs,reportId:id(3433)})).reason,'REPORT_PENDING');
+  // Existing listing reports by this actor count toward the daily cap.
+  let capped=false;for(let i=0;i<12;i++){const oid=id(3440+i),rid=id(3460+i);assert.equal((await go(B,'publish',{offer:{id:oid,yearId:year,mode:'donation',items:[item(bookB)],wanted:[]}})).status,'committed');const r=await go(B2,'reportOffer',{offerId:oid,reportId:rid,reason:'other'});if(r.reason==='REPORT_RATE'){capped=true;break}assert.equal(r.status,'committed')}
+  assert.equal(capped,true);console.log('BOOKS_REPORT_RATE PASS same-version duplicate and daily cap');
+
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
   const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',author:'Auteur test',publisher:'Éditeur test',approved:true,equivalenceApproved:false}]}};
