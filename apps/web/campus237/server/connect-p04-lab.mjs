@@ -28,10 +28,11 @@ export function openConnectP04Lab({filename,resolveKey,resolveStudent,clock=Date
    const digest=createHash('sha256').update(raw).digest('hex');
    return atomic(()=>{
     const g=getGrant(key.grantId);if(!g||g.status!=='active'||g.providerId!==key.providerId||g.schoolId!==key.schoolId||g.expiresAt<=now)return deny('GRANT');
-    const prior=db.prepare('SELECT digest FROM events WHERE grant_id=? AND event_id=?').get(g.id,event.id);
-    if(prior)return prior.digest===digest?{status:'recorded',replayed:true}:deny('EVENT_COLLISION');
     if(['attendance','published_grade'].includes(event.record.category)&&event.record.publicationVerified!==true)return deny('NOT_PUBLISHED');
     const projection=connectProjection({grant:g,record:event.record,studentLink:link,now,seenRefs:[]});if(projection.status!=='ready_for_server_ingestion')return deny(projection.reason);
+    // A replay is acknowledged only while the current mapping and publication remain valid.
+    const prior=db.prepare('SELECT digest,body FROM events WHERE grant_id=? AND event_id=?').get(g.id,event.id);
+    if(prior){const old=JSON.parse(prior.body);if(prior.digest!==digest)return deny('EVENT_COLLISION');return old.studentId===projection.studentId&&old.schoolId===projection.schoolId&&old.category===projection.category?{status:'recorded',replayed:true}:deny('REFERENCE_SCOPE')}
     const latest=db.prepare('SELECT version,body FROM events WHERE grant_id=? AND source_ref=? ORDER BY version DESC LIMIT 1').get(g.id,projection.sourceRef);
     if(event.version!==(latest?.version??0)+1)return deny('VERSION_GAP_OR_REPLAY');
     if(latest){const old=JSON.parse(latest.body);if(old.studentId!==projection.studentId||old.category!==projection.category||old.sourceAt>projection.sourceAt)return deny('REFERENCE_SCOPE')}
