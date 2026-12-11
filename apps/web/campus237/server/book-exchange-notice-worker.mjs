@@ -17,8 +17,12 @@ export function createBookNoticeWorker({pool,authorizeSchool,authorizeNotice,tra
    const row=(await db.query('SELECT * FROM '+schema+'delivery_attempts WHERE school_id=$1 AND event_id=$2 AND recipient=$3 FOR UPDATE',[s,e,u])).rows[0];
    if(row?.state==='delivered')return {status:'delivered',replayed:true,deliveryConfirmed:true,humanReadConfirmed:false};
    if(row?.state==='revoked'||row?.state==='review_required')return {status:row.state,deliveryConfirmed:false};
-   if(!await eligible(db,s,e,u)){if(row)await db.query("UPDATE "+schema+"delivery_attempts SET state='revoked' WHERE school_id=$1 AND event_id=$2 AND recipient=$3",[s,e,u]);return {status:'revoked',deliveryConfirmed:false}}
-   if(row?.state==='sending'&&new Date(row.lease_until).getTime()>now)return {status:'pending',deliveryConfirmed:false};
+   if(!await eligible(db,s,e,u)){
+    if(row)await db.query("UPDATE "+schema+"delivery_attempts SET state='revoked',receipt_ref=NULL WHERE school_id=$1 AND event_id=$2 AND recipient=$3",[s,e,u]);
+    else await db.query("INSERT INTO "+schema+"delivery_attempts(school_id,event_id,recipient,state,attempts,lease_token,lease_until) VALUES($1,$2,$3,'revoked',1,$4,clock_timestamp())",[s,e,u,token]);
+    return {status:'revoked',deliveryConfirmed:false}
+   }
+   if(['sending','pending'].includes(row?.state)&&new Date(row.lease_until).getTime()>now)return {status:'pending',deliveryConfirmed:false};
    if(row?.attempts>=5){await db.query("UPDATE "+schema+"delivery_attempts SET state='review_required' WHERE school_id=$1 AND event_id=$2 AND recipient=$3",[s,e,u]);return {status:'review_required',deliveryConfirmed:false}}
    const attempts=(row?.attempts??0)+1;await db.query('INSERT INTO '+schema+"delivery_attempts(school_id,event_id,recipient,state,attempts,lease_token,lease_until) VALUES($1,$2,$3,'sending',$4,$5,$6) ON CONFLICT(school_id,event_id,recipient) DO UPDATE SET state='sending',attempts=excluded.attempts,lease_token=excluded.lease_token,lease_until=excluded.lease_until",[s,e,u,attempts,token,new Date(now+30000)]);return {status:'claimed',attempts};
   });
@@ -31,7 +35,7 @@ export function createBookNoticeWorker({pool,authorizeSchool,authorizeNotice,tra
   return tx(s,async db=>{
    const row=(await db.query('SELECT * FROM '+schema+'delivery_attempts WHERE school_id=$1 AND event_id=$2 AND recipient=$3 FOR UPDATE',[s,e,u])).rows[0];if(!row||row.lease_token!==token||row.state!=='sending')return {status:'review_required',deliveryConfirmed:false};
    const valid=await eligible(db,s,e,u),state=!valid?'revoked':receipt?'delivered':claim.attempts>=5?'review_required':'pending';
-   await db.query('UPDATE '+schema+'delivery_attempts SET state=$4,receipt_ref=$5,lease_until=clock_timestamp() WHERE school_id=$1 AND event_id=$2 AND recipient=$3',[s,e,u,state,state==='delivered'?receipt:null]);return {status:state,deliveryConfirmed:state==='delivered',humanReadConfirmed:false};
+   await db.query('UPDATE '+schema+'delivery_attempts SET state=$4,receipt_ref=$5,lease_until=$6 WHERE school_id=$1 AND event_id=$2 AND recipient=$3',[s,e,u,state,state==='delivered'?receipt:null,new Date(clock()+(state==='pending'?Math.min(3600000,30000*2**(claim.attempts-1)):0))]);return {status:state,deliveryConfirmed:state==='delivered',humanReadConfirmed:false};
   });
  }};
 }
