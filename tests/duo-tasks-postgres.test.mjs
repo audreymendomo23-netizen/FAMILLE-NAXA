@@ -202,3 +202,15 @@ for(const [appId,leadRole,offset,scenarios] of [
   }finally{await db.query('DROP TABLE IF EXISTS fixture_committed_domain');db.release()}
  });
 }
+
+import {evaluateDuoIntegralRelease} from '../packages/core-web/src/operations/duo-integral-release-gate.mjs';
+test('all-or-nothing release review refuses lab evidence, missing app, different revision and accelerated endurance',async()=>{
+ const revision='a'.repeat(40),environmentId='dedicated-fixture',now=()=>400000000;
+ const proof=async x=>({...x,status:'passed',synthetic:false,verified:true,proofRef:'test-proof',startedAt:0,endedAt:300000000});
+ const evaluate=probe=>evaluateDuoIntegralRelease({revision,environmentId,probe,now});
+ const complete=await evaluate(proof);assert.equal(complete.results.length,18);assert.equal(complete.status,'eligible_for_release_review');assert.equal(complete.productionActivated,false);assert.equal(complete.partialReleaseAllowed,false);
+ for(const mutate of [r=>({...r,synthetic:true}),r=>({...r,environmentId:'another'}),r=>({...r,revision:'b'.repeat(40)}),r=>({...r,qualification:'lab'}),r=>({...r,endedAt:1000}),()=>null]){
+  const x=await evaluate(async q=>{const p=await proof(q);return q.appId==='campus237'&&q.id==='V08'?mutate(p):p});assert.equal(x.status,'blocked');assert.equal(x.results.filter(r=>r.status==='blocked').length,1);
+ }
+ const failure=await evaluate(async q=>{if(q.appId==='naxa-hotel'&&q.id==='V01')throw Error('MISSING');return proof(q)});assert.equal(failure.status,'blocked');
+});
