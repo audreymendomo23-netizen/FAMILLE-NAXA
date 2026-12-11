@@ -12,10 +12,13 @@ export const receiptBytes=r=>Buffer.from(stable(r),'utf8');
 const sameKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const keyScope=['destination','action','id','resourceId','organizationId','farmId','actorId','consentId','expiresAt'];
 const decodeSig=s=>{if(typeof s!=='string'||s.length>2048||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('signature');const b=Buffer.from(s,'base64url');if(b.toString('base64url')!==s)throw Error('signature');return b};
-export function createAuthenticatedCollaborationLab({identityConfig,receiptKeys,lookupGrant,clock=()=>new Date().toISOString(),maxRecords=1000,environment}={}){
+export function createAuthenticatedCollaborationLab({identityConfig,receiptKeys,lookupGrant,clock=()=>new Date().toISOString(),maxRecords=1000,environment,store}={}){
  if(environment!=='synthetic_lab'||typeof lookupGrant!=='function'||!identityConfig||!Array.isArray(receiptKeys)||!Number.isSafeInteger(maxRecords)||maxRecords<1||maxRecords>1000)throw Error('LAB_CONFIGURATION_REQUIRED');
  // Configuration is exclusively supplied by the trusted test harness, never by request payloads.
- const identity=structuredClone(identityConfig),keys=structuredClone(receiptKeys),records=new Map();
+ const identity=structuredClone(identityConfig),keys=structuredClone(receiptKeys);
+ const memory=new Map();
+ const records=store??{get:k=>memory.get(k),count:()=>memory.size,insert:(k,v)=>memory.set(k,structuredClone(v)),saveReceipt:(k,hash)=>{const v=memory.get(k);memory.set(k,{...v,receipt:hash})},transaction:fn=>fn()};
+ if(!['get','count','insert','saveReceipt','transaction'].every(k=>typeof records[k]==='function'))throw Error('LAB_STORE_REQUIRED');
  function context(header,farmId,destination,resourceId){
   const now=clock();if(!iso(now)||!id(farmId)||!id(resourceId)||!Object.hasOwn(collaborationActions,destination))throw Error('scope');
   const actor=verifyIdentity(header,identity,Math.floor(Date.parse(now)/1000));
@@ -24,7 +27,7 @@ export function createAuthenticatedCollaborationLab({identityConfig,receiptKeys,
   return {now,scope:{...actor,farmId,environment:'synthetic_lab'},consent:grant.consent};
  }
  const recordKey=(scope,requestId)=>JSON.stringify([scope.organizationId,scope.farmId,scope.actorId,requestId]);
- function prepare(header,request){
+ function prepareInternal(header,request){
   try{
    if(!sameKeys(request,['id','farmId','destination','resourceId'])||!id(request.id))return deny('REQUEST_SHAPE');
    const {now,scope,consent}=context(header,request.farmId,request.destination,request.resourceId);
@@ -32,12 +35,12 @@ export function createAuthenticatedCollaborationLab({identityConfig,receiptKeys,
    if(!p.ok)return deny(p.reason);
    const k=recordKey(scope,request.id),digest=envelopeDigest(p.envelope),old=records.get(k);
    if(old)return old.digest===digest?ok(old.receipt?'signed_fixture_matched':'prepared',{envelope:structuredClone(old.envelope),digest,duplicate:true}):deny('IDEMPOTENCY_CONFLICT');
-   if(records.size>=maxRecords)return deny('LAB_RECORD_LIMIT');
-   records.set(k,{envelope:structuredClone(p.envelope),digest,preparedAt:now,receipt:null});
+   if(records.count()>=maxRecords)return deny('LAB_RECORD_LIMIT');
+   records.insert(k,{envelope:structuredClone(p.envelope),digest,preparedAt:now,receipt:null});
    return ok('prepared',{envelope:structuredClone(p.envelope),digest,duplicate:false});
   }catch{return deny('AUTH_OR_SCOPE_REQUIRED')}
  }
- function acknowledge(header,request){
+ function acknowledgeInternal(header,request){
   try{
    if(!sameKeys(request,['id','farmId','destination','resourceId','receipt','kid','signature'])||!id(request.id)||!id(request.kid))return deny('ACK_SHAPE');
    const {now,scope,consent}=context(header,request.farmId,request.destination,request.resourceId);
@@ -52,8 +55,11 @@ export function createAuthenticatedCollaborationLab({identityConfig,receiptKeys,
    if(!inspectLabAcknowledgement(row.envelope,receipt,now,consent).ok)return deny('CONSENT_NO_LONGER_VALID');
    const hash=createHash('sha256').update(receiptBytes(receipt)).digest('hex');
    if(row.receipt)return row.receipt===hash?ok('signed_fixture_matched',{duplicate:true}):deny('ACK_CONFLICT');
-   row.receipt=hash;return ok('signed_fixture_matched',{duplicate:false});
+   records.saveReceipt(recordKey(scope,request.id),hash);return ok('signed_fixture_matched',{duplicate:false});
   }catch{return deny('AUTH_OR_SCOPE_REQUIRED')}
  }
- return Object.freeze({prepare,acknowledge});
+ // Storage failures are never acknowledged. The grant lookup and record mutation share
+ // the same transaction when the durable laboratory adapter is used.
+ const run=(fn,header,request)=>{try{return records.transaction(()=>fn(header,request))}catch{return deny('LAB_STORAGE_UNAVAILABLE')}};
+ return Object.freeze({prepare:(h,r)=>run(prepareInternal,h,r),acknowledge:(h,r)=>run(acknowledgeInternal,h,r)});
 }

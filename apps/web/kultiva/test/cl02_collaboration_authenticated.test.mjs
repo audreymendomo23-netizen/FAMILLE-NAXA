@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {generateKeyPairSync,sign} from 'node:crypto';
+import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';import {openPersistentCollaborationLab} from '../../../kultiva/backend-candidate/collaboration-persistence-lab.mjs';
 import {collaborationActions} from '../../../kultiva/backend-candidate/collaboration-lab.mjs';
 import {createAuthenticatedCollaborationLab,receiptBytes} from '../../../kultiva/backend-candidate/collaboration-authenticated-lab.mjs';
 const org='10000000-0000-4000-8000-000000000001',actor='20000000-0000-4000-8000-000000000001',other='20000000-0000-4000-8000-000000000002',farm='farm1';
@@ -17,3 +18,27 @@ test('V11 five laboratory referrals use real RSA identity and destination-specif
 test('V11 deny token forgery, cross-farm/actor, privilege injection, expiry, and altered request',()=>{const {gateway:g}=fixture();const r=request();for(const [h,x] of [[token(other),r],[token(actor,{aud:'wrong'}),r],[token(actor,{iat:epoch-600,exp:epoch-1}),r],[token(),{...r,farmId:'wrong'}],[token(),{...r,role:'administrator'}],['Bearer broken',r]])assert.equal(g.prepare(h,x).ok,false);assert.equal(g.prepare(token(),r).ok,true);assert.equal(g.prepare(token(),{...r,resourceId:'other'}).reason,'IDEMPOTENCY_CONFLICT');});
 test('V11 reject wrong destination signature, tampering, replay across scope, revocation and expired identity',()=>{const f=fixture(),g=f.gateway,r=request(),p=g.prepare(token(),r),q=signed(p,r);assert.equal(g.acknowledge(token(),signed(p,r,{},'cotiz')).ok,false);assert.equal(g.acknowledge(token(),{...q,receipt:{...q.receipt,issuedAt:'2026-12-11T00:00:00.001Z'}}).ok,false);assert.equal(g.acknowledge(token(),signed(p,r,{status:'paid'})).ok,false);assert.equal(g.acknowledge(token(other),q).ok,false);assert.equal(g.acknowledge(token(),{...q,farmId:'other'}).ok,false);assert.equal(g.acknowledge(token(),q).ok,true);f.revoke();assert.equal(g.acknowledge(token(),q).ok,false);assert.equal(g.prepare(token(),r).ok,false);const expired=fixture(),p2=expired.gateway.prepare(token(),r);expired.setTime('2026-12-11T00:05:00.000Z');assert.equal(expired.gateway.acknowledge(token(),signed(p2,r)).ok,false);});
 test('V11 fail closed without active membership, bounded lab journal, no production mode',()=>{const f=fixture(1),g=f.gateway,r=request();assert.equal(g.prepare(token(),r).ok,true);assert.equal(g.prepare(token(),request('cotiz','new')).reason,'LAB_RECORD_LIMIT');f.deactivate();assert.equal(g.prepare(token(),r).ok,false);assert.throws(()=>createAuthenticatedCollaborationLab({environment:'production'}));});
+
+test('V11 durable laboratory grants, revocation, receipt idempotency and recovery across SQLite reopen',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'agricolte-v11-'));const path=join(dir,'lab.sqlite');const options={path,environment:'synthetic_lab',identityConfig:config,receiptKeys:Object.entries(destinationKeys).map(([destination,k])=>({...jwk(k,'receipt-'+destination),destination})),clock:()=>now};let lab;
+ try{
+  lab=openPersistentCollaborationLab(options);const receipts=[];
+  for(const destination of Object.keys(collaborationActions)){
+   const r=request(destination,'durable-'+destination),s={organizationId:org,actorId:actor,farmId:farm,destination,resourceId:r.resourceId};const consent={...s,id:'grant-'+destination,action:collaborationActions[destination],granted:true,revoked:false,grantedAt:'2026-12-10T00:00:00.000Z',expiresAt:'2026-12-11T00:10:00.000Z'};
+   assert.equal(lab.gateway.prepare(token(),r).ok,false);assert.throws(()=>lab.provisionGrant(s,{expectedVersion:0,active:true,consent:{...consent,actorId:other}}));
+   assert.equal(lab.provisionGrant(s,{expectedVersion:0,active:true,consent}),1);assert.throws(()=>lab.provisionGrant(s,{expectedVersion:0,active:true,consent}));
+   const p=lab.gateway.prepare(token(),r);assert.equal(p.ok,true);receipts.push({r,s,q:signed(p,r)});
+  }
+  lab.close();lab=openPersistentCollaborationLab(options);
+  for(const {r,q} of receipts){assert.equal(lab.gateway.prepare(token(),r).duplicate,true);assert.equal(lab.gateway.acknowledge(token(),q).duplicate,false)}
+  lab.close();lab=openPersistentCollaborationLab(options);
+  for(const {r,s,q} of receipts){assert.equal(lab.gateway.acknowledge(token(),q).duplicate,true);assert.throws(()=>lab.revokeGrant(s,0));assert.equal(lab.revokeGrant(s,1),2);assert.equal(lab.gateway.acknowledge(token(),q).ok,false);assert.equal(lab.gateway.prepare(token(),r).ok,false)}
+  lab.close();lab=openPersistentCollaborationLab(options);
+  for(const {r,q} of receipts){assert.equal(lab.gateway.prepare(token(),r).ok,false);assert.equal(lab.gateway.acknowledge(token(),q).ok,false)}
+ }finally{lab?.close();rmSync(dir,{recursive:true,force:true})}
+});
+test('V11 durable laboratory rejects production and database closure never grants access',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'agricolte-v11-'));let lab;
+ try{const opts={path:join(dir,'lab.sqlite'),identityConfig:config,receiptKeys:[],clock:()=>now};assert.throws(()=>openPersistentCollaborationLab({...opts,environment:'production'}));lab=openPersistentCollaborationLab({...opts,environment:'synthetic_lab'});lab.close();const denied=lab.gateway.prepare(token(),request());assert.equal(denied.ok,false);assert.equal(denied.accessGranted,false);lab=null}
+ finally{lab?.close();rmSync(dir,{recursive:true,force:true})}
+});
