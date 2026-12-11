@@ -324,3 +324,24 @@ test('Campus BMS commercial terms, donations, network equivalence, alerts and AC
  assert.equal(lab.unsubscribe({...A,watchId:id(982)}).status,'committed');assert.equal(lab.alerts(A).alerts.filter(x=>x.template==='book_exchange_match').length,0);assert.equal(lab.mine(A).watches.length,0);
  }finally{lab.close()}
 });
+
+import {runDuoTaskCycle} from '../../src/operations/duo-workspace-task-lab.mjs';
+for(const [appId,kind,leadRole,staffRole] of [['naxa-hotel','cleaning','manager','housekeeping'],['campus237','lesson_recovery','director','teacher']]){
+ test(appId+' scheduler imports verified sources once, hands off deduplicated reminders and suppresses obsolete notices',async()=>{
+  const scope={appId,organizationId:org,siteId:site},actor={...scope,id:id(1101),verified:true,role:leadRole},staff={...scope,id:id(1102),verified:true,active:true,role:staffRole},sourceId=id(1103),foreign=id(1104),proof=id(1105);let active=true,now=100,accept=true;
+  const lab=openDuoTaskLab({filename:':memory:',clock:()=>now,resolveSource:(s,ref)=>({...scope,id:ref,verified:true,state:'requires_action',kind,dueAt:120,...(ref===foreign?{siteId:id(99)}:{})}),resolveStaff:(s,ref)=>({...staff,id:ref,active}),resolveCompletion:(s,ref)=>({...scope,id:ref,verified:true,taskId:lab.dashboard({scope,actor}).tasks[0].id,sourceId,state:'completed'})});
+  const sink=new Set(),options={lab,scope,actor,businessDate:'2026-12-11',slot:'morning',listSources:()=>[sourceId,sourceId],enqueueNotice:async n=>{assert.equal(n.deliveryConfirmed,false);assert.equal(n.recipientId,staff.id);if(!accept)return {status:'rejected'};sink.add(n.dedupeKey);return {status:'queued',dedupeKey:n.dedupeKey}}};
+  try{
+   assert.equal((await runDuoTaskCycle({...options,listSources:()=>[foreign]})).rejected,1);
+   assert.equal((await runDuoTaskCycle(options)).ingested,1);assert.equal((await runDuoTaskCycle(options)).existing,1);
+   const taskId=lab.dashboard({scope,actor}).tasks[0].id;assert.equal(lab.transition({scope,actor,taskId,event:{id:id(1106),action:'assign',expectedVersion:0,assigneeId:staff.id}}).status,'committed');
+   now=130;accept=false;const fail=await runDuoTaskCycle(options);assert.equal(fail.queued,1);assert.equal(fail.review,1);assert.equal(fail.deliveryConfirmed,false);
+   accept=true;const retry=await runDuoTaskCycle(options);assert.equal(retry.handedOff,1);assert.equal(retry.queued,0);await runDuoTaskCycle(options);assert.equal(sink.size,1);
+   active=false;assert.equal((await runDuoTaskCycle(options)).handedOff,0);active=true;
+   assert.equal(lab.transition({scope,actor:staff,taskId,event:{id:id(1107),action:'start',expectedVersion:1}}).status,'committed');
+   assert.equal((await runDuoTaskCycle(options)).handedOff,1);assert.equal(sink.size,2);
+   assert.equal(lab.transition({scope,actor:staff,taskId,event:{id:id(1108),action:'complete',expectedVersion:2,evidenceId:proof}}).status,'committed');
+   const final=await runDuoTaskCycle({...options,slot:'evening'});assert.equal(final.handedOff,0);assert.equal(final.briefing.metrics.completed,1);assert.equal(final.deliveryConfirmed,false);
+  }finally{lab.close()}
+ });
+}
