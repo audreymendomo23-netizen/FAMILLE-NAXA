@@ -17,6 +17,8 @@ export function openGateTransportP04Lab({filename,resolveBadge,resolveRecipients
    return atomic(()=>{const b=resolveBadge(hash(token));if(!b||b.badge?.status!=='active'||b.badge.expiresAt<=clock()||b.badge.schoolId!==actor.schoolId)return deny('BADGE');
     let valid=false;try{valid=verify(null,badgeSigningBytes(b.badge),b.publicKey,b.signature)}catch{}if(!valid)return deny('SIGNATURE');
     const badge={...b.badge,signatureVerified:true},school=badge.schoolId,student=badge.studentId,channel=trip?'bus':'gate',tripId=trip?.id??'',digest=hash(JSON.stringify([actor.id,actor.deviceId,event,channel,tripId,student]));
+    // Revalidate current role, device and bus assignment before any idempotent acknowledgement.
+    if(typeof actor.id!=='string'||!actor.id||typeof actor.deviceId!=='string'||!actor.deviceId||event.deviceId!==actor.deviceId||(!trip&&actor.role!=='gate_agent')||(trip&&(actor.role!=='bus_attendant'||trip.status!=='active'||trip.schoolId!==school||actor.tripId!==trip.id||assignment?.active!==true||assignment.tripId!==trip.id||assignment.schoolId!==school||assignment.studentId!==student||event.studentId!==student||!Array.isArray(assignment.stopIds)||!assignment.stopIds.includes(event.stopId))))return deny('ACTOR_SCOPE');
     const prior=db.prepare('SELECT digest FROM scans WHERE school=? AND id=?').get(school,event.id);if(prior)return prior.digest===digest?{status:'committed',replayed:true}:{status:'rejected',reason:'COLLISION'};
     const priorScan=latest(school,student,channel,tripId),previous=priorScan?{...priorScan,at:priorScan.occurredAt}:null;
     if(!trip&&event.direction==='exit'&&typeof b.pickupRequired!=='boolean')return deny('PICKUP_POLICY_REQUIRED');
