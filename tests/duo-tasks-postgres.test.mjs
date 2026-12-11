@@ -46,6 +46,11 @@ for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','m
 
 
  assert.equal((await service.execute(S,{taskId:t.id,eventId:id(47),action:'start',expectedVersion:1})).task.state,'in_progress');
+ const newReminder=await service.cycle(L,{...cycle,enqueueNotice:delivery.enqueue});assert.equal(newReminder.handedOff,1);
+ await write('source',source,{verified:true,state:'withdrawn',kind,dueAt:120});
+ const suppressed=await delivery.drain(scope);assert.equal(suppressed.results.length,1);assert.equal(suppressed.results[0].reason,'REVOKED');assert.equal(sent,2);
+ // A real completed business episode may still be closed with matching proof.
+
  const complete={taskId:t.id,eventId:id(48),action:'complete',expectedVersion:2,referenceId:proof};
  assert.equal((await service.execute(S,complete)).status,'rejected');
  await write('evidence',proof,{verified:true,state:'completed',sourceId:source,taskId:t.id});
