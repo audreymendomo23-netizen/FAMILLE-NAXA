@@ -102,6 +102,17 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.ok(parallel.every(p=>p.status==='available'&&p.offers.length===7));console.log('BOOKS_BOUNDED_LOAD 24 offers / 8 concurrent reads / cursor traversal',Date.now()-start,'ms');
   await pool.query('UPDATE campus_books_candidate.parent_grants SET active=false WHERE school_id=$1 AND actor_id=$2',[a,buyer]);assert.equal((await go(A,'mine')).reason,'PARENT_GRANT');
   const http=createBookExchangeHttp({origin,service:{execute:(req,action,args)=>go(A2,action,args)}});const res=await http(new Request(origin+'/api/campus/book-exchange',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({action:'mine'})}));assert.equal(res.status,200);
+
+  // Dedicated read-path scalability fixture, after mutation assertions. No production data.
+  const template=(await pool.query("SELECT body FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='offers' AND record_id=$2",[b,id(100)])).rows[0].body;
+  await pool.query("INSERT INTO campus_books_candidate.ledger(school_id,kind,record_id,body) SELECT $1,'offers',k,jsonb_set($2::jsonb,'{id}',to_jsonb(k))::text FROM (SELECT '00000000-0000-4000-8000-'||lpad(n::text,12,'0') AS k FROM generate_series(1000,2199) n) q",[b,template]);
+  await pool.query("INSERT INTO campus_books_candidate.ledger(school_id,kind,record_id,digest,body) SELECT $1,'events','scale-fixture-'||n,'fixture','{}' FROM generate_series(1,50001) n",[b]);
+  const started=Date.now(),query={yearId:year,network:true,mode:'donation',pageSize:50};
+  assert.equal((await go(A2,'catalogue')).books.length,1);
+  const observed=[];let nextCursor;do{const page=await go(A2,'browse',{...query,...(nextCursor?{cursor:nextCursor}:{})});assert.equal(page.status,'available');assert.ok(page.offers.length<=50);observed.push(...page.offers.map(o=>o.id));nextCursor=page.nextCursor}while(nextCursor);
+  assert.equal(observed.length,1224);assert.equal(new Set(observed).size,1224);
+  const latency=await Promise.all(Array.from({length:32},async()=>{const t=Date.now(),v=await go(A2,'browse',query);assert.equal(v.offers.length,50);return Date.now()-t}));
+  latency.sort((a,b)=>a-b);console.log('BOOKS_INDEXED_SCALE PASS 1224 live offers / 50001 unrelated events / 32 concurrent reads',JSON.stringify({totalMs:Date.now()-started,p50:latency[15],p95:latency[30],max:latency[31]}));
  }finally{await pool.end()}
 });
 test('identity authorizer requires verified family parent role and binds organization/site/device',async()=>{
