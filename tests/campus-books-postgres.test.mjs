@@ -195,6 +195,25 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(session(c,seller),'publish',{offer:{id:offerC,yearId:year,mode:'donation',visibility:'school',items:[{catalogueId:bookA,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).alertsQueued,1);
   const batchC=await ops.tick();assert.equal(batchC.delivered,1);assert.equal(batchC.errors,0);assert.equal((await ops.tick()).scanned,0);
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM famille_core.notifications WHERE user_id=$1 AND payload->>'schoolId'=$2",[buyer,c])).rows[0].n,1);
+
+  // Full SQL identity resolution + real HTTP handler, synthetic signed-claims verifier only.
+  await pool.query("ALTER TABLE famille_core.memberships ADD COLUMN id uuid DEFAULT gen_random_uuid(); CREATE SCHEMA auth; CREATE SCHEMA famille_private; CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid,tag text,not_after timestamptz); CREATE TABLE famille_private.account_devices(id uuid PRIMARY KEY,auth_session_id uuid,user_id uuid,app_code text,status text,organization_id uuid,location_id uuid); CREATE TABLE famille_core.role_assignments(membership_id uuid,app_id uuid,organization_id uuid,role_code text,status text,starts_at timestamptz,expires_at timestamptz,location_id uuid);");
+  const authSession=id(3110),device=id(3111),token='synthetic.campus.verified.token.0001';
+  await pool.query("INSERT INTO auth.sessions VALUES($1,$2,'famille:campus237',now()+interval '1 hour')",[authSession,buyer]);
+  await pool.query("INSERT INTO famille_private.account_devices VALUES($1,$2,$3,'campus237','active',$4,$5)",[device,authSession,buyer,org,c]);
+  await pool.query("INSERT INTO famille_core.role_assignments SELECT id,app_id,organization_id,'parent','active',now()-interval '1 minute',now()+interval '1 hour',$1 FROM famille_core.memberships WHERE user_id=$2 AND app_id=$3",[c,buyer,app]);
+  const claims={iss:origin+'/auth/v1',aud:'authenticated',role:'authenticated',is_anonymous:false,sub:buyer,session_id:authSession,exp:Math.floor(Date.now()/1000)+600};
+  const options={authClient:{auth:{getClaims:async t=>({data:{claims:t===token?claims:null}})}},issuer:claims.iss,allowNative:true,readCredential:async req=>req.headers.get('cookie')==='fixture_session=ok'?{token,organizationId:org,siteId:c}:null};
+  const authService=createBookExchangePostgres({pool,authorize:createBookParentAuthorizer(options),authorizeModerator:createBookParentAuthorizer({...options,moderator:true})});
+  const webApi=createBookExchangeHttp({origin,service:authService}),modApi=createBookExchangeHttp({origin,service:authService,moderation:true});
+  const request=(native=false,deviceRef=device,site=c,moderation=false)=>new Request(origin+(moderation?'/api/campus/book-moderation':'/api/campus/book-exchange'),{method:'POST',headers:{origin,'content-type':'application/json',...(native?{authorization:'Bearer '+token,'x-campus-native':'1','x-campus-organization':org,'x-campus-site':site,'x-campus-actor':buyer,'x-campus-device':deviceRef}:{cookie:'fixture_session=ok'})},body:JSON.stringify({action:moderation?'moderationQueue':'catalogue'})});
+  assert.equal((await webApi(request())).status,200);
+  assert.equal((await webApi(request(true))).status,200);
+  assert.equal((await webApi(request(true,id(999)))).status,401);
+  assert.equal((await webApi(request(true,device,a))).status,401);
+  assert.equal((await modApi(request(true,device,c,true))).status,401);
+  await pool.query("UPDATE famille_private.account_devices SET status='revoked' WHERE id=$1",[device]);assert.equal((await webApi(request(true))).status,401);
+  console.log('BOOKS_AUTH_HTTP PASS actual SQL identity, cookie and native bearer, wrong scope and revocation; claims fixture only');
   const removed={...sourceDoc,snapshot:{...sourceDoc.snapshot,revision:4,parents:[]}};assert.equal((await ops.importSource(signed(removed))).status,'committed');
   assert.equal((await go(session(c,buyer),'catalogue')).reason,'PARENT_GRANT');
   console.log('BOOKS_SIGNED_OPERATIONS PASS signed source, planned/active gate, tamper, expiry, key revocation, actual isolated inbox insertion, dedupe, source revocation');
