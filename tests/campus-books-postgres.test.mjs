@@ -169,6 +169,46 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='events' AND record_id LIKE 'scale-fixture-%'",[b])).rows[0].n,50001);
   console.log('BOOKS_TARGETED_MUTATIONS PASS publication, 1225 matches, reservation race, dispute, cancellation replay and unsubscribe above global ledger limit',Date.now()-mutationStarted,'ms');
 
+
+  // History keyset: traverse a private history exceeding the original 500-row limit.
+  const history=[];let historyCursor;do{const page=await go(B,'mine',{section:'offers',pageSize:50,...(historyCursor?{cursor:historyCursor}:{})});assert.equal(page.status,'available');history.push(...page.offers.map(o=>o.id));historyCursor=page.nextCursor}while(historyCursor);
+  assert.ok(history.length>=1225);assert.equal(new Set(history).size,history.length);
+  assert.equal((await go(B,'mine',{section:'offers',pageSize:10,cursor:{schoolId:a,id:offer}})).reason,'PAGE');
+  assert.equal((await go(A2,'mine',{section:'offers',pageSize:50})).offers.length,0);
+  const msgPage=await go(B,'conversation',{exchangeSchoolId:a,exchangeId:newExchange,pageSize:1});assert.equal(msgPage.messages.length,1);assert.equal(msgPage.nextCursor,null);
+  console.log('BOOKS_PRIVATE_PAGING PASS',history.length,'private offers, no duplicates, cursor scope, conversation page');
+  // Terminate the actual database connection after a reservation row has been updated but before commit.
+  const crashOffer=id(3200),crashExchange=id(3201),crashEvent=id(3202);
+  assert.equal((await go(B,'publish',{offer:{id:crashOffer,yearId:year,mode:'donation',visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).status,'committed');
+  assert.equal((await go(A2,'propose',{exchangeId:crashExchange,targetSchoolId:b,otherOfferId:crashOffer})).status,'committed');
+  let killed=false;
+  const crashPool={async connect(){const db=await pool.connect();const pid=db.processID;return {async query(q,...rest){const result=await db.query(q,...rest);if(!killed&&typeof q==='string'&&q.startsWith('UPDATE campus_books_candidate.ledger SET')&&rest[0]?.[1]==='offers'){killed=true;assert.equal((await pool.query('SELECT pg_terminate_backend($1) AS ok',[pid])).rows[0].ok,true);throw Error('TEST_CONNECTION_INTERRUPTED')}return result},release(e){db.release(e||true)}}}};
+  const interrupted=createBookExchangePostgres({pool:crashPool,authorize:async(db,req)=>req.session});
+  const acceptCrash={exchangeSchoolId:a,exchangeId:crashExchange,event:{id:crashEvent,action:'accept',expectedVersion:0}};
+  await assert.rejects(interrupted.execute({session:B},'transition',acceptCrash));assert.equal(killed,true);
+  const inspect=async(s,kind,k)=>JSON.parse((await pool.query("SELECT body FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3",[s,kind,k])).rows[0].body);
+  assert.equal((await inspect(b,'offers',crashOffer)).state,'published');assert.equal((await inspect(a,'exchanges',crashExchange)).state,'proposed');
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='events' AND record_id=$2",[a,crashEvent])).rowCount,0);
+  assert.equal((await go(B,'transition',acceptCrash)).exchange.state,'accepted');assert.equal((await go(B,'transition',acceptCrash)).replayed,true);
+  console.log('BOOKS_INTERRUPTED_TRANSACTION PASS actual backend termination, rollback, same-event retry and replay');
+  // Revoke the convention without granting access to former partner records.
+  await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=false WHERE school_id=$1",[b]);
+  try{
+   assert.equal((await go(B,'conversation',{exchangeSchoolId:a,exchangeId:crashExchange})).status,'rejected');
+   assert.equal((await go(A2,'mine',{section:'exchanges',pageSize:50})).exchanges.some(x=>x.id===crashExchange),false);
+   assert.equal((await go(B,'networkHoldQueue')).reason,'SESSION');
+   const qA=await go(modA,'networkHoldQueue'),qB=await go(modB,'networkHoldQueue');
+   const hA=qA.holds.find(x=>x.id===crashExchange),hB=qB.holds.find(x=>x.id===crashOffer);assert.ok(hA&&hB);
+   assert.equal(qB.holds.some(x=>x.id===crashExchange),false);assert.equal(qA.holds.some(x=>x.id===crashOffer),false);
+   assert.equal(Object.hasOwn(hA,'offerSchools'),false);assert.equal(Object.hasOwn(hB,'ownerId'),false);
+   const reviewHold={kind:'offers',referenceId:crashOffer,eventId:id(3203),expectedVersion:hB.version,reviewRef:id(3204)};
+   assert.equal((await go(modA,'reviewNetworkHold',reviewHold)).status,'rejected');
+   const reviewed=await go(modB,'reviewNetworkHold',reviewHold);assert.equal(reviewed.hold.mediation,'coordination_required');assert.equal(reviewed.reservationReleased,false);
+   assert.equal((await go(modB,'reviewNetworkHold',reviewHold)).replayed,true);
+   assert.equal((await inspect(b,'offers',crashOffer)).state,'reserved');
+   assert.equal((await go(A2,'transition',{exchangeId:crashExchange,event:{id:id(3205),action:'confirm_handover',expectedVersion:1}})).status,'rejected');
+  }finally{await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=true WHERE school_id=$1",[b])}
+  console.log('BOOKS_NETWORK_HOLD PASS revoked convention, separate local moderation, no release or cross-school data');
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
   const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:false}]}};
