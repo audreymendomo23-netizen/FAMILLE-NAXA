@@ -6,6 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
@@ -60,6 +61,9 @@ fun NativeBusinessWorkspaceScreen(appId:String,host:NativeWorkspaceHost?,onBack:
 
 @Composable
 fun NativeTaskActionsPanel(host:NativeTaskActionsHost,session:NativeWorkspaceSession){
+ val currentSession by host.session.collectAsState()
+ var now by remember{mutableLongStateOf(System.currentTimeMillis())}
+ LaunchedEffect(session){while(true){now=System.currentTimeMillis();delay(1000)}}
  val scope=session.scope
  val engine=remember(host,scope){NativeTaskActions(host,scope)}
  val coroutine=rememberCoroutineScope()
@@ -69,14 +73,14 @@ fun NativeTaskActionsPanel(host:NativeTaskActionsHost,session:NativeWorkspaceSes
  var fr by remember{mutableStateOf(true)}
  fun run(action:suspend ()->Unit){if(busy)return;busy=true;notice=null;coroutine.launch{try{action();rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}finally{busy=false}}}
  LaunchedEffect(engine,session){try{rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}}
- if(host.session.value!=session||session.expiresAt<=System.currentTimeMillis())return
+ if(currentSession!=session||session.expiresAt<=now)return
  Text(if(fr)"Actions opérationnelles" else "Operational actions",style=MaterialTheme.typography.titleMedium)
  OutlinedButton(onClick={fr=!fr}){Text(if(fr)"English" else "Français")}
  OutlinedButton(enabled=!busy,onClick={run{}}){Text(if(fr)"Actualiser les tâches" else "Refresh tasks")}
  val labels=mapOf("cleaning" to ("Nettoyage" to "Cleaning"),"maintenance" to ("Maintenance" to "Maintenance"),"booking_conflict" to ("Conflit de réservation" to "Booking conflict"),"cash_review" to ("Contrôle de caisse" to "Cash review"),"lesson_recovery" to ("Rattrapage de cours" to "Lesson recovery"),"admission_conflict" to ("Conflit d’admission" to "Admission conflict"),"library_return" to ("Retour bibliothèque" to "Library return"),"administrative_followup" to ("Suivi administratif" to "Administrative follow-up"))
  for(row in rows){val label=labels[row.kind];Text((if(fr)label?.first else label?.second).orEmpty()+" · "+row.id.takeLast(8))
   for(option in row.options){val action=when(option.action){"assign"->if(fr)"Affecter" else "Assign";"start"->if(fr)"Démarrer" else "Start";else->if(fr)"Clôturer avec preuve" else "Complete with evidence"}
-   Button(enabled=!busy,onClick={run{engine.execute(row,option);notice="committed"}}){Text(action+(option.referenceId?.let{" · "+it.takeLast(8)}?:""))}
+   Button(modifier=Modifier.testTag("native-task-"+row.id+"-"+option.action+"-"+(option.referenceId?:"")),enabled=!busy,onClick={run{engine.execute(row,option);notice="committed"}}){Text(action+(option.referenceId?.let{" · "+it.takeLast(8)}?:""))}
   }
  }
  if(notice=="committed")Text(if(fr)"Action confirmée par le serveur" else "Action confirmed by server")
