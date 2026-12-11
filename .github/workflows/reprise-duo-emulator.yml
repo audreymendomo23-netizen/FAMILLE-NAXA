@@ -87,6 +87,13 @@ jobs:
               assert len(vault)==1, f"expected 1 encrypted draft test, got {len(vault)}"
               assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in vault)
               print("BOOK_DRAFT_VAULT 1/1 PASS")
+              ui=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("BookNativeUiInstrumentedTest")]
+              expected={"bookDetailsFiltersAndSessionRevocation","meetingAndAppealCommands","directorAppealAndRevocation"}
+              assert len(ui)==3 and {x.get("name") for x in ui}==expected, f"missing or duplicate Campus native UI cases: {[x.get('name') for x in ui]}"
+              assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in ui)
+              for case in sorted(ui,key=lambda x:x.get("name","")):
+                  print("BOOK_NATIVE_UI "+case.get("name")+" PASS")
+              print("BOOK_NATIVE_UI 3/3 PASS")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
