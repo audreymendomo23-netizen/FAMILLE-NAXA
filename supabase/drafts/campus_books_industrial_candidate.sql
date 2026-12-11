@@ -111,7 +111,7 @@ CREATE INDEX books_notice_offer ON campus_books_candidate.ledger(school_id,(body
 CREATE INDEX books_notice_recipient ON campus_books_candidate.ledger(school_id,recipient,record_id) WHERE kind='notices';
 
 -- Supabase may install explicit default privileges for API roles. Do not rely only on PUBLIC.
-DO $ DECLARE api_role text; BEGIN
+DO $$ DECLARE api_role text; BEGIN
  FOREACH api_role IN ARRAY ARRAY['anon','authenticated','service_role'] LOOP
   IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname=api_role) THEN
    EXECUTE format('REVOKE ALL ON SCHEMA campus_books_candidate FROM %I',api_role);
@@ -122,5 +122,5 @@ DO $ DECLARE api_role text; BEGIN
    END IF;
   END IF;
  END LOOP;
-END $;
+END $$;
 COMMIT;
