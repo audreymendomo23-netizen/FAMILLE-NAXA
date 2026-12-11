@@ -398,6 +398,9 @@ test('CDC C43-02 C43-15: ordinary parent or foreign APE mandate denied and summo
  const actor={id:parentId,role:'parent'},mandate={actorId:parentId,schoolId:site,apeId:'ape',role:'ape_president',active:true,meetingAllowed:true};
  const args={meeting,actor,mandate,event:{id:'schedule',action:'schedule',expectedVersion:0},now:100};
  assert.equal(meetingWorkflow(args).status,'ready_for_server_transaction');
+ const {apeId:ignored,...schoolMeeting}=meeting;const schoolMandate={actorId:parentId,schoolId:site,active:true,meetingAllowed:true};
+ assert.equal(meetingWorkflow({...args,meeting:schoolMeeting,mandate:schoolMandate}).status,'ready_for_server_transaction');
+ assert.equal(meetingWorkflow({...args,meeting:schoolMeeting}).status,'rejected');
  for(const bad of [{role:'parent'},{apeId:'foreign'},{schoolId:id(999)},{active:false}])assert.equal(meetingWorkflow({...args,mandate:{...mandate,...bad}}).status,'rejected');
  const summons={id:'s',schoolId:site,studentId:child.id,parentId,version:1,state:'issued',mode:'in_person',start:200,end:300};
  const context={...recipient.context,grants:[{...recipient.context.grants[0],permissions:['convocations']}]};
