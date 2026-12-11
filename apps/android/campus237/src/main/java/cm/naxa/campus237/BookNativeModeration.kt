@@ -5,6 +5,7 @@ import androidx.compose.runtime.*
 import cm.naxa.duo.offline.NativeWorkspaceSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import org.json.JSONObject
 
 @Composable
@@ -14,10 +15,12 @@ internal fun BookNativeModeration(host:BookExchangeNativeHost,session:NativeWork
     var opened by remember{mutableStateOf<Map<String,JSONObject>>(emptyMap())}
     var busy by remember{mutableStateOf(false)}
     var status by remember{mutableStateOf("")}
+    var serverExpiry by remember{mutableLongStateOf(session.expiresAt)}
+    LaunchedEffect(serverExpiry){delay((serverExpiry-System.currentTimeMillis()).coerceAtLeast(0));queue=null;opened=emptyMap();status="Session expirée. Actualisez."}
     fun live()=host.session.value?.let{it==session&&it.expiresAt>System.currentTimeMillis()&&"campus.books.moderate" in it.permissions}==true
     suspend fun call(action:String,args:JSONObject=JSONObject()):JSONObject{
         check(live());val r=host.bookRequest(session.scope,action,args)?:error("UNAVAILABLE")
-        check(live()&&r.optString("status") in setOf("available","committed")&&r.optLong("sessionExpiresAt",0)>System.currentTimeMillis());return r
+        check(live()&&r.optString("status") in setOf("available","committed")&&r.optLong("sessionExpiresAt",0)>System.currentTimeMillis());serverExpiry=minOf(session.expiresAt,r.optLong("sessionExpiresAt"));return r
     }
     suspend fun reload(){opened=emptyMap();queue=call("moderationQueue")}
     fun run(block:suspend ()->Unit){if(busy)return;busy=true;status="";coroutine.launch{
