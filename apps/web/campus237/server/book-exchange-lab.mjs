@@ -77,8 +77,9 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   if(offerSchoolId!==s||!parent(s,actorId)||![offerId,reportId].every(id)||!['book_condition','wrong_edition','privacy','fraud','other'].includes(reason))return deny('REPORT');
   return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId===actorId||!parent(s,o.ownerId)||o.state!=='published'||!recheck(s,o))return deny('OFFER_SCOPE');
    const prior=read('reports',s,reportId);if(prior)return prior.offerId===offerId&&prior.actorId===actorId&&prior.reason===reason?{status:'committed',reportId,replayed:true}:deny('REPORT_COLLISION');
-   if(rows('reports',s).some(v=>v.offerId===offerId&&v.actorId===actorId&&v.state==='pending'))return deny('REPORT_PENDING');
-   const v={id:reportId,offerId,actorId,reason,state:'pending',version:0,at:clock()};db.prepare('INSERT INTO reports VALUES(?,?,?)').run(s,v.id,JSON.stringify(v));return {status:'committed',reportId};
+   const reports=rows('reports',s);if(reports.some(v=>v.offerId===offerId&&v.actorId===actorId&&(v.state==='pending'||v.offerVersion===o.version)))return deny('REPORT_PENDING');
+   if(reports.filter(v=>v.actorId===actorId&&(v.actorSchool??s)===s&&v.offerId&&v.at>clock()-86400000).length>=10)return deny('REPORT_RATE');
+   const v={id:reportId,offerId,offerVersion:o.version,actorId,reason,state:'pending',version:0,at:clock()};db.prepare('INSERT INTO reports VALUES(?,?,?)').run(s,v.id,JSON.stringify(v));return {status:'committed',reportId};
   });
  },
  offerReviewQueue({schoolId:k,actor}={}){
