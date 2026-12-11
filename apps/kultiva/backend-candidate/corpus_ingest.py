@@ -33,7 +33,7 @@ def extract(raw,pmcid,doi):
     actual=[(x.text or "").strip() for x in meta.findall("article-id") if x.get("pub-id-type")=="doi"]
     if doi.strip().casefold() not in {v.casefold() for v in actual}: raise ValueError("doi mismatch")
     ids=[(x.text or "").strip() for x in meta.findall("article-id") if x.get("pub-id-type") in ("pmc","pmcid")]
-    if not any(v in (pmcid,pmcid[3:]) for v in ids): raise ValueError("pmc mismatch")
+    if pmcid is not None and not any(v in (pmcid,pmcid[3:]) for v in ids): raise ValueError("pmc mismatch")
     licenses=meta.findall("./permissions/license")
     hrefs=[]
     for lic in licenses:
@@ -67,7 +67,7 @@ def extract(raw,pmcid,doi):
                 if 40<=len(text)<=8000:
                     for start in range(0,len(text),1200):
                         part=text[start:start+1200]
-                        if len(part)>=40: chunks.append({"id":pmcid+"-"+str(len(chunks)+1),"section":heading,"text":part,"source":source,"scientificValidation":False})
+                        if len(part)>=40: chunks.append({"id":(pmcid or "doi:"+doi.casefold())+"-"+str(len(chunks)+1),"section":heading,"text":part,"source":source,"scientificValidation":False})
     body=root.find("body")
     if body is None: raise ValueError("body")
     visit(body,"Body")

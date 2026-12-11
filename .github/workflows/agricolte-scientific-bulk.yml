@@ -1,0 +1,107 @@
+name: AGRICOLTE — scientific BULK
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/corpus_bulk*.py','apps/kultiva/backend-candidate/corpus_archive.py','.github/workflows/agricolte-scientific-bulk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agricolte-scientific-bulk
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rights, identity and search regression
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_ingest_test.py
+          python3 apps/kultiva/backend-candidate/corpus_bulk_test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-oa-research-corpus
+          run-id: 48733385404
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-first
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-industrial-candidate
+          run-id: 48734559419
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-industrial
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-sources-candidate
+          run-id: 48735744459
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-sources
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: agricolte-oa-research-corpus
+          run-id: 48728382378
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-historic
+      - name: Reconcile and enrich bounded research lots
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_bulk.py --baseline docs/apps/kultiva/CORPUS_CATALOG.json --first /tmp/agricolte-first --industrial /tmp/agricolte-industrial --sources /tmp/agricolte-sources --historic /tmp/agricolte-historic --out /tmp/agricolte-bulk --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-bulk-candidate
+          path: /tmp/agricolte-bulk
+          retention-days: 30
+          if-no-files-found: error
+  archive:
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-bulk-candidate
+          path: /tmp/agricolte-bulk
+      - name: Validate archive and commit only AGRICOLTE research records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/work/kultiva
+          python3 apps/kultiva/backend-candidate/corpus_archive.py /tmp/agricolte-bulk/snapshot.json docs/apps/kultiva/scientific-archive
+          git add -- docs/apps/kultiva/scientific-archive/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(agricolte): archive verified research candidate snapshot"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/work/kultiva
+      - name: Record archive revision
+        run: git rev-parse HEAD
+  verdict:
+    needs: [collect, archive]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-scientific-bulk-candidate
+          path: /tmp/agricolte-bulk
+      - name: Keep unmet scientific acquisition targets explicit
+        run: |
+          python3 - <<'PY'
+          import json
+          s=json.load(open('/tmp/agricolte-bulk/summary.json'))
+          print(json.dumps(s,ensure_ascii=False))
+          assert not s['historicMissing'], 'historic fragments still missing'
+          assert all(x['complete'] for x in s['axes'].values()), 'one or more acquisition targets remain open'
+          PY

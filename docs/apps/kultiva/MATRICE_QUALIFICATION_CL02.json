@@ -6842,6 +6842,15 @@
       "distinctDiscoveredDois": 102,
       "artifactId": 16496672701,
       "scienceValidated": false
+    },
+    "scientificBulk": {
+      "base": "95c3493530ed5337d6fa0f6ff2e7ab3598c6b2df",
+      "priorRun": 48735744459,
+      "priorArticles": 52,
+      "priorFragments": 2176,
+      "distinctDiscoveredDois": 102,
+      "status": "candidate_pending_ci",
+      "scienceValidated": false
     }
   }
 }
