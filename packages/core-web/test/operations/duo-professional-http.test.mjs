@@ -86,3 +86,24 @@ test('native task access is explicit opt-in and requires verified actor device o
  const result=await handle(get());assert.equal(result.status,200);
  assert.deepEqual(await result.json(),{siteId:scope.siteId,rows:[],appId:scope.appId,organizationId:scope.organizationId,actorId:user,deviceId:device});
 });
+
+test('native identity bootstrap derives actor and device from verified session only',async()=>{
+ const lead={...row,role_code:'director'},pool={connect:async()=>({query:async()=>({rows:[lead]}),release(){}})};
+ const taskActions={list:async()=>({status:'available',scope,rows:[]}),execute:async()=>{throw Error('UNEXPECTED')}};
+ const headers={origin,'authorization':'Bearer '+'a'.repeat(32),'x-duo-native':'1','x-duo-organization':scope.organizationId,'x-duo-site':scope.siteId};
+ const get=(h=headers)=>new Request(origin+'/api/duo/native-task-session',{headers:h});
+ assert.equal((await make({pool,taskActions})(get())).status,403);
+ const handle=make({pool,taskActions,allowNativeTaskActions:true});
+ assert.equal((await handle(get({...headers,authorization:'invalid'}))).status,401);
+ const r=await handle(get({...headers,'x-duo-actor':id(99),'x-duo-device':id(99)}));assert.equal(r.status,200);
+ assert.deepEqual(await r.json(),{appId:scope.appId,organizationId:scope.organizationId,siteId:scope.siteId,actorId:user,deviceId:device,permissions:['campus.tasks.read'],expiresAt:200000});
+});
+test('task gateway pages only bounded scoped queries and targets a single mutation',async()=>{
+ const lead={...row,role_code:'director'},pool={connect:async()=>({query:async()=>({rows:[lead]}),release(){}})};
+ const taskId=id(80),staffId=id(81),eventId=id(82);const t={id:taskId,kind:'lesson_recovery',state:'open',version:0,dueAt:200,options:[{action:'assign',referenceId:staffId}]};let pages=0,targets=0;
+ const taskActions={list:async()=>{throw Error('UNBOUNDED')},listPage:async(a,p)=>{pages++;assert.equal(p.limit,20);return {status:'available',scope,rows:[t],nextCursor:taskId}},getActionRow:async(a,ref)=>{targets++;assert.equal(ref,taskId);return {status:'available',scope,rows:[t]}},execute:async()=>({status:'committed',task:{...t,state:'assigned',version:1}})};
+ const handle=make({pool,taskActions}),url=origin+'/api/duo/task-actions';
+ assert.equal((await handle(new Request(url+'?limit=101'))).status,400);assert.equal((await handle(new Request(url+'?limit=20&limit=20'))).status,400);
+ const p=await handle(new Request(url+'?limit=20'));assert.equal(p.status,200);assert.equal((await p.json()).nextCursor,taskId);assert.equal(pages,1);
+ const r=await handle(new Request(url,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({taskId,eventId,expectedVersion:0,action:'assign',referenceId:staffId})}));assert.equal(r.status,200);assert.equal(targets,1);
+});
