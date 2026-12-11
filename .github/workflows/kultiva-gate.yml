@@ -148,6 +148,15 @@ jobs:
           test "${#testapk[@]}" = 1
           cp "${app[0]}" /tmp/agricolte-apks/app.apk
           cp "${testapk[0]}" /tmp/agricolte-apks/test.apk
+      - name: Verify debug APK signatures and exact artifact hashes (not production signing)
+        shell: bash
+        run: |
+          set -euo pipefail
+          signer="$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner"
+          test -x "$signer"
+          for apk in app test; do "$signer" verify --verbose --print-certs "/tmp/agricolte-apks/$apk.apk" > "/tmp/agricolte-apks/$apk-signature.txt"; done
+          (cd /tmp/agricolte-apks && sha256sum app.apk test.apk > SHA256SUMS)
+          printf 'sha=%s\nkind=debug-only\nproductionAuthorized=false\n' "$GITHUB_SHA" > /tmp/agricolte-apks/build-scope.txt
       - uses: actions/upload-artifact@v4
         with:
           name: agricolte-exact-sha-apks
@@ -218,18 +227,24 @@ jobs:
           python3 apps/kultiva/backend-candidate/corpus_failover_test.py
   research-corpus:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Fetch two attributed open access publications
         run: python3 apps/kultiva/backend-candidate/corpus_ingest.py --out /tmp/agricolte-research-corpus.json
+      - name: Bounded additional OA discovery and rights-checked XML
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_discovery_test.py
+          python3 apps/kultiva/backend-candidate/corpus_discovery.py --out /tmp/agricolte-research-expansion.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: agricolte-oa-research-corpus
-          path: /tmp/agricolte-research-corpus.json
+          path: |
+            /tmp/agricolte-research-corpus.json
+            /tmp/agricolte-research-expansion.json
           retention-days: 7
   research-vision-smoke:
     runs-on: ubuntu-24.04

@@ -13,7 +13,10 @@ with sync_playwright() as p:
     assert page.locator("html").get_attribute("lang")=="en"
     page.reload()
     expect(page.get_by_role("link",name="Today")).to_be_visible()
+    page.get_by_role("link",name="Market",exact=True).click()
+    expect(page.get_by_role("heading",name="Local collection routes",exact=True)).to_be_visible()
     page.get_by_role("combobox",name="Language").select_option("fr")
+    expect(page.get_by_role("heading",name="Tournées de collecte locales",exact=True)).to_be_visible()
     page.locator(".skip").focus()
     page.keyboard.press("Enter")
     assert page.evaluate("document.activeElement.id")=="main"
