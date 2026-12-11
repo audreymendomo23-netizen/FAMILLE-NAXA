@@ -2,7 +2,7 @@ package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 @Serializable data class NativeBatch(val id:String,val farmId:String,val lotId:String,val product:String,val inputG:Long,val outputG:Long,val date:String,val reference:String,val quality:String="held",val version:Int=1,val reviewReference:String?=null,val reviewDate:String?=null)
 @Serializable data class NativeCold(val id:String,val farmId:String,val batchId:String,val date:String,val temperatureDeciC:Long,val reference:String)
-@Serializable data class NativeFoodStorageHistory(val type:String,val date:String,val reference:String,val quantityG:Long,val expectedG:Long?=null,val differenceG:Long?=null,val countReference:String?=null,val reason:String?=null,val lossReference:String?=null,val ledgerId:String?=null,val amountXaf:Long?=null,val decision:String?=null,val inspector:String?=null,val evidenceReference:String?=null,val inspectionReference:String?=null,val approver:String?=null)
+@Serializable data class NativeFoodStorageHistory(val type:String,val date:String,val reference:String,val quantityG:Long,val expectedG:Long?=null,val differenceG:Long?=null,val countReference:String?=null,val reason:String?=null,val lossReference:String?=null,val ledgerId:String?=null,val amountXaf:Long?=null,val decision:String?=null,val inspector:String?=null,val evidenceReference:String?=null,val inspectionReference:String?=null,val approver:String?=null,val temperatureDeciC:Long?=null,val observer:String?=null,val source:String?=null,val compliance:String?=null)
 @Serializable data class NativeFoodStorage(val id:String,val farmId:String,val sourceKind:String,val sourceId:String,val location:String,val initialG:Long,val remainingG:Long,val date:String,val lastDate:String,val reference:String,val version:Int=1,val history:List<NativeFoodStorageHistory> = emptyList(),val lossG:Long=0,val originFarmId:String?=null,val originLotId:String?=null,val collectionRouteId:String?=null,val collectionStopId:String?=null,val quarantine:Boolean=false)
 @Serializable data class NativeFoodWarehouseHistory(val capacityG:Long,val date:String,val reference:String)
 @Serializable data class NativeFoodWarehouse(val id:String,val farmId:String,val name:String,val capacityG:Long,val date:String,val reference:String,val version:Int=1,val history:List<NativeFoodWarehouseHistory> = emptyList())
@@ -51,6 +51,10 @@ object NativeFactory{
    if(x==null||x.version!=c.expectedVersion||x.version==Int.MAX_VALUE||c.date<x.lastDate||rows.any{it.farmId==c.farmId&&it.sourceKind==x.sourceKind&&it.sourceId==x.sourceId&&it.lastDate>c.date})return no()
    val entry=when(c.kind){
     "factory.storage.out"->{if(q<=0||q>x.remainingG||storageBlocked(s,x))return no();NativeFoodStorageHistory("out",c.date,c.reference.trim(),q)}
+    "factory.storage.temperature"->{
+     if(x.remainingG<=0||c.studioSecond !in -1000L..1000L||!label(c.name)||!label(c.offerId))return no()
+     NativeFoodStorageHistory("temperature",c.date,c.reference.trim(),x.remainingG,evidenceReference=c.offerId.trim(),temperatureDeciC=c.studioSecond,observer=c.name.trim(),source="declared",compliance="not_assessed")
+    }
     "factory.storage.inspect"->{
      if(x.collectionStopId==null||!x.quarantine||x.remainingG<=0||q!=x.remainingG||c.type !in setOf("acceptable_declared","rejected_declared")||!label(c.name)||!label(c.offerId)||!label(c.buyerAlias))return no()
      NativeFoodStorageHistory("quality_inspection",c.date,c.reference.trim(),q,reason=c.buyerAlias.trim(),decision=c.type,inspector=c.name.trim(),evidenceReference=c.offerId.trim())

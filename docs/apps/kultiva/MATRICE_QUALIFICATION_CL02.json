@@ -2241,6 +2241,36 @@
           "file": "NativeProductionTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/supply.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/supply-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeFactory.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeFactoryPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_food_storage.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeFoodStorageTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {

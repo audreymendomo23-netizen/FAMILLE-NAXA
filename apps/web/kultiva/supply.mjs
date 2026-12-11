@@ -54,6 +54,9 @@ function applyFoodStorage(s,c,p){
   if(c.kind==='batch.storageOut'){
    if(!pos(p.quantityG)||p.quantityG>x.remainingG||foodStorageStatus(s,x).blocked)return no('STORAGE_OUT_BLOCKED');
    remainingG-=p.quantityG;entry={type:'out',quantityG:p.quantityG};
+  }else if(c.kind==='batch.storageTemperature'){
+   if(x.remainingG<=0||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -1000||p.temperatureDeciC>1000||!label(p.observer)||!label(p.evidenceReference))return no('INVALID_STORAGE_TEMPERATURE');
+   entry={type:'temperature',quantityG:x.remainingG,temperatureDeciC:p.temperatureDeciC,observer:p.observer.trim(),evidenceReference:p.evidenceReference.trim(),source:'declared',compliance:'not_assessed'};
   }else if(c.kind==='batch.storageInspect'){
    if(!x.collectionStopId||!x.quarantine||x.remainingG<=0||p.quantityG!==x.remainingG||!['acceptable_declared','rejected_declared'].includes(p.decision)||!label(p.inspector)||!label(p.evidenceReference)||!label(p.reason))return no('QUALITY_INSPECTION_REQUIRED');
    entry={type:'quality_inspection',quantityG:x.remainingG,decision:p.decision,inspector:p.inspector.trim(),evidenceReference:p.evidenceReference.trim(),reason:p.reason.trim()};
@@ -85,7 +88,7 @@ export function applySupply(s,c){
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canon(prior.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  if(!s.farms.some(x=>x.id===c.farmId))return no('UNKNOWN_FARM');
  const p=c.payload??{};if(['batch.warehouseCreate','batch.warehouseResize'].includes(c.kind))return applyFoodWarehouse(s,c,p);
- if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss','batch.storageInspect','batch.storageReleaseReturn'].includes(c.kind))return applyFoodStorage(s,c,p);
+ if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss','batch.storageInspect','batch.storageReleaseReturn','batch.storageTemperature'].includes(c.kind))return applyFoodStorage(s,c,p);
  const n=supplyState(s);
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);

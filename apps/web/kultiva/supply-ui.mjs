@@ -34,6 +34,8 @@ export function mountSupply(host,s,commit,enabled){
   for(const row of (s.foodStorage??[]).filter(x=>x.farmId===farm.id)){
    const status=foodStorageStatus(s,row);card(d,row.location,row.sourceKind+' · '+row.remainingG+' g réservés · '+(status.blocked?'sortie bloquée':'sortie possible')+' · '+status.quality);
    for(const h of row.history)if(h.type==='count')d.append(el('p',h.date+' · comptage '+h.observedG+' g · écart '+h.differenceG+' g · '+h.reference));
+   for(const h of row.history.filter(h=>h.type==='temperature'))d.append(el('p',h.date+' · '+(h.temperatureDeciC/10)+' °C · '+h.observer+' · '+h.evidenceReference+' · '+h.reference+' · conformité non évaluée'));
+   if(row.remainingG>0)form(d,'Relevé de température du lot · '+row.location,[num('temperatureDeciC','Température (dixièmes °C)'),['observer','Alias observateur'],['evidenceReference','Référence du relevé'],day('date','Date'),['reference','Référence unique'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageTemperature',farm.id,row.id,{...v,temperatureDeciC:String(v.temperatureDeciC).trim()===''?null:Number(v.temperatureDeciC),confirm:v.confirm==='yes'},row.version));
    const last=row.history.at(-1);
    if(row.collectionStopId&&row.quarantine&&row.remainingG>0){
     form(d,'Contrôle qualité déclaré · '+row.location,[['decision','Constat',[['acceptable_declared','Acceptable déclaré'],['rejected_declared','Rejet déclaré']]],['inspector','Alias contrôleur'],['evidenceReference','Référence preuve externe'],['reason','Observations'],day('date','Date'),['reference','Référence contrôle'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageInspect',farm.id,row.id,{...v,quantityG:row.remainingG,confirm:v.confirm==='yes'},row.version));

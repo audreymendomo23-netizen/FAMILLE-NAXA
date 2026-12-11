@@ -18,4 +18,14 @@ class NativeFoodStorageTest{
   add(FarmCommand("entry","ledger.post","f","entry",date="2026-12-04",reference="ENTRY",name="LOSS",type="STOCK",studioValue=50));val link=FarmCommand("link","factory.storage.linkLoss","f","s",offerId="LOSS",plotId="entry",date="2026-12-04",reference="LINK",structure="confirmed",expectedVersion=4);add(link);assertEquals(1,s.ledgerEntries.size);assertEquals("linked_declared",NativeFactory.lossLedgerStatus(s,s.nativeFoodStorage[0],s.nativeFoodStorage[0].history.first{it.type=="loss"}));assertNull(Agriculture.apply(s,link.copy(id="twice",reference="TWICE",expectedVersion=5)).state)
   add(FarmCommand("rev","ledger.reverse","f","rev",plotId="entry",date="2026-12-05",reference="REV"));assertEquals("reversed_or_missing",NativeFactory.lossLedgerStatus(s,s.nativeFoodStorage[0],s.nativeFoodStorage[0].history.first{it.type=="loss"}));assertTrue(NativeLocalRecovery.verify(s))
  }
+ @Test fun LOG03G1StorageTemperatureScopeBoundsAndNoRelease(){
+  var s=FarmState();fun add(c:FarmCommand){val r=Agriculture.apply(s,c);s=checkNotNull(r.state){c.kind+": "+r.reason}}
+  add(FarmCommand("f","farm.create","f","f",name="F",structure="individual"));add(FarmCommand("g","farm.create","g","g",name="G",structure="individual"));add(FarmCommand("p","plot.create","f","p",name="P",areaM2=10));add(FarmCommand("c","cycle.create","f","c",plotId="p",crop="Maïs",date="2026-12-01"));add(FarmCommand("h","event.record","f","h",cycleId="c",type="harvest",date="2026-12-02",name="H",quantity=1000,unit="g"))
+  add(FarmCommand("b","factory.batch.create","f","b",lotId="h",name="Farine",date="2026-12-03",reference="B",studioValue=400,studioSecond=300))
+  add(FarmCommand("s","factory.storage.in","f","s",type="batch",lotId="b",name="A",date="2026-12-03",reference="S",studioValue=300,structure="confirmed"))
+  val temp=FarmCommand("temp","factory.storage.temperature","f","s",date="2026-12-04",reference="T",name="O",offerId="R",studioSecond=-1000,structure="confirmed",expectedVersion=1)
+  for(c in listOf(temp.copy(studioSecond=-1001),temp.copy(studioSecond=1001),temp.copy(name=""),temp.copy(offerId=""),temp.copy(structure=""),temp.copy(date="2026-12-02"),temp.copy(farmId="g"),temp.copy(expectedVersion=0)))assertNull(Agriculture.apply(s,c).state)
+  add(temp);val x=s.nativeFoodStorage.first();assertEquals(-1000L,x.history.first().temperatureDeciC);assertEquals("not_assessed",x.history.first().compliance);assertEquals(300L,x.remainingG);assertTrue(NativeFactory.storageBlocked(s,x))
+  assertNull(Agriculture.apply(s,temp.copy(id="new",expectedVersion=2)).state);add(temp.copy(id="next",reference="T2",studioSecond=1000,expectedVersion=2));assertEquals(2,s.nativeFoodStorage.first().history.size);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }

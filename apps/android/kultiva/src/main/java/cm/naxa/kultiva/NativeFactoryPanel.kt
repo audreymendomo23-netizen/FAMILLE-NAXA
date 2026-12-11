@@ -11,6 +11,7 @@ private fun factoryId()=UUID.randomUUID().toString()
  var date by rememberSaveable{mutableStateOf(java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).format(java.util.Date()))}
  var location by rememberSaveable{mutableStateOf("")};var storageQty by rememberSaveable{mutableStateOf("")};var confirmStorage by rememberSaveable{mutableStateOf(false)}
  var lossReason by rememberSaveable{mutableStateOf("")};var temp by rememberSaveable{mutableStateOf("")}
+ var coldObserver by rememberSaveable{mutableStateOf("")};var coldEvidence by rememberSaveable{mutableStateOf("")}
  Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
   Text("Transformation et chaîne du froid",style=MaterialTheme.typography.titleLarge);Text("Contrôles déclaratifs locaux, sans certification sanitaire.")
   OutlinedTextField(product,{product=it.take(120)},label={Text("Produit transformé")})
@@ -23,6 +24,7 @@ private fun factoryId()=UUID.randomUUID().toString()
   OutlinedTextField(location,{location=it.take(120)},label={Text("Emplacement déclaré")});OutlinedTextField(storageQty,{storageQty=it.take(16)},label={Text("Quantité à entreposer ou compter (g)")})
   Row{Checkbox(checked=confirmStorage,onCheckedChange={confirmStorage=it});Text("Confirmer le mouvement ou comptage")}
   OutlinedTextField(lossReason,{lossReason=it.take(120)},label={Text("Motif de perte")})
+  OutlinedTextField(coldObserver,{coldObserver=it.take(120)},label={Text("Alias observateur température")});OutlinedTextField(coldEvidence,{coldEvidence=it.take(120)},label={Text("Référence du relevé")})
   fun warehouse(kind:String,id:String,version:Int){submit(FarmCommand(factoryId(),kind,farmId,id,name=location,date=date,reference=reference,studioValue=storageQty.toLongOrNull()?:-1,structure="confirmed",expectedVersion=version));confirmStorage=false}
   OutlinedButton(enabled=enabled&&confirmStorage,onClick={warehouse("factory.warehouse.create",factoryId(),0)}){Text("Déclarer un magasin alimentaire et sa capacité")}
   s.nativeFoodWarehouses.filter{it.farmId==farmId}.forEach{w->val used=NativeFactory.warehouseUsed(s,farmId,w.name);Text(w.name+" · "+used+"/"+w.capacityG+" g");OutlinedButton(enabled=enabled&&confirmStorage,onClick={warehouse("factory.warehouse.resize",w.id,w.version)}){Text("Modifier capacité "+w.name)}}
@@ -32,6 +34,8 @@ private fun factoryId()=UUID.randomUUID().toString()
   s.nativeFoodStorage.filter{it.farmId==farmId}.forEach{x->
    val blocked=NativeFactory.storageBlocked(s,x);Text(x.location+" · "+x.remainingG+" g · "+(if(blocked)"sortie bloquée" else "sortie possible"))
    x.history.filter{it.type=="count"}.forEach{Text(it.date+" · comptage "+it.quantityG+" g · écart "+it.differenceG+" g · "+it.reference)}
+   x.history.filter{it.type=="temperature"}.forEach{h->Text(h.date+" · "+((h.temperatureDeciC?:0L)/10.0)+" °C · "+h.observer+" · "+h.evidenceReference+" · "+h.reference+" · conformité non évaluée")}
+   if(x.remainingG>0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.temperature",farmId,x.id,date=date,reference=reference,name=coldObserver,offerId=coldEvidence,studioSecond=temp.toLongOrNull()?:Long.MIN_VALUE,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Consigner température du lot "+x.location)}
    val last=x.history.lastOrNull()
    if(x.collectionStopId!=null&&x.quarantine&&x.remainingG>0)NativeReceiptQualityPanel(x,farmId,date,reference,enabled&&confirmStorage){command->submit(command);confirmStorage=false}
    if(last?.type=="count"&&(last.differenceG?:0)<0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.approveLoss",farmId,x.id,name=lossReason,offerId=last.reference,date=date,reference=reference,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Approuver la perte déclarée")}

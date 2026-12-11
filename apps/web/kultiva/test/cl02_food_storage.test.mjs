@@ -18,3 +18,15 @@ test('LOG-03 FACT-02 storage reserves harvest, prevents double allocation and re
  add(cmd('ledger.post','entry','entry',{date:'2026-12-04',reference:'ENTRY',debit:'LOSS',credit:'STOCK',amountXaf:50}));const link=cmd('batch.storageLinkLoss','link','s',{lossReference:'LOSS',ledgerId:'entry',date:'2026-12-04',reference:'LINK',confirm:true},4);add(link);assert.equal(s.ledgerEntries.length,1);assert.equal(foodLossLedgerStatus(s,s.foodStorage[0],s.foodStorage[0].history.find(h=>h.type==='loss')),'linked_declared');deny({...link,id:'twice',expectedVersion:5,payload:{...link.payload,reference:'TWICE'}});
  add(cmd('ledger.reverse','rev','rev',{date:'2026-12-05',reference:'REV',originalId:'entry'}));assert.equal(foodLossLedgerStatus(s,s.foodStorage[0],s.foodStorage[0].history.find(h=>h.type==='loss')),'reversed_or_missing');assert.equal(verifyLocalSnapshot(s),true);
 });
+
+test('LOG-03 G1 food storage temperature is scoped, versioned, evidence-linked and does not change stock or release held goods',()=>{
+ let s=initial();const cmd=(kind,id,entityId,payload,expectedVersion=0,farmId='f')=>({kind,id,entityId,payload,expectedVersion,farmId});const add=c=>{const r=reduceLocal(s,c);assert.equal(r.ok,true,r.reason);s=r.state};const deny=c=>{const before=JSON.stringify(s);assert.equal(reduceLocal(s,c).ok,false);assert.equal(JSON.stringify(s),before)};
+ add(cmd('farm.create','f','f',{name:'F',structure:'individual'}));add(cmd('farm.create','g','g',{name:'G',structure:'individual'},0,'g'));add(cmd('plot.create','p','p',{name:'P',areaM2:10}));add(cmd('cycle.create','c','c',{plotId:'p',crop:'Maïs',start:'2026-12-01'}));add(cmd('event.record','h','h',{cycleId:'c',type:'harvest',date:'2026-12-02',note:'H',quantity:1000,unit:'g'}));
+ add(cmd('batch.create','b','b',{lotId:'h',product:'Farine',date:'2026-12-03',inputG:400,outputG:300,reference:'B'}));
+ add(cmd('batch.storageIn','s','s',{sourceKind:'batch',sourceId:'b',quantityG:300,location:'A',date:'2026-12-03',reference:'S',confirm:true}));
+ const temp=cmd('batch.storageTemperature','temp','s',{date:'2026-12-04',reference:'T',temperatureDeciC:-1000,observer:'O',evidenceReference:'R',confirm:true},1);
+ for(const payload of [{temperatureDeciC:-1001},{temperatureDeciC:1001},{temperatureDeciC:1.5},{temperatureDeciC:null},{observer:''},{evidenceReference:''},{confirm:false},{date:'2026-12-02'}])deny({...temp,payload:{...temp.payload,...payload}});
+ deny({...temp,farmId:'g'});deny({...temp,expectedVersion:0});
+ add(temp);const x=s.foodStorage[0];assert.equal(x.history[0].temperatureDeciC,-1000);assert.equal(x.history[0].compliance,'not_assessed');assert.equal(x.remainingG,300);assert.equal(foodStorageStatus(s,x).blocked,true);assert.equal(reduceLocal(s,temp).duplicate,true);
+ deny({...temp,id:'new',expectedVersion:2});add({...temp,id:'next',expectedVersion:2,payload:{...temp.payload,reference:'T2',temperatureDeciC:1000}});assert.equal(s.foodStorage[0].history.length,2);assert.equal(verifyLocalSnapshot(s),true);
+});
