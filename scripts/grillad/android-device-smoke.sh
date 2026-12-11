@@ -102,9 +102,13 @@ for i in $(seq 1 15); do
 done
 [ "$offline" = 1 ] || { echo 'BLOCKED: offline state not confirmed'; exit 1; }
 echo 'PASS: no active default network'
+# Verify offline startup with an explicit display state, then rotate while offline.
+adb shell wm user-rotation lock 0
 adb shell am force-stop cm.naxa.grillad
 launch
-wait_demo OFFLINE_RESTART 1
+wait_demo OFFLINE_RESTART 0
+adb shell wm user-rotation lock 1
+wait_demo OFFLINE_ROTATION 1
 # Cleanup is an assertion as well as a trap.
 adb shell svc wifi enable
 adb shell svc data enable
