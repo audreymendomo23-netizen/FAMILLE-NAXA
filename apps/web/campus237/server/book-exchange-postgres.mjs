@@ -45,11 +45,11 @@ export function createBookExchangePostgres({pool,authorize,authorizeModerator,cl
     await setScope(db,candidates);
     const schoolRows=(await db.query('SELECT * FROM '+schema+'schools WHERE school_id=ANY($1::uuid[])',[candidates])).rows.filter(s=>s.school_id===a.schoolId||home.network_enabled&&s.network_enabled&&s.network_id===home.network_id&&s.peers.includes(a.schoolId));
     const allowed=schoolRows.map(s=>s.school_id).sort();await setScope(db,allowed);
-    // Consistent lock order across connected schools, including reservations spanning two schools.
-    for(const s of allowed)await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['campus-books:'+s]);
-    // Indexed reads avoid loading unrelated ledger history, conversations or photo metadata.
+    // Indexed reads have a consistent SERIALIZABLE snapshot and do not mutate records.
+    // Only the legacy/mutation path requires the school locks.
     const paged=action==='browse'&&(args.pageSize!==undefined||args.cursor!==undefined);
     const catalogueOnly=action==='catalogue';
+    if(!paged&&!catalogueOnly)for(const s of allowed)await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['campus-books:'+s]);
     if(paged&&(!Number.isSafeInteger(args.pageSize)||args.pageSize<1||args.pageSize>50||args.cursor!==undefined&&(!args.cursor||typeof args.cursor!=='object'||!id(args.cursor.schoolId)||!id(args.cursor.offerId)))){await db.query('ROLLBACK');begun=false;return deny('PAGE')}
     const readSchools=catalogueOnly?[a.schoolId]:paged&&args.network!==true?[a.schoolId]:allowed;
     if(paged&&args.cursor&&!readSchools.includes(args.cursor.schoolId)){await db.query('ROLLBACK');begun=false;return deny('PAGE_SCOPE')}
