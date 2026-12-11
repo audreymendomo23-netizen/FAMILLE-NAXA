@@ -209,9 +209,40 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
    assert.equal((await go(A2,'transition',{exchangeId:crashExchange,event:{id:id(3205),action:'confirm_handover',expectedVersion:1}})).status,'rejected');
   }finally{await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=true WHERE school_id=$1",[b])}
   console.log('BOOKS_NETWORK_HOLD PASS revoked convention, separate local moderation, no release or cross-school data');
+  // Local listing moderation and meeting planning use the same authoritative ledger.
+  const mOffer=id(3300),mExchange=id(3301),mReport=id(3302),reviewer2={...modB,actorId:id(3303)};
+  const B2=session(b,buyer2); // independent local verified parent fixture
+  await pool.query("INSERT INTO campus_books_candidate.parent_grants VALUES($1,$2,$3,true,true,now()+interval '1 hour') ON CONFLICT(school_id,actor_id) DO UPDATE SET active=true,adult_verified=true,expires_at=excluded.expires_at",[b,buyer2,id(21)]);
+  assert.equal((await go(B,'publish',{offer:{id:mOffer,yearId:year,mode:'donation',visibility:'school',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).status,'committed');
+  assert.equal((await go(A2,'reportOffer',{offerId:mOffer,reportId:mReport,reason:'privacy'})).status,'rejected');
+  assert.equal((await go(B2,'reportOffer',{offerId:mOffer,reportId:mReport,reason:'privacy'})).status,'committed');
+  assert.equal((await go(modB,'offerReviewQueue')).reports.some(x=>x.id===mReport),true);
+  const decision={reportId:mReport,expectedVersion:0,offerVersion:0,outcome:'suspended',reviewRef:id(3304)};
+  assert.equal((await go(modA,'reviewOfferReport',decision)).status,'rejected');
+  assert.equal((await go(modB,'reviewOfferReport',decision)).offerState,'suspended');
+  assert.equal((await go(B2,'browse',{yearId:year,pageSize:50})).offers.some(x=>x.id===mOffer),false);
+  assert.equal((await go(B2,'propose',{exchangeId:mExchange,otherOfferId:mOffer})).status,'rejected');
+  assert.equal((await go(B,'appealOffer',{offerId:mOffer,expectedVersion:1,eventId:id(3305)})).appeal,'pending');
+  const appeal={offerId:mOffer,expectedVersion:2,outcome:'restored',reviewRef:id(3306)};
+  assert.equal((await go(modB,'reviewOfferAppeal',appeal)).status,'rejected');
+  assert.equal((await go(reviewer2,'offerReviewQueue')).appeals.some(x=>x.id===mOffer),true);
+  assert.equal((await go(reviewer2,'reviewOfferAppeal',appeal)).offerState,'published');
+  assert.equal((await go(B2,'propose',{exchangeId:mExchange,otherOfferId:mOffer})).status,'committed');
+  assert.equal((await go(B,'transition',{exchangeId:mExchange,event:{id:id(3307),action:'accept',expectedVersion:0}})).status,'committed');
+  const plan={exchangeId:mExchange,eventId:id(3308),expectedVersion:1,meetingAction:'propose',at:Date.now()+86400000,venue:'public_place'};
+  assert.equal((await go(B2,'planMeeting',plan)).meetingState,'proposed');
+  assert.equal((await go(B2,'planMeeting',plan)).replayed,true);
+  const meetAccept={exchangeId:mExchange,eventId:id(3309),expectedVersion:2,meetingAction:'accept'};
+  assert.equal((await go(B2,'planMeeting',meetAccept)).status,'rejected');
+  assert.equal((await go(B,'planMeeting',meetAccept)).meetingState,'confirmed');
+  assert.equal((await go(B,'meeting',{exchangeId:mExchange})).meeting.state,'confirmed');
+  assert.equal((await go(A2,'meeting',{exchangeSchoolId:b,exchangeId:mExchange})).status,'rejected');
+  assert.equal((await go(B,'planMeeting',{exchangeId:mExchange,eventId:id(3310),expectedVersion:3,meetingAction:'cancel'})).meetingState,'cancelled');
+  assert.equal((await inspect(b,'offers',mOffer)).state,'reserved');
+  console.log('BOOKS_LISTING_MEETING PASS local suspension, independent appeal, bilateral meeting, replay, no release');
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
-  const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:false}]}};
+  const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',author:'Auteur test',publisher:'Éditeur test',approved:true,equivalenceApproved:false}]}};
   const signed=doc=>{const payload=JSON.stringify(doc);return {schoolId:c,sourceRef,keyId,payload,signature:sign(null,Buffer.from(payload),keypair.privateKey).toString('base64')}};
   let keyActive=true;
   const resolveKey=async()=>({active:keyActive,schoolId:c,sourceRef,organizationId:org,expiresAt:now+600000,publicKey:keypair.publicKey.export({type:'spki',format:'pem'})});
@@ -230,7 +261,7 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   keyActive=false;assert.equal((await ops.importSource(envelope)).reason,'SOURCE_SCOPE');keyActive=true;
   await pool.query("INSERT INTO famille_core.memberships VALUES($1,$2,$3,'active')",[buyer,org,app]);
   await pool.query("INSERT INTO famille_core.notification_preferences VALUES($1,$2,'in_app',true)",[buyer,app]);
-  assert.equal((await go(session(c,buyer),'catalogue')).books.length,1);
+  const bibliography=await go(session(c,buyer),'catalogue');assert.equal(bibliography.books.length,1);assert.equal(bibliography.books[0].author,'Auteur test');assert.equal(bibliography.books[0].publisher,'Éditeur test');
   const watchC=id(3101),offerC=id(3102);
   assert.equal((await go(session(c,buyer),'subscribe',{watch:{id:watchC,yearId:year,wanted:[bookA],modes:['donation'],network:false}})).status,'committed');
   assert.equal((await go(session(c,seller),'publish',{offer:{id:offerC,yearId:year,mode:'donation',visibility:'school',items:[{catalogueId:bookA,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).alertsQueued,1);
