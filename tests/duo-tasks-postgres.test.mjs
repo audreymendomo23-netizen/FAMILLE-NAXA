@@ -42,3 +42,19 @@ for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','m
  await db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",[appId,id(999),id(998)]);assert.equal((await db.query('SELECT * FROM '+schema+'ledgers')).rowCount,0);await db.query('ROLLBACK')}finally{db.release()}
  });
 }
+
+for(const [appId,leadRole,kind,offset] of [['naxa-hotel','manager','cleaning',200],['campus237','director','lesson_recovery',300]]){
+ test(appId+' indexed keyset pages of 125 tasks and concurrent scoped reads',async()=>{
+  const scope={appId,organizationId:id(offset),siteId:id(offset+1)},k=[appId,scope.organizationId,scope.siteId],permission=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read';
+  const a={scope,session:{userId:id(400),deviceId:id(401),expiresAt:1000},eligible:new Map([[permission,{roles:[leadRole]}]])};
+  const service=createDuoTaskPostgres({pool,clock:()=>100,authorize:async()=>({userId:a.session.userId,deviceId:a.session.deviceId,roles:[leadRole],expiresAt:1000})});
+  const sourceRows=Array.from({length:125},(_,i)=>({...scope,id:id(500+i),verified:true,sourceVersion:1,state:'requires_action',kind,dueAt:200}));
+  const db=await pool.connect();try{await db.query('BEGIN');await db.query('SET LOCAL ROLE duo_tasks_source_writer');await db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",k);await db.query('INSERT INTO '+schema+"references(app_id,organization_id,site_id,kind,id,body) SELECT $1,$2,$3,'source',(x->>'id')::uuid,x FROM jsonb_array_elements($4::jsonb) x",[...k,JSON.stringify(sourceRows)]);await db.query('COMMIT')}finally{db.release()}
+  const r=await service.cycle(a,{businessDate:'2026-12-11',slot:'morning',enqueueNotice:async n=>({status:'queued',dedupeKey:n.dedupeKey})});assert.equal(r.ingested,125);
+  let cursor=null,seen=[];do{const page=await service.listPage(a,{limit:40,cursor});assert.equal(page.status,'available');assert.ok(page.rows.length<=40);seen.push(...page.rows.map(x=>x.id));cursor=page.nextCursor}while(cursor);
+  assert.equal(seen.length,125);assert.equal(new Set(seen).size,125);assert.deepEqual(seen,[...seen].sort());
+  assert.equal((await service.listPage(a,{limit:101})).status,'rejected');
+  const reads=await Promise.all(Array.from({length:8},()=>service.listPage(a,{limit:25})));assert.ok(reads.every(x=>x.rows.length===25&&x.nextCursor));
+  const foreign={...a,scope:{...scope,siteId:id(999)}};assert.deepEqual((await service.listPage(foreign)).rows,[]);
+ });
+}
