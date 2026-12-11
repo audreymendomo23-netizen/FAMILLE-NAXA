@@ -81,11 +81,12 @@ internal fun BookNativeConversation(exchange:JSONObject,busy:Boolean,call:BookCa
     var draft by remember(eid,school){mutableStateOf("")}
     var reason by remember(eid,school){mutableStateOf("book_condition")}
     fun scope(vararg pairs:Pair<String,Any?>)=bookArgs("exchangeId" to eid,"exchangeSchoolId" to school,*pairs)
-    suspend fun load(){thread=call("conversation",scope())}
+    suspend fun load(){thread=call("conversation",scope("pageSize" to 50))}
     suspend fun report(r:String,mid:String?=null){call("reportExchange",scope("reportId" to BookNativePolicy.newId(),"reason" to r).apply{if(mid!=null)put("messageId",mid)});load()}
     OutlinedButton(enabled=!busy,onClick={run{load()}}){Text("Conversation privée")}
     if(thread!=null){
         for(m in bookRows(thread,"messages")){Text((if(m.optBoolean("mine"))"Moi : " else "Autre parent : ")+m.optString("text"));if(!m.optBoolean("mine"))TextButton(enabled=!busy,onClick={run{report("inappropriate_message",m.optString("id"))}}){Text("Signaler ce message")}}
+        thread?.optJSONObject("nextCursor")?.let{cursor->OutlinedButton(enabled=!busy,onClick={run{val next=call("conversation",scope("pageSize" to 50,"cursor" to cursor));val all=(bookRows(thread,"messages")+bookRows(next,"messages")).distinctBy{it.optString("id")};thread=next.put("messages",org.json.JSONArray(all))}}){Text("Messages suivants")}}
         for(r in bookRows(thread,"reports"))Text("Signalement : "+r.optString("reason")+" — "+r.optString("state"))
         if(thread?.optBoolean("canSend")==true){OutlinedTextField(value=draft,onValueChange={draft=it.take(1000)},label={Text("Message sans coordonnées personnelles")});Button(enabled=!busy&&draft.isNotBlank(),onClick={run{call("sendMessage",scope("messageId" to BookNativePolicy.newId(),"text" to draft));draft="";load()}}){Text("Envoyer")}}
         if(exchange.optString("state") in setOf("proposed","accepted","completed")){
@@ -93,4 +94,39 @@ internal fun BookNativeConversation(exchange:JSONObject,busy:Boolean,call:BookCa
             OutlinedButton(enabled=!busy,onClick={run{report(reason)}}){Text("Signaler un problème")}
         }
     }
+}
+
+@Composable
+internal fun BookNativeMeeting(exchange:JSONObject,busy:Boolean,call:BookCall,run:BookRun,refresh:suspend ()->Unit){
+    val id=exchange.optString("id");val school=exchange.optString("exchangeSchoolId")
+    var data by remember(id,school,exchange.optInt("version")){mutableStateOf<JSONObject?>(null)}
+    var hours by remember(id,school){mutableStateOf("24")}
+    var venue by remember(id,school){mutableStateOf("public_place")}
+    fun args(vararg pairs:Pair<String,Any?>)=bookArgs("exchangeId" to id,"exchangeSchoolId" to school,*pairs)
+    suspend fun load(){data=call("meeting",args())}
+    fun plan(action:String){run{val current=data?:error("MEETING");val p=args("eventId" to BookNativePolicy.newId(),"expectedVersion" to current.optInt("exchangeVersion"),"meetingAction" to action);if(action=="propose"){val h=hours.toLongOrNull()?.takeIf{it in 1..720}?:error("TIME");p.put("at",System.currentTimeMillis()+h*3600000L).put("venue",venue)};call("planMeeting",p);load();refresh()}}
+    OutlinedButton(enabled=!busy,onClick={run{load()}}){Text("Rendez-vous / Meeting")}
+    data?.let{d->val m=d.optJSONObject("meeting");if(m!=null)Text(java.text.DateFormat.getDateTimeInstance().format(java.util.Date(m.optLong("at")))+" — "+m.optString("venue")+" — "+m.optString("state"))
+        if(d.optBoolean("canPlan")){
+            if(m?.optString("state")!="confirmed"){
+                OutlinedTextField(value=hours,onValueChange={hours=it.filter(Char::isDigit).take(3)},label={Text("Dans combien d'heures ? / Hours from now")})
+                for((v,label) in listOf("public_place" to "Lieu public / Public place","school_authorized" to "École autorisée / Authorized school"))FilterChip(selected=venue==v,onClick={venue=v},label={Text(label)})
+                Button(enabled=!busy&&(hours.toIntOrNull()?:0) in 1..720,onClick={plan("propose")}){Text("Proposer / Propose")}
+            }
+            if(m!=null&&m.optString("state")=="proposed"&&!m.optBoolean("proposedByMe")){Button(enabled=!busy,onClick={plan("accept")}){Text("Accepter / Accept")};OutlinedButton(enabled=!busy,onClick={plan("decline")}){Text("Refuser / Decline")}}
+            if(m?.optString("state") in setOf("proposed","confirmed"))OutlinedButton(enabled=!busy,onClick={plan("cancel")}){Text("Annuler / Cancel")}
+        }
+    }
+}
+@Composable
+internal fun BookNativeListingReport(offer:JSONObject,busy:Boolean,call:BookCall,run:BookRun){
+    var reason by remember(offer.optString("id")){mutableStateOf("privacy")};var done by remember(offer.optString("id")){mutableStateOf(false)}
+    for(r in listOf("book_condition","wrong_edition","privacy","fraud","other"))FilterChip(selected=reason==r,onClick={reason=r},label={Text(r)})
+    OutlinedButton(enabled=!busy&&!done,onClick={run{call("reportOffer",bookArgs("offerSchoolId" to offer.optString("schoolId"),"offerId" to offer.optString("id"),"reportId" to BookNativePolicy.newId(),"reason" to reason));done=true}}){Text("Signaler l'annonce / Report listing")}
+}
+@Composable
+internal fun BookNativeAppeal(offer:JSONObject,busy:Boolean,call:BookCall,run:BookRun,refresh:suspend ()->Unit){
+    var state by remember(offer.optString("id"),offer.optInt("version")){mutableStateOf<JSONObject?>(null)}
+    OutlinedButton(enabled=!busy,onClick={run{state=call("offerModeration",bookArgs("offerId" to offer.optString("id")))}}){Text("État du recours / Appeal status")}
+    state?.let{v->Text(v.optString("decision")+" — "+v.optString("appeal"));if(v.optString("state")=="suspended"&&v.isNull("appeal"))OutlinedButton(enabled=!busy,onClick={run{call("appealOffer",bookArgs("offerId" to offer.optString("id"),"expectedVersion" to v.optInt("version"),"eventId" to BookNativePolicy.newId()));refresh()}}){Text("Contester / Appeal")}}
 }
