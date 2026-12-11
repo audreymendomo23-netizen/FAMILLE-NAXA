@@ -3,8 +3,9 @@ BEGIN;
 CREATE SCHEMA duo_tasks_candidate;
 CREATE ROLE duo_tasks_runtime NOLOGIN NOBYPASSRLS;
 CREATE ROLE duo_tasks_source_writer NOLOGIN NOBYPASSRLS;
+CREATE ROLE duo_tasks_delivery NOLOGIN NOBYPASSRLS;
 REVOKE ALL ON SCHEMA duo_tasks_candidate FROM PUBLIC;
-GRANT USAGE ON SCHEMA duo_tasks_candidate TO duo_tasks_runtime,duo_tasks_source_writer;
+GRANT USAGE ON SCHEMA duo_tasks_candidate TO duo_tasks_runtime,duo_tasks_source_writer,duo_tasks_delivery;
 CREATE TABLE duo_tasks_candidate.ledgers (
  app_id text NOT NULL CHECK (app_id IN ('naxa-hotel','campus237')),
  organization_id uuid NOT NULL, site_id uuid NOT NULL,
@@ -37,13 +38,30 @@ CREATE TABLE duo_tasks_candidate.task_index(
 CREATE INDEX task_index_open_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,id) WHERE state<>'completed';
 CREATE INDEX task_index_assignee_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,assignee_id,id) WHERE state<>'completed';
 CREATE INDEX task_index_kind_page ON duo_tasks_candidate.task_index(app_id,organization_id,site_id,kind,id) WHERE state<>'completed';
+CREATE TABLE duo_tasks_candidate.notifications(
+ app_id text NOT NULL CHECK(app_id IN ('naxa-hotel','campus237')),
+ organization_id uuid NOT NULL,site_id uuid NOT NULL,dedupe_key text NOT NULL CHECK(dedupe_key ~ '^[a-f0-9]{64}$'),
+ task_id uuid NOT NULL,task_version bigint NOT NULL CHECK(task_version>=0),recipient_id uuid NOT NULL,
+ state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','sending','delivered','revoked','review_required')),
+ attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 5),lease_until bigint NOT NULL DEFAULT 0,receipt text,
+ PRIMARY KEY(app_id,organization_id,site_id,dedupe_key),
+ FOREIGN KEY(app_id,organization_id,site_id,task_id) REFERENCES duo_tasks_candidate.task_index(app_id,organization_id,site_id,id)
+);
+CREATE INDEX notifications_due ON duo_tasks_candidate.notifications(app_id,organization_id,site_id,lease_until,dedupe_key) WHERE state IN ('pending','sending');
 DO $$
 DECLARE t text;
 BEGIN
- FOREACH t IN ARRAY ARRAY['ledgers','references','task_index'] LOOP
+ FOREACH t IN ARRAY ARRAY['ledgers','references','task_index','notifications'] LOOP
   EXECUTE format('ALTER TABLE duo_tasks_candidate.%I ENABLE ROW LEVEL SECURITY',t);
   EXECUTE format('ALTER TABLE duo_tasks_candidate.%I FORCE ROW LEVEL SECURITY',t);
   EXECUTE format('CREATE POLICY scoped_runtime ON duo_tasks_candidate.%I TO duo_tasks_runtime USING (app_id=current_setting(''duo.tasks.app'',true) AND organization_id::text=current_setting(''duo.tasks.org'',true) AND site_id::text=current_setting(''duo.tasks.site'',true)) WITH CHECK (app_id=current_setting(''duo.tasks.app'',true) AND organization_id::text=current_setting(''duo.tasks.org'',true) AND site_id::text=current_setting(''duo.tasks.site'',true))',t);
+ END LOOP;
+END $$;
+DO $$
+DECLARE t text;
+BEGIN
+ FOREACH t IN ARRAY ARRAY['task_index','references','notifications'] LOOP
+  EXECUTE format('CREATE POLICY scoped_delivery ON duo_tasks_candidate.%I TO duo_tasks_delivery USING (app_id=current_setting(''duo.tasks.app'',true) AND organization_id::text=current_setting(''duo.tasks.org'',true) AND site_id::text=current_setting(''duo.tasks.site'',true)) WITH CHECK (app_id=current_setting(''duo.tasks.app'',true) AND organization_id::text=current_setting(''duo.tasks.org'',true) AND site_id::text=current_setting(''duo.tasks.site'',true))',t);
  END LOOP;
 END $$;
 CREATE POLICY scoped_source_writer ON duo_tasks_candidate.references TO duo_tasks_source_writer
@@ -54,4 +72,6 @@ GRANT SELECT,INSERT,UPDATE ON duo_tasks_candidate.ledgers TO duo_tasks_runtime;
 GRANT SELECT ON duo_tasks_candidate.references TO duo_tasks_runtime;
 GRANT SELECT,INSERT,UPDATE ON duo_tasks_candidate.task_index TO duo_tasks_runtime;
 GRANT SELECT,INSERT,UPDATE ON duo_tasks_candidate.references TO duo_tasks_source_writer;
+GRANT SELECT ON duo_tasks_candidate.task_index,duo_tasks_candidate.references TO duo_tasks_delivery;
+GRANT SELECT,INSERT,UPDATE ON duo_tasks_candidate.notifications TO duo_tasks_delivery;
 COMMIT;
