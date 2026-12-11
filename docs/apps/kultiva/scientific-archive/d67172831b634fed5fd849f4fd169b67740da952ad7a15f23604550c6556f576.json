@@ -1,0 +1,2821 @@
+{
+  "source": {
+    "pmcid": "PMC9737221",
+    "doi": "10.3390/foods11233925",
+    "url": "https://doi.org/10.3390/foods11233925",
+    "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+    "authors": [
+      "Michela Palumbo",
+      "Giovanni Attolico",
+      "Vittorio Capozzi",
+      "Rosaria Cozzolino",
+      "Antonia Corvino",
+      "Maria Lucia Valeria de Chiara",
+      "Bernardo Pace",
+      "Sergio Pelosi",
+      "Ilde Ricci",
+      "Roberto Romaniello",
+      "Maria Cefola"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+    "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/foods11233925:0182af485b4f1611b0822a6f6302a8838ba69b2db9f1f2622b94d9795962724b",
+      "text": "CVSs have been developed to evaluate the quality and marketability of several fresh commodities since color has proven to be crucial for market acceptance. CVS technology is able to estimate the color properties at the pixel level and to provide a more objective and consistent evaluation with respect to standard colorimeters, which have limited applicability at an industrial level and for in-line monitoring [160].",
+      "textSha256": "0182af485b4f1611b0822a6f6302a8838ba69b2db9f1f2622b94d9795962724b",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:0380edc9bcc41d1b007f841f858878bdbe83285d25d619d7f89ee91f832a4d36",
+      "text": "yzed the kiwi, obtaining an excellent predictive model for SSC and DM, but not for firmness.",
+      "textSha256": "0380edc9bcc41d1b007f841f858878bdbe83285d25d619d7f89ee91f832a4d36",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:04f00845a0f6019d64a7fc68cfa2176a23c2dd57ffcb0ce053eb14afda322080",
+      "text": "Huang et al. [194] reported a rapid and non-destructive method to investigate the changes in freshness quality of postharvest spinach from 1 to 12 days of cold storage, using machine vision and an E-nose, combined with chemometrics. Ten trained panelists classified the spinach freshness during cold storage into four grades. K-nearest neighbors (KNN), SVM, and a backpropagation artificial neural network (BPNN) were used for the prediction of spinach freshness. The results obtained from applying the BPNN model related to machine vision showed the same output as the KNN approach, with a classification accuracy of 85.4% in the prediction of spinach freshness. On the other hand, the BPNN model, based on E-nose data, allowed obtaining a better result with respect to the SVM approach, with classification accuracies of 81.2% and 75.0%, respectively. Besides, the BPNN model, built on multisensory data fusion using machine vision and E-nose data, greatly improved the accuracy of the freshness evaluation of postharvest spinach by reaching a classification accuracy of 93.7%.",
+      "textSha256": "04f00845a0f6019d64a7fc68cfa2176a23c2dd57ffcb0ce053eb14afda322080",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:05e9c17d667500af65bc06271b3d6bfee1ad4d7eb9c650dea925e2b190ebef04",
+      "text": "The quality of fresh-cut fruit and vegetables is widely affected by physiological changes, such as enzymatic browning caused by tissue damage and high respiration rates, and by physical factors, including mechanical injuries and the removal of outer protective coverings, which culminate in faster weight loss, shriveling, loss of color and appearance, and shorter shelf-life [75]. Hence, innovative food processing technologies, such as dipping and vacuum impregnation techniques, are being investigated and implemented to sanitize, reduce enzymatic browning, improve the texture, and use nutrients (vitamins, probiotics, minerals, organic acids, phenols, etc.) to fortify fresh-cut fruit and vegetables, in order to preserve and improve the quality and to extend the shelf-life of these products [76,77,78].",
+      "textSha256": "05e9c17d667500af65bc06271b3d6bfee1ad4d7eb9c650dea925e2b190ebef04",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:10c98e78312947d0ad9d068a0c001ebe7d5733e6b2865aa6d43628b31c2cfcc4",
+      "text": "Finally, among the eight sensors used in the study, four of them were selected as the optimal sensors for adoption in an E-nose system.",
+      "textSha256": "10c98e78312947d0ad9d068a0c001ebe7d5733e6b2865aa6d43628b31c2cfcc4",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:1129f2531d2ae5b1b54eb80b60a50f102abee05365a74bacae2670fcf1d221c2",
+      "text": "Fresh fruit and vegetables are important sources of essential vitamins, minerals, and antioxidants. In recent decades, consumers have become more likely to consume these products since they are aware of their potential preventive effects against some non-communicable diseases. In addition, increasing safety (chemical, toxicological and microbial) and traceability are important aspects for all the players in the supply chain (from the farm to consumers) [1]. Food quality may be defined as the combination of several physical and chemical attributes (appearance, texture, flavor, and nutritional value) which have a crucial impact on determining the degree of consumer acceptability [2]. The quality of fruit and vegetables is mostly based on the evaluation of different external attributes (size, shape, color, gloss, firmness, texture, and taste) and internal factors (chemical, physical and microbial) dealing with nutritional traits, safety, and sustainability [3].",
+      "textSha256": "1129f2531d2ae5b1b54eb80b60a50f102abee05365a74bacae2670fcf1d221c2",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:120971744392fec1558475ef850b54b51ca8366f386cfb92b5c3aec1262fc7b5",
+      "text": "Harvested commodities are metabolically active and highly perishable. They undergo quality losses due to the ripening and senescence processes, which are often associated with the development of spoilage microorganisms and other undesired phenomena, which must be controlled to preserve the quality and increase the shelf-life of the product during storage [4,5]. Furthermore, high water activity and the presence of nutritional factors associated with these matrices can also favor the growth of pathogens [6,7]. Fruit and vegetables with better sensory and nutritional attributes have a relevant economic value. Consequently, inadequate preservation practices, besides causing important losses in nutritional and quality characteristics, can have a detrimental economic impact along the entire supply chain, from growers to consumers. The Food and Agriculture Organization (FAO) estimated that 33% of the total food produced for human consumption is lost due to postharvest spoilage (Figure 1). Overall, 44% of losses occur in industrialized (developed) countries and 40% occur in developing countries [8].",
+      "textSha256": "120971744392fec1558475ef850b54b51ca8366f386cfb92b5c3aec1262fc7b5",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:129edb2bcdf842f684a3787bb41dce6f3b910537d0ffafb601869a0f704182f3",
+      "text": "In the study by Palumbo et al. [173], an E-nose, along with attenuated total reflection-Fourier transform infrared (ATR-FTIR) spectroscopy and image analysis (IA), were used as fast and non-destructive methodologies to discriminate between two ripening stages (half-red or red) of the strawberry variety “Sabrosa”, harvested at three different times. In particular, the PCA carried out on the E-nose values indicated that there was a potential correlation among the E-nose signals and the fruit-ripening stage, as the E-nose device reacted sensitively and selectively to changes in the aroma profiles of strawberries at different maturity degrees. Moreover, the correlation analysis between E-nose data and the VOCs profiles, previously obtained by HS-SPME/GC-MS, demonstrated that E-nose responses were in line with HS-SPME/GC-MS analysis [186,188].",
+      "textSha256": "129edb2bcdf842f684a3787bb41dce6f3b910537d0ffafb601869a0f704182f3",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:17b2703dbadf1404dcd4d2eed7d38e5e230846de564c5e6b8e6cce27832715f9",
+      "text": "Li et al. [190] investigated the origin of 303 maca samples collected from more than 100 sites within the main growing area in China, using GC-MS and an MOS-based E-nose to detect the maca samples’ volatile and odor fingerprints, respectively. Correlation and multi-regression analyses showed that all sensors had a significant association with specific maca volatiles. Moreover, using E-nose and a backpropagation (BP) neural network algorithm, a maca odor database was implemented that was able to trace the maca origin with predictability greater than 78%. This study suggested that the E-nose is a fast, reliable, and efficient method by which to predict the geographical provenance of Chinese maca [190].",
+      "textSha256": "17b2703dbadf1404dcd4d2eed7d38e5e230846de564c5e6b8e6cce27832715f9",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:1a137f67ebcb77989b21da31230e541171f6c90ab708f3c173d1a673b2febbf0",
+      "text": "f minimally processed produce, Li et al. [26] have reported that PEF treatment limited the browning index and acrylamide content in ready-to-eat lotus root during postharvest life.",
+      "textSha256": "1a137f67ebcb77989b21da31230e541171f6c90ab708f3c173d1a673b2febbf0",
+      "section": "2.1.2. Pulsed Electric Field",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:1c9ec8f2e8899ff0ff0c2e76eb257430302cfa5e279b447206156fc5ad999d3c",
+      "text": "All these biomolecules have been exploited to improve the shelf-life of fresh plant products during storage conditions [139,140,141,142], both through the inoculation of cells and/or of the cell-free supernatants [138,143]. There were several matrices, including leafy green, mixed salads, lettuce, potato, mushroom, tomato, melon, cabbage, apple, table grape, lotus root, litchi, strawberry, kiwifruit, and banana, on which the LAB have been successfully applied for this type of purpose [139,142]. The target microorganisms used in the studies are mainly pathogenic bacteria (e.g., Listeria monocytogenes, Salmonella enterica, and Staphylococcus aureus), but fungal spoilage bacteria (e.g., Botrytis cinerea, Penicillium expansum, and Aspergillus flavus) have also been employed [142,143,144,145]. It is possible to detect emerging trends regarding the treatment methods used by the selected LABs and/or with molecules having antimicrobial action. One process of particular interest is the use of fermented products, obtained by inoculating the strain of interest [141,145,146,147], or the use of edible coatings [139,148,149]. This is a rapidly evolving field in which there are numerous open prob",
+      "textSha256": "1c9ec8f2e8899ff0ff0c2e76eb257430302cfa5e279b447206156fc5ad999d3c",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "plantain": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:1d0069982a0ec0006768760b625442bc73c5ed1f16e187872aaeadb49562d491",
+      "text": "scs. Santana Moreira et al. [100] enriched minimally processed fruit salad with β-carotene and lutein, which are natural pigments used to improve the appearance and color of food products, as well as to offer health benefits related to antioxidant and anticancer activity. Natural fruit and vegetable juices, rich in bioactive compounds, were used to impregnate solid fruits and generate products with high nutritional value [101,102]. Derossi et al. [103], using the VI technology, enriched fresh-cut apple slices to improve their antioxidant activity and healthy properties by filling their pores with an aloe vera gel extract; other authors used grape juice to increase the antioxidant activity of apple cubes [104]. A recent study highlighted the finding that the application of VI, using a solution of Ca chloride and pectin methyl-esterase (PME), had a positive effect on firmness, weight loss, soluble solids content, and vitamin C levels of jujube fruits [105], while other authors used VI with solutions of Ca lactate and PME, both alone and in combination, to improve the product’s quality attributes, including texture profile and color, and to prolong the shelf-life of fresh-cut papaya c",
+      "textSha256": "1d0069982a0ec0006768760b625442bc73c5ed1f16e187872aaeadb49562d491",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:20ef68a642a835f5b8263a23a7ecb184714d69bb34e71bd20b64371c57b7b980",
+      "text": "Optimal postharvest handling, including storage time and temperature management, relative humidity, chemical and/or physical treatments, and packaging (i.e., a modified atmosphere) can slow down the biological processes caused by senescence and maturation, reduce or inhibit the development of physiological disorders, and minimize microbial growth and contamination [1,11,12]. For example, temperature is the most important and simplest postharvest factor that can delay the decay of the product [2,13]. Generally, there is a recommended storage temperature for each product, and optimum quality preservation can be achieved if the commodity is rapidly cooled to its best postharvest storage temperature as soon as possible after harvest [14].",
+      "textSha256": "20ef68a642a835f5b8263a23a7ecb184714d69bb34e71bd20b64371c57b7b980",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:233e28d259fe650253b4eff1874fb37ea92a9b0e29a122edfc0b4377e7f7eb98",
+      "text": "Numerous reports have been published on the application of E-noses in the analysis of different foods of plant origin [183]. In particular, according to some recent studies it can be indicated that an E-nose is a useful methodology for investigating the ripening stage of fruit [173,184,187].",
+      "textSha256": "233e28d259fe650253b4eff1874fb37ea92a9b0e29a122edfc0b4377e7f7eb98",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:2657b9b9e028d0b5e7d1441cdc93647297cf67623049ef3bed986b5508843a68",
+      "text": "Cozzolino et al. [186] explored the potentiality of the E-nose as a rapid technique in discriminating samples of the sweet cherry variety, “Ferrovia”, packaged in a high-CO2 (16% O2 + 20% CO2 + 64% N2) or air (20% O2 + 0.03% CO2 + 80% N2) environment, for up to 21 days. The projection to latent structures (PLS) methods that were applied to the E-nose data indicated that the fresh sample and the packaged or unpackaged fruit could be classified, based on both the storage conditions and the storage time. Furthermore, a correlation analysis among the E-nose responses and the overall VOCs, detected in a previous study via HS-SPME/GC-MS [187] on the same cherry samples, allowed the researchers to associate samples with specific flavor profiles, using one or more E-nose sensors. Specifically, the S10 sensor results were related to some VOCs that are thought to be possible markers of freshness and could, thus, be used for a rapid assessment of product quality. Finally, since the data of the rapid and the conventional approaches agreed, the E-nose is confirmed to be an appropriate method for the real-time physiological and quality evaluations of postharvest plant-based food.",
+      "textSha256": "2657b9b9e028d0b5e7d1441cdc93647297cf67623049ef3bed986b5508843a68",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:28ca5c2cb25de0dea10ca477a765a1753cdcaed5946b33fb4c0f195a649b2d53",
+      "text": "Vieira et al. [118] placed active film pads made from chitosan, enriched by the ethanolic extracts of green tea and rosemary as natural antifungal agents, on the bottom of commercial trays for the preservation of raspberry fruits. This sustainable packaging successfully decreased raspberry fruit fungal incidence, preserved the overall quality during storage, and extended the shelf-life of fruits by up to 14 days.",
+      "textSha256": "28ca5c2cb25de0dea10ca477a765a1753cdcaed5946b33fb4c0f195a649b2d53",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:2d7b983db828c1b56f488fab004cb2228b4fc18a0138beb6e722f979f9e81cfb",
+      "text": "To this end, portable tools to be applied on industrial lines or in the field are required. Further research is in progress, investigating new technologies to extend shelf life and enable the continuous monitoring of product quality at all stages of the supply chain.",
+      "textSha256": "2d7b983db828c1b56f488fab004cb2228b4fc18a0138beb6e722f979f9e81cfb",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:3a98c4bf5820f1a51dd02893537ad94a2a5e73cafee62098ce5d202dea6c7615",
+      "text": "go peel [91], aloe vera gel [92], and extracts from pumpkin, artichoke, grape, and broccoli, etc. [93] have been reported for browning control in fresh-cut fruits. Supapvanich et al. [94] tested the immersion of fresh-cut apple slices in coconut water and evaluated several quality attributes (visual quality, color, and enzymatic and antioxidant activity) during storage, reporting that coconut-liquid endosperms could inhibit the browning incidence of fresh-cut fruit for up to 9 days at 4 °C. Wessels et al. [93] evaluated the anti-browning effect of 36 plant extracts, applied as dipping solutions on the enzymatic activity and the color parameters of fresh-cut apple slices, suggesting that the inhibition of browning might be attributable to the antioxidant activity of secondary plant metabolites, especially the phenolic compounds.",
+      "textSha256": "3a98c4bf5820f1a51dd02893537ad94a2a5e73cafee62098ce5d202dea6c7615",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:3ae4c45d96aba3b0e2ebce0f5428dc42c2c29b9b03c8bf933cdcfb1bcada8d6b",
+      "text": "ed to present several advantages, including better signal-to-noise ratio, multiplexing, higher energy, and improved resolution [207]. In Palumbo et al. [173], the ATR-FTIR data have been significantly correlated to titratable acidity as a good indicator of the maturity stage of “Sabrosa” strawberries.",
+      "textSha256": "3ae4c45d96aba3b0e2ebce0f5428dc42c2c29b9b03c8bf933cdcfb1bcada8d6b",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:3b93e7567ac8eb189208e30e22e782601dddbecd85a8424eac6dc90c5c809a13",
+      "text": "Furthermore, the amounts of internationally traded agricultural products have generally increased with the progress of food globalization. Consequently, the distance and the duration of transport have been extended; therefore, prolonged exposure to non-optimal storage conditions can cause a rapid deterioration in the product quality, with the consequent losses and waste. For these reasons, increased product shelf-life and more advanced quality control technology over longer distances have become key issues [15].",
+      "textSha256": "3b93e7567ac8eb189208e30e22e782601dddbecd85a8424eac6dc90c5c809a13",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:3bf45806298d55a3150ebf5b96a233ca7e66e7aa53a6be0232278827662f2828",
+      "text": "Besides their external appearance, CVS can be used for the evaluation of the inner quality of horticultural products. During postharvest storage, ripening or senescence processes can cause alterations in nutritional quality, leading to changes in the product’s visual attributes, including color and/or texture [169]. In this regard, the yellowing of green leafy vegetables is strictly related to chlorophyll loss, while the browning processes that occur on the surfaces of fresh-cut products are caused by polyphenol oxidase and peroxidase activity on phenolic compounds. Moreover, the total soluble solids and pH values are statistically affected by the various levels of the ripening stages: when the particular fruit color is enhanced, the total soluble solids content increases, and the fruit acidity decreases.",
+      "textSha256": "3bf45806298d55a3150ebf5b96a233ca7e66e7aa53a6be0232278827662f2828",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:3faae9647c9332ad8251e1e10183af26734c59254e50960dac08d61837804307",
+      "text": "Recently, pulsed electric field (PEF) technology has become of the most interest because of its capability to obtain safe food with minimal heat production through the use of μs to ms-pulses of a high electric field of high intensity [50]. This technique has been widely used on liquid, semi-solid and solid foods, also including fresh fruit, vegetable smoothies, and juices. The PEF parameters to be optimized to obtain microbial and enzymatic inactivation in fresh products are represented by the strength of the electric fields, the treatment time, and the frequency, polarity, or shape of the pulses. Beneficial effects from PEF treatment were observed in the reduction of enzymatic activity with a consequent improvement in the quality parameters [27,28,29,51,52,53], as reported in Table 1. PEF-treated products better retained their fresh flavor, textural, and functional attributes, including a longer shelf-life and greater microbiological safety. However, PEF-induced metabolic stress could negatively affect the quality of the final product, thus limiting the application of PEF to fresh-cut products. Among the limited studies reporting the effects on the metabolism and characteristics o",
+      "textSha256": "3faae9647c9332ad8251e1e10183af26734c59254e50960dac08d61837804307",
+      "section": "2.1.2. Pulsed Electric Field",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:42edfc380e86a8a91f2f80bc8dc1ce4798fdb1ced9305ef7adf470b09a572b76",
+      "text": "Edible active packaging consists of edible polymers with the incorporation of natural antioxidants. Edible coatings have proven to be an effective primary packaging material in delaying the ripening process, preserving the nutritional properties and preventing quality loss by decreasing several natural processes, including gaseous exchange and the respiration and transpiration rate [107]. Recently, it has been observed that the efficiency of edible coatings can be significantly improved by incorporating active natural components with antioxidant and/or antimicrobial properties. These packaging products are called “active” and are designed to interact with food by releasing components with biological properties. The integration of active compounds into biopolymer matrices enhances the oxidation stability of the food product and inhibits the growth of food-borne pathogens, providing additional safety features for the food products, even in the absence of cold storage [108].",
+      "textSha256": "42edfc380e86a8a91f2f80bc8dc1ce4798fdb1ced9305ef7adf470b09a572b76",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:442bf72c537994006cbb3b97e0b5d5b2ee7c2d151b718e3859a44ff0201dbdba",
+      "text": "An alginate and chitosan edible coating enriched with an extract from olive leaves has demonstrated the ability to increase the shelf-life of sweet cherries. Moreover, compared with the uncoated samples, a delay in the ripening process and the significant retention of phenolic and antioxidant components were also observed [109]. Robles-Sánchez et al. [110] demonstrated that an alginate coating, when incorporated with citric and acetic acid, allowed fresh-cut mangoes to retain several quality attributes, such as antioxidant activity, phenolic content, and color. However, the flavonoids and 𝛽-carotene could not be retained [110]. Moreover, an edible coating with 1% chitosan and 5% ascorbic acid inhibited browning, retained flesh firmness, delayed microbial growth, and maintained phenolic compounds throughout the storage period in fresh-cut apples [111]. Liu et al. [112] verified the effectiveness of gallic acid-grafted chitosan film as a novel active packaging material for the preservation of mushrooms (Agaricus bisporus). Compared to commercial polyethylene film, mushrooms packed with the active film showed significantly lower respiration rate, browning degree, malondialdehyde conte",
+      "textSha256": "442bf72c537994006cbb3b97e0b5d5b2ee7c2d151b718e3859a44ff0201dbdba",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:4857b3a5b287f73ed2697a34bb8f02b9cc6b6bf3048df2176598410e8e54b77e",
+      "text": "Before the application of VI treatment, it is necessary to consider the porosity, the tissue structure, the size and geometry of the food, the impregnation solution (concentration and type of solute), and the process parameters (vacuum pressure, exposure time, relaxation time at atmospheric pressure, temperature, product/solution relationship, and agitation). Fruit and vegetables have a substantial amount of intercellular space occupied by gas; therefore, the VI represents a suitable tool for incorporating compounds that allow producers to extend the shelf-life without modifying the cellular structure of food [97]. In the last few years, several authors have studied the application of VI to obtain foods enriched with antimicrobial, functional, and structural compounds. Kang and Kang [98] evaluated the effect of VI when applied to the washing process, with a malic acid solution used to remove microorganisms from the surface of broccoli. Yılmaz and Ersus Bilek [99] evaluated the simultaneous effect of an ultrasound-VI process, using natural phenolic compounds extracted from black carrot, on several quality attributes and on the inhibition of microorganism growth in fresh-cut apple di",
+      "textSha256": "4857b3a5b287f73ed2697a34bb8f02b9cc6b6bf3048df2176598410e8e54b77e",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:4a3b9ecffef3a7cbf8044738d2d6e1924e7327fc976f92b5b5d77ea53f27948f",
+      "text": "rs [44,70], cantaloupe melons [40], mushrooms [47,71], tomatoes [72], kiwifruits [73], and red currants [74].",
+      "textSha256": "4a3b9ecffef3a7cbf8044738d2d6e1924e7327fc976f92b5b5d77ea53f27948f",
+      "section": "2.1.4. Cold Plasma",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:4b5b4904a38b695942c9b29436428ba80a4a852fd03a3d2d48bc22aa42023518",
+      "text": "However, little information is available in the literature related to the application of this innovative physical technique with the aim of minimizing quality loss during the postharvest phase (Table 1). Minimally processed carrots [22], apples, and bok choy (Brassica campestris L.) were subjected to high-power/short-time treatments, demonstrating promising results from a microbiological point of view [23,24]. An excessive duration or intensity of the microwave treatment, however, can induce excessive temperature increase, damaging the fresh tissue, due to non-uniform heating [25]. For this reason, there is a need to overcome several challenges to achieve a successful microwave process on an industrial scale for fresh and minimally processed products.",
+      "textSha256": "4b5b4904a38b695942c9b29436428ba80a4a852fd03a3d2d48bc22aa42023518",
+      "section": "2.1.1. Microwave",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:4e37bde67483510fb4f7c2803e54f3c076a7dd2bf7e7dde0058256990620b8a9",
+      "text": "This review paper provides an overview of the effects of advanced postharvest tools (active packaging, dipping, vacuum impregnation, pulsed electric field, high hydrostatic pressure, and cold plasma) and of biocontrol techniques to preserve the high nutritional value and safety of fresh produce after harvesting.",
+      "textSha256": "4e37bde67483510fb4f7c2803e54f3c076a7dd2bf7e7dde0058256990620b8a9",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:4e9393fcc90a2ef5d6c0330938edb0d6df7e2fb650432b574d4e589520339c32",
+      "text": "In an interesting paper, data obtained via an MOS E-nose treated with statistical tools were used to discriminate table grapes, depending on the different agronomic practices (conventional vs. organic farming) and geographical origin [191]. PCA experiments performed on the E-nose responses showed poor clustering of the fruit samples according to the growing site or cultivation methods, while a supervised approach using LDA allowed promising prediction rates of 84% and 85% for the discrimination of the growing handling and geographic provenance, respectively [191].",
+      "textSha256": "4e9393fcc90a2ef5d6c0330938edb0d6df7e2fb650432b574d4e589520339c32",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:5616853a713c0acfaab44e1b540d90162d63fbafc276c5da5538c1bf047dc3f1",
+      "text": "Dipping treatments consist of soaking the product, with or without mechanical agitation, followed by the removal of the excess solution. This method is commonly used on whole, peeled, shredded, and sliced commodities and on more perishable products, as it favors the dispersion of the solution, covering the maximum surface area of the product without any damage or stress [79]. One of the major advantages of these dipping treatments is the removal of the cellular exudates, which can have a detrimental effect on the postharvest quality of commodities. Depending on the food product, the variables of the dipping process to be optimized are the time of soaking, the frequency, the solute composition, the temperature, and the concentration of the solution. Several studies have tested dipping treatments with calcium (Ca) salts to extend the shelf-life of products. Ca enrichment, in fact, has several advantages, including the reduction of microbial growth due to a decrease in activity water, the improvement of texture, acceptability, and storability, and the prevention of browning due to the oxidation phenomena and the development of off-flavors in fresh-cut foods [80,81,82,83]. Giacalone an",
+      "textSha256": "5616853a713c0acfaab44e1b540d90162d63fbafc276c5da5538c1bf047dc3f1",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:5c83dd325765311a584ffb7ee7937cdac287167d9c4ac93162d5501ee3f75589",
+      "text": "Infrared (IR) spectroscopy is a very useful technique to recognize specific functional groups in a molecule (Table 3) and, thus, the chemical composition of a product by relating the vibrational properties of matter to certain internal features. Therefore, every sample has a specific IR spectrum; fruit and vegetable products with a similar spectrum also present similar bioactive compounds and nutritional value [195]. Among the IR methodologies, near-infrared (NIR) spectroscopy, which covers the magnetic spectrum range between 780 and 2500 nm, is a rapid, non-destructive, multi-analytical technique that is widely and effectively used in several sectors, such as the food industry, agriculture, chemicals, pharmaceuticals, textiles, polymers, cosmetics, and medical applications [196].",
+      "textSha256": "5c83dd325765311a584ffb7ee7937cdac287167d9c4ac93162d5501ee3f75589",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:5e562a2e3a9e1b3b0959053abd3b26e0967591fe737031b6b3cf402f786fb97b",
+      "text": "Alongside a global aptitude for concretizing antagonism, there is a diversity of specific killer toxins that can be bio-produced by these eukaryotic microorganisms and that have specific cellular targets in the killer-sensitive microbial cell (e.g., membrane, cell wall, RNA, and replication) [128]. This dual aptitude for creating antagonism justifies the amount of interest in yeasts for postharvest control actions on a wide range of fresh fruit and vegetables (e.g., lemon, see Figure 5).",
+      "textSha256": "5e562a2e3a9e1b3b0959053abd3b26e0967591fe737031b6b3cf402f786fb97b",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:62a706169c3827d3bd678501f57a94791fdb8bc188ddac5725c4eaa899380fda",
+      "text": "The aim of this review article is to report a detailed collection of the research works carried out in the last years about the principal application of new postharvest physical and chemical emerging technologies to preserve the quality and reduce postharvest losses and waste in fresh fruit and vegetables. Moreover, the effectiveness and advantages of quality evaluation via some contactless and non-destructive methodologies are described and compared to conventional approaches.",
+      "textSha256": "62a706169c3827d3bd678501f57a94791fdb8bc188ddac5725c4eaa899380fda",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6489e962575e8ce87264ab1f32ae3c3c70cf70ffaec9f5f5e2a9b1e7006640ea",
+      "text": "Regarding the non-destructive techniques reported (image analysis, the E-nose, and near-infrared spectroscopy), the research in this field has made it possible to validate its effectiveness for the non-destructive evaluation of fresh and fresh-cut fruit and vegetables from “the field to the fork”, with the aim of optimizing the process phases and limiting losses. Furthermore, the application of these techniques by the end user could increase the satisfaction of the players in the supply chain, improving the quality of the process.",
+      "textSha256": "6489e962575e8ce87264ab1f32ae3c3c70cf70ffaec9f5f5e2a9b1e7006640ea",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:682303e5c5d017ba7b2943414f5e92e41c48dfb3493176cb7eb3faab2d13a2ae",
+      "text": "Additionally, Palumbo et al. [168] proposed a combination of image analysis and the random forest model to forecast the contents of chlorophyll and ammonia, as objective indicators of senescence, for unpackaged and packaged rocket leaves. An irrelevant performance loss on packaged products (Pearson’s linear correlation coefficient was 0.84 and 0.91 for chlorophyll and ammonia content, respectively) compared to unpackaged ones (0.86 for chlorophyll and 0.92 for ammonia) was reported. Moreover, the three partial least squares regression (PLSR) models, built to predict the visual quality level of fresh-cut rocket leaves, using as predictors the total chlorophyll and the ammonia contents obtained by destructive methods, were employed by CVS on packaged products and by CVS on unpackaged ones, highlighting the high performance in validation in terms of R2 (0.70, 0.77 and 0.80 for destructive methods, CVS through packaging, and CVS without packaging, respectively).",
+      "textSha256": "682303e5c5d017ba7b2943414f5e92e41c48dfb3493176cb7eb3faab2d13a2ae",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6b07bc29249707d31cfd89f22c0d70ee960d1659ac65398117a686704ea879b4",
+      "text": "Among the NIR techniques, Fourier transform infrared spectroscopy (FTIR) is involved in several studies as it offers the advantages of high sensitivity, high resolution, and fast data acquisition speed. Conversely, FTIR is an expensive and complex tool. Schulz et al. [205] applied NIR-FT-Raman, ATR-IR, and NIR spectroscopy, in combination with chemometric algorithms for the rapid determination of pungency in black and white ground pepper and green whole pepper berries, demonstrating that vibrational spectroscopy methods can replace the conventional procedures for the effective quality control of peppercorns and pepper extracts and of pepper oil treated in the industry. Furthermore, the spectral data can be used to simultaneously classify the pepper oils according to their different monoterpene and sesquiterpene compositions. Amodio et al. [206] applied an FTIR spectrometer to discriminate among strawberries produced by three different fertility management systems. Data treated by chemometric tools allowed the sensor to obtain good classification models to successfully predict TSS, pH, and TA. FTIR, coupled with attenuated total reflectance (ATR-FTIR) techniques, has been demonstrat",
+      "textSha256": "6b07bc29249707d31cfd89f22c0d70ee960d1659ac65398117a686704ea879b4",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6bf8f4a8abef92f880131b266463a626e55fe05f82c47e8d29e14b5a500fa180",
+      "text": "A CVS typically acquires images using a setup composed of the combination of a digital camera, an illumination system, and a personal computer that extracts classification features and builds appropriate models, using statistical methods or machine learning approaches (Figure 6).",
+      "textSha256": "6bf8f4a8abef92f880131b266463a626e55fe05f82c47e8d29e14b5a500fa180",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6c869a701c8b8ce675289223182f2dba5c0dfb95dd1452d7526cd96ca7edbf6a",
+      "text": "Conventional methods (sensory evaluations and analytical methodologies) used to evaluate fruit and vegetable quality are destructive, time-consuming, and labor- and cost-intensive. Moreover, these techniques are not suitable for in-line application in industrial or in market settings to give real-time information to the consumers on the quality of the product at hand. On the contrary, the emerging contactless and non-destructive technologies for the quality monitoring of fresh produce, including near-infrared spectroscopy, hyperspectral or multispectral imaging, image analysis, electronic noses, etc., present numerous advantages over conventional destructive methods [3]. These emerging techniques are normally used for external and internal quality evaluation and are principally based on the measurement of chemical or physical attributes that correlate with certain quality traits of agricultural products [16].",
+      "textSha256": "6c869a701c8b8ce675289223182f2dba5c0dfb95dd1452d7526cd96ca7edbf6a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6d8f7a2fc015960eba4f3d45ba36e54c5d347af1d17cbe128123491448c1114b",
+      "text": "Finally, one very interesting application of image analysis was reported by Li et al. [175], who provided innovative and smart technology to predict the shelf-life and the quality of kiwifruit during cold storage, via acquiring and calculating the RGB value extracted from photos taken by a smartphone camera. The results showed that the R to B ratio values (Central R/B) were negatively correlated with titratable acidity, vitamin C content, and firmness and were positively correlated with soluble solids content, total soluble sugars, and total plate counts. The smartphone has become an essential portable device nowadays; the methodology proposed by these authors, based on smartphone image analysis, is simpler and faster than the other reported prediction methods. The obtained rapid evaluation of the postharvest quality of kiwifruit may avoid losses and waste, especially for ordinary consumers or fruit retailers at the end of the supply chain.",
+      "textSha256": "6d8f7a2fc015960eba4f3d45ba36e54c5d347af1d17cbe128123491448c1114b",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:6e8e8009a2f0f7132ad790ddf94554fb5def88e28439fdce366e4c1449a7173e",
+      "text": "A CVS was recently adopted to discriminate between the ripening stages (half-red or red) of strawberries harvested at three different times. Among the chemical indicators of ripening, titratable acidity resulted in it being statistically correlated to the image data (Pearson correlation coefficient = 1), providing a good indicator for the non-destructive evaluation of the ripening stage of strawberries [173].",
+      "textSha256": "6e8e8009a2f0f7132ad790ddf94554fb5def88e28439fdce366e4c1449a7173e",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:714a841d450fd70a20722b4f5acd1d16eb1637bf1cad68903411a170b6738e50",
+      "text": "lems: from the screening of new strains suitable for maximizing efficacy against a broad spectrum of undesirable microorganisms, to the strategy of applying bacteria to the product, without altering the product’s sensory quality. In general, the application of supernatants and solutions based on the incorporation of the bacterium in a coating (in some cases, this is also of microbial origin) represent interesting solutions as they are able to improve the degree of standardization for these bio-based strategies [139,150,151]. Future perspectives in the field of biocontrol in the postharvest of fresh plant products show that it is crucial to highlight the need for a clear shared global regulatory environment (e.g., [138]) to speed up innovative actions and the assessment of biocontrol, in combination with other physical and chemical solutions (within the framework of hurdle technology) (e.g., [152]).",
+      "textSha256": "714a841d450fd70a20722b4f5acd1d16eb1637bf1cad68903411a170b6738e50",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:74b94d1cc72ebf1360ece8433f0761e2814d28780d422d57befa1164ec4af7b4",
+      "text": "In line with previous reports, the E-nose has been reported to provide effective and useful information for an overall evaluation of the freshness of fruit and vegetables [183,192].",
+      "textSha256": "74b94d1cc72ebf1360ece8433f0761e2814d28780d422d57befa1164ec4af7b4",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:766db65c0c4cccfcf3991a3b46bf03f78246b7dc6e11d10e364858992fbe6eb6",
+      "text": "Several studies have focused their research on the internal quality of citrus, specifically. Liu et al. [202] demonstrated the NIR potential to measure the SSC of intact navel orange fruit. This suggests that it can be used as a valid tool for the determination of other internal quality indices in other thick-skinned fruits, such as tangerine and lemon. The results obtained by Gómez et al. [203] confirm NIR as a non-destructive technique for measuring mandarin quality profiling, especially in predicting the sugar content. Similar results were obtained by Lee et al. [204], who evaluated citrus using transmittance methods to yield information about the fruit flesh; in particular, a PLSR model was found to predict sugar content.",
+      "textSha256": "766db65c0c4cccfcf3991a3b46bf03f78246b7dc6e11d10e364858992fbe6eb6",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:768d93ad7d17562b7b31fe6154617dc7edb0bcc2b971eb12f0c6a6396546c40f",
+      "text": "According to the specific application, three setup modes are possible (Figure 7) to use. First, it is important to note that the penetration of NIR radiation into the tissues decreases with the depth, so it is necessary to select the measurement configuration. For example, thick-skinned fruit can compromise reflectance and interactance ability in detecting internal quality or injuries. On the other hand, transmittance can yield information about the skin and core of a fruit, but the process needs high light intensity that can damage the product (Figure 7).",
+      "textSha256": "768d93ad7d17562b7b31fe6154617dc7edb0bcc2b971eb12f0c6a6396546c40f",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:775b5b86428c375ce9feca244a3b3abd3d43d6bc4f9ceef64b38c8f4517ee5c5",
+      "text": "Recently, Qiao et al. [189] investigated the fruit quality indexes, including titratable acidity, soluble sugar content, sugar–acid ratio, soluble solids amount, soluble protein level, and flavor profile via an E-nose among naturally and artificially ripe crab apples. The aroma patterns generated by 12 MOS sensors were treated by PCA, LDA, SVM, and random forest (RF) analyses. The data obtained indicated that the RF, with an average recognition accuracy of about 98%, can be considered the best algorithm for distinguishing between naturally or artificially ripe crab apples. On the other hand, the correlation analysis, performed by PLSR, among the E-nose values and the quality parameters allowed the authors to establish good predictive models with regression coefficients (R2) that were higher than 0.91 [189].",
+      "textSha256": "775b5b86428c375ce9feca244a3b3abd3d43d6bc4f9ceef64b38c8f4517ee5c5",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:7835855d25aa3b7f650a99ef631b5175e5405b1028566266bfc47aabfceded7c",
+      "text": "In the field of prokaryotes, the heterogeneous group of lactic acid bacteria (LAB) represents a promising reservoir of potential bio-based solutions for sustainable agriculture, also in terms of postharvest applications [134,135]. LAB generally have a long history of safe use in food fermentations and, also due to this characteristic, several LAB species are recognized as having facilitated paths in defining their safe use in food, according to the different legislative environments [136,137]. The biological mechanisms exploited in the control of undesired microbes on fruits and vegetables after the harvest are multivariate and belong to classes that are widely studied in other food applications [135]. Among the others, this molecular arsenal includes organic acids, bacteriocins, and antimicrobial peptides [138].",
+      "textSha256": "7835855d25aa3b7f650a99ef631b5175e5405b1028566266bfc47aabfceded7c",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:7a6a8df687eae4c0a65ff4db1190453706258d43e06afd3c57f2f7e496e1cf0d",
+      "text": "Recently, image analysis by CVS has been applied to predict the enzymatic activity of both polyphenol oxidase (PPO) and peroxidase (POD) on banana samples, evaluating the peel browning that occurred during 9 days of storage at 25 °C. The extraction of several color features (such as the average and variance of all RGB color parameters) from the images that were acquired by CVS allowed the obtaining of two equations using a genetic programming model that could predict PPO and POD activity during the browning process of banana peels. However, the correlation coefficients did not show significant differences between the predicted and measured values of the enzymatic activity of PPO and POD (R2 = 0.98 and 0.97, respectively) [171].",
+      "textSha256": "7a6a8df687eae4c0a65ff4db1190453706258d43e06afd3c57f2f7e496e1cf0d",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "plantain": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:7e06cf76f04b3b04eeb4a358f62e58013b888f6bbb0860fede24852adeb16242",
+      "text": "nt, electrolyte leakage rate, superoxide anion production rate, and hydrogen peroxide content, with a potential increase in the antioxidant status of mushrooms, which, in turn, maintained the postharvest quality of the products. Carvalho et al. [113] showed that a 2% chitosan-based coating, enriched with 500 mg L−1 antimicrobial trans-cinnamaldehyde, preserved the quality of fresh-cut cantaloupe melons during their storage at 4 °C by preserving the content of total vitamin C and carotenoids, lightness, and firmness. Moreover, it was reported that carrots coated with turmeric and casein extended their shelf life by about 7 days, preserving the carotenoid content, the texture, and the antibacterial properties [114].",
+      "textSha256": "7e06cf76f04b3b04eeb4a358f62e58013b888f6bbb0860fede24852adeb16242",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:844a0331db1c991a0b79874c2fb61243039fabde832f97b69e86bf67e2b15217",
+      "text": "All the solutions currently on the market encompass the application of yeast and bacteria as control agents (Table 2). The successful application of yeast in postharvest biocontrol is related to their general predisposition toward physically colonizing the surfaces (also in response to the released exopolysaccharides), efficiently competing for the nutrients to overcome frequently used pesticides, release lytic enzymes, and induce the host resistance [128,129] (e.g., lytic enzymes, Figure 4).",
+      "textSha256": "844a0331db1c991a0b79874c2fb61243039fabde832f97b69e86bf67e2b15217",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:86fcd29d431b4a171ffee03a157ddb5ad6772402f6b66b03ecbe55fc5653e4f6",
+      "text": "Due to the complexity and size of the data matrices produced by the E-nose, it is necessary to treat the sensory responses with chemometric tools to extract information regarding food quality, safety, and fraud recognition and postharvest handling evaluations, as well as ripening assessments [173,183,184,185,186].",
+      "textSha256": "86fcd29d431b4a171ffee03a157ddb5ad6772402f6b66b03ecbe55fc5653e4f6",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:9490e9bd43c621aeba87444fb9bc6c737266dba751a0498c646687a69b58e391",
+      "text": "The reduction of losses and wastage in fruit and vegetable production is important for improving security, promoting the sustainability of the environment, and reducing production costs.",
+      "textSha256": "9490e9bd43c621aeba87444fb9bc6c737266dba751a0498c646687a69b58e391",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:9bab99fcc38f1c4c5870e0445d6bd345765c0cca4db6016aee32a7f9b806d639",
+      "text": "The use of CVS also represents an effective tool to monitor fresh-cut fruit quality along the entire supply chain, reducing food waste and ensuring freshness at the market level. In this context, several interesting applications have been reported in the literature on fresh-cut products: artichokes [162], nectarines [163], iceberg lettuce [153], radicchio [164], apples [165], and potatoes [166]. As regards packaged products, the identification of regions of images affected by the presence of shadows or highlights produced by the interaction of light with a plastic bag is a critical problem that needs to be solved for quality-level assessment to be achieved through the packaging material. A robust and powerful segmentation approach that selects the regions where colors can be measured properly is mandatory to achieve performances similar to the results obtained on unpackaged samples [167,168].",
+      "textSha256": "9bab99fcc38f1c4c5870e0445d6bd345765c0cca4db6016aee32a7f9b806d639",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:9f690ac25a2ff306f87ad1a2c67514157a9aa00f76524d1f84eb6be75e6e0655",
+      "text": "d Chiabrando [84] compared the effect of dipping in Ca salts (chloride or propionate) and citric acid solutions on apple cubes, highlighting an improvement in firmness, color, sensory attributes, and browning inhibition on fruits treated with Ca chloride and citric acid. Albertini et al. [85] tested the immersion of papaya slices in a water solution containing cinnamaldehyde, Ca chloride, and their combinations, showing that a combination treatment increased the maintenance of firmness and had an effect on flavor and taste. Other studies have evaluated the dipping process in solutions of Ca chloride, combined with pectin methyl-esterase (PME), on firmness and some of the quality attributes of raspberry fruits during refrigerated storage, showing that the treatment improved the firmness and reduced the weight loss of the fruit [86]. The application of natural extracts for use as anti-browning agents (polyphenols, carotenoids, organic acids, and bioactive peptides) represents a recent approach that is used to improve the quality and extend the shelf-life of fresh-cut fruit and vegetables [87]. Many natural agents from tomato skin [88], pineapple juice [89], pomegranate peel [90], man",
+      "textSha256": "9f690ac25a2ff306f87ad1a2c67514157a9aa00f76524d1f84eb6be75e6e0655",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:a56218adead8efef114212a5abf6b8091540a4f99fdd3af1767cd015aa50cd95",
+      "text": "The outcomes of NIR spectroscopy, combined with multivariate techniques and an image analyzer, can yield information about the solid soluble content (SSC), the firmness, the dry matter (DM), the hardness, and, in some cases, the internal injuries of harvested produce.",
+      "textSha256": "a56218adead8efef114212a5abf6b8091540a4f99fdd3af1767cd015aa50cd95",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:a6f1a76290e60ae7427842ccf6398909fa4d7a0302b041c18c6e240d937ff011",
+      "text": "The application of Image-processing techniques has been recently evaluated for the estimation of the total soluble solids and pH of strawberries. The RGB, HSV, and HSL color-space channels were used as input variables to develop multiple linear regression (MLR) and support vector machine regression (SVM-R) models. The results demonstrated that an SVM-R model working on the characteristics in the HSV color space performed better than an MLR model for total soluble solids and pH prediction (accuracy of 84.1% and 79.2% for total soluble solids and 78.8% and 72.6% for pH in the training and testing stages, respectively) [174].",
+      "textSha256": "a6f1a76290e60ae7427842ccf6398909fa4d7a0302b041c18c6e240d937ff011",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:aee905d57e479dc15de56d9deaf3291aa7b630454e1cc1c94acdb5c8a410e16e",
+      "text": "In a recent report released by the FAO [10], it was reported that fruit and vegetables are the food group with the second-highest value of losses and waste (about 22%), exceeded only by roots, tubers, and oil-bearing crops at all stages in the food supply chain (Figure 2), due to their highly perishable nature.",
+      "textSha256": "aee905d57e479dc15de56d9deaf3291aa7b630454e1cc1c94acdb5c8a410e16e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:b4352001af06d5068946d7e75733864f3bb13718c5255e6f1720de47e850a394",
+      "text": "The E-nose is a sensing device supplied with a set of partial specific and broad-spectrum electronic chemical sensors that mimic human olfactory perception; it provides a digital VOC fingerprint that can be explored using suitable statistical tools. These electronic devices are generally composed of three parts: a sample-handling apparatus, a detector, and a system for data acquisition [48]. The use of the olfactometric methodology for the evaluation of the VOC profiles of horticultural food products offers several important advantages, including the low cost of analysis, ease of use, rapidity, non-destructiveness, no need for preliminary sample-preparation steps, environmentally friendly use, and automatic data handling [180,181]. Among the different sensors, the metal oxide semiconductor (MOS) sensors are most frequently used in E-nose applications, presenting the advantages of fast response, high sensitivity, and low cost [182].",
+      "textSha256": "b4352001af06d5068946d7e75733864f3bb13718c5255e6f1720de47e850a394",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:b64460d0e7e6a3939855558854bf8acea03fbbe40daa2578262c16815556271e",
+      "text": "Computer vision systems (CVSs) are part of an innovative, contactless, and non-destructive technology, based on traditional imaging in the visible range of the electromagnetic spectrum, which is widely used for the in-line grading of fruit and vegetables [153,154,155,156,157,158,159]. CVSs include novel technologies to automatically extract from an image the relevant visual information related to the visual quality of the product: they are used to classify and grade, to assess the quality, to detect defects, and to estimate the internal properties. Proper image analysis algorithms and regression or classification models can perform these tasks. The principal benefits of objective, consistent, and pervasive food control along the entire supply chain, from the producers to the final consumers, that are provided by this technology are a reduction in loss and waste, as well as increased consumer satisfaction.",
+      "textSha256": "b64460d0e7e6a3939855558854bf8acea03fbbe40daa2578262c16815556271e",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:bd92a8f8106ea2511ad7e3615df22a5bc217f0bed68d460e993ada88a4538ef9",
+      "text": "In the last few years, the electronic nose (E-nose) has become one of the most favorable sensing technologies as an alternative to conventional HS-SPME/GC-MS. From a practical point of view, it achieves the differentiation and classification of food matrices with different aroma signatures by evaluating the presence and the content of specific volatile metabolites in the headspace of the samples [177,179].",
+      "textSha256": "bd92a8f8106ea2511ad7e3615df22a5bc217f0bed68d460e993ada88a4538ef9",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:bde250b8720370d013ddcd38e6c7a7fc4d0a8d887d7e7fe87aa04db375668ddd",
+      "text": "Food vacuum impregnation (VI) (Figure 3) is a method that allows producers to directly introduce, dissolve, or suspend substances in the void fraction (i.e., the pores) of a food matrix in a controlled manner [95]. VI includes two main steps: (1) the pressure is reduced in the system (under vacuum), the native gases and liquids are removed, and the product pores are expanded under the action of pressure gradients until mechanical equilibrium is achieved; (2) the atmospheric pressure is restored (relaxation period) and, with the opposite pressure gradient, the external solution fills the pores while the tissues relax, until a new equilibrium has been reached. The hydrodynamic mechanism and deformation-relaxation phenomena take place during the vacuum impregnation process, leading to the flow of external solutions into the intracellular spaces of foods [96].",
+      "textSha256": "bde250b8720370d013ddcd38e6c7a7fc4d0a8d887d7e7fe87aa04db375668ddd",
+      "section": "2.2. Dipping and Vacuum Impregnation",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:c0463f48dc371d3c2431726cf64ab71f5a94ac4548d4869bd302fc28d07e3998",
+      "text": "Recently, an innovative CVS has been developed to evaluate the quality level of rocket leaves and to non-destructively discriminate the cultivation approach using color information extracted from digital images. The proposed CVS permitted the authors to achieve an accuracy of about 95% in quality-level assessment and of about 65–70% in the discrimination of the cultivation approach by the use of a random forest model for the automatic selection of the relevant features for classification [161].",
+      "textSha256": "c0463f48dc371d3c2431726cf64ab71f5a94ac4548d4869bd302fc28d07e3998",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:c0aaab88ef2bb69113d8c71b3e5d3a37277bbbecfd8e5c9693af6edf8c3494d3",
+      "text": "Emerging non-thermal physical technologies have moved into the spotlight in the last few years, with the aim of replacing the traditional postharvest technologies based on thermal processing. Besides being highly water-consuming, the conventional methodologies can show deleterious effects on the fresh commodities’ quality aspects. These novel technologies can reduce nutrient losses, increase consumer acceptability, promote food quality, and prolong shelf-life and freshness, guaranteeing the complete absence of chemical byproducts in the processed product, combined with a reduction in the environmental impact [17]. Among these emerging methods, microwave heating, high hydrostatic pressure, pulsed electric fields, high hydrostatic pressure, and cold plasma have been applied to reduce the microbial load, thus helping to preserve the freshness and quality characteristics of fruit and vegetables [18]. However, these techniques show numerous advantages and disadvantages that have begun to be investigated to achieve a suitable quality standard by adopting cost-effective methods [19].",
+      "textSha256": "c0aaab88ef2bb69113d8c71b3e5d3a37277bbbecfd8e5c9693af6edf8c3494d3",
+      "section": "2.1. Physical Treatments",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:c41495dfccded00e1785ca80f3c7d5241b3acd0f2d76f8025df3f74d1a902a5b",
+      "text": "Aghilinategh et al. [184] explored the combination of the responses of a MOS gas sensor E-nose with suitable pattern recognition methods, including artificial neural networks (ANN), principal component analysis (PCA), and linear discriminant analysis (LDA) to determine the maturation stage of white berry and blackberry. Most consistent with the results, although all the statistical methods used were able to differentiate among the fruit, based on the ripeness grades, the ANN showed the best classification performance, with an accuracy of more than 88%.",
+      "textSha256": "c41495dfccded00e1785ca80f3c7d5241b3acd0f2d76f8025df3f74d1a902a5b",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:ccd26b9eab8a169ba7515b146e7af1d1412399785dac501a97403e5a296c63e5",
+      "text": "High hydrostatic pressure (HHP) technology is mostly used for microbial inactivation or reduction and for enzyme denaturation. However, high pressure, inducing injuries on microbial cellular structures, might show similar effects on the plant cells; thus, an in-depth study into treatment optimization in various fresh systems is required. Several results show that HHP significantly affects microbial load; however, it also influences the functionality of proteins, such as enzymes and tissue structure, specifically and differentially due to the wide variety of product types [30]. Moreover, the stimulation and accumulation of nutraceutical compounds were also observed. The effects of HHP application have been reported for different minimally processed horticultural commodities [31,32,34,37], whole produce [30,35,36,46], and juice [54], demonstrating great efficiency in improving food safety aspects and in maintaining quality.",
+      "textSha256": "ccd26b9eab8a169ba7515b146e7af1d1412399785dac501a97403e5a296c63e5",
+      "section": "2.1.3. High Hydrostatic Pressure",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:cfa34957bcbd65bf48057639385871e469da5f4fd7d9a97f1a01ef861d572a48",
+      "text": "Odors and flavors, crucial sensory parameters for consumer acceptability, are strictly affected by organic volatile compounds (VOCs), which are the final products of the metabolism of plant-based food matrices [176]. The identification and semi-quantification of volatile metabolites via headspace solid-phase microextraction (HS-SPME) sampling, followed by gas chromatography–mass spectrometry (GC-MS), has become a well-established methodology for the assessment of the quality of fruit and vegetables on a molecular basis [177], but the concrete application of HS-SPME/GC-MS in the food industry is limited [178].",
+      "textSha256": "cfa34957bcbd65bf48057639385871e469da5f4fd7d9a97f1a01ef861d572a48",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:d460497ff32bad3de5a16395103c7eb8e78245f4ad957871ecfee0c818671000",
+      "text": "Peirs et al. [198] examined the spectral variability of apples in reflectance mode and demonstrated that it depends mainly on the seasons and cultivars, and depends less on orchards. Besides, the data variability seems to be associated with the changes in the produce’s texture properties and in its chemical composition. Actually, the sugar and acid content, as well as the cell size, the number of cells, and the number of intercellular spaces were affected by the different growing conditions. Conversely, Schaare and Fraser [199] compared the three NIR modes in estimating the SSC, density, and flesh color of kiwifruit, achieving a higher accuracy by using the interactance mode. The dry matter (DM), the SSC, and the flesh color of kiwifruit were evaluated by Clark et al. [200], applying an interactance modality in order to predict fruit-storage disorder. The model successfully classified the fruits according to their susceptibility to storage, based on the NIR profile. The incidence of postharvest storage disorders increased for fruit that was less mature, which contained less DM, lower SSC, and greener flesh color than their unaffected counterparts. McGlone and Kawano [201] also anal",
+      "textSha256": "d460497ff32bad3de5a16395103c7eb8e78245f4ad957871ecfee0c818671000",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:d50e3b24b08f089932f12fd8566fd0e6f8c8d4e79a25d1c137cd1ab5f4826d9a",
+      "text": "Even among the prokaryotic microorganisms, steric competition and the antagonism in terms of nutritional factors, as well as the release of lytic enzymes, biofilm formation, and resistance induction (in the host plant), represent the tools of the biological arsenal against postharvest pathogens [130]. To these aspects, we must add the producers of antifungal molecules (e.g., peptides and volatile organic compounds) and the siderophores that chelate iron [130]. The genera Bacillus and Pseudomonas are considered some of the most effective antagonists for postharvest control [131,132]. Bacillus is commonly recognized as a biological alternative to standard chemical fungicides/bactericides in agriculture [132]. Pseudomonas has a wide diffusion in the field, attesting to the resilience of this genus in the agricultural environment [131]. Among the different phenotypes of interest in the selected strains, the ability to survive harsh environmental conditions, fast growth (also with low nutrient availability), the capability to modulate the host response, and the production of lytic enzymes/antimicrobial compounds (including the endospore formation for Bacillus) have been widely explored ",
+      "textSha256": "d50e3b24b08f089932f12fd8566fd0e6f8c8d4e79a25d1c137cd1ab5f4826d9a",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:dad4cbbdb82678565a68f1333e473007632f74d78c5bf855d7f40044fae91b5e",
+      "text": "Pace et al. [170], studying the relationships between antioxidant activity (AA) or total phenols (TP) and the color traits of a local landrace of yellow to purple pigmented carrots, developed CVS regression models that were able to estimate the AA and TP contents (R2 = 0.97 and R2 = 0.94, respectively).",
+      "textSha256": "dad4cbbdb82678565a68f1333e473007632f74d78c5bf855d7f40044fae91b5e",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:dc4f51b3bfc36652ffbdd921caeabceb75b5d081dab498f6901e33d325db374d",
+      "text": "Nowadays, there is much research about the effects of new postharvest physical and chemical treatments and about the biocontrol techniques used to preserve the quality, nutritional value, and safety of fresh produce, from harvest to consumer consumption. It has been widely demonstrated that these methods, whether alone or in combination with the appropriate management of storage temperature, could preserve the principal quality and nutritional traits of fruit and vegetables.",
+      "textSha256": "dc4f51b3bfc36652ffbdd921caeabceb75b5d081dab498f6901e33d325db374d",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:dd5cfcbb325e5344cbf97f103ec7c3f82de99a310d93d7fd41067c33dd756e71",
+      "text": "Sabzi et al. [172] implemented an automatic CVS method able to predict with high accuracy (R2 = 0.95) the pH value of oranges from images in the visible wavelengths of the external peel. The average time spent in estimating the pH values with the proposed non-destructive technique was 0.42 s, suitable for in-line industrial applications.",
+      "textSha256": "dd5cfcbb325e5344cbf97f103ec7c3f82de99a310d93d7fd41067c33dd756e71",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:e14c27725f28cb31ceb1fad9a8cf6d12bad65ba2af7920715fd5063fa6707bd9",
+      "text": "Lemon essential oil, incorporated into a chitosan edible coating, has been reported to reduce the respiration rate of strawberries and improve the antifungal activity of chitosan against Botrytis cinerea [116]. Ghafoor et al. [117] investigated the effect of chitosan edible coatings with natural functional ingredients obtained from orange peel (OPE) and olive cake (OCE) on the quality attributes of fresh Barhi date fruit. When chitosan was mixed with OPE or OCE, a significant increase in phenolic content and in radical scavenging activity was observed with respect to the uncoated samples. Moreover, chitosan-coating significantly preserved the product’s textural properties, particularly hardness, and inhibited mold growth, without any non-significant changes in the consumer acceptability of the fruit throughout the storage time.",
+      "textSha256": "e14c27725f28cb31ceb1fad9a8cf6d12bad65ba2af7920715fd5063fa6707bd9",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:e4713d29bf2773dcfb46c4a2b3c84c68d6b7c519c77c760b0d3c64ca63b9b51d",
+      "text": "The NIR system is an effective non-invasive technique that can be used to analyze the chemical composition of fresh produce and quality changes during storage, promoting its application directly on the field and in the industrial line and as a valid approach for the traceability and authentication of agricultural produce.",
+      "textSha256": "e4713d29bf2773dcfb46c4a2b3c84c68d6b7c519c77c760b0d3c64ca63b9b51d",
+      "section": "3.3. Near-Infrared Spectroscopy",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:e4a9479aafbe796575c78549d34793781a3d2f988a18cd9e7efc185143636b5a",
+      "text": "the more sustainable postharvest approaches to increasing the shelf-life of fruit and vegetables [126,127]. Bio-protection relies on the application of selected microbes that can limit the development of undesired microorganisms. The idea of having the microbiome of the fruit or vegetable as a target offers a privileged perspective in understanding the variables involved in biocontrol solutions, including the currently emerging interest in products that have been developed for preharvest applications but that also demonstrate interest in terms of postharvest biological control [123]. The presence of products on the market (Table 2) helps us to define the diversity of microorganisms that are actually valued in this sector.",
+      "textSha256": "e4a9479aafbe796575c78549d34793781a3d2f988a18cd9e7efc185143636b5a",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:e89764fc234f33516e1589691e5c8498d950eca8c80d0c9f39b8960d5cd9d265",
+      "text": "There are several studies reporting the applicability of the E-nose, combined with chemometric strategies, in classifying fruit and vegetables in line with their geographical origin [183].",
+      "textSha256": "e89764fc234f33516e1589691e5c8498d950eca8c80d0c9f39b8960d5cd9d265",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:eb036b05018faa861b55d2fcb6fbff87c5ffe3040bf9ba327990e1941fcfb968",
+      "text": "Ghasemi-Varnamkhasti et al. [193] used an E-nose equipped with 8 MOS sensors to evaluate the freshness of strawberries stored in three different polymer packaging types, including polypropylene (PPP), ethylene vinyl alcohol (EVOH), and polyvinyl chloride (PVC). E-nose data, treated with pattern recognition approaches such as PCA, LDA, and SVM, allowed the researchers to properly classify the unpackaged and packaged samples and explore the effects of polymer packages on strawberry freshness. The response surface method (RSM) was considered for the choice of the optimized sensor array with regard to the contribution of each sensor in the sample classification. Sample headspace profiles were studied on days 1, 8, and 16. The results showed that the PCA explained 84% of the variance of the data, while the LDA categorized all the sensor responses with an accuracy of 86.4%. Moreover, the SVM method could accurately distinguish between the samples by 86.4% and by 50.6% in training and validation, respectively, by using a polynomial basis function (C-SVM) and could distinguish between them by 85.2% and 55.6% in training and validation, respectively, using a radial basis function (Nu-SVM). ",
+      "textSha256": "eb036b05018faa861b55d2fcb6fbff87c5ffe3040bf9ba327990e1941fcfb968",
+      "section": "3.2. E-nose",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:efa0ea8647ee36585b92f8d5874bd2785fb19ff031515abc71ac5403df3560c3",
+      "text": "Generally, heating processes, such as hot water and hot air treatments, high-temperature/short-time treatments, and radio frequency can cause a reduction in the contents of essential nutrients and flavor-related compounds, due to heat application and its slow distribution in plant tissue by means of conduction or conduction processes. Microwaving was applied in this context as an alternative to conventional heating [20], with the aim of achieving a fast and effective increase in temperature without a temperature gradient. This technique briefly treats fruits and vegetables to manage microbial growth throughout the product’s minimal processing, minimizing losses of quality and simultaneously guaranteeing the smallest effect on the environment and the absence of residues in the treated product [21].",
+      "textSha256": "efa0ea8647ee36585b92f8d5874bd2785fb19ff031515abc71ac5403df3560c3",
+      "section": "2.1.1. Microwave",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:f24bbce01cf06ff4d2a05235030013ab2a0ad979db3b376918c6556f4e3af38c",
+      "text": "Moreover, enforcement of the image-processing method, based on the JPEG images of plums at several maturity stages, highlighted the finding that the indices of an RGB color scale of sample images were correlated to the different chemical traits of plums. A robust correlation between fruit acidity (expressed as the total soluble solids content) and the mean intensity of the green color (R2 = 0.99) and the R/G ratio (R2 = 0.85) was obtained [155].",
+      "textSha256": "f24bbce01cf06ff4d2a05235030013ab2a0ad979db3b376918c6556f4e3af38c",
+      "section": "3.1. Image Analysis through a Computer Vision System",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:f37542a92466ad2d14008c1689fb84406a7f032b7b635fb1e2758f8c18f02f73",
+      "text": "The study of microbiota represents one of the hottest topics in agri-food research, and this trend is confirmed by the great interest in the microbiota associated with fruit and vegetables [119]. These complex microbial ecosystems encompass the diversity of naturally associated bacteria, yeasts, and filamentous fungi (molds) [120,121]. At harvest, this microbial diversity can play an extremely diversified role, modulating the quality and safety of the postharvest products [122,123]. This microbiota can be associated with undesired microorganism pathogens, the producers of toxins, bacteria-carrying antibiotic resistance genes, and/or with potential spoilage activity with respect to the food matrices of interest [124,125]. At the same time, these undesired microorganisms can arise from postharvest processes, operators, and environments [125]. These spoilage microbes can be controlled using different strategies that are often combined in the framework of hurdle technology applications [125]. Among the other approaches, biocontrol represents the key solution in the field of biological treatments [123,126]. Exploiting selected microbes as control agents, biocontrol is considered one of ",
+      "textSha256": "f37542a92466ad2d14008c1689fb84406a7f032b7b635fb1e2758f8c18f02f73",
+      "section": "2.4. Strategies of Biocontrol",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:f3fa0c94f788288790f7d227c87dfc6dfb8c830f19ceceeae078629f36ee1350",
+      "text": "Physical treatments (such as microwaving, a pulsed electric field, high hydrostatic pressure, and cold plasma) and a biocontrol strategy proved to be useful for improving the safety of products and consequently extending their shelf-life. Technologies such as dipping, vacuum impregnation, and edible active packaging should be applied when the aim of producers is to preserve the quality and enhance the nutritional value of fresh fruits and vegetables. Moreover, the combination of more techniques, among those reported, might positively affect both the safety and the quality of the products. Therefore, in conclusion, the adoption of these technologies represents an innovation in the fruit and vegetable sector, in order to satisfy the consumer's needs. However, cost analysis is necessary to verify the real applicability.",
+      "textSha256": "f3fa0c94f788288790f7d227c87dfc6dfb8c830f19ceceeae078629f36ee1350",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:f70121bf1d2daa9772543f1ef7b8d00ba5a19fafae24127dee82b322a27a5bd2",
+      "text": "Imeneo et al. [115] demonstrated that a pectin-based coating, enriched with an extract of lemon by-product, ensured that fresh-cut carrots maintained stable structural integrity for 14 days of storage at 4 °C, due to a reduction in enzymatic bacterial activity. This kind of treatment also resulted in higher levels of carotenoids, phenolic compounds, and antioxidant activity.",
+      "textSha256": "f70121bf1d2daa9772543f1ef7b8d00ba5a19fafae24127dee82b322a27a5bd2",
+      "section": "2.3. Edible Active Packaging, Based on Natural Compounds",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:fb05fe9e894355132d6b1c9e6f2c9bc48fb07b87ae3fb19184f0eb7f2886b401",
+      "text": "The application of cold plasma is widely used in the whole and minimally processed fruit and vegetable industry as an innovative technology used to handle microbial development [55], with the aim of replacing conventional sanitation treatments, meanwhile preserving the nutritional and antioxidant aspects of food products. Several scientific studies reported the effectiveness of non-thermal plasma on different horticultural products (Table 1). Several fruit-based fresh-cut products have been subjected to plasma treatment with beneficial effects, in terms of the quality parameters and the inhibition of microbial growth. During the last few years, plasma-activated water (PAW) application has also been more and more widely studied. This technique allows the producer to avoid cell damage caused by direct exposure to cold plasma, representing a valuable alternative to the conventional solution of washing during fresh-cut processing for several products. To date, cold plasma and PAW washing applications have been described for strawberries [41,42,56,57,58], kumquat fruit [59,60] green leafy vegetables [45,57,61,62,63,64], blueberries [46,65,66,67], fresh-cut apples [38,39,48,49,68,69] pea",
+      "textSha256": "fb05fe9e894355132d6b1c9e6f2c9bc48fb07b87ae3fb19184f0eb7f2886b401",
+      "section": "2.1.4. Cold Plasma",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods11233925:fd064835503ed0bd887222a124d8cbdd7c31a0149fe881f77219511668e93b57",
+      "text": "This subsection aims to briefly collect the emerging physical technologies that have been applied to fresh and minimally processed or fresh horticultural products over the past few years, particularly focusing on the treatments’ effectiveness in maintaining the quality and safety of fruit and vegetables.",
+      "textSha256": "fd064835503ed0bd887222a124d8cbdd7c31a0149fe881f77219511668e93b57",
+      "section": "2.1. Physical Treatments",
+      "source": {
+        "pmcid": "PMC9737221",
+        "doi": "10.3390/foods11233925",
+        "url": "https://doi.org/10.3390/foods11233925",
+        "title": "Emerging Postharvest Technologies to Enhance the Shelf-Life of Fruit and Vegetables: An Overview",
+        "authors": [
+          "Michela Palumbo",
+          "Giovanni Attolico",
+          "Vittorio Capozzi",
+          "Rosaria Cozzolino",
+          "Antonia Corvino",
+          "Maria Lucia Valeria de Chiara",
+          "Bernardo Pace",
+          "Sergio Pelosi",
+          "Ilde Ricci",
+          "Roberto Romaniello",
+          "Maria Cefola"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "86caf9973ff887bfe4277e3e8735683a0dd70563a60fb5b544368b17dd574f56",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9737221&retmode=xml",
+        "retrievalSha256": "78b94d9ee164b86a1b5f4fb01ff154bd6af833211b0d4df54d8fef135c92f38b"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,2550 @@
+{
+  "source": {
+    "pmcid": "PMC11311770",
+    "doi": "10.3390/foods13152448",
+    "url": "https://doi.org/10.3390/foods13152448",
+    "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+    "authors": [
+      "Milan Milijasevic",
+      "Slavica Veskovic-Moracanin",
+      "Jelena Babic Milijasevic",
+      "Jelena Petrovic",
+      "Ivan Nastasijevic"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+    "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/foods13152448:04cb4272b1ffb4af17f6f3b5871d2fa1e58a9347ea857b091391f179bd7597d7",
+      "text": "Peptides. Antimicrobial peptides (AMPs) are short, gene-encoded peptides present in living organisms such as bacteria, insects, plants and vertebrates, as well as humans [146]. AMPs have an important role in the maintenance of microbial ecology and the innate immunity of most organisms [146]. The antimicrobial activity of D-Caerin (synthetic all-D-amino acid peptide) was tested against four Vibrio species (V. aestuarianus, V.anguillarum, V.harveyi. V.tapetis), taking into consideration the fact that vibriosis is one of the most usual infection diseases in bivalve mollusks (particularly affecting seed and larvae) and can have a devastating effect in shellfish hatcheries. This is aggravated due to increased resistance of Vibrio spp. against traditional AB [147]. It was confirmed that D-Caerin had a much higher antimicrobial action and was significantly more effective than its corresponding natural L-counterpart [147].",
+      "textSha256": "04cb4272b1ffb4af17f6f3b5871d2fa1e58a9347ea857b091391f179bd7597d7",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:05fa02f66cb73defdc167cfd85297ee18d83d1228e7f6d8b3b35a49435614916",
+      "text": "In aquaculture, antimicrobials are most often administered orally to all fish living in the same pool or cage [53]. The most common route for the delivery of antimicrobials to fish involves blending the AB with specially formulated feed (i.e., medicated feed). Nonetheless, fish are not fully efficient in metabolizing ABs and other medications from their feed, resulting in a significant portion passing through their bodies and being released into the aquatic environment, often in an unaltered form. It has been estimated that approximately 75% of the AB administered to fish are excreted unchanged into the water and are still microbiologically active [53].",
+      "textSha256": "05fa02f66cb73defdc167cfd85297ee18d83d1228e7f6d8b3b35a49435614916",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:07844ae3bda8dcdee1af399be57c610dff2f78ac46f246054cb5502742a2f80a",
+      "text": "he antimicrobials taken by animals and humans [160], while AMR monitoring encompasses the prevalence of AB-resistant bacteria in aquaculture. The monitoring of the quantities and usage patterns of antimicrobials in aquatic animals is also recommended in the WOAH Aquatic Animal Health Code [161]. The elements for data collecting are the kilograms of the active ingredient of the antimicrobial agent(s) used per year, divided into antimicrobial class/subclass [161]. The data on AMU can be collected from different sources, such as custom service, import–export, end-use sources (animal business operators), direct sources (wholesalers and feed manufacturers, feed stores and retailers), the pharmaceutical industry, and veterinary associations [120,161].",
+      "textSha256": "07844ae3bda8dcdee1af399be57c610dff2f78ac46f246054cb5502742a2f80a",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:08bef552086bc1a70b6db01f7c0343e22d0acb3499d9edcade3506efc5386b85",
+      "text": "The data, as well as monitoring and surveillance programs on AMR of the major zoonotic foodborne pathogens associated with aquaculture of public-health importance (Vibrio spp., Aeromonas spp., Streptococcus, Edwardsiella), indicator/commensal bacteria, and carriers of resistance genes (e.g., E. coli, Enterococcus spp.), were reviewed, presenting the status in the EU/EEA countries, but also the global importance of AMR in aquaculture.",
+      "textSha256": "08bef552086bc1a70b6db01f7c0343e22d0acb3499d9edcade3506efc5386b85",
+      "section": "2. Materials and Methods",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:141d4cb02c41f153afa6edd8e10afb3c3e894db2873441a25b962aa6080573fa",
+      "text": "more effective biosecurity measures, provide comprehensive training to workers in husbandry and management practices, and employ various disease prevention measures such as vaccination and improved water quality [8]. Additionally, the use of alternative treatments (e.g., probiotics, immunostimulants, peptide phage therapy, and other natural products), can further reduce the reliance on antimicrobials. Understanding the problem of AMR in aquaculture and defining possible solutions requires a multidisciplinary and holistic approach to address AMR from multiple aspects within the One Health concept reflecting environment–animal–human interconnection.",
+      "textSha256": "141d4cb02c41f153afa6edd8e10afb3c3e894db2873441a25b962aa6080573fa",
+      "section": "3. Results and Discussion",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:146041e4f0fac06ee3ba8324e40151afe83518f303b1658746ab3413fb207bec",
+      "text": "Further, modern molecular methods, such as real-time PCR, DNA microarrays or Whole Genome Sequencing (WGS), facilitate the direct determination of genetic determinants responsible for AMR expression. WGS stands as a powerful tool for comprehending the interconnections between the health of aquatic animals, their ecosystems, and human health. The importance of WGS testing is emphasized regarding the occurrence of HGT between the bacteria in these environments and human pathogens, carrying significant public health implications [54,115,116,117]. WGS enables the detection of all the genes responsible for AMR, and thus the possibility of establishing a comprehensive database of all resistance factors within a single species [114]. WOAH guidelines [118] advocate for the integration of genotypic methods with phenotypic analysis to enhance specificity and sensitivity. This is crucial, because the mere presence of ARG does not universally translate to phenotypic resistance.",
+      "textSha256": "146041e4f0fac06ee3ba8324e40151afe83518f303b1658746ab3413fb207bec",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:14ad3c66dfcaa0dd08b1d755123c1ea1e81acaf2ed11e00db54712ac4d41d89f",
+      "text": "Transduction. It relates to the transfer of genetic material between bacteria through a bacteriophage. During the process of viral replication, the phage can accidentally package bacterial DNA instead of its own DNA, and then transfer this bacterial DNA to another bacterium. This is an efficient pathway for the transfer of ARGs, particularly among bacterial hosts of the same species [82]. The phage-mediated mechanism has been established as a significant driver for the transmission of the ARG related to tetracycline and β-lactam AB in Staphylococcus aureus, as documented by some studies [17,83]. Further, transduction is also associated with emergence of multi-drug resistance to variety of Abs, as observed among strains of Streptococcus pyogenes, Enterococci, Escherichia coli, Salmonella, and methicillin-resistant Staphylococcus aureus (MRSA) [84].",
+      "textSha256": "14ad3c66dfcaa0dd08b1d755123c1ea1e81acaf2ed11e00db54712ac4d41d89f",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:1c5e0b097b9d760bd6b76fc4ee8476716d6e3824aae06178b1a0ee4bdd3d953d",
+      "text": "Recently, at the high-level ministerial conference on AMR in Muscat, Oman, the UN supported a quadripartite action to accelerate the combat against AMR within the OH context, by establishing cooperation between the key four international agencies: the FAO, WHO, WOAH and the UN Environment Programme (UNEP) [174,175].",
+      "textSha256": "1c5e0b097b9d760bd6b76fc4ee8476716d6e3824aae06178b1a0ee4bdd3d953d",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:1caaf95be5d26f3e54a369d7e960e76f724db418e48131bed7d2ed39186caa37",
+      "text": ", roxithromycin, sulfabenzamide, sulfamethazine, sulfapyridine, cephalexin and sulfaguanidine in samples of farmed salmon has been also found in the same study [56].",
+      "textSha256": "1caaf95be5d26f3e54a369d7e960e76f724db418e48131bed7d2ed39186caa37",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:1fd7397612cd51a05a14b41251151883ace814045aa5ec4f1da5fee655483b97",
+      "text": "Conjugation. This is the transfer of genetic material between bacteria, through a physical connection. In this process, a plasmid carrying genes for the transfer process (F factor) is transferred from a donor bacterium to a recipient bacterium through a conjugation bridge. The F factor can integrate into the recipient bacterium’s genome and transfer additional genetic material. Conjugation stands out as the primary mechanism responsible for the swift spread of ARGs [80,81].",
+      "textSha256": "1fd7397612cd51a05a14b41251151883ace814045aa5ec4f1da5fee655483b97",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:21fd188d4c5ac67e4184e7740b1e95e526380623e43f89273f2352f422e33395",
+      "text": "all Vibrio species. In a study by de Oliveira et al. [102], an MIC assay based on the protocol by Clinical and Laboratory Standards Institute (CLSI, 2014) was used and the provisional ECV for Streptococcus (agalactiae) in tilapia farming, evaluating the profile of florfenicol resistance, was established, observing that ECV was 8 μg/mL for 94% of the tested strains classified as a wild-type; ECV was calculated using two methodologies: the normalized resistance interpretation (NIR) [103] and ECOFFinder MS (https://clsi.org/meetings/susceptibility-testing-subcommittees/ecoffinder/, accessed on 25 May 2024). The MICs for Edwardsiella in aquatic culture was conducted using the disk diffusion test, and provisional ECVs that were established were 8 µg/mL for erythromycin, 10 µg/mL for neomycin, 18 µg/mL for sulfamethoxazole-trimethoprim, 23 µg/mL for amoxicillin, 25 µg/mL for oxytetracycline, 26 µg/mL for norfloxacin, and 27 µg/mL for florfenicol [104]. Further investigation is needed to establish more precisely the ECVs for the aforementioned four most-frequent bacteria associated with AMR in aquaculture.",
+      "textSha256": "21fd188d4c5ac67e4184e7740b1e95e526380623e43f89273f2352f422e33395",
+      "section": "3.3. Clinical Breakpoints and ECV",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:259b7313dc1c78c35a7b7d114482864a522961a949376c9748a6ca6b53901db1",
+      "text": "The disposal of unused or expired feed, such as dumping it in water or using it as fertilizer in aquaculture ponds, can also contribute to the dissemination of AMR in the aquatic environment [89]. To reduce the spread of AMR, it is important to promote responsible use of ABs in animal feed, improve feed quality and safety, and implement proper disposal practices for unused or expired feed.",
+      "textSha256": "259b7313dc1c78c35a7b7d114482864a522961a949376c9748a6ca6b53901db1",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fertilizer": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:269ee977311cef6cc9cb14b00dd921d7293ded88be627b3290db38fc590dc939",
+      "text": "Immunostimulants are substances that can boost the immune system of fish and other aquatic animals. They can help to prevent infections and reduce the need for AB [135]. For example, β-Glucans are complex polysaccharides derived from the cell walls of yeast, bacteria, and fungi [136]. Zinc and selenium are trace minerals that are essential for the proper functioning of the immune system [137]. Vitamin C is an antioxidant that can help to protect fish and other aquatic animals from oxidative stress [138]. They can all help to improve the growth and survival of fish in stressful conditions by activating the immune system of fish and other aquatic animals, leading to an increased production of white blood cells and antibodies. The dosage and administration of immunostimulants may vary depending on the species of fish, the age of the animals, and the specific health conditions present in the aquaculture system.",
+      "textSha256": "269ee977311cef6cc9cb14b00dd921d7293ded88be627b3290db38fc590dc939",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:2a122c8fab5331ec64a7bcf03f0e62e919401418175ee3e0cf1429ff96c8a801",
+      "text": "Amoxicillin. It is a broad-spectrum AB widely used in human medicine to combat bacterial infections, and has also found use in aquaculture for the treatment of bacterial infections in fish and aquatic animals [36]. However, its application in aquaculture has sparked controversy due to concerns about AB resistance and potential environmental and food-chain residues. While amoxicillin is approved for aquaculture use in certain countries, stringent regulations are in place to ensure its safe and responsible application, such as in the EU, USA and Japan [65].",
+      "textSha256": "2a122c8fab5331ec64a7bcf03f0e62e919401418175ee3e0cf1429ff96c8a801",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:2f9b9868f13814c4c8f173ee7b2a6aadabdbee5db27aa1ab7192da148f9e8f52",
+      "text": "Oxytetracycline. It is a broad-spectrum AB commonly employed in aquaculture to treat bacterial infections in fish, especially those caused by Gram-negative bacteria. Oxytetracycline is poorly absorbed in fish intestines through passive diffusion, necessitating high doses for administration. The pharmacokinetics of oxytetracycline depends on various factors, such as fish species, age, size and health condition, oxytetracycline dosage, water temperature and salinity and the AB’s formulation [57,58]. This results in the slow release of significant AB quantities, increasing selective pressure and potentially fostering the development of oxytetracycline-resistant bacterial strains within the fish’s intestines [53,59]. In fish, oxytetracycline is primarily distributed to the liver, kidneys, and muscle tissues, where it can persist for several days after treatment. Most of the applied oxytetracycline is excreted in feces (70–80%). Although it is easily degraded in seawater, it remains in the sediments for a long time [53]. For example, some studies have shown that the concentration of oxytetracycline in sediments on salmon farms is up to 11 µg/g, while its half-life is from 9 to 415 days ",
+      "textSha256": "2f9b9868f13814c4c8f173ee7b2a6aadabdbee5db27aa1ab7192da148f9e8f52",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:31541d04ff60fe13ee32a8930ae9871eae2725139248f25e1a53b2680ac29f10",
+      "text": "Overall, a combination of the aforementioned alternative treatments and preventive measures in a synergistic manner is the best and most effective way to reduce the need for antimicrobials in aquaculture. Regular monitoring of health status of aquatic animals can help identify potential disease outbreaks in the early stage, enabling timely intervention. This includes using ABs only when necessary, using the right AB for the specific disease or infection, and using ABs at the correct dose and duration [163]. Accurate diagnostic testing can help identify the specific pathogens causing disease in fish, which can lead to more targeted and effective use of ABs, thus reducing their use. It is important to work with a veterinarian or other qualified professional to develop a diagnostic testing plan that is appropriate for the farm. For example, such plan should be based on international approaches, such as those of the FAO and the European Inland Fisheries Advisory Commission/EIFAC (https://www.fao.org/fishery/en/organization/eifaac, accessed on 25 May 2024), which have set forth guidelines for monitoring fish health and disease. This includes SPF aquaculture, used when transferring aquat",
+      "textSha256": "31541d04ff60fe13ee32a8930ae9871eae2725139248f25e1a53b2680ac29f10",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:370b1ccfa3080c2fe6312d06f47ddd6e30aea9e4c439eff7da5bdc96002eabf5",
+      "text": "Probiotics. These refer to live microorganisms that confer health benefits when consumed in adequate amounts (Lactic acid bacteria, Phaeobacter spp., Bacillus spp.). These microorganisms, predominantly bacteria and yeast, are known for their positive influence on the host organism, typically the human and animal body [122]. Probiotics contribute to the maintenance of a balanced microbial environment, particularly in the digestive system, by promoting a healthy balance of gut bacteria, supporting digestion, and contributing to the modulation of the immune system. The difference in the effect of the use of probiotics in aquaculture compared to the breeding of mammals is that probiotics used in aquaculture can interact with the surrounding environment in a way that leads to an improvement in its quality, and preventing the growth and development of pathogens that could negatively affect the health status of fish [123,129]. The tests on probiotics in aquaculture were mostly directed towards lactic acid bacteria [53,130,131,132]. Bacillus, Vibrio, Pseudomonas and Aeromonas were also the subject of research [53,133,134] for their ecology relating to the competitive action of probiotic ba",
+      "textSha256": "370b1ccfa3080c2fe6312d06f47ddd6e30aea9e4c439eff7da5bdc96002eabf5",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:376e7fd9f27173335c2a856567189efbb636847ada33fb1278e612fb0495a181",
+      "text": "lion, with the prediction that by the middle of the 21st century, the economic losses caused by AMR will be on par with the recession experienced in 2008 [10].",
+      "textSha256": "376e7fd9f27173335c2a856567189efbb636847ada33fb1278e612fb0495a181",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:385628f89804d9ae5d4cba0cd0b37c597bcf75b7142eacf607b4c16ca351726a",
+      "text": "Climate change. Special attention should be given to the climate change impact on the emergence of AMR in aquaculture systems. The rising temperatures may lead to the change in cell physiology of bacteria, thus causing the emergence of AMR. Some aquatoriums worldwide are more susceptible to climate change, such as the Mediterranean Sea [62]. The rising temperatures are a mechanistic modulator that facilitates the transmission of AMR in bacteria, including within aquatic systems [100]. In a study carried out over a five-year period in Europe, it was observed that countries with 10 °C warmer ambience experienced more rapid resistance increases across all AB classes compared to other countries. The reported increase in AMR ranged from 0.33–1.2%/per year, even taking into consideration recognized resistance drivers such as AB consumption and population density. The trends of increased temperatures may foster further global spread of AMR, making risk mitigation strategies more complicated [100].",
+      "textSha256": "385628f89804d9ae5d4cba0cd0b37c597bcf75b7142eacf607b4c16ca351726a",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:42c7ab3e7158c9e14c8cc34659b380d5d3237e2b8ce3b938afb84f2892d721ac",
+      "text": "Over decades, human activities in the agri-food chain have significantly affected the environment, resulting in depletion of natural resources and biodiversity. All forms of agricultural production represent ideal platforms for development and expansion of AMR through diverse ecosystems [1]. AMR occurs when bacteria, viruses, fungi and parasites no longer respond in vivo to antimicrobials in a prescribed dosage and, as a result of drug resistance, infections become difficult or impossible to treat, increasing the risk of disease spread, severe illness, disability and death [2].",
+      "textSha256": "42c7ab3e7158c9e14c8cc34659b380d5d3237e2b8ce3b938afb84f2892d721ac",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:470aa0b5d44bda3d0deded0fc19ab81b1601f4274445c58d9ae562f2e35f26cb",
+      "text": "A wide range of antimicrobials (including ABs) are in use in aquaculture today. It is the frequent situation that the same classes of ABs are used both for medical purposes and in aquaculture production [40]. The type of antimicrobials, the method of their use, and the frequency and the amount applied depend on a number of factors, such as (i) the species grown in aquaculture, (ii) type of production (e.g., semi-intensive, intensive, pools, cages), (iii) environment, (iv) availability of drugs, (v) the role of veterinary services, (vi) legal frameworks and (vii) market control [27]. For example, quinolones are very often used in aquaculture [40]. Nowadays, several classes of AB banned in the EU are in regular use in aquaculture production in Asia (e.g., China and Vietnam), including chloramphenicol, ciprofloxacin, florfenicol, nitrofurans and enrofloxacin [54,55]. In addition, Carrizo et al. [56] observed the occurrence of amoxicillin, enrofloxacin, moxifloxacin, penicillin G, ciprofloxacin, oxolinic acid, sulfamethoxazole, trimethoprim, penicillin V, doxycycline, flumequine, oxacillin and pipemidic acid in samples of wild salmon in Chile. The presence of erythromycin, azithromycin",
+      "textSha256": "470aa0b5d44bda3d0deded0fc19ab81b1601f4274445c58d9ae562f2e35f26cb",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:486342cb2bc1eeab240d44bce3f1f87087a02c6180757502c8909aa43f6a3f5b",
+      "text": "While the consumption of antimicrobials in the human health sector of developed countries is steadily declining [22], their utilization in the agricultural sector, particularly in global pig and poultry farming, remains high [23,24] and less-developed countries are witnessing an increase in AB consumption for both medical purposes and animal husbandry. However, the precise data to support this statement are limited due to non-existent systems for monitoring antimicrobial usage in less-developed countries [25].",
+      "textSha256": "486342cb2bc1eeab240d44bce3f1f87087a02c6180757502c8909aa43f6a3f5b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:491d8e2f9c5ba67eb4c024e78865a7999e44a57796cf59d66ce404680cb45591",
+      "text": "therapy), aquaculture producers can help to reduce the risk of AMR and promote the health of fish and other aquatic animals. Strategies for AMR prevention and control should be in accordance with internationally recognized frameworks and locally available solutions. Risk mitigation strategies against AMR should include innovative genetic tools in aquaculture (GS and the selective breeding of fish for disease resistance), farm hygiene and sanitation management, diet (high-quality feed) and water quality, as well as AMU and AMR monitoring (record-keeping of AMU and class, and duration of treatment) to identify trends and patterns in use. Governments should play a crucial role in combatting AMR in aquaculture through strengthening regulations and enforcement mechanisms based on the EMA, WHO and WOAH categorization of antimicrobials for use in human and veterinary medicine, including establishing antimicrobial usage thresholds and imposing penalties for non-compliance, as integral components of the legislation. Additional efforts should be put into the contribution of the farm environment to AMR development, since this aspect traditionally receives less attention. This is of particular",
+      "textSha256": "491d8e2f9c5ba67eb4c024e78865a7999e44a57796cf59d66ce404680cb45591",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:56e8f8887b89f2a8b6cf539e923e4db782e9fb5cef74a4441a07b8ceab584e39",
+      "text": "eria in aquaculture systems, since the use of harsh chemicals to remove biofilms can have negative impacts on the environment and can also promote the selection of AB-resistant bacteria [96,97,98,99].",
+      "textSha256": "56e8f8887b89f2a8b6cf539e923e4db782e9fb5cef74a4441a07b8ceab584e39",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:5c13eb6d60ea5c9bfcd53ad3d18f928c48ec94c199bbdeaa3c01038460bb9910",
+      "text": "Parallel to that finding, the study on AMR in aquaculture analyzing existence, design and implementation of NAP revealed that Vibrio spp. (resistance genes hflk and chiA) [11], Aeromonas spp. (resistant genes tetE and tetA) [12], Streptococcus (resistance genes tet(O), tet(M), erm(B)), [13] and Edwardsiella (resistance genes blaTEM, sul1, tetA, blaCTX-M, aadA1, qnrS, and qnrA) [14] were the most present resistant bacteria in the fish farming sector. The most represented classes of AB associated with AMR in aquaculture were β-lactam AB, tetracyclines, sulfonamides, macrolides, and fluoroquinolones [15,16].",
+      "textSha256": "5c13eb6d60ea5c9bfcd53ad3d18f928c48ec94c199bbdeaa3c01038460bb9910",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:5f47a69c859ccad47efca7c8821f0729412468033a7be7112232d2ca3eea0efb",
+      "text": "The Global Action Plan on AMR, with contributions from the FAO and WOAH, was officially adopted during the 68th World Health Assembly in May 2015 [170]. The World Assembly of WOAH adopted the AMR strategy in May 2015 [171]. In June 2015, the FAO adopted a resolution stating that AMR is an increasingly serious threat to public health and sustainable food production, and that an effective response should involve all sectors of government and society [172].",
+      "textSha256": "5f47a69c859ccad47efca7c8821f0729412468033a7be7112232d2ca3eea0efb",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:6055cf642d1aca285c17d7dfb7ab597fdc3e00ce2069e3bac48a6deba0cecddd",
+      "text": " < 0.05); namely, the highest observed daily growth rate was 8.12% in shrimps that received both prebiotics and probiotics, while the control group had a daily growth rate of 7.18%. The feed-conversion-ratio results showed minimal differences between the experimental groups.",
+      "textSha256": "6055cf642d1aca285c17d7dfb7ab597fdc3e00ce2069e3bac48a6deba0cecddd",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:626d9c8142603074b9bfee8e6f7337816dd1012700b4717c23105dc62b3c4cbb",
+      "text": "Beyond traditional methods, automated and semi-automated devices based on microdilution susceptibility testing have been widely used in recent decades, providing significantly faster results, such as the VITEK System (bioMérieux, Craponne, France), the Phoenix System (BD Diagnostic Systems, Franklin Lakes, NJ, USA), and the MicroScan Systems (Renton, WA, USA), which stand out as prominent examples [113,114].",
+      "textSha256": "626d9c8142603074b9bfee8e6f7337816dd1012700b4717c23105dc62b3c4cbb",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:67f26a160e98dfd34eec0e15c69c0737cee4fe1bf684e2a3f38c3fd5038d4214",
+      "text": "In previous decades, AMU (including ABs) in animals has exceeded the amount used in humans, at the global level [29,30,31,32]. On the other hand, in the EU a decrease in AMU in food animals has been reported, to the extent that it is actually lower than in humans [33]. This is in contrast with other regions worldwide where the AMU is still extensive and its quantity in food-producing animals still exceeds the use in humans [34].",
+      "textSha256": "67f26a160e98dfd34eec0e15c69c0737cee4fe1bf684e2a3f38c3fd5038d4214",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:6820db4431dcc0bc28495e6cb30480afb76c05aae05fde7843d714ae023e665b",
+      "text": "Regardless of the method or purpose of use, AB residues can accumulate in fish tissues before being completely metabolized and eliminated from their bodies [66]. This happens, in particular, when they are given outside the indicated doses or manufacturer’s recommendations. In addition, fish and aquatic organisms found in open waters are not spared from the influence of antimicrobial drugs, due to discharges from farms and other agricultural environments [56,67]. Determining the levels of antimicrobial residues in tissues of aquatic animals can be used to track the source of contamination to which they were exposed [56,68]. In comparison with terrestrial animals, AMU in aquaculture has a greater potential for environmental dissemination, thus exerting a more significant impact on the ecosystem and public health [40,55,69].",
+      "textSha256": "6820db4431dcc0bc28495e6cb30480afb76c05aae05fde7843d714ae023e665b",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:68ad3f8306e6adfb32924c615390c93f2fe43b6ec93bf1ba168c83190fecbff4",
+      "text": "Vaccines. They can be used to prevent bacterial infections in fish and other aquatic animals. At present, bacterial vaccines such as those targeting A. salmonicida, V. anguillarum, and Y. ruckeri are being utilized, with preparations underway for the vaccination against viral diseases [139]. They can be administered through injection or through the feed.",
+      "textSha256": "68ad3f8306e6adfb32924c615390c93f2fe43b6ec93bf1ba168c83190fecbff4",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:6b1db016a42459f50ce9cd6516d3c91b3f97069084cb06d5b638a2776dcce29d",
+      "text": "A literature review was performed by identifying and analyzing published articles (research and review scientific papers, technical reports and guidelines by international organizations) published in the domains of public health, zoonotic food-borne pathogens, aquaculture, fish farming and AMR, originating from the scientific databases such as Web of Science, Scopus, Academic Search Complete, IEEE Xplore, PubMed, EBSCO and CAB Abstracts. In addition, the official web sites of selected national AMR monitoring and surveillance schemes were also analyzed. The search algorithm included relevant keywords and phrases related to the topic. A search strategy using defined keywords was based on Boolean operators (AND, OR, NOT) to combine keywords and narrow down results. These included terms like “AMR AND aquaculture”, “AMR AND fish“, “AMR AND fisheries”, “AMR AND fish farming”, “AMR AND foodborne disease”, “AMR and public health”, “AMR AND veterinary medicine“, “AMR AND clinical breakpoints”, “AMR AND epidemiological cut-off values (ECVs)”, “AMR AND detection methods”, “AMR AND alternatives to antimicrobial treatment”, AMR AND risk mitigation”, “AMR AND One Health”, “AMR AND monitoring”, “",
+      "textSha256": "6b1db016a42459f50ce9cd6516d3c91b3f97069084cb06d5b638a2776dcce29d",
+      "section": "2. Materials and Methods",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:6d0d368a34ae7c06998e13731cbad02a57916f8c53b82f804b738293bf878503",
+      "text": "Diet. A proper and balanced diet applied in aquaculture, using a high-quality feed in appropriate quantities, contributes to the prevention of diseases, and indirectly, to reduction of the need for AB [155]. In conditions of excessive feeding and the use of low-quality food, stress and animal diseases occur as a result, which directly affects the increase in the consumption of antimicrobials.",
+      "textSha256": "6d0d368a34ae7c06998e13731cbad02a57916f8c53b82f804b738293bf878503",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:6eb22ed34ac9f4e3c10fa1167b38f750c8e3391ffb4b10d51fedbd3a65704687",
+      "text": "Further, wastewater treatment plants can be a significant source of AB-resistant bacteria and genes, and effluents from these plants can discharge into aquatic environments. Similarly, agricultural runoff or discharges from livestock facilities can also introduce resistant bacteria and genes into aquatic environments [1]. Overall, industrial waste from pharmaceutical companies and hospitals and runoff from livestock farms and the agri-food sector foster complex interactions between microbiota and the human population that may have great influence on the presence of ARG in aquatic environments (Figure 3) [47,87].",
+      "textSha256": "6eb22ed34ac9f4e3c10fa1167b38f750c8e3391ffb4b10d51fedbd3a65704687",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:739445f69781926ebe64bd9f7c08e8c2e857eba9bcf8e72692cec869ac135ff5",
+      "text": "Water quality. Water quality parameters such as temperature, dissolved oxygen, pH, salinity, ammonia, nitrite, and nitrate can affect the health status of the fish in the pond [158]. Namely, poor water quality can increase the risk of disease and stress in aquaculture animals, which opens up the need for the use of ABs. Therefore, effective water quality management is essential to ensure optimal production and profitability of aquaculture operations. For assessment of pond water quality, the following information should be taken into consideration: pond type, pond age, water sources, feed type, pond fertilization, stocking density, and disease incidences [159].",
+      "textSha256": "739445f69781926ebe64bd9f7c08e8c2e857eba9bcf8e72692cec869ac135ff5",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:7709a1bface6f0a16ad067e9162b3c56f4a89f6c610e9aacf276b0d27096481a",
+      "text": "The determination of AMR profiles in bacterial isolates from aquatic animals often involves various in vitro procedures. These methods go beyond assessing sensitivity to antimicrobial agents and play a crucial role in monitoring the emergence and spread of resistant microorganisms within populations [106]. Ongoing enhancements and applicability of these monitoring techniques are ensured through continuous updates to guidelines and recommendations by relevant organizations, such as the CLSI (USA) and WOAH [107].",
+      "textSha256": "7709a1bface6f0a16ad067e9162b3c56f4a89f6c610e9aacf276b0d27096481a",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:777b1897b74078e69146581f7790f9d356ce90e767897f07194053be0c34f68e",
+      "text": "Several ABs that are most commonly used in aquaculture are quinolones (27%), tetracyclines (20%), amphenicols (18%) and sulfonamides (14%) (Figure 1) [40]. These ABs are often used to treat or prevent bacterial infections in fish and other aquatic animals, and also belong to the VCIA, emphasizing their importance for public health [50,51]. The most important classes of ABs will be explained in the further sub-paragraphs.",
+      "textSha256": "777b1897b74078e69146581f7790f9d356ce90e767897f07194053be0c34f68e",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:7a1c6834a58f2e879427d41662baa16f2ee52392435e1f8e85e50098dd6cbb98",
+      "text": "Phage therapy. By definition, phages (or bacteriophages) are viruses that can infect and kill bacteria [148]. Phages are made of protein shell composed of proteins and nucleic acids [25]. Due to intensification of aquaculture operations worldwide and increased use of antimicrobials (ABs) in prophylactic and therapeutical purposes, thus provoking the emergence of AMR, phage therapy can represent an alternative approach, enabling an effective and sustainable approach to controlling pathogenic bacteria in the aquaculture production chain [148].",
+      "textSha256": "7a1c6834a58f2e879427d41662baa16f2ee52392435e1f8e85e50098dd6cbb98",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:7c05a6c264cdfa2fa79c6261943bed9122b8ef5f0930e72a39213e11855688cd",
+      "text": "Evidently, HGT is an important mechanism for bacterial evolution, as it allows bacteria to rapidly acquire new traits such as AB resistance. A number of studies have investigated the possibility that aquaculture systems may represent a reservoir of AMR [85,86].",
+      "textSha256": "7c05a6c264cdfa2fa79c6261943bed9122b8ef5f0930e72a39213e11855688cd",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:8002eb121e91feb01f31954abd9d8348defabc21ce7788a4a9f4a482f1802d53",
+      "text": "A critical moment in the fight against AMR came in September 2016, when a high-level meeting on AMR at the 71st United Nations General Assembly (UNGA) resulted in a political declaration [8]. UNGA called for tripartite action, consisting of the FAO as the global leader for food and agriculture, the WOAH as the global leader for animal health and welfare, and the WHO as the global leader for human health, to collaborate with other intergovernmental organizations in supporting the development and implementation of NAP and AMR activities under the One Health platform.",
+      "textSha256": "8002eb121e91feb01f31954abd9d8348defabc21ce7788a4a9f4a482f1802d53",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:803482ddf710fec40d2b9d1ec05abfad5ac18094896f39adefd8b89fb8bd6de3",
+      "text": "Sulfadiazine. It is a sulfonamide AB frequently employed in aquaculture for its ability to inhibit bacterial growth and replication. This group is among the most used AB in the European countries, with contributions between 11 and 24% [61]. When bacteria come into contact with sulfadiazine, those possessing resistance genes or mutations that enable them to survive and reproduce will thrive, passing on their resistant traits to subsequent generations. Research indicates that the use of sulfadiazine in aquaculture can indeed contribute to the emergence of sulfonamide-resistant bacteria, affecting both fish and the surrounding aquatic environment. Such resistant bacteria have been detected in fish, and shellfish, as well as in sediment and water samples from aquaculture facilities [62].",
+      "textSha256": "803482ddf710fec40d2b9d1ec05abfad5ac18094896f39adefd8b89fb8bd6de3",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:81925b4ae6647b09a89656db2d80cec63676f323191c0b66ecc307079921a5a1",
+      "text": "Antimicrobial-resistant bacteria are widespread in the interconnected ecosystem domains of environment, animals and humans. A profound understanding of the evolution of AMR and the dynamics of resistance dissemination throughout this triad is crucial for anticipating emerging pathogens and managing the spread of AMR [70]. The emergence of AMR can occur through vertical means, involving point mutations, [71] or horizontally, through the diffusion of ARGs and mobile resistance genes, enabling the acquisition of mobile genetic elements like plasmids and transposons and further spreading genetic determinants [62].",
+      "textSha256": "81925b4ae6647b09a89656db2d80cec63676f323191c0b66ecc307079921a5a1",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:84671d701884b268902dc9457047b76df99c77eb175fcc4f83ece77ab742606a",
+      "text": "By using alternatives to antimicrobials, aquaculture producers can help to reduce the risk of AMR and promote the health of fish and other aquatic animals. It is recommended that strategies for AMR prevention and control should be planned in accordance with internationally recognized frameworks and locally available solutions [139], and these alternatives used to prevent the occurrence of aquatic animals’ illnesses and to reduce the use of antimicrobials.",
+      "textSha256": "84671d701884b268902dc9457047b76df99c77eb175fcc4f83ece77ab742606a",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:8872e3e98197db3fd53ca841134d4a857db5bc172f5d53eac8572abfae50e2e0",
+      "text": "The FAO Action Plan on AMR 2016–2020 was subsequently introduced to support the implementation of Resolution 4/2015. It focuses on four key areas: 1. Raising Awareness (enhancing awareness regarding AMR and its associated threats); 2. Generating Evidence (developing capacity for surveillance and monitoring of AMR and AMU in food and agriculture); 3. Strengthening Governance (enhancing governance related to AMU and AMR in food and agriculture); and 4. Promoting Best Practices (encouraging the adoption of good practices in food and agricultural systems and promoting prudent AMU) [173].",
+      "textSha256": "8872e3e98197db3fd53ca841134d4a857db5bc172f5d53eac8572abfae50e2e0",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:89caf99c8751eecfd041175f51098c610c3cc878141c898465b9c14449b6c850",
+      "text": "The AMR associated with aquaculture is of global significance since fish, shellfish and other aquatic foods present an important source of animal protein in many regions of the world, either developed (the EU, USA, and Japan) or developing countries (including China, Southeast Asia, India, and Africa). One of the less commonly discussed avenues for AMR transmission is through the consumption of fish meat, especially non-heat-treated ready-to-eat fish meat products, such as sushi and cold-smoked salmon. In order to suppress AMR, it is very important to establish a monitoring system for antimicrobial resistance genes (ARGs) in microorganisms isolated from such fish products.",
+      "textSha256": "89caf99c8751eecfd041175f51098c610c3cc878141c898465b9c14449b6c850",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:8aada1a198df4d069ae4c9e2e227017fc25beb871299e66ac109854055dc7bf4",
+      "text": "Quinolones. Quinolones are a class of synthetic broad-spectrum ABs that are widely used to treat a variety of bacterial infections [40]. The most common quinolones include ciprofloxacin, levofloxacin, moxifloxacin, and ofloxacin. These groups of ABs are considered as HPCIA by the WHO and other health authorities [50,51]. This classification is due to their effectiveness in treating serious and life-threatening infections where few or no alternatives exist. Their broad-spectrum activity makes them essential for managing a wide range of bacterial diseases, particularly in hospital settings. However, the rise in AMR poses a significant public health challenge. As we indicated earlier, resistance to fluoroquinolones is associated with over 70% of deaths linked to AMR [4]. Balancing their benefits against the risks of resistance is essential to maintaining their status as HPCIA.",
+      "textSha256": "8aada1a198df4d069ae4c9e2e227017fc25beb871299e66ac109854055dc7bf4",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:8f4da610c03450527242d686ca8bdaabbfe30b69d2eeeb28f416642ae8d2b84f",
+      "text": "Disease Prevention and Fish Health Monitoring. A disease prevention plan can help identify potential disease risks and establish preventive measures, such as vaccination, to reduce the need for AB [28]. Certain vaccines can be used to prevent bacterial infections in fish and other aquatic animals, such as nucleic acid vaccines against Nocardia seriolae infection in orange-spotted grouper Epinephelus coioides [156] or nano immersion vaccine providing cross-immunoprotection against Streptococcus agalactiae and Streptococcus iniae infection in tilapia [157].",
+      "textSha256": "8f4da610c03450527242d686ca8bdaabbfe30b69d2eeeb28f416642ae8d2b84f",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:8fbb2b93b54dbf1579308acae6a17a054ba86f5c3f8cf665d1cec0115cd28309",
+      "text": "Biofilms. These are other potential hotspots for AMR in aquaculture systems. Consequently, the excessive use of ABs in aquaculture can contribute to the formation of biofilms. Biofilms can form on various surfaces in aquaculture systems, including tanks, nets, and pipes, and can create environments that facilitate the growth and spread of AB-resistant bacteria [49,92,93,94]. The extracellular polymeric substances in the biofilm matrix can form a physical barrier that prevents ABs from reaching the bacteria, making them less susceptible to antimicrobial treatment. Additionally, bacteria in biofilms can exchange genetic material more efficiently, which can increase the likelihood of horizontal transfer of resistance genes [95]. ABs can disrupt the natural microbial communities in aquaculture systems, which can lead to the proliferation of opportunistic pathogens that can form biofilms. Once established, these biofilms can act as a reservoir for AB-resistant bacteria and genes which can persist in the aquaculture system and potentially spread to other bacterial populations. Biofilms can also be difficult to remove, which can contribute to the long-term persistence of AB-resistant bact",
+      "textSha256": "8fbb2b93b54dbf1579308acae6a17a054ba86f5c3f8cf665d1cec0115cd28309",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:90508b934a5bbce4404249fb922e13b056233b179e2d12ad905176b4ccf16ed0",
+      "text": "Detecting and monitoring AMR in aquaculture is crucial for gaining a comprehensive overview of potential threats to both animal and human health. The direct correlation between aquatic ecosystems and various human needs, such as water consumption, crop irrigation, and the direct consumption of fish and other aquaculture products, highlights the importance of these activities [84,105]. Additionally, it is essential to monitor the use of antimicrobial agents in human and veterinary medicine within the One Health context encompassing the interface between environment, animals and humans [33].",
+      "textSha256": "90508b934a5bbce4404249fb922e13b056233b179e2d12ad905176b4ccf16ed0",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:90d45997a844d7e2758b0271db60906baa3ae5417cfe9902ddc96f9d616bf009",
+      "text": "It is of particular importance to establish antimicrobial usage thresholds and to impose penalties for non-compliance as integral components of the legislation. The EU Farm-to-Fork Strategy aims to decrease the overall usage of AB in farmed animals and aquaculture across 27 EU Member States, from 118.3 mg/PCU in 2018 to 59.2 mg/PCU by 2030, representing a 50% reduction [162].",
+      "textSha256": "90d45997a844d7e2758b0271db60906baa3ae5417cfe9902ddc96f9d616bf009",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:9186701c9c02082b9b54b94568a8c7a1f2ec72b547bcb9bad2b989b8b403cae5",
+      "text": "ong with the collection of data on their effectiveness and clinical impact, they are likely to become more widely accepted [114,120]. Lastly, the routine use of WGS in food safety management was also recommended by the FAO to facilitate the One Health approach. It is expected that it should improve the current knowledge regarding microbiological diversity and genetic information and its application for identification and tracking of microorganisms (including AMR) in food production and food control, and clinical microbiology and epidemiology [121].",
+      "textSha256": "9186701c9c02082b9b54b94568a8c7a1f2ec72b547bcb9bad2b989b8b403cae5",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:9d6702f5e92c0bb236fb5873c6592a9b9de26b6d7c66ad84dcfe9d3d889ee7ed",
+      "text": "Antibiotic residues in water and sediment. The important concern is that AB residues can remain in the water or sediment of aquaculture systems even after the ABs have been removed. These residues can further contribute to the development of AMR. When ABs are used in aquaculture or agriculture, they can leave residues in water bodies through runoff, leaching or discharge of treated effluent. These residues can have negative impacts on the environment, including the selection and spread of AB-resistant bacteria and genes [90]. Further, exposure to AB residues can also induce changes in the microbial community composition and diversity in aquatic environments. This can alter the ecological balance of the microbial community, which can lead to the proliferation of opportunistic pathogens and the suppression of beneficial microorganisms [91].",
+      "textSha256": "9d6702f5e92c0bb236fb5873c6592a9b9de26b6d7c66ad84dcfe9d3d889ee7ed",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:9d94a1031df3925803d6a13e300830841ef78047cd344ddf5c57900d817a20bf",
+      "text": "Aquaculture stands as one of the fastest-growing food sectors on a global scale, and its rapid expansion entails heightening the risk of disease outbreaks due to the lack of a standardized approach and regulatory framework for disease prevention and treatment practices [35]. Intensive aquaculture, marked by densely stocked fish pools, sub-optimal hygienic conditions, physical stressors (e.g., overcrowding, handling and transportation, aquatic predators, lighting conditions, noise pollution, etc.), and water quality issues (e.g., water pH levels, temperature fluctuations, water flow and aeration) presents a range of challenges [36]. Such intensification, coming alongside more frequent occurrence of aquatic pathogens, led to an increased reliance on antimicrobials, including AB. Consequently, AMR has become a pressing concern, directly affecting a wide array of aquatic species that are farmed, such as catfish, trout, salmon, tilapia and shrimps [37,38,39,40]. The misuse and/or overuse of ABs can also be attributed to misdiagnoses often made by the breeders themselves. In many cases breeders, without veterinary consultation, resorted to AB use in aquaculture to avert widespread mortal",
+      "textSha256": "9d94a1031df3925803d6a13e300830841ef78047cd344ddf5c57900d817a20bf",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:a5fd50d35dc7e32b7290991c4dd988d57e3c660e3ebc38949c8759709d37e671",
+      "text": "Essential oils. Herbs and their extracts are emerging as increasingly promising supplements and alternatives, due to their effectiveness, safety, environmental friendliness, and reduced drug resistance. The effectivenes of herbal medicines in preventing and controlling viral, bacterial, parasitic and fungal fish diseases is due to their robust immune enhancement, anti-oxidation, or direct anti-pathogenic effects of their active components (e.g., polyphenols, polysaccharides, saponins, flavonoids, alkaloids) [140]. A number of studies, mainly on poultry, have proven that the addition of EOs to food leads to a reduction of certain pathogenic microorganisms in the intestines [141,142]. The usage of EOs of Ocimum gratissimum and Hesperozygis ringens for their antimicrobial and antiparasitic properties, respectively, against different fish pathogens, was studied, and both EOs showed moderate activity against the bacteria Aeromonas hydrophila and Aeromonas veronii (MIC 400–800 µg/mL) and weak activity against Citrobacter freundii and Raoltella ornithinolytica [143]. Additionally, some EOs, when used in therapeutic baths at concentrations lower than those needed for sedation, can help pre",
+      "textSha256": "a5fd50d35dc7e32b7290991c4dd988d57e3c660e3ebc38949c8759709d37e671",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b0f11b4b4df263aca702321d4d790cf56845d6cbfcd7a2b7823c5d4917bdb666",
+      "text": "The data on clinical breakpoints (the concentration of AB used to define whether an infection by a particular bacterial strain is likely to be treatable in a patient) for those resistant bacteria in commercial fisheries are generally scarce. For example, the Minimum Inhibitory Concentration (MIC) (the lowest concentration of an antimicrobial that could prevent visible bacterial growth) and ECV (the highest MIC value of isolates that are not known to have resistance and are therefore considered representative of wild-type bacterial isolates) for Aeromonas hydrophila and Aeromonas veronii were examined in a study by Woo et al. [12] against several selected ABs; the MICs for these Aeromonas spp. isolates ranged from 0.25–64 µg/mL for doxycycline, 0.03–32 µ/mL for enrofloxacin, and 0.03–64 µg/mL for erythromycin and florfenicol, while oxytetracycline had the highest MIC, at >256 µg/mL. The MICs for Vibrio spp. were examined in bivalve shellfish by Mancini et al. [101] and it was observed that high resistance percentages with respect to sulfonamide/sulfisoxazole (57.1%; 72/126) (MIC > 256 µg/mL), ampicillin (85.7%; 108/126), and cephalosporins/cefazolin (56.3%; 71/126) were found among ",
+      "textSha256": "b0f11b4b4df263aca702321d4d790cf56845d6cbfcd7a2b7823c5d4917bdb666",
+      "section": "3.3. Clinical Breakpoints and ECV",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b1c0b1c0edfec5a788f214e1d96481447da1137912664f6a9dfd4330062df36e",
+      "text": "The widespread use of antimicrobials in aquaculture in some regions of the world, while aiming to prevent and treat bacterial infections in fish, poses a significant public health risk. In comparison with terrestrial animals, AMU in aquaculture has a greater potential for environmental dissemination, thus exerting a more significant impact on the ecosystem and public health. In order to tackle effectively AMR emergence in aquaculture and its spread to the enviroment and food chain, further investigation is needed to establish more precisely the ECVs for most frequent bacteria associated with AMR in fisheries (Aeromonas spp., Vibrio spp., Streptococcus agalactiae, Edwardsiella). Modern molecular methods, such as WGS, facilitate the direct determination of genetic determinants responsible for AMR expression. WGS stands as a powerful tool for tracking the interconnections between the health of aquatic animals, their ecosystems, and human health, and the routine use of WGS in food safety management was also recommended by the FAO to facilitate the OH approach. Further, by using alternatives to antimicrobials (prebiotics, probiotics, immunostimulants, vaccines, EOs, peptides, and phage ",
+      "textSha256": "b1c0b1c0edfec5a788f214e1d96481447da1137912664f6a9dfd4330062df36e",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b2b49037e77d9b32022cec1d39b78578319cf1a16a454af6fbb5874104a67aa2",
+      "text": "AMRs can be categorized into two primary forms: natural (intrinsic) resistance and acquired (transmissible) resistance [72,73]. Natural resistance is an inherent characteristic of a specific bacterial species or genus. It persists as it is transmitted from the parent cell to its progeny, unless subsequent mutations make them vulnerable [74]. It allows microorganisms to withstand the presence of antimicrobial agents due to their innate characteristics [75]. Such inherent resistance is consistent, and it continuously exists within the bacterial species.",
+      "textSha256": "b2b49037e77d9b32022cec1d39b78578319cf1a16a454af6fbb5874104a67aa2",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b37dab697001a7a93cebbf0372aa6976534f12b5c01a085d4863fad676e115bb",
+      "text": "In contrast, acquired resistance becomes evident only after exposure to antimicrobial agents. This type of resistance, often referred to as induced resistance, is not an inherent trait of microorganisms but arises as result of their response to external factors [76]. Bacteria can acquire resistance through various mechanisms, such as mutation within chromosomal DNA [72], horizontal gene transfer (HGT) [77,78], or acquiring resistance genes from other bacteria. This property is not consistent or hereditary.",
+      "textSha256": "b37dab697001a7a93cebbf0372aa6976534f12b5c01a085d4863fad676e115bb",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b5ab423da01e82bac198b52b32c8ee9789ecea5ae205eb472feb04b5a3e1e577",
+      "text": "ssociated with AMR were identified: Escherichia coli, Staphylococcus aureus, Klebsiella pneumoniae, Streptococcus pneumoniae, Acinetobacter baumannii, and Pseudomonas aeruginosa [4]. Further, the AMR is responsible for an annual toll of 25,000 deaths in the European Union (EU) [5] of which 72.4% has been attributed to the health-care-system nosocomial infections [6]. It is estimated that by 2050, bacterial resistance to antimicrobials could increase the annual rate to 10 million deaths and costs and losses to USD 100 trillion [1,7,8,9]. The resistance to fluoroquinolones and β-lactam AB (i.e., carbapenems, cephalosporins, and penicillins) was observed to be the most important, since it was related to more than 70% of AMR-associated deaths [4]. Beyond its substantial public health impact, AMR inflicts significant economic losses, stemming from heightened treatment expenses and reduced productivity due to disease outbreaks. In the EU and European Economic Area (EEA), AMR-associated diseases are responsible for the average disability-adjusted life years (DALYs) at the level of 290.0 per 100,000 population [6]. Annual losses due to treatment and decreased productivity reach EUR 1.5 bil",
+      "textSha256": "b5ab423da01e82bac198b52b32c8ee9789ecea5ae205eb472feb04b5a3e1e577",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b5d4aa724463b067bb9054502989a5961f74f8933935a7fba69b30c1a158d1b5",
+      "text": " importance for low- and middle-income countries, with the lack of integration of the national AMR NAP with the aquaculture-producing environment. The information on AMR patterns from the pre-harvest (intensive aquaculture/farming) and also post-harvest level (e.g., non-heat-treated ready-to-eat products such as sushi and, cold-smoked salmon) should be included in the NAP. Lastly, the OH approach, connecting environmental, animal and human health, emerges as a vital holistic approach to combat the challenges of AMR in aquaculture. The quadripartite approach to tackle AMR, composed of environmental and animal health, food and agriculture, and public health agencies (the UNEP, WOAH, FAO, and WHO, respectively) provides a good example for the creation of NAPs, since it enables more effective actions to underscore the AMR threat, including in aquaculture. By embracing such an interdisciplinary perspective, a sustainable future for global aquaculture can be envisioned to safeguard both human and animal health, along with environmental well-being.",
+      "textSha256": "b5d4aa724463b067bb9054502989a5961f74f8933935a7fba69b30c1a158d1b5",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:b5f81c4ba28a49158483456615afbcdedb4fd26e660ac45d7e1fa022ce6d4d31",
+      "text": "WGS also facilitates understanding of how ARGs move between different ecosystems, providing invaluable insights within the One Health context for combating AMR effectively. Further, WGS also allows predictions of significant features important for public health, such as resistance to antimicrobials, serotyping, virulence factors, and pathogenicity of isolated strains. It also serves as a guide for conducting monitoring and surveillance and investigating outbreaks, [119] since WGS allows for the tracking of disease transmission pathways among aquatic organisms, helping to identify sources and routes of infection. However, molecular methods (including WGS) for testing AMR include certain drawbacks, such as limitations in detecting only previously recognized resistances, which can lead to false-negative results. Additionally, the inability to define the MIC presents an additional challenge. These methods require validation against phenotypic data and extensive resistance databases, employing innovative bioinformatic approaches. Nevertheless, molecular methods for testing AMR prove to be a safe, efficient, and reliable tool in clinical settings. As experience with these tests grows, al",
+      "textSha256": "b5f81c4ba28a49158483456615afbcdedb4fd26e660ac45d7e1fa022ce6d4d31",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:bb3289002b2f5c12eb4e84e2032561a19a3386b448c3ca2da5bccddf9090ef94",
+      "text": "Tracking the AMR in aquaculture should be conducted within national AMR surveillance and monitoring programs. These programs should be mutually harmonized at regional and/or international level, to provide the same level of public health protection and facilitate global trade. The important component of the national AMR monitoring program is to establish baseline data on the prevalence of antimicrobial-resistant microorganisms and determinants, collect information on AMR trends in relevant microorganisms, and explore the potential relationship between AMR in aquatic animal microorganisms and the use of antimicrobial agents, which are the elements to serve for risk analyses relevant to aquatic animal and human health [161].",
+      "textSha256": "bb3289002b2f5c12eb4e84e2032561a19a3386b448c3ca2da5bccddf9090ef94",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:bcd2475f2503baa8f07cde993c8086f92f7cead3493be37b5159d05f2bede105",
+      "text": "ity due to poor biosecurity and hygienic conditions and to mitigate substantial economic losses [26]. Recently, there have been promising data showing that fish farmers across the world are not only accepting limited antimicrobial/AB usage but also embracing the new reality of industry rules and standards [35]. While AB-free organic fish farming is a foreseeable future, the reality is that the water quality, fish-farm waste, and associated diseases are still ongoing challenges that sometimes require AMU [23,41]. Therefore, it is imperative that effective, safe and cost-competitive solutions are at the disposal as the best alternatives available in place to replace and/or reduce antimicrobial treatments. The overview on research regarding AMR in aquaculture, including classes of antimicrobials that are most frequently used, is given in Table 1.",
+      "textSha256": "bcd2475f2503baa8f07cde993c8086f92f7cead3493be37b5159d05f2bede105",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:bec5f755dcedc483143c274d4a4a852be99167f9a6a682d1cfb5662164478d57",
+      "text": "Standard classical methods for the detection of bacterial resistance primarily rely on the cultivation of microorganisms under specific conditions. The most-often applied methods include paper diffusion, the disk diffusion method, the Epsilon (E) test based on AB diffusion, [108] broth dilution, agar dilution methods for determining the MIC, [109] and other classical approaches [110]. Although these methods are simple and easy to perform, they have certain limitations that make them less useful. One reason is that certain microorganisms isolated from nature may not be easily cultivable, or their multiplication in the natural environment may take a long time [111]. Additionally, they only provide phenotypic information about bacterial resistance, and cannot detect resistance genes [110,112].",
+      "textSha256": "bec5f755dcedc483143c274d4a4a852be99167f9a6a682d1cfb5662164478d57",
+      "section": "3.4. Detection Methods for AMR",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:bf2459a9638e0132ad0e8697da39a8f74b2a3a32af4b245a01d61619beeb3198",
+      "text": "Between 2000 and 2018, the percentage of antimicrobial compounds with resistance exceeding 50% (P50) in each survey remained steady, at 33% [95% confidence interval (CI) 28 to 37%] in cultured aquatic animals. In contrast, it decreased significantly in wild-caught aquatic animals, dropping from 52% [95% CI 39 to 65%] to 22% [95% CI 14 to 30%] (p = 0.003). Over the entire period, the median P50 for surveys of cultured aquatic animals was 31% (n = 558), which was lower than the median P50 for surveys of wild-caught aquatic animals, at 44% (n = 81) (p = 0.059) [15].",
+      "textSha256": "bf2459a9638e0132ad0e8697da39a8f74b2a3a32af4b245a01d61619beeb3198",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:c1e91fe8eed567e2d3d945a98fdf9dfa19f4de541a446299e273c7a784d447a5",
+      "text": "Prebiotics. These are non-digestible food ingredients that can stimulate the growth of beneficial bacteria in the gut. thus providing the stable intestinal microbiota and improving growth performance of aquatic animals. The novel functional foods for fish nutrition involves bioactive compounds, including prebiotics, which have beneficial immune responses [122,123]. Non-digestible oligosaccharides promote the growth of intestinal microbiota, enhancing nutrient absorption and bolstering the immune system of fish [124]. There are several prebiotics that are commonly used in aquaculture and can help to stimulate the growth of beneficial bacteria in the intestines and improve the immune system of fish and other aquatic animals, as follows: mannan oligosaccharides derived from the cell walls of yeast [125]; fructo-oligosaccharides derived from fruits and vegetables [126]; galacto-oligosaccharides derived from milk [127]; inulin derived from plants; and chitin and chitosan derived from the shells of crustaceans [128]. For example, the combination of prebiotics in shrimp aquaculture resulted in a significantly higher daily growth rate compared to groups that did not receive them in feed (p",
+      "textSha256": "c1e91fe8eed567e2d3d945a98fdf9dfa19f4de541a446299e273c7a784d447a5",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:c5e5bc73fc05d380dce07ef00d186f8fd56465395ac62aad9445a4a0ae9054c3",
+      "text": "This review has the goal of providing a comprehensive overview of the current state of knowledge concerning AMR in aquaculture environments. It highlights the most relevant aspects of antimicrobial use in aquaculture, the development and transfer of AMR, detection methods, alternative solutions and practices to antimicrobials, and the most effective risk mitigation strategies to combat AMR within the OH concept. Ultimately, this review aims to deepen our understanding of the complexities surrounding AMR in aquaculture, as something frequently neglected in comparison with other food value chains, and to support the development of evidence-based strategies to address this critical global challenge.",
+      "textSha256": "c5e5bc73fc05d380dce07ef00d186f8fd56465395ac62aad9445a4a0ae9054c3",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:c766bbc98ca615a9c640948cf696b2b2aa34b04934b74fe59a2059241b4a0381",
+      "text": "Farm hygiene and sanitation management. Implementation of good agricultural and sanitation practices is a key aspect of AMR prevention and control in aquaculture. For example, the low level of hygienic conditions in the pond environment leads to the bioaccumulation of residues in the form of sediments at the bottom of the pond, which consequently increases the risk of survival of pathogens resistant to antimicrobial drugs [152,153]. When implemented regularly and correctly, hygienic practices can, in turn, reduce the need for AB [154]. This encompasses the application of adequate hygienic conditions in all stages of aquaculture production, from cultivation to processing (e.g., implementation and control of access to farms/pools, disinfection of equipment, facilities, pools and vehicles, control of waste and control of fish health with separation of sick animals).",
+      "textSha256": "c766bbc98ca615a9c640948cf696b2b2aa34b04934b74fe59a2059241b4a0381",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:cfcc4318c72636aa838a7e209f6d57ab7584cea4a4b59f0bb86b211e809a7ba7",
+      "text": "The Food and Agriculture Organization (FAO) has undertaken efforts to implement risk analysis within the One Health framework, as a vital decision-making tool. Such an approach was especially relevant for the responsible movement of live aquatic animals [168], and has been integrated into the framework of the National Strategy on Aquatic Animal Health [169].",
+      "textSha256": "cfcc4318c72636aa838a7e209f6d57ab7584cea4a4b59f0bb86b211e809a7ba7",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:d411670ec6d292734bf726f457b67924b6d8c6dc7d5954491f8b65b1ec9e7c39",
+      "text": "AMU and AMR monitoring. Monitoring of AB use in aquaculture will help to understand the current practices and the associated factors leading to the emergence of AMR [36]. Usually, the misuse/overuse of antimicrobials in fish farming in ponds and/or freshwater systems is due to a lack of training of farmers, poor farmer knowledge on the purposes of AB, and shorter farming experiences [36]. In 2017, global antimicrobial consumption in aquaculture was estimated at 10,259 tons. Projections indicate a 33% increase from this baseline, reaching 13,600 tons by the year 2030. The Asia–Pacific region dominates global consumption, accounting for an overwhelming 93.8%. This proportion is expected to remain constant from 2017 to 2030. Africa (2.3%) and Europe (1.8%) ranked as the second- and third-highest-consuming regions in 2017. Europe’s share is anticipated to decline to 1.7% by 2030, while Africa’s is predicted to rise by 13%, reaching 2.6%. Remarkably, Africa and Latin America demonstrate the most substantial relative increases in consumption, with growth rates of 50.9% and 50.6% (Figure 4), respectively, between 2017 and 2030 [40]. AMU monitoring is related to the collection of data on t",
+      "textSha256": "d411670ec6d292734bf726f457b67924b6d8c6dc7d5954491f8b65b1ec9e7c39",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:d51abd15ca286297fb5d4fd5f862ffc5e50c2287ba08cc5fb9b73a0da7f8ad9a",
+      "text": "vent oxidative stress in fish. For example, the EO of Melaleuca alternifolia has been shown to prevent the inhibition of splenic creatine kinase and pyruvate kinase activities caused by diseases, indicating its potential as a stress-reducing agent in aquaculture practices [144]. Lippia alba, commonly known as cidreira herb, is a native plant widely found in Brazil. Pharmacological research has demonstrated its analgesic, spasmolytic, and antibacterial properties, with no toxic effects observed in animals. Secondary metabolites in L. alba include flavonoids, tannins, iridoids, triterpenic saponins, resins, mucilage, and essential oil. Terpenoids, particularly mono- and sesquiterpenoids, serve various functions, including protection against oxidative damage and low oxygen levels [145].",
+      "textSha256": "d51abd15ca286297fb5d4fd5f862ffc5e50c2287ba08cc5fb9b73a0da7f8ad9a",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:d6b342df76b5d1e0a62703df6de6102e54dafc874a209273ca7eeccd15dc1114",
+      "text": "The most important aspects of AMR in aquaculture, including effective risk mitigation strategies within the OH approach have been presented and recommended as useful guidance for fish farmers and competent authorities. These encompass antimicrobial use in aquaculture, AMR emergence, AMR transfer and dissemination in aquaculture, clinical breakpoints and ECV, detection methods, and alternatives to antimicrobial treatment in aquaculture, as well as a summary of the most effective risk mitigation strategies for AMR in aquaculture and the One Health approach to tackle AMR in aquaculture from the holistic perspective.",
+      "textSha256": "d6b342df76b5d1e0a62703df6de6102e54dafc874a209273ca7eeccd15dc1114",
+      "section": "3. Results and Discussion",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:d8908ded4558817f8503a64ab5fdaf1ca06f74692a3543b8ca0ebdfd06be2390",
+      "text": "There are several ways that AMR can be transferred in aquaculture. For example, it can rapidly disseminate in aquatic bacterial populations through HGT [47,79]. Bacteria resistant to ABs harbor intracellular ARG, which often has the potential to be transmitted to different bacteria via HGT, leading to the emergence of novel AB-resistant bacteria [29]. This can occur through a variety of mechanisms, including conjugation, transduction, and transformation (Figure 2). The transmission mechanisms for ARG between bacterial organisms is elaborated in the further sub-paragraphs.",
+      "textSha256": "d8908ded4558817f8503a64ab5fdaf1ca06f74692a3543b8ca0ebdfd06be2390",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:da09f86976ecffa7291095e53b2496dd52661919969b88228609fa8054012159",
+      "text": "Transformation. It is based on uptake of DNA from the environment by a bacterium. Bacteria can take up DNA fragments released by other bacteria that have lysed, or they can take up DNA from the environment [81]. The DNA is then incorporated into the recipient bacterium’s genome through recombination. This is the least-efficient HGT mechanism, primarily because this process exposes DNA to the external environment outside the cell [81].",
+      "textSha256": "da09f86976ecffa7291095e53b2496dd52661919969b88228609fa8054012159",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:da5aa51f25c55f6279bd1282ccaa8ae1c9924518ec4cb7b9f0167f58ed9a3def",
+      "text": "Innovative Genetic Tools in Aquaculture. The genetics of farmed fish, by selectively breeding fish for disease resistance, is an alternative solution for disease prevention and for reducing the reliance on ABs [149]. Genomic selection (GS) employs genetic markers spanning the entire genome to compute genomic estimated breeding values for selection candidates [150]. By selecting fish with these markers, farmers can breed for disease-resistant strains. For example, bacterial cold.water disease (BCWD) provoked by Flavobacterium psychrophilum, stands as one of the most destructive afflictions in rainbow trout (Oncorhynchus mykiss) aquaculture. The utilization of licensed ABs for BCWD treatment amplifies production expenses, with the potential emergence of AB-resistant pathogens. The selective breeding of resistance to BCWD emerges as a viable strategy to address this issue with respect to economic losses, which is aimed at enhancing animal welfare and allowing the production of specific-pathogen-free (SPF) fish (raised in a controlled environment free from specific pathogens) [151].",
+      "textSha256": "da5aa51f25c55f6279bd1282ccaa8ae1c9924518ec4cb7b9f0167f58ed9a3def",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:dcf221285963a71bc80f0e47f46977c62ea6065c4824a06b6838974d5fd1a123",
+      "text": "This is related to the clear evidence of adverse human health consequences that led to increased episodes of treatment failures (including deaths) and increased severity and duration of infections that may occur due to resistant organisms resulting from excessive non-human usage of antimicrobials. To date, there is a scarcity of information and lack of research related to the development and transfer of AMR in fisheries, connecting the AMU in aquaculture and human health.",
+      "textSha256": "dcf221285963a71bc80f0e47f46977c62ea6065c4824a06b6838974d5fd1a123",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:de23d3f56341da4ce532db8d3b1bb89eef3cda1f84d99386097b9459bf9d7146",
+      "text": "AMR and drivers”, “AMR and socioeconomic”. The search was carried out for the years between 2000 and 2023. In total, 175 papers, guidelines and technical reports corresponding to the search algorithm have been extracted as a source of evidence-based information for this narrative review. Each source of information was checked by reading through the titles and abstracts of the search results to assess its relevance and eligibility for the given topic. Once a list of relevant articles had been selected, a “snowballing” technique was used to discover more comprehensive and relevant literature by including also the review of the references extracted from the initially searched articles. The selection criteria to identify the relevant articles within the scope of this review were as follows: (1) focus on antimicrobial use (AMU) in aquaculture and associated AMR, (2) risk mitigation strategies to prevent and control AMR in aquaculture, and (3) potential for improvement of inter-sectoral cooperation between environment, veterinary and health authorities within the One Health context to tackle the occurrence of AMR in aquaculture.",
+      "textSha256": "de23d3f56341da4ce532db8d3b1bb89eef3cda1f84d99386097b9459bf9d7146",
+      "section": "2. Materials and Methods",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:dfc615fdca91d391d6198caf98f8d86f41c12a0c7b4cc8844e4e04ed88e8a85e",
+      "text": "ic animals. Information on sample preparation, suitable diagnostic tests, import procedures, and physical-site specifications are given in these guidelines [164,165]. Regular monitoring and record-keeping of AB use (class of AB, dose, duration of treatment) can help identify trends and patterns in use to develop more effective AB stewardship programs.",
+      "textSha256": "dfc615fdca91d391d6198caf98f8d86f41c12a0c7b4cc8844e4e04ed88e8a85e",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:e958b630bdb8a38d37a4ff91009f263c862e032462c5e3dadd800608f414c93d",
+      "text": "In essence, AMR represents a microorganism’s capacity to withstand the growth-inhibitory or lethal activity of an antimicrobial, beyond the typical susceptibility of the specific bacterial species [3]. It is the result of interactions between the microbial cell, its environment and the antimicrobial agent [1]. When people or animals come into contact with resistant pathogens, they may be subjected to infections that are no longer responsive to the available antimicrobial treatment. This not only results in the worsening of patients’ health and potential fatalities, but also leads to an increase in healthcare expenses due to prolonged hospitalization, disabilities and the ongoing spread of diseases. Therefore, an indiscriminate use of antimicrobials across veterinary, agricultural, and medical sectors is a significant contributing factor to the development of AMR [1]. The World Health Organization (WHO) raised concerns about the alarming levels AMR in various parts of the world [2]. In a study on global burden of AMR using different bacterial pathogen-drug combinations it was observed that 4.95 million AMR-associated deaths occurred in 2019 and the six leading pathogens for deaths a",
+      "textSha256": "e958b630bdb8a38d37a4ff91009f263c862e032462c5e3dadd800608f414c93d",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:ed265338b89c5deda0523b83b3ae9f313b4fcc639b6c6260da04e35777154c5e",
+      "text": "Florfenicol. It is a relatively new AB, belonging to the class of phenicols, gaining popularity in aquaculture due to its effectiveness against a broad spectrum of bacteria and a lower risk of resistance development. It is frequently used to combat bacterial infections in fish, particularly those caused by Gram-negative bacteria [63]. The impact of florfenicol on AMR is multifaceted and can hinge on various factors, including treatment dosage and duration, frequency of use, and the specific bacteria involved. Several studies have indicated that employing florfenicol in aquaculture can indeed foster the development of AB-resistant bacterial strains [62,64]. To minimize the development of AMR linked to the use of florfenicol in aquaculture, it is imperative to exercise prudent AB administration and adhere to good farming-management practices. This involves utilizing appropriate treatment dosages and durations, reducing the frequency of usage, and enhancing hygiene and disease-management protocols.",
+      "textSha256": "ed265338b89c5deda0523b83b3ae9f313b4fcc639b6c6260da04e35777154c5e",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f0069bbfe6a8a5aad7fc85d494c1fd0eb9063be5b0277ef4d9afc01959c0d76b",
+      "text": "The use of antimicrobials, whether warranted or not, has the potential for the development of AMR among microorganisms. It is essential to acknowledge that antimicrobials are frequently employed worldwide for prophylactic purposes and as growth promoters in animal husbandry and agriculture [17]. People and animals regularly exchange strains of AB-resistant bacteria within the ecosystems in which they coexist. The EU introduced a ban on AB as growth promoters in animal feed as of 1 January 2006 [18]. In addition, as of January 2022, the routine use of antimicrobials, either for prophylaxis or treatment of animals is banned in the EU and it only allows the preventative use of antimicrobials, restricted only to individual animals requiring exceptional treatment. Therefore, antimicrobials can also no longer be applied as an alternative to and/or to compensate for the poor practices in livestock farming, such as hygiene and biosecurity [19]. However, outside of Europe many countries still continue to use AB growth promoters to this day [20,21].",
+      "textSha256": "f0069bbfe6a8a5aad7fc85d494c1fd0eb9063be5b0277ef4d9afc01959c0d76b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f06ac4f595cd2821d590510b84ffb6155f6c5efed10c0ed2a4ce749a42d05271",
+      "text": "Aquaculture is one of the fastest growing sectors of global agricultural production. This agricultural sector produces more than half of the worldʼs seafood, and production has grown globally at 6% per year since 2001 [8]. Currently, aquaculture provides 10% of the protein consumed globally, but that number is expected to grow to 50% by 2030 [10,23]. Aquaculture production is very complex and is under the influence of a large number of ecological, biological, cultural and socioeconomic factors. To reach the expected growth rate, global aquaculture will need to be subjected to a high degree of intensification, which frequently entails the use of antimicrobials (including ABs) for the treatment and prevention of diseases, increasing productivity and compensating for poor biosecurity measures implemented in fish farms [26,27,28]. The majority of aquaculture production occurs in low- and middle-income countries, where the control of the use of antimicrobials and their quality is at a very low level, and where there are many opportunities for people, animals and microorganisms from the environment to come into close contact [23]. AMU can be minimized in aquaculture when farms implement ",
+      "textSha256": "f06ac4f595cd2821d590510b84ffb6155f6c5efed10c0ed2a4ce749a42d05271",
+      "section": "3. Results and Discussion",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f0aedd990d74c98c83483455bede5d3943bb02a1f5e4ca9926fd84fb15889c97",
+      "text": "Contaminated feed. It is another way in which AMR can be disseminated in the aquatic environment. Aquatic animals, such as fish and shrimp, are often fed with feed that contains ABs or other antimicrobial agents to promote growth or prevent infections. Therefore, use of ABs in animal feed can influence the development of resistant bacteria in the intestines of aquatic animals which become carriers of resistant bacteria and genes [88]. These bacteria can then be released into the environment through the animals’ feces, which can contribute to the dissemination of AMR in the aquatic environment [53]. Further, the existence of antimicrobial-resistant bacteria within wild fish populations can occur via transmission of resistant organisms through water exchange between fish farms and adjacent natural habitats [9,36].",
+      "textSha256": "f0aedd990d74c98c83483455bede5d3943bb02a1f5e4ca9926fd84fb15889c97",
+      "section": "3.2. AMR Emergence, Transfer and Dissemination in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f2981a4710c71fe5b4639336470b5d0d112a70c90e6ffdef6286036c48ec4783",
+      "text": "[53,60]. This is the likely reason why salmon-farmed marine ecosystems have oxytetracycline-resistant bacteria as high as 25%, compared to less than 5% in non-salmon-farmed locations [53]. Therefore, it is crucial to investigate and regularly monitor the persistence of various ABs in both water and sediments.",
+      "textSha256": "f2981a4710c71fe5b4639336470b5d0d112a70c90e6ffdef6286036c48ec4783",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f2dd7fdaaa30e55b6414e8b3457c67bb4073a4efbaecafb7962386fb6c8aac05",
+      "text": "In addition to what has been previously explained, other synergistic actions should be used in an attempt to enable an integrated approach to combat AMR.",
+      "textSha256": "f2dd7fdaaa30e55b6414e8b3457c67bb4073a4efbaecafb7962386fb6c8aac05",
+      "section": "3.6. Risk Mitigation Strategies for AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f3490fb1828e6165880a5049a648ae570d87dd0f76c9efb955fbef4c7cc601cd",
+      "text": "The roots of the OH concept can be traced back to ancient civilizations that recognized the link between human health and the environment [166]. The formal recognition and promotion of this holistic approach occurred in the mid-20th century. The concept found its early expression in the fight against zoonotic diseases, such as rabies and brucellosis, where it became evident that addressing health issues in isolation failed to provide comprehensive solutions. As a holistic strategy that recognizes the interconnectedness of environmental, animal and human health, the OH approach became increasingly important in addressing the issue of AMR, particularly in the context of aquaculture (Figure 5). OH interventions in aquaculture to reduce the need for antimicrobials (ABs), include, as follows: (i) alternative disease management strategies, such as use of prebiotics, probiotics, vaccines, peptides and phage therapy; (ii) biosecurity measures to prevent the spread of disease; (iii) surveillance systems to monitor the use of ABs and the emergence of resistance in aquatic environments; and (iv) educating farmers and consumers about AMR risks and the importance of responsible AB use in aquacu",
+      "textSha256": "f3490fb1828e6165880a5049a648ae570d87dd0f76c9efb955fbef4c7cc601cd",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f4cb47150f2d2059a9ce0c7970a9ec3a974abcc70f2398d2b7409cd03fb6ac5b",
+      "text": "In 2006, a significant milestone in the fight against AMR occurred during the Joint FAO/WOAH/WHO Expert Meeting on AMU and AMR in Aquaculture, recognizing the critical hazards posed by antimicrobial residues and AMR in aquaculture [8]. A subsequent expert workshop held in 2008 identified seven major risk sectors related to aquaculture production [8,169], as follows: (i) pathogen risks, (ii) food safety and public health risks, (iii) ecological (pests) risks, (iv) genetic risks, (v) environmental risks, (vi) financial risks, and (vii) social risks.",
+      "textSha256": "f4cb47150f2d2059a9ce0c7970a9ec3a974abcc70f2398d2b7409cd03fb6ac5b",
+      "section": "3.7. One Health Approach to Tackle AMR in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:f62acf94b652fad641df5ec354d28ed0d4cc6e5623ba5952e89e073ed36bbe66",
+      "text": "There are several alternatives to the use of antimicrobials in aquaculture. The most important are prebiotics, probiotics, immunostimulants, vaccines, EOs, peptides and phage therapy.",
+      "textSha256": "f62acf94b652fad641df5ec354d28ed0d4cc6e5623ba5952e89e073ed36bbe66",
+      "section": "3.5. Alternatives to Antimicrobial Treatment in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/foods13152448:fb171ffb394791e32add312f0aa0558e8397e9c775de797406f125938334b7bb",
+      "text": "It is important to note that the afore mentioned classes of AB belong to both VCIA according to the WOAH classification, [50] and HPCIA and CIA in accordance with the WHO [51], with the addition of the newest WHO list of Medically Important Antibiotics (MIAs) providing the categorization of antimicrobials authorized for use in both humans and animals [51].",
+      "textSha256": "fb171ffb394791e32add312f0aa0558e8397e9c775de797406f125938334b7bb",
+      "section": "3.1. Antimicrobial Use in Aquaculture",
+      "source": {
+        "pmcid": "PMC11311770",
+        "doi": "10.3390/foods13152448",
+        "url": "https://doi.org/10.3390/foods13152448",
+        "title": "Antimicrobial Resistance in Aquaculture: Risk Mitigation within the One Health Context",
+        "authors": [
+          "Milan Milijasevic",
+          "Slavica Veskovic-Moracanin",
+          "Jelena Babic Milijasevic",
+          "Jelena Petrovic",
+          "Ivan Nastasijevic"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a6eb99cfaa9ac6eadbc2820abc41e92db5b0fe913cf70aa6df44a0a95ec421df",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11311770&retmode=xml",
+        "retrievalSha256": "816a6c9e97df8e37a17ced4fa8bbd2008782e138fefd377e30387edca0627c09"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

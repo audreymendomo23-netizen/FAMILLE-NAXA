@@ -1,0 +1,940 @@
+{
+  "source": {
+    "pmcid": "PMC6403375",
+    "doi": "10.1038/s41598-019-40081-z",
+    "url": "https://doi.org/10.1038/s41598-019-40081-z",
+    "title": "Improving maize grain yield by matching maize growth and solar radiation",
+    "authors": [
+      "Yunshan Yang",
+      "Wenjuan Xu",
+      "Peng Hou",
+      "Guangzhou Liu",
+      "Wanmao Liu",
+      "Yonghong Wang",
+      "Rulang Zhao",
+      "Bo Ming",
+      "Ruizhi Xie",
+      "Keru Wang",
+      "Shaokun Li"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+    "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+  },
+  "fragments": [
+    {
+      "id": "10.1038/s41598-019-40081-z:07a5655dfd9c227107fca22dfd3d42c2e5e41e1b5540226f1fa93ddb49401d72",
+      "text": "We used scaffolding and shading nets to build temporary shading sheds. Shading nets of different shade strength were designed and fabricated. The amount of solar radiation reaching a distance of 1.5 m underneath each shading net was measured with a Sunscan (SUNSCAN, Delta-T, UK) and the nets that achieved shading of 15%, 30%, and 50% of natural light were chosen for the experiments. The shading sheds were fixed in place about 1.5 m above the maize canopy in order to maintain the same microclimate conditions (except for solar radiation) observed in the unshaded portions of the field. The shading treatment period began at the silking stage and lasted until maturity because this is the key growth period that determines maize yield and this period is rainy season and decreases in solar radiation often occur during this period47,48. The silking stage was defined as the date when 60% of the ears showed silk emergence. Physiological maturity was defined as the date when the black layer appeared.",
+      "textSha256": "07a5655dfd9c227107fca22dfd3d42c2e5e41e1b5540226f1fa93ddb49401d72",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:0e0129b0d95dc3a5f14349208b2932b69452d149c4c323b4865dc4aa83653789",
+      "text": "We conclude that when the solar radiation during grain filling is less than 623 MJ m−2, increases in maize yield are primarily related to the amount of solar radiation during grain filling. In other words, the greater the solar radiation during grain filling, the greater the grain yield. When the solar radiation during grain filling is higher than 623 MJ m−2, increases in maize yield are primarily related to planting density. Therefore, low planting densities are more suitable for areas where the solar radiation during grain filling is less than 623 MJ m−2. However, in areas receiving greater than 623 MJ m−2 solar radiation during grain filling, radiation use efficiency can be improved by increasing planting density. XY335 yields gradually increased with increasing planting density, and did so more significantly than ZD958 yields. When the solar radiation during grain filling was higher than 623 MJ m−2, XY335 grain yield was higher than that of ZD958 at the same planting density. The maximum grain yield for ZD958 occurred at the planting density of 9.5 × 104–10.5 × 104 plants ha−1. However, when the planting density increased, yield decreased. This indicates that XY335 has a higher",
+      "textSha256": "0e0129b0d95dc3a5f14349208b2932b69452d149c4c323b4865dc4aa83653789",
+      "section": "Genotype, planting density, solar radiation, and their interactive effects on maize yield",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:2390e82719c358ba86cdd46e69c447f639a7baf1087a884e26f575bb6516c326",
+      "text": "Most researches have shown the effects of solar radiation on maize growth by conducting shading experiments13,21–23. Furthermore, different degrees and periods of shading have different effects on maize growth and development23. Previous studies had shown that shading caused maize grain yields to decrease significantly. In general, reductions in maize grain yields are greater with post-silking shading than before-silking shading21,24,25. Moreover, different maize genotypes show different responses to shading in terms of their growth and development. For maize varieties that are sensitive to weak light, the photosynthetic rate and fluorescence parameters of their leaves decrease greatly with shading, whereas varieties that are insensitive to weak light show only slight decreases in these two parameters. However, most previous studies were conducted in low solar radiation areas13, so any shading experiments performed in these areas would result in radiation levels below those that exist in any maize planting regions in China and other countries and therefore have little significance in real situations21–23. Furthermore, few studies have investigated the interactive and quantitative r",
+      "textSha256": "2390e82719c358ba86cdd46e69c447f639a7baf1087a884e26f575bb6516c326",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:26ba01328deae67d202bd90778e72b84d329cfdd72b2591b2dc3ab76006d5883",
+      "text": "Food security is fundamental for human survival and national security. By 2050, the global population is expected to increase to 9.2 billion from 6.5 billion today1. Population growth and expanding consumption will drive global food demand up by 50% by 2030, or double that of 2000 levels2. A primary strategy for maintaining food security in China and the rest of the world is to ensure adequate food supplies. Studies have shown that China’s future arable land is expected to decrease, whereas food consumption and demand are expected to continue increasing3. In the absence of major breakthroughs in farming systems and agricultural production, the most viable strategy to ensure food security is to continuously increase crop yields4. However, maize yield in China is lower than that in the Europe and the U.S.5. Adapting maize growth to the environment will be an important innovation which will match maize growth and the climate (solar radiation, temperature etc.) and increase total biomass and then grain yield.",
+      "textSha256": "26ba01328deae67d202bd90778e72b84d329cfdd72b2591b2dc3ab76006d5883",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:338591d46a86abb05ecef4554f4dacd5c66146846b826f5cba5475554c360512",
+      "text": "A split block design was used in this experiment, in which the main factor, side factor, and accessory factor were cultivar, planting density, and level of solar radiation, respectively. Maize was planted at three densities: 7.5 × 104 (D1), 10.5 × 104 (D2), and 12 × 104 (D3) plants ha−1. These densities were chosen because D1 is currently recommended in many regions of China, and because D2 and D3 are known to produce higher yields36,49. The shading levels were 50% of natural light (S-50%), 30% (S-30%), 15% (S-15%), and no shading (CK).",
+      "textSha256": "338591d46a86abb05ecef4554f4dacd5c66146846b826f5cba5475554c360512",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:452b7b0c5c7842f479ae56748066e0446cc3558143a536ec61cda3e12c50bec3",
+      "text": "The LAI of the two cultivars showed similar drecreasing trends with increased shading, although the trend was more significant for ZD958 (Table 4). There were no significant differences in the LAIs of the two cultivars at the different shade treatments at the D1 planting density. When planted at the D2 density, the LAIs of the two cultivars at S-50% were significantly lower than those of the other treatments. At the D3 density, the LAIs of the two cultivars at S-30% and S-50% were significantly lower than those at CK and S-15%. This indicates that leaves are more sensitive to changes in solar radiation at high planting densities and that low solar radiation accelerates leaf senescence at high planting densities.",
+      "textSha256": "452b7b0c5c7842f479ae56748066e0446cc3558143a536ec61cda3e12c50bec3",
+      "section": "Effects of different shading levels on maize biomass and leaf area index",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:525589acf9903485a3171e4a99089a033d6db6472f2156033a29ec5b3dee1deb",
+      "text": "In 2017, grain yields for the two maize cultivars at both sites in 2017 showed similar trends. Yields at Qitai in 2017 were slightly higher than in 2016 for the same treatments, whereas the opposite trend was observed at Yinchuan.",
+      "textSha256": "525589acf9903485a3171e4a99089a033d6db6472f2156033a29ec5b3dee1deb",
+      "section": "Effects of different shading levels on maize grain yield",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:5bbe30258314a6ed56bd9c2ff529e79564e6b31662c79f90357b1699e75fd81a",
+      "text": " per decade and effective sunshine hours decreasing by 1.28% per decade on average17. These declines are most severe in eastern China where total solar radiation has decreased by more than 6% per decade18–20. Declining solar radiation significantly affects maize growth at all growing stages, especially during grain filling and thus decreases grain yield21,22.",
+      "textSha256": "5bbe30258314a6ed56bd9c2ff529e79564e6b31662c79f90357b1699e75fd81a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:614ae3cfaa243ed5be39546be6f1b028c7101cedbd96f5569b2c718d75f8b43f",
+      "text": "elationships between solar radiation, planting density, and genotype. Therefore, Qitai and Yinchuan where the solar radiation resources were the most abundant in China were chosen as the experimental sites in this study which would be more meaningful for studying the effects of different solar radiation on maize growth by conducting different shading level experiments. Through experiments of different solar radiation levels during grain filling, planting densities, and genotypes, we studied the interactions and quantitative relationships between these factors and explored optimal planting densities and genotypes under different solar radiation conditions. Our hypotheses are: (1) as solar radiation increases, optimal planting density also increases and (2) different genotypes respond differently to changes in solar radiation. This study can inform best practices for achieving high-yield maize cultivation in regions with different solar radiation intensities in China and other countries in the world as well as in the face of climate change.",
+      "textSha256": "614ae3cfaa243ed5be39546be6f1b028c7101cedbd96f5569b2c718d75f8b43f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:6288406f9d837cb209c8b52ef81a73076a94f5e2ac502cb7b7e91a653f063dcf",
+      "text": "een shown to decrease after shading28. This study shows that LAI decreased under low light conditions. This indicates that leaves are more sensitive to changes in solar radiation especially at high planting densities and that low solar radiation at high planting densities can accelerate leaf senescence. LAI reduction of ZD958 was more significant than for XY335, which may have caused the earlier leaf senescence and lower yields observed for ZD958.",
+      "textSha256": "6288406f9d837cb209c8b52ef81a73076a94f5e2ac502cb7b7e91a653f063dcf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:69d2511cdd9dbc7f4f50f54470a6ebef22d617951a258cdeb6c428143702b59f",
+      "text": "Different planting densities can provide a better understanding of the interactions between solar radiation, density, and cultivars. The experimental plots were 11 × 10 m2 in size and each plot included 22 rows that were 9 m long. A 1 m wide walkway was set up between adjacent plots. Borders around each plot consisted of three additional rows on each of two sides of the plot, plus a 1 m long extension at the beginning and end of every row50. Sufficient water was applied to prevent water stress. Base fertilizers were applied at rates of 75, 150 kg ha−1 N as urea, 188, 225 kg ha−1 P2O5 (super phosphate), and 53, 75 kg ha−1 K2O (potassium sulfate) prior to sowing. An additional 300 kg ha−1 N was applied at both Yinchuan and Qitai during the growing season to prevent nutrient stress50. Weeds, diseases, and pests were controlled in the plots.",
+      "textSha256": "69d2511cdd9dbc7f4f50f54470a6ebef22d617951a258cdeb6c428143702b59f",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:6be3f80687a8ee1a96294fff209915bbb5deabb55f8da9076c32e313f1192ae4",
+      "text": "sed sharply and inter-plant competition for limited solar radiation resources was exacerbated, and photosynthetic capacity of leaves decreased especially the lower leaves in the canopy14–16.",
+      "textSha256": "6be3f80687a8ee1a96294fff209915bbb5deabb55f8da9076c32e313f1192ae4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:6eea3a0bd659d9e45c563ec98a688abf80cac055607fc0b3ee0a10864bb51b87",
+      "text": "e highest yields were different. In areas where solar radiation during grain filling is less than 615 MJ m−2 for XY335 and 630 MJ m−2 for ZD958, increasing planting density does not increase yields. When solar radiation during grain filling was less than 486.9 MJ m−2 for XY335 and 510.9 MJ m−2 for ZD958, yields followed the order of D1 > D2 > D3 and the best planting density was 75,000 plants ha−1, with average yields of 13.36 Mg ha−1 and 11.09 Mg ha−1, respectively; when solar radiation during grain filling was higher than 549.5 MJ m−2 and 605.8 MJ m−2, respectively, yields decreased in the order D3 > D2 > D1 and the appropriate planting density was 120,000 plants ha−1, with average yields of 20.58 Mg ha−1 and 19.65 Mg ha−1. With sufficient solar radiation, maize yields at the D3 planting density continued to increase. In contrast, yields at the D1 and D2 planting densities decreased as solar radiation increased. Several reasons could explain this phenomenon. On the one hand, when solar radiation is not a limiting factor, a high planting density can improve light interception; while at low planting densities, excessive solar radiation can result in photoinhibition and decreasing y",
+      "textSha256": "6eea3a0bd659d9e45c563ec98a688abf80cac055607fc0b3ee0a10864bb51b87",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:73fe74e64db51df84947534398a1683f5d52cc05c51138ef455d7cf67729befc",
+      "text": "Practices that increase planting densities can effectively improve maize yields regionally and achieve high yields on a worldwide scale33,34. Maize planting densities are being increased year by year in many maize producing countries, including the United States and China35. However, some researchers have discovered that excessively high planting densities negatively affect the light and temperature environment within the maize canopy14,15,20. Improved maize yields are best achieved by instituting reasonable planting densities and improving yield per plant11,35. Climate conditions in different maize planting areas in China differ significantly and influence optimal maize planting densities in these regions. Maize planting densities in northwestern China are significantly higher than in other regions, which is consistent with the distribution of solar radiation in China14,36. In this study, maize plots were subjected to different degrees of shading that simulated different degrees of solar radiation in different maize planting regions. Our results showed that for different genotypes and different levels of solar radiation during grain filling, the planting densities that achieved th",
+      "textSha256": "73fe74e64db51df84947534398a1683f5d52cc05c51138ef455d7cf67729befc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:828159faeae77c40c61d305f75fb5987911662579a337417431635f705de03d7",
+      "text": "Most studies on the effects of solar radiation on maize growth have examined shading treatments15,22–25. These studies have shown that reductions in solar radiation resulted in reduced maize yields and that the maize yield reductions increased gradually with decreasing solar radiation26. The largest yield reductions in summer maize yields due to shading occurred during silking27–29. In this study, maize yield decreased with decreasing solar radiation. Under the S-50% treatment, grain yield was the lowest. In addition, high density planting is an effective way to increase maize yields in modern maize production, but excessively high planting densities can exacerbate inter-plant competition for limited resources and eventually reduce maize yields. This study shows that reductions in solar radiation at different planting densities leads to different degrees of reduced yield, and that yield reduction increased with increasing planting density. For example, grain yield at the D3 planting density was the lowest under the lowest solar radiation condition of S-50% treatment. This is mainly because of that after shading and increasing planting densities, solar radiation in the canopy decrea",
+      "textSha256": "828159faeae77c40c61d305f75fb5987911662579a337417431635f705de03d7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:88c8646061e632390e86e0940654f33a6d6b6f59c2a9af4aa09e95b1c87ddeb2",
+      "text": "Statistical calculations were performed using Microsoft Excel (Office 2010). Analysis of variance (ANOVA) was used to test the differences between grain yield, biomass, and leaf area index (LAI) under the different shade conditions, planting densities, cultivars, sites, and years using SPSS ver. 21.0 (SPSS Institute Inc., US). Data analysis steps were as follows: (1) the treatments and the corresponding yield data were input into SPSS data analysis view and (2) “One-Way ANOVA” analysis at a 0.05 level of probability followed by Duncan test method was chosen to compare these differences.",
+      "textSha256": "88c8646061e632390e86e0940654f33a6d6b6f59c2a9af4aa09e95b1c87ddeb2",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:9199ca1f17ec31f7b7b8376419c1ae098b01f769f17a7e438947f59f705efd1b",
+      "text": "35 utilized weak light more efficiently than ZD958 and showed a greater potential to increase yield under high solar radiation conditions. The findings in this study can be useful not only to maize producers in regions with different solar radiation conditions but also to plant breeders.",
+      "textSha256": "9199ca1f17ec31f7b7b8376419c1ae098b01f769f17a7e438947f59f705efd1b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:92096cd506ffa0c3dae3981f8d771677ffc683b12f58f07c91d1f05b4dbb82fd",
+      "text": "Solar radiation drives crop photosynthesis, the formation and development of plant organs, and crop yields. Solar radiation is a primary determinant of potential crop productivity6–9, so increases in crop yields can be achieved by improving radiation use efficiency. Maize is a high light-use efficiency crop, with more than 95% of its dry matter formed through photosynthesis10. Modern maize production is based on high planting densities11. Climatic conditions, especially solar radiation, significantly affect maize growth and optimal planting densities12–14. Maize cultivation is widespread in the world and solar radiation and planting densities vary significantly among different maize planting countries and regions14–16. For example, in China solar radiation in the west region is more abundant than that in eastern region. As a result, grain yields and planting densities in the west are higher than in the east14,17. In recent years, due to climate warming, global solar radiation has shown a decreasing trend, with average declines of 1.4–2.7% per decade17–20. China is one country that has experienced severe declines in solar radiation, with total solar radiation decreasing by 4.5 W m−2",
+      "textSha256": "92096cd506ffa0c3dae3981f8d771677ffc683b12f58f07c91d1f05b4dbb82fd",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:9275bf66f9db3b423bfc554eabfc488b8a3b18ab658740923ff998ab249d40ac",
+      "text": "In recent years, global warming caused many problems, such as drought, high temperature, and decreased solar radiation etc17–20,44,45. Global total solar radiation has shown a downward trend as global warming increases, and climate change has reduced maize yields. In China, for every 10% decrease in solar radiation, the average reduction in maize yields is 9.1%46. When solar radiation is not a constraint, grain yields can be improved by increasing planting densities. This study shows that it is possible to mitigate the effects of reduced solar radiation by selecting low-light tolerant cultivars and moderately reducing planting densities. These findings provide theoretical knowledge for achieving high-yield and high-efficiency cultivation of maize in response to future climate change conditions.",
+      "textSha256": "9275bf66f9db3b423bfc554eabfc488b8a3b18ab658740923ff998ab249d40ac",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:9453234fa943e82ca3842a5af9399c7207e7932929de475092fb3596a968b89d",
+      "text": "In 2016, XY335 grain yields in plots planted at the D1 density and under the CK, S-15%, and S-30% conditions were significantly higher than the grain yield under S-50% at Qitai; however, when planted at the D2 and D3 densities, XY335 yields under the CK and S-15% conditions were significantly higher than under S-30% and S-50%. For ZD958, yields under the CK and S-15% conditions were significantly higher than under S-30% and S-50% at the D1 planting density; however, yields under the different shading treatments at the D2 and D3 planting densities decreased in the order CK > S-15% > S-30% > S-50%. Shading produced similar changes in yields for the two cultivars, although ZD958 yield reductions were more significant. At the same planting densities, ZD958 grain yields at Yinchuan under different shading treatments decreased in the order: CK > S-15% > S-30% > S-50%.",
+      "textSha256": "9453234fa943e82ca3842a5af9399c7207e7932929de475092fb3596a968b89d",
+      "section": "Effects of different shading levels on maize grain yield",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+      "text": " yield potential than ZD958 under sufficient solar radiation conditions. When solar radiation is not a constraint, XY335 grain yield could be improved by increasing planting density.",
+      "textSha256": "9f63f625ae3a733c37b6f5b962946b7692b161534022b2112d1a8fecb4c7fd0b",
+      "section": "Genotype, planting density, solar radiation, and their interactive effects on maize yield",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:a19345e814ed8b9a4ae8a405fc41930bb8fa2d71e9c3526b3f34979e9e2bc736",
+      "text": "This experiment was conducted in 2016 and 2017 at Qitai Farm (Qitai, Xinjiang Uygur Autonomous Region, China) and Ningxia University Farm (Yinchuan, Ningxia Hui Autonomous Region, China). Two widely grown maize cultivars, zhengdan 958 (ZD958) and xianyu 335 (XY335), were used in this research. Only ZD958 was planted at Yinchuan in 2016. Dates for the different stages of phenological development at Qitai and Yinchuan in 2016 and 2017 are listed in Table 1. After shading, the quality of incident light in the maize canopy has been found to remain unchanged47,48. The geographical locations of the sites and their climatic conditions during the two maize growing seasons are listed in Table 2. Meteorological data for the 2016 and 2017 maize growing seasons were obtained from meteorological stations located near the experimental sites.",
+      "textSha256": "a19345e814ed8b9a4ae8a405fc41930bb8fa2d71e9c3526b3f34979e9e2bc736",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:abfb2bd4ad8a6f56c62a1b62befa5c071fefbe370414d04e9ea4a41d6be772ba",
+      "text": "At the physiological maturity stage, an area of 8 m2 was harvested manually from the center of each plot (central four rows, 2 m long) and grain weight was measured. The grain moisture content was determined using a portable moisture meter (PM8188, Kett Electric Laboratory, Tokyo, Japan). Grain yield was determined at 14% moisture content. Aboveground dry matter at physiological maturity was measured by sampling five successive plants in the center row of each plot. Plant samples were dried at 80 °C to a constant weight. Leaf area was determined after 40 days of shading using a Portable Laser Leaf Area Analyser (CI-203; CID Bio-Science, US).",
+      "textSha256": "abfb2bd4ad8a6f56c62a1b62befa5c071fefbe370414d04e9ea4a41d6be772ba",
+      "section": "Sampling and measurements",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:b1a8de755dd4eb20a6d5c3f86a1c3b696c3b5594d8b261a791bca687e496fe36",
+      "text": "ields37. On the other hand, under conditions of limited solar radiation, assimilation at the D1 and D2 planting densities primarily achieves grain filling, whereas assimilation at the D3 density primarily achieves plant maintenance. Therefore, within a narrow range, low planting densities can produce higher yields than high planting densities under low solar radiation conditions14,36.",
+      "textSha256": "b1a8de755dd4eb20a6d5c3f86a1c3b696c3b5594d8b261a791bca687e496fe36",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:b8fa55df600e12bd1fabbfe43038f169584776a9e7391eb9f23073faac528a12",
+      "text": "While rice and wheat yields have improved largely because of an increasing harvest index since the Green Revolution, maize yield increases are mainly attributed to large increases in total aboveground dry matter accumulation2,4,9. Previous studies have shown that maximum total biomass decreases under shade and that yield and dry matter accumulation decreases to different degrees correspondingly30. This study demonstrates that shading caused dry matter production of the two cultivars to decrease, but the trend was more significant for ZD958. The decreasing trend in dry matter production was similar to that of grain yield, which indicates that dry matter production is a primary cause of changes in grain yield. LAI is an agronomic variable that summarizes the complex combination of internal and external factors that influence the structures of plant canopies, which are strongly influenced by interactions between plant genotype and environmental factors31. Previous studies have shown that maintaining a green canopy and delaying leaf senescence prolongs photosynthesis for grain filling, and that high planting densities can accelerate leaf senescence32. LAI and chlorophyll content have b",
+      "textSha256": "b8fa55df600e12bd1fabbfe43038f169584776a9e7391eb9f23073faac528a12",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-40081-z:e1795aeee45a53f22a0fc06b7c910b6424834187fa3c43cb94d8b3da51758a57",
+      "text": "Previous studies have shown that different hybrids and their parents perform differently under weak-light stress. However, most weak-light resistant hybrids tend to be more tolerant of high planting densities25,38–42. Some researchers have found that flat-type hybrids are more sensitive to shading than compact hybrids20,43. The current study showed that different maize hybrids responded differently to different levels of solar radiation. Under the same solar radiation conditions, XY335 yields were higher than ZD95827. Yield differences between the two cultivars were mainly influenced by solar radiation and not by growth duration, as evidenced by the fact that ZD958 produced lower yields than XY335 even though ZD958 has a longer growth duration. ZD958’s yield under S-30% at low planting density, as well as under S-15% at medium planting density, was significantly lower than the CK condition. However, yield reductions for XY335 under the same conditions were not significant27. In the current study, maize yield decreased significantly with shading and the degree of decrease differed by cultivar. Yields of the two hybrids increased as solar radiation increased during grain filling. XY3",
+      "textSha256": "e1795aeee45a53f22a0fc06b7c910b6424834187fa3c43cb94d8b3da51758a57",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6403375",
+        "doi": "10.1038/s41598-019-40081-z",
+        "url": "https://doi.org/10.1038/s41598-019-40081-z",
+        "title": "Improving maize grain yield by matching maize growth and solar radiation",
+        "authors": [
+          "Yunshan Yang",
+          "Wenjuan Xu",
+          "Peng Hou",
+          "Guangzhou Liu",
+          "Wanmao Liu",
+          "Yonghong Wang",
+          "Rulang Zhao",
+          "Bo Ming",
+          "Ruizhi Xie",
+          "Keru Wang",
+          "Shaokun Li"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "4d125875179b7c4ed4ae352e343598bce8d51c894b6a30028e9a8ba354d01a0a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6403375&retmode=xml",
+        "retrievalSha256": "a2ac1a986d77815ce662526622227c26a4b9c60e84ea8592c59631965b0e884f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

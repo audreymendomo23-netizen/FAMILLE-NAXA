@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "origin": {
-    "run": "48779553217",
-    "sha": "16a11517bbdab3dd9e1d7bcfc94033fb19086d38",
-    "priorArchiveArticles": 141
+    "run": "48790870840",
+    "sha": "1be0617d79baa8434769a3b40a5d661867587181",
+    "priorArchiveArticles": 142
   },
-  "articles": 142,
-  "indexedArticles": 142,
-  "fragments": 7459,
+  "articles": 166,
+  "indexedArticles": 166,
+  "fragments": 8725,
   "scienceValidated": false,
   "adviceAuthorized": false,
   "records": [
@@ -108,6 +108,36 @@
       "fragments": 73
     },
     {
+      "doi": "10.1016/j.gfs.2020.100488",
+      "file": "f8005700db839dbf77056d36709f2b4204badafd95acfbb8cc5bf68215dee63c.json",
+      "sha256": "ed87b8f09972fb3ec5bad58b86d566f0ab48cd24a55d0b9c8e49de4824727511",
+      "fragments": 83
+    },
+    {
+      "doi": "10.1038/s41467-021-25655-8",
+      "file": "188b6a83390d7c652e63c395e2a2d83295618df0f046c65b968aad0c26fcc43f.json",
+      "sha256": "f517268f6c51be062b21a58b83fccecdb10dbf2277190a4c1bf44f459c6bd95d",
+      "fragments": 51
+    },
+    {
+      "doi": "10.1038/s41467-021-25675-4",
+      "file": "f91a734655714bc83dcc3c08932560586dc10c9247422e09c9f3bdee5580e3cf.json",
+      "sha256": "723c2c87cea195b719a2e8f2108a5e3cc89007e205954ecbf24d3efa136aaf7a",
+      "fragments": 63
+    },
+    {
+      "doi": "10.1038/s41598-019-40081-z",
+      "file": "4c03164715645e0a7d9501901d0e5c408d69d5c29011cf55c97d69946c0ba0af.json",
+      "sha256": "dc9e9cb546a5cbbd24aa15ff315b658087c3745d6cd73a8d7b59dff997316b25",
+      "fragments": 26
+    },
+    {
+      "doi": "10.1038/s41598-019-42556-5",
+      "file": "e6a2ad9be413309ba9840e13cb23d27c87f7bb22aebbd80e0b37f172c5b3b2d0.json",
+      "sha256": "5a88ae8f618980ef34800255bb3ff0263b4f7bc0ccbbc027c5e98fa50edbc84a",
+      "fragments": 54
+    },
+    {
       "doi": "10.1039/d6na00910g",
       "file": "dc210755496c30247fcf78ae0eaddce1c0416135a5fcdaa552f51c7fe0192679.json",
       "sha256": "803a508682dba1f7d663fc5cc358bd87a0aec5a211031646606365a27d565e4b",
@@ -130,6 +160,18 @@
       "file": "5f8a78585458920ce902c1b97bbfad9b01db12038ca382ba6e4fe8e6f8b736d6.json",
       "sha256": "a261272a5465a7c6b23ad4910ce6b4620ecde07db0721d863e9140568dee70b3",
       "fragments": 75
+    },
+    {
+      "doi": "10.1093/af/vfy001",
+      "file": "cef56c7539b67da507dfbefdd603f12b5bcce794ef0aa2c406ab07b309f0fc1c.json",
+      "sha256": "143099960044f2739ca083ab46e61586282f1b7971ab7309571a65b4b2ab7e1d",
+      "fragments": 36
+    },
+    {
+      "doi": "10.1093/af/vfy034",
+      "file": "10cf00deac08819815bdcedf3a12c611cdac4688b0078c987d04583159b6c532.json",
+      "sha256": "af35c78b723ba78fc7941986bb49b818d455433fb0e68bf08232e25726009bfe",
+      "fragments": 36
     },
     {
       "doi": "10.1093/conphys/coag100",
@@ -162,10 +204,22 @@
       "fragments": 47
     },
     {
+      "doi": "10.1093/jxb/ert370",
+      "file": "284bf06e6be0cb1c2f728690f4158c3d162d2cb9b70bed80629fd5c2e2682252.json",
+      "sha256": "82dd88c3305af087969e7cf7c615aa908b179411539c56aa4427a10cffedfad4",
+      "fragments": 60
+    },
+    {
       "doi": "10.1093/tas/txag183",
       "file": "16055300d66b8702db6158971c8ed97b3006dd88374bfbc3acccd8daca02e289.json",
       "sha256": "846e79c7b945d0d661c87cd85a9e312a53dc5d91cb8509730f96a974ea30bacd",
       "fragments": 47
+    },
+    {
+      "doi": "10.1098/rspb.2020.0184",
+      "file": "6fa54745dd0064539c4df3f690ed7cb79b23035c5a13c968e7f09a50f80f9134.json",
+      "sha256": "5dcd9f8d2fbe88a2bf09cb0593f87b1cf2bc1f93605546f43d1bd38ba6070862",
+      "fragments": 24
     },
     {
       "doi": "10.1111/age.12680",
@@ -184,6 +238,12 @@
       "file": "81a1af5631e18577d42ac503948061df86bd153d07c10bbaa0ae58c1227f1de8.json",
       "sha256": "c1de876c6cb1d8521206d0a1570f18349522a28b60b981bb86a2f8cd106cde7e",
       "fragments": 52
+    },
+    {
+      "doi": "10.1111/nph.14400",
+      "file": "9c3a4e57e5fa432ebbb012f767c8aae8c56384dfc56d1e56028a52ddc9ab54fe.json",
+      "sha256": "d0c86c5cdf21b26b4ed917e81cbe9e52e1b9fc86ff4cfd9129eae6ea7d68713c",
+      "fragments": 48
     },
     {
       "doi": "10.1111/nph.71669",
@@ -240,6 +300,12 @@
       "fragments": 40
     },
     {
+      "doi": "10.1186/gb-2013-14-9-r103",
+      "file": "0a3e80cf3be79fb938aa9556827b0b23920c1e84a5fb712e5b149e6ebd7515d5.json",
+      "sha256": "414e549a7183910f9992f6009033e69fee7b38d300fd597693d0bcb86dc67a89",
+      "fragments": 66
+    },
+    {
       "doi": "10.1186/s12870-026-09975-9",
       "file": "ed9c8bf6b9790e56c90a2ab658578f523ab4e37e3eab2240e41ee162e7955f3d.json",
       "sha256": "629eb98bfc2233b0bb8eb1cd086db3689711719368b7c5afcab13f20392f71cf",
@@ -280,6 +346,12 @@
       "file": "6c95831e624b2b3d01463ecd7114e25acd49d8124b59a7f97ae47a2211e8ef8c.json",
       "sha256": "6958a83549126fb61f178782c0abf3577368e830322e98a0b691d77fced955bc",
       "fragments": 26
+    },
+    {
+      "doi": "10.1371/journal.pone.0042724",
+      "file": "df88a4869fd04e5206e30893c5808ae603bd45291204cdce50b5648c4b243171.json",
+      "sha256": "1f3a67176b8542f6a0c9d001e1f30e51d6c9d4589d29ed0623eaebf85ab82a58",
+      "fragments": 41
     },
     {
       "doi": "10.1371/journal.pone.0044504",
@@ -336,6 +408,12 @@
       "fragments": 42
     },
     {
+      "doi": "10.1371/journal.pone.0156362",
+      "file": "f36c7787de51a3fbdba4a79d9680c624c1229c9b19833ec7a75a533d11dacc40.json",
+      "sha256": "4358ce38aff22261a6d8aa94feda4147b097a81fa6400bf8c16ab5abd9fa32e9",
+      "fragments": 32
+    },
+    {
       "doi": "10.1371/journal.pone.0168624",
       "file": "29285d001a3ff06265755f31d2dd1e7759c95e5fa3031ce312647c46f6f249cd.json",
       "sha256": "8050cbb4af34fcec29a799e8d877a77fc7bb30e2fc86c140e9e2bbf6a50ba2c0",
@@ -346,6 +424,12 @@
       "file": "882ec150799bb22ce4a368a57260c8f95a8a821235bc6625b4507030400df6ca.json",
       "sha256": "915ca8d6a674cbb0bc4e8890038511fc9e2e4d7838d1762a63cf5f94dd5adcfb",
       "fragments": 25
+    },
+    {
+      "doi": "10.1371/journal.pone.0177675",
+      "file": "e0a7f682627c436deadd52868349894f66ae3e54647a9080f911622acb8bb9af.json",
+      "sha256": "6f365d54bfe70c99f7278d2a7d14b2f671102d8337cbc57d0cbe6232ec2ca6bd",
+      "fragments": 77
     },
     {
       "doi": "10.1371/journal.pone.0183293",
@@ -376,6 +460,12 @@
       "file": "4f328bf14fd0c93255c72ac59cca0c27f0bac41a96d37bc2a4ccdabdf6492e99.json",
       "sha256": "d1dd4747361086d1b2f78a8469fd8492c7d7275b488a1b328925ef1f747b168e",
       "fragments": 26
+    },
+    {
+      "doi": "10.1371/journal.pone.0227055",
+      "file": "87779f6357a304e007122bca5cd1328b5f2fcd52b24cbe87e925ec8cf133c809.json",
+      "sha256": "6f94a3f68815c3f277990a2fc42970bedacad1607a834aea06fb24df74db2ad7",
+      "fragments": 42
     },
     {
       "doi": "10.1371/journal.pone.0248772",
@@ -508,6 +598,18 @@
       "file": "8bc5dce1e89b8dfa1c60f8d0d9e30d8cce6c5490f8ccfe00c1de927d483fbd2d.json",
       "sha256": "bef2e40aecbe32fef53276a49fa03652a02cd364c6fd6384c7002f58dc47805d",
       "fragments": 39
+    },
+    {
+      "doi": "10.3389/fcimb.2020.00288",
+      "file": "73a030ec235f7f76e4fbe7841d0e3872a35fa502ffbcaba3fc8fe573c4587771.json",
+      "sha256": "b13cef2b07447270fc945c738f10c7a39ada3ff27795650f7e1ebdbbbd88d25a",
+      "fragments": 78
+    },
+    {
+      "doi": "10.3389/fgene.2020.614688",
+      "file": "4f640a5e03ebd8766e8a33ead226b4479936a5aa5039b13dcf6c04fe86ad5a83.json",
+      "sha256": "b2f907102f8b5afcb47e1affd5fc3fc78806e9c3531b7e1583f581bc9f8915ba",
+      "fragments": 81
     },
     {
       "doi": "10.3389/fgene.2026.1970588",
@@ -756,6 +858,18 @@
       "fragments": 60
     },
     {
+      "doi": "10.3390/foods11233925",
+      "file": "d67172831b634fed5fd849f4fd169b67740da952ad7a15f23604550c6556f576.json",
+      "sha256": "c25acfa419a459ca91e3ecaccae8f9d1483e33cf8757dea094e0291c62cf77ca",
+      "fragments": 82
+    },
+    {
+      "doi": "10.3390/foods13152448",
+      "file": "667ceac2469b8bcbadad12217b3d8edaee537a3741f68a4fe71e38e1134caf70.json",
+      "sha256": "3b2da681be1ba0eb0502231571e67f7cc07dd9ff0d80a7bb5a66e98dec35f7ce",
+      "fragments": 89
+    },
+    {
       "doi": "10.3390/foods15224103",
       "file": "4f80863b9fb37578cee72ae24e3bce54a3d9776adc49b69c18e35417b4101e3a.json",
       "sha256": "16697237a4f7fb32bfba105b34379f9fd07004ae2ceaf1d3a3359af8b7426652",
@@ -774,10 +888,28 @@
       "fragments": 84
     },
     {
+      "doi": "10.3390/ijms12020917",
+      "file": "d7eb060baa64e711f9e7512ea1deed84b0c51bc52452cde33bedf429b58d9d5e.json",
+      "sha256": "66228eaff2368c040f00aa3f2a705e8d354cfbb404ded3cea6b7b50558b7c178",
+      "fragments": 16
+    },
+    {
       "doi": "10.3390/ijms13044412",
       "file": "b408b65cc91b3995f8274f540da20b16cac49a2d3ea949a8c440bafa170689d7.json",
       "sha256": "39d11cc7088457f1dd31428e1051b4ae254dbe50b985d25e4a381d2a87c9e194",
       "fragments": 12
+    },
+    {
+      "doi": "10.3390/ijms231710046",
+      "file": "3c49272b37de52651fad1b9a0f007c73364a3dabcd87534fb644d52fcaab7fa5.json",
+      "sha256": "f5cdc3a88f551f4714f3fba5d1f1d030f79491a762d9f4e53a419905ec0c1163",
+      "fragments": 33
+    },
+    {
+      "doi": "10.3390/insects14030278",
+      "file": "2cfe61aa50863519963860ac0895f4f2ba398b7e3f3296a806a13659a95d00cb.json",
+      "sha256": "420c5024772e0cc23fb4362e47513b838689357f2750aa06bb481420cd43971e",
+      "fragments": 33
     },
     {
       "doi": "10.3390/insects17111129",
@@ -796,6 +928,12 @@
       "file": "22f89835b585bf1f545b742f219f13662d34a86d1433c46b3201dcadc939d21e.json",
       "sha256": "99dce15fc696a11681b9f305bf127ce8377cc18f92cc86b633087fd6f82dc883",
       "fragments": 23
+    },
+    {
+      "doi": "10.3390/metabo10050187",
+      "file": "6c2f0bb39bfaff91f4b5eb61b83e6b875f87265bd46513510dd408ffb91405ae.json",
+      "sha256": "928c90044a62af97459addfd4dd95e02774ff025c5ff21ba3cc5c470f9cd7e61",
+      "fragments": 56
     },
     {
       "doi": "10.3390/metabo16110815",
@@ -832,6 +970,12 @@
       "file": "7a26ca65c98493519166a4486885862eac188399f83011e5096c25654d56b7e3.json",
       "sha256": "e54fd47fbe710a67c46afc2bfe9bbe8ed6a0c6285229a0cd8422828b59fa8416",
       "fragments": 47
+    },
+    {
+      "doi": "10.3390/plants9050614",
+      "file": "332fcb5dcee7bd78de8b1ee19f0909c22058e58c0cf2dd594b52ac1e7fc6ad8c.json",
+      "sha256": "fe9170ba91a18dfc8c3e7a6fb5ec7b979f35b4e1dd6ba96fdaf18973d3da9ffa",
+      "fragments": 59
     },
     {
       "doi": "10.3390/s26227111",

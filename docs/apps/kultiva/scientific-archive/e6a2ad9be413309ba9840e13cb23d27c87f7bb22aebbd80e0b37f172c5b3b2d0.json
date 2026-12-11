@@ -1,0 +1,1546 @@
+{
+  "source": {
+    "pmcid": "PMC6478868",
+    "doi": "10.1038/s41598-019-42556-5",
+    "url": "https://doi.org/10.1038/s41598-019-42556-5",
+    "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+    "authors": [
+      "Nicholas R. Patton",
+      "Kathleen A. Lohse",
+      "Mark S. Seyfried",
+      "Sarah E. Godsey",
+      "Susan B. Parsons"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+    "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+  },
+  "fragments": [
+    {
+      "id": "10.1038/s41598-019-42556-5:002bfa0340a4ef25343a2b9eb49283b058689aca038b0fcb2717329b34198ea9",
+      "text": "fore reflect differences in carbon fluxes in and out of these different spatial domains and positive feedbacks associated with higher soil moisture, greater productivity, and more carbon inputs to soil. Findings from humid42 and dryland studies20,40,41 support these inferences showing increased surface SOC storage on the north- compared to south-facing aspects.",
+      "textSha256": "002bfa0340a4ef25343a2b9eb49283b058689aca038b0fcb2717329b34198ea9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:0fee0926932ba826fd67e8a9caa4f2f4fa33007fbe65a0c4c9e78a1dfbddb85d",
+      "text": "served total SOC. To evaluate the spatial distribution of total SOC within the catchment, we applied the two linear functions for each aspect to a 3 m DEM curvature using ArcGIS Spatial Analyst “raster calculator” tool. We determined the total sum of the carbon stocks for the entire catchment, north- and south-facing aspects, and divergent, convergent and planar topography using ArcGIS Spatial Analyst “zonal statistics” tool. We limited our research to the hillslope portions of the catchment dominated by diffusion-like processes such that all rock outcrops and stream channels (accumulation area ≥6000 m2) were not included in the estimates of total SOC inventories.",
+      "textSha256": "0fee0926932ba826fd67e8a9caa4f2f4fa33007fbe65a0c4c9e78a1dfbddb85d",
+      "section": "Curvature- SOC relationships",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:12cf96ae3ac308b83c9ad230f1ba449cd4b2980eae8933ed8a75422c2236918e",
+      "text": "Soil carbon (C) is a source of large uncertainty in both C cycling and global climate models1–6 with current global soil C estimates ranging from 1500–2400 Pg C7. Much of this uncertainty arises from the challenge of upscaling often highly spatially and temporally heterogeneous soil C stores measured at point scales to the landscape and global scale8–10. In particular, distributing soil organic carbon (SOC) stocks is difficult in complex terrain because of considerable heterogeneity associated with topography and soil thickness. Indeed, investigations of total catchment SOC inventories rarely quantify soil thickness despite a growing number of studies pointing to its importance in driving hydrologic and biogeochemical processes11 and deep (>1 m) soil carbon storage12–14. The lack of SOC stock data at depths >1 m mostly reflects the physical and monetary cost of excavating soil below this depth. New methods that can predict variations in SOC inventories across complex terrain would improve estimates of carbon at the local to global scales13,15,16.",
+      "textSha256": "12cf96ae3ac308b83c9ad230f1ba449cd4b2980eae8933ed8a75422c2236918e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:157c0ff3838b19d3562183506c9c84e57bd3dc67a32d7d48254886a82940e3d2",
+      "text": "s distribution remain critical needs. Topographic controls may be especially important in dryland systems, where microclimate and redistribution of water, and thus soil thickness, are often strongly related to topographic characteristics33–35.",
+      "textSha256": "157c0ff3838b19d3562183506c9c84e57bd3dc67a32d7d48254886a82940e3d2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:1957ce1fc18039828d44e1d5b8e335b8ea429cec82347c8aaea9725dd176a118",
+      "text": "Our findings of similar linear SOC-curvature as well as SOC-thickness relationships across our cross-site dataset (Fig. 6) indicate that these linear relationships are more general than appreciated, though determining the mechanisms underlying these patterns remain a challenge. Yoo et al.48,49 and Wang et al.50 explored in detail the processes underlying the strong association of SOC stocks with curvature and thickness and concluded that site-specific SOC-curvature associations were related to differences in soil thickness driven by soil production and erosion. At their sites where productivity was evenly distributed across the hillslope, patterns of SOC accumulation reflected these high rates of primary productivity (inputs) and mineralization/decomposition (outputs) relative to topographic position (sedimentation in concave areas and erosion in convex areas). Yoo et al.49 concluded that erosional deposition of SOC contributed little to SOC in concave areas. While productivity and SOC accumulation are not evenly distributed across JD (Fig. 4), studies in the RCEW have measured higher rates of net ecosystem productivity in aspen than sagebrush68,69 (>150 g m−2 yr−1) and relatively ",
+      "textSha256": "1957ce1fc18039828d44e1d5b8e335b8ea429cec82347c8aaea9725dd176a118",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:1bba7e883da0cd27560e2055e6fba3d003cc24bae7af841ffdb0a63f49c90cfc",
+      "text": "We compared our bottom-up SOC-curvature approach against other commonly used extrapolation methods, kriging with barriers and regression kriging, as well as the rapid total SOC budget approach presented here. We assessed these techniques using data through the entire soil profile. We compared the total estimates of SOC inventories for the entire catchment, north vs. south-facing aspects, and local curvature, and evaluated the spatial distribution across Johnston Draw using the same evaluation indices described in the previous section. We used the same 28 soil pits to build the kriging models and then evaluated all predictive models using the same independent validation subset (11 soil pits). Kriging with barriers, performed with ESRI ArcGIS Spatial & Geostatistical Analyst (https://www.esri.com/en-us/home), used a non-Euclidean interpolation approach that specified rock outcrops as barriers between measured locations and predictions, thus excluding them from the analysis, and a Gaussian kernel function based on lowest root mean squared errors (RMSE) as a smoothing factor. The regression kriging model’s semivariogram was generated in R studio (Boston, MA) using the previously establ",
+      "textSha256": "1bba7e883da0cd27560e2055e6fba3d003cc24bae7af841ffdb0a63f49c90cfc",
+      "section": "Comparing methodologies for distributing total SOC",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:1ed7af67cdbe4f934b67c00aa6a207f1fbf02297b75d3e04c6757d5de64503a2",
+      "text": "We prepared a sub-sample (20 g) of the fine fraction for percent SOC and TN analysis following standard protocols81. In brief, we removed roots, ground sample in a stainless steel ball grinder, packed and weighed 15–60 mg in tin capsules on a 6 pt microbalance, and analyzed them on a Costech ECS 4010 elemental analyzer interfaced to a Thermo Delta V Advantage continuous flow isotope ratio mass spectrometer (EA IRMS)(≤±0.2 standard deviation) at the Idaho State University’s Center for Archaeology, Materials and Applied Spectroscopy (CAMAS). Standards of ISU Peptone, Costech Acetanilide, and DORM-3 are calibrated against international standards (IAEA-N-1, IAEA-N-2, USGS-25, USGS-40, USGS-24, IAEA-600), and were used to create a two-point calibration. We tested all samples for soil inorganic carbon (SIC) by (1) applying several drops of 10% hydrochloric acid to determine effervescence, (2) evaluating δ13C values, and (3) analyzing a subset of samples for SIC using a modified pressure-calcimeter method60. We found no evidence of soil inorganic carbon in any samples in this study.",
+      "textSha256": "1ed7af67cdbe4f934b67c00aa6a207f1fbf02297b75d3e04c6757d5de64503a2",
+      "section": "Percent SOC and total nitrogen (TN)",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:1f72e7c5a7ef562679dac653ff72c8873b0d3c0eb497e9a4aaf7643b1bda5941",
+      "text": "We performed basic soil descriptions on the soil pits using standard survey methods57. We then collected bulk soil pedon samples (~4 L) for laboratory analysis and basic soil characteristics based on the rocky nature of native dryland soils79. Initially, we sampled 30 representative soil pits and collected them based on genetic horizon. Due to the lack of horizonation and large variability in percent carbon measurements, we collected the remaining 9 sites by predetermined depths intervals: 0–5 cm, 5–10 cm, 10–20 cm, 20–30 cm, 30–50 cm, and every 25 cm increment thereafter. We tested for differences in method collection used (horizon versus depth interval) on the surface horizon (0–0.3 m) where we would have expected the greatest difference between methods, and the null hypothesis of equity could not be rejected for both north- and south-facing aspects.",
+      "textSha256": "1f72e7c5a7ef562679dac653ff72c8873b0d3c0eb497e9a4aaf7643b1bda5941",
+      "section": "Study design and sampling",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:21be7c76fd587b6ca8c65e7fddbc065e3333325ce01d27680284cbb326c96bf7",
+      "text": "We initially randomly stratified site selection across six elevation band strata within the catchment and then later added sites to represent the full range of hillslope curvatures. We used a 3 m posting of a digital elevation model (DEM) derived from a 2007 Light Detection And Ranging (LiDAR) data set (10.18122/B27C77) based on a sensitivity analysis described in Patton et al.23. We determined the location of soil pits using Real-Time (RTK) satellite-based Global Positioning Systems (GPS) (Topcon HiPer II, Tokyo, Japan) with an accuracy of less than 1 m. We determined thickness of the mobile regolith based on protocols described by others54,55. In brief, we vertically excavated thirty-nine 1 m by 2 m soil pits to depths below the mobile-immobile regolith contact; we designated the lower boundary, the mobile-immobile regolith contact, based on the observation of original parent material structure including exfoliation sheets, planar flow fabrics, and jointing sets56.",
+      "textSha256": "21be7c76fd587b6ca8c65e7fddbc065e3333325ce01d27680284cbb326c96bf7",
+      "section": "Study design and sampling",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:254a7edf5ca63e4b9bc2b893b11c3768f7d4b2a131a3024813b6efbc6bed3ee0",
+      "text": "7 and consequently SOC inventories23,48–51. Yoo et al.48,49, for example, showed total profile SOC to be strongly associated with hillslope curvature at the plot scale (0.008 and 0.0026 km2) and more recently, Wang et al.50 showed similar relationships at the hillslope scale (<150 m transect). Long-term model simulations have also correlated depth-integrated SOC stocks with local curvature51. While this previous work relates SOC stocks to curvature at the plot and hillslope scales and in modeled domains, it remains untested whether such patterns hold at the catchment spatial scale that is useful for prediction of total SOC inventory distributions, and whether these patterns are transferable to different soil types and climates.",
+      "textSha256": "254a7edf5ca63e4b9bc2b893b11c3768f7d4b2a131a3024813b6efbc6bed3ee0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:2adfcab1368b159c8a3f0c5e66a941af35135b9d321baffa2661aa2fa30081d6",
+      "text": "The fine-resolution total profile SOC stock maps (Fig. 4) and total N (Supplementary Fig. 1) allow for development of predictions of sources of SOC and N to streams that will likely improve understanding of the linkages between soils and streams55,60 and prediction of hot spots in biogeochemistry60,61. Sanderman et al.55 and Lohse et al.60 showed, for example, that hollows or convergent areas in zero-order catchments with high SOC stocks and TN were primary sources of DOC and nitrate (biogeochemical hotspots) to streams. On a practical side, these fine-resolution SOC and total N mapping might aid in the placement of instrumentation. For example, soil solution samplers might be placed in convergent areas with low C:N ratios calculated from SOC and N maps with the expectation that higher rates of mineralization and therefore nitrification might take place in these regions. In addition, our approach generally requires fewer samples, only those required to establish the SOC-curvature functions, whereas kriging methods generally require considerably more samples for similar accuracy (>100)62. More generic distribution methods, such as kriging, provide reasonably accurate estimates of ov",
+      "textSha256": "2adfcab1368b159c8a3f0c5e66a941af35135b9d321baffa2661aa2fa30081d6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:307dacdc8775804a22d5608f3a58745966c1ff7fff1527ff0b43b2d3ad34e81b",
+      "text": "We separated all sites into north- or south-facing sites as described above and then randomly selected 70% of the north- and south-facing site locations to evaluate the relationship between the hillslope curvature and total SOC for each aspect. We used a linear regression function with curvature as the explanatory variable and total SOC as the response variable. Uncertainty in curvature was propagated vertical based on reported LiDAR flight metadata according to the equations from Moore et al.45 and Zevenbergen et al.78. Standard error was determined using the Method of Moments by varying the correlation in uncertainty between elevations of adjacent cells between −1 and +1. In this analysis, we assumed correlation between uncertainty of neighbor and center cell points was 0 (r = 0). Hillslope curvature uncertainty was calculated for a 3 m and 5 m DEM, 0.0169 m−1 and 0.0061 m−1, respectively. One soil pit was considered an outlier due to its close proximity to an incised channel and rock outcrop. We used the remaining 30% of pit locations as a validation set to evaluate the goodness of fit of the model. Predicted total SOC and their confidence intervals (95%) were compared to the ob",
+      "textSha256": "307dacdc8775804a22d5608f3a58745966c1ff7fff1527ff0b43b2d3ad34e81b",
+      "section": "Curvature- SOC relationships",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:30cc49eb4e5b81e401e0ef3356e1d60a090c405dd24f550bdd7b5e070dbeef1d",
+      "text": "To accommodate for 86 missing in situ measurements of BDFF (out of 181 total soil samples), we adopted the protocol by Patton et al.80. In short, the felsic equation (Eq. 2) utilizes percent SOC content for a given sample interval to total bulk density (BDT). BDT estimates were then adjusted by removing site-specific CF mass and volume in the soil pedon sample to provide2\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$B{D}_{T}\\,=\\,1.413\\,\\pm \\,0.009\\,\\times \\,\\,{SOC{\\rm{ \\% }}}^{-0.156\\pm 0.008}$$\\end{document}BDT=1.413±0.009×SOC%−0.156±0.008robust BDFF estimates with a mean error of 0.092 g cm−3.",
+      "textSha256": "30cc49eb4e5b81e401e0ef3356e1d60a090c405dd24f550bdd7b5e070dbeef1d",
+      "section": "Fine fraction bulk density",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:3387ff7c72d53293d724212fb3c13f73184e4bb04b1ba8745ed4be657ece9bea",
+      "text": "We conclude that accurate spatial distributions of total carbon and nutrient stocks from the soil surface to the saprolite can be achieved with significantly less labor and cost using high-resolution elevation data and a limited set of soil thickness measurements. Our findings provide new tools and insight to investigate mechanisms driving local to regional carbon fluxes and stocks.",
+      "textSha256": "3387ff7c72d53293d724212fb3c13f73184e4bb04b1ba8745ed4be657ece9bea",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:345a1ab3ee1c2204332d42fae14e120a30317b15370b4d4bc5fb65cb0852bd35",
+      "text": "ng sites as those between 270° to 90° and south-facing sites as those between 90° to 270°, and we classified topography into divergent, planar, and convergent topographic regions based on a local hillslope curvature and aspect values that were derived from a geographical information system (GIS) (ArcGIS Map, Riverside, CA). Curvature was calculated as the rate of change in slope (as a percentage) from a fixed point relative to eight neighboring cells44,45 using geographical information system (ArcGIS v.10.2.2, ESRI, Redlands, CA). Note, the primary output of ArcGIS curvature values are derived from Moore et al.45 and Zevenbergen et al.83, which use the negative curvature and percent convention. Like Patton et al.35, here we adjust ArcGIS primary output by −100 to retain consistency with the geomorphic literature. We divided the curvature distribution into divergent (>−0.01 m−1), planar (0.0085 to −0.01 m−1), and convergent (<0.0085 m−1) regions. Each of these regions represents approximately one-third of the total land area. We performed one-way ANOVA tests to determine statistical significance of aspect and topographic regions using JMP Pro 12.1.0 statistical software (JMP, Marlow",
+      "textSha256": "345a1ab3ee1c2204332d42fae14e120a30317b15370b4d4bc5fb65cb0852bd35",
+      "section": "Determining total profile SOC",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:3bb84719c02208bcf97a7a2e95a70941f555dcb5f766b1ba85eac6c32038a145",
+      "text": "Jobbágy and Jackson12 proposed that semi-arid ecosystems contain some of the deepest stores of SOC, but these authors and many others13,20,21,26–32 extrapolated SOC stocks to greater depths from information obtained at shallower depths. Here we quantified the total catchment SOC inventories and showed that much of the variation in total profile SOC stocks could be explained by hillslope curvature if the entire soil profile was sampled to the mobile-immobile regolith boundary (Fig. 3). Indeed, our predicted total profile SOC stocks based on the SOC-curvature relationship agreed well with observed total profile SOC stocks (R2 = 0.94, RMSE = 3.43 kg m−2) (Table 3). Whereas other studies have also shown larger total profile SOC stocks in convergent compared to divergent areas54,55, our study identifies fundamental relationships between total profile SOC and hillslope curvature that allow for total catchment SOC inventory predictions with high accuracy (Figs 3 and 4). Collectively, our findings indicate that the topographic metric of curvature is an excellent predictor of total profile SOC stocks.",
+      "textSha256": "3bb84719c02208bcf97a7a2e95a70941f555dcb5f766b1ba85eac6c32038a145",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:4425950717c1d7bd773499e1139cbafe7a94bcf707466297b76b32feb3757bc4",
+      "text": "Complex terrain, characteristic of many dryland regions, results in pronounced variation in soil thickness and SOC stocks and produces ecological and geomorphological environments that can result in microclimates rivaling broader climate controls34,39. Seyfried et al.34 showed, for example, that aspect-driven differences in mean annual soil temperature of 5.2 °C between north- and west-facing slopes at the same elevation were greater than the 4.4 °C difference associated with a 910-m elevation gradient spanning a 239 km2 semi-arid catchment. Others have documented aspect-related differences in SOC storage in drylands20,40,41 as well as more humid environments42 owing to solar insolation and vegetation differences. Hillslope features such as slope and hillslope shape (i.e., whether convergent or divergent) can also strongly control microclimate because they influence the lateral redistribution of water, soil, and nutrients through soil catena relationships43. In particular, hillslope curvature, which describes hillslope shape by quantifying the rate of change in slope in all directions44,45, has been identified as a key terrain attribute in controlling the redistribution of soil46,4",
+      "textSha256": "4425950717c1d7bd773499e1139cbafe7a94bcf707466297b76b32feb3757bc4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:4963c062219849cec163316455331413676842b7c839ee1f2bf37be607f9a2bf",
+      "text": "Consistent with our expectations and other studies20,40–42, we found significantly higher SOC stocks on north- compared to south-facing aspects. The aspect patterns that we observed can be partially explained by higher water storage (1.4 times greater on north than south) and lower temperatures on north-facing slopes than south-facing aspects (7.5 ± 0.47 °C compared 12.5 ± 0.12 °C, mean ± SE, n = 4 and 3 micrometeorological stations) owing to decreased solar radiation and increased canopy cover56,57. Interestingly, Patton et al.35 estimated similar catchment-average soil thickness values for north- and south-facing aspects, 1.00 ± 0.02 m and 0.98 ± 0.02 m (mean ± std error), respectively. Although soil thickness as defined in this study does not include immobile regolith that likely extends to greater depths and varies with aspect58, it contains little organic carbon (0.02–0.05%). Given the similar central tendencies in coarse fraction, texture and soil thickness values throughout the catchment, these findings indicate that both aspects have the same potential volumetric carbon storage capacity59. The variation in total SOC inventories associated with aspect or curvature must there",
+      "textSha256": "4963c062219849cec163316455331413676842b7c839ee1f2bf37be607f9a2bf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:4d9b31bbabff02fb5c719975aaa3c056070c1c6c5dee6731afc2edb5efbe497d",
+      "text": "It has been suggested that SOC stocks in erosive landscape positions may become replenished post-perturbation through dynamic replacement while increasing SOC stocks in depositional areas72–74. However, quantifying these potential C source and sink dynamics remains a challenge and is highly debated75,76. As such, deviations in observed SOC from the predicted curvature-SOC line may help in quantifying potential C source and sink terms in complex terrain by revealing the SOC stocks that cannot be explained by soil thickness controls alone. For example, the modeled curvature-integrated SOC curves showing non-linear increases in SOC in concave areas in Rosenbloom et al.51 may reflect additional storage of eroded SOC in these depositional areas, which is consistent with dynamic replacement.",
+      "textSha256": "4d9b31bbabff02fb5c719975aaa3c056070c1c6c5dee6731afc2edb5efbe497d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:580869f7a61c9e28a1a70a63b3e4a97f1c5536d56e94a84e8eede3f85c194cbe",
+      "text": "Dryland regions, which comprise over 40% of the terrestrial earth surface36, store considerable soil carbon9 and are considered to be some of the most responsive environments to global climate changes37. Recent studies show marked underestimation bias and differences among global climate models with respect to carbon (C) stocks and turnover in these regions10,37. Much of the uncertainty associated with these simulations may be due to under-representation of topography in global models11 and its influence on lateral redistribution of water and soil thickness16. More accurate descriptions of carbon stocks and how they interact with hydrologic processes mediating carbon turnover as well as better representation of variable soil thickness and total profile SOC inventory distributions have been identified as critical to advancing regional to global scale carbon modeling and predictions13,37,38.",
+      "textSha256": "580869f7a61c9e28a1a70a63b3e4a97f1c5536d56e94a84e8eede3f85c194cbe",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:5c2f2383e25db2e7d25f4ace234aeea6e10307f4fee0b707104a5c94209ead49",
+      "text": "The general linear SOC-curvature and SOC-thickness relationships across sites indicate that topographic properties such as curvature contain more information on soil characteristics at multiple scales than previously appreciated. That is, SOC-curvature relationships can provide a better way to distribute SOC stocks systematically across a catchment. In combination with SOC-thickness relationships, these relationships provide useful insights into soil carbon storage capacity of systems and mechanisms driving these relationships. The quick carbon assessment method introduced here and validated with other comparable datasets allows rapid and efficient estimation of catchment SOC stocks with as few as one soil pit from a planar surface to estimate the catchment average total profile SOC inventory.",
+      "textSha256": "5c2f2383e25db2e7d25f4ace234aeea6e10307f4fee0b707104a5c94209ead49",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:5d79bdbba75ad73d160b8400ac7408714912e12875766a3a68b61dd908f14582",
+      "text": "orrelations in SOC-curvature and SOC-soil thickness compared to our initial analyses (Fig. 3) because of the 5 m resolution curvature data used for the cross-site analysis. Despite this lower resolution, we still found relatively strong patterns at a larger catchment scale and across multiple sites (Fig. 6). Because these relationships are sensitive to scale, we expect SOC stock predictions to improve as SOC-curvature analyses are conducted at the resolution that best characterizes the land surface (e.g., 3 m2 in the case of JD).",
+      "textSha256": "5d79bdbba75ad73d160b8400ac7408714912e12875766a3a68b61dd908f14582",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:6a536a3f4029cf040d65cdcc897d90c7293f348ea4ece5b6befe229ca1d99963",
+      "text": "cross complex terrain and possibly provide strategic sampling points for monitoring catchment SOC inventories responses to perturbations or remediation.",
+      "textSha256": "6a536a3f4029cf040d65cdcc897d90c7293f348ea4ece5b6befe229ca1d99963",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:728d96223323fb072d74de4265cb5744f167a2a743452d80d923ac7bdb7f98ce",
+      "text": "for predicting the entire vertical dimension of soils (not just the surface characteristics), and thus (2) topographic metrics may be more useful in the prediction of spatial distributions of SOC stocks than previously considered.",
+      "textSha256": "728d96223323fb072d74de4265cb5744f167a2a743452d80d923ac7bdb7f98ce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:7ad6b2997ed24bf3e6fcd333dce6d64a4c23817701f7d4142c740e4ce70268f0",
+      "text": "We determined total profile SOC (g/cm2) for each profile from Eq. 3:3\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${Total}\\,{Profile}\\,{SOC}=\\sum _{i=1}^{k}\\,B{D}_{F{F}_{i}}{C}_{i}{D}_{i}(1-{S}_{i})$$\\end{document}TotalProfileSOC=∑i=1kBDFFiCiDi(1−Si)where there are k soil layers, Ci is the organic carbon concentration (g SOC g dry soil−1), Di is the thickness of horizon (m), and Si is the coarse fraction by volume (m3 m−3)17. The underlying weathered granite parent material contained 0.05% carbon, and we subtracted this value from all samples to correct for background signal of bedrock-sourced carbon. Uncertainties in total profile SOC were determined by propagating errors determined for Ci (0.2 g SOC g dry soil−1), Di (0.05 m), and Si (0.092 g cm−3). We determined the average total SOC for depth intervals, 0–0.1 m, 0.1–0.2 m, 0.2–0.4 m, 0.4–0.6 m, 0.6–0.8 m, 0.8–1.0 m, 1.0–1.5 m, and >1.5 m and evaluated patterns in TOC with depth by aspect and topographic region. For aspect, we classified north-faci",
+      "textSha256": "7ad6b2997ed24bf3e6fcd333dce6d64a4c23817701f7d4142c740e4ce70268f0",
+      "section": "Determining total profile SOC",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:81b30fb32d52b5c5577bb0028e5ffa4ca2839cbec1b41dc94f2ac9fd348a3a47",
+      "text": "The fact that we determined SOC stocks through the full soil profile across an entire catchment, rather than a fixed depth or along ideal hillslope transects, may partially explain why curvature has not been identified as a useful environmental variable in previous studies46,54. Our work is consistent with site-specific observations by Yoo et al.48,49 and Wang et al.50 of SOC-curvature and thickness relations at the plot and transect scale, respectively. However, our cross-site findings show the generality of these relations and show possible transferability across scales (Table 1). The generality of curvature-SOC relationships may have been previously overlooked because fine-resolution curvature estimates are only now becoming more widely available through more ubiquitous Light Detection And Ranging (LiDAR) flights. A sensitivity analysis conducted by Patton et al.35 showed the highest correlation between soil thickness to saprolite and curvature at the 3 m DEM resolution; soil thickness-curvature relations estimated at lower resolutions (5–30 m DEM) resulted in deterioration of these relationships. Consistent with this analysis, our cross-site comparison revealed overall weaker c",
+      "textSha256": "81b30fb32d52b5c5577bb0028e5ffa4ca2839cbec1b41dc94f2ac9fd348a3a47",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:8709c328c679b3867cf7a35a5718ca1acc8bd3f8017bf75008c7792936e44408",
+      "text": "To determine total SOC stocks found at predetermined depths across the entire Johnston Draw catchment, we calculated SOC stocks for all model and validation soil pits at 0.05 m, 0.1 m, 0.3 m, 0.5 m, and 1.0 m. We then built curvature-SOC relationships for north- and south-facing aspects from model sites for each depth. We assumed that the curvature-SOC functions built from 0.05 m, 0.01 m, 0.3 m, 0.5 m, and 1.0 m represented only the total SOC stocks found at those specified depths. We evaluated each function with the validation set using four evaluation indices: coefficient of determination (R2), root mean squared error (RMSE), mean prediction error (MPE), and standard deviation of prediction error (SDPE). MPE is used to describe the magnitude of over- (positive values) or under-estimation (negative values). SDPE represents the variability in the predictions after correcting for MPE. RMSE describes the overall error in the predictions. Validation sets with the lowest absolute RMSE, SDPE, and MPE values are ideal, and R2 closer to 1 are preferred.",
+      "textSha256": "8709c328c679b3867cf7a35a5718ca1acc8bd3f8017bf75008c7792936e44408",
+      "section": "Determining catchment total SOC at commonly sampled depths",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:8a521a58f065586e1b9d10c953402438a70420e7982db569445a4f0565a60922",
+      "text": "We conducted the study at the United State Department of Agriculture, Agricultural Research Service (USDA-ARS) Reynolds Creek Experimental Watershed (239 km2), and Reynolds Creek Critical Zone Observatory (RC CZO), located within the Owyhee Mountain Range in southwestern Idaho, USA. We focused our study on Johnston Draw, a 1.8 km2 sub-catchment situated in the western portion of RC CZO and oriented east to west (Fig. 1). The mean annual precipitation is 550 mm and mean annual temperature is 7.4 °C near the bottom of the catchment. Johnston Draw falls within the rain-snow transition at elevations ranging from 1490 m to 1850 m. Precipitation typically occurs in late fall and continues throughout the winter months with relatively dry summers. Lower elevations receive precipitation as rain while higher elevations receive precipitation as snow, which accumulates in the upper basin as drifts56. Wyoming Big Sagebrush (Artemisia tridentate ssp. wyomingensis) and bitterbrush (Purshia stansburyana) are the dominant plant species representing 50–75% of the catchment, with mountain mahogany (Cercocarpus ledifolius), aspen (Populus tremuloides), and western juniper (Juniperus occidentalis) bein",
+      "textSha256": "8a521a58f065586e1b9d10c953402438a70420e7982db569445a4f0565a60922",
+      "section": "Study Area",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:8e47c3158beb8bd3e3244527bdd4e07913a39a5b27d4f40683438ebe3db9a74d",
+      "text": "We dried bulk soil pedon samples and sieved them through a 2 mm stainless steel sieve. We separated the fine fraction (<2 mm) from the coarse fraction (>2 mm) to determine percent coarse fraction by weight. If variations in CF content are not accounted for, large uncertainties in SOC stocks may occur; however, uncertainties in percent CF and FF were low, ~5%, due to the large volume of bulk soil samples collected. We then converted coarse fraction by weight to volume using the mean coarse fraction density of 2.3 g cm−3 (S.D. ± 0.14), based on water displacement of coarse fraction material on >150 samples80.",
+      "textSha256": "8e47c3158beb8bd3e3244527bdd4e07913a39a5b27d4f40683438ebe3db9a74d",
+      "section": "Percent coarse fraction by volume",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:8fc0219cb739c2086118f68d0adf86542df4605363fdc558f08ed53788555f67",
+      "text": "The accuracy of our estimates also depends on the SOC-curvature functions shown in Fig. 3. These functions in other environments will likely depend strongly on catchment curvature distributions. Patton et al.35 showed that spatially distributed soil thickness can be determined from knowledge of the frequency distribution of curvature within a catchment, with narrower distributions yielding better model performances than broader ones. Similarly, uncertainty in the SOC-curvature models will likely increase as the spread in the curvature distribution increases such that the predictive capability of the model will decline in these regions. However, catchment curvature distributions can be rapidly assessed in a geographical information system and used to determine model suitability for predicting SOC from curvature. Similar to the TMR-curvature method described by Patton et al.35, the SOC-curvature method is limited to soil-mantled landscapes dominated by diffusion-like processes; rock outcrops and stream channels may result in local disturbances to controls on soil thickness and SOC, and features that will not be captured in the SOC-curvature model should be removed before landscape SO",
+      "textSha256": "8fc0219cb739c2086118f68d0adf86542df4605363fdc558f08ed53788555f67",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:92ca29a91a0ea8806bb29090fe4d355416bc52d2c2a974a650f502c35bb00ed1",
+      "text": "ished relationship between hillslope curvature and total SOC, and subsequently universal kriging was used to interpolate soil carbon predictions informed by this relationship.",
+      "textSha256": "92ca29a91a0ea8806bb29090fe4d355416bc52d2c2a974a650f502c35bb00ed1",
+      "section": "Comparing methodologies for distributing total SOC",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:97fd8093dad3b35b42bfd080e0bf11e847b3fcd91c62a8f774e5c4a03bf583da",
+      "text": "}}{{V}_{FF}}]=[\\frac{{M}_{T}-{M}_{CF}}{{V}_{T}-{V}_{CF}}]$$\\end{document}BDFF=[MFFVFF]=[MT−MCFVT−VCF]",
+      "textSha256": "97fd8093dad3b35b42bfd080e0bf11e847b3fcd91c62a8f774e5c4a03bf583da",
+      "section": "Fine fraction bulk density",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:9a04b4e14a00147b3a788af46b141f083132292080a350bd6260ff9ae9d50d16",
+      "text": "For excavated soil pits, soil thickness to saprolite on north-facing aspects varied from 0.17 m in divergent areas to 2.13 m in convergent zones, whereas thickness on the south-facing aspect varied from 0.18 m in divergent to 1.55 cm in convergent zones (Fig. 1). The average modeled thickness was not significantly different with aspects, 1.31 ± 0.56 m (n = 18) and 0.77 ± 0.34 m (n = 21) on north- and south-facing aspects, respectively (t = 0.82 < critical t0.05,37-two tailed = 2.026).",
+      "textSha256": "9a04b4e14a00147b3a788af46b141f083132292080a350bd6260ff9ae9d50d16",
+      "section": "Variation in measured soil thickness and organic carbon content with aspect and hillslope shape",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:9b72681d70abd266a3cec221f8fb0d0b7a68baedb82fea409c5b22b7bdeee5c0",
+      "text": "al SOC contents measured at all sites (1.7 to 48.1 kg C m−2) on relatively steep hillslopes at Johnston Draw rival values found in productive grasslands13 and indicate that deep SOC storage is not limited to flat, stable surfaces. Overall, these findings indicate that substantial soil carbon stocks can be associated with complex terrain and they vary spatially at relatively small scales (3 m).",
+      "textSha256": "9b72681d70abd266a3cec221f8fb0d0b7a68baedb82fea409c5b22b7bdeee5c0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:9dbd496aefe47121f5aeeafe1be0cc9b8d184cc962a1cb31a96dd68534781a7d",
+      "text": "The SOC-soil thickness functions fell within a narrow range, with slopes ranging between 6.32 to 20.2 g m−3. Similar to the SOC-curvature relations, TV’s SOC-thickness slope function was more similar to the JD-north than JD-south function; however, lower carbon densities at TV compared to JD-north were reflected in their significantly different slopes (t = 2.47, p = 0.017, df 44). BD, FH, NR and JD-south exhibited even lower carbon densities; slopes from these sites were not significantly different from one another (t = 1.57, p = 0.127, df 30, t = 0.76, p = 0.45, df 28, and t = 1.44, p = 0.16, df 27, respectively).",
+      "textSha256": "9dbd496aefe47121f5aeeafe1be0cc9b8d184cc962a1cb31a96dd68534781a7d",
+      "section": "Cross-site comparison",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:a79a0692a478851de93c01226fc85cfabfd6f9bde634f3446a7b4bef23c04f6a",
+      "text": "While we observed general linear relations between SOC stocks and curvature (Fig. 6a), the slope function and intercept values of these relationships varied substantially. Based on our previous findings35, differences in SOC-curvature slope functions may be explained by catchment surface roughness, which has been shown to be closely tied to soil thickness. We also interpret differences in the SOC-curvature y-intercept values as differences in average catchment SOC inventory, which again is closely associated to the catchment curvature distribution and soil thickness.",
+      "textSha256": "a79a0692a478851de93c01226fc85cfabfd6f9bde634f3446a7b4bef23c04f6a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:b5d0bf05e2770d56636cb61e985453b1ff00a23ace9821a1da1a80fb91e31953",
+      "text": "A recent study by Patton et al.35 introduced a simple empirical model predicting the spatial distribution of soil thickness that holds insights into extending these observations to the catchment scale. Across a diverse dataset, Patton et al.35 showed that the thickness of the mobile regolith (TMR), which describes the portion of the soil profile moved via mixing or slope processes52 (to which we refer simply to as soil thickness hereafter), varied linearly with hillslope curvature but the slopes and intercepts of these linear functions varied. Surface roughness–as measured by the standard deviation in catchment curvatures distributions–was associated with the slope of the linear soil thickness-curvature relations for each catchment, with increased surface roughness resulting in a decrease in the slope function towards zero. Catchment curvature distributions were also shown to be normal and centered on zero curvature (0 m−1) such that the most frequent (or mean) soil thickness within each catchment (i.e., the intercept for thickness-curvature relations) could be determined from a planar surface (at 0 m−1). These findings indicate that (1) topographic metrics of curvature are useful ",
+      "textSha256": "b5d0bf05e2770d56636cb61e985453b1ff00a23ace9821a1da1a80fb91e31953",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:bc64d04357d99577879a920de78a527f87e0cd2f76ab2896e480d1bff2ea2c7c",
+      "text": "We compiled soil thickness, hillslope curvature and total SOC stocks in Table 1 using Data Thief III84 for comparable datasets. These sites were all dominated by slow diffuse soil creep processes and had relatively low episodic soil movement events but varied in lithology, biology, and climate. We resampled from the original 1 m DEM to a larger 5 m resolution because most of the other datasets were collected at this scale. We compared SOC stocks to curvature and soil thickness for all sites, and evaluated the resulting functions on significance at α = 0.05 for all statistical tests. Residuals were examined for normality and structure as well as spatial dependence.",
+      "textSha256": "bc64d04357d99577879a920de78a527f87e0cd2f76ab2896e480d1bff2ea2c7c",
+      "section": "Cross-site comparison",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:bc732828b3c8d441a989d31c941d5975763d830d69483b888e677cccc40e2b33",
+      "text": "low particulate organic carbon export (mean ~1 g m−2 yr−1 in JD) that support the idea of high biological cycling rates relative to erosion rates48,49. The SOC-curvature slope analyses (Fig. 6a) indicate that BD, TV and JD-north have a similar ability to increase or decrease SOC stocks per unit curvature and indicate potential steady-state of both soil thickness and SOC stocks in all of these systems. Our study design and scope of work prevent us from further evaluating the underlying mechanisms driving these patterns. Future research is merited on this topic, and further work is also needed to assess whether the JD-north line holds in wetter environments (>1500 mm mean annual precipitation) or possibly defines the maximum rate of SOC gain per curvature.",
+      "textSha256": "bc732828b3c8d441a989d31c941d5975763d830d69483b888e677cccc40e2b33",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:bce8b569f9889ea8fad002b635103aa651f1792c5ec9119525d830de5297f39c",
+      "text": "erall average SOC stocks. However, these models lack SOC-topographic information, “smooth” the SOC landscape, and thus fail to capture the true variability in SOC (e.g., Fig. 5). Regression kriging (RK) with curvature as a predictor variable in our study accurately captured spatial variations in SOC stocks despite a relatively small sample size, and resulted in a distribution of SOC storage similar to the curvature-SOC approach. We expect the reason that this approach was so successful is because it incorporates both the SOC-curvature relationship and the observed spatial patterns of SOC stocks in the building of the RK model. Future improvements to the model include integrating these findings with transport, erosion, deposition models51,63 and linking these analyses to “top-down” remote sensing techniques for detection of surface SOC pools64,65. We suspect that some of the scatter in our model (Fig. 3) may also be due to differences between plant and interplant spaces that can be significant in dryland ecosystems66. Remote sensing methods may better capture this variation and be complementary to efforts by the digital and global soil mapping community67.",
+      "textSha256": "bce8b569f9889ea8fad002b635103aa651f1792c5ec9119525d830de5297f39c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:c12953f31cb843ce0642636dd265f5ab476a6d303f4b425b8c0db380d1862a07",
+      "text": "The success of the curvature-SOC model depends on the availability of samples collected to the mobile-immobile boundary and fine-resolution (e.g., LiDAR) digital elevation data because much of the observed variability is correlated with topographic variations at approximately a 3 m scale. Currently, limited measurements of carbon to the depth of the mobile regolith (TMR) constrain the application of this model. Studies that dig to refusal, bedrock or at a predetermined depth may include or exclude portions of the mobile regolith resulting in inconsistencies in total-profile SOC estimates. In addition, soil-sampling methods such as augering may underestimate thickness in rocky soils and/or overestimate depth if penetrating fractures in bedrock. Without properly identifying the mobile regolith boundary with soil pits, the likelihood of identifying accurate topographic relationships is low.",
+      "textSha256": "c12953f31cb843ce0642636dd265f5ab476a6d303f4b425b8c0db380d1862a07",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:cb34209d10e2debcfb616ec79787bf579bf7bbebb9cefb85a1b17441b7e9a628",
+      "text": "gs provide further validation of the rapid carbon method. Another benefit of this method is that it requires little sampling. If no aspect differences in SOC exist, which is likely in humid regions, one sample can be collected through the entire vertical dimension of the soil profile on a planar surface, and this will represent the average total-profile SOC stock which can be used to estimate the catchment SOC inventory. If aspect differences are apparent, one total-profile SOC stock estimate from a planar surface for each aspect (a total of two-four soil pits) can be used to determine an unbiased estimate of the total catchment SOC inventory. Finally, although the rapid assessment cannot distribute carbon in spatially explicit way, errors in total SOC inventory estimates associated with this method are substantially smaller than kriging-based estimates (Fig. 5 and Table 3). Future application of this method may include strategic repeated sampling on a planar surface to determine changes in catchment SOC inventories in response to perturbation, remediation or environmental change. To this end, we conclude that the rapid method can provide rapid and cost-efficient total SOC stocks a",
+      "textSha256": "cb34209d10e2debcfb616ec79787bf579bf7bbebb9cefb85a1b17441b7e9a628",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:d58ad5c91e957289316f300a54f7c9fa1aee3da3642c4bd2daabd7519ed439b2",
+      "text": "Our results indicate that the mechanisms driving variations in carbon storage in hillslope catchment soils vary spatially at relatively small scales and that they can be described in a deterministic fashion given adequate topographic data. We documented two important local topographic controls on SOC stock distribution in semiarid systems: aspect, with north-facing slopes containing roughly three times the SOC concentration as analogous south-facing slopes; and hillslope curvature, which strongly controls the redistribution of water and thickness of mobile regolith and therefore SOC content. Similarly, other soil properties such as total N also vary predictively with hillslope curvature, suggesting that curvature has a potential to be a multifaceted proxy for many soil characteristics at the fine scale. Our findings also highlight that greater than 50% the total catchment SOC inventory is found at depths greater than 0.3 m, indicating underestimations in local to global SOC stocks.",
+      "textSha256": "d58ad5c91e957289316f300a54f7c9fa1aee3da3642c4bd2daabd7519ed439b2",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:d9025ff332060d46adac667276e985c39d6619ea713a1d98e27787092833fe99",
+      "text": "Lastly, the rapid SOC budget approach takes advantage of observation that the curvatures are normally distributed and centered around planar surfaces (0 m−1). Thus, for each aspect, a single total profile SOC estimate from a planar surface represents the average total profile SOC stock for an area of interest. We selected two pits of identical TMR (1.04 m) located on planar surfaces of both the north- and south-facing aspects. The north-facing site had 15.47 kg C m−2 while the south-facing site had 8.35 kg C m−2. These values were distributed evenly across their respective aspects. The rapid carbon budget approach provides a quick and conservative estimation of the SOC stock while requiring limited sample sites.",
+      "textSha256": "d9025ff332060d46adac667276e985c39d6619ea713a1d98e27787092833fe99",
+      "section": "Comparing methodologies for distributing total SOC",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:deef96b00958e4f752a10962df15d15e1adfc0d67be5224dc2751eb7e3f4b2ff",
+      "text": "th-facing aspects. On south-facing aspects, less bioturbation is typically present, and soil profiles show less vertical variation in physical properties. There is little evidence of legacy landslides in the catchment; soil movement is primarily dominated by soil creep.",
+      "textSha256": "deef96b00958e4f752a10962df15d15e1adfc0d67be5224dc2751eb7e3f4b2ff",
+      "section": "Study Area",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:df47071ee88e314eb2c40493fd35b1ff7df96d32f91e33c61c768feb915ddaab",
+      "text": "g minor components. The lithology is primarily ~66–62 Mya biotite muscovite granitediorite and quartz monzonite, from the Idaho Batholith77. The relatively spatially continuous lithology contributes to a consistent sandy loam soil texture throughout most of the catchment across curvature and depth (Supplemental Table S1) (average: 67% sand, 18% silt, and 15% clay, n = 181). Compared to texture, coarse fraction (CF) increased with depth (Supplementary Table 1) with an average CF size of 2–8 mm and percent content by volume of 15.5 (range 1.08–48.4). Minor lithologic discontinuities include a combination of quartz latite and rhyolite flows covering the high plateau at the top of the catchment, and a small olivine-rich basalt flow that extends into the outflow78. To control for lithology, these discontinuities were excluded from this analysis (Fig. 1).",
+      "textSha256": "df47071ee88e314eb2c40493fd35b1ff7df96d32f91e33c61c768feb915ddaab",
+      "section": "Study Area",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:e0a89732803eff8f9004a323a06ca73ae633b13505ff6450d45e27a0320ee24f",
+      "text": "Unlike the curvature-SOC methods, the rapid assessment carbon method that we report provides a new method for total catchment SOC estimates. In contrast to the curvature-SOC method that requires prior knowledge of the curvature-SOC relationship and where uncertainty in the model will likely increase as the spread in the catchment curvature distribution increases, the rapid carbon method does not rely on curvature to be a good predictor of SOC stores. Rather, this method takes advantage of observation that the catchment curvatures are normally distributed and centered around planar surfaces (0 m−1) such that soil thickness and thus SOC on a planar surface represents the mean thickness35 and mean total profile SOC per area of the catchment, respectively. Indeed, in Patton et al.35, eight diverse catchments were shown to have catchment curvatures normally distributed and centered around planar surfaces (0 m−1) when the catchment boundary was delineated. Application of the rapid carbon method using BD and TV intercept values (0 m−1) in Fig. 6a yielded 37.2 ± 2.2 tC (mean ± SE) and 97.6 ± 0.5 tC, likely within error of BD and TV estimates of 37 and 110 tC from Yoo et al.49. These findin",
+      "textSha256": "e0a89732803eff8f9004a323a06ca73ae633b13505ff6450d45e27a0320ee24f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:e5f0b4412f7572cd3dbb1a19eb9ecfa26f37f18f631b77c002804c32fa42ad47",
+      "text": "We posit that deviations from the SOC-curvature line may be useful indicators of whether a system is out of steady state. In contrast to our study sites that appear to have slope-dependent sediment flux, which may ultimately explain why soil thickness is curvature dependent70, landscapes that are undergoing episodic mass soil movements or accelerated erosion due to tillage, stream incision, gullying and landslides may experience substantial loss in SOC stocks and therefore not be in steady state71. In these landscapes, SOC storage may only partially be related to curvature.",
+      "textSha256": "e5f0b4412f7572cd3dbb1a19eb9ecfa26f37f18f631b77c002804c32fa42ad47",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:e70fcfffac82903a43f4ec2ed5c234bff7454e961c835a8416d2281b6b351b40",
+      "text": "Combined with aspect effects, our deterministic curvature-SOC approach (Fig. 3) allows us to represent local, within-aspect SOC variations due to the dependence on curvature (Fig. 4). Because it incorporates the entire soil profile in a systematic way, it allows accurate estimates of SOC stocks across the landscape and at relatively small spatial scales (3 m). Indeed, we estimated that 51.6% of the total catchment SOC inventory was found below 0.3 m indicating substantial underestimation of carbon stocks if sampled only at shallower depths. These findings are consistent with Lozano-Carcia et al.41 who found 41% of the total SOC stock below 0.25 m in their 0.75 m soil profiles. Similar to Yoo et al.48,49 and Wang et al.50, we found convergent topography contained substantially more total SOC, >60% of the catchment SOC inventory. However, unlike their studies where SOC storage was only evaluated on a singular aspect, we showed that the largest stocks of total SOC were concentrated on the north-facing slopes, specifically in the convergent regions. The north-facing aspects contained 50% of the total catchment SOC despite representing 38% of the total land area. The relatively high tot",
+      "textSha256": "e70fcfffac82903a43f4ec2ed5c234bff7454e961c835a8416d2281b6b351b40",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:e8cd0b21ba5676a88e51a97afb4541b068df80c3f81b5363e7435ba2f8ea1131",
+      "text": "Typical methods for estimating the spatial distribution of SOC stocks are based on soil taxonomic units17,18, vegetation units13,19, and increasingly on environmental covariates such as vegetation cover20 and terrain attributes such as slope, elevation21, hillslope position22–24, and hillslope shape as measured by curvature25. Multiple regression, random forest modeling, and other methods have been employed and combined with standard geostatistical methods such as co-kriging to predict soil properties20,26–32. Given the physical and monetary constraints of collecting these data, most methodologies quantify SOC stocks to specific depths, typically 0.3 m or 1 m, or extrapolate vertically from near-surface measurements13,20,28,29,32. Yang et al.32, for example, used remotely sensed vegetation indices, climate, and elevation covariates in combination with soil depth functions to derive a three-dimensional distribution of SOC inventories to 1 m depth for the entire Tibetan Plateau. Despite advances in relating SOC stocks to remotely sensed vegetation indices and terrain attributes, methods accounting for subsoil SOC stocks (>0.3 m) and the role of aspect and topography in controlling it",
+      "textSha256": "e8cd0b21ba5676a88e51a97afb4541b068df80c3f81b5363e7435ba2f8ea1131",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:efd7dcf8ec0d6989c5b89c6c6df36d327d8d3693a6d58f32d73be7aa2af5d6bd",
+      "text": "Johnston Draw has asymmetric aspects with 38% of the landscape with north-facing aspects and the remaining 62% with south-facing aspects. The relatively steep north-facing slopes average 16.8° compared to the south-facing slopes, which average 13.9°. The south-facing slopes have larger and more prevalent rock outcrops compared to the north-facing slopes, 11.3% of the south- and 6.9% of the north-facing aspects. The dominant soil transport mechanism is slow, grain to grain soil creep through freeze thaw and bioturbation by burrowing animals which is supported by a lack of landslides. Soils on the north-facing aspects are generally classified as Haploxerolls and Xeropsamments and Xerorthents on the south-facing aspects. Typical soil profiles characteristic of north- and south-facing aspects are shown in Supplemental Table S1. In brief, the north-facing aspect profiles have a prominent series of dark A horizons, diagnostic of Mollisols, averaging 1 m but thickening in convergent zones to 1.75 m. Bioturbation by burrowing gophers and other animals is present through the A horizons; large macropores (~9 cm in diameter) filled with high organic matter content can often be observed on nor",
+      "textSha256": "efd7dcf8ec0d6989c5b89c6c6df36d327d8d3693a6d58f32d73be7aa2af5d6bd",
+      "section": "Study Area",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:f2573980a764f30eebfc6ebc870df8b1a9fcb32091615cfab6322ca64bb7ab0b",
+      "text": "To further evaluate the role of thickness in driving the SOC-curvature relationship, we plotted the SOC-soil thickness relationship (Fig. 6b). The SOC-soil thickness relationship (Fig. 6b) is quite useful for normalizing SOC relative to soil thickness and thus comparing carbon density or the carbon storage capacity of systems. Whereas BD and TV have similar SOC-curvature slope functions, the BD SOC-soil thickness slope function is much lower than TV and JD-north, indicating lower carbon densities likely owing to climate differences (Table 1). In contrast, TV is similar to the JD-north relationship even though it receives twice the amount of precipitation indicating possible lithological constraints on SOC storage at this site (e.g., coarse fraction content and soil texture)48,49.",
+      "textSha256": "f2573980a764f30eebfc6ebc870df8b1a9fcb32091615cfab6322ca64bb7ab0b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:f9e4b72c84d35c2353c7bdffb5b6c3970856474522ff20556dae4e2a91319b3f",
+      "text": "C analysis (see Methods and Materials for more details). Other possible limitations to the model include uncertainty in estimating SOC stocks in environments such as colluvium where it is difficult to define the basal boundary, in floodplains where materials are introduced and exhumed with disturbance events, in aeolian landscapes where atmospheric inputs drive soil development, and in glaciated landscapes where erosion or deposition may smooth the landscape. Our model has also not been tested in more stable landscapes with deeper soils, which will likely exhibit thicker immobile regolith, saprolite, which is another feature not captured by our SOC-curvature model. Tests in these environments are warranted.",
+      "textSha256": "f9e4b72c84d35c2353c7bdffb5b6c3970856474522ff20556dae4e2a91319b3f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41598-019-42556-5:fe1e5f6d25beae45ef8cd9c673e32d2f69af7d9f607ade203628814ea99126aa",
+      "text": "We randomly collected fine fraction bulk density (BDFF) core samples within all soil pits utilizing the short core extraction method82. We hammered sample cores, approximately 5 cm in diameter by 5.5 cm in height, vertically down and extracted them using a soil knife. In all, 95 bulk density measurements were collected at depths ranging from 0 to 1.22 m representing the entire soil profile from the surface to the mobile-immobile regolith contact. We oven dried all bulk density cores for 24 hours at 105 °C and sieved them through a 2 mm stainless steel sieve in the laboratory to remove and determine the fine fraction (<2 mm) and coarse fraction (>2 mm) by mass (MFF and MCF, respectively). The combined weight of both the MFF and MCF is the total mass (MT) in the core volume (VT). The BDFF was calculated using Eq. 1, where the volume of the VCF was determined from water displacement and the VCF was subtracted from VT to calculate VFF.1\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$B{D}_{FF}=[\\frac{{M}_{FF",
+      "textSha256": "fe1e5f6d25beae45ef8cd9c673e32d2f69af7d9f607ade203628814ea99126aa",
+      "section": "Fine fraction bulk density",
+      "source": {
+        "pmcid": "PMC6478868",
+        "doi": "10.1038/s41598-019-42556-5",
+        "url": "https://doi.org/10.1038/s41598-019-42556-5",
+        "title": "Topographic controls of soil organic carbon on soil-mantled landscapes",
+        "authors": [
+          "Nicholas R. Patton",
+          "Kathleen A. Lohse",
+          "Mark S. Seyfried",
+          "Sarah E. Godsey",
+          "Susan B. Parsons"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a78d5dcdf168d8566fa6875f0e21a53654dd86622d82b32471d94257ab351e92",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6478868&retmode=xml",
+        "retrievalSha256": "36bb4835b83959ee54b33110a0afb8937ad08d8964302c683c947bc59c004053"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

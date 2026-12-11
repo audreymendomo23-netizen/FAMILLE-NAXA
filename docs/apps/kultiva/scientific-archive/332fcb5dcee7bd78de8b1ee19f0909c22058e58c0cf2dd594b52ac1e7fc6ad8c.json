@@ -1,0 +1,1563 @@
+{
+  "source": {
+    "pmcid": "PMC7285223",
+    "doi": "10.3390/plants9050614",
+    "url": "https://doi.org/10.3390/plants9050614",
+    "title": "Breeding Maize Maternal Haploid Inducers",
+    "authors": [
+      "Henrique Uliana Trentin",
+      "Ursula K. Frei",
+      "Thomas Lübberstedt"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+    "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/plants9050614:00ca108f0f3cf3c2ebef096ea5ddf360f43de0a08f97fe9a1333b524c5d43d7b",
+      "text": "ize in vivo DH technique and in the consequent reduction of cost of hybrid seed production.",
+      "textSha256": "00ca108f0f3cf3c2ebef096ea5ddf360f43de0a08f97fe9a1333b524c5d43d7b",
+      "section": "7. Conclusions",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:011cc22d34773ba72069229e0d7825ec5fb54bd488013723d8486ef1babfd92c",
+      "text": "In a study designed to evaluate the percentage of genetically modified (GM) seeds harvested due to admixture with GM seeds at planting, Dietiker et al. [114] observed that the probability of fertilization of non-GM silks by pollen from GM tassels depends on the vertical distance between them. The shorter this distance is, the higher the chance of fertilization. This suggests that shorter inducers, which have tassels at the same height as the ears of donor plants, might be preferred for isolation fields. However, when observing pollen concentration profiles at different heights, Jarosz et al. [115] concluded that plant height only impacts pollen concentration at short distances. Maize pollen is one of the largest among anemophilous species (90–100 µm in diameter), usually settling nearby its source [116]. Thus, a possible disadvantage that taller inducers might have on pollinating silks of distant donor plants could be compensated by decreasing the ratio of donor to inducer plants.",
+      "textSha256": "011cc22d34773ba72069229e0d7825ec5fb54bd488013723d8486ef1babfd92c",
+      "section": "4.2.1. Plant Height and Lodging Tolerance",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:014d3191ef4a55f6fa1b1100706f178c21d950a1373a779bea67aa0f1279bd5b",
+      "text": "The first report of haploid plants in maize was concurrently made by L. F. Randolph and L. J. Stadler at the 1929 meeting of the American Association for the Advancement of Science [14]. In 1947, Chase [15] reported the natural occurrence of haploid plants in commercial inbred lines at frequencies lower than 0.1%. Researchers rapidly understood the potential that these haploid plants could have in maize breeding and started developing stocks with phenotypic markers that allowed the differentiation of haploid and diploid plants at different stages of plant development. They also observed that HIRs were affected by both the pollen-source and the seed-bearing parents and started breeding inducers for higher induction ability. In 1959, Coe reported a HIR of 3.2% in the self-pollinated progeny of inbred line Stock 6, which became the main germplasm source for the development of new inducers [16]. Haploid identification was greatly facilitated by the development of the Purple Embryo Marker (PEM) Stock [17]. This stock contains the R1-nj allele, which causes anthocyanin production in the aleurone layer and scutellum of seeds in which proper egg cell fertilization and zygote development oc",
+      "textSha256": "014d3191ef4a55f6fa1b1100706f178c21d950a1373a779bea67aa0f1279bd5b",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:05df179f98ecc3ee609f169639cf86944fafe7c6a7b16ddd573453b608a5598c",
+      "text": "ele [80]. Therefore, the rapid fixation of the mtl allele is desirable to simplify the selection process.",
+      "textSha256": "05df179f98ecc3ee609f169639cf86944fafe7c6a7b16ddd573453b608a5598c",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:072b5712c5424a962a85f7fd2ae9b34d211c27169e98ffd9d8281c34853c2f64",
+      "text": "Tandem selection, independent culling, and index selection are common approaches used for the selection of multiple traits. Tandem selection proposes improving one trait at a time until the desired level for a given trait is achieved. This strategy is useful when selection for different traits occurs during different stages of a breeding cycle. For instance, in the first generations of an inducer breeding cycle (e.g., F2–F3), selection for qualitative traits, such as R1-nj, Pl1 and mtl, or traits with moderate to high heritability, such as flowering time and plant height, can be effectively performed. At later stages of a breeding cycle (e.g., after F4) selection for low heritable traits, such as yield and resistance to some diseases, is more effective.",
+      "textSha256": "072b5712c5424a962a85f7fd2ae9b34d211c27169e98ffd9d8281c34853c2f64",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:0de6a7b4f3c29d2f4de7d25f5c39553d6727e267db4afc3115fb518b89311264",
+      "text": "Whereas tassel size can be increased by heterosis through the process of hybridization, extensive genetic diversity exists for this trait, for which multiple genes have been identified [107,118,119,120,121,122,123,124,125,126]. Thus, genetic gain can be achieved even for inbred varieties. Fonseca [104] investigated how well different tassel morphologic traits correlate with pollen production in field conditions. He concluded that using a tassel area index, which integrated main stem diameter, main stem length and total branch length provided the best prediction of pollen production. However, measuring total branch length is laborious and time consuming.",
+      "textSha256": "0de6a7b4f3c29d2f4de7d25f5c39553d6727e267db4afc3115fb518b89311264",
+      "section": "4.2.2. Tassel Size",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:12abbd42f60dad718c57208ba33107e1f6986eac0f8c409ab96b0c70f12eb2b6",
+      "text": "Adult haploid and diploid plants can be differentiated based on their vigor, leaf erectness and male fertility, characteristics that are part of the so called “gold standard” test [82]. Since the majority of inducers created to date are inbred lines, high heterosis is usually observed in the diploid progeny originated from the cross of an inbred inducer with a segregating population. The resulting diploid progeny tend to be more vigorous than the haploid progeny, with two-fold differences in plant and ear height commonly being observed. For example, Wu et al. [83] reported an average plant and ear height of 2.47 m and 1.44 m in diploid plants, and of 1.11 m and 0.46 m in haploid plants, respectively. Haploid plants have narrower, shorter and more erect leaves than diploid plants. Haploid plants also have significantly smaller stomata and guard cell length than crossed, diploid plants [84,85]. Haploidization is also associated with male sterility, and thus the presence or absence of extruded anthers is another indicator of a plant’s ploidy level. Although the differences between haploid and diploid plants become clearer at the adult stage, it is beneficial to discard diploid plants ",
+      "textSha256": "12abbd42f60dad718c57208ba33107e1f6986eac0f8c409ab96b0c70f12eb2b6",
+      "section": "4.1.2. Morphological Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:177cc948dcc30ff5dc0ba53638598760b4ab962f69f1ea163f8fd10804ba2599",
+      "text": "nic control [9,10,11,12,13]. In paternal inducers, the indeterminate gametophyte (ig) gene is responsible for haploid induction as a single gene trait [2].",
+      "textSha256": "177cc948dcc30ff5dc0ba53638598760b4ab962f69f1ea163f8fd10804ba2599",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:220e871f409b758c62a757a5642bd87afb475a5ba3361605ac2608fa9e544f80",
+      "text": "Lodging tolerance is important for inducers, both in induction nurseries where hand-pollinations are performed, as well as in isolation fields. In inductions nurseries, inducers that lodge will force people to bend for collecting pollen, thus reducing ergonomics. In isolation fields, inducers prone to lodging are likely to generate a smaller seed set in donor plants, and consequently a smaller number of haploid seeds. Moreover, if hybrid inducers are employed on isolation fields, then hybrid vigor gained for plant height and tassel size might be accompanied by higher susceptibility to lodging. Since lodging tolerance is negatively correlated with plant height [105], breeding for both traits can be challenging. Nevertheless, QTL for maize stalk strength and plant height have been identified in different position of almost all maize chromosomes [110,117], and thus it should be possible to improve both traits simultaneously.",
+      "textSha256": "220e871f409b758c62a757a5642bd87afb475a5ba3361605ac2608fa9e544f80",
+      "section": "4.2.1. Plant Height and Lodging Tolerance",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:225421466fe08aef6795326af2e56dd75d899aec53c7a8a112e677d1edf20e7b",
+      "text": "Independent of the breeding strategy, a certain sequence of selection steps is recommended in haploid inducer development. To describe a typical breeding approach for inducer development, we propose the scenario of a tropical breeding program interested in developing its own, adapted inducer from a licensed, exotic inducer. The exotic inducer is fixed for R1-nj, Pl1, mtl and zmdmp, but has poor agronomic performance and environmental adaptation. This inducer will be crossed to a set of elite inbred lines which possess good agronomic performance and environmental adaptation, but lack the desirable alleles at these four genes (Table 3). Since genes that hamper R1-nj expression occur at a higher frequency in tropical germplasm [72], employing a set of adapted inbreds, rather than only one, reduces the chance of developing inducers with poor R1-nj pigmentation. Segregation for R1-nj will be observed in F2 seeds, where seeds displaying anthocyanin pigmentation in the scutellum and aleurone layer have at least one copy of this allele and can be discriminated from homozygous recessive seeds, which are uncolored. From our experience, it takes approximately 15 minutes for a person to discri",
+      "textSha256": "225421466fe08aef6795326af2e56dd75d899aec53c7a8a112e677d1edf20e7b",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:27c97dd14a1c548d56339652ca4acaca26cd32da58263058d78bbe314e361ae9",
+      "text": "Synthetic inducers can combine the advantages of inbred and hybrid inducers. Hybrid vigor is recovered to some extent in synthetics, depending on the genetic dissimilarity between the founder genotypes used to establish them. Synthetic populations are easier to maintain when compared to hybrid inducers, since they need to be reestablished less frequently. Synthetic inducers might shed pollen for longer periods of time when compared to both inbred and hybrid inducers, due to the genetic variability found in them. However, synthetic populations do not exploit heterosis as well as hybrids do, and thus are more susceptible to diseases and produce less pollen. Synthetic populations need to be renewed periodically by recombining the original parents, due to loss of vigor and desired characteristics generated by drift. This implicates that parental seed needs to be saved and increased regularly, which is a disadvantage when compared to inbred lines. Moreover, the fixation of marker traits is more complicated in a synthetic population with multiple parents than in a single inbred line.",
+      "textSha256": "27c97dd14a1c548d56339652ca4acaca26cd32da58263058d78bbe314e361ae9",
+      "section": "5.3. Synthetic Inducers",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:2bf50468e5c83994edd75b254c7f0c8ce8239c2fcd428aa1d6b42a69d646a8c4",
+      "text": "Inbred inducers breed true and are uniform, facilitating maintenance and management. Their uniformity facilitates the identification and elimination of contaminations. Inbreds provide simplified logistics in comparison to hybrids by avoiding the concomitant maintenance of parental inbreds and hybrid seed production. If discrimination based on OC is desired, inbred inducers are probably the best type of variety to employ. Because OC-based discrimination requires the determination of thresholds, differences in OC levels of inbreds used to form a synthetic population or a hybrid could lead to classification errors. Most disadvantages of inbred inducers are associated with inbreeding depression, such as reduced vigor, smaller morphological characteristics and higher susceptibility to diseases. A drastic reduction in seed set might also be observed as a consequence of high homozygosity. Inbred inducers produce less pollen than hybrids inducers, and thus, are likely to have a weaker performance in isolation fields. However, they may provide better ergonomics for induction nurseries, where hand-pollinations are performed.",
+      "textSha256": "2bf50468e5c83994edd75b254c7f0c8ce8239c2fcd428aa1d6b42a69d646a8c4",
+      "section": "5.1. Inbred Inducers",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:319a1781f65ba30d84fa70c7f2011aa6b5778b61fcbd43afebe1a1d8a0d61050",
+      "text": "The amount of pollen shed determines the efficiency in which haploid seeds are created both in isolation fields as well as in induction nurseries. Pollen production per plant, therefore, is an important trait for haploid inducers. There are multiple ways in which pollen production can be measured or estimated, and a trade-off exists between the accuracy of the method and its laboriousness. Vidal-Martinez [103] compared three methods to measure pollen production, namely, direct, cutting and bagging. He concluded that the last method, in which paper bags were placed over tassels daily to collect pollen, which was subsequently sieved and weighted, was the most effective. Fonseca et al. [129] was able to accurately assess pollen production by protecting tassels with clear bags (Pantek, Montesson, France) and quantifying the collected pollen through flow-cytometry. Although measuring pollen production provides a better estimate of inducers’ true pollen production capacity, it must be weighted by the additional efforts taken when compared to estimating pollen production based on tassel’s morphological characteristics.",
+      "textSha256": "319a1781f65ba30d84fa70c7f2011aa6b5778b61fcbd43afebe1a1d8a0d61050",
+      "section": "4.2.3. Pollen Production",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:36a9c0f4225eb3b412ac6e97e658257d3d2289106a4be764aba3749a18c2753a",
+      "text": "Most of the haploid inducers available are inbred lines, which are shorter, less vigorous and more susceptible to diseases than hybrid plants. It is known that hybrid plants have larger tassels than inbred plants [103], and that tassel size is positively correlated with pollen production [104]. However, hybridization is associated with increased plant height, which in turn is negatively correlated to lodging tolerance [105]. Therefore, when employing hybridization as a method to increase pollen production, attention needs to be paid to lodging tolerance. Independent of the type of inducer utilized, shorter plants reduce the risk of lodging. Plant height is known to be a quantitative trait, and in maize, it is affected by genes with large effect displaying dominant and additive gene action [106,107,108,109,110,111]. Extensive genetic diversity exists for this trait, with plants as short as 0.7 m and as tall as 10.4 m being reported [112,113].",
+      "textSha256": "36a9c0f4225eb3b412ac6e97e658257d3d2289106a4be764aba3749a18c2753a",
+      "section": "4.2.1. Plant Height and Lodging Tolerance",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:423eb51a282bca8d92ad707a1f5be4f01a0d784bf58429c3a4e8213c04c65598",
+      "text": "The value of genomic prediction for the improvement of traits important to haploid inducers was already assessed, and moderate to high prediction accuracies were observed in most of them [35]. For polygenic traits affected by large effect QTL, such as plant height, flowering time and HIR, a combination of de novo GWAS and GS might result in higher prediction accuracies than those observed in GS [165]. In the de novo GWAS + GS approach, markers with lowest p-values are treated as fixed effects in the prediction model, whereas in GS, all markers are treated as random effects [165].",
+      "textSha256": "423eb51a282bca8d92ad707a1f5be4f01a0d784bf58429c3a4e8213c04c65598",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:47568a34ca80ddd332cd6e0f2b2ee343364fff5d88abab49e44ade3f0498433c",
+      "text": "However, R1-nj expression is affected by multiple factors, such as environmental conditions and donor genetic background [20,27,28,71,72]. Moreover, seed morphology also affects the visibility of scutellum pigmentation. The scutellum of flat seeds, often found in the middle of ears, is much more visible than that of round seeds, often found at the top and bottom of ears. Moreover, mutations in genes that influence anthocyanin biosynthesis, such as C1 and C2, negatively affect R1-nj expression [73,74,75]. The Pl1 gene, which causes light-independent, anthocyanin production in seedling roots provides an additional mechanism to discriminate haploids and diploids that were misclassified based on the R1-nj marker. However, seedling roots of some genotypes can turn red when exposed to light, thus making classification based on the Pl1 prone to errors. In conjunction with Pl1, the B1 (or R1-r or r1-r) genes lead to anthocyanin production in seedling coleoptiles, leaf tips, margins and sheaths [67], aiding in the differentiation process. Plants homozygous dominant for B1 and Pl1 develop a dark purple pigmentation on husks and culm [67].",
+      "textSha256": "47568a34ca80ddd332cd6e0f2b2ee343364fff5d88abab49e44ade3f0498433c",
+      "section": "4.1.1. Color Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:4c44c6cd4367375cb4f3711bd2d6b0c994434c254a1a7df4e893aa70d1dfe110",
+      "text": "The doubled haploid (DH) technology is the preferred method of inbred line development in many crop species [1]. Typically, maize (Zea mays L.) DH lines are created by crossing F1 or F2 plants with genotypes known as haploid inducers. Part of the seeds produced by these inducers have haploid embryos and are simply referred to as haploid seeds. When inducers are used as the pollen-source parent, they are called maternal haploid inducers, because only the genome of the maternal donor plant is transmitted to haploid embryos. When inducers are used as the seed-bearing parent, they are called paternal haploid inducers, because only the nuclear genome of the paternal donor plant is passed to haploid embryos. However, in contrast to maternal haploid inducers, paternal inducers also transmit their cytoplasmic genome to haploid seeds, which may or may not be desirable. Different genes control haploid induction in maternal and paternal inducers, and thus different inducers are employed depending on the method of haploid induction utilized [2,3,4,5].",
+      "textSha256": "4c44c6cd4367375cb4f3711bd2d6b0c994434c254a1a7df4e893aa70d1dfe110",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:4d8bf0966ad6900fa8afa7f2bbc3de48466e5e891aed92e0050918ff6a398463",
+      "text": "For inducer development, all methods are used and embedded in a flexible tandem selection scheme (Table 4). In the F2 and F3 generations, phenotypic or MAS are used to fix R-nj, Pl1, mtl and zmdmp. Then, culling is used to discard F3 families with very low HIRs. Finally, index selection is used to identify F4 or later generation families having the best combination of HIR and various agronomic traits. In particular for this last stage of selection, GS is a promising alternative [35], since prediction accuracies for HIR and the other traits important to inducers were found to be high, and their phenotypic evaluation is laborious and thus costly.",
+      "textSha256": "4d8bf0966ad6900fa8afa7f2bbc3de48466e5e891aed92e0050918ff6a398463",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:4e8bb002a60a9a08c4f30a71facd438d88c3ade6979d1369cb6ef7009138a63a",
+      "text": "red in this system were that the lesion phenotype was not always clear and its expression was light-dependent, as described by Hu et al. [81]. Plants fixed for the recessive liguleless2 (lg2) allele are frequently used as donors in the development of inducer populations fixed for the domination version of this gene, since the presence/absence of ligule serves as an additional mechanism of haploid discrimination. However, this allele is rarely found in elite germplasm, and thus, it is not exploited by commercial breeding programs.",
+      "textSha256": "4e8bb002a60a9a08c4f30a71facd438d88c3ade6979d1369cb6ef7009138a63a",
+      "section": "4.1.2. Morphological Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:518f42484062b73410032f458601002ed8d933fe666a775255a0bfcba0d96bbd",
+      "text": "y performing the opposite. Thus, employing older germplasm for inducer breeding may be advantageous.",
+      "textSha256": "518f42484062b73410032f458601002ed8d933fe666a775255a0bfcba0d96bbd",
+      "section": "4.2.4. Length of Pollen Shed",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:5dcada90804a1b8c1e2549c45484b60d398c35fb2ebfde96d112d2a84b9221a8",
+      "text": "It was recently discovered that a 4-bp insertion in the last exon of gene GRMZM2G471240, which encodes for a pollen-specific phospholipase, is required for the formation of seeds with haploid embryos in crosses with maternal inducers. The simultaneous discovery of this gene by different researchers rendered it different names: MATRILINEAL (MTL) [3], ZEA MAYS PHOSPHOLIPASE A1 (ZmPLA1) [4] and NOT LIKE DAD (NLD) [5]. This gene is located within QTL qhir1, which explained up to 66% of the genetic variance observed in three populations derived from the cross of an inducer with distinct non-inducer lines [11]. Prigge et al. [11] observed strong segregation distortion against the qhir1 locus and noted that while it affected the chance of a genotype having HIR > 0%, other QTL affected the mean HIR once HIR > 0%. Such observations indicate an epistatic control of HIR. A QTL located on chromosome 9, named qhir8, explained more than 20% of genetic variance in three different filial generations derived from the cross between inducers CAUHOI and UH400 [11]. A subsequent fine mapping study confirmed the positive influence of qhir8 on induction rate when present along with mtl/zmpla1/nld [12]. I",
+      "textSha256": "5dcada90804a1b8c1e2549c45484b60d398c35fb2ebfde96d112d2a84b9221a8",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:61478b1eba63dae3bab169ce3e798e2c3606a7bc22aec85847edc10cdfa59784",
+      "text": "Main stem length was the more robust and consistent morphological trait studied, explaining 67% of the variation in pollen production observed across years and genotypes. Since it also presents the advantage of being simple to measure, it can be used to estimate heritability and genetic gain for tassel size. Alternatively, utilizing an abstract score to evaluate tassel size may be the fastest way to improve this trait. The utility of high throughput phenotyping for tassel size estimation was already accessed [127]. Tassel size is negatively correlated with grain yield, and smaller tassels are observed in modern genotypes [128]. The simultaneous improvement of both traits is challenging since desirable alleles for each of them are not commonly found in high frequency at the same germplasm source.",
+      "textSha256": "61478b1eba63dae3bab169ce3e798e2c3606a7bc22aec85847edc10cdfa59784",
+      "section": "4.2.2. Tassel Size",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:62092012f9efa45358f7c7bdb9cc763fcecfb0b74e27b176b34e2fcd912a2d4b",
+      "text": "Geiger et al. [100] investigated herbicide resistance as an alternative mechanism for haploid discrimination. These researchers incorporated a gene that confers resistance to phosphinotricin acetyl transferase into the German inducer RWS. Accurate differentiation of haploid and diploid seedlings was obtained by applying herbicide to the terminal portion of a leaf, where symptoms appear three to four days after spraying. While accurate, this approach cannot be easily adapted to a high-throughput platform because haploid plants die if thoroughly sprayed. Yu and Birchler [101] created the RWS-GFP inducer by introgressing a dominant green fluorescent protein (GFP) gene into RWS. They reported that high GFP expression in the endosperm of dry seeds hampered the inference of the presence of this protein on embryos. However, they noted that haploids could be easily discriminated by observing GFP expression in the radicles and coleoptiles of germinated seeds. With this approach, they were able to successfully discriminate haploids in five sweetcorn hybrids, germplasm in which R1-nj expression is commonly weakened by anthocyanin inhibitor genes. However, only thirteen among the eighteen puta",
+      "textSha256": "62092012f9efa45358f7c7bdb9cc763fcecfb0b74e27b176b34e2fcd912a2d4b",
+      "section": "4.1.4. Transgenic Approaches",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:6524c086a4c535153d489d4457e621934b9193c8989afdbfa95a5bffd28686d5",
+      "text": "In vivo haploid induction through crosses with maize maternal haploid inducers became the main method of DH line production in well-established breeding programs. However, smaller breeding operations still were not able to take full advantage of this rapid method of inbred line production. One of the main reasons for this lag is the lack of adapted or efficient haploid inducers, which is frequently observed in tropical countries, where inducers breeding efforts are more recent. Clearly defining traits of importance, breeding approaches and the most appropriate type of inducer cultivar for each breeding program is a fundamental step in a maize breeding program interested in implementing the in vivo DH technique. In this review manuscript, we explain each of these topics in detail. In addition, we synthesize the history of haploid inducer development, mentioning the most important cultivars created. This might be useful for the determination of which sources can be used for the development of inducers adapted to the environmental conditions of each breeding program. We hope that this review manuscript will help in the development of more efficient inducers, in the expansion of the ma",
+      "textSha256": "6524c086a4c535153d489d4457e621934b9193c8989afdbfa95a5bffd28686d5",
+      "section": "7. Conclusions",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:659bd96cc8750324c2471671e94128957e802b015c68becb9e88e594a3c7f32f",
+      "text": "The strategy of independent culling levels proposes establishment of thresholds for each trait, and only genotypes that reach those thresholds are selected. For instance, if a breeder decides that an inducer must produce at least of 200 seeds in cross-pollinations and that it must have an HIR above 5.0% to ensure the economic viability of the DH technique, then all inducers that do not meet both criteria are discarded. The disadvantage of this selection strategy is that genotypes with very good performance for one trait, but with a below-threshold performance for another, are discarded, even though they might still have value as a source of favorable alleles for a trait.",
+      "textSha256": "659bd96cc8750324c2471671e94128957e802b015c68becb9e88e594a3c7f32f",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:6ba36c93c88a99d431f31d1382814fc969834780049b6e5d9f3fac062a999eac",
+      "text": "While there is no information in the literature on how different breeding companies produce haploid seeds, it seems reasonable to assume that well-established breeding programs, which produce a large number of DH lines every year, employ centralized isolation fields for haploid induction, whereas smaller maize breeding programs, which generate a limited number of DH lines annually, perform hand-pollinations in induction nurseries. Hybrid inducers may have a better performance than inbred inducers in isolation fields, due to their higher pollen production. On the other hand, shorter inducers with tassels at breast height may provide better ergonomics for induction nurseries.",
+      "textSha256": "6ba36c93c88a99d431f31d1382814fc969834780049b6e5d9f3fac062a999eac",
+      "section": "4.2.1. Plant Height and Lodging Tolerance",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:6c2f2259ded3455375caaaad209f111377dd83c7c9f5f4fb23713f18caaa880f",
+      "text": "The length of pollen shed likely impacts the efficiency in which haploid seeds are created. Both in isolation fields as well as in induction nurseries, multiple plantings of inducers are necessary to ensure pollen availability when donor plants start silking. If inducers with a longer period of pollen shed are employed, it may be possible to reduce one of the plantings of inducers, thus reducing costs and labor. The same benefits can be obtained if inducers with different maturities are available, but special attention should be taken to avoid long gaps between their pollen shed periods. Vidal-Martinez [103] observed that exotic germplasm produced almost twice as much pollen, over a period 50% as long, than adapted germplasm. These observations indicate that substantial genetic variability exists for this trait. Improving the tillering capacity of inducers is another way to extend their length of pollen shed, since tillers usually flower later than the main shoot. Interestingly, although selection for higher hybrid grain yield performed by commercial breeding programs lead to the reduction of plant height, tassel size and tillering capacity [128], inducer performance is increased b",
+      "textSha256": "6c2f2259ded3455375caaaad209f111377dd83c7c9f5f4fb23713f18caaa880f",
+      "section": "4.2.4. Length of Pollen Shed",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:71bb79320e51228f3f74141df8853ca04806d81bff4f0754a6d020304530debe",
+      "text": "The term inducibility was coined to describe the effect of donor germplasm on the relative frequency of haploid seeds [9,55,64,65,66]. Eder and Chalyk [65] observed HIRs between 2.7% to 8.0% when 20 different donors belonging to the flint, dent and flint x dent groups were pollinated by inducer MHI. HIRs ranging from 2.4% to 30.5% were observed in 30 hybrids created from a complete diallel of six inbred lines [55]. This complex nature of haploid induction, which is affected by environmental conditions and both inducer and donor genetic backgrounds, complicates inducer development by generating variability that is not solely attributed to inducer genetics. Despite of these challenges, HIRs were raised from 0.1% in the 1940s [15] to 14.5% in 2010 [8], and it is possible that the inducibility of the donor germplasm has been concomitantly improved as an indirect consequence of the utilization of the DH technique.",
+      "textSha256": "71bb79320e51228f3f74141df8853ca04806d81bff4f0754a6d020304530debe",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:7598fc6fbe13a9c6d58a9decff65b97aed1ebc303df765e70a9d175f5cde143d",
+      "text": "ollen grains. The first report of heterofertilization in maize was made by Sprague in 1929, where it was reported to occur at an average frequency of less than 2.0% [41,42]. Substantially higher hetero-fertilization rates were observed when donors were first pollinated by an inducer and subsequently by a non-inducer, as opposed to initial pollination by noninducers followed by inducer pollination [23,47]. These observations suggest that single fertilization might be involved with haploid induction in maize.",
+      "textSha256": "7598fc6fbe13a9c6d58a9decff65b97aed1ebc303df765e70a9d175f5cde143d",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:7aa8200ef3a95496f1884c6a8df3d8b2d81369a0c4ff07880253435fbc8bf6c0",
+      "text": "Most phenotypic markers used for the discrimination of haploid and diploid seeds are dominant anthocyanin markers, expressed in regular diploid or triploid tissues, but not in haploid embryos and tissues. Three genes (C2 or Whp1, A1 and A2) are required for anthocyanin production, and homozygous recessive genotypes for any of these genes do not synthesize anthocyanin. Bz1 and Bz2 are the subsequent genes in the anthocyanin production pathway, and the absence of any of them results in a reddish-brown pigmentation [67]. Additional genes control anthocyanin production in different plant tissues (Table 1). For a more complete review of the genes controlling anthocyanin production in different tissues, see [67]. Visual differentiation of haploid and diploid seeds today is primarily based on the purple embryo marker, which is encoded by the R1-nj transcription factor. The absence of the dominant allele interrupts the anthocyanin production pathway in the aleurone layer [68]. The time-consuming and laborious nature of visual haploid discrimination led scientists to investigate the possibility of automating this process. Boote et al. [69] achieved sorting accuracies above 80% by exploiting",
+      "textSha256": "7aa8200ef3a95496f1884c6a8df3d8b2d81369a0c4ff07880253435fbc8bf6c0",
+      "section": "4.1.1. Color Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:814a069d0fb3bb40e6439e4c1b76bc85cb954e3be287ac2801028a0c786dfc7e",
+      "text": "Haploid inducers typically have small ears and are often prone to ear rots, what could be partly attributed to the old germplasm used in their breeding [137,138,139]. Moreover, the fact that most inducers available are inbred lines contributes to a generally reduced disease resistance. Many diseases, such as Aspergillus flavus, Stenocarpella maydis and Fusarium graminearum, can infect maize ears and kernels. Resistance to those diseases is controlled by multiple genes, and QTL associated with them already have been identified [140,141,142,143]. Therefore, different forms of marker-assisted selection (MAS), such as F2 enrichment and marker-assisted backcrossing (MABC), may be efficient ways to improve inducers by the incorporation of large effect QTL for disease resistance. Smaller effect QTL can be incorporated simultaneously or subsequently with phenotypic or genomic selection (GS).",
+      "textSha256": "814a069d0fb3bb40e6439e4c1b76bc85cb954e3be287ac2801028a0c786dfc7e",
+      "section": "4.2.5. Seed Set and Tolerance to Ear Rots",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:8aa73fe6e532e67e5ee0ac7527789a654b8043ba894d45685a82012497f09959",
+      "text": "tive haploids verified by chromosome counting were indeed haploids, indicating that this system needs further improvement. The necessity of specialized microscopes for fluorescence detection is another disadvantage of this system. Moreover, the possibility of introgression of transgenic DNA segments into DH lines [48,49,52,102] may discourage the utilization of transgenic inducers.",
+      "textSha256": "8aa73fe6e532e67e5ee0ac7527789a654b8043ba894d45685a82012497f09959",
+      "section": "4.1.4. Transgenic Approaches",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:8d2623bedc51ab962a76ae85d03cc6866c1871dfbfd016e711ac0719fcbb45e3",
+      "text": "as soon as possible, in order to save time and resources during the genome doubling treatment and transplanting. Colchicine still is widely applied for genome doubling due to its ability of preventing microtubule formation during mitosis [86,87,88]. Despite of its carcinogenic properties, it is still one of the most effective molecules for doubling the genome of haploid plants [89].",
+      "textSha256": "8d2623bedc51ab962a76ae85d03cc6866c1871dfbfd016e711ac0719fcbb45e3",
+      "section": "4.1.2. Morphological Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:92b3a70c72c0930e5b9dc8cde43ca8805c415e0ee31a45fcc249584b6d80a6c6",
+      "text": "inducer chromosomes from embryonic cells and demonstrate that CRISPR-Cas9 can be combined with different methods of haploid induction to effectively and rapidly edit monocotyledonous and dicotyledonous cultivars.",
+      "textSha256": "92b3a70c72c0930e5b9dc8cde43ca8805c415e0ee31a45fcc249584b6d80a6c6",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:999fe156859bc7aacd0b26482414151d235a48fa6ea2483673a5a20b252ac515",
+      "text": "The majority of the abovementioned inducers are inbred lines, which were developed by the concomitant self-pollination of segregating families and evaluation of their haploid induction ability through crosses with different donors. Selection for qualitative traits, such as the anthocyanin marker genes, and for quantitative traits, such as HIR and tassel size, has traditionally been done phenotypically. The use of molecular markers for inducer development was only recently reported [31], despite of their low cost and usefulness in improving genetic gain [32,33,34,35]. However, phenotypic selection may still be the most cost-effective approach to select for traits that can be easily scored, such as purple embryo marker. Thus, clarification of the costs and benefits of different selection approaches for inducer development is still required and would be of great value for breeding programs adopting the DH technique or interested in improving the performance of the inducers used. The objectives of this paper are: (i) to compare the relative importance of different traits for maize maternal haploid inducers, (ii) to compare the advantages and disadvantages of different inducer variety t",
+      "textSha256": "999fe156859bc7aacd0b26482414151d235a48fa6ea2483673a5a20b252ac515",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:9bc17f036bda317256df641121fc71f669edcc65a810fbf1dbf4a1a66e556788",
+      "text": "Xenia effects describe the chemical and morphological differences observed in seeds and fruits whose ovules were fertilized by genetically distinct pollen grains [90]. A classic example of a xenia effect is the multi-colored seed of the decorative Indian corn, which is generated by the independent assortment of multiple alleles affecting seed coloration. R1-nj and all of the aforementioned anthocyanin markers also display xenia effects. Embryo size is affected by the pollen genotype and is positively correlated with OC [91]. Approximately 85% of maize seed oil is found in the embryo [92,93], which accounts for about 12% of the total seed weight [94]. Multiple studies indicated that oil content is influenced by many genes with additive effect [95,96,97,98]. However, in crosses with high-oil haploid inducers, Melchinger et al. [24,25] reported that diploid embryos had OC levels below the average of the parents.",
+      "textSha256": "9bc17f036bda317256df641121fc71f669edcc65a810fbf1dbf4a1a66e556788",
+      "section": "4.1.3. Oil Content",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:9f3c668cc84416e0a0b01bfcceadcc5e5a662d78646fbb98be785956d2d75737",
+      "text": " the R1-nj phenotype with fluorescence spectroscopy and imaging. Also exploring the pigmentation produced by R1-nj, De La Fuente et al. [70] were able to obtain accuracies greater than 50% in the majority of the genotypes evaluated with the multispectral Videometer3 system.",
+      "textSha256": "9f3c668cc84416e0a0b01bfcceadcc5e5a662d78646fbb98be785956d2d75737",
+      "section": "4.1.1. Color Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:9fae8e7e03ed19d77e2d81ea144bf8593b247fe5ff678d1b025dc76a6233b809",
+      "text": "Haploid seeds tend to have a lower mass than diploid seeds, partly due to their smaller oil mass and embryo size [76]. Lighter haploid seeds were observed in five out of six inbred lines tested by Smelser et al. [77], although the difference was statistically significant for only two of them. The lack of a substantial difference between the weight of haploid and diploid seeds impedes the exploration of this trait for seed discrimination. However, seed weight is a critical component for the accuracy of a fully automated nuclear magnetic resonance system proposed by Wang et al. [78]. Leaf morphology was also investigated as a method to differentiate haploid from diploid plants. Some genotypes, called disease lesion mimic mutants, develop symptoms that either mimic a disease infection or the resistance response associated with a disease infection. So far, over fifty lesion mimic loci, with dominant and recessive behavior, have been identified [79]. The symptoms displayed by each mutant are unique, and range from a few, small chlorotic lesions to lesions that cover the whole leaf [79]. The DHF-ISU developed inducers with a dominant lesion allele (Les2) [80]. Some of the issues encounte",
+      "textSha256": "9fae8e7e03ed19d77e2d81ea144bf8593b247fe5ff678d1b025dc76a6233b809",
+      "section": "4.1.2. Morphological Traits",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:a5c3bffecc98fe0eaf2ea2c5a1506936dbd1b01d1f60b6860f16830f327ff9a8",
+      "text": "The process of hybridization can easily and simultaneously improve multiple traits important to inducers, such as tassel size, pollen production and disease resistance. No hybrid vigor has been observed for HIR [155], consistent with the fact that this is a gametophytic trait. A challenge in employing hybrid inducers is that both parents must be fixed for the same marker traits, otherwise differentiation of haploid and diploid plants based on those characteristics becomes unreliable. Another challenge commonly associated with hybrid seed production is the creation and maintenance of separate genetic pools. Moreover, employing hybrid inducers requires the continuous production of both hybrid and parental seed. Since hybrids are taller than inbreds and synthetics, more attention has to be paid for lodging tolerance [105]. If discrimination of haploid and diploid seeds is based on OC, two genetically distinct parents with similarly high OC levels need to be developed to ensure accurate seed discrimination when hybrid inducers are be employed. Developing such parents would be both challenging and time-consuming. However, if discrimination is based on R1-nj, all inducer types are equall",
+      "textSha256": "a5c3bffecc98fe0eaf2ea2c5a1506936dbd1b01d1f60b6860f16830f327ff9a8",
+      "section": "5.2. Hybrid Inducers",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:a623681567952bfad932fd12996706be0a72c72e04d7553b1f0881bf2b120ed3",
+      "text": "A plant’s ability to set seed under self or open pollination determines the effort and cost necessary for inbred maintenance and hybrid seed production, respectively. Inducers often have low seed set, which can be partly attributed to the less vigorous germplasm used. Haploid induction ability is associated with embryo and endosperm abortion [23,50,130], thus reducing the amount of viable seeds after pollination. While the per se inbred performance has increased with breeding efforts, reduction in tassel size has also taken place, indicating a negative correlation between these two traits. Nevertheless, multiple genes affecting seed set have been identified [118,120,121,122,123,125,131,132,133,134,135,136], supporting the feasibility of improving both traits simultaneously.",
+      "textSha256": "a623681567952bfad932fd12996706be0a72c72e04d7553b1f0881bf2b120ed3",
+      "section": "4.2.5. Seed Set and Tolerance to Ear Rots",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:a9acb2489073ce45f9bee76927c8db06f5bf10a37c3c218816cfc1f7b934dfd1",
+      "text": "astate.edu/DHF/DHF.htm). Ga1 confers unilateral cross-incompatibility, preventing fertilization by pollen grains that do not possess Ga1. This allele is typically employed in popcorn to prevent pollination by dent corn [30].",
+      "textSha256": "a9acb2489073ce45f9bee76927c8db06f5bf10a37c3c218816cfc1f7b934dfd1",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:b08ae2d1aaff3f43e1ea422dfac5f156a0710f0ca2726b7403c52c61a52d4aec",
+      "text": "In 1969, Kermicle observed a 3% rate of androgenic (paternal) haploids in a strain of inbred line Wisconsin-23 (W23) [2]. Inducer breeding efforts continued mainly in Russia, where the Zarodishevy Marker Krasnodar (ZMK1) inducer-population (HIR 6–8%) was developed [18]. Direct selection within ZMK1 led to the development of ZMK1U, an inducer with HIR of 11–13% [19]. In France, the inducer line WS14 (HIR 3–5%) was developed from the cross between W23ig and Stock 6 [9]. Röber and colleagues [20] crossed WS14 with the Krasnodar Embryo Marker Synthetic (KEMS–HIR ~7%) to develop the German inducer RWS (HIR ~8%). In Moldova, Chalyk [21] developed the Moldovian Haploid Inducers (MHIs), which carried the A1, B1, C1 and R1-nj alleles that jointly lead to anthocyanin production in different tissues (HIR 7–9%). In 2010, the Romanian company Procera reported the development of four inducers (PHIs 1–4), which contained all the anthocyanin marker alleles of MHI, Pl1 and higher haploid induction rates (10–15%) [8]. Pl1 leads to anthocyanin production in seedling roots and is a useful trait for the detection of false-positives after R1-nj-based selection.",
+      "textSha256": "b08ae2d1aaff3f43e1ea422dfac5f156a0710f0ca2726b7403c52c61a52d4aec",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:bb5ead005e95c3a21939b55c39c9437b6bf86ea815a9c0e36b657a85dcbced61",
+      "text": "The main application of paternal inducers is in the introduction of cytoplasmic male sterility (CMS) to inbred lines [6]. The first step in the conversion of inbred lines to a CMS background is to pollinate the paternal inducer with the inbred line to be converted. Haploid seeds are then selected, sown and the resulting plants pollinated by the same inbred line. This process restores the diploid state of the resulting embryos, while the male sterile cytoplasm is introgressed from the inducer. While paternal inducers with haploid induction rate (HIR) of up to 6% have been created [7], much more progress was achieved in maternal haploid inducers, where rates can exceed 15% [8]. HIR is calculated as the number of haploid seeds divided by the total number of seeds produced in a cross-pollination with a haploid inducer, and it is the common parameter to compare the haploid induction efficiency of different inducers. A frameshift mutation in a gene coding for a pollen-specific phospholipase, named MATRILINEAL (MTL)/ZEA MAYS PHOSPHOLIPASE A1 (ZmPLA1)/NOT LIKE DAD (NLD), causes haploid induction in maternal inducers [3,4,5]. However, the HIR of maternal inducers is known to be under polyge",
+      "textSha256": "bb5ead005e95c3a21939b55c39c9437b6bf86ea815a9c0e36b657a85dcbced61",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:bf41fbd9a226e9d5619dcc149e5444d7f8e49a6e9a19ed663d6bad73b21ba2df",
+      "text": "Environmental conditions at the moment of pollination, like temperature and moisture, were also reported to influence HIR [20,27,54,55]. Kebede et al. [27] reported higher HIR in winter than in summer in Mexico, while De La Fuente et al. [55] reported higher HIR in a warmer than in a cooler summer in Iowa. In barley, higher temperatures resulted in higher rates of chromosome elimination [56,57]. Silk age at the moment of pollination was reported to impact HIRs, with higher rates observed in older silks [58,59,60,61]. HIR is also influenced by the mode of haploid production, with higher rates being observed in hand-pollinations than in isolation fields [62]. Rotarenco and Mihailov [63] hypothesized that a higher heterofertilization frequency could be responsible for the lower HIRs observed in isolation fields. Since silks are exposed to pollen grains for a much longer period in isolation fields than in controlled-pollination nurseries, single fertilization events that might lead to haploid embryo formation could be compensated by double fertilization, thus decreasing HIRs.",
+      "textSha256": "bf41fbd9a226e9d5619dcc149e5444d7f8e49a6e9a19ed663d6bad73b21ba2df",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:c9ff3ba149cb3b2115246cb2ec93fc5a75aca3f9614f1e348186e55951d584b7",
+      "text": "Just a small fraction of the F2 plants (~0.4%) will be fixed for R1-nj, Pl1, mtl and zmdmp. An extremely large population of F2 plants would have to be sown if a reasonable number genotypes fixed at these loci were to be selected. Since mtl is required for haploid induction and R1-nj can be inexpensively selected, MAS in the F2 generation can be used to ensure the fixation of mtl and elimination of genotypes homozygous for the pl1 or ZmDMP alleles. This will increase the chance of obtaining F3 genotypes fixed for R1-nj, Pl1 and zmdmp. In this generation, phenotypic selection can be used to fix R1-nj, while MAS can used to fix Pl1 and zmdmp. Table 4 lays out a breeding scheme for inducer development.",
+      "textSha256": "c9ff3ba149cb3b2115246cb2ec93fc5a75aca3f9614f1e348186e55951d584b7",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:cc55b118ccc82f527c0a8bbced3e0a51e5035f70778038263187dfe286abcb64",
+      "text": "More evidence exists for the process of selective exclusion of inducer chromosomes from maize embryonic cells [48,49,50,51]. Li et al. [48] observed that 43.2% of the haploids derived from crosses with inducer CAUHOI [22] carried a very small portion of the inducer’s genome (average 1.8%), and expressed inducer genes, such as R1-nj and genes affecting OC, during their development. Zhao et al. [49] detected that most inducer chromosomes were excluded from haploid embryonic cells within a week of pollination and from endosperm cells of defective kernels 15 days after pollination. Qiu et al. [50] reported that 7.4% of the haploid embryos derived from inducer HZI1 [52] carried segments of inducer chromosomes and noticed the presence of aneuploids, mixoploids, abnormal chromosomes and twin seedlings among its progeny. By introducing a CRISPR-Cas9 construct into a maize maternal haploid inducer and into an Arabidopsis transgenic line carrying a maize’s CENTROMERIC HISTONE3 (CENH3) [53] transgene, which induces maternal and paternal haploids, Kelliher et al. [51] created genome edited haploid seeds in both species. Their findings provide evidence for the process of selective exclusion of ",
+      "textSha256": "cc55b118ccc82f527c0a8bbced3e0a51e5035f70778038263187dfe286abcb64",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:d29a41c39c739cc82a0bda353f4d8b1bbfa33ee1bb93f4a2696e65c0ee2350b6",
+      "text": "F2 plants that were self-pollinated and are homozygous for R1-nj can be easily identified and selected at the moment of harvest, since all of their seeds should show the typical anthocyanin pigmentation produced by this allele. The red root marker, conditioned by the dominant Pl1 allele, can also be visually selected. However, its selection is more laborious than the purple embryo marker, since seeds need to be first germinated in small trays and, after selection, transplanted to either bigger containers or the field. Employing markers to select for this allele allows direct sowing in the field, simplifying operations and reducing costs. The presence of the mtl and zmdmp alleles, which disrupts maternal haploid induction [3] and increase the HIR of inducers fixed for mtl [13], respectively, can be verified by progeny testing. However, MAS is likely the easiest way to select for the presence of these alleles. Because strong gametic and zygotic selection against mtl occur [11,23,158], self-pollinating genotypes heterozygous at this locus will not produce the expected frequency of homozygous recessive individuals. From our experience, only 12–15% of F2 plants are fixed for the mtl all",
+      "textSha256": "d29a41c39c739cc82a0bda353f4d8b1bbfa33ee1bb93f4a2696e65c0ee2350b6",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:d3285a9b47853fc78a42c457d8c4708a8a9b61388785a6199ad2c35046017250",
+      "text": "Single fertilization and the selective exclusion of inducer chromosomes from embryonic cells are two processes presumably involved with maize maternal haploid induction. In angiosperms, double fertilization occurs after precise and specific communication between pollen tube and synergid cell. Following their attachment and sperm cell activation, the egg and central cell fuse with the two sperm cells released by the pollen tube, resulting in a diploid embryo and triploid endosperm [36]. Single fertilization occurs when only the egg or the central cell are fertilized, creating kernels with defective endosperms or with haploid embryos, respectively [37]. Single fertilization events were observed in the Arabidopsis mutants cdka-1, fbl17, msi1, which occasionally produce pollen grains carrying a single sperm cell [38,39,40]. Arabidopsis and maize can compensate double fertilization failures by allowing the development of a second pollen tube, which is attracted by the second synergid cell [41,42,43,44,45,46]. This compensation mechanism is the origin of a process known as heterofertilization, which is established when the egg and central cell are fertilized by sperm cells of different p",
+      "textSha256": "d3285a9b47853fc78a42c457d8c4708a8a9b61388785a6199ad2c35046017250",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:d453a6e0b1c0e498ee08088707f64ce1a56255b8414ebecdec454de3febdcf47",
+      "text": "minate an ear with 400 seeds using the R1-nj phenotype. Assuming a wage of $12.00 per hour, the cost per seed selected would be $0.0075. If available, a color sorter machine color can be used to rapidly separate colored from uncolored seed at a very low cost. If early fixation of R1-nj is a goal, then MAS can be applied on pre-selected F2 seeds. The price to outsource MAS with a single simple sequence repeat (SSR) marker is roughly U$1 per plant [156,157]. DNA extraction accounts for approximately 16% of this cost [157], which reduces part of the cost per additional marker employed. In well-stablished breeding companies, in house genotyping costs are usually around $0.10 per data point per genotype. If seed chipping and high-density genotyping are available at a low cost, then MAS or GS can be applied to reduce the number of F2 individuals to be tested in the field.",
+      "textSha256": "d453a6e0b1c0e498ee08088707f64ce1a56255b8414ebecdec454de3febdcf47",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:df006f9f734cd36364edbfcadce6f58b03866ef205028800d7f29a90e882cecf",
+      "text": "Plant height, lodging tolerance, tassel size, pollen production, length of pollen shed, HIR, seed set and tolerance to ear rots are traits that affect inducer performance and are under polygenic control. Different breeding methods, such as phenotypic selection, MAS, and more recently, genomic selection, have been used to improve quantitatively inherited traits. Genomic selection requires genotyping and phenotyping a panel of individuals to establish a prediction model with which to estimate the performance of individuals that were only genotyped [159]. Despite requiring an additional initial effort for model construction, its value for the improvement of quantitively inherited characteristics has already been demonstrated [35,160,161,162], and is now widely adopted in commercial breeding programs. Employing genomic selection for the simultaneous improvement of all polygenic traits important to inducers might be economically interesting, since the cost associated with phenotyping a large sample of individuals is presumably high. In addition, genotyping costs continue to decrease [163,164].",
+      "textSha256": "df006f9f734cd36364edbfcadce6f58b03866ef205028800d7f29a90e882cecf",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:e30e8441ff9eea907650542a37cb9aea551f24d04fd497db20d57ba0b4cdd7f4",
+      "text": "ypes, and with this information, (iii) discuss the merit of different selection approaches for inducer improvement.",
+      "textSha256": "e30e8441ff9eea907650542a37cb9aea551f24d04fd497db20d57ba0b4cdd7f4",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:e4ed908cbddc0fbdf6c22c5b64c718334c93d2f1bc01050f188cc82c11e1f37b",
+      "text": "The relative importance of different traits to inducers is context dependent, since there are multiple ways in which haploid seeds can be produced and selected. Whenever known, genes influencing these traits are mentioned. The best method to improve each trait depends on multiple factors, such as the availability of specialized equipment, human and financial resources, and to some extent, on the type of inducer cultivar used, namely inbreds, hybrids, or synthetics. The advantages and disadvantages of these three inducer types are compared and the merit of different approaches of selection for multiple traits are evaluated in the context of inducer development.",
+      "textSha256": "e4ed908cbddc0fbdf6c22c5b64c718334c93d2f1bc01050f188cc82c11e1f37b",
+      "section": "4. Breeding Goals in Developing Maize Maternal Haploid Inducers",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:e5b80423675620b2b3ea1c626580744bfd4c0a948145cc1d9c6ab12051628983",
+      "text": "A way to avoid the strictness caused by thresholds, and to allow compensation among traits, is to employ index selection. In index selection, the phenotypic value that each genotype has for a trait is multiplied by the weight given for this trait. All weighted phenotypic values are accumulated in the index value for that genotype. The weight might be the economic value for that trait, or a value empirically determined by the breeder. Different kinds of selection indices exist, and their usefulness is context dependent. A challenge associated with selection indices is to determine appropriate weights for each trait, since they depend on the unit of measure of each trait and because they might not be stable (e.g., prices might change from season to season).",
+      "textSha256": "e5b80423675620b2b3ea1c626580744bfd4c0a948145cc1d9c6ab12051628983",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:e8bf967a1a9d572c2e37ab5ebbd0107df8225858eac7a4088e5323370ef29203",
+      "text": "Evaluating HIR is time-consuming and labor-intensive, since usually many cross-pollinations are performed to produce enough seeds with which to obtain a reliable estimate of a genotype’s induction ability. Visual discrimination of haploid and diploid seeds is also very time-consuming, besides being quite susceptible to human errors, which affect the quality of the data collected. For instance, multiple factors can affect R1-nj expression and its visibility in the scutellum, such as environmental conditions [20,27,28,71], seed morphology and the presence of inhibitors genes in the donor germplasm [73,74,75]. These factors complicate haploid discrimination, which when coupled with a natural variation in selection stringency among evaluators, might affect the reliability of the estimates of HIR. Therefore, when evaluating the HIR of different inducers for the purpose of selection, a good balance needs to be found between sample size and the number of people involved in this task. Because of the high cost, labor-intensive and complicated task of obtaining reliable estimates of HIR, genomic selection might be helpful to improve this trait.",
+      "textSha256": "e8bf967a1a9d572c2e37ab5ebbd0107df8225858eac7a4088e5323370ef29203",
+      "section": "6. Breeding Procedures and Strategies for Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:ead0ae940891a4f442974461f55e9e37eec361e7373754ed5d6123c093db0184",
+      "text": "The vast majority of available inducers are inbred lines. The only exceptions are the ZMK1 inducer-population [19], the German hybrid RWS/RWK-76 [54], and a tropically-adapted hybrid inducer developed by CYMMIT [155]. Here, we discuss the advantages and disadvantages of three kinds of inducer variety types (Table 2).",
+      "textSha256": "ead0ae940891a4f442974461f55e9e37eec361e7373754ed5d6123c093db0184",
+      "section": "5. Inducer Variety Types",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:ec76ef598035b51ba21ac385139d29ddc830ad465d1a7ab1bea7db459677b27c",
+      "text": "CAUHOI, an inducer with high oil content (OC) and HIR ~3% was developed at China Agricultural University [22]. Xenia effects cause the OC of diploid seeds to be significantly higher than that of haploid seeds. This difference in OC can be detected by nuclear magnetic resonance (NMR), facilitating the automation of haploid selection. Additional breeding efforts in China lead to development of CAU5 and CAU079, inducers with both high OC and HIRs (HIR 6–8%) [23]. Efforts to automate haploid selection were also conducted in Germany, where high OC and HIR inducers were developed (UH600 and UH601-OC and HIR ~10%), and the efficacy of OC-based selection was evaluated [24,25]. The adoption of the DH-technology in tropical countries has not been as fast as in temperate countries, partly due to the lack of inducers adapted to tropical environments [26,27]. CIMMYT, in collaboration with the University of Hohenheim, developed two generations of tropically adapted inducers (TAILs & CIM2GTAILS-HIR 5–15%) [28,29]. In the United States of America, the Doubled Haploid Facility of Iowa State University (DHF-ISU) developed high HIR inducers carrying the Pl1 and Ga1 alleles (http://www.plantbreeding.i",
+      "textSha256": "ec76ef598035b51ba21ac385139d29ddc830ad465d1a7ab1bea7db459677b27c",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:f541ebda994271545ffa3677cfbcc751c28b15058ea164498430d8fa123328c7",
+      "text": "curred [17]. However, when improper fertilization of the egg cell or abnormal development of zygotic cells occur, the scutellum becomes unpigmented. This difference in scutellum pigmentation allows the differentiation of haploid and diploid seeds. Aleurone layer pigmentation allows differentiation of these two classes of seeds from outcrosses, which are unpigmented.",
+      "textSha256": "f541ebda994271545ffa3677cfbcc751c28b15058ea164498430d8fa123328c7",
+      "section": "2. Status Quo of Inducer Development",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:fc7e5d4313f71589e4bfb443ff98914733361290f83e7190d3b2465664223bd6",
+      "text": "The first attempt to differentiate haploid and diploid seeds based on their OC differences was made at the Bavarian State Institute for Agronomy in 2002 [99]. The possibility of automating the selection process was soon envisioned, and inducers with high OC, such as CAUHOI, CAU1, CAU5, CAU79, UH600 and UH601, were developed [22,23,24,99]. As mentioned before, a fully automated screening system based on NMR was developed by Wang et al. [78]. OC is estimated by dividing the oil mass (OM) of each seed by its weight. Some factors like the OC of the donor parent and the introgression of inducer DNA segments into haploid embryos can affect the accuracy of seed discrimination based on OC [25,48]. Nevertheless, the possibility of automating haploid sorting through highly specialized equipment, promises to increase the efficiency and to reduce the cost of DH line production.",
+      "textSha256": "fc7e5d4313f71589e4bfb443ff98914733361290f83e7190d3b2465664223bd6",
+      "section": "4.1.3. Oil Content",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants9050614:fd683c7a9382616978dce899987e1a0d10c235e05f4435db330e07e271f3c724",
+      "text": "t was recently reported that gene GRMZM2G465053 (named ZmDMP), which encodes for a DUF679 domain membrane protein, is the underlying causative allele of qhir8 [13]. ZmDMP has the same subcellular localization and expression pattern as MTL/ZmPLA1/NLD, which is specifically expressed in membranes of sperm cells [5].",
+      "textSha256": "fd683c7a9382616978dce899987e1a0d10c235e05f4435db330e07e271f3c724",
+      "section": "3. Genetic Basis and Putative Biological Mechanisms of Haploid Induction",
+      "source": {
+        "pmcid": "PMC7285223",
+        "doi": "10.3390/plants9050614",
+        "url": "https://doi.org/10.3390/plants9050614",
+        "title": "Breeding Maize Maternal Haploid Inducers",
+        "authors": [
+          "Henrique Uliana Trentin",
+          "Ursula K. Frei",
+          "Thomas Lübberstedt"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1de167ad02c802dbff282c3072e036d9e6ff7a87a9dd26bb12c6f9945c8b7c8c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7285223&retmode=xml",
+        "retrievalSha256": "35795526349fbe9e2870d6ba61ce08832f55dfe96df6a9f0337767031567c542"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

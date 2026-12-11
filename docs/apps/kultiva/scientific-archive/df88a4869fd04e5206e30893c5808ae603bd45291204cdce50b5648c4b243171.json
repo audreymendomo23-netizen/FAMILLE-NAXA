@@ -1,0 +1,1342 @@
+{
+  "source": {
+    "pmcid": "PMC3414459",
+    "doi": "10.1371/journal.pone.0042724",
+    "url": "https://doi.org/10.1371/journal.pone.0042724",
+    "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+    "authors": [
+      "Alejandro H. Buschmann",
+      "Alexandra Tomova",
+      "Alejandra López",
+      "Miguel A. Maldonado",
+      "Luis A. Henríquez",
+      "Larisa Ivanova",
+      "Fred Moy",
+      "Henry P. Godfrey",
+      "Felipe C. Cabello"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+    "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0042724:0734e0bb40d45e5bf9427e2ddbcb84b7bcc6a256939af106c8fd7b7d2c3cee32",
+      "text": "Salmon aquaculture is an exponentially growing industry worldwide, particularly in two countries – Norway and Chile [14], [15]. In Chile, this growth has been accompanied by major mortalities of salmon reared in net pens. These can reach 50% of production under some conditions with ensuing large economic losses [16], [17]. This growth has triggered concerns regarding many environmental issues, particularly because large amounts of chemotherapeutics and antimicrobials in the feed readily pass into the marine environment and potentially alter bacterial biodiversity [2], [18]–[22]. Because the use of vaccines to prevent bacterial diseases in fish is limited [16], this in turn has led to increased use of therapeutic and prophylactic antimicrobials [23]–[25]. Conservative estimates suggest that approximately 950 metric tons of quinolones were used in salmon aquaculture in Chile between 2000 and 2008, and approximately 1500 metric tons of tetracycline and 478 metric tons of florfenicol were used for this purpose between 2000 and 2007 [23]–[25].",
+      "textSha256": "0734e0bb40d45e5bf9427e2ddbcb84b7bcc6a256939af106c8fd7b7d2c3cee32",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:0a692fcc7e33058c5aeb17286644e0bedfe85f6ec33a5cecfb6426b4e77a3002",
+      "text": "Bacteria from the marine environment where salmon aquaculture takes place contain antimicrobial resistance genes towards antimicrobials used extensively in this activity. This confirms previous work indicating that plasmid-mediated quinolone resistance genes are present in aquatic bacteria [32], [33], [39] and that these aquatic bacteria could well be the original source for dissemination of these determinants in human pathogens [22], [32], [33], [39]. Such bacteria will have a selective advantage after introduction of antimicrobials into their environment [22], [31], [37], [41]. The relevance of increased antimicrobial-resistant bacteria in sediments of salmon aquaculture sites for the emergence of antimicrobial resistance in fish and human pathogens is unknown [22], [23], [56], [57]. The significant increase in antimicrobial-resistant bacterial populations to oxytetracycline, oxolinic acid, and florfenicol in aquaculture sediments suggests they could be a potential source for antimicrobial resistance genes in fish and human pathogens as a result of horizontal gene transfer [18], [22], [23], [36], [67], [68]. This problem could be exacerbated in Chile because of major contaminatio",
+      "textSha256": "0a692fcc7e33058c5aeb17286644e0bedfe85f6ec33a5cecfb6426b4e77a3002",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+      "text": "lturable bacteria than sediments from the control site (Fig. 2A), with increased bacterial numbers being present up to 1 km from the aquaculture site (Fig. 2B). These findings essentially confirm previous reports on the ability of aquaculture activities to increase culturable bacterial numbers [48], [49]. Sediments from the aquaculture site also contained increased numbers of culturable bacteria resistant to tetracycline, oxolinic acid and florfenicol; this effect persisted for distances up to 1 km from the aquaculture site (Fig. 4). The presence of flumequine residues in the sediment from the apparently pristine control site (Fig. 1) and significant antimicrobial resistance at distances up to 1 km from the aquaculture site (Fig. 4) suggest that excessive use of antimicrobials in salmon aquaculture sites may not only have an effect on marine sediments directly under and close to aquaculture pens but also at some distance from where these activities take place as a result of transport by water currents of both unchanged antimicrobials and their antimicrobially active metabolites. Previous work has not detected antimicrobials beyond 30 to 50 m from the aquaculture site but the amount",
+      "textSha256": "0b0eb667165e8bbdff1dfd393203258e7919faca7c5e95cbec5df2634327b4b4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:1493f980311d5c696cfdec08ffcf82c7e674f2ff03211c7030593e49e9875b1b",
+      "text": "Traces of flumequine, a fluoroquinolone antimicrobial, were present in four sediment samples at the aquaculture site (Fig. 1): two in December, 2008, and two in January, 2009. Flumequine was also present in four sediment samples from the control site, 8 km from the aquaculture site (Fig. 1): one in December, 2008, two in January, 2009 and one in April, 2009. Oxytetracycline, oxolinic acid, and florfenicol were not detected in any of the 36 total samples examined (data not shown).",
+      "textSha256": "1493f980311d5c696cfdec08ffcf82c7e674f2ff03211c7030593e49e9875b1b",
+      "section": "Antimicrobials in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:17b98ee77202b929f1ee68892f5d2f95ce7aef33a754acfde0be019d8c64e9b4",
+      "text": "Selection of antimicrobial-resistant bacteria in the marine environment could have detrimental impacts on piscine and human health by facilitating transfer of antimicrobial resistance genetic determinants from environmental marine microbes to fish pathogens and terrestrial bacteria including human and animal pathogens [19], [22], [23], [31]. It is clearly evident that bacteria from marine and terrestrial ecosystems can share antimicrobial resistance genes and that some emerging antimicrobial resistance genes in human pathogens may have an aquatic bacterial origin [32]–[35]. For example, the fish pathogen Yersinia ruckerii, the cause of enteric redmouth disease, shares an antimicrobial resistance plasmid and antimicrobial resistance genes with the plague bacillus, Yersinia pestis [36]. This sharing of movable genetic elements and antimicrobial resistance genes between bacteria of different ecological niches potentially endangers treatment of human patients [22], [32]–[34], [36]. Such genetic and epidemiological findings strongly suggest that the aquatic and terrestrial ecosystems are not isolated regarding the dissemination of antimicrobial resistance genes among their bacterial pop",
+      "textSha256": "17b98ee77202b929f1ee68892f5d2f95ce7aef33a754acfde0be019d8c64e9b4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:17d2a87a4dc9ee88b14bb5a213151a66c16a32c70f4a2e790dcdbbedfa142ca1",
+      "text": "The presence in sediment samples of oxytetracycline, oxolinic acid, flumequine, and florfenicol was determined at the Instituto de Farmacia, Universidad Austral, Valdivia, Chile, by HPLC using standard protocols at fixed UV/Vis wave lengths [60], [76], [77]. These assays were done on four sediment samples taken from the aquaculture site and four sediment samples taken from the control site on each of four dates: December, 2008, January, 2009, April, 2009, and July, 2009. Two sediment samples each taken 0.5 and 1 km from the aquaculture site in November, 2008, were also tested for these antimicrobials. A total of 36 samples were tested for antimicrobials.",
+      "textSha256": "17d2a87a4dc9ee88b14bb5a213151a66c16a32c70f4a2e790dcdbbedfa142ca1",
+      "section": "Measurement of antimicrobials in sediment samples",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:1a570ca65e9514ff795a5e202960568a7ffcd81b44d4f82406253e1c927d1595",
+      "text": "ia from aquatic sediments impacted by human activity [41]–[44].",
+      "textSha256": "1a570ca65e9514ff795a5e202960568a7ffcd81b44d4f82406253e1c927d1595",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:21121829f00a582c03dc4d155a8c930285865e48decdb116d0f1cfa55a49f74b",
+      "text": " frequent (8), followed by PMQR and florfenicol resistance genes (3) and finally PMQR, tetracycline and florfenicol resistance genes (3). Several isolates also generated a positive signal (confirmed by DNA sequencing) for the int1 gene encoding integrase 1 (Table 1), suggesting the presence of type 1 integrons in these bacteria [41]–[45].",
+      "textSha256": "21121829f00a582c03dc4d155a8c930285865e48decdb116d0f1cfa55a49f74b",
+      "section": "Detection of antimicrobial resistance genes in bacteria from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:21124164c2cf5a6421f5f262bf1fd7a60b01f6781f5a2802d40736ded12c5255",
+      "text": "Approximately half of unselected culturable marine bacterial species from both aquaculture and control sites harbored antimicrobial resistance genes (Table 1); the antimicrobial resistances detected in these bacteria are probably mediated by these genes. Because tetM tetracycline resistance gene and other antimicrobial resistance genes have been demonstrated in ancient (30,000 years before the present) bacterial DNA extracted from terrestrial permafrost in Alaska [62], the effect of antimicrobial use in salmon aquaculture on marine sediments is most likely restricted to selecting those bacteria able to survive in their presence. However, the numerically similar frequencies of antimicrobial resistance genes at both sites is certainly consistent with the presence of antimicrobial residues at both sites, and again suggests that the control site was not as pristine as it was originally thought to be.",
+      "textSha256": "21124164c2cf5a6421f5f262bf1fd7a60b01f6781f5a2802d40736ded12c5255",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:22d5f9f5b3bb54368015aba6efc82fe7717d831eb7fd779e3f27b2cc70a3bac6",
+      "text": "We studied marine sediments from two sites in the Calbuco Archipelago in southern Chile to determine numbers of culturable and antimicrobial-resistant bacteria they contained. One was a site 20 m from a salmon aquaculture facility (Fig. 1), the other, off the coast of an island 8 km distant from the aquaculture site, the only local island with no aquaculture activities, few human dwellings, and no water sources or discharges of solids into the sea (Fig. 1). This latter site was thus expected to be pristine and a suitable control site. Surprisingly, residues of flumequine, a quinolone with potential cross resistance with oxolinic acid, were present in sediments at both sites, most likely carried there by marine currents from the many other aquaculture sites in the area that use this antimicrobial and that have been in operation over the past 10 years (Fig. 1) [23]–[25]. Flumequine has been used as widely as oxolinic acid in aquaculture in Chile; approximately 548 metric tons were used between 2000 and 2007 [23]–[25]. Although the control site was not as pristine as it was originally thought to be, sediments from the aquaculture site still contained significantly larger numbers of cu",
+      "textSha256": "22d5f9f5b3bb54368015aba6efc82fe7717d831eb7fd779e3f27b2cc70a3bac6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:263fd836019c565154d2618ad04b15e9178578420d9502b8a5af76523cfbe7e6",
+      "text": "The total numbers of culturable bacteria in sediments from aquaculture and control sites varied significantly over the course of a year (P<0.001, two-way ANOVA, rank transformed data), fluctuating between approximately 1×103 and 1×105 colony forming units (cfu) g−1 (Fig. 2A). There were highly significant differences in culturable bacterial numbers between aquaculture and control sites over the entire study period (P<0.001, rank transformation test), with bacterial numbers significantly higher in late spring (November, 2008) and high summer through winter (January through July, 2009) than at other times (P<0.05, Student-Newman-Keuls post-test). Sensitivity analyses using only data consistent with a dilution series or using all 258 data points produced similar results. Results obtained using a standard two-way ANOVA of log-transformed data were also consistent with this non-parametric analysis.",
+      "textSha256": "263fd836019c565154d2618ad04b15e9178578420d9502b8a5af76523cfbe7e6",
+      "section": "Culturable bacteria in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:3abd5f0beee0da1026abf765a7b5cbce4f71dd2048b1d23c80c1561803e3bd64",
+      "text": "n of seawater with antimicrobial-resistant animal and human pathogens [46], [47]. Horizontal gene transfer of antimicrobial resistance genetic elements and mutagenesis may also be stimulated by microbial stress triggered by the presence of sub-inhibitory concentrations of antimicrobials such as flumequine in the sediment [68]–[70].",
+      "textSha256": "3abd5f0beee0da1026abf765a7b5cbce4f71dd2048b1d23c80c1561803e3bd64",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:4400d3ed55145a88de86745f45d213d1b86c74ed9707114c02b65387c2d5ef41",
+      "text": "It has been suggested that the significantly larger numbers of culturable antimicrobial-resistant bacteria demonstrable in sediment of aquaculture sites relative to control sites may be the result of changes produced by excess organic matter passing into the environment from uningested fish food and feces rather than from antimicrobial use per se [55]–[57]. Unfortunately, there is no experimental evidence to support this hypothesis. It is difficult to develop a scenario based on current concepts of microbial genetics and physiology that could explain preferential stimulation of growth of antimicrobial-resistant bacteria by organic matter alone unless this matter also contained other chemical entities such as metal ions, disinfectants or metabolites that could co-select for metabolite utilization and ubiquitous antimicrobial resistance genes linearly integrated in mobile genetic units such as plasmids, transposons and integrons throughout Bacteria and Archea [58], [59].",
+      "textSha256": "4400d3ed55145a88de86745f45d213d1b86c74ed9707114c02b65387c2d5ef41",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:48b1b46c5aac505f9c1e14bdb62a5e9ac26194386bc8345c2bb8d29ccd845738",
+      "text": "k indicate that antimicrobials remain in the sediment at concentrations able to exert selective pressure there [52], [60], [61].",
+      "textSha256": "48b1b46c5aac505f9c1e14bdb62a5e9ac26194386bc8345c2bb8d29ccd845738",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:504811d2019c7acd5d7be5a4cf9cd922bd0d59d0de8f4a9174eb29a9f835f062",
+      "text": "The present preliminary study in a single salmon aquaculture and a single control site suggests, as has been previously demonstrated, that salmon aquaculture activities in Chile have the potential to alter concentrations of culturable bacteria in marine sediments and increase the proportion of antimicrobial-resistant bacteria to three major classes of antimicrobials used in clinical medicine [29], [49], [61]. The spatial limitation of the present study hampers an immediate generalization of its conclusions to other aquacultural and control sites in Chilean coastal waters. Additional studies are thus necessary to confirm these results and to identify the dynamics of these processes more carefully. The presence of resistance genes to these antimicrobials in marine bacteria and residual antimicrobials in the sediment suggests that the increase in antimicrobial resistance results from selection of bacteria in this environment. The cautionary principle also suggests that use of antimicrobials in salmon aquaculture in Chile needs to be controlled and reduced because this increase has the potential to generate other problems of food safety and industrial health [20], [22], [23], [71], [72",
+      "textSha256": "504811d2019c7acd5d7be5a4cf9cd922bd0d59d0de8f4a9174eb29a9f835f062",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:52907db272b707df93fee01f6939b22c19a5e0ebbd5f5ef93195255a790453c4",
+      "text": "Sampling in November, 2008, at intermediate distances between aquaculture and control sites revealed that ARF to oxytetracycline (Fig. 4A), oxolinic acid (Fig. 4B), and florfenicol (Fig. 4C) showed significant decreases from aquaculture to control sites for all three antimicrobials (oxytetracycline, P = 0.008; oxolinic acid, P = 0.002; florfenicol, P = 0.015, two-way ANOVA, rank transformed data). In the case of oxytetracycline and oxolinic acid (Figs. 4A, 4B), ARF was only significantly lower 8 km from the aquaculture site (P<0.05, Student-Newman-Keuls post-test). Significant elevations of ARF to florfenicol were maintained 0.5 km from the aquaculture site, but were significantly lower by 1 km (Fig. 4C). Sensitivity analyses using only data consistent with a dilution series or using all 258 data points yielded similar results. Results from parametric analysis of log-transformed data were again consistent with this non-parametric analysis.",
+      "textSha256": "52907db272b707df93fee01f6939b22c19a5e0ebbd5f5ef93195255a790453c4",
+      "section": "Antimicrobial-resistant bacteria in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:5854bf7b3d16eb22be62fddf267e7a8545f8f1868ff945a19e3a1ebe54e8b5f0",
+      "text": "Measurements of the antimicrobial resistant fraction (ARF) of bacteria cultured from aquatic sediments are useful for comparing changes in antimicrobial resistance in this environment [38]. ARF to oxytetracycline (Fig. 3A) and oxolinic acid (Fig. 3B) were significantly different between aquaculture and control sites over the entire period of study (P<0.001, two-way ANOVA, rank transformed data). For both these antimicrobials, there was no significant interaction between time of year and nature of the study site (aquaculture or control). ARF to oxytetracycline was significantly lower during spring, 2008 (September-November, 2008) than during the following summer (December, 2008–January, 2009), before rising significantly the following spring (September, 2009) (P<0.05, Student-Newman-Keuls post-test). ARF to oxolinic acid (Fig. 3B) also was significantly higher in early spring both years (September, 2008; September, 2009) than in late spring, fall and winter (November, 2008; April, 2009: July, 2009), before rising to intermediate levels in high summer (December, 2008; January, 2009) (P<0.05, Student-Newman-Keuls post-test). Although ARF to florfenicol also varied significantly throug",
+      "textSha256": "5854bf7b3d16eb22be62fddf267e7a8545f8f1868ff945a19e3a1ebe54e8b5f0",
+      "section": "Antimicrobial-resistant bacteria in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:6e5e39360e9bbb0bb24d1f542cccb6ac8a91291303972513d12c624506d26fa3",
+      "text": "The high level of antimicrobial use in salmon aquaculture in Chile could have negative impacts on environmental biodiversity and terrestrial animal and human health by selecting for bacteria in the marine environment containing antimicrobial resistance genes. We therefore compared numbers of culturable bacteria and antimicrobial resistant bacteria for three antimicrobials used extensively in Chilean salmon aquaculture (oxytetracycline, oxolinic acid, and florfenicol) in the marine sediment adjacent to salmon aquaculture pens and at a control site 8 km distant with no observed aquaculture or other human activities.",
+      "textSha256": "6e5e39360e9bbb0bb24d1f542cccb6ac8a91291303972513d12c624506d26fa3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:7151d9200248c5114414892ba9eb1d42b89e698fd08ac059f8687557d7023110",
+      "text": "]. We expect that the new sanitary scenario instituted in response to the epidemic of infectious salmon anemia will result in a significant reduction in antimicrobial use and particularly in avoidance of quinolone antimicrobials because of their relevance to human health [18], [23], [73].",
+      "textSha256": "7151d9200248c5114414892ba9eb1d42b89e698fd08ac059f8687557d7023110",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:768d38456fdbcfa188ffc0872c82584d3009be0a8db5569ddeaed4bfb34ee026",
+      "text": "sed for PCR screening of antimicrobial resistance genes [86]. All PCR assays were done using MasterCycler Gradient, Eppendorf, Germany. Multiplex PCR for qnrA/B/S was conducted in 25 µl reaction volumes with GoTaq Flexi DNA polymerase, 0.8 units (Promega, Madison, WI, USA); 1× Green GoTaq Flexi Buffer; MgCl2, 2 mM; dNTP, 0.15 mM each; primers, 0.5 µM each. Initial denaturation at 95°C for 3 min was followed by 35 cycles of 95°C, 20 sec-54°C, 30 sec-72°C, 40 sec; final extension of 72°C-7 min. For detection of the other PMQR, tet and floR genes, reaction volumes were 12.5 µl, and PCR was performed with Choice TaqBlue DNA polymerase 0.5 units (Denville Scientific Inc., Metuchen, NJ); 1× reaction buffer with MgSO4, 15 mM; dNTP, 0.25 mM each; primers 0.5 µM each. Initial denaturation at 3 min at 95°C was followed by 35 cycles of denaturation at 95°C-20 sec; annealing for 30 sec at various temperatures for each group of primers; extension time at 72°C was dependent on fragment length, being 30 sec for a 500 bp fragment (see Table 3); final extension, 7 min-72°C. Amplicons were detected in 1% agarose gel with ethidium bromide, viewed and recorded in an Alpha Imager AIC, Alpha Innotech, J",
+      "textSha256": "768d38456fdbcfa188ffc0872c82584d3009be0a8db5569ddeaed4bfb34ee026",
+      "section": "Detection of plasmid-mediated antimicrobial resistance genes",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:8436b9ba7e7319ae190f466edb28d7f1ffe8496aff426f7190167097f896f8d5",
+      "text": "The presence of culturable antimicrobial-resistant bacteria in sediments from aquaculture and control sites suggested the presence of antimicrobial resistance determinants in these bacteria. PCR confirmed the presence of genes mediating resistance to oxytetracycline, oxolinic acid, and florfenicol in bacteria from sediment samples that had not been selected for antimicrobials. Plasmid-mediated quinolone resistance (PMQR) genes were studied because these plasmid-mediated resistances are potentially transmissible and some of them appear to originate from aquatic bacteria [32], [33], [39], [40]. Moreover, they have recently begun to disseminate among terrestrial animal and human pathogens and are readily detected by PCR [40]. Unselected isolates of bacteria from aquaculture and control sites (24 from each site) contained plasmid-encoded genes for resistance to quinolones, including qnrA, qnrB, qnrS, oqxA and aac(6′)-Ib-cr (Fig. 5, Table 1). Several of these bacteria also harbored tetA, tetB, tetK, tetM, and floR genes (Fig. 5, Table 1). Some bacteria harbored multiple antimicrobial resistant determinants (Table 2). The combination of PMQR and tetracycline resistance genes was the most",
+      "textSha256": "8436b9ba7e7319ae190f466edb28d7f1ffe8496aff426f7190167097f896f8d5",
+      "section": "Detection of antimicrobial resistance genes in bacteria from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:8b54c41c00951158fd78f38c952e7b83a3bbab8a7debf0cb6f049c6176232e4a",
+      "text": "An important limitation of this research is the lack of information concerning the use and frequency of application of antimicrobials during aquaculture activities before and during this study. This stems from the proprietary nature of this information and from the general lack of publicly available and well-organized data on antimicrobial use in the Chilean aquaculture industry. This dual lack critically limits our ability to relate antimicrobial use to the observed relative increase in antimicrobial-resistant bacteria and might also be responsible for our failure to detect antimicrobials other than flumequine in the sediments. The marked increase in antimicrobial-resistant bacteria in the spring and summer when activity at aquaculture sites customarily increases, the presence of flumequine residues and the increased ARF to antimicrobials known to be heavily used in this industry [23] does however suggest a possible relationship between them. It has been postulated that antimicrobials administered to fish by food do not remain in the sediment, thus decreasing their ability to exert selective pressure upon antimicrobial-resistant bacteria [51], However, the present and previous wor",
+      "textSha256": "8b54c41c00951158fd78f38c952e7b83a3bbab8a7debf0cb6f049c6176232e4a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:972412f02f294e1844f5706dc096e3ea3a3570bf4c9ffd14679895a433fd6c68",
+      "text": "There are several caveats regarding the observed bacterial resistance phenotypes and genotypes. Because we only sequenced three amplicons for the aac(6′)-Ib-cr gene, we cannot be certain that the five amplicons detected have the mutation which mediates quinolone acetylation [63]. Furthermore, oxytetracycline, oxolinic acid, and florfenicol resistance phenotypes can be encoded by a multiplicity of chromosomal and plasmid genes and not only by the ones studied in the present work [40], [64]–[66]. Because we did not perform an exhaustive investigation of alternative antimicrobial resistance genes for quinolone, tetracyclines and chloramphenicol, did not search for the presence of genes mediating resistance to other antimicrobials, and studied only culturable bacteria, we are probably underestimating the resistome present in marine bacteria at the aquaculture and control sites. This underestimation could lower the chance of detecting any differences regarding these genes between these sites. Interestingly, a few of the strains studied also harbored an integron type 1, a genetic element usually associated with multiple antimicrobial resistance cassettes and known to be present in bacter",
+      "textSha256": "972412f02f294e1844f5706dc096e3ea3a3570bf4c9ffd14679895a433fd6c68",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:af548f1d244f641a1a62bb45b4b4e83fbfd9e7149dce0a627042e1cb268e6de7",
+      "text": "Sediment samples were taken from a circumscribed area of superficial sediment at the aquaculture and control sites by scuba divers using 15 cm diameter PVC plastic core samplers. After the sediment had been obtained, the sampler was closed by the diver with a plastic cap to avoid contamination. No endangered or protected organisms were captured in course of obtaining these sediment samples. The dates for sampling were arbitrarily chosen to encompass a full year with an emphasis on sampling during the austral spring/summer when aquacultural activities are concentrated. Sampling was performed seven times over a 12 month period: September, November and December, 2008; and January, April, July and September, 2009. Three samples were taken in September, 2008; five samples were taken at each of the other times resulting in 33 samples from the aquaculture site and 33 samples from the control site for a total of 66 samples from both sites. In November 2008, five samples were also taken at sites 0.5 km and 1 km from the aquaculture site for a total of 10 samples from these additional sites (Fig. 1).",
+      "textSha256": "af548f1d244f641a1a62bb45b4b4e83fbfd9e7149dce0a627042e1cb268e6de7",
+      "section": "Location of aquaculture and control sampling sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:b4360a81034525620829562afef9ea4b9202b0cc0fbe0425d7782fa15bc20f51",
+      "text": "It is believed that aquaculture will constitute the source of over more than half of the seafood consumed in the world in coming years because of the collapse of natural fisheries [1]. However, this optimistic view needs to be tempered by increasing information suggesting such expansion may be unsustainable as aquaculture generates untoward effects such as habitat destruction, eutrophication and environmental contamination with chemicals and antimicrobials [2]. The therapeutic, growth-promoting and prophylactic use of antimicrobials was introduced into agricultural practice in the 1940s and became widespread in Europe and the United States [3]–[6]. Antimicrobial resistance in antimicrobial-fed animals was soon noted [7], concerns about the possibilities of transmission of this resistance to human pathogens followed shortly thereafter [6], [8], [9], and indeed, has been demonstrated to occur [10], [11]. Voluntary and legislated bans on the use of antimicrobials as growth promoters in the member states of the European Union since the 1990s have been associated with a marked decrease in antimicrobial usage without negative impacts on productivity in fowl and swine [8], [12], [13].",
+      "textSha256": "b4360a81034525620829562afef9ea4b9202b0cc0fbe0425d7782fa15bc20f51",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:bd31537103b72b41e2975d5ba1f6d3b12b020e7c26e0c895712cddd2a78aa557",
+      "text": "d without antimicrobials were selected and stored frozen at −80°C in 96-well microtiter plates in 36% glycerol for later study of antimicrobial resistance genes.",
+      "textSha256": "bd31537103b72b41e2975d5ba1f6d3b12b020e7c26e0c895712cddd2a78aa557",
+      "section": "Bacterial cultures",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:bdc03125491ca6e2df9f18b3028d2fc6331c31eebde49acc0794fa1c2979f686",
+      "text": "Culturable antimicrobial-susceptible and -resistant bacteria were determined by suspending 0.1 g of the top 2-cm of each sediment sample in 0.9 ml phosphate buffered saline, pH 7.4, within 2–3 hours after collection; this suspension was then sonicated (Elma Transsonic 310, Singen, Germany) for 5 minutes to ensure detachment of bacteria from sediment particles. A 10-fold dilution series (undiluted to 10−5) of this suspension was plated on Marine agar plates (Difco) containing no antimicrobials or oxytetracycline, 150 µg ml−1 (AppliChem GmbH, Darmstadt, Germany), or oxolinic acid, 10 µg ml−1 (Sigma-Aldrich GmbH, Steinheim, Germany), or florfenicol, 30 µg ml−1 (Sigma-Aldrich GmbH). Stock solutions of antimicrobials were kept frozen at −20°C and thawed immediately before use. Plates were incubated for 7 days at 20°C and the number of visible colonies were counted. These data were used to calculate cfu g−1 sediment = (total plate counts×dilution factor), and ARF (in percent) for each antimicrobial = (total plate counts with antimicrobial×dilution factor/total plate counts without antimicrobial×dilution factor)×100 [38]. Isolated colonies of bacteria growing on Marine agar plates with an",
+      "textSha256": "bdc03125491ca6e2df9f18b3028d2fc6331c31eebde49acc0794fa1c2979f686",
+      "section": "Bacterial cultures",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:bf3251c341132cb9ede2fd0b70457df873f6e061a2e4966236f10196d1f37ea0",
+      "text": "The two sites studied were located in the Calbuco archipelago in southern Chile, Region X, near the town of Calbuco (41°48′S, 73°11′W) (Fig. 1). At least 11 salmon farming sites have been in operation in this area over the past 10 years with an estimated annual production of approximately 15,000 metric tons. One of these farms consists of two salmon culture units with 22 and 24 pens located approximately 300 m from the coastline at a water depth of 45 m (arrow, Fig. 1). It can produce approximately 1,200 metric tons of salmon annually. Because of a confidentiality agreement, neither the exact identity of the farm, the biomass of fish cultured, nor the identity and amounts of antimicrobials used before and during the period of study can be revealed. Areas directly under the salmon pens are protected by anti-predator nets and are inaccessible to divers. For this reason, sediment samples from this site (“aquaculture site”) were obtained from an area approximately 20 m from the outer southeastern corner of the pens next to a buoy (arrowhead, lower inset of Fig. 1). This distance (<50 m) and the amount of organic matter at this site (>3.5%, unpublished data), indicates that its sediment",
+      "textSha256": "bf3251c341132cb9ede2fd0b70457df873f6e061a2e4966236f10196d1f37ea0",
+      "section": "Location of aquaculture and control sampling sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:c400a5c7c88f32afc7396ba8eb2a8e16f923a4a29acc11fa8a94404a86ee870b",
+      "text": "Cultures of marine sediment samples obtained from December, 2008, and January, 2009, were transported in Marine soft agar in 1.5 ml Eppendorf microtubes and restreaked on Marine agar (9.0 cm diameter Petri dishes) containing antimicrobials to ascertain clonality. One isolated colony of each was grown for further studies and stored in 30% glycerol at −80°C. Bacterial cultures were kept at 4°C on marine agar plates with antimicrobials for daily manipulations while experiments were in progress. The following antimicrobial resistance genes were studied by PCR using primers shown in Table 3. Quinolone resistance genes: topoisomerase protection qnrA, qnrB, qnrC, qnrD and qnrS genes [40], [78]–[80]; the putative enzymatic inactivation gene aac(6′)-Ib-cr [40], [63]; and efflux pump genes qepA and oqxA [81], [82]. Tetracycline resistance genes: efflux pump genes tetA, tetB and tetK [64], [65], [83]; and the ribosome protection gene, tetM [64], [65]. Florfenicol resistance gene, floR, encoding an efflux pump [66], [84]. The int1 gene encoding integrase 1 [41], [45] was also examined. Table 3 also contains information regarding strains used as positive and negative controls in these PCR react",
+      "textSha256": "c400a5c7c88f32afc7396ba8eb2a8e16f923a4a29acc11fa8a94404a86ee870b",
+      "section": "Detection of plasmid-mediated antimicrobial resistance genes",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:c7d564faa986fefe099dc82faf2761d6e26a812a37d4d2b236f1f6b12562b4ba",
+      "text": "ulations, probably as the result of horizontal gene transfer [22], [37].",
+      "textSha256": "c7d564faa986fefe099dc82faf2761d6e26a812a37d4d2b236f1f6b12562b4ba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:cd3242b20b552ceed06b4a8b799f3217ac0ba473efbbf22dafff5ecf59909661",
+      "text": "Obtaining accurate counts of culturable bacteria in marine sediments is complicated by incomplete dispersal of particulates and their attached bacteria. This incomplete dispersal leads to erratic values in dilution series. Although clinical studies frequently employ various criteria to ensure the quality of data to be analyzed [53], [54], our study is one of the first if not the first in this area to use explicit criteria to assure the quality of the data to be analyzed. The fact that similar conclusions were obtained in multiple sensitivity analyses confirms the validity of this approach.",
+      "textSha256": "cd3242b20b552ceed06b4a8b799f3217ac0ba473efbbf22dafff5ecf59909661",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:ceeb4fb9ce8af1151072dc7c51ddd38a2ec576f7bd524b99ed225ece3a8ea129",
+      "text": "hout the year (Fig. 3C), the interaction of time and study site was significant (P<0.002, two-way ANOVA, rank transformed data), and significant differences between aquaculture and control sites were only seen in late spring and high summer (November, 2008, through January, 2009) (P<0.05, Student-Newman-Keuls post-test). Sensitivity analyses using only data consistent with a dilution series or using all 258 data points produced similar results. Results obtained with parametric analysis of log-transformed data were again consistent with this non-parametric analysis.",
+      "textSha256": "ceeb4fb9ce8af1151072dc7c51ddd38a2ec576f7bd524b99ed225ece3a8ea129",
+      "section": "Antimicrobial-resistant bacteria in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:d22d60015bfaa2f6b48762c9ae435402da9e24dda7571373975cc63ec554f3b2",
+      "text": "s were influenced by aquacultural activity [74], [75]. The other site (“control site”) was located 250 m off the northern coast of Tabón Island at a water depth of 30 m (Fig. 1). Tabón Island is 6 km long and close to 200 m wide and is situated 8 km south of the aquaculture site. It is the only local island without aquacultural activities, has few human dwellings, no sources of water and lacks solid discharges into the sea. Water currents at both sites vary between 15 and 18 cm s−1 during tidal flood and ebb, respectively, suggesting a high dispersal of materials in the water column and from sediments at both sites. Water surface temperature and salinity in this area vary from 9°C and 28‰ (parts per thousand) in the winter to 18°C and 32‰ in the summer. Both sampling sites are located in open access areas for which entrance and sampling permits are not required by Chilean regulations.",
+      "textSha256": "d22d60015bfaa2f6b48762c9ae435402da9e24dda7571373975cc63ec554f3b2",
+      "section": "Location of aquaculture and control sampling sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:d9a4ae295403182d96a42fd2515bfdb0a1a7a318917514f10be60314341eef2f",
+      "text": "s of antimicrobials used in those situations were a fraction of those used in Chile [26], [29], [50]–[52]. This suggests that the size of the area impacted by aquacultural activities with regard to antimicrobial resistance is related to the amounts of antimicrobials used in these activities.",
+      "textSha256": "d9a4ae295403182d96a42fd2515bfdb0a1a7a318917514f10be60314341eef2f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:e312ef63e52bf40f731245d9bc5aaf8284626c6f1dd0ee781131050c8d1d6cf0",
+      "text": "Identification of marine bacteria containing antimicrobial resistance genes was done by PCR amplification of 16S ribosomal genes [87], [88] using primers 16S rRNAf and 16S rRNAr1 (Table 3). The amplicons obtained were approximately 1500 bp and spanned 99% of 16S rRNA genes. Amplicons were sequenced and were identified by BLAST analysis against the non-redundant nucleotide sequence database at GenBank.",
+      "textSha256": "e312ef63e52bf40f731245d9bc5aaf8284626c6f1dd0ee781131050c8d1d6cf0",
+      "section": "Species identification of marine bacteria containing antimicrobial resistance genes",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:e470983d8d0b2c7581d348798666c6ca9eb9578e79e7c0989e1e59eb1b553153",
+      "text": "Sampling of sediments at intermediate distances between aquaculture (0.0 km) and control (8.0 km) sites in November, 2008 (Fig. 2B), revealed significant differences in numbers of culturable bacteria (P<0.001, two-way ANOVA, rank transformed data) which did not decrease until 1 km from the aquaculture site (P<0.05, Student-Newman-Keuls post-test). Sensitivity analyses using only data consistent with a dilution series or using all 258 data points produced similar results. Results obtained using ANOVA of log-transformed data were also consistent with non-parametric analysis.",
+      "textSha256": "e470983d8d0b2c7581d348798666c6ca9eb9578e79e7c0989e1e59eb1b553153",
+      "section": "Culturable bacteria in sediment samples from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:e49035f1c5f5ad82e7588ce473567b65d0d7cb89b01a493523f72b65d60183ce",
+      "text": "PCR amplification of 16S rRNA genes in eight bacterial isolates from the aquaculture site identified two isolates of Sporosarcina sp., two isolates of Arthrobacter sp. and one isolate Vibrio sp. Bacterial isolates from the control site included one Pseudoalteromonas sp. isolate and two isolates of Vibrio sp. (Table 2). The 16S rDNA sequences of these amplicons were >99% identical to those in GenBank (E value of 0.0) (Table 2). These observations are not consistent with the possibility that the bacteria in which antimicrobial resistance genes were present were human and terrestrial animal pathogens contaminating Chilean coastal waters [46], [47].",
+      "textSha256": "e49035f1c5f5ad82e7588ce473567b65d0d7cb89b01a493523f72b65d60183ce",
+      "section": "Species identification of bacteria harboring antimicrobial resistance genes from aquaculture and control sites",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:e8b072aef21c62ff555bfd8912809abe96d761497140e55fbb05b8901c82c4f5",
+      "text": "To insure data quality and to exclude erratic values in quantitation of colonies the following three criteria were used. 1. If colony counts were consistent with a dilution series (roughly monotonic and decreasing with increasing dilutions), cfu g−1 were calculated using the plate with the lowest dilution with <160 colonies. 2. If colony counts were consistent with a dilution series but no plate had <160 colonies, cfu g−1 were calculated using the plate with the lowest dilution with >160 colonies. 3. If colony counts were not consistent with a dilution series (suggesting incomplete dispersal in the undiluted material), cfu g−1 were calculated using the plate with the lowest dilution consistent with a dilution series with <160 colonies. Data not meeting these criteria (5 of 258 points) were excluded from analysis. For computational purposes, plates with no colonies were imputed a value of 1, a value at the non-detect level. Data were analyzed by two-way ANOVA using rank transformed data [89] and a Student-Newman-Keuls post-hoc test as appropriate. Values of P≤0.05 were considered significant. A sensitivity analysis was done.",
+      "textSha256": "e8b072aef21c62ff555bfd8912809abe96d761497140e55fbb05b8901c82c4f5",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:edf04fb520b3d71b589bc96fdf6e3a240297ad41c1c1e182885da19644d560bf",
+      "text": "ions. Single colonies of oxytetracycline, oxolinic acid, and florfenicol resistant strains were picked from plates kept at 4°C and inoculated into 10 ml Marine Broth (Difco, BD, Franklin Lakes, NJ, USA) with ciprofloxacin HCl (ICN, Aurora, Ohio, USA), 0.05 µg ml−1, oxytetracycline hydrochloride (Sigma-Aldrich, St. Louis, MO, USA), 150 µg ml−1, or florfenicol (Sigma-Aldrich, St. Louis, MO, USA), 30 µg ml−1, and cultured at 20°C until late log phase. Cultures were centrifuged at 200× g for 15 min to remove suspended matter. The supernatant was centrifuged at 7,000× g for 10 min to pellet the bacteria, pellets were washed once with phosphate buffered saline, pH 7.4, and resuspended in 400 µl 10 mM TrisCl-10 mM EDTA for storage at −80°C until DNA was extracted [85]. Total DNA was extracted from 200 µl of bacteria by adding 10% SDS in sodium phosphate buffer, pH 8.0, to 1.25% SDS (wt/vol), incubating at 70°C for 30 min, and then disrupting bacteria with three freeze-thaw cycles: two minutes liquid N2-10 min 70°C (once), two minutes liquid nitrogen-10 min 100°C (twice). After centrifugation of the viscous solutions at 4,000× g for 10 min, the supernatant was transferred to a clean tube u",
+      "textSha256": "edf04fb520b3d71b589bc96fdf6e3a240297ad41c1c1e182885da19644d560bf",
+      "section": "Detection of plasmid-mediated antimicrobial resistance genes",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:f9ec58f4f321ef944df258e061e233e95f418419ccd53c94bfc55084057c2947",
+      "text": "apan. Identity of amplicons was ascertained by comparison with positive controls and by DNA sequencing (GENEWIZ, Inc, South Plainfield, NJ, USA) of at least one amplicon of each gene (data not shown). DNA sequences were identified by BLAST analysis against the non-redundant nucleotide sequence database at GenBank.",
+      "textSha256": "f9ec58f4f321ef944df258e061e233e95f418419ccd53c94bfc55084057c2947",
+      "section": "Detection of plasmid-mediated antimicrobial resistance genes",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0042724:ffb17194abc32b816c61e007c15f70cd0b22ac953441bd5738e9ea8c2f3c2f06",
+      "text": "Antimicrobial agents are usually administered to salmon mixed with food [19], [22]. Uningested food and fish feces containing unabsorbed antimicrobials and secreted antimicrobial metabolites in the water and sediment in the environment of salmon farming sites often retain their antimicrobial activity and can remain in the aquatic environment for variable periods of time depending on their initial concentrations, biodegradability, and physical and chemical characteristics [19], [26]–[28]. Such materials can select for antimicrobial resistant bacteria in the sediment and water column and can often influence microbial diversity not only by eliminating susceptible bacteria but also by acting on other susceptible microorganisms such as microalgae [22], [26], [29], [30].",
+      "textSha256": "ffb17194abc32b816c61e007c15f70cd0b22ac953441bd5738e9ea8c2f3c2f06",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3414459",
+        "doi": "10.1371/journal.pone.0042724",
+        "url": "https://doi.org/10.1371/journal.pone.0042724",
+        "title": "Salmon Aquaculture and Antimicrobial Resistance in the Marine Environment",
+        "authors": [
+          "Alejandro H. Buschmann",
+          "Alexandra Tomova",
+          "Alejandra López",
+          "Miguel A. Maldonado",
+          "Luis A. Henríquez",
+          "Larisa Ivanova",
+          "Fred Moy",
+          "Henry P. Godfrey",
+          "Felipe C. Cabello"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f5abc65bd04c73160c710f3d6be5bc0dda64af7f49cfed9fa78d232f047a3554",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3414459&retmode=xml",
+        "retrievalSha256": "99255370e7ff260f96a49397501f0a2454a6d3cf95d300de5013e788730f9ff8"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,2169 @@
+{
+  "source": {
+    "pmcid": "PMC7885404",
+    "doi": "10.3389/fgene.2020.614688",
+    "url": "https://doi.org/10.3389/fgene.2020.614688",
+    "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+    "authors": [
+      "Iuri Viotti Perisse",
+      "Zhiqiang Fan",
+      "Galina N. Singina",
+      "Kenneth L. White",
+      "Irina A. Polejaeva"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+    "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fgene.2020.614688:05e2dc880b7da56506d8a3584be5d40384a6fb6714d0ff2ce9622f50ad9b35cb",
+      "text": "ment. Disruption of PrP expression in mice resulted in no apparent developmental abnormalities (Bueler et al., 1993; Manson et al., 1994). Moreover, cattle devoid of PrP are clinically, histopathologically, immunologically, and physiologically normal, and the brain tissue homogenates from PrP KO cattle are resistant to prion propagation in vitro (Richt et al., 2007). PrP KO livestock will improve food safety, which will potentially relieve food crisis in the future (Ni et al., 2014).",
+      "textSha256": "05e2dc880b7da56506d8a3584be5d40384a6fb6714d0ff2ce9622f50ad9b35cb",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:0792128cc9e8f2d914eb174f2a3116105313f620bbb24daaa1e2585beb03f428",
+      "text": "Myostatin (MSTN), a negative regulator of skeletal muscle mass (McPherron et al., 1997) is the most frequent target of gene editing, as MSTN KO offers a strategy for promoting animal muscle growth in livestock production. Myostatin (previously called GDF-8) was originally identified in a screen for new members of the TGF-ß superfamily in mammals (McPherron et al., 1997). In adult tissues, myostatin is expressed almost exclusively in skeletal muscle, but clearly detectable levels of myostatin RNA are also present in adipose tissue (Roberts and Goetz, 2003; Lee, 2004). The function of myostatin was elucidated through gene KO studies, in which myostatin KO mice have about a doubling of skeletal muscle weights throughout the body as a result of a combination of muscle fiber hyperplasia and hypertrophy (McPherron et al., 1997). The myostatin gene has been analyzed in many different species and has been found to be extraordinarily well conserved. Natural gene mutations of MSTN have also been reported in some cattle breeds (Grobet et al., 1997, 1998), sheep (Boman et al., 2009), dogs (Mosher et al., 2007), and human (Schuelke et al., 2004). These animals show a double-muscled phenotype of",
+      "textSha256": "0792128cc9e8f2d914eb174f2a3116105313f620bbb24daaa1e2585beb03f428",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:0cfcc92770e29b47b2bd0a2c978a7aa8460bce94470364433e24c7b2d585d7b1",
+      "text": "Precise genome editing is based on the ability of engineered nucleases ZFNs (Zinc Finger Nucleases), TALENs (Transcription Activator-Like Effector Nucleases), and CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) to cut the genome in a specific targeted position. Then, the resulting double-stranded break (DSB) triggers the cell repair mechanism to repair the damage by either non-homologous end-joining (NHEJ) or homology-directed repair (HDR), which introduces a targeted mutation into a specific genomic location (McMahon et al., 2012). The CRISPR/Cas9 system is a simple and versatile method compared to ZFN and TALEN approaches that require the assembly of the associated engineered proteins for each target. The efficiency of CRISPR-based genome editing has increased to the point that the technology allows multiple edits simultaneously (Georges et al., 2019), which has led to this becoming the method of choice for introduction of specific genomic modifications in livestock species. The list of new CRISPR/Cas9-based genome editing tools is constantly expanding. This review will discuss the methods developed to improve efficiency and specificity of gene editing tools as",
+      "textSha256": "0cfcc92770e29b47b2bd0a2c978a7aa8460bce94470364433e24c7b2d585d7b1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:11674de3173fbf6275b99619ad55f54875d0e71654e5a5f86f15792bab19c426",
+      "text": "hest editing efficiency (up to 86%) in HEK293T cells (Richter et al., 2020). This technology has been applied for efficient generation of mouse model of human disease (Liu et al., 2018) and has potential to develop large animal models.",
+      "textSha256": "11674de3173fbf6275b99619ad55f54875d0e71654e5a5f86f15792bab19c426",
+      "section": "Base Editing",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:132227f452735e372abea31d90f63a75101e1f2db953d5ac167bd9fa895c2472",
+      "text": " well as approaches that can be employed for gene regulation, base editing, and epigenetic modifications. Advantages and disadvantages of two primary methods used for the production of gene-edited farm animals: somatic cell nuclear transfer (SCNT) and zygote manipulations will also be discussed. We will also review the use of gene editing technology in agriculture and biomedicine.",
+      "textSha256": "132227f452735e372abea31d90f63a75101e1f2db953d5ac167bd9fa895c2472",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:157b7e5ac9bafe71d8b358ca6c88c162269fec86aa18a406efa9ed376a2bd0ce",
+      "text": "The newest potential approach for targeted integration is the HITI. This method is a NHEJ-mediated KI, which works independent from HDR for targeted insertion and provides a robust donor vector for both dividing and non-dividing cells (Suzuki et al., 2016). This concept has been highly efficient to KI donor vectors with low rates of off-target mutations in vitro and in vivo (Suzuki and Belmonte, 2018). The method is based on the transfection of a minicircle vector produced from pre-minicircle plasmids containing the target site of CRISPR/Cas9 inside of the minicircle. Suzuki et al. (2016), demonstrated the potential of HITI with 56% efficiency of targeted insertion of IRESmCherry in mouse neurons, while keeping the indels mutations at the same target site at the low level (5 to 10%). Moreover, their findings present high on-target specificity of HITI (90–95%). Among all evaluated cells, 30–50% showed biallelic transgene integration (Suzuki et al., 2016). Shi et al. (2020) applied HITI along with CRISPR/Cas9 targeting to the ovalbumin (OVA) locus in chicken DF-1 and embryonic fibroblast cells. EGFP cassette was introduced into the OVA locus via HITI and the GFP expression activated ",
+      "textSha256": "157b7e5ac9bafe71d8b358ca6c88c162269fec86aa18a406efa9ed376a2bd0ce",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:15e59925b727946d8a30197457af3d8b38db79e0fdd62dbc1fadff421f80e5a9",
+      "text": "Newly developed gene editing tools (cytosine base editor, CBE and ABE) facilitate the generation of point-mutations without DSB. They can introduce four types of transition mutations (C → T, A → G, T → C, and G → A), which cover approximately 30% of all known human pathogenic variants (Anzalone et al., 2020), so the use of these tools could be increasingly beneficial for gene therapy. The CRISPR/Cas9 platform can also be used to modulate gene expression and impact epigenetics (Gilbert et al., 2013; Lawhorn et al., 2014). This mechanism offers a variety of possibilities to re-write how genes are traditionally expressed and provides the opportunity to use transcription factors and other enzymes in the regulation/modification of epigenetic marks and correcting epigenetic disorders (reviewed in Mei et al., 2016). Prime Editing technology has shown that all 12 combinations of base changes (transition and transversion) are possible without performing a DSB in cells (Anzalone et al., 2019). This gene editing tool is a catalytically impaired nCas9 (H840A) fused with a reverse transcriptase (RT-nCas9) that is transfected along with a pegRNA. Several strategies have been developed to improve",
+      "textSha256": "15e59925b727946d8a30197457af3d8b38db79e0fdd62dbc1fadff421f80e5a9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:167575dd21a937ad5ca7870235fb8d90c51dd5c9c9ca8eab5291ebfd5c640758",
+      "text": "This modified Cas9 endonuclease has been engineered to increase the efficiency of single point-mutation introduction and specificity to the target gene. The enzyme was modified to cut a single strand by either the RuvC or the HNH domain (see Figure 1B) and thus, being named Cas9 “nickase.” The nCas9 (nickase) contains one inactive domain (inactivated through one amino acid substitution in the protein-coding sequence) along with another functional domain that retains the ability to create a single-strand DNA break providing the opportunity for directed modification. By using two different gRNAs with targets that are close to each other in combination with a nCas9, a process known as “double nicking,” the gene editing based on nCas9 increases the specificity and reduces the chances of off-target mutation events without affecting the on-target efficacy (Cho et al., 2014; Adli, 2018). The CRIPSR/Cas9 recognition mechanism typically may tolerate up to three nucleotide sequence mismatches between gRNA and target DNA, though as many as six have been previously reported (Tsai et al., 2015; Tycko et al., 2016). Undesirable off-target mutations could lead to alterations in gene expression or",
+      "textSha256": "167575dd21a937ad5ca7870235fb8d90c51dd5c9c9ca8eab5291ebfd5c640758",
+      "section": "Cas9 Nickase (nCas9)",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:1c6e1ff134d91759937d151c1f4efafa4d1f283eb88792eab8bea47642e1700a",
+      "text": "another study using phosphorothioate ssODN, Harmsen et al. (2018) investigated the effects of phosphorothioate in sense and antisense ssODN, as well as the presence of a single phosphorothioate in either 5′ or 3′ ends. They evaluated the efficiency of introducing a point-mutation of a single nucleotide replacement located 42 nt away from the DSB site using a 120 nt ssODN. The findings indicate that the 3′ phosphorothioate enhances gene editing by promoting integration of nucleotides away from the DSB. Also, they propose a critical role of the mismatch repair pathway at the 3′ end of ssODN that enables gene editing far away from the break, which removes the mismatch, and ssODN sequence is copied into genome (Harmsen et al., 2018).",
+      "textSha256": "1c6e1ff134d91759937d151c1f4efafa4d1f283eb88792eab8bea47642e1700a",
+      "section": "Chemically Modified ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:1ed191bee6c05933a7eb0234c36a72bb2f69afd940d62be5b8dae4121ab5e3e9",
+      "text": "e animal models are available (Whitelaw et al., 2016; Hamernik, 2019) including reviews on gene-editing for xenotransplantation (Meier et al., 2018; Cowan et al., 2019). GE swine models have been made available to researchers through institutions such as the National Swine Resource and Research Center at the University of Missouri–Columbia (http://www.nsrrc.missouri.edu, accessed 29 September 2020) and the Meiji University International Institute for Bio-Resource Research (MUIIBR) in Japan (http://www.muiibr.com, accessed 30 September 2020). Here, we provide a list of livestock models recently generated by CRISPR/Cas9 (Tables 2, 3). The pig is increasingly gaining approval and it is the most frequently used large biomedical model (Gutierrez et al., 2015). Porcine gene-edited models represent aproximaly 80% of all GE livestock models (Tables 2, 3).",
+      "textSha256": "1ed191bee6c05933a7eb0234c36a72bb2f69afd940d62be5b8dae4121ab5e3e9",
+      "section": "Biomedical Applications",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:1f20f86f63cf86137d58e3be5298f3055b1f7ba4735d6df381deaf2e860d5fda",
+      "text": "Another potential candidate gene for improving meat production in livestock and for developing therapeutic interventions for muscle diseases is FBXO40 protein coding gene, a member of the F-box protein family. Expression of FBXO40 is restricted to muscle, and mice with an Fbxo40 null mutation exhibit muscle hypertrophy. FBXO40 KO pigs have been recently produced but exhibited only marginal increase in muscle mass (4%) compared to WT controls (Zou et al., 2018). The KO pigs developed normally, and no pathological changes were found in major organs.",
+      "textSha256": "1f20f86f63cf86137d58e3be5298f3055b1f7ba4735d6df381deaf2e860d5fda",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:21ab17cc488b0dbecfa9b6dfe07a33de50282e84c4d5b57898fd239b3cc39b32",
+      "text": "Although NHEJ and HDR are well known DNA repair pathways, a third not so popular pathway was discovered over the last decade, MMEJ pathway. MMEJ forms an alternative end-joining to repair DSB via microhomology (5 to 25 bp) between the sequences. This pathway is known to be associated with abnormalities in the cell, such as deletions, translocations, inversions, and other complex rearrangements (McVey and Lee, 2008; Yao et al., 2017b). The MMEJ pathway shares aspects with NHEJ and HDR since it joins the DSB ends without a template, like NHEJ, and MMEJ requires initial DSB end resection, similar to HDR. MMEJ initiation requires short-sequence resection of DSB ends to disclose the homologies, which also initiates HDR (Yeh et al., 2019). Moreover, MMEJ pathway seems to compete with HDR in the DNA repair, as MMEJ is active in the S and early M phases, whereas HDR is activated in late S- to G2 phase (Zhao et al., 2017; O’Brien et al., 2019). MMEJ-mediated targeted integration is also known as PITCh (Precise Integration into Target Chromosome) system (Sakuma et al., 2016) that has been shown to have an increased efficiency for targeted integration. The first studies to successfully introd",
+      "textSha256": "21ab17cc488b0dbecfa9b6dfe07a33de50282e84c4d5b57898fd239b3cc39b32",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:22445977d8ca4a2f2ba64a54bed76c0b1bebc14916c367c3cf6deb75ad26fbc8",
+      "text": "The CRISPR/Cas9-mediated HMEJ is the third alternative method for insertion of long DNA fragments into a host genome. HMEJ relies on CRISPR/Cas9-mediated cleavage of both constructed transgene vector and target genome site. The donor plasmid contains HAs with approximately 800 bp and the targeted genome gRNA site at the 5′ end of the left HA, as well as the 3′ end of the right HA (Banan, 2020). This strategy may take advantage of HDR pathway as well as a HMEJ pathway (Yao et al., 2017a). Yao et al. (2017a) demonstrates that HMEJ strategy provides the highest targeted integration efficiency (up to 27% KI) when compared to HR, MMEJ, and NHEJ approaches in HEK293T cells, mouse primary astrocytes, and neurons cells, as well as mouse and monkey embryos.",
+      "textSha256": "22445977d8ca4a2f2ba64a54bed76c0b1bebc14916c367c3cf6deb75ad26fbc8",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:25864551407262c65e7ff536e3b21188b891ed2d465d670ace94d19fea245fbf",
+      "text": "GE livestock models play a critical role in advancing our understanding of disease mechanisms due to their anatomical and physiological similarity to humans, and thus, are likely to open new clinically relevant mechanism-based targets for the prevention and treatment of numerous diseases. Livestock models have undoubtedly made a significant contribution in translational medicine. They effectively represent the complexity of outbred species and often have more similar pathogenesis of genetic, metabolic, infectious, and neoplastic diseases to those in human compared with the mouse model equivalents (Roth and Tuggle, 2015; Polejaeva et al., 2016). Similar organ size and function make them more suitable than a mouse for many biomedical applications, such as tissue recovery, serial biopsies, and blood sampling, device development, whole-organ manipulations, cloning, and the development of surgical procedures (Reynolds et al., 2009). Current availability of genome sequences and efficient gene-editing techniques are increasing accessibility of GE livestock models for biomedical research, xenotransplantation, and gene therapy. Numerous review papers discussing the topic of engineering larg",
+      "textSha256": "25864551407262c65e7ff536e3b21188b891ed2d465d670ace94d19fea245fbf",
+      "section": "Biomedical Applications",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:2869a75c865f4bf6661eede0a6afa9e6f7bae3643a7d104211da58376d1dda0a",
+      "text": "uce a donor plasmid by microhomology PITCh system was mediated by TALENs and CRISPR/Cas9 in silkworms and frogs (Nakade et al., 2014). In another study, PITCh system was used along with CRISPR/Cas9 for a gene cassette KI in human cells and mouse zygotes (Aida et al., 2016). They successfully knocked-in 5 kb gene cassette by MMEJ-based target integration in mice with 10% efficiency. Additionally, co-delivery of the PITCh system with Exo1 improved KI efficiency in this study to 30%. Yao et al. (2017b) reported that MMEJ-mediated targeted integration has increased KI efficiency up to 10-fold when compared to the standard HR approach in mouse tissue. Thus, MMEJ-mediated integration is a robust approach to KI gene of interest through both ex vivo and in vivo and may offer broader applications in gene therapy (Yao et al., 2017b).",
+      "textSha256": "2869a75c865f4bf6661eede0a6afa9e6f7bae3643a7d104211da58376d1dda0a",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:381b86eb6d99e1536beed3d470929cdd0343dc28f6a6a8d6f68801cfc153b242",
+      "text": "In addition to use in ssODN, gRNAs have been adapted to be chemically synthesized as 2′-O-methyl-3′-phosphorothioate-modified gRNAs. The phosphorothioate results in an increase in stability and protects against exonucleases, as well as it improves gene editing efficiency of CRISPR/Cas9 to over 90% (Hendel et al., 2015; Hoellerbauer et al., 2020). Moreover, phosphorothioate-modified gRNAs have reduced off-target risk compared to the gRNA from plasmid or viral delivery (Cameron et al., 2017). The chemically modified oligonucleotide concept also led to the development of chemically modified dsDNA, which has recently been applied in HEK293T cells and led to up to 65% targeted-insertion efficiency of long fragments of DNA, discussed in the next section (Yu et al., 2020).",
+      "textSha256": "381b86eb6d99e1536beed3d470929cdd0343dc28f6a6a8d6f68801cfc153b242",
+      "section": "Chemically Modified ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:3e90be35490def63ad7270cc3baa209c766e4c150085a15b3e44111bbab6a2e2",
+      "text": "inst a target sequence. Also, there are a low number of potential targets in the genome, which makes this gene editing molecule not applicable to many studies. In fact, for every 50-bp, only one locus is suitable for this approach (Qomi et al., 2019).",
+      "textSha256": "3e90be35490def63ad7270cc3baa209c766e4c150085a15b3e44111bbab6a2e2",
+      "section": "ZFNs",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:4245085eaf608a9aedda9b9e931166caf17b09a9cf92b5dc9918825d8329a73d",
+      "text": "ologous DNA sequence. Once the donor DNA is aligned, the new DNA strands are synthesized followed by the dissociation of Rad51 and ligation of the DNA breaks (Pawelczak et al., 2018).",
+      "textSha256": "4245085eaf608a9aedda9b9e931166caf17b09a9cf92b5dc9918825d8329a73d",
+      "section": "DNA Repair Mechanisms: NHEJ and HDR",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:45aa2a6eb4c24e2fa360b551ca19fae32416f60a022a67686568f14ae1c30bee",
+      "text": "Genes can be effectively knocked out by merely producing mutations through a DSB of the targeted gene by engineered nucleases. After the break, the cells naturally attempt to repair the damage by using one of the two main repair mechanisms: the NHEJ and HDR pathways (Riordan et al., 2015).",
+      "textSha256": "45aa2a6eb4c24e2fa360b551ca19fae32416f60a022a67686568f14ae1c30bee",
+      "section": "DNA Repair Mechanisms: NHEJ and HDR",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:47c484509bde862a98abdf56184756401d7d3932665bb99c61487ce80da207ce",
+      "text": " the integration efficiency of long DNA fragments, including CRISPR/Cas9 mediating HR, MMEJ targeted integration, HMEJ targeted integration, and the NHEJ-mediated KI named HITI. HITI has the highest on-target specificity (90–95%) with biallelic integration of transgene ranging between 30 and50% in vitro in several cell types including dividing (HEK293) and non-dividing (mouse primary neurons) cells. Furthermore, HITI approach led to the successful DNA KI in vivo demonstrating the efficacy of HITI in improving visual function using a rat model of retinitis pigmentosa (Suzuki et al., 2016). The robustness of this approach is likely to be translatable to the livestock species. The use of chemically modified ssODN, such as phosphorothioate, is highly efficient method for the introduction of point mutations and/or single nucleotide replacements that could be very useful for correction of pathogenic mutations in livestock, and developing animal models of human disease or testing gene therapy strategies.",
+      "textSha256": "47c484509bde862a98abdf56184756401d7d3932665bb99c61487ce80da207ce",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:4aec0779688ae2ca1202bf9307f72e0d7c2cf87d7c1d69701d28e9785ac9bf3b",
+      "text": "Chemically modified donor oligonucleotides have also been developed to increase the KI efficiency. The ssODN has been developed by using the designed donor DNA with chemical modification of its structure. Although the mechanism by which ssODN-mediated DNA repair occurs is still not fully understood, these molecules are very useful tools for precise gene editing (Davis and Maizels, 2016; Kan et al., 2017). Renaud et al. (2016) demonstrated that subtle modifications in the ssODN can not only significantly improve gene editing efficiency but also increase the flexibility of the DNA to insert longer DNA sequences. This approach consists of the replacement of some phosphates in the ssODN sequence structure by phosphorothioate. In this molecule, one of the oxygens not involved in the phosphodiester ligation between two nucleotides is changed to Sulfur atom (S), thus, forming the phosphorothioate (O3PS–3) bond. Two of these modified phosphates are added in both 5′ and 3′ ends of the ssODN sequence. Renaud et al. (2016) reported that KI using phosphorothioate ssODN may improve gene editing efficiency up to three-fold in cell lines when compared to the conventional phosphodiester ssODN. In ",
+      "textSha256": "4aec0779688ae2ca1202bf9307f72e0d7c2cf87d7c1d69701d28e9785ac9bf3b",
+      "section": "Chemically Modified ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:4d492d11cfb5a54aef86ac851b11bf17aa3a17a54a81e963a7fc84257abf47f9",
+      "text": "criptional activity in embryonic and adult tissues, and does not suppress critical endogenous genes (Ruan et al., 2015; Oceguera-Yanez et al., 2016; Weber et al., 2016; Wu et al., 2016; Yu et al., 2019; Kelly et al., 2020).",
+      "textSha256": "4d492d11cfb5a54aef86ac851b11bf17aa3a17a54a81e963a7fc84257abf47f9",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:50c80be829b1ee988ce6d4a75b37e240341d0543201e644e9650ea33f7ce2aa4",
+      "text": "The NHEJ system is the primary DNA repair mechanism for DNA DSB. It involves a straight ligation of the blunt ends, produced by the symmetric break of the DNA, using a complex of Ku70/80 proteins associated with the DNA Ligase IV (Pannunzio et al., 2018). NHEJ is the homology-independent pathway as it involves the alignment of only one to a few complementary bases for the re-ligation of two ends. It is an error-prone repair mechanism and frequently results in out-of-frame mutations (insertions or deletions – indels) in the repaired sequence. Moreover, even when an appropriate DNA repair takes place, the CRISPR/Cas9 continues to bind and disrupt the DNA sequence increasing the possibility of subsequent mutations. Indels often promote frameshift alteration of the codons, which leads to a disruption of the protein-coding sequence and often a premature stop codon (Dow, 2015). Thus, the strategy of gene inactivation by indels introduction is known as knockout (KO). The CRISPR/Cas9 tool has being successfully used in many organisms and cell types (e.g., human, sheep, goat, cattle, pig, and mouse) (Mei et al., 2016; DeWitt et al., 2017; Xie et al., 2017; Seki and Rutz, 2018; Jin et al., 2",
+      "textSha256": "50c80be829b1ee988ce6d4a75b37e240341d0543201e644e9650ea33f7ce2aa4",
+      "section": "DNA Repair Mechanisms: NHEJ and HDR",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:55cfcf628cbc5e9f07cc884d1e645d1fc63669e710f2478a88840c68588c0c01",
+      "text": "., 2019; Haeussler, 2020; Zuccaro et al., 2020), which raise the importance on investigating in-depth the gene editing approaches for reduction of those mutations. For instance, the use of CRISPR/Cas9 RNP instead of a plasmid vector, reduced the risk of off-target mutations as RNP is cleared from the cells within 24 hours after transfection (DeWitt et al., 2017). Furthermore, other methods are in development to minimize the off-target effects such as CRISPR Guide RNA Assisted Reduction of Damage (GUARD) that protects off-target sites by co-delivering short gRNAs directed against off-target loci by competition with the on-target gRNA without affecting on-target editing efficiency (Coelho et al., 2020). Nonetheless, it would be appropriate to investigate off-target mutations in animals, embryos or somatic cells as deeply as possible using methods for identification of off-target sites, such as whole genome sequencing (WGS) and whole-exome sequencing (WXS) (Ishii, 2017).",
+      "textSha256": "55cfcf628cbc5e9f07cc884d1e645d1fc63669e710f2478a88840c68588c0c01",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:5753280ac6f7310aa2700720ee216d4f3973e00c6027c9af5f05bc271aecf13d",
+      "text": "Somatic cell nuclear transfer was initially developed in sheep with the birth of Dolly in 1996 (Wilmut et al., 1997). The technology was later established for other key livestock species: cattle (Cibelli et al., 1998), goats (Baguisi et al., 1999), pigs (Polejaeva et al., 2000), and equine (Woods et al., 2003), providing the first cell-mediated platform for livestock genetic engineering. Precise genetic manipulations are introduced in somatic cells (typically fetal fibroblasts), followed by the isolation of single-cell-derived colonies and cell screening to confirm that the desired genetic modifications are present in the cells. Subsequently, the cells are used as donor cells for SCNT (Schnieke et al., 1997; Clark et al., 2000; McCreath et al., 2000; Dai et al., 2002; Phelps et al., 2003). This method has a major advantage compared with zygote manipulation approach for GE animal production, because the entire animal is derived from a single GE donor nucleus, thus the risk of mosaicism is eliminated (Polejaeva and Campbell, 2000). However, this method is more technically challenging and typically has a low term development rate. Additionally, potential cloning related epigenetic alt",
+      "textSha256": "5753280ac6f7310aa2700720ee216d4f3973e00c6027c9af5f05bc271aecf13d",
+      "section": "Somatic Cell Nuclear Transfer – Cloning",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:57ac467aa776abaf46b8abd40a64705619c77dc84388c633f3417b6273a28119",
+      "text": "In search of more efficient gene editing tools, in 2009, a new generation of nucleases, transcription activator-like effector nuclease emerged. Originally found in the plant pathogenic bacteria Genus Xanthomonas, the transcription activator-like effectors (TALEs) are DNA-binding domains containing 33–35 amino acid repeat motifs that identify each of the bps. Its site-specificity is determined by two hypervariable amino acids known as repeat-variable di-residues (Gaj et al., 2013). Similar to ZFNs, TALEs have been engineered to fuse with the DNA-cutting domain of the FokI nuclease to serve as a gene editing tool known as TALENs (Adli, 2018). The difference between the ZFNs and TALENs is related to the number of nucleotides recognized by the protein domains, 3-bp versus 1-bp, thus making TALENs more site-specific and less likely to cause an off-target cleavage (Khan, 2019).",
+      "textSha256": "57ac467aa776abaf46b8abd40a64705619c77dc84388c633f3417b6273a28119",
+      "section": "TALENs",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:5e1a6bb7e15a2f95398cabc34535aa6f481cacbf8c6c79cc036d6fdb3959621e",
+      "text": "by endogenous OVA promoter using the dCas9-VPR transactivating approach (Shi et al., 2020). In another study, an efficient transgenesis using HITI was performed in ferret embryos. An 8 kb cassette expressing Tomato/EGFP was inserted into intron 1 of the Rosa26 locus. Zygotes (n = 151) were microinjected with the plasmid and CRISPR/Cas9 RNP. Five out of 23 offspring exhibited the reporter expression (Yu et al., 2019). Therefore, HITI method offers a great enhancement over the other methods as it takes advantage of NHEJ for gene insertion.",
+      "textSha256": "5e1a6bb7e15a2f95398cabc34535aa6f481cacbf8c6c79cc036d6fdb3959621e",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:6b7ced17ae321b152d8bebfe1b5187b37e2bccbca39e8f9820e479dd72dcfbd3",
+      "text": "ins a homology sequence flanking the DSB of the targeted gene, thus, the gene is altered by knocking-in (KI) the designed mutations in the break. This approach has been successful in inserting/deleting or replacing short nucleotides (<50 bp) within the DSB (Paix et al., 2017). In mammalian cells, ssODN-mediated KIs are more effective to introduce targeted mutation than the donor plasmid approach (Yoshimi et al., 2016).",
+      "textSha256": "6b7ced17ae321b152d8bebfe1b5187b37e2bccbca39e8f9820e479dd72dcfbd3",
+      "section": "Point Mutation Introduction",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:6c65c880c4f9b8c0d575e4a45999586450f104250421c9bd8d5a66764bab6666",
+      "text": "sources. The recent development of gene editing combined with the animal production technologies provide the potential for accelerating the genetic improvement of livestock, including alteration of production traits, enhancing resistance to disease, reducing the threat of zoonotic disease transmission, and improvement of livestock welfare (Tan et al., 2013). Genetic-based increases in sustainable animal productivity will be a key to meet the global food demand.",
+      "textSha256": "6c65c880c4f9b8c0d575e4a45999586450f104250421c9bd8d5a66764bab6666",
+      "section": "Gene Editing Applications in Agriculture",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:6d0aa2e36d42a2bc62930d0892493d3c57f015637072bd8cf53409ef88245362",
+      "text": "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
+      "textSha256": "6d0aa2e36d42a2bc62930d0892493d3c57f015637072bd8cf53409ef88245362",
+      "section": "Conflict of Interest",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:781340bf5b46b12258b35264553fea7dd3d0715676ff55b28696fbe5f87a8e62",
+      "text": "as undoubtedly demonstrated the effectiveness of the prime editing for the introduction of targeted insertions and deletions without performing a DSB in cells (Anzalone et al., 2019). They performed 175 edits in human HEK293T cells typically achieving 20 to 50% editing efficiency, with less than 10% of indels. Prime editing holds remarkable promise for gene editing, but this technology is still immature and additional studies are needed to fully realize the prime editing potential (Yan et al., 2020).",
+      "textSha256": "781340bf5b46b12258b35264553fea7dd3d0715676ff55b28696fbe5f87a8e62",
+      "section": "Prime Editor",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:7ac613db081a24184a213aaaed983b39e22f607864face8019ad1eddcab9de22",
+      "text": "Disease causing mutations can also be effectively corrected using gene editing techniques. Ikeda et al. were able to repair a recessive mutation responsible for isoleucyl-tRNA synthetase (IARS) syndrome in Japanese Black cattle (Ikeda et al., 2017). Selective breeding for more than 60 years has yielded high meat quality famous for its distinctive marbling but has also resulted in the accumulation of recessive mutations that cause genetic diseases. The c.235G > C (p.Val79Leu) substitution in the IARS gene causes a 38% reduction in the aminoacylation activity of the IARS protein, which impairs protein synthesis. Homozygous mutant calves exhibit neonatal weakness with intrauterine growth retardation.",
+      "textSha256": "7ac613db081a24184a213aaaed983b39e22f607864face8019ad1eddcab9de22",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:7c2a4029bad55c22710cb346270823c17f58d8c54f97e85f863ccb946d167819",
+      "text": "The newest gene editing tool known as prime editor (PE), is one of the most accurate approaches for point-mutation introduction with great therapeutic potential to restore human genetic inherited mutations (Anzalone et al., 2019). This new concept of prime editing has been designed to insert point mutations without using a donor DNA template for the HDR pathway, or even performing a DSB in the target sequence. This gene editing tool – PE, is a catalytically impaired nCas9 (H840A) that is fused with a reverse transcriptase (RT-nCas9) with the capacity to be transfected along with a prime editing guide RNA (pegRNA). The molecular mechanism of prime editing involves the regular identification of DNA target with 20 nucleotides at the 5′ end of the pegRNA and a long 3′ end extending to interact with the opposite strand of the target sequence. The RT-nCas9 breaks the single-strand DNA via the RuvC nuclease domain. Then, the tip of the 3′ end of pegRNA, which contains a PBS, aligns against the broken DNA strand. The RT-nCas9 uses the pegRNA template containing the modification site upstream to the PBS to synthesize a brand-new sequence (Anzalone et al., 2019). Dr. David Liu’s laboratory h",
+      "textSha256": "7c2a4029bad55c22710cb346270823c17f58d8c54f97e85f863ccb946d167819",
+      "section": "Prime Editor",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:8139f96a6d1e9b7cd987fb6f117911075b1b71d95eb90f402270d4487e41d8e7",
+      "text": "The CRISPR/Cas9 system consists of the Cas9 endonuclease with putative nuclease and helicase domains bound to a tracrRNA:crRNA duplex. The crRNA region contains 20 customizable nucleotides at 5′ end that forms the guide RNA (gRNA) and a repeat region with 12 nucleotides, whereas the tracrRNA consists of 14 nucleotides anti-repeat region and three loops (Mei et al., 2016). The duplex RNA is responsible for guiding the Cas9 to the specific sequence on the DNA where the gRNA aligns against the complementary sequence. With the target sequence found, the helicase domain works by opening the double strands while the nuclease sites (RuvC and HNH) perform the DSB of the DNA (Figure 1). Subsequently, the crRNA:tracrRNA has been genetically engineered to become a single guide RNA with changeable 5′ nucleotides. In addition to the gRNA identification, the designed target sequence must be located upstream to a protospacer-adjacent motif (PAM) – 5′-NGG-3′ where N can be any of the four known DNA nucleotides to be recognized by the Cas9 nuclease (Yang, 2015). Experiments have shown that the Cas9 starts the target site-searching process by probing a suitable PAM sequence before matching the gRNA ",
+      "textSha256": "8139f96a6d1e9b7cd987fb6f117911075b1b71d95eb90f402270d4487e41d8e7",
+      "section": "CRISPR/Cas9",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:8859431ce02d8305fa890dd0c58bc55d4fc6a1be06d224abe87737d009ad6b1d",
+      "text": "Recently, Aird et al. (2018) developed a Cas9 platform to allow ssODN to be present at the moment when the CRISPR/Cas9 breaks the target sequence. This new modified Cas9 contains a fused nuclease that is a member of the endonuclease superfamily, HUH endonuclease (histidine-U-histidine with the “U” a hydrophobic residue). These endonucleases process ssDNA through a specific reaction mechanism for cleavage and ligation of recognized ssDNA site (Chandler et al., 2013; Nelson et al., 2019). These proteins contain small domains with the ability to form a covalent ligation to ssDNA. While the mechanism of this sequence binding and specificity is poorly understood, it is generally believed that it involves an identification of a DNA hairpin. The covalent bond reaction occurs at room temperature and the phosphotyrosine bond is initiated with the hydroxyl group in the tyrosine amino acid attacking the phosphate group in the ssDNA that forces the release of the nucleotides at 5′ end (Lovendahl, 2018).",
+      "textSha256": "8859431ce02d8305fa890dd0c58bc55d4fc6a1be06d224abe87737d009ad6b1d",
+      "section": "Cas9 Tethering ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:88fa317b460048aa964474f71e251f493ab019f99734c806f7473e1fb792d6ea",
+      "text": "Transfection or injection of long DNA fragments containing a gene of interest has been used as a strategy to express foreign genes in cells in vitro (Kohn et al., 1987; Bayna and Rosen, 1990) and for the production of GE animals. However, targeted integration has been a challenge due to the low rate of HDR in the cells and the high probability of random integration (reviewed by Bischoff et al., 2020). Different approaches to improve the integration of long fragments of DNA have been developed, including CRISPR/Cas9 mediating homologous recombination (HR), microhomology-mediated end-joining (MMEJ) targeted integration, homology-mediated end joining (HMEJ)-based targeted integration, and the NHEJ-mediated KI named homology-independent targeted integration (HITI) (Suzuki et al., 2016; Wu et al., 2016; Yao et al., 2017a,b). Often these approaches aim to accomplish specific targeted integration of genes of interest into what is known as safe harbor’ genes, such as Rosa26, adeno-associated virus integration site 1 (AAVS1), and H11 (Ruan et al., 2015; Wu et al., 2016; Xie et al., 2017). These sites in the genome are able to accommodate the transgene integration that ensures its high trans",
+      "textSha256": "88fa317b460048aa964474f71e251f493ab019f99734c806f7473e1fb792d6ea",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:8dbbaf9b59b3c14854b9a3f3aed2b7c1c8e7cecb5af6e615e58fc47189531922",
+      "text": "Prion diseases, such as scrapie in goats or sheep, bovine spongiform encephalopathy (BSE) in cattle and Creutzfeldt-Jakob disease (CJD) in humans, are a group of fatal and infectious neurodegenerative disorders of the central nervous system (CNS) (Prusiner, 1998). There is considerable evidence that the prion diseases are caused by propagation of misfolded forms of the normal cellular prion protein (PrP) (Aguzzi et al., 2008). The pathogenic form of this protein appears to be devoid of nucleic acids and supports its own amplification in the host. This self-propagating process allows for the exponential increase and accumulation of misfolded PrP in cells, resulting in a disruption of cell function and ultimately cell death (Aguzzi et al., 2008). Prion diseases have had important economic impact, resulting in billions of dollars in lost earnings in many countries due to trade embargos and weakened consumer confidence. This has energized efforts to understand prion diseases as well as to develop tools for disease detection, prevention, and management. More interestingly, while the cellular PrP is absolutely required for disease pathogenesis, it is dispensable for normal animal develop",
+      "textSha256": "8dbbaf9b59b3c14854b9a3f3aed2b7c1c8e7cecb5af6e615e58fc47189531922",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:8f698044d09e1860c16b8f63ecd4a56ecbfa9e2ae0b49ee49b5204179cf77cbb",
+      "text": "Another modified Cas9 is known as nuclease-null deactivated Cas9 or “dead Cas9.” The dCas9 is designed to prevent double or single strand DNA breaks. With RuvC and HNH (Figure 1B) nuclease domains inactive, the CRISPR/dCas9 is capable to find the target sequence and cause direct transcriptional perturbation of the gene without causing a damage in the DNA. This dCas9 can be fused with proteins in order to inhibit (CRISPRi) or activate (CRISPRa) gene expression. For instance, Cas9 fused with Kruppel-associated box (KRAB) promotes gene repression whereas the enzyme fused with VP16 or VP64 activates gene expression (Gilbert et al., 2013; Lawhorn et al., 2014). This mechanism offers a variety of possibilities to re-write how genes are traditionally expressed and creates the potential for using transcription factors and other enzymes to alter the regulation of epigenetic marks and provides the opportunity to potentially correct epigenetic disorders (reviewed in Mei et al., 2016).",
+      "textSha256": "8f698044d09e1860c16b8f63ecd4a56ecbfa9e2ae0b49ee49b5204179cf77cbb",
+      "section": "Dead Cas9 (dCas9)",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:8fc2d1fe37a7827f626411b5ab3f90248d63ab501c667587603ec66b71677abc",
+      "text": "Viral HUH-tags endonuclease reacts quickly with ssDNA and requires no chemical modification in their ssDNA (Lovendahl, 2018; Nelson et al., 2019). A specific HUH domain is found in the porcine circovirus 2 rep protein (PCV), a virus known to infect domestic pigs with a plasmid that originated from Pseudomonas aeuruginosa (Lovendahl, 2018). Aird et al. (2018) created a PCV-Cas9 that can fuse HUH-domain of PCV to either side of the Cas9 termini. Then, ssODN is designed to contain 13 nucleotides of recognition sequence at 5′ terminus to be covalently bond to PCV domain. The combination has been shown to improve the HDR up to 30-fold in both HEK293T and U2-OS cell lines targeting different genomic sequences. Nonetheless, these researchers found that a PCV fused at the N-terminus in the Cas9 (PCV-Cas9), resulted in a much higher point mutation efficiency than the domain fused to the C-terminus (Cas9-PCV). The mechanism of such difference is not fully understood. Moreover, they found that lower concentrations of Cas9-PCV RNP (1.5 pmol) enhanced the HDR efficiency up to 15- to 30-fold (Aird et al., 2018). Thus, the tethering between Cas9 to ssODN may significantly improve CRISPR/Cas9 gene",
+      "textSha256": "8fc2d1fe37a7827f626411b5ab3f90248d63ab501c667587603ec66b71677abc",
+      "section": "Cas9 Tethering ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:92265670b90993c7c1a2c5692ccc9bd253d6af715207a524ac27f4e1e72b4781",
+      "text": "Currently, SCNT is the main technique for the production of KI gene edited livestock (Table 3). Furthermore, about half of the published KO farm animals were produced by SCNT (Tables 1, 2). The primary advantage of this cell-mediated gene editing approach is the ability to verify that the gene-edited cells contain the desired genetic modification prior to live animal production takes place. This approach eliminates the occurrence of genetic mosaicism and has a potential to decrease the timeframe for generating the desired genotype and reducing the overall cost of animal production. These aspects are especially critical for application in large domestic animals that have particularly long generation intervals. While mosaicism resulting from CRISPR/Cas9 genome editing is typically regarded as an undesirable outcome, in certain cases, it may be valuable especially in animal models. These include assessments of candidate gene function in vivo where direct comparison of mutant and wild-type cells can be performed in the same organ of mosaic animals (Zhong et al., 2015). Mosaic animal models could also help us better understand the effect of gene dosage in congenital disorders. One examp",
+      "textSha256": "92265670b90993c7c1a2c5692ccc9bd253d6af715207a524ac27f4e1e72b4781",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:93138c283fda120adbaacf6d25ece4a30deedd19d2bc9775ed5c004af6b07bd3",
+      "text": "In human cells, spontaneous hydrolytic deamination of cytosine and 5-methylcytosine occurs about 100 to 500 times per day and results in the formation of uracil and thymine, respectively. This alteration may result in a permanent C.G to T.A mutations, which is known to affect about half of all pathogenic single nucleotide polymorphisms (SNPs). Adenosine base editor (ABE) is the new generation of base editor approaches that converts A.T bp to G.C bp, and has potential to revert pathogenic SNPs (Gaudelli et al., 2017). This ABE system uses laboratory-developed TadA tRNA deoxyadenosine deaminases fused with dCas9 to convert adenines into inosines. Ultimately, inosine is interpreted by polymerases as guanine (Anzalone et al., 2020). The first engineered ABE 7.8/9/10 exhibited a modest editing efficiency ranging from 1.7 to 20% in U2OS and HEK293T cells (Gaudelli et al., 2017). Genetically improved versions are able to increase the editing efficiency in HEK293T cells up to 52% using ABEmax (Koblan et al., 2018) and 69% using PAM-expanded SpCas9 variant (xCas9)-ABE7.10, and also increase the editing scope of this tool (Hu et al., 2018). Additionally, a modified ABE (ABE8e) showed the hig",
+      "textSha256": "93138c283fda120adbaacf6d25ece4a30deedd19d2bc9775ed5c004af6b07bd3",
+      "section": "Base Editing",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:945b61ec407d7f4fa7b5248c14e55b42dd389ff67e758802b89d4a4ce070a19f",
+      "text": "acterial genome as repeat-spacer units. During a subsequent viral invasion (immunity phase), the bacteria produce precursor-CRISPR RNA (pre-crRNA) based on the previously captured repeat-spacer units. The pre-crRNA binds to the Cas9 endonuclease and trans-activating crRNA (tracrRNA) forming the crRNA-Cas9-tracrRNA complex (Marraffini, 2015; Qomi et al., 2019). The complex is then degraded by RNase III, which results in the cleavage of each repeat fragment, turning the long CRISPR precursor into small crRNA guides for targeting the exogenous DNA. This CRISPR-Cas immunity promotes the DSB of invading DNA (Marraffini, 2015).",
+      "textSha256": "945b61ec407d7f4fa7b5248c14e55b42dd389ff67e758802b89d4a4ce070a19f",
+      "section": "CRISPR/Cas9",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:97a3b78afc9a943de45276a459a729a45e6c6ad4264d3a6104544d1974695008",
+      "text": "Gene insertion approaches have received a new endorsement using chemically modified oligonucleotides. Recently, Yu et al. (2020) inserted different types of modifications into dsDNA to evaluate the effect of chemically modified dsDNA to improve gene insertion into target integration site. The recent results demonstrate that using short homologous arms (50 bp) containing 5′-modified double-stranded modification, the KI rates for long inserts (2.5 kb) was up to 40%, whereas for short inserts (0.7 kb) reached an unprecedented rate of 65% in HEK293T cells. Moreover, up to five-fold increase of gene KIs was observed in different loci of human cancer and stem cell genomes. The chemical modification that provided such an improvement was a C6-PEG10 at the 5′ end of each homologous arm (Yu et al., 2020). Although the approach has not been tested in other cell types, including animals, the chemically modified dsDNA may become a solution for insertion of gene of interest in the target sequence with higher efficiency when compared to the traditional approaches.",
+      "textSha256": "97a3b78afc9a943de45276a459a729a45e6c6ad4264d3a6104544d1974695008",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:98bdc66bd73ee3a7ab92a9ccea10ab999b6d477ba6a4a48919fa2e6614069884",
+      "text": "s, regardless of the specific application. This also assumes the technology receives favorable regulatory allowance, which will allow rapid integration of this high-value technology to contribute to the goal of increasing world-wide food security, and broad application as an important research tool.",
+      "textSha256": "98bdc66bd73ee3a7ab92a9ccea10ab999b6d477ba6a4a48919fa2e6614069884",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:9d6093e3a44c27007015dcd332f4dc7283e5d80fc3d9964e913091ee0c705f8c",
+      "text": "Several comprehensive reviews discussing gene-editing technology and its current status in livestock are available (Kalds et al., 2019; McFarlane et al., 2019; Kalds et al., 2020; Lee et al., 2020; Menchaca et al., 2020a; Navarro-Serna et al., 2020), therefore, we provide an overview of critical landmark events and recent improvements in the CRISPR/Cas9 field and include a comprehensive literature review focused on the production of gene edited farm animals with specific application to agricultural and biomedical fields.",
+      "textSha256": "9d6093e3a44c27007015dcd332f4dc7283e5d80fc3d9964e913091ee0c705f8c",
+      "section": "Gene Editing Techniques",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:9dfd6e92ece3a4763f2ace47f540ff55e978327e69e40335c4a79589ec6916ae",
+      "text": "The chimeric nucleases, ZFNs, were developed in 2001 (Bibikova et al., 2001) and designed to target and disrupt precise DNA sequences (Qomi et al., 2019). Zinc fingers are small protein (20–30 amino acids) motifs regulated by zinc ion that binds to DNA, recognizing a 3-base pair (bp) sequence. The motifs have been combined with the genetically engineered restriction enzyme FokI to create a programmable nuclease with the ability to identify target sequence sites. The ZFNs are effective when two zinc finger modules bind to the DNA in sites that opose each other with the FokI enzyme in the middle, which forms a homodimer complex. Once the homo-dimerization is established, the nuclease breaks both DNA strands, and mutations are randomly inserted (Adli, 2018). The target site can be designed by changing the residues in a single zinc finger that alters its specificity for DNA recognition, thus, the finger motifs can be customized to recognize many different DNA triplet nucleotides (Carroll, 2017). Although ZFNs were innovative due to their higher specificity to the DNA sequence, they have a few major disadvantages, such as an exhaustive time-consuming process to design a pair of ZFNs aga",
+      "textSha256": "9dfd6e92ece3a4763f2ace47f540ff55e978327e69e40335c4a79589ec6916ae",
+      "section": "ZFNs",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:a0005bc0acafac3945fd4fad929bc932456be58269934c39623a11a575535f85",
+      "text": "The whey protein β-lactoglobulin (BLG) is a major milk allergen which is absent in human milk. BLG KO goat and cows have been produced by CRISPR/Cas9 and zygote microinjection and ZFNs gene editing and SCNT, respectively (Zhou et al., 2017; Sun et al., 2018). Western blot results showed that the BLG protein had been abolished in the milk of the BLG KO goat. In comparison with WT goats, BLG KO goats have exhibited a decreased level of fat, protein, lactose, and solid not fat in the milk by 5.49, 7.68, 7.97, and 7.7%, respectively.",
+      "textSha256": "a0005bc0acafac3945fd4fad929bc932456be58269934c39623a11a575535f85",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:a14f97299f36e652aed0bb6c6e5fcce64da5d9110e0621f69e07f420e8dbad48",
+      "text": "Initial studies in livestock have primarily utilized CRISPR/Cas9 NHEJ mechanism for disruption of genes of interest (KO) via indels introduction (Tables 1, 2). More recently, farm animals with point mutations and gene insertions (KI) have been successfully produced using ssODN donor sequences, CRISPR/Cas9 base editing and CRISPR/Cas9 nickase approaches (Table 3). The applications of gene editing technologies for generation of livestock are very diverse, ranging from enhancing important production traits such as meat, milk, and fiber production (Deng et al., 2014; Crispo et al., 2015; Hu et al., 2017; Zhou et al., 2017; Zhang R. et al., 2020) to improving disease resistance, health, reproductive efficiency, facilitating animal welfare, and developing new biomedical models to better understand the etiology of diseases and develop novel mechanism-based therapeutic approaches (Vilarino et al., 2017; Fan et al., 2018a,b; Tu et al., 2019; Tanihara et al., 2020).",
+      "textSha256": "a14f97299f36e652aed0bb6c6e5fcce64da5d9110e0621f69e07f420e8dbad48",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:a40e756f2c78f405c5ef89276a784381e393d658d8875c20ba692e9faa427e8a",
+      "text": " require the generation of several transgenic founder lines followed by breeding.",
+      "textSha256": "a40e756f2c78f405c5ef89276a784381e393d658d8875c20ba692e9faa427e8a",
+      "section": "Zygote Manipulation",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:a541314af0acd46956c8b5c032b3ee676160f44ce108b13f379631a5c51cb12b",
+      "text": "ion of the colonies containing the insert; the last components are homologous sequences (>500 bp each) flanking the insert (Conlon, 2006; Iiizumi et al., 2006). Once assembled, the vector is linearized for transfection into the cells using some transfection-based methods – viral particles, electroporation, lipid-mediated transfection, etc. (Kim and Eberwine, 2010). CRISPR/Cas9 co-transfected with a targeting vector could facilitate HDR by creating the DSB in the target site (Meyer et al., 2010; Sommer et al., 2014; Wu et al., 2016).",
+      "textSha256": "a541314af0acd46956c8b5c032b3ee676160f44ce108b13f379631a5c51cb12b",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:a6b57a0787943e5205c76851bcee575e8ba91144bcdd6110663c91aa1d4df535",
+      "text": "complementary to the DNA. The identification of the site occurs through the molecular interactions between the gRNA with the target DNA nucleotides, and once mismatched, the Cas9 rapidly dissociates from the DNA. The Cas9 only triggers the DSB after a precise complementarity between the gRNA and the target DNA have been reached, which provides the energy to the enzyme to break the DNA (Jiang and Doudna, 2017).",
+      "textSha256": "a6b57a0787943e5205c76851bcee575e8ba91144bcdd6110663c91aa1d4df535",
+      "section": "CRISPR/Cas9",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:aa8cf30007ff64bec111ac52305c3901d8dfe15e09510cc983b44b1ce45b9951",
+      "text": "The HR was the first strategy used for targeted integration, and its approach consists of using long homologous sequences copied from the target site to induce DNA repair through the HDR pathway using the DNA template (Capecchi, 1989). The HR allows a precise mechanism for modifications of the genome of cells in vitro and has been extensively used to investigate gene function and to generate mouse models of human diseases (Zwaka and Thomson, 2009). The initial applications aimed to either alter the genes’ reading frame, producing gene KO, or introduce exogenous genes (KI) (Rosenthal and Brown, 2007). The ability to generate mice with specific genetic alterations has revolutionized biomedical research (Zwaka and Thomson, 2009). These targeting vectors are commonly constructed using backbone vector, such as MultiSite Gateway® technology. The constructed vector contains the following basic components: either a gene of interest downstream to a constitutive promoter (e.g., cytomegalovirus promoter) or a modified target sequence; a selectable marker, which frequently is an antibiotic resistance gene (e.g., hygromycin and puromycin) or some fluorescence protein (e.g., GFP) for identificat",
+      "textSha256": "aa8cf30007ff64bec111ac52305c3901d8dfe15e09510cc983b44b1ce45b9951",
+      "section": "Targeted Integration of Long dsDNA",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:ace19147379051c0507fc1da48a511900d71de1af1416e577f59bf573ac60661",
+      "text": "The development of CRISPR/Cas9-based genome editing tool has revolutionized the field, and led to the modification of livestock genomes with much greater simplicity and efficiency (Urnov et al., 2010; Joung and Sander, 2013; Laible et al., 2015; Lillico et al., 2016; Georges et al., 2019). CRISPR technology was first applied to the mammalian genome in 2013 (Cong et al., 2013) and subsequently, expanded to a wide range of cell lines and mammalian species including livestock. This technology allows for modifications that lead to improvements in livestock production traits, animal health, and welfare, generation of more refined large animal models of human diseases, pharmaceutical protein production, and investigating gene function. Since 2014, over 500 research papers have been published using CRISPR gene editing approach in livestock (pigs, cattle, sheep, and goats; based on the October 1st, 2020 PubMed search).",
+      "textSha256": "ace19147379051c0507fc1da48a511900d71de1af1416e577f59bf573ac60661",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:b19f4d80ab100248623fdee21d7a11e4d5ab79575cc742f3ba6f1637c0867436",
+      "text": "erations might contribute to the GE animal phenotype, thus generation of F1 animals is often desirable for a proper characterization of GE models. Despite these limitations, SCNT continues to be the primary method for the production of the KI gene edited livestock, with nearly 70% of the published work was conducted using this methodology (Table 3). Additionally, about half of the published KO farm animals were generated using SCNT (Tables 1, 2). GE animals produced by SCNT often required the use of fewer recipient animals compared to the number of animals needed for the zygote micromanipulations (Schnieke et al., 1997).",
+      "textSha256": "b19f4d80ab100248623fdee21d7a11e4d5ab79575cc742f3ba6f1637c0867436",
+      "section": "Somatic Cell Nuclear Transfer – Cloning",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:b291aca2cf8813a83f0d4745ded1d5e0a615b4952a8011571093cc424e255a56",
+      "text": "In modern livestock, daily management of horned cattle pose a high risk of injury for each other as well as for the farmers. Dehorning is associated with stress and pain for the calves and raises concerns regarding animal welfare. Naturally occurring structural variants causing polledness are known for most beef cattle. Polled Celtic variant from the genome of an Angus cow was isolated and integrated into the genome of fibroblasts taken from the horned bull using the CRISPR/Cas12a system, followed by SCNT (Schuster et al., 2020). The study successfully demonstrated practical application of CRISPR/Cas12a in dairy husbandry.",
+      "textSha256": "b291aca2cf8813a83f0d4745ded1d5e0a615b4952a8011571093cc424e255a56",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:b5f6e865dc9e150446e5d6bb8932efb6228d00b798ed54e6a1d04fe65cc056c0",
+      "text": "Base editing was the first breakthrough in the gene editing field after CRISPR/Cas9 due to the ability to perform precise point-mutation without a DSB. The first generation of base editor (BE) was BE1, a CRISPR/dCas9 fused at the N-terminus with a cytidine deaminase (rat APOBEC1) that produced a direct conversion of cytidine to uridine, thus effecting a C → T or G → A substitution (Komor et al., 2016). The BE1 targets deamination of nucleotides positioned within 4–8 bp that includes the PAM. However, initially BE1 was not highly effective in transitioning the U.G pair to a T.G pair due to the intermediate U.G cell repair mechanism. Dr. Liu and colleagues developed a novel BE2, a uracil DNA glycosylase inhibitor (UGI), a small protein from bacteriophage primer binding site (PBS), fused to the C-terminus of BE1 (Rees and Liu, 2018) to increase the efficiency of this transition. The BE2 conversion rate is three-fold higher compared to BE1 in human cells (U2OS and human embryonic kidney (HEK293T) cells), with indels formations below 0.1%. To further improve BE efficiency, the catalytic histidine residue at position 840 was restored in the Cas9 HNH domain of the BE2, creating the third-",
+      "textSha256": "b5f6e865dc9e150446e5d6bb8932efb6228d00b798ed54e6a1d04fe65cc056c0",
+      "section": "Base Editing",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:bbad5c978b569d573e9dd4a79d71acc1934c3c28ab33ed443e01be0c3f93b89a",
+      "text": "generation BE (BE3). BE3 is significantly more effective, achieving up to 37% of C-to-T conversion of total DNA (Komor et al., 2016). Since BE3, many other variants of cytidine BE have been generated resulting in improved C-to-T editing (Nishida et al., 2016; Kim et al., 2017; Komor et al., 2017; Koblan et al., 2018), including the newest BE4max and AncBE4max (up to 90% base editing efficiency) in HEK293T cells, and YFE-BE4max (up to 98%) (Koblan et al., 2018; Liu et al., 2020). These optimized BEs have been efficiently applied in mouse, rabbit, and pig embryos as well as mouse, rabbit, pig, and human cells (Kim et al., 2017; Zafra et al., 2018; Xie et al., 2019; Liu et al., 2020).",
+      "textSha256": "bbad5c978b569d573e9dd4a79d71acc1934c3c28ab33ed443e01be0c3f93b89a",
+      "section": "Base Editing",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:bdd1b4bb5e07263ef62efe5cee5dc6fec185179fd685776dd3096d3e81a0f5d3",
+      "text": "The first Genetically Engineered (GE) farm animals were produced 35 years ago by DNA microinjection into the pronucleus of zygotes (Hammer et al., 1985). Transgenic animals were successfully produced in several species including mice (Gordon et al., 1980), rabbits, pigs, sheep, cattle, and goats by injection of genes of interest into the pronucleus of a zygote (review by Wall, 1996). At that time, this technique was suffering from several serious limitations (Wilmut and Clark, 1991; Pursel and Rexroad, 1993). The most profound constraint was that DNA can only be added, not deleted, or modified in situ. Also, the integration of foreign DNA was random leading to erratic transgene expression due to the integration site effect. Furthermore, random integration has a risk for the disruption of essential endogenous DNA sequences or activation of cellular oncogenes, both of which could have deleterious effects on the animal’s health. Finally, GE animals generated using zygote microinjection are commonly mosaic, i.e., when desired genetic alteration is not present in all cells (Wieland et al., 1990). Therefore, the production of the required phenotype coupled to germ line transmission could",
+      "textSha256": "bdd1b4bb5e07263ef62efe5cee5dc6fec185179fd685776dd3096d3e81a0f5d3",
+      "section": "Zygote Manipulation",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:be571a88eae49e3da40905914d0c4d5beebfa5f670ade020882f9b013b69c5c4",
+      "text": "A concept of “surrogate sires” was recently validated for pigs, goats, and cattle (Ciccarelli et al., 2020) by demonstrating that the NANOS2 gene KO males generated by CRISPR/Cas9 editing have testes that are germline ablated but otherwise structurally normal. Subsequent, spermatogonial stem cell transplantation (SSCT) with allogeneic donor stem cells led to sustained donor-derived spermatogenesis. This prove of principle study has great potential for dissemination of elite livestock genetics.",
+      "textSha256": "be571a88eae49e3da40905914d0c4d5beebfa5f670ade020882f9b013b69c5c4",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:cac3e0d1c99d50c11c9a88189f1d1d658d7b1455256a41602e9bceadedae2aba",
+      "text": "Double-gene-knockout (DKO) pigs containing KOs for known receptor proteins CD163 and pAPN are reported to be completely resistant to genotype 2 PRRSV and TGEV (Xu et al., 2020). Additional infection challenge experiments have shown that these DKO pigs exhibit decreased susceptibility to PDCoV, thus providing in vivo evidence that pAPN as likely to be one of PDCoV receptors.",
+      "textSha256": "cac3e0d1c99d50c11c9a88189f1d1d658d7b1455256a41602e9bceadedae2aba",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:cf535081579a1bca44866f1e33b3ed8604df9a7c383c4be3cb7e7ae78a139324",
+      "text": " protein function, potentially introduce genotoxicity, and reduce cell viability. It is estimated that off-target activity can be decreased by 50- to 1,500-fold in cell lines when using double nicking (Zhang X. H. et al., 2015; Harrison and Hart, 2018).",
+      "textSha256": "cf535081579a1bca44866f1e33b3ed8604df9a7c383c4be3cb7e7ae78a139324",
+      "section": "Cas9 Nickase (nCas9)",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:d07a74e63ec94223a8ac463dcd7c968a2d83ee8be8df2e385b67c7cfcea0a757",
+      "text": " to porcine deltacoronavirus (PDCoV). However, lung fibroblast-like cells derived from these animals supported a high level of PDCoV infection indicating that APN is a dispensible receptor for PDCoV (Stoian et al., 2020).",
+      "textSha256": "d07a74e63ec94223a8ac463dcd7c968a2d83ee8be8df2e385b67c7cfcea0a757",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:d0f597aaaeff0e1365473e45eb5d8c0515489474ce8ceeb9c32f9661d0335c0e",
+      "text": "The second DSB repair mechanism is the HDR pathway, which uses the allelic gene from the sister chromatid as template DNA for reconstitution of the original sequence (Johnson and Jasin, 2000). The template DNA provides information to repair precisely the damaged chromosomes (Yeh et al., 2019). This repair system is highly specific and precise but in eukaryotic cells its occurrence is much lower due to the high prevalence of NHEJ (Riordan et al., 2015). The HDR takes place during synthesis (S) through G2 phases of the cell cycle (Zhao et al., 2017). When a sister chromatid is available, cyclin-dependent kinases 1 and 2 (CDK1/2) phosphorylate C-terminal binding protein (CtBP)-interacting protein (CtIP) endonucleases. These nucleases activate with the MRN (Mre11, Rad50, Nbs1) protein complex that binds to the damaged DNA strands (Yeh et al., 2019). Then, CtIP promotes the resection of the damaged DNA, which is crucial for homologous recombination. The resection results in a longer 3′ single-stranded DNA (ssDNA) fragments that are coated by replication protein A (RPA). This protein is replaced by Rad51 to form a nucleoprotein presynaptic filament, which facilitates the search for a hom",
+      "textSha256": "d0f597aaaeff0e1365473e45eb5d8c0515489474ce8ceeb9c32f9661d0335c0e",
+      "section": "DNA Repair Mechanisms: NHEJ and HDR",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:d31539e0bfc811b03ea6acf753790c18896967efa6829679c704d4665888bb80",
+      "text": "Examples of gene editing application for livestock production trait improvements are provided in this section. Additionally, a comprehensive summary included in Tables 1 and 2. Key interest areas covered under agricultural umbrella include meat and fiber production, improvements in milk quality, and reproductive performance, as well as disease resistance and animal welfare (Figure 2).",
+      "textSha256": "d31539e0bfc811b03ea6acf753790c18896967efa6829679c704d4665888bb80",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:d5d49967e3234ede55af5999b56dd35ef56cfaca080cd573fe3fa462ade712d2",
+      "text": "Shortening longevity of Cas9 by accelerating its degradation is another possible tactic for reducing mosaicism. This can be accomplished by tagging Cas9 with ubiquitin-proteasomal degradation signals that facilitate the Cas9 degradation. Alternatively, to completely eliminate the risk of mosaicism nuclear transfer approach using GE cells could be considered.",
+      "textSha256": "d5d49967e3234ede55af5999b56dd35ef56cfaca080cd573fe3fa462ade712d2",
+      "section": "Zygote Manipulation",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:d668eb80c274ef85b050f0df72adc27aff110fdaa2b86c3d4bdaecfd8f1523a0",
+      "text": "Cattle are commonly used as a model for human female reproduction, including ovarian function, the effect of aging on fertility, and embryo–maternal communication (reviewed in Polejaeva et al., 2016). Similarities between sheep and humans in the physiological parameters of lung function, such as airflow, resistance, and breathing rates, have made sheep a valuable model for asthma research (Van der Velden and Snibson, 2011). Furthermore, preterm and term lambs have similar pulmonary structure, including airway branching, submucosal glands, and a dual oxidase (Duox)–lactoperoxidase (LPO) oxidative system, as well as prenatal alveologenesis that make them an ideal model to study respiratory distress syndrome in preterm infants (Liggins and Howie, 1972) and respiratory syncytial virus (RSV) infection (Derscheid and Ackermann, 2012). Ovine model of Cystic Fibrosis (CF) could be also very valuable to study developmental progression of CF (Fan et al., 2018a). Advancement in gene editing technology will further accelerate development of new more sophisticated large animal models allowing to study different aspects of various human diseases.",
+      "textSha256": "d668eb80c274ef85b050f0df72adc27aff110fdaa2b86c3d4bdaecfd8f1523a0",
+      "section": "Biomedical Applications",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:da2e95463a05c9e17f028582701cb09b2482f1a97712deb6a74ce8b55de4fa1d",
+      "text": "Here, we defined point-mutation introduction as an intentional modification of target sequence with a very specific programmed mutation using either single-stranded oligodeoxynucleotide (ssODN) or double stranded donor DNA (dsDNA) to insert, delete or replace nucleotides in the target site. Targeted gene point-mutation can be genetically engineered to subvert the HDR system to introduce desired novel and controlled nucleotide modifications (deletion, insertion, or replacement of known single nucleotide or small sequences) using a customized template DNA with homologous arms (HA) to the target site (Maruyama et al., 2015; Riordan et al., 2015). With the high capability of CRISPR/Cas9 to produce DSB, both small and long template DNA can be transfected along with the CRISPR complex to promote the cell to repair the DSB by HDR using the introduced DNA template. ssODN or donor vector plasmid containing target modifications have been commonly used to perform precise alterations in many cell types (Yoshimi et al., 2016; Okamoto et al., 2019). The ssODN is a short single-strand DNA fragments containing the mutation of interest surrounded by 30 to 60 nt long homologous arms. The ssODN conta",
+      "textSha256": "da2e95463a05c9e17f028582701cb09b2482f1a97712deb6a74ce8b55de4fa1d",
+      "section": "Point Mutation Introduction",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e1964e2a74286a705ad9843f7954048a3e8483c521f69c5d9b1f7c1c3c38f8f1",
+      "text": "le involves mosaicism of the Pax6 gene in mice. This gene plays an important role in eye development. CRISPR/Cas9-mediated mutation of Pax6 in mice have resulted in somatic mosaicism and variable developmental eye abnormalities in founder animals (Yasue et al., 2017). Thus, certain mosaic animal models could provide insights into the complexities of human congenital diseases that appear in mosaic form. Derivation of Bovine Embryonic Stem Cells (bESCs) was recently reported, and these cells could potentially be used as donor cells for nuclear transfer (Bogliotti et al., 2018). bESCs may offer some advantages compared to somatic cells such as greater in vitro longevity and potentially higher efficiency of homologous recombination. However, these hypothetical benefits will need to be further validated. Direct zygote manipulation, especially the zygote electroporation technique, is much less technically challenging compared to SCNT (Miao et al., 2019). Advancements in gene editing precision and efficiency, as well as developing strategies for reducing mosaicism have the potential to greatly enhance the accelerated and widespread utilization of gene editing technology in domestic animal",
+      "textSha256": "e1964e2a74286a705ad9843f7954048a3e8483c521f69c5d9b1f7c1c3c38f8f1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e1cac6f5b711b9415376990ae823221a05ff76f112e8de8177b6814b5d9339db",
+      "text": " dramatically increased muscle mass, and still viable and fertile (Grobet et al., 1997, 1998; Mosher et al., 2007; Boman et al., 2009). Moreover, pharmacological agents capable of blocking MSTN activity have been shown to cause significant increases in muscle growth when administered systemically to adult mice (Bogdanovich et al., 2002; Whittemore et al., 2003; Lee et al., 2005), demonstrating that MSTN plays a critical role in regulating muscle homeostasis postnatally by suppressing muscle growth. Successful disruption of the MSTN gene by gene editing was reported in sheep, goats, and pigs that lead to enhance animal growth performance (Deng et al., 2014; Ni et al., 2014; Wang K. et al., 2015).",
+      "textSha256": "e1cac6f5b711b9415376990ae823221a05ff76f112e8de8177b6814b5d9339db",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e23348dcd3f85852db2feeae37c36f17fd2133f2b4cba3d0fd1e0bb02ebdea5f",
+      "text": "While editing scope and efficiency of CRISPR/Cas9 and its variants continue to improve, potential introduction of off-target mutations remains the major concern when producing animals for agriculture or using them in biomedical applications (Zhang X. H. et al., 2015). These off-target sites are sequences similar to the gRNA sequence except for up to four mismatched mutations that can be tolerated by CRISPR/Cas9 (Haeussler, 2020). The tolerance for mismatch pairing may cause attack by CRISPR/Cas9 during gene editing, which ultimately may lead to an introduction of unintended mutations. Off-target mutations may result in a silent mutation or produce a loss of function in coding regions. Nonetheless, the concerns are in the formation of an aberrant form of protein that induces food allergenicity or affect animal health if unintended genetic modifications could lead to tumor formation due to disruption of mechanisms such as a tumor suppressor gene (Ishii, 2017). Up to thousands off-target mutations have been found in previous studies in gene edited cells, embryos, and animals (Crispo et al., 2015; Kim et al., 2015; Tsai et al., 2015; Wang X. et al., 2015a; Carey et al., 2019; Zuo et al",
+      "textSha256": "e23348dcd3f85852db2feeae37c36f17fd2133f2b4cba3d0fd1e0bb02ebdea5f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e2acc7048c03ce4e196375301ec2c1a09c9d28011e008307c9ce82eb70a6c9a5",
+      "text": "Interestingly, some studies indicated an unexpected C-to-G edits using ABE at the position 5, 6, and 7 of the protospacer (numbering beginning from the most distal position to the PAM) (Grünewald et al., 2019; Kim et al., 2019). This finding led to a new BE platform, a C-to-G base editor (CGBE1) (Kurt et al., 2020). This is the first known BE capable of introducing a transversion mutation (C→G) without a DSB. The CGBE1 was engineered from BE4max and consisted of an RNA-guided Cas9 nickase, an E. coli-derived uracil DNA N-glycosylase (eUNG) and a rat APOBEC1 cytidine deaminase variant (R33A). In HEK293T cells, highly efficient C-to-G mutation was observed with an editing frequency ranging from 41.7 to 71.5%. Moreover, they reported that C-to-G edits are more efficiently introduced in AT-rich sequences in human cells (Kurt et al., 2020). Therefore, although some of these BEs need to be improved, they may provide a powerful tool for safe gene editing in vivo applications to revert inherited genetic mutations.",
+      "textSha256": "e2acc7048c03ce4e196375301ec2c1a09c9d28011e008307c9ce82eb70a6c9a5",
+      "section": "Base Editing",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e437f81507d8a1aedbb516e826ee09de37be99bcf89aceefa77dd15a850a6078",
+      "text": "Due to the low rate of homologous recombination in the cell, different approaches were developed to improve the point-mutation efficiency through HDR pathway. Although, chemical reagents have been vastly applied (Maruyama et al., 2015; Robert et al., 2015; Vartak and Raghavan, 2015; Yu et al., 2015; Song et al., 2016; Khan et al., 2018; Kostyushev et al., 2019) to improve KI by either stimulating HDR pathway (e.g., RS-1, L755507, and Brefeldin A) or inhibiting the NHEJ (e.g., SCR7, NU7441, NU7026, KU-0060648, and VX-984), the potential adverse effects caused by these small molecules remains unknown (Okamoto et al., 2019).",
+      "textSha256": "e437f81507d8a1aedbb516e826ee09de37be99bcf89aceefa77dd15a850a6078",
+      "section": "Chemically Modified ssODN",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:e86340e49dc80c510a4c9801c72a25be1e5776d897273c632ffee624d24f8b40",
+      "text": "IVP, ZF, and IP wrote the manuscript. All authors contributed to the review of appropriate literature, preparation, and review of the manuscript. All authors contributed to the article and approved the submitted version.",
+      "textSha256": "e86340e49dc80c510a4c9801c72a25be1e5776d897273c632ffee624d24f8b40",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:ebc6e04e3e4db444ef684df3967527afd144fb533b17fc397b031e144fbe584e",
+      "text": "Advances in CRISPR/Cas9 genome editing significantly improved the ability to precisely disrupt genes and/or introduce specific mutations by direct zygote manipulation (pronuclear or cytoplasmic injection, or electroporation; Navarro-Serna et al., 2020). Recently, a high efficiency of generating indels mutations in bovine and porcine zygotes via electroporation was reported (Miao et al., 2019). This method greatly simplifies generation of GE livestock as it does not require micromanipulation expertise. However, genetic mosaicism continues to be a major challenge using zygote manipulation approach (reviewed by Mehravar et al., 2019). Mosaicism emerges when DNA replication precedes CRISPR-mediated genome edition, which greatly reduces the likelihoods for direct KO generation. The impact of mosaicism could be even more devastating if both somatic and germline mosaicism are present in the offspring. One of the approaches proposed to reduce genetic mosaicism is an introduction of CRISPR/Cas9 into either metaphase II (MII) oocyte or a very early zygote stage. Electroporation of Cas9 RNP into an early zygote stage has eliminated mosaic mutants in mice (Kim et al., 2014; Hashimoto et al., 2",
+      "textSha256": "ebc6e04e3e4db444ef684df3967527afd144fb533b17fc397b031e144fbe584e",
+      "section": "Zygote Manipulation",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:ed37e01e1fcd9b3b1adecbad77143b03ffa87354c6eb3ddfdbe5db82889762fd",
+      "text": "019) with efficiency ranging from 10% to over 90%. Initial use of CRISPR/Cas9 relied on plasmid transfection, but since CRISPR/Cas9 ribonucleoprotein (RNP) has become commercially available, RNP delivery provides higher KO efficiency (DeWitt et al., 2017; Perisse et al., 2020) and avoids the pitfalls associated with use of DNA plasmid delivery. The RNP provides fast action to perform DSB and indels are detectible very shortly after CRISPR/Cas9 RNP delivery. RNP is cleared from the cells within 24 h, thus, reducing the risk of off-target mutations. In contrast, plasmid delivery risks unintentional off target mutation and may also result in a vector integration into the host genome (DeWitt et al., 2017).",
+      "textSha256": "ed37e01e1fcd9b3b1adecbad77143b03ffa87354c6eb3ddfdbe5db82889762fd",
+      "section": "DNA Repair Mechanisms: NHEJ and HDR",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:ee8253e4c5228b825d9c81443d3f51c6625abc5fdd9f15c01acee1b258b39e31",
+      "text": "016). However, injection of CRISPR/Cas9 into MII oocytes did not reduce mosaicism compared to the zygote injection in sheep and cattle (Lamas-Toranzo et al., 2019; O’Neil et al., 2020). Inability of CRISPR to recognize its target locus prior to some degree of chromatin de-condensation took place might be a reason for these somewhat surprising outcomes.",
+      "textSha256": "ee8253e4c5228b825d9c81443d3f51c6625abc5fdd9f15c01acee1b258b39e31",
+      "section": "Zygote Manipulation",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:ef29dcb9afd27a17403c8396424cc368dd9646c5e874404450cce08b188b6a11",
+      "text": "In several studies two or three genes were targeted simultaneously leading to double or triple gene KOs (Wang X. et al., 2016b). For instance, MSTN and FGF5 KO goats were produced to improve meat production and cashmere yield (Wang X. et al., 2015a). Fibroblast growth factor 5 (FGF5), a secreted signaling protein that inhibits hair growth by blocking dermal papilla cell activation and is regarded as the causative gene underlying the angora phenotype (long hair coat). The efficiency of disrupting MSTN and FGF5 in 98 tested animals was 15 and 21%, respectively, and 10% of the animals had double gene KOs.",
+      "textSha256": "ef29dcb9afd27a17403c8396424cc368dd9646c5e874404450cce08b188b6a11",
+      "section": "Improving Livestock Production Traits",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:f048b3b16a3ef080c568e15406a39dba5c1a1461fd17237bce0df4c5f5b9f719",
+      "text": "Although ZFNs and TALENs have offered vast improvements for gene manipulation, the most significant discovery came in 2013 when Dr. Zhang and colleagues successfully accomplished the first CRISPR/Cas9 genome editing in mammals (Cong et al., 2013). The unusual 29 sequence RNA repeats were initially found in 1987 by Yoshizumi Ishino at Osaka University while studying Escherichia coli bacteria. Years later, in 2002, the molecule was named by Drs. Mojica and Ruud Jansen as CRISPR, an abbreviation for Clustered Regularly Interspaced Short Palindromic Repeats (Mojica et al., 2000; Hsu et al., 2014). CRISPR and CRISPR-associated protein (Cas) can be easily customized to effectively introduce mutations at specific locations within genes in mammalian cells (Cong et al., 2013). The CRISPR/Cas9 complex was elucidated as a primitive acquired immune system of some bacteria and most of the archaea species to defend against the foreign DNA of bacteriophage (Humphrey and Kasinski, 2015). This mechanism consisted of two phases: immunization and immunity phases. In the immunization phase, Cas1 and Cas2 endonucleases recognize the viral genome, break it into small fragments and insert them into the b",
+      "textSha256": "f048b3b16a3ef080c568e15406a39dba5c1a1461fd17237bce0df4c5f5b9f719",
+      "section": "CRISPR/Cas9",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:f28a839623b9874cd8ff707e6550547eb14329018b32c621a2c7f2a5b4ebfff2",
+      "text": "Porcine reproductive and respiratory syndrome virus (PRRSV) causes severe economic losses to current swine production worldwide. Highly pathogenic PRRSV (HP-PRRSV), originated from a genotype 2 PRRSV, is more virulent than classical PRRSV and further exacerbates the economic impact. Several groups successfully generated CD163 KO pigs using CRISPR/Cas9 gene editing (Whitworth et al., 2014; Yang et al., 2018; Tanihara et al., 2019). Challenge with either the NVSL 97-7895 PRRSV virulent virus isolate (Whitworth et al., 2016) or the HP-PRRSV strain (Yang et al., 2018) showed that CD163 KO pigs are completely resistant to viral infection manifested by the absence of viremia, antibody response, high fever or any other PRRS-associated clinical signs. By comparison, wild-type (WT) controls displayed typical signs of PRRSV infection (Whitworth et al., 2016; Yang et al., 2018). More recently, Whitworth et al. showed that amino peptidase N (APN) deficient pigs are fully resistant to transmissible gastroenteritis virus (TGEV), but not porcine epidemic diarrhea virus (PEDV) (Whitworth et al., 2019). Additionally, porcine alveolar macrophages derived from the APN-deficient pigs showed resistance",
+      "textSha256": "f28a839623b9874cd8ff707e6550547eb14329018b32c621a2c7f2a5b4ebfff2",
+      "section": "Improving Health and Welfare",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:f4b9c9e50172ffbc1185cb68936815bf321712508bd719bc487fca76273dac50",
+      "text": "The global demand for animal products is substantially growing, driven by a combination of burgeoning population, urbanization, and income growth. However, approximately one billion people in the world are still chronically malnourished (Godfray et al., 2010). Global climate change will only exacerbate the lack of animal protein production (McMichael, 2012). Present efforts to satisfy global food needs are degrading an already burdened environment (Foley et al., 2011; Tilman et al., 2011). Improvements in the efficiency of animal production and food safety are becoming more important considerations for protection of the environment and reduction in land usage (Clark and Whitelaw, 2003). The United Nations (UN) predicts world population will reach 9.8 billion by mid-century (United Nations, 2020), and therefore, calls for use of innovative strategies and new technologies to double food production by 2050 in order to meet demand from the world’s growing population. According to the UN, this increased production must come from virtually the same land area as today. Thus, the need for innovation through new technologies is essential for the future of people, communities, and natural re",
+      "textSha256": "f4b9c9e50172ffbc1185cb68936815bf321712508bd719bc487fca76273dac50",
+      "section": "Gene Editing Applications in Agriculture",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2020.614688:fa2d320cfb7c9d57da5d8d253ddf9f56ef53cebeca67bf453e437a4462ca1c28",
+      "text": "The prime editing has been applied in mouse cells (mouse neuro-2a (N2a) cells) of which the prime editor 3 (PE3) mediated base transversion at three target sites of Hoxd13 and androgen receptor genes with an efficiency from 8 to 40% (Liu et al., 2020). Moreover, zygote microinjection of pegRNAs, targeting the same Hoxd13 gene led to successful conversion mutations. G-to-C and G-to-T conversions were found in 8 out of 18 (44%) and 12 out of 16 (75%) blastocysts, respectively, with mutation frequencies ranging from 1.1 to 18.5% in each embryo. Additionally, injected mouse embryos were transferred into surrogate mothers. Eight out of 30 mice contained the conversion mutation (editing efficiency of G-to-C above 1%) as well as two out of 19 mice presented conversion mutation (editing efficiency of G-to-T above 1%) (Liu et al., 2020).",
+      "textSha256": "fa2d320cfb7c9d57da5d8d253ddf9f56ef53cebeca67bf453e437a4462ca1c28",
+      "section": "Prime Editor",
+      "source": {
+        "pmcid": "PMC7885404",
+        "doi": "10.3389/fgene.2020.614688",
+        "url": "https://doi.org/10.3389/fgene.2020.614688",
+        "title": "Improvements in Gene Editing Technology Boost Its Applications in Livestock",
+        "authors": [
+          "Iuri Viotti Perisse",
+          "Zhiqiang Fan",
+          "Galina N. Singina",
+          "Kenneth L. White",
+          "Irina A. Polejaeva"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7885404/fullTextXML",
+        "retrievalSha256": "728d9343de0620d20118abfae126d7bf162829df3d42c2a16861004956d978b4"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

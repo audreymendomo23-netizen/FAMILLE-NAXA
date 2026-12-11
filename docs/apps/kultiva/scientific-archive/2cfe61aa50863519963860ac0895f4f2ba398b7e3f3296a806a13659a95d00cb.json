@@ -1,0 +1,1118 @@
+{
+  "source": {
+    "pmcid": "PMC10051432",
+    "doi": "10.3390/insects14030278",
+    "url": "https://doi.org/10.3390/insects14030278",
+    "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+    "authors": [
+      "Shuai Yang",
+      "Ziyao Xing",
+      "Hengbin Wang",
+      "Xinrui Dong",
+      "Xiang Gao",
+      "Zhe Liu",
+      "Xiaodong Zhang",
+      "Shaoming Li",
+      "Yuanyuan Zhao"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+    "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/insects14030278:01f22dd8edeb5ff77e1bf7c729e40ad83fcf8fd15aef23c3a53cd7b7c14b82bf",
+      "text": "There are still some limitations in this study, as some types of pests have a large difference in appearance between the larval and adult stages, which can lead to poor recognition of such types of pests by the model. In the next step of our research, we will refine the model’s identification process by classifying different pest types according to their growth period and morphological differences.",
+      "textSha256": "01f22dd8edeb5ff77e1bf7c729e40ad83fcf8fd15aef23c3a53cd7b7c14b82bf",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:0be0e0c418d17df7103d1285c003af587a7ad84c4a6256ced7940fa64272585f",
+      "text": "(1) We inserted the CSPResNeXt module into the YOLOv7 network, replacing the original ELAN module, to improve accuracy while reducing model parameters and computational effort.",
+      "textSha256": "0be0e0c418d17df7103d1285c003af587a7ad84c4a6256ced7940fa64272585f",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:108febdd6c514de353e5cb65170df746569e43d3d24bf204433d08521d3cc525",
+      "text": "CSPNet (CrossStagePartialNetworks) is a lightweight network structure proposed in 2020 that combines feature maps of the underlying layers into two parts and a proposed cross-stage hierarchy to achieve richer gradient combinations while reducing model computations [24]. CSPNet, on the other hand, can be easily applied to architectures such as ResNeXt, ResNet, and DenseNet. Therefore, this study combines CSPNet and ResNeXt to form CSPResNeXt to replace some ELAN modules in YOLOv7. The purpose of this study is to improve the accuracy of our model while alleviating the problem that much inference calculation needs to be performed from the perspective of network architecture. The CSPResNeXt-50 framework is shown in Figure 3. Since only half of the feature channels pass through ResUnit, there is no need to introduce the bottleneck layer anymore. When FLOPs are fixed, the memory access cost (MAC) can be lowered to its lower limit.",
+      "textSha256": "108febdd6c514de353e5cb65170df746569e43d3d24bf204433d08521d3cc525",
+      "section": "2.2. CSPResNeXt-50",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:27af79e9edf9d653346e08a5b4fc4c58006f1bed1f2a99b07f345babdb25fde7",
+      "text": "Before model training, this paper divides the dataset into a training set and a validation set in a ratio of about 8:2 for 5-fold cross-validation, where the training set is 3600 images, and the test set is 932 images. This means that the whole dataset is divided into 5 equal parts, each of which accounts for about 20% of the whole dataset. We trained the model on 4 parts and validated it on the remaining 1 part. This operation was repeated 5 times and took the average value as the final result. To ensure the originality of the dataset, we only scaled the input images adaptively, and since images with too large a size or resolution can significantly increase the detection time of the model, we scaled the input images to 3,640,640. All experiments were conducted on a server configured with 16 Intel (R) Xeon (R) Gold 5218 CPU and 2 NVIDIA GeForce RTX 3090. These GPUs were deployed based on Python 3.9 under Linux Ubuntu 20.04 LTS operating system. Our model is built under the Pytorch 1.11.0 deep learning framework, and the Adam algorithm is used to optimize the model in the training process. The default super parameter settings are as follows: epoch is 300, batch size is 32, and the i",
+      "textSha256": "27af79e9edf9d653346e08a5b4fc4c58006f1bed1f2a99b07f345babdb25fde7",
+      "section": "3. Experimental Results and Discussion",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:298388f122a38ccb365d9b89ca6a0c28876b19c7d7d815a9187b4f7462b5d9cf",
+      "text": "On the other hand, we obtained the P–R curves for each species. According to Figure 7 and Table 2, we can see that Maize-YOLO successfully identified most species of pests, with mAPs that could reach 76.3% and the highest AP even reaching 99.7%, but the identification of category 17 (White margined moth), category 18 (Black cutworm), category 19 (Large cutworm), and category 20 (Yellow cutworm) were generally identified because the dataset contained both larval and adult stages of these four categories of pests, and their different growth periods differed greatly in appearance, which caused great difficulties in identification.",
+      "textSha256": "298388f122a38ccb365d9b89ca6a0c28876b19c7d7d815a9187b4f7462b5d9cf",
+      "section": "3.1. Detection Results of Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:2d54dd499b6d15db908908300240f0f45cc8cb00f677e81d3c15f16683159c2d",
+      "text": "As shown in Table 3, the model size of Maize-YOLO is 33.4M, the FLOPs are 38.9G, and the mAP reaches 76.3%. Its mAP exceeds the mAP of almost all other classical detection models (except YOLOR-E6). In addition, some YOLO models with similar mAP size as Maize-YOLO, such as YOLOR-D6, YOLOR-E6, YOLOR-P6, YOLOv7-E6E, which are two to six times more computationally intensive than Maize-YOLO. On the other hand, Maize-YOLO achieves an FPS of 67, and its detection speed surpasses that of most YOLO models (except for YOLO models with less than 20G of computation), which indicates that our method can meet the requirements of real-time detection. In conclusion, our model strikes a suitable balance between speed, accuracy, and computational effort.",
+      "textSha256": "2d54dd499b6d15db908908300240f0f45cc8cb00f677e81d3c15f16683159c2d",
+      "section": "3.2. Comparison of Other Classical Models",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:3b04e1fe7674ca49d83be0ba3ffaaad79c5d995dff4750fa22660e20f6bfa50a",
+      "text": "Since the release of YOLO, many versions based on the YOLO architecture have been derived, such as Scaled-YOLOv4 [22], YOLOv5, YOLOR [23], etc. YOLOv7 is the latest version of the YOLO series and is currently the fastest and most accurate real-time object detection model for computer vision tasks. Compared to previous versions, YOLOv7 greatly improves real-time object detection accuracy without increasing inference costs. It can generate models at different scales to meet different inference speed requirements by means of composite scaling methods, such as YOLOv7x, YOLOv7-w6, YOLOv7-e6, and YOLOv7-d6.",
+      "textSha256": "3b04e1fe7674ca49d83be0ba3ffaaad79c5d995dff4750fa22660e20f6bfa50a",
+      "section": "2.1. Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:447a97123f89eddc150bc6b4e9d9356e015937fb70dcc6f08981ffd9bf408f68",
+      "text": "IP102 is a large-scale pest identification dataset covering 102 common crop pests [26]. As IP102 contains images of the entire pest life cycle, the larval and adult stages of some pests are often very different in appearance, and some different types of pests are similar to each other. In addition, the background of the images is complex, and some pests are similar in color to the background. The combination of these factors makes the identification of the IP102 dataset challenging. In this study, only pest species that are damaged by maize were targeted, as shown in Table 1, with 13 species. They are referred to as IP13 in this paper.",
+      "textSha256": "447a97123f89eddc150bc6b4e9d9356e015937fb70dcc6f08981ffd9bf408f68",
+      "section": "2.4. Dataset",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:4a4039062d7c68d73620d7d0d00b2846b436a84617a3afee1ee860196d030ba4",
+      "text": "VoVGSCSP is a continuous introduction of GS bottleneck based on GSConv, and then a cross-stage partial network (GSCSP) module, VoVGSCSP, is designed by using the one-shot aggregation method, as shown in Figure 5. The module balances the accuracy and speed of the model well, reducing computational and network structure complexity while maintaining sufficient accuracy and a high reuse rate of extracted features.",
+      "textSha256": "4a4039062d7c68d73620d7d0d00b2846b436a84617a3afee1ee860196d030ba4",
+      "section": "2.3. VoVGSCSP",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:4ec51a81af5ae6e839365aeb94945a21c840286bbca335398f2cd12675d73d72",
+      "text": "(3) We tested the detection of highly damaging pests on maize using Maize-YOLO on the IP102 dataset. We achieved 76.3% mAP and 77.3% Recall with a substantially reduced computational effort and an FPS of 67. better than most of the current classical detection algorithms, including YOLOv3, YOLOv4, YOLOv5, YOLOR, YOLOv7. and we conducted an ablation experiment to separately analyze the effects of CSPResNeXt-50 and VoVGSCSP on Maize-YOLO.",
+      "textSha256": "4ec51a81af5ae6e839365aeb94945a21c840286bbca335398f2cd12675d73d72",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:56d68c5f78e8bc646309e5cd3fcc07c7d373b138575d48c4fd1e24195f3cb7e8",
+      "text": "To maintain the originality of the large-scale pest dataset IP102, we only size-scaled the dataset without excessive pre-processing of the dataset, and the detection results from the model did not show that the unbalanced data resulted in the model being more biased toward those categories with more training samples. In addition, the sample distribution of the dataset reflects the true situation in the natural field environment, with some types of pests occurring more frequently and others being less common. Currently, there are few open-source datasets related to plant pest detection, and we can maximize the use of existing datasets by using data augmentation techniques or GAN to perform richer manual processing on the existing datasets.",
+      "textSha256": "56d68c5f78e8bc646309e5cd3fcc07c7d373b138575d48c4fd1e24195f3cb7e8",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:57d0d8b6888fe5c0239104b163cfeb123cdb42cc4408cf31bf4c0fce1e7b53a5",
+      "text": "d network combining AlexNet and BiLSTM for the detection of pest-damaged wheat [12]. Gambhir et al. developed a CNN-based interactive network robot to diagnose pests and diseases on crops [13]. Sun et al. proposed a multi-scale feature fusion instance detection method based on SSD, which improved on SSD to detect maize leaf blight in complex backgrounds [14]. Although all the above studies have suitable accuracy, they cannot meet the demand for real-time object detection.",
+      "textSha256": "57d0d8b6888fe5c0239104b163cfeb123cdb42cc4408cf31bf4c0fce1e7b53a5",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:7a5bb544297a8ccb5f6977662e602a0a51bbf561f4b42924b6fb72fbad8693c1",
+      "text": "(2) We replaced the ELAN-W module in YOLOv7 with the VoVGSCSP module, which reduces the complexity of the model while maintaining the original accuracy and improving the speed of detection.",
+      "textSha256": "7a5bb544297a8ccb5f6977662e602a0a51bbf561f4b42924b6fb72fbad8693c1",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:7ed96f75e7d8f22576cc4ac5fe1a40b0864d55776a9b301b8ef5d02ccafaac29",
+      "text": "In computer vision, real-time object detection is a very important task. YOLO is a popular family of real-time object detection algorithms. The original YOLO object detector was first released in 2016 [15]. This architecture is much faster than other object detectors and has become the latest technology for real-time computer vision applications. Currently, YOLO has been widely used in plant pest identification. For example, Roy et al. proposed an improved YOLOv4-based real-time object recognition system, Dense-YOLOv4, by integrating DenseNet into the backbone to optimize the transmission and reuse of features [16]. Using the improved PANet to acquire location information and detect mango growth in complex scenes in orchards. Lawal et al. proposed YOLO-Tomato-A and YOLO-Tomato-B models based on YOLOv3 to detect tomatoes in complex environments and improved the performance of the models by adding labeling methods, dense architecture, spatial pyramid pooling, and the mish activation function to the YOLOv3 model [17]. Li et al. proposed an architecture for plant pest and disease video detection based on a combination of deep learning and custom backbone networks [18]. Experiments demo",
+      "textSha256": "7ed96f75e7d8f22576cc4ac5fe1a40b0864d55776a9b301b8ef5d02ccafaac29",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:8badadfcaef67e974976b1ad00da4b6cbdcbffad8707c07b2c21145c886974b0",
+      "text": "Maize is one of the most important foods and industrial crops in China, but it always faces the threat of pests and diseases during its growth, which leads to a decrease in yield and quality [1]. To avoid this, strict visual monitoring is needed for the early detection of pest and disease infestation of the crop. The traditional way of detection is to identify plant pests and diseases by agricultural experts on-site or by farmers based on their experience [2]. This method is not only time-consuming and labor-intensive but also results in misjudgment due to subjective factors of the inspectors and, thus, the blind use of drugs. This situation will not only bring pollution to the environment but also cause unnecessary economic losses. The application of computer vision methods in the field of plant pest detection has become a research hotspot. The ability to accurately identify the type of pests and locate them is an important aspect of crop production monitoring, as well as the basis for making plant protection prescriptions and automatic and precise application of medicine through images captured by various intelligent vision devices [3].",
+      "textSha256": "8badadfcaef67e974976b1ad00da4b6cbdcbffad8707c07b2c21145c886974b0",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:8e9fac17756b4076f1c72d75725fa776c07a3f64b0089ded0dce7b843496f64a",
+      "text": "With the YOLO family of object detection algorithms continuously updated, YOLOv7 was created in 2022 [21], which claimed that YOLOv7 is the fastest and most accurate real-time detector to date. There is less research on the application of YOLOv7 to plant pest detection, so we tried to apply YOLOv7 to plant pest detection while we further optimized its accuracy, speed, and computational load. On the other hand, although some researchers have explored DL-based detection and identification of pests, there are fewer studies on pest detection and identification for maize, an important agricultural crop. In this study, we propose the Maize-YOLO algorithm for maize pest detection. The proposed algorithm achieves a suitable balance between accuracy, computational effort, and detection speed to achieve fast and accurate detection of pests. The main contributions of this work are as follows:",
+      "textSha256": "8e9fac17756b4076f1c72d75725fa776c07a3f64b0089ded0dce7b843496f64a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:90be3a92f8263c3c0821dd421444002e0dce68ea25970b05fa18e4804273c471",
+      "text": "(1) Effects of CSPResNeXt-50, Compared to YOLOv7, YOLOv7+CSPResNeXt-50 has 4.8% fewer parameters, 61% less computation, 4% more mAP, but a decrease in FPS by 8. This demonstrates that the CSPResNeXt-50 module, when replacing the original ELAN-W module, does help to significantly reduce computational costs. By using a cross-stage splitting and merging strategy, the CSPResNeXt-50 module is able to effectively reduce the possibility of duplication in the information integration process and also has a suitable improvement in the learning capability of the network.",
+      "textSha256": "90be3a92f8263c3c0821dd421444002e0dce68ea25970b05fa18e4804273c471",
+      "section": "3.3. Ablation Experiment",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:964a04eb0558f7a205f310e099b09d83591907d132148dd6ac1bd82811573e15",
+      "text": "Based on the IP13 dataset, we compared Maize-YOLO with other models that are currently performing well, including RetinaNet, Faster R-CNN, YOLOv3, YOLOv4, YOLOv5, YOLO-Lite, YOLOR, YOLOv7, and different versions of these algorithms. The backbone of RetinaNet and Faster R-CNN is ResNet50. We first analyzed the detection results of Maize-YOLO, as shown in Figure 6. The loss curve of Maize-YOLO stabilizes later in the model training process, with the loss values fluctuating only within a small range.",
+      "textSha256": "964a04eb0558f7a205f310e099b09d83591907d132148dd6ac1bd82811573e15",
+      "section": "3.1. Detection Results of Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:9fa5d02f2fb9b4953b6502f1da3082d8d8b5fe4ccaee6de5ded380144f51fc71",
+      "text": "To distinguish the respective characteristics of the CSPResNeXt-50 module and the VoVGSCSP module, we performed ablation experiments with the method proposed in this study, and the results are presented in Table 4. We added the two separately to the YOLOv7 network and analyzed the impact of each module on YOLOv7 and Maize-YOLO.",
+      "textSha256": "9fa5d02f2fb9b4953b6502f1da3082d8d8b5fe4ccaee6de5ded380144f51fc71",
+      "section": "3.3. Ablation Experiment",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:a3db2429cfd157e97b2f078d1000bb2fe5543f25c100058e640470d2a85c1eb4",
+      "text": "In conclusion, Maize-YOLO is not only accurate but also fast enough to meet the requirements of real-time detection. Whether it is used to identify the pest category or to track the movement of the pest, Maize-YOLO is very advantageous in different practical applications. Figure 9 shows some of the results of Maize-YOLO’s detection of pests. It can be seen that Maize-YOLO also performs well in detecting smaller pests, demonstrating the reliability of our model.",
+      "textSha256": "a3db2429cfd157e97b2f078d1000bb2fe5543f25c100058e640470d2a85c1eb4",
+      "section": "3.3. Ablation Experiment",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:b6cf47604faf00fc9a9170948245f0f319d635ebc635427ca9e6015b8ccbe9d3",
+      "text": "nstrated that the customized DCNN network has outstanding detection sensitivity for rice stripe wilt and rice stem borer symptoms compared with YOLOv3 with VGG16, ResNet50, and ResNet101 as the backbone. Zhang et al. combined the pooling of spatial pyramids with YOLOv3 to achieve inverse by combining upsampling and convolution operations. Convolution can effectively detect small-sized plant pest samples in images, and the average recognition accuracy can reach 88.07% [19]. Tian et al. proposed a deep learning-based method for Apple Anthracnose damage detection, which optimized the low-resolution feature layer of the YOLOv3 model by DenseNet and greatly improved the utilization of neural network features and the detection results of the model [20]. In summary, YOLO can achieve end-to-end detection by converting the object detection task into a regression task and using global features to directly classify and localize the object, which greatly improves the speed of detection. However, it is difficult for the YOLO family of object detection algorithms to achieve a suitable balance between accuracy, speed, and computational effort at the same time.",
+      "textSha256": "b6cf47604faf00fc9a9170948245f0f319d635ebc635427ca9e6015b8ccbe9d3",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:c84affbbd4ab51dff9ceaf02d090a968150f75224f52ac3ee25d8d458667d10e",
+      "text": "Among them, Precision reflects the correctness of the model in all detected boxes. Recall represents the coverage of the detection frame to all ground truths predicted by the model. AP evaluates the performance of the model in each category by considering P and R indicators. The value of AP is equal to the area between the P–R curve and the coordinate axis. TP (true positive) indicates the number of correctly predicted positive instances, and FN (false negative) indicates the number of incorrectly classified positive instances; FP (false positive) is the number of negative instances classified as positive categories. C is the number of pest species and represents the precision of the ith pest category. Ri represents the recall rate of the ith pest category.",
+      "textSha256": "c84affbbd4ab51dff9ceaf02d090a968150f75224f52ac3ee25d8d458667d10e",
+      "section": "2.5. Performance Evaluation Methods",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:cb9911767b961599aa8879573cbb51604323d48e2c957cb62e4333d4c616cd26",
+      "text": "In this study, we propose a real-time intelligent maize pest detection method (Maize-YOLO) that can well balance the relationship between accuracy, speed, and computational effort and outperforms current state-of-the-art real-time object detection algorithms. Our Maize-YOLO differs from current related research [28,29,30] in that it achieves a high level of detection accuracy while maintaining high speed. The method provides accurate pest detection and identification not only for maize crops but also for other crops, enabling end-to-end real-time pest detection.",
+      "textSha256": "cb9911767b961599aa8879573cbb51604323d48e2c957cb62e4333d4c616cd26",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:cc265501e9022e41182bc1e6f5724fd2986214523eb2dbf4e7d2bd2cda74eaca",
+      "text": "In the future, Maize-YOLO can be combined with web interfaces, intelligent patrol robots, and smartphone applications to achieve an easy-to-operate human–computer interface through the use of an AI-based pest detection system.",
+      "textSha256": "cc265501e9022e41182bc1e6f5724fd2986214523eb2dbf4e7d2bd2cda74eaca",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:cdbb83d5da9d93969eac9dc7bbc31a97be3f89973303819476323699ee623114",
+      "text": "In this study, mean average precision (mAP), floating-point operations (FLOPs), and frames per second (FPS) are selected as evaluation indicators. mAP represents the average value of AP, which is used to measure the overall detection accuracy of object detection. For object detection, AP and mAP are the best indicators to measure the detection accuracy of the model [27]. FLOPs represent the amount of computation and are used to measure the complexity of the model. FPS indicates how many images can be detected by the network per second as an indicator of object detection speed. The formula is shown in Equations (1)–(4):(1)PrecisionP=TPTP+FP (2)RecallR=TPTP+FN (3)APi=∫01PiRidRi (4)mAP=1C∑i=1CAPi",
+      "textSha256": "cdbb83d5da9d93969eac9dc7bbc31a97be3f89973303819476323699ee623114",
+      "section": "2.5. Performance Evaluation Methods",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:cff7d23d4d4d952d5867a11763b426bc2472a8257af836a8aea09ce079f1bfdb",
+      "text": "nitial learning rate is 0.01. The momentum factor and weight falloff are set to 0.937 and 0.0005, respectively. In this study, we initialize the parameters of all YOLO model backbone networks using pre-trained weights.",
+      "textSha256": "cff7d23d4d4d952d5867a11763b426bc2472a8257af836a8aea09ce079f1bfdb",
+      "section": "3. Experimental Results and Discussion",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:d0120fe91d88de900cae3d64fe8442620d09c253d4af5db01d305070baf142b0",
+      "text": "-training weights. We have made the following major changes: (1) replace the ELAN-W module with the VoVGSCSP module in the YOLOv7 framework; (2) replace some ELAN modules with CSPResNeXt-50 modules. The network structure is shown in Figure 2.",
+      "textSha256": "d0120fe91d88de900cae3d64fe8442620d09c253d4af5db01d305070baf142b0",
+      "section": "2.1. Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:d2e1d073fe201684243fb7b7bf879dbe696dc5b683740c6b68a33ccdebbebf7e",
+      "text": "GSConv is a new lightweight convolution method proposed in 2022 [25]. The structure, shown in Figure 4, enhances the non-linear representation by adding DSC layers and a shuffle, which preserves the hidden connections between each channel as much as possible with less time complexity. This method makes the output of the convolution calculation as close as possible to that of the SC (channel-dense convolution) and reduces the calculation cost. If GSConv is used in the backbone, the network layer of the model will be deeper, which will increase the resistance of the data flow and greatly increase the reasoning time. When GSConv is used in the neck, since the channel size of the feature map is the largest and the width and height dimensions are the smallest, using GSConv to process the feature map in series can reduce duplicate information and does not require compression.",
+      "textSha256": "d2e1d073fe201684243fb7b7bf879dbe696dc5b683740c6b68a33ccdebbebf7e",
+      "section": "2.3. VoVGSCSP",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:d6d6638ddae9ccf7aa0a9bbc89ff67f6ab0d1f8f2fd14bf176a681afa1c5ca0a",
+      "text": "The network structure of YOLOv7 is mainly composed of CBS, UPSample, MP, SPPCSPC, ELAN, REPConv, etc. The structure of each module is shown in Figure 1. The CBS module with a kernel of 3 and stride of 1 is mainly used to extract features, and the CBS module with a kernel of 3 and stride of 2 is mainly used to downsample. Upsample and MP are upsampling and downsampling modules, respectively, which are used to consider the maximum and local value information of local regions. SPPCSPC is a modified spatial pyramidal pooling structure in which ELAN and ELAN-W are efficient network structures that regulate the network to be able to learn more features by controlling the shortest and longest gradient paths. REPConv modules are of two types, used for train and deployment, respectively.",
+      "textSha256": "d6d6638ddae9ccf7aa0a9bbc89ff67f6ab0d1f8f2fd14bf176a681afa1c5ca0a",
+      "section": "2.1. Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:dde7a6b0c7d7b27d7d396202d38b08c8fce29ffe0c6ec9a6d411eeeb29e81d10",
+      "text": "(3) The effects of both together, We conducted a series of experiments and found that the CSPResNeXt-50 module made a far greater contribution to reducing computational effort than the VoVGSCSP module. The VoVGSCSP module contributes more to improving the speed of model detection than the CSPResNeXt-50 module. Both have similar improvements to the model’s mAP, and finally, Maize-YOLO combines the best of each with a 10% reduction in the number of parameters, a 63% reduction in computation, a 5.5% improvement in mAP, and a 10 improvement in FPS compared to YOLOv7. Figure 8 shows the confusion matrix for YOLOv7, YOLOv7+CSPResNeXt-50, YOLOv7+VoVGSCSP, and Maize-YOLO. As can be seen from Figure 8, Maize-YOLO combines the features of both CSPResNeXt-50 and VoVGSCSP and has a suitable improvement in recognition accuracy for most types of pests compared to YOLOv7.",
+      "textSha256": "dde7a6b0c7d7b27d7d396202d38b08c8fce29ffe0c6ec9a6d411eeeb29e81d10",
+      "section": "3.3. Ablation Experiment",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:e75ca071b80d930b7119ceb775b8964765cad2425cd548f55321a6b5d3c242e1",
+      "text": "In recent years, some researchers have used image processing and machine learning techniques to detect crop diseases [4]. However, traditional machine vision methods are less robust in complex scenes, so it is difficult to meet the needs of complex scenes. With the excellent performance of deep learning at the ImageNet Large-Scale Visual Recognition Challenge (ILSVRC), deep learning has been rapidly developed. Among them, deep learning models represented by convolutional neural networks (CNN) have been successful in many fields, such as computer vision [5] and natural language processing [6], and many deep learning architectures are gradually applied to agricultural crops pest identification, such as AlexNet [7], GoogleNet [8], VGGNet [9], ResNet [10], and Vision Transformer [11], which has been introduced from the field of natural language processing to the field of CV in recent years. Object detection of pests is one of the main tasks of plant pest detection, and the aim is to obtain accurate location and class information of pests, which can be well solved by CNN-based deep learning feature extractors and integrated models. Sabanci et al. proposed a convolutional recurrent hybri",
+      "textSha256": "e75ca071b80d930b7119ceb775b8964765cad2425cd548f55321a6b5d3c242e1",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:f3f06022475f5a7173f2590f90940bf458ba6df9f167ae608bc99170b6b44b06",
+      "text": "The basic framework of Maize-YOLO can be divided into three parts: Input, Backbone, and Head. Input is responsible for operations such as image Mosaic data enhancement, adaptive anchor frame calculation, and adaptive image scaling. Backbone consists mainly of ELAN, CBS, and CSPResNeXt-50 modules. It uses the CBS base convolution module for feature extraction and the CSPResNeXt-50 module to reduce MAC and achieve the most efficient computation. Head aggregates the image features by using the SPPCSPC and ELAN modules, using the VoV-GSCSP module to minimize spatial complexity while maximizing the loss of some of the semantic information caused by spatial compression and channel expansion of the feature map. Finally, the Rep module adjusts the channels of the output features, which are then combined with 1 × 1 convolutional layers for prediction and output. Overall, Maize-YOLO provides a faster and more powerful network architecture, provides more effective feature integration methods, more accurate object detection performance, better loss functions, and higher label allocation and model training efficiency. Therefore, Maize-YOLO can be trained faster on small datasets without any pre",
+      "textSha256": "f3f06022475f5a7173f2590f90940bf458ba6df9f167ae608bc99170b6b44b06",
+      "section": "2.1. Maize-YOLO",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects14030278:f891aab5641bd1d81c02dc5c01630ee8834aa97f7a335bb8493b3eff137b3c08",
+      "text": "(2) Effects of VoVGSCSP, compared to YOLOv7, VoVGSCSP has 12% fewer parameters, 11% fewer calculations, 4.5% more mAP, and 14 more FPS. This demonstrates that the VoVGSCSP module can improve the inference speed and mAP of the network without increasing the computational effort and that the depth-wise separable convolution in the VoVGSCSP module can achieve results close to those of normal convolution and is more efficient. We took into account the characteristics of the VoVGSCSP module and applied it to the neck, but we did not replace all ELAN-W modules with VoVGSCSP modules because too many VoVGSCSP modules would lead to a deepening of the network layers, which would increase the resistance of the data flow and significantly increase the inference time. Therefore, in the Maize-YOLO network structure, the feature maps processed with VoVGSCSP modules contain less redundant repetitive information and do not require compression.",
+      "textSha256": "f891aab5641bd1d81c02dc5c01630ee8834aa97f7a335bb8493b3eff137b3c08",
+      "section": "3.3. Ablation Experiment",
+      "source": {
+        "pmcid": "PMC10051432",
+        "doi": "10.3390/insects14030278",
+        "url": "https://doi.org/10.3390/insects14030278",
+        "title": "Maize-YOLO: A New High-Precision and Real-Time Method for Maize Pest Detection",
+        "authors": [
+          "Shuai Yang",
+          "Ziyao Xing",
+          "Hengbin Wang",
+          "Xinrui Dong",
+          "Xiang Gao",
+          "Zhe Liu",
+          "Xiaodong Zhang",
+          "Shaoming Li",
+          "Yuanyuan Zhao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "56b87be585ff74cb6fc2fbf68c0f82bf3eadcf3283dc004ee4caead957e30aef",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10051432&retmode=xml",
+        "retrievalSha256": "d23f837e397ed2055c81013b53d35d000389d695ac14db301016d5ea3734bb92"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

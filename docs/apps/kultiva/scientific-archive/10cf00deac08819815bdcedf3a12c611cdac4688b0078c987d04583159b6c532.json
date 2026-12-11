@@ -1,0 +1,1004 @@
+{
+  "source": {
+    "pmcid": "PMC7015462",
+    "doi": "10.1093/af/vfy034",
+    "url": "https://doi.org/10.1093/af/vfy034",
+    "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+    "authors": [
+      "Giampiero Grossi",
+      "Pietro Goglio",
+      "Andrea Vitali",
+      "Adrian G Williams"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+    "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+  },
+  "fragments": [
+    {
+      "id": "10.1093/af/vfy034:0a37d1ae78a97f5ada474444f68e99ce36f5407e6f678dc96fc86a740ddcb8db",
+      "text": "Poorer livestock health and welfare are associated with behavioral and metabolic changes, which can effect greenhouse gas emissions in several ways. Animals fighting an infection will need more energy for maintenance. A recent study in the United Kingdom investigated cost-effective ways to reduce greenhouse gas emissions by improving cattle health. These studies found that cattle diseases can increase greenhouse gas emissions up to 24% per unit of milk produced and up to 113% per unit of beef carcass (Williams et al., 2015). A disease that temporarily reduces feed intake or the ability to digest feed, leads to a decline in growth rate, which will result in more time and energy needed to reach the same end point.",
+      "textSha256": "0a37d1ae78a97f5ada474444f68e99ce36f5407e6f678dc96fc86a740ddcb8db",
+      "section": "Animal management",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:0a86e1ec152a89909917b85412934ac114a142706ca063dc109223f650934556",
+      "text": "Agriculture in general, and livestock production, in particular, contributes to global warming through emissions of methane and nitrous oxide. To meet future needs of an expanding population, animal productivity will need to increase and greenhouse gas emission intensity per unit of product will need to decrease. One of the principal ways to achieve this environmental standard is to adopt effective mitigation strategies. To increase the effectiveness of these strategies, complex interactions among the components of livestock production systems must be taken into account to avoid environmental trade-offs. Unfortunately, there is not a standard procedure to follow. Mitigation practices should not be evaluated individually, but as a component of the entire livestock production system. The majority of these strategies aim to increase productivity (unit of product per animal), which in most cases cannot be achieved without good standards of animal health and welfare. Optimizing animal productivity has a powerful mitigating effect in both developed and developing countries; however, the size of the effect will also depend on factors such as the genetic potential of the animal and adoptio",
+      "textSha256": "0a86e1ec152a89909917b85412934ac114a142706ca063dc109223f650934556",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:0d61401e16b8277a4d5a26d70f58bb958ac036c985cc10d97bb37fa4e04bd99e",
+      "text": "Diet severely affects excretion of nitrogen in most farm animals, therefore grouping livestock on the basis of their feed requirements can help in reducing this source of nitrous oxide in the excreta. Although a low-protein diet could effectively mitigate nitrous oxide emissions from cattle manure storage (Table 1), some attention must be given to manipulating dietary nitrogen (Montes et al., 2013). For example, decreasing protein could lead to an increase of fermentable carbohydrates, which in turn will likely increase methane production.",
+      "textSha256": "0d61401e16b8277a4d5a26d70f58bb958ac036c985cc10d97bb37fa4e04bd99e",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:1e3d2a689d8ecdf1fcefdfcee91d8fd60a34acbcdbdb53d0420241e8b2a783c4",
+      "text": "Intensive rotational grazing systems are being promoted as a good way to increase forage production and reduce nitrous oxide emissions (Table 1). These systems are characterized by multiple smaller fields called paddocks for the rotation of livestock. By subdividing pastures and rotating animals, farmers can manage stocking densities and grazing duration and thereby manage nitrogen excreta distribution and vegetation regrowth. A more uniform distribution of urine throughout the paddock would reduce the effective nitrogen application rate, which could translate into a reduction in nitrous oxide emissions (Eckard et al., 2010). Keeping animals off the paddocks during wet weather will reduce sward damage and soil compaction. In addition, avoiding excreta deposition at these times will reduce nitrous oxide emissions and nitrogen leaching (Luo et al., 2010).",
+      "textSha256": "1e3d2a689d8ecdf1fcefdfcee91d8fd60a34acbcdbdb53d0420241e8b2a783c4",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:275526084da9fc35db70d6c56ee6a354c72415637b762c87451711d2b93c2384",
+      "text": "Feed production (Figure 2) includes all the greenhouse gas emission arising from 1) land use change, 2) manufacturing and use of fertilizers and pesticides, 3) manure excreted and applied to fields, 4) agricultural operations, 5) feed processing, and 6) feed transport. Although these processes result in a large share of the livestock supply chain, in this article, we mainly focus on direct livestock emissions enteric fermentation, manure storage, and manure excreted/applied to the soil. All other emissions are outside the scope of this article.",
+      "textSha256": "275526084da9fc35db70d6c56ee6a354c72415637b762c87451711d2b93c2384",
+      "section": "Impact of Livestock on Climate Change",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:387ebdba64f90385c8d9c63488b71ccd67d9a3749326cf2c040b6e5636537fd9",
+      "text": "Solid-liquid separation is a processing technology that partially separates the solids from liquid manure using gravity or mechanical systems such as centrifuges or filter presses. As shown in Table 1, the greenhouse gas mitigation potential of this technique has been reported to be higher than 30% compared with untreated manure (Montes et al., 2013). The organic component with a larger particle size follows the solid stream during the separation process, and it is then stored in stockpiles. The aerated condition of the storage can then limit the potential for methane to be emitted; however, ammonia loss through composting and generating high temperatures can be accelerated. Also, the remaining liquid fraction is still a potential source of indirect nitrous oxide emissions. Indeed, once the fibrous and large pieces of organic material are subtracted, it will not form a crust during storage, leading to increased volatilization of ammonia by increasing the mass transfer coefficient at the surface. Although greenhouse gas mitigation of the solid-liquid separation process can be partially counterbalanced by ammonia emissions, it is important to note that there are many management pract",
+      "textSha256": "387ebdba64f90385c8d9c63488b71ccd67d9a3749326cf2c040b6e5636537fd9",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:46dec58a3df4157dc65a093922ce9e697d6567d3e955ccf535044d09be350cfe",
+      "text": "Feed additives (electron receptors, ionophoric antibiotics, chemical inhibitors, etc.) have also been tested for their ability to decrease methane emissions (Beauchemin et al., 2009). However, the unknown toxicity and the health risks associated with the use of some of these compounds may severely constrain widespread adoption (Herrero et al., 2016).",
+      "textSha256": "46dec58a3df4157dc65a093922ce9e697d6567d3e955ccf535044d09be350cfe",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:4f42c785162d466e84c739eba1f61af014ae5dfa756bf395693ac3a61ae3bdb2",
+      "text": "Addition of fats or fatty acids to the diets of ruminants can decrease enteric methane emissions by both decreasing the proportion of energy supplied from fermentable carbohydrates and changes in the microbial population of the rumen (Llonch et al., 2017). Although some byproducts (e.g., cottonseed, brewer’s grains, cold-pressed canola meal, etc.) are effective in reducing enteric fermentation (Moate et al., 2011), the mitigation potential of high oil byproducts has not been well-established and in some cases methane production may increase due to increased fiber intake (Hristov et al., 2013). The inclusion of lipids higher than 10% can lead to impairment of ruminal function due to changes to the microbial population which in turn decreases the ability to digest fiber. Lipid diet supplementation between 5% and 8% of the dry matter intake is an effective mitigation strategy (Grainger and Beauchemin, 2011) with a potential enteric methane reduction of about 15% per unit of fat protein corrected milk (Knapp et al., 2014).",
+      "textSha256": "4f42c785162d466e84c739eba1f61af014ae5dfa756bf395693ac3a61ae3bdb2",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:519a05f023178380062b8ce9130e81e85a0d8900d85851e95b0499d10c3930c0",
+      "text": "According to the United Nations (UN, 2017), the world population increased by approximately 1 billion inhabitants during the last 12 years, reaching nearly 7.6 billion in 2017. Although this growth is slower than 10 years ago (1.24% vs. 1.10% per year), with an average increase of 83 million people annually, global population will reach about 8.6 billion in 2030 and 9.8 billion in 2050. Population growth, urbanization, and income rise in developing countries are the main driver of the increased demand for livestock products (UN, 2017). The livestock sector requires a significant amount of natural resources and is responsible for about 14.5% of total anthropogenic greenhouse gas emissions (7.1 Gigatonnes of carbon dioxide equivalents for the year 2005; Gerber et al., 2013). Mitigation strategies aimed at reducing emissions of this sector are needed to limit the environmental burden from food production while ensuring a sufficient supply of food for a growing world population. The objectives of this manuscript are to 1) discuss the main greenhouse gas emissions sources from the livestock sector and 2) summarize the best mitigation strategies.",
+      "textSha256": "519a05f023178380062b8ce9130e81e85a0d8900d85851e95b0499d10c3930c0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:528830b35415768723b585df49e722716535a9fb766d95790790ae5af18c8184",
+      "text": "Manure acts as an emission source for both methane and nitrous oxide, and the quantity emitted is linked to environmental conditions, type of management and composition of the manure. Organic matter and nitrogen content of excreta are the main characteristics influencing emission of methane and nitrous oxide, respectively. Under anaerobic conditions, the organic matter is partially decomposed by bacteria producing methane and carbon dioxide. Storage or treatment of liquid manure (slurry) in a lagoon or tank promotes an anaerobic environment which leads to an increase in methane production. Long storage periods and warm and wet conditions can further increase these emissions (EPA, 2010). On the other hand, nitrous oxide emissions need a combination of aerobic and anaerobic conditions to be produced. Therefore, when manure is handled as a solid (dung) or deposited on pastures, nitrous oxide production increases while little or no methane is emitted. Nitrous oxide is generated through both the nitrification and denitrification processes of the nitrogen contained in manure, which is mainly present in organic form (e.g., proteins) and in inorganic form as ammonium and ammonia. Nitrifica",
+      "textSha256": "528830b35415768723b585df49e722716535a9fb766d95790790ae5af18c8184",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:55579fb9e43b5c7cada83b92774976f15afcc62ff08385539cd75ae84d9a0b43",
+      "text": "The use of nitrification inhibitors has the potential to reduce nitrogen leaching by inhibiting the conversion of ammonia to nitrate. However, this beneficial effect is weakened by a reported increase in indirect nitrous oxide emission that can result from increased ammonia volatilization (Lam et al., 2016). This highlights the importance of considering both gases when evaluating the use of nitrification inhibitors as an option to mitigate climate change. Overall, nitrification inhibitors have been demonstrated as an effective practice to reduce nitrous oxide emissions (Table 1).",
+      "textSha256": "55579fb9e43b5c7cada83b92774976f15afcc62ff08385539cd75ae84d9a0b43",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:5605d91c1e21061a8f80c242ae55af7824c41a5ec88ce1810c5ab911a2bc7880",
+      "text": "Increased animal density together with continuous inflow of nutrients from imported feeds is likely to increase volumes of manure to be managed. Stored manure accounts for a relatively small amount of direct agricultural greenhouse gases (Figure 2), and it is technically possible to mitigate a very high percentage of these emissions (Hristov et al., 2013). In the following section, some of the most effective mitigation strategies are discussed.",
+      "textSha256": "5605d91c1e21061a8f80c242ae55af7824c41a5ec88ce1810c5ab911a2bc7880",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:64eb847a1f5f45f9465d3dc185651c8e5bfe771ed04e4dd7fc4edeef57c4e454",
+      "text": "Anaerobic digestion is a biological degradation process, which in the absence of oxygen, produces digestate and biogas (mainly methane and carbon dioxide) from manure. Biogas collected from the system is often used to generate electricity, to fuel boilers or furnaces, or to provide combined heat and power. Taking into account the greenhouse gas emissions arising from the use of the digestate as fertilizer, and the credit for the renewable energy produced, anaerobic digestion has been reported to yield more than 30% reduction in greenhouse gas emissions when compared with traditional manure handling systems (Battini et al., 2014). However, further attention to the management of the digestate leaving the anaerobic digestion is needed. Indeed, mineralization of the organic nitrogen occurring during biological degradation increases the inorganic nitrogen content and pH of the effluent, which in turn may increase ammonia volatilization (Petersen and Sommer, 2011). Combining anaerobic digestion and solid-liquid separation could reduce the amount of ammonia lost following digestion (Holly et al., 2017).",
+      "textSha256": "64eb847a1f5f45f9465d3dc185651c8e5bfe771ed04e4dd7fc4edeef57c4e454",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:719c022c6c1816759f685e0eef9af4f30fc0bb38292adb806a82a38336f36f6b",
+      "text": "Enteric fermentation is a natural part of the digestive process of ruminants where bacteria, protozoa, and fungi contained in the fore-stomach of the animal (rumen), ferment and break down the plant biomass eaten by the animal. Plant biomass in the rumen is converted into volatile fatty acids, which pass the rumen wall and go to the liver through the circulatory system. This process supplies a major part of the energy needs of the animal and enables the high conversion efficiency of cellulose and semi-cellulose, which is typical of ruminants. The gaseous waste products of enteric fermentation, carbon dioxide and methane, are mainly removed from the rumen by eructation. Methane emission in the reticulorumen is an evolutionary adaptation that enables the rumen ecosystem to dispose hydrogen, which may otherwise accumulate and inhibit carbohydrate fermentation and fiber degradation (McAllister and Newbold, 2008). The emission rate of enteric methane varies according to feed intake and digestibility.",
+      "textSha256": "719c022c6c1816759f685e0eef9af4f30fc0bb38292adb806a82a38336f36f6b",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:722ab6968c5ae50154a3e21791bae6db198e7543e70e29e77c8f4239dbca7697",
+      "text": "Almost 60% of the global biomass harvested worldwide enters the livestock subsystem as feed or bedding material (Krausmann et al., 2008). Greenhouse gas emissions from feed production represent 60–80% of the emission coming from eggs, chicken and pork, and 35–45% of the milk and beef sector (Sonesson et al., 2009). As shown in Figure 2, emissions from feed production account for about 45% of the livestock sector. The application of manure as fertilizer for feed crops and the deposition of manure on pastures generates a substantial amount of nitrous oxide emissions representing about half of these emissions (Gerber et al., 2013). Although livestock feed production often involves large applications of nitrogen to agricultural soils, good manure management can reduce the need for manufactured fertilizers.",
+      "textSha256": "722ab6968c5ae50154a3e21791bae6db198e7543e70e29e77c8f4239dbca7697",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "fertilizer": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:7637d12e7bd87f964b085016c4cf515d3d91d75977f4c75f4b2891b97bb9edb9",
+      "text": "The most important greenhouse gases from animal agriculture are methane and nitrous oxide. Methane, mainly produced by enteric fermentation and manure storage, is a gas which has an effect on global warming 28 times higher than carbon dioxide. Nitrous oxide, arising from manure storage and the use of organic/inorganic fertilizers, is a molecule with a global warming potential 265 times higher than carbon dioxide. The carbon dioxide equivalent is a standard unit used to account for the global warming potential (IPCC, 2013).",
+      "textSha256": "7637d12e7bd87f964b085016c4cf515d3d91d75977f4c75f4b2891b97bb9edb9",
+      "section": "Impact of Livestock on Climate Change",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:76384a5ab5578e28d735f24a0adea7340054e8a9a405024016a079e56fe06d47",
+      "text": "tion occurs aerobically and converts ammonium and ammonia to nitrites and then nitrates, while denitrification occurs anaerobically converting nitrates to nitrous oxide and nitrogen gas (Saggar, 2010). The balance between ammonium and ammonia is highly affected by pH, with ammonia increasing as pH increases.",
+      "textSha256": "76384a5ab5578e28d735f24a0adea7340054e8a9a405024016a079e56fe06d47",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:8289e973a78f852824440d7a748ed653f254b7d85350618366f5dcf4797d00c9",
+      "text": "Poor fertility means that more breeding animals are required in the herd to meet production targets, and more replacements are required to maintain the herd size, which in turn increases greenhouse gas emissions. Improved fertility in dairy cattle could lead to a reduction in methane emissions by 10–24% and reduced nitrous oxide by 9–17% (Table 1). Nevertheless, increasing reproductive pressure may increase the metabolic demands associated with pregnancy and lactation that could negatively affect animal health and increase the risk of metabolic diseases, reduce immune function and in turn reduce fertility (Llonch et al., 2017).",
+      "textSha256": "8289e973a78f852824440d7a748ed653f254b7d85350618366f5dcf4797d00c9",
+      "section": "Animal management",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:8483aeb3976dae574f54a82dc892216ec4a4fabd3cfdc9994fc0caaf63c4356b",
+      "text": "Physical processing of forages, such as chopping, grinding, and steam treatment, also improves forage digestibility and mitigates enteric methane production in ruminants (Hristov et al., 2013). However, the reduction potential of this practice was reported to be less than 2% per unit of fat protein corrected milk (Knapp et al., 2014).",
+      "textSha256": "8483aeb3976dae574f54a82dc892216ec4a4fabd3cfdc9994fc0caaf63c4356b",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:8e4259464c877f0bcae779a1ff0e75ee98f38f30ac750ad41e698573b14c5d1e",
+      "text": "There is a direct link between greenhouse gas emission intensities and animal efficiency. The more productive the animal is, the lower the environmental impact will be (on a per unit of product basis). Both management quality and expression of full genetic potential are necessary to increase production efficiency.",
+      "textSha256": "8e4259464c877f0bcae779a1ff0e75ee98f38f30ac750ad41e698573b14c5d1e",
+      "section": "Animal management",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:a03b4515b10e7f2bfcd66fae4e05570767d48adb00a3d83cbeb965d190feab89",
+      "text": "Decreasing methane emissions from ruminants is one pressing challenge facing the ruminant production sector. Strategies for reducing this source of emissions focus on improving the efficiency of rumen fermentation and increasing animal productivity. A large number of mitigation options have been proposed (e.g., diet manipulation, vaccines, chemical additives, animal genetic selection, etc.) with different efficiencies in reducing enteric methane as shown in Table 1.",
+      "textSha256": "a03b4515b10e7f2bfcd66fae4e05570767d48adb00a3d83cbeb965d190feab89",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:a758d4322fb896b2b32a5bf7f90cbc60d2aaf4f45bb123ca104d0e039b420865",
+      "text": "Breeding for more productive animals can lead to a reduction of the nutrient requirements needed to reach the same level of production. This is a valuable greenhouse gas mitigation strategy (Table 1). A more efficient animal will retain more dietary nitrogen protein and there will less nitrogen in feces and urine (Gerber et al., 2013). Genetic improvement of daily gain and feed conversion that has been achieved in broilers over the last 20 years has reduced substantially the emissions per unit of weight (Williams and Speller, 2016). Nevertheless, strategies that aim to change animal phenotypes to enhance productivity or efficiency may harm animal health and welfare unless these effects are measured and controlled (Llonch et al., 2017). Animals of a particular genotype selected for increased production will only be able to realize this potential on a high input system in which resources are adequately supplied. In other words, new breeds and crosses can lead to substantial greenhouse gas reduction, but they need to fit within production systems and climates that may be characterized by limited resources and other constraints.",
+      "textSha256": "a758d4322fb896b2b32a5bf7f90cbc60d2aaf4f45bb123ca104d0e039b420865",
+      "section": "Animal management",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:a777168dae65f8874dfa005a634dcfeaa807ed5d86ba703abc07143cc9de8760",
+      "text": "As lower methane emissions occur after manure land application, decreasing storage time can effectively help in reducing greenhouse gas emissions (Table 1). However, the resulting frequent soil applications can have a variable effect on nitrous oxide emissions from field and carbon dioxide emissions from fuel combustion. Avoiding application during prolonged periods with wet soil and periods of low plant nitrogen uptake could help in increasing the effectiveness of this practice (Hristov et al., 2013).",
+      "textSha256": "a777168dae65f8874dfa005a634dcfeaa807ed5d86ba703abc07143cc9de8760",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:aef52b9946d7974b51a960f95bcc629abda5b51c4dfc6eabee06eac8dc0855be",
+      "text": "ices that can overcome these issues, such as covering slurry storage and the use of injection for land application (Holly et al., 2017).",
+      "textSha256": "aef52b9946d7974b51a960f95bcc629abda5b51c4dfc6eabee06eac8dc0855be",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:c26b344526a595be232758fb616d11cd1566ffab7d65d6951a353d6f4562b65e",
+      "text": "The timing, quantity, and method of fertilizer applications are important factors influencing soil nitrous oxide emissions. The nitrogen fertilizer applied is susceptible to loss by leaching and denitrification before crop uptake. Therefore, ensuring that appropriate amounts of nitrogen get to the growing crop and avoiding application in wet seasons or before major rainfall events, are valuable practices which could help in optimizing biomass production and reduce soil greenhouse gas emissions.",
+      "textSha256": "c26b344526a595be232758fb616d11cd1566ffab7d65d6951a353d6f4562b65e",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:c790d10f73ba5ed349e7072b5265da37cfb4b653167ad7d3ac2ab180e5aabb47",
+      "text": "Adequate storage facilities can provide greater flexibility in choosing when to apply manure to fields, while the use of on-farm manure analysis could help the farmer develop a nutrient management plan and minimize environmental impacts (Newell Price et al., 2011).",
+      "textSha256": "c790d10f73ba5ed349e7072b5265da37cfb4b653167ad7d3ac2ab180e5aabb47",
+      "section": "Feed production",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:ca6f5416b8736641252d8621eabc5b4dd1efcbdf6c68143be964d4d3de848bd3",
+      "text": "Frequent removal of manure to an outside storage facility is an effective practice that can be accomplished using grooved floors combined with regular scraping of manure, especially for pigs and some cattle production systems. Indeed, if the channels underneath the stable are emptied regularly, and the manure/slurry are transported to an outside storage facility, this practice has the potential to reduce methane and nitrous oxide emissions by 55% and 41%, respectively (Mohankumar Sajeev et al., 2018). On poultry farms the litter/manure is usually removed at the end of the crop; however, advanced layer housing using belt scrapers can efficiently remove litter/manure continuously and decrease greenhouse gas emissions (Fournel et al., 2012).",
+      "textSha256": "ca6f5416b8736641252d8621eabc5b4dd1efcbdf6c68143be964d4d3de848bd3",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:d0b472ba33327b9ddc535d9f8a98498a273a35421898b5d99116c79dc3008fb3",
+      "text": "Improving diet digestibility by increasing concentrate feeding is another effective mitigation strategy, reducing by 15% methane emissions per unit of fat protein corrected milk (Knapp et al., 2014). However, the ratio of forage to concentrate has to be carefully taken into account when applying this strategy. Indeed, although a marked reduction of enteric methane can be expected with rates of concentrate inclusion between 35% and 40% (Gerber et al., 2013). A greater proportion of dietary fermentable carbohydrates could increase the risk of metabolic diseases (e.g., rumen acidosis).",
+      "textSha256": "d0b472ba33327b9ddc535d9f8a98498a273a35421898b5d99116c79dc3008fb3",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:d356219b473ee7e80d8c6802821e0731281b4661b932e87bca4c563bd0479978",
+      "text": "As methane production increases with the temperature of stored manure, a reduction of storage temperature has been reported to drop these emissions by 30–50% (Borhan et al., 2012). However, the net greenhouse gas mitigation resulting from this strategy can vary widely, and it is strictly related to the energy used and the cooling system adopted.",
+      "textSha256": "d356219b473ee7e80d8c6802821e0731281b4661b932e87bca4c563bd0479978",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:dc9dd5fd3ea5e40148f0269364220d596650eb1c50148b1111515b77a876abe0",
+      "text": "The extreme heterogeneity of the agricultural sector needs to be taken into account when defining the overall sustainability of a mitigation strategy, which can vary across different livestock systems, species, and climates. Generally, no measure in isolation will encompass the full emission reduction potential, while a combination selected from the full range of existing options will be required to reach the best result (Llonch et al., 2017). It is also important to consider the “pollution swapping” effect when evaluating the effectiveness of a mitigation strategy (Hristov et al., 2013). Reduction of methane emissions during enteric fermentation might be counteracted by increased greenhouse gas emissions in applied manure. Reduction of direct nitrous oxide emissions during storage might result in higher nitrate leaching and ammonia volatilization during field application.",
+      "textSha256": "dc9dd5fd3ea5e40148f0269364220d596650eb1c50148b1111515b77a876abe0",
+      "section": "Livestock Mitigation Strategies",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:e030a2d2979888dae77a8785ac4b197cb8f717d6aff1cd4eba4fb2a2e22eed93",
+      "text": "In addition to greenhouse gases arising from enteric fermentation and manure storage, feed production together with the related soil carbon dioxide and nitrous oxide emissions is another important hot spot for the livestock sector. Soil carbon dioxide emissions are due to soil carbon dynamics (e.g., decomposing plant residues, mineralization of soil organic matter, land use change, etc.), the manufacturing of synthetic fertilizers and pesticides, and from fossil fuel use in on-farm agricultural operations (Goglio et al., 2018). Nitrous oxide emissions are emitted when organic and inorganic fertilizers are applied to the soil.",
+      "textSha256": "e030a2d2979888dae77a8785ac4b197cb8f717d6aff1cd4eba4fb2a2e22eed93",
+      "section": "Impact of Livestock on Climate Change",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:e312209f68b90ec48d13b490665738a180f8e2cb759c9608c449d61bacc5d3df",
+      "text": "Forage quality and digestibility affect enteric methane production. Lignin content increases during plant growth, consequently reducing plant digestibility. Therefore, harvesting forage (especially grass) for ensiling at an earlier stage of maturity increases its soluble carbohydrate content and reduces lignification. According to Knapp et al. (2014) practices aimed to increase forage quality have shown a potential enteric methane reduction of about 5% per unit of fat protein corrected milk.",
+      "textSha256": "e312209f68b90ec48d13b490665738a180f8e2cb759c9608c449d61bacc5d3df",
+      "section": "Enteric fermentation",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:e92a11a51a90bbb6754428df0316cf6f2f3afc635afe81cd2c58a3927b1ac119",
+      "text": "The diet for all animal species should be balanced for amino acids to avoid a depression in feed intake and a decrease in animal productivity. Manufactured amino acids are routinely used to balance the diet of monogastrics (pigs and poultry), but the environmental impact associated with the manufacturing of these supplements must be considered when including amino acids as a greenhouse gas mitigation strategy. In ruminants, supplementation of free amino acids results in fast degradation in the rumen, without a significant increase in animal productivity. On the contrary, rumen-protected amino acids resist chemical alterations in the rumen and can reach the intestine where they are absorbed, improving milk yield in dairy cows. Overall, feeding protein close to the animal’s requirement is recommended as an effective mitigation strategy to reduce ammonia and nitrous oxide emissions from manure (Montes et al., 2013).",
+      "textSha256": "e92a11a51a90bbb6754428df0316cf6f2f3afc635afe81cd2c58a3927b1ac119",
+      "section": "Manure storage",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1,
+        "storage": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:eed3d08f3c979ad1b63d390f89975e2c63c8b2c2db6673c43af11f8b9ed9ed5e",
+      "text": "As shown in Figure 2, feed production and processing contribute about 45% of the whole sector (3.2 Gigatonnes of carbon dioxide equivalents). Enteric fermentation producing about 2.8 Gigatonnes (39%) is the second largest source of emissions. Manure storage with 0.71 Gigatonnes accounts for about 10% of the total. The remaining 6% (0.42 Gigatonnes of carbon dioxide equivalents) is attributable to the processing and transportation of animal products (Gerber et al., 2013).",
+      "textSha256": "eed3d08f3c979ad1b63d390f89975e2c63c8b2c2db6673c43af11f8b9ed9ed5e",
+      "section": "Impact of Livestock on Climate Change",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:f0401e2517c8bf5880b6a41b96eeccc44be28367d6742e36100ef55b8ca2ba80",
+      "text": "Mitigation may occur directly by reducing the amount of greenhouse gases emitted, or indirectly through the improvement of production efficiency. The main strategies to mitigate greenhouse gas emissions in the livestock sector have been investigated and are summarized in Table 1.",
+      "textSha256": "f0401e2517c8bf5880b6a41b96eeccc44be28367d6742e36100ef55b8ca2ba80",
+      "section": "Livestock Mitigation Strategies",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/af/vfy034:f40b5c8fa6d04004efce7d4a59a1e6b482c8f8612c2c835dd9a507835695d1e1",
+      "text": "Figure 1 was adapted from the Global Livestock Environmental Assessment Model (GLEAM) developed by FAO (FAO, 2017) and shows in carbon dioxide equivalents the greenhouse gas incidences that enteric fermentation and manure storage have across the main livestock species raised worldwide.",
+      "textSha256": "f40b5c8fa6d04004efce7d4a59a1e6b482c8f8612c2c835dd9a507835695d1e1",
+      "section": "Impact of Livestock on Climate Change",
+      "source": {
+        "pmcid": "PMC7015462",
+        "doi": "10.1093/af/vfy034",
+        "url": "https://doi.org/10.1093/af/vfy034",
+        "title": "Livestock and climate change: impact of livestock on climate and mitigation strategies",
+        "authors": [
+          "Giampiero Grossi",
+          "Pietro Goglio",
+          "Andrea Vitali",
+          "Adrian G Williams"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "fdb88c4de919000676be92a167a080519512d0394d1ac544cf02d859b2a5f354",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7015462&retmode=xml",
+        "retrievalSha256": "47b8d862ab5cf857bc068651b96efd48669e44a7861b2a28763686cd026172e7"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

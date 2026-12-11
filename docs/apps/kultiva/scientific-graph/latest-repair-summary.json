@@ -1,0 +1,24 @@
+{
+  "baselineArticles": 142,
+  "baselineFragments": 7459,
+  "priorDiagnostics": {
+    "identity": 2,
+    "rights": 8,
+    "rate_limit": 1
+  },
+  "metadataConsidered": 540,
+  "fallbackWindows": 6,
+  "fallbackAccepted": 24,
+  "attemptedTEI": 4,
+  "acceptedTEI": 0,
+  "articles": 166,
+  "fragments": 8725,
+  "agrovocNodes": 21,
+  "agrovocResolvedConcepts": 21,
+  "agrovocUnresolved": 0,
+  "agrovocMappedFragments": 7433,
+  "agrovocProcessedFragments": 8725,
+  "retrievalPairs": 6,
+  "scienceValidated": false,
+  "adviceAuthorized": false
+}

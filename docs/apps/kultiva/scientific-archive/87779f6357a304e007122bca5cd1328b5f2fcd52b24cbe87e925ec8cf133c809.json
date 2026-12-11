@@ -1,0 +1,1205 @@
+{
+  "source": {
+    "pmcid": "PMC6984726",
+    "doi": "10.1371/journal.pone.0227055",
+    "url": "https://doi.org/10.1371/journal.pone.0227055",
+    "title": "A systematic review of Leptospira in water and soil environments",
+    "authors": [
+      "Emilie Bierque",
+      "Roman Thibeaux",
+      "Dominique Girault",
+      "Marie-Estelle Soupé-Gilbert",
+      "Cyrille Goarant"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+    "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0227055:07d3304cae1ce2c6c9adefe521506519149f3f5139f61b060e8ff75f1b0b86fb",
+      "text": "Factors usually reported to influence the survival of Leptospira in water or soils such as pH, salinity, temperature, moisture were not sufficiently reported in the studies selected to allow meta-analysis. However, it should be noted that a number of studies demonstrated Leptospira survival at low pH or low temperature in water or soils [11,40–45].",
+      "textSha256": "07d3304cae1ce2c6c9adefe521506519149f3f5139f61b060e8ff75f1b0b86fb",
+      "section": "3.1 Studies selected",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:2763d589dd71a6dab39a5671c7b8e23db9741797dfe4c56a8f5aaaa73afc4c4b",
+      "text": "ent was observed, a third researcher was involved to further include or exclude the article. The full texts of the articles included for consideration in this systematic review were retrieved from various sources, including paper copies from institutional libraries. Articles whose abstract were not available were also read independently by 2 or 3 researchers to decide on their inclusion in the final analysis. The process is summarized in Fig 1.",
+      "textSha256": "2763d589dd71a6dab39a5671c7b8e23db9741797dfe4c56a8f5aaaa73afc4c4b",
+      "section": "2.2 Article selection process",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:31ff7ecebd3e9af7572c6c1a9e5834ea7aa38577b4346901d57d86ab1ae19d8f",
+      "text": "Environmental freshwater is one of the main sources of leptospirosis for humans and animals. In this typical One Health context, early studies attempted to identify potential human contamination sources [87–93]. Most often, isolation and identification of pathogenic Leptospira from surface water were attempted after contamination events [94] and data on occurrence were analyzed to explain past outbreaks [95]. As discussed above, authors who used culture-based methods mostly detected saprophytic strains [70,74,96–99]. When Leptospira from the Pathogenic subclade P1 were successfully isolated, they were most frequently related to the low-virulent Groups III & IV [8,65] or could not be further characterized [93]. In total, only very few studies described successful isolation of pathogenic leptospires from Group I and II, with proven virulence, from freshwater or soil [100–103]. Susceptible animal inoculation works provided isolates of virulent leptospires from creek’s water samples in the USA [100] and from soils and water samples in Malaysia [101]. This technique however is currently unacceptable for ethical reasons because of the important number of susceptible animal used (almost 1",
+      "textSha256": "31ff7ecebd3e9af7572c6c1a9e5834ea7aa38577b4346901d57d86ab1ae19d8f",
+      "section": "3.3.1 Occurrence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:3b30e19c4e59c548ab485e610a201d2940637f1bf9fafe98b079cb57778c3c43",
+      "text": "ecies were also unable to cause infection in animal models, even questioning their real need of an animal reservoir [14]. Recent studies have shown survival and conservation of virulence ability of Leptospira interrogans for around 20 months in mineral bottled water [40]. However, in this latter study, the bacteria were inoculated with their EMJH culture medium (10 mL into 1.5 liters), rather mimicking highly diluted culture medium. This data remains the longest survival reported in such conditions like cold, acidic and nutrient-poor conditions.",
+      "textSha256": "3b30e19c4e59c548ab485e610a201d2940637f1bf9fafe98b079cb57778c3c43",
+      "section": "3.3.2 Survival and persistence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:40f8c7350f5b67d37fb84485cd9099cddcd3f6203755ea441630564e65e7e1a0",
+      "text": "High throughput sequencing techniques are increasingly used in microbial ecology studies. These technologies allow identifying the diversity of bacterial communities. For instance, using modern molecular techniques, Leptospira reads were detected in Chinese river sediments receiving rural domestic wastewater [126]. Using shotgun sequencing (that offers higher sequencing depth) an almost complete genome of a saprophytic Leptospira sp. was retrieved from a drinking water network [85]. More recently, a study used environmental DNA metabarcoding and ecological techniques targeting Leptospira spp. and Vertebrates in Japan, successfully evidencing Group I Leptospira in the environment and providing an unprecedented insight into animal / Leptospira / weather ecological associations in a very elegant One Health approach [127]. These technologies and the corresponding datasets offer unique opportunities to gain new knowledge on Leptospira habitat in the water and soil environments.",
+      "textSha256": "40f8c7350f5b67d37fb84485cd9099cddcd3f6203755ea441630564e65e7e1a0",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:410c9769f053a7b766a502b9eadbae0971c76eaaa33fc0cb1776812eef6ec367",
+      "text": "Mesocosms and microcosms studies have been used in the past and have recently attracted renewed interest. Complementary approaches linking field studies and lab-controlled experimental evidence can help gain further insights into Leptospira environmental ecology and leptospirosis epidemiology.",
+      "textSha256": "410c9769f053a7b766a502b9eadbae0971c76eaaa33fc0cb1776812eef6ec367",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:48453a3e9261bc27f4bbff40d46259f47c636e6f7189b98edc721a8bad3305ae",
+      "text": "Table 1 presents findings of studies on the persistence or survival of Leptospira spp. in water. Noguchi was the first to demonstrate the survival of pathogenic Leptospira for up to one week in drinking water, already pointing to environmental survival as an important clue in the epidemiology of leptospirosis, probably pioneering the One Health concept for leptospirosis [109]. However, technical difficulties to culture and identify leptospires from environmental samples restrict our knowledge of the environmental survival of pathogenic leptospires.",
+      "textSha256": "48453a3e9261bc27f4bbff40d46259f47c636e6f7189b98edc721a8bad3305ae",
+      "section": "3.3.2 Survival and persistence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:504fd829ce5014292a100c002fc01f8019d846ee9da41dcb879031b7bb2415ad",
+      "text": "Although the role of the environment in leptospirosis epidemiology was suspected more than a century ago [109], major knowledge gaps remain in our understanding of the survival and persistence of virulent Leptospira in the environment. The advent of environmental metagenomics and the combination of field studies with laboratory-controlled experiments are gaining renewed interest. This will offer new opportunities to better understand the environmental risk of leptospirosis and allow the implementation of efficient control measures.",
+      "textSha256": "504fd829ce5014292a100c002fc01f8019d846ee9da41dcb879031b7bb2415ad",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:519f7c9ec15ace5f93b710aabe2af3fbbbc962285fd01d311b7e43419726d231",
+      "text": "Again pioneering, Noguchi appears to be one of the first to consider, one century ago, soils as a possible environment where Leptospira could survive [109]. Culture methods have allowed isolation from only 1.1% of lake Nero soil samples in Russia [112]. Kingscote has revealed in 1970 a correlation between the bedrock of Southern Ontario and animal leptospirosis, but did not assess the presence of pathogenic Leptospira in situ [113]. Because of the technical challenges of studying delicate slow-growing organisms in soils, this environmental compartment remains poorly studied.",
+      "textSha256": "519f7c9ec15ace5f93b710aabe2af3fbbbc962285fd01d311b7e43419726d231",
+      "section": "3.4.1 Occurrence of Leptospira in soils",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:534aa4351ee7bfbebfe3bdaf272539a567acc95e6dad9abd7f8c5e4eefadfc3d",
+      "text": "tudied in order to evaluate locally relevant environmental and socioeconomic factors of human contamination [17].",
+      "textSha256": "534aa4351ee7bfbebfe3bdaf272539a567acc95e6dad9abd7f8c5e4eefadfc3d",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:573f1f86a8b29726e44eed4882967ec7692115e11f560c37cd9f6577edba1954",
+      "text": "ecific, the detection of leptospires by PCR-based techniques does not provide any information concerning viability of cells in the environment. Yet, this point is of prime importance in the assessment of the risk of environmental transmission of the disease.",
+      "textSha256": "573f1f86a8b29726e44eed4882967ec7692115e11f560c37cd9f6577edba1954",
+      "section": "3.2.1 Molecular techniques to detect Leptospira in environmental samples and limitations",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:5992c2b786722808f4c5f4e91a0d9e7f492b133640f6bee2498f27b71928055e",
+      "text": "Leptospira may also interact with other members of soil communities such as Free-Living Amoebas. Amoebas, which are one of the main colonizers of drinking water networks, are known to be possible reservoirs of potentially pathogenic bacteria. Diversity of cultivable amoebas and their bacterial community were analyzed by sampling a large drinking water network; Leptospira was found to be part of the bacterial community associated with Amoebas from surface water samples [79]. However, our review did not identify any study of the possible interaction of virulent leptospires with free-living Amoeba. This hypothesis would deserve to be considered through both field investigations and laboratory studies.",
+      "textSha256": "5992c2b786722808f4c5f4e91a0d9e7f492b133640f6bee2498f27b71928055e",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:60a2ec20c3151093f491344d2107a9e07ce1aecfd64e7a46654815da4bf8bcdd",
+      "text": "Lastly, Electron Microscopy studies provided evidence of Leptospira-shaped Spirochetes in microbial mats from salt marshes, but did not provide unambiguous evidence that these organism belong to the genus Leptospira [78].",
+      "textSha256": "60a2ec20c3151093f491344d2107a9e07ce1aecfd64e7a46654815da4bf8bcdd",
+      "section": "3.2.2 Isolation of Leptospira from environmental samples",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:64a8bb0d31e08840ecf84d5759a07d7efd47ec292d13bc1ea9b4a4856e75bee2",
+      "text": "One of the historical methods used to isolate virulent leptospires has been the in vivo inoculation into susceptible animals. The strategy was to inoculate environmental samples (water or soil washings) directly into a susceptible animal in order to recover infecting leptospires in pure culture from blood. Still, this method does neither allow quantification, because pathogens are amplified or cleared by immune system of the host. Likewise, Leptospira infection can be concealed by another infection that kills the animal, preventing to isolate the virulent leptospires.",
+      "textSha256": "64a8bb0d31e08840ecf84d5759a07d7efd47ec292d13bc1ea9b4a4856e75bee2",
+      "section": "3.2.2 Isolation of Leptospira from environmental samples",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:64fa2ab857260c6ba231b0856c079e0dc5bbae1fde34816ad93bb14093fe65c0",
+      "text": "Studies have revealed higher isolation rates of Leptospira from soil than from freshwater samples [9,99,101]. These findings support the hypothesis that soils may be the original habitat of the genus Leptospira and a possible environmental reservoir or at least a temporary carrier of pathogenic strains [6,14,19]. This mechanism hypothesis is also supported by other findings, notably the positive correlation between Leptospira concentration in water and turbidity shown in Hawaiian streams [15]. The epidemiological records also suggest that human exposure occurs during the heavy rain events, or shortly after during floods, also supporting this hypothesis [118].",
+      "textSha256": "64fa2ab857260c6ba231b0856c079e0dc5bbae1fde34816ad93bb14093fe65c0",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:652a6064a8749744f1e55e1afe4e9f396f4a646e8a3fcf29744802a14edc509e",
+      "text": "Studies have identified DNA sequences of Leptospira from the P1 subclade in drinking water (for human or for animals) samples [79–82]. This suggested a significant health concern and opened the way to consider Leptospira in studies on the potential risks associated with drinking water [83,84]. In 2017, Zhang and colleagues used metagenomics approaches to get insight into microbial communities of an urban drinking water system. Different pathogenic bacteria genomes were found in their dataset. An almost complete Leptospira genome was also retrieved; however, a Multi Locus Sequence Typing analysis shows that it corresponded to a saprophytic species [85]. A study in Colombia investigated the presence of Leptospira from the pathogenic subclade in drinking water systems and detected DNA of Leptospira from the P1 subclade in 41% of water fountains in Cali [86].",
+      "textSha256": "652a6064a8749744f1e55e1afe4e9f396f4a646e8a3fcf29744802a14edc509e",
+      "section": "3.3.1 Occurrence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:68d4f93d6d357b1e313a0f6f95e57aedeec61b2fb8434da68a189b20d73725ca",
+      "text": "In field conditions in New Caledonia, data have shown the capacity of Leptospira interrogans to survive and remain virulent in riverbank soils and sediments up to 9 weeks after human infection events [13]. Similarly, the putative same L. alstonii strain (identical PFGE profile) was isolated twice five months apart from the same soil in Fukuoka, Japan [11]. However, these findings can also be explained by repeated contaminations from animals or the surrounding environment and the persistence of virulent leptospires in real environmental conditions deserves further studies.",
+      "textSha256": "68d4f93d6d357b1e313a0f6f95e57aedeec61b2fb8434da68a189b20d73725ca",
+      "section": "3.4.2 Survival and persistence of Leptospira in soils",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:690698c987314fd3c11f583c448915c7c305429a4b760e3bb5c03c1075d933be",
+      "text": "Articles were sought in April 2017 and the searches were further updated until December 2018 from three international databases: Medline (through PubMed), Scopus, and ScienceDirect. We used a combination of the following search terms: [Leptospir* AND (soil OR water OR mud OR ecology OR hydric OR telluric OR environment OR paddy)]. The search terms were chosen to account for the diversity of words used to describe the soil and water ecosystems. In addition, the search term “ecology” was included to capture articles dealing with Leptospira ecology more generally.",
+      "textSha256": "690698c987314fd3c11f583c448915c7c305429a4b760e3bb5c03c1075d933be",
+      "section": "2.1 Databases and search strategy",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:6c249118baaf92492f46c068c486f9f40483a74985be43c616128188d5908a6d",
+      "text": "amphotericin B, fosfomycin and 5-fluorouracil) combination [6,10,11,14,73]. Another possibility to avoid contamination from water sample is the prefiltration through 0.22μm-pore size filters to inoculate culture media [10,74,75], although only a small proportion of leptospires pass through 0.22μm filter membranes [76]. This classical detection method does not allow quantification approaches because of a culture step. Likewise, this technique results in a loss of Leptospira diversity, notably accounting for the very rare isolation of significant pathogens from the groups I and II. Furthermore, isolation and culture techniques do not take into account possible viable but non-cultivable organisms, a physiological state never evidenced in Leptospira, but known from a large number of bacterial genera [77].",
+      "textSha256": "6c249118baaf92492f46c068c486f9f40483a74985be43c616128188d5908a6d",
+      "section": "3.2.2 Isolation of Leptospira from environmental samples",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:6ca09f3b5496bbf166bf183228d9b8b31c32d680b26d287db38bf0e3d517be60",
+      "text": "Table 1 also includes findings of studies on the persistence or survival of Leptospira spp. in soils. Okazaki and Ringen probably pioneered the field of soil microcosms to study Leptospira survival and evidenced a 6-month survival of a virulent Leptospira in water-saturated soil [116] (See Table 1). Another study confirmed survival and virulence after 6 weeks in soil microcosms [42]. Recent work has studied DNA persistence and viability of virulent leptospires in soil and water using microcosms [19] (see Table 1). In this work, the authors have used viability-PCR and shown a rapid decay of DNA in soil and sewage, allowing to assume viability from a direct qPCR from these matrices, contrasting with their findings in water where DNA detection does not demonstrate survival due to longer persistence of free DNA in water [19]. In this study, the authors built a model of Leptospira (both L. interrogans and L. biflexa) persistence in the soils, waters and sewage studied, notably showing survival of L. interrogans up to 3 weeks in one soil together with a stronger survival capacity of the saprophyte L. biflexa [19].",
+      "textSha256": "6ca09f3b5496bbf166bf183228d9b8b31c32d680b26d287db38bf0e3d517be60",
+      "section": "3.4.2 Survival and persistence of Leptospira in soils",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:838e4233fb869559e5fd2aff293b3a75249d67dc4274388570f5b74e42811330",
+      "text": "The initial search on databases retrieved 10,884 articles in total using Scopus, Medline and ScienceDirect databases. After removing 1,401 duplicates, 9,021 articles, either in English or in French, were submitted to inclusion criteria. Then 7,381 original scientific articles were sorted according to the scope of our systematic review. Finally 410 articles dealt with Leptospira or leptospirosis with mention of possible study in the environment. Of these, 75 were selected based on the abstract and 11 based on their full text, leading to a total of 86 full-text articles included for our analysis, as summarized in Fig 1.",
+      "textSha256": "838e4233fb869559e5fd2aff293b3a75249d67dc4274388570f5b74e42811330",
+      "section": "3.1 Studies selected",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:8481e0708da1a11c59590d7e3bf405aff33d588096d0997da7518e5afec9df4d",
+      "text": "Together with survival studies, the increasing number of novel Leptospira isolated from the environment raises the question of their lifestyle. Recent studies have developed an interest in soil compositions affecting survival of Leptospira. Lall and collaborators have highlighted positive correlation between the presence of pathogenic leptospires and soil nutrients such as nitrate but also with metals as iron, manganese and copper. This work may help the comprehension of environmental transmission of the human and animal disease in a One Health approach [117] but it remains crucial to better understand the survival of pathogenic Leptospira in soil.",
+      "textSha256": "8481e0708da1a11c59590d7e3bf405aff33d588096d0997da7518e5afec9df4d",
+      "section": "3.4.2 Survival and persistence of Leptospira in soils",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:87809ede8e62286527581de0b1f507c97144a64b1c5c01b86cc2b07b9a76ad51",
+      "text": "Little is known on survival strategies and physiological mechanisms used by leptospires [119]. However, strategies of positive interactions with environmental microbiota and biofilm formation are now well-known for other bacteria. Pathogenic leptospires have capabilities to form a biofilm in vitro as well as to survive in biofilms in natura, even in nutrient-free environments [120,121]. Genetic mechanisms underlying biofilm formation of Leptospira have been studied recently [122]. Furthermore, Vinod Kumar and collaborators highlighted cell coaggregation of pathogenic leptospires with other environmental bacteria within biofilms [53,123]. Supporting the protective role of biofilm [124], antibiotics tolerance was increased 5 to 6-fold by biofilm formation [125]. Altogether, these results support the hypothesis that Leptospira survival in the environment might be favored by biofilm formation or protection within a multispecies natural biofilm, but the precise interactions of virulent Leptospira in complex environmental microbiota remains to be determined.",
+      "textSha256": "87809ede8e62286527581de0b1f507c97144a64b1c5c01b86cc2b07b9a76ad51",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:9a5876912d734bfdd5be4f2f2e91d6fb6557d8d26362ae45f31b1afe8b079046",
+      "text": "Generally, massive leptospirosis outbreaks occur after heavy rain or flooding, notably after storms or hurricanes. Such outbreaks have been described in many tropical countries such as Brazil [22], Nicaragua [23], Sri Lanka [24] or the Philippines [25] among others, but seasonal peaks exist in most regions including tropical islands [26–30], illustrating the numerous environmental drivers of this disease [31]. Consequently, global climate change is expected to have an influence on the incidence and the distribution of leptospirosis [32–34].",
+      "textSha256": "9a5876912d734bfdd5be4f2f2e91d6fb6557d8d26362ae45f31b1afe8b079046",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:9db8055d242df72077353c96cacc468968df0ee802dcb9ea1c4654644e7604bd",
+      "text": "Numerous studies have shown the consequences of heavy rain triggering massive outbreaks of leptospirosis. An emerging hypothetical mechanism is that virulent leptospires survive in soils and that rains wash soil surfaces, putting particles, including leptospires in suspension into surface water [12,13]. Thereby, leptospires would reach streams and freshwater bodies where humans get exposed. This hypothetical mechanism is depicted in Fig 2 and bibliographic data supporting this hypothesis are summarized in Table 2.",
+      "textSha256": "9db8055d242df72077353c96cacc468968df0ee802dcb9ea1c4654644e7604bd",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:a37d23f9d9221357a487325c3211cf961b77fac35e02fbc639f922790caff253",
+      "text": "The full texts of all included articles were read independently by 2 or more researchers as described above, who collected all relevant data. This included the methods used as well as qualitative and/or quantitative results and taxonomic position of the strain as well as any other information useful for the understanding of Leptospira environmental survival. In addition, critical analysis of the articles allowed taking note of possible biases or limitations, including taxonomic uncertainties. Data was collected on Microsoft Excel for each individual article by one researcher and systematically checked by two other contributors.",
+      "textSha256": "a37d23f9d9221357a487325c3211cf961b77fac35e02fbc639f922790caff253",
+      "section": "2.3 Analysis of article content—Inclusion criteria",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:a46e3bc7fdbbd453e01160015b95e34bfec695f2de0b938a1b374303c1e09c74",
+      "text": "This study aims to provide a systematic overview of the knowledge available on Leptospira presence and persistence in soil and water environments, including isolation and detection methods through a systematic literature review.",
+      "textSha256": "a46e3bc7fdbbd453e01160015b95e34bfec695f2de0b938a1b374303c1e09c74",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:a78e4e7d7b6b287ced12a19256d6c59ea865a25fd1771a3c89d73c273ca5874a",
+      "text": "Despite the selection of relevant keywords and a rigorous selection process, our final selection included articles that did not provide any relevant information, mostly because Leptospira was not sought in the ecosystem or the authors failed to evidence its presence [35–38]. Another article fulfilling our selection process used former data to build a deterministic model, not providing original results [39]. In spite of these examples, our systematic review allowed collecting the techniques used and the current knowledge on Leptospira in the environment.",
+      "textSha256": "a78e4e7d7b6b287ced12a19256d6c59ea865a25fd1771a3c89d73c273ca5874a",
+      "section": "3.1 Studies selected",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:a87ea239bcb48cc92188b5afb12a2aaf85b7e6f25c5070ab6913ecdde64d8b72",
+      "text": "Recent work suggests that some Leptospira within the “Pathogens” subclade have very low virulence towards mammals [14]. Oppositely, an increasing number of human leptospirosis cases have been reported as caused by Leptospira from the “Intermediate” subclade [46]. Together with comparative genomics data, this recently led to rename these subclades P1 and P2, with poor correlation to virulence in mammals [47]. Within the P1 subclade (formerly “pathogens”), another comparative genomics study separated 4 groups, namely Group I (L. interrogans, L. kirschneri, L. noguchii), Group II (L. santarosai, L. borgpetersenii, L. weilii, L. alexanderi as well as L. mayottensis), Group III (L. alstonii) and group IV (L. kmetyi) [48]. Within subclade P1 and to date, only species from Groups I and II have been isolated from humans or mammals and are considered virulent. Therefore, most articles reporting the molecular detection of “pathogenic” Leptospira must be interpreted with caution as they may not evidence the presence of virulent leptospires.",
+      "textSha256": "a87ea239bcb48cc92188b5afb12a2aaf85b7e6f25c5070ab6913ecdde64d8b72",
+      "section": "3.2.1 Molecular techniques to detect Leptospira in environmental samples and limitations",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:afb967276c972e2887f1ff205637bdc7c53784e3ecfe412636f36c1e020816fc",
+      "text": "PCR methods have successfully been combined with the use of propidium monoazide to dramatically reduce the detection of dead or membrane-compromised cells. This technique, known as viability-PCR, provides indications about Leptospira viability in environmental samples [13,19]. Recently, some researchers have optimized procedures for the molecular detection of pathogenic leptospires from environmental waters [64], increasing possibilities for further studies on environmental leptospirosis and opening avenues for real One Health studies of this complex zoonosis.",
+      "textSha256": "afb967276c972e2887f1ff205637bdc7c53784e3ecfe412636f36c1e020816fc",
+      "section": "3.2.1 Molecular techniques to detect Leptospira in environmental samples and limitations",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:b94903c803c8db4a4da26e1c64422d2a5e16ab21f085f5b5effdf499f6541bdd",
+      "text": "As discussed above, the advent of molecular techniques has allowed detection of Leptospira from soil samples. In Taiwan, 30.6% of farm soils that have been flooded sheltered pathogenic (P1) and non-pathogenic Leptospira [114]. The same proportion (31%) of Leptospira from the P1 subclade were found in soils of an urban slum in Brazil using lipL32 qPCR [12]. In New Caledonia, the biodiversity of Leptospira isolated from soil has been revealed recently by identifying 12 novel species using MALDI-ToF mass spectrum and whole-genome sequencing analysis [6]. Using culture techniques and DNA detection, Leptospira has also been found in environmental samples from Malaysia [111,115]. In the same country, pathogenic Leptospira were recovered from soil washings in the early 1960s using animal inoculation. Interestingly, authors noted a higher isolation frequency from soil washings than from waters [101]. Quite similarly, a study in Minnesota showed a higher isolation frequency of saprophytic leptospires from soils than from adjacent waters [9]. Once again, in Hawaii, leptospires were isolated from 7 of 13 water samples, but from all 16 soil samples examined [99].",
+      "textSha256": "b94903c803c8db4a4da26e1c64422d2a5e16ab21f085f5b5effdf499f6541bdd",
+      "section": "3.4.1 Occurrence of Leptospira in soils",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:badbc0f0b26052ecee684981b2a0a2bb585dda01490fb9716d93320390a6b4b6",
+      "text": "Pathogenic Leptospira, the etiological agents of leptospirosis, occur worldwide. This infectious disease affects people living in temperate and tropical climates in both rural and urban areas. Previous studies have estimated that the disease is responsible for at least 1 million cases and nearly 60,000 deaths annually [1]. This bacterial infection is frequently asymptomatic or initially presents as a flu-like febrile illness, making its clinical diagnosis challenging. Patients can then develop severe illness as Weil’s disease (jaundice, bleeding and acute renal failure), and/or severe pulmonary haemorrhage [2].",
+      "textSha256": "badbc0f0b26052ecee684981b2a0a2bb585dda01490fb9716d93320390a6b4b6",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:bbb2c66156e5167fe468e84405890b4b6d6eab5e3f6d743426123fdf6f48e905",
+      "text": "Only few studies provided quantitative data of Leptospira in environmental samples, mostly using quantitative real time PCR techniques. Estimations of concentrations of leptospires in surface water samples in Peru have evidenced from 1 to 17,147 leptospires per mL [106]. These authors demonstrated higher frequency but also higher concentrations in the urban area than in the surrounding rural areas. However, the PCR used also detected Leptospira from the P2 subclade [12] and sequences mostly pointed to an unknown subclade of Leptospira spp. with no known virulence [106]. Recently, quantitative detection of pathogenic Leptospira have been conducted in France, a temperate region. From 47 water samples, 3 were positive with concentrations from 103 to 104 genome-equivalent per mL [51]. In subtropical climate, 98.8% of Hawaiian streams revealed the presence of Leptospira (from the P2 subclade) with concentrations between 5 and 1000 genomes per 100 mL; this study highlighted a strong correlation between Leptospira concentration in water and the measured turbidity [15]. Other turbid water sources are represented by sewage water, historically linked with human contamination among sewage-wor",
+      "textSha256": "bbb2c66156e5167fe468e84405890b4b6d6eab5e3f6d743426123fdf6f48e905",
+      "section": "3.3.1 Occurrence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:c3e493cc76a4bb90c544d82330c184900a1b61b6f1020964205bf351761f8a24",
+      "text": "Isolating pathogenic leptospires from the environment is very challenging. However, some leptospires were historically isolated from environmental samples. Since saprophyte species, which are common inhabitants of the environment, are abundant and grow faster, they are the most frequently isolated from soil and water samples [8,65,66]. They also constitute a major difficulty to isolate virulent leptospires from Group I and II from surface water or soil by overgrowing these slow-growing strains [11,56]. Leptospires are sensitive bacteria in the laboratory. Strains from the P1 subclade are fastidious slow growing microorganisms with specific requirements [67]. The main culture media developed for Leptospira are the Korthof medium and the Ellinghausen McCullough Johnson Harris (EMJH) medium [68]. Different synthetic media have been developed for the culture of Leptospira [69], but EMJH is the principal medium used for both routine culture and isolation [70,71]. Benacer and colleagues [56] used it with addition of 5-fluorouracil to prevent contamination [72] while others used antibacterial and antifungal cocktails, the most recent being named STAFF (for sulfamethoxazole, trimethoprim, ",
+      "textSha256": "c3e493cc76a4bb90c544d82330c184900a1b61b6f1020964205bf351761f8a24",
+      "section": "3.2.2 Isolation of Leptospira from environmental samples",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:cc83e1593ca3ca437513d2e93d6c79cc0b5a91d1c9f99b8c92d085ef9d46a5a6",
+      "text": "Microcosms or larger mesocosms have been largely used to study the survival of virulent Leptospira under different physicochemical conditions (See Table 1). Studies have demonstrated their capacity to survive in soil and water for prolonged periods. In a study, the survival and virulence was maintained for more than 40 days in soil and more than 20 days in water [41]. This study, with others, confirmed that pathogenic leptospires can survive and remain virulent for several weeks in the water and soil environment. Environmental survival capacities depend on the species and strains [44]. Despite their increased recognition in human infections, little is known on the epidemiology of Leptospira from the P2 subclade [46]. Within the P1 subclade, the paradigm L. interrogans has been the model species to describe the well-known One Health epidemiology. However, other species are most likely unable to survive outside a host for prolonged periods, as was shown for Leptospira borgpetersenii [110]. Lastly, other species from the P1 subclade described more recently were only found in the environment, mostly soils, as is the case for Leptospira kmetyi [111]. Some of these novel P1 Leptospira sp",
+      "textSha256": "cc83e1593ca3ca437513d2e93d6c79cc0b5a91d1c9f99b8c92d085ef9d46a5a6",
+      "section": "3.3.2 Survival and persistence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:ce826827e033d64f18cd759ea8ed1cfbb4aec8ab93aa8cc1ebac7108e139d70e",
+      "text": "4,000 in the study in Malaysia [101]). More recently, Leptospira interrogans was successfully isolated from paddy water in Korea after inoculation into guinea pigs [102]. In Iowa (USA) scientists found the pathogenic “Leptospira pomona” (obsolete nomenclature, a pathogenic Leptospira from serogroup Pomona) during several years in surface waters used for recreational activities in the 1960s [100,104]. Later, molecular detections have facilitated studies. In Malaysia, where leptospirosis is endemic, leptospires from the P1 subclade have been found in up to 23.1% of lakes and recreational areas [56,75,105]. Similarly, Tansuphasiri detected leptospires from the P1 subclade in 23% of surface waters in Thailand [91]. These studies used classical PCR detection so did not collect quantitative data.",
+      "textSha256": "ce826827e033d64f18cd759ea8ed1cfbb4aec8ab93aa8cc1ebac7108e139d70e",
+      "section": "3.3.1 Occurrence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:d039a363d2748e4c3c8df547b57ea69b31a6426a3c1d0911d87bf068690f85da",
+      "text": "kers [5,107,108]. A recent study in a Brazilian urban slum has shown that pathogenic Leptospira DNA was detected in 36% of sewage samples and even more frequently during the rainy season, with a mean concentration of 152 bacteria per mL [7].",
+      "textSha256": "d039a363d2748e4c3c8df547b57ea69b31a6426a3c1d0911d87bf068690f85da",
+      "section": "3.3.1 Occurrence of Leptospira in water",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:d83b0d368f1f343a076ad008b28660ecafd879a4500fe806264d46e2631a2929",
+      "text": "Our systematic review used a rigorous process to identify the published literature on Leptospira survival and persistence in the environment in relation to leptospirosis. There is strong and convergent evidence that virulent leptospires can survive and remain infectious in the environment for months, notably in soils. However, no definitive proof could be obtained from field studies in open environments, where water and soils could possibly be exposed to repeated contamination from animals or the surrounding ecosystem. In addition, the current molecular tools hardly predict the true virulence of Leptospira upon molecular detection in the context of our changing comprehension of virulence in this complex bacterial genus [47].",
+      "textSha256": "d83b0d368f1f343a076ad008b28660ecafd879a4500fe806264d46e2631a2929",
+      "section": "4 Discussion",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:d96dabf6c9acd0eb05ab9c80722b6d34f81a14426b8e19a94b1d7b7237923aff",
+      "text": "Pathogenic leptospires multiply in the renal tubules of chronically infected mammals [3]. Then, bacteria are shed via urine into the environment. Humans can be exposed directly or indirectly: veterinarians, farmers and meat workers, for example, may be in contact with infected kidneys or urine. However, indirect contamination through the environment is the most frequent human exposure route. This complex epidemiology makes it a paradigm of a One Health disease. Cases of leptospirosis occur after both occupational and recreational activities [4]. Transmission can occur by contact between wounded skin or mucosae and contaminated soil or water. Leptospirosis had long been known as an environment-borne infection, even before its etiological agent could be identified [5] and the term of “environmental reservoir” of leptospirosis has been proposed for soils in endemic regions [5–15]. Consequently, studies have focused on source investigations and on environmental risk factors to understand interspecies contaminations [16]. Besides risk factors of global significance, there is evidence that the risk assessment of leptospirosis transmission should take into account the geographical scale s",
+      "textSha256": "d96dabf6c9acd0eb05ab9c80722b6d34f81a14426b8e19a94b1d7b7237923aff",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:e4d1e35220db0713825c24de9323e5dcae171a44ddfa3a9299ac022fc37a6f2e",
+      "text": "Techniques of leptospiral DNA amplification have been developed in order to detect leptospires from environmental samples. Early studies used 16S rRNA primers to detect saprophytic and pathogenic Leptospira [49,50] but most PCR techniques target genes only present in pathogenic Leptospira species like lipL32 [51–55]. Other targets are sequences of flaB [10], secY [56–58] or lfb1 genes [59,60] which display relevant polymorphisms; the PCR used and their possible applications to epidemiological studies have been reviewed recently [61]. Some studies combined two sets of primers to implement a multiplex PCR targeting both lipL32 (a gene present only in species from the P1 and P2 subclades, but detected by most PCR only in species from the P1 subclade) and genus-specific 16S rRNA (detecting all Leptospira spp.) to detect pathogenic Leptospira in environmental samples. The advent of real-time PCR has facilitated the acquisition of quantitative PCR data from environmental samples. Of note, there is also evidence that several targets for molecular detection of Leptospira in environmental samples can result in a high proportion of non-specific false-positive detections [62,63]. Even when sp",
+      "textSha256": "e4d1e35220db0713825c24de9323e5dcae171a44ddfa3a9299ac022fc37a6f2e",
+      "section": "3.2.1 Molecular techniques to detect Leptospira in environmental samples and limitations",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:ecc7fa3f707240cc74f26dd0d3ed351394f67c4194c96f1b635752fcd8810aa2",
+      "text": "The stepwise selection of articles was based on the strategy presented in Fig 1. First, duplicate articles were identified by sorting article titles in alphabetical and publication date order using a custom formatting of the database on an Excel spreadsheet. An additional identification of duplicates was made manually. Duplicates were discarded. Secondly, only articles in English or French were kept for further consideration. The third step consisted in excluding references that did not correspond to original scientific articles (e.g. indexes, abstracts, meeting announcements, reviews, posters, course material). In addition, articles that were out of the scope of this systematic review (e.g. about Leptospirillum, dealing with other viral or bacterial diseases, toxicology) were also excluded. Similarly, articles dealing with leptospirosis but without any link with the environmental aspect of the disease were removed. At this step, the availability of abstracts associated with articles was checked. Each abstract available was read by at least 2 researchers to confirm its relevance to the scope of the review and further proceed to the reading of the full length article. If a disagreem",
+      "textSha256": "ecc7fa3f707240cc74f26dd0d3ed351394f67c4194c96f1b635752fcd8810aa2",
+      "section": "2.2 Article selection process",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0227055:f2fa55d5738f55fc54634ee7fe4377672a51e3322e1d8c529918df3a1934a220",
+      "text": "It is currently assumed that pathogenic virulent leptospires are unable to multiply in the environment [18,19]. However, although the survival capacity of most species outside a host is not questionable, little is known on the environmental factors and determinants conditioning this survival [20]. The capacity of Leptospira to adapt to parameters such as osmolarity inside a host or in nature was also shown to be species-specific and related to the size of the Leptospira genome [21]. Knowledge on the lifestyle and the survival mechanisms of pathogenic leptospires in the environment remains scarce. This contributes to our insufficient understanding of basic aspects of leptospirosis epidemiology. More precisely, the capacity of different strains to survive in environmental conditions remains largely unexplored. Yet, understanding Leptospira survival is of prime importance for a better control and prevention of human leptospirosis.",
+      "textSha256": "f2fa55d5738f55fc54634ee7fe4377672a51e3322e1d8c529918df3a1934a220",
+      "section": "1 Introduction",
+      "source": {
+        "pmcid": "PMC6984726",
+        "doi": "10.1371/journal.pone.0227055",
+        "url": "https://doi.org/10.1371/journal.pone.0227055",
+        "title": "A systematic review of Leptospira in water and soil environments",
+        "authors": [
+          "Emilie Bierque",
+          "Roman Thibeaux",
+          "Dominique Girault",
+          "Marie-Estelle Soupé-Gilbert",
+          "Cyrille Goarant"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6984726/fullTextXML",
+        "retrievalSha256": "e51a7210e06932780edbb43f8874f0c33d3fe97f13c51fce3510f55c36a0828c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

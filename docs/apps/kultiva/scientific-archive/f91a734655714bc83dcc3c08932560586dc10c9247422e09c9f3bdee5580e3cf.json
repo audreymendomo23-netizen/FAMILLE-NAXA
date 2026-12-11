@@ -1,0 +1,2236 @@
+{
+  "source": {
+    "pmcid": "PMC8421443",
+    "doi": "10.1038/s41467-021-25675-4",
+    "url": "https://doi.org/10.1038/s41467-021-25675-4",
+    "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+    "authors": [
+      "Alberto Canarini",
+      "Hannes Schmidt",
+      "Lucia Fuchslueger",
+      "Victoria Martin",
+      "Craig W. Herbold",
+      "David Zezula",
+      "Philipp Gündler",
+      "Roland Hasibeder",
+      "Marina Jecmenica",
+      "Michael Bahn",
+      "Andreas Richter"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+    "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+  },
+  "fragments": [
+    {
+      "id": "10.1038/s41467-021-25675-4:035de969a275b530a47efa3307a49e60bdaa15d0b5765bcd38fe6d4fbca30c75",
+      "text": "Concomitantly with a biotic legacy of drought via altered soil microbial communities, we observed an ecological memory effect on the potential enzymatic activities, which only emerged after 10 years of recurrent drought events. Indeed, other treatments showed emerging trends, but no real ecological memory formation up to 5 years of recurrent drought events. Similar results were also found for microbial biomass stoichiometric ratios, showing an ecological memory effect. We explain these results via shifts of the microbial community composition in response to drought. After a single drought event we did not find indications of acclimatization of the microbial community structure and function (i.e., a similar composition and strongly altered functions compared to the control). Consequently, the community was unable to cope with the drought stress, which resulted in changes in biomass stoichiometry, as previously shown46, with no changes in the overall biomass. This is most likely because major pools of C- and N-based microbial metabolites are dynamic in their response to short-time drought, in which MBC was shown to increase and microbial amino acid content to decrease47. In contrast,",
+      "textSha256": "035de969a275b530a47efa3307a49e60bdaa15d0b5765bcd38fe6d4fbca30c75",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:04180778ee7949a24fa30e789f2f34e4bcc4ec8fc6b333715accfc63170b4ce8",
+      "text": ". Globally, the temporal variability of precipitation will likely become larger than ever6, which may lead to a higher frequency of drought events. The implications of increased drought frequency on soil greenhouse gas emissions and plant nutrient availability, and thus for ecosystem services as a whole7, can be severe. Understanding if soil community composition can shift in response to changing conditions8 and how this can affect ecosystem dynamics is, therefore, crucial to better predict the future alterations of biogeochemical cycles.",
+      "textSha256": "04180778ee7949a24fa30e789f2f34e4bcc4ec8fc6b333715accfc63170b4ce8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:075d8f96c657a146eadfa52a7216dc5743b37f6432775f8ed8ea95576196d4e6",
+      "text": "Soil microbial biomass and microbial community composition were estimated by extracting PLFAs from freeze-dried soil samples using the same procedure as described in89 with some modifications. Total lipids were extracted from soil using a chloroform/methanol/citric acid buffer and fractionated by solid-phase extraction. The NLFA fraction was collected by eluting samples with chloroform while the PLFA fraction was collected by eluting samples with methanol. After an internal standard (19:0) was added, NLFAs and PLFAs were converted to fatty acid methyl esters (FAMEs) by transesterification. Samples were analysed for identification and quantification using a GC (7890B GC System; Agilent, Santa Clara, CA, USA) connected to a TOF/MS (Pegasus HT; LECO Corporation, Saint-Joseph, MI, USA). Samples were injected in splitless mode (injector temperature 220 °C) and separated on a DB5 column (60 m × 0.25 mm × 0.25 μm; Agilent, Vienna, Austria) with 1.5 mL min−1 He as the carrier gas (GC program: 1 min at 80 °C, 30 °C min−1 until 150 °C, 1 min at 150 °C, 2 °C min−1 until 200 °C, 4 °C min−1 until 230 °C, 15 min at 230 °C, 30 °C min−1 until 290 °C and 5 min at 290 °C). FAMEs were identified usin",
+      "textSha256": "075d8f96c657a146eadfa52a7216dc5743b37f6432775f8ed8ea95576196d4e6",
+      "section": "PLFA analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:07931ac534b01ed4d19e3af44d2f3c2b92016e0b2100547b868d527bbea18b13",
+      "text": "-4): 98 °C for 3 min, 30 cycles of 98 °C for 10 s, 58 °C for 30 s, and 72 °C for 3 min, followed by final elongation at 72 °C for 10 min. PCRs were performed in three analytical replicates of each sample (2 µL DNA, 5 ng µL−1) in a total reaction volume of 25 µL per sample containing 1x Phusion HF Buffer containing 1.5 mM MgCl2 (ThermoFisher Scientific), 0.2 mM dNTP (ThermoFisher Scientific), 1 µM of each forward and reverse primer, and 0.02 U Phusion DNA Polymerase (ThermoFisher Scientific).",
+      "textSha256": "07931ac534b01ed4d19e3af44d2f3c2b92016e0b2100547b868d527bbea18b13",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:095c7e25c07a24f64fe375a765d942792d5439021cc5742fdce162b5220bfd2c",
+      "text": "When enzymes were analysed in a multivariate analysis (non-metric multidimensional scaling, NMDS), drought had an overall significant effect across all potential enzymatic activities (PERMANOVA test p < 0.001; Fig. 3, bottom left panel), where responses to the 1 and 10 years of recurrent drought were clearly separated from each other as well as from the control. Treatment separation corresponded to specific enzymes, where control was related to the Endochitinase and Leucine aminopeptidase, the 10 years was related to Cellobiosidase, β-Glucosidase and Exochitinase, and the 1 year to Phosphatase and Lipase. In previous campaigns (2011 and 2012) we also observed a separation of treatments from control plots (although marginally significant), with no clear separation within the different drought treatments of 1, 2, 3, 4 and 5 years of recurrent droughts (Supplementary Fig. 14, bottom graphs).",
+      "textSha256": "095c7e25c07a24f64fe375a765d942792d5439021cc5742fdce162b5220bfd2c",
+      "section": "Ecological memory formation in the microbially mediated cycling of C and nutrients",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:0b6ce0ed5564d339b1906c624b3030fa9966c43159cd06f14180a518050f48c1",
+      "text": "We measured parameters related to microbial physiology (growth, respiration and CUE). Due to methodological reasons, it was necessary to add water to measure these parameters and therefore they represent the physiological rewetting response of the microbial communities subjected to drought. We found an increase in mass-specific respiration rates and growth rates (p = 0.006 and p = 0.017, respectively), but not in the CUE (Fig. 4). The 10-year drought led to average values of all parameters different from control and 1-year drought (Fig. 4), with lower CUE values and higher respiration and mass-specific growth rates, although only mass-specific growth rates were statistically significant.",
+      "textSha256": "0b6ce0ed5564d339b1906c624b3030fa9966c43159cd06f14180a518050f48c1",
+      "section": "Shifts in microbial physiology and belowground multifunctionality in response to drought",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:0bfc3e885cd717c1663f81fd6a082a53492e4b0306ab6fdf8bce8245c4b1d5af",
+      "text": "The microbial growth rate (the amount of produced microbial C) [ng C g−1 DW h−1] was calculated by using a conversion factor (fDNA = Cmic/DNAmic), which describes the relation between microbial DNA and microbial C, and the amount of newly produced DNA (for details see77).\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{produced}}}}}}}=\\left(\\frac{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{mic}}}}}}}}{{{{{{{\\rm{DNA}}}}}}}_{{{{{{\\rm{mic}}}}}}}}\\right)* {{{{{{\\rm{DNA}}}}}}}_{{{{{{\\rm{produced}}}}}}}$$\\end{document}Cproduced=CmicDNAmic*DNAproduced",
+      "textSha256": "0bfc3e885cd717c1663f81fd6a082a53492e4b0306ab6fdf8bce8245c4b1d5af",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:0ca60a9a5dce29f59ba222cf523cf9c125229080e996758fec4afc7aae6099b9",
+      "text": "All analyses were performed in R V3.6.0109. Following amplicon sequencing, data handling and manipulation were undertaken using the phyloseq package110. Data was filtered by removing sequences matching ‘Mitochondria’, ‘Chloroplast’ and ‘Eukaryota’ from the archaeal and bacterial community, and by removing ‘Glomeromycota’ from the fungal community as the analysis of Glomeromycota was carried out with a specific primer. Also, in order to minimize the inflation of rare species in the community analysis, we removed ASVs that were not present more than two times in at least 20% of the samples. This filtered ASV matrix was used for all downstream analyses concerning amplicon sequencing data. For α-diversity analysis, all samples were subsampled (rarefied) to the minimum sample size using bootstrap subsampling at 1000 iterations to account for library size differences (5809 reads per sample for SSU V4, 9959 reads per sample for ITS1, 2270 reads per sample for ITS2, 2474 reads per sample for AMF-ITS2). α-Diversity indices were generated with the function ‘plot_richness’ from the package phyloseq. For β-diversity analysis, library size normalization was carried out using the geometric mean ",
+      "textSha256": "0ca60a9a5dce29f59ba222cf523cf9c125229080e996758fec4afc7aae6099b9",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:0ecf3f0a27899270966ecd6f18dc580cf6dc411eca77e595504dc796836618f1",
+      "text": " water28,51, dormancy and sporulation52. Recent evidence from a long-term drought experiment demonstrated that litter microbial community’s physiological response to drought shows a trade-off against growth, by redirecting investment from central metabolism to stress-coping mechanisms52. Within the bacterial community, we did not find a shift in the phyla contributing to such functions. Rather, we found that phyla could be connected to both enrichment and depletion at the same time (as previously shown35), indicating that the phylum does not represent a high enough level of resolution for identifying bacterial life strategies and responses to stressors53,54.",
+      "textSha256": "0ecf3f0a27899270966ecd6f18dc580cf6dc411eca77e595504dc796836618f1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:1a85ad8a00e3b6bf80cdb779d5d6fc480a910051eb9079e9ade3dd83eef20780",
+      "text": "We found a large shift in the community composition of bacteria, archaea and fungi, when exposed to 10 years of recurrent drought events, but not for a single drought event. This shift was confirmed by both PLFA analysis and amplicon sequencing of the 16S rDNA and ITS rDNA, at all investigated levels of the community (archaea, bacteria, fungi and AMF). This separation of the community from the control was developed only after multiple recurrent droughts, showing no clear effects up to 5 years of recurrent events (PLFA data only, Supplementary Fig. 5). The formation of an ecological memory relies on either information or material legacies8,17. Information legacies are difficult to evaluate in complex communities such as soil microorganisms with no a priori knowledge of the various organismic interactions, and were not analysed. Material legacies can be divided into abiotic and biotic. At our experimental site we did not find persistent changes in edaphic factors (soil pH, soil C and soil nutrient stocks), supporting the notion that it is a biotic legacy of drought that causes divergence from the expected responses to drought8. While we did find strong biotic legacies, in that we fou",
+      "textSha256": "1a85ad8a00e3b6bf80cdb779d5d6fc480a910051eb9079e9ade3dd83eef20780",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:1cf0c3020cb710d035ca3190105b80e346437b08752b7ec9fb174f3ef41c4c55",
+      "text": "Samples were collected from a unique drought experiment in a mountain grassland that was initiated in 2008. From 2008 to 2017 drought was simulated annually by equipping plots with rainout shelters (3 × 2 m, n = 4) for 8–10 consecutive weeks during the growing season and excluding approximately 34% of the annual precipitation76. In addition, in 2009, 2011 and 2017 new rainout shelters were installed to compare drought responses of plots subjected to a different number of drought events. Hence, in 2011 samples were collected from plots subjected to 1, 3 and 4 drought events, in 2012 from 2 and 5 drought events, and in 2017 for comparing 1 and 10 drought events (Supplementary Fig. 15). In 2017, drought plots were equipped with rainout shelters from May 17th until August 1st. During the drought period, the soil water content (SWC) in the 10-year and 1-year treatments ranged around 10% (volumetric soil water content at 10 cm depth), whereas it remained in the range of 25–50% in control plots (Supplementary Fig. 1). Drought was terminated by simulating a heavy rainfall event (20 mm of previously collected rainwater was applied to each of the plots) upon removal of the rainout shelters f",
+      "textSha256": "1cf0c3020cb710d035ca3190105b80e346437b08752b7ec9fb174f3ef41c4c55",
+      "section": "Sampling campaigns and experimental set-up",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:1e4672b77bfb3dcbb41e8778cf5dbd5568fd5c7ccf04811a7ac23ced65fe39a8",
+      "text": "ollowed by subsequent exposure to natural precipitation. For each plot (n = 4 for each treatment) three replicate soil cores (2 cm diameter) were collected from a depth of 0–10 cm. Soil samples were collected at the end of July (after around 10 weeks of drought) for each campaign and transported to the laboratory (University of Vienna) where they were carefully sieved with a 2 mm sieve and roots were manually removed. Subsamples of soil were immediately frozen for further analysis of the soil microbial community through PLFA (in the 2011 campaign, only control and 1-year drought were analysed for PLFA). The remaining soil was immediately used to measure water content, potential enzymatic activity and for extractions of available nutrients, carbon and microbial biomass. In 2017, we expanded the set of analyses carried out. First, more enzymes were tested (Supplementary Table 3) and microbial communities were investigated by both PLFA and amplicon sequencing. Root biomass production during the 2017 campaign was also measured through in-growth cores. Cores were placed in the soil from May 31st to July 31st and root growth was measured over a period of 62 days. This data was only used ",
+      "textSha256": "1e4672b77bfb3dcbb41e8778cf5dbd5568fd5c7ccf04811a7ac23ced65fe39a8",
+      "section": "Sampling campaigns and experimental set-up",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:1f88fef324e74ce3e627f7378b0f8363d95421bbed832de42ce3e15cb1ad289a",
+      "text": "Here, we report the investigation of in situ drought effects of a system subjected to 10 years of recurrent drought events compared to a single drought event on the soil microbial community composition and the processes it mediates. The overarching goal of this work was to assess the formation of an ecological memory in soil microbial processes and the presence of legacies in the soil microbial community (in terms of composition, physiological parameters and stoichiometry). We hypothesized that: (i) recurrent drought events would cause larger shifts in the microbial community composition, compared to a single drought event, and (ii) recurrent drought events would lead to an ecological memory response of microbially mediated ecosystem processes.",
+      "textSha256": "1f88fef324e74ce3e627f7378b0f8363d95421bbed832de42ce3e15cb1ad289a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:271cc5d39e48027f7d3345727cf5de0106e770f2397d1c89dbfcc3b2054f004d",
+      "text": "alyses were visualized by means of non-metric multidimensional scaling (NMDS). For this, we used the function ‘metaMDS’ from the package vegan.",
+      "textSha256": "271cc5d39e48027f7d3345727cf5de0106e770f2397d1c89dbfcc3b2054f004d",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:2acee427bf530cb4ed5551a101846cb8b82e326a685add9f6a76affbecd24a90",
+      "text": "ter drought was terminated13,15,16, although it is not known yet how long these effects can last. Some studies have also investigated long-term effects of chronic drought in the field, but used laboratory incubation to disentangle short-term vs long-term effects12,18, potentially missing complex field dynamics. Results from field experiments comparing long-term recurrent drought events to single drought events are still lacking.",
+      "textSha256": "2acee427bf530cb4ed5551a101846cb8b82e326a685add9f6a76affbecd24a90",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:31f3947959bab5a267c0f90b84676b5ae3a0cfdb4a93a3592122a443bc071a35",
+      "text": "also be affected by direct drought effects and via changes in plant community caused by long-term drought68, which in turn might alter soil microbial communities69,70. A recent study showed that plant litter chemistry constrains microbial community gene expression and metabolite production associated with drought stress tolerance52. Although plant C input was not the focus of this experiment, plant community dynamics (and associated belowground C inputs) are thus likely an important player in the response of microbial communities to drought.",
+      "textSha256": "31f3947959bab5a267c0f90b84676b5ae3a0cfdb4a93a3592122a443bc071a35",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:3402487d39e38ec0a66fa790ace44ed41f3eaf90f47fa04dce2b6fd59957ade1",
+      "text": "les was fumigated in a desiccator with chloroform for 48 h and then extracted as the non-fumigated samples. Total C and N content of the KCl extracts was analysed by a TOC/TN analyzer (TOCVCPH E200V/TNM-122V; Shimadzu, Vienna, Austria). The difference between fumigated and non-fumigated samples was divided by 0.4581 and considered as the MBC, while a factor of 0.5482 was used to calculate MBN. Inorganic phosphate was measured photometrically based on phosphomolybdate blue reaction79 with or without prior alkaline persulfate oxidation for measuring total dissolved P and inorganic P, respectively83. MBP was calculated as the difference between the fumigated and non-fumigated samples. Ammonium and nitrate were determined with colorimetric methods, NH4+ with a modified indophenol reaction84 and NO3− with the VCl3/Griess assay85. EON was calculated by subtracting from N values of non-fumigated samples the sum of NH4+ and NO3−. Amino acid concentrations were quantified by a modified fluorometric OPAME procedure based on86, optimized for free amino acid measurement in protein hydrolysates87. Inorganic N, TFAA and P assays were run in a microtiter plate format (μQuant Qx200, Bio-Tek Instru",
+      "textSha256": "3402487d39e38ec0a66fa790ace44ed41f3eaf90f47fa04dce2b6fd59957ade1",
+      "section": "Analysis of soil, microbial stoichiometry and available nutrients",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:35fb01e0d8af23d6323d5d947cc01e74b7f4b5970755c21ef2ee4283c834714d",
+      "text": "ledge, this is the first study that provides an integrative analysis of an ecological memory formation caused by recurrent drought events on the soil biogeochemical cycles mediated by the soil microbial community. We further describe insights into microbial community response to long-term drought, and we consider the implications for soil functionality in response to climate change. Specifically, our work shows two key findings: (i) recurrent drought strengthens shifts in the composition of microbial communities; and (ii) soil multifunctionality is buffered in response to drought by previous recurrent drought events. We further suggest that microbial community shifts and changes in the microbially mediated cycling of carbon and nutrients likely reflect community-dependent strategies to acclimate to drought, and likely controlling soil functions.",
+      "textSha256": "35fb01e0d8af23d6323d5d947cc01e74b7f4b5970755c21ef2ee4283c834714d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:4156280b1c2ae496e49d6f9af36b1441eb558ae7ab0dcc63b6d0bdc0f3f6a3af",
+      "text": "The present functioning of ecosystems is determined by the temporal sequence of events that shapes interactions within communities. Yet, when trying to understand current ecosystem dynamics, history is an often-neglected aspect, even though highly relevant, especially in the light of rising climatic variability brought about by global change. In this context, emerging theoretical frameworks and recent evidence point at the important role of ecological memory1, defined as ‘the capacity of past states or experiences to influence present or future responses of a community’2. Indeed, the increase in frequency of a disturbance can create a memory of that disturbance, modifying the structure and organisation of ecological interactions within an ecosystem3. As global climatic change increases the frequency of extreme events, the temporal dynamic of ecosystem responses becomes a vital information to predict climate change consequences across temporal and spatial scales. For example, microorganisms and microbially mediated processes dominating biogeochemical cycles4 can be severely affected by drought events, which may lead to substantial alterations of soil carbon (C) and nutrient cycling5",
+      "textSha256": "4156280b1c2ae496e49d6f9af36b1441eb558ae7ab0dcc63b6d0bdc0f3f6a3af",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:44c5f87d9e15d48ce929c905fe18f84f883ff57199e3a076eb8797d030a7e88b",
+      "text": "We used the filtered ASV matrix to predict the soil bacterial metagenomes using PICRUSt223 with implemented tools HMMER (http://hmmer.org/), EPA-ng118, GAPPA119 and CASTOR120. The ASV file was converted into a.biom file using the R package biomformat121 and PICRUSt2 was executed to obtain the stratified output based on per-sequence contributions. We downloaded the KEGG Orthology (KO) from https://www.genome.jp/kegg-bin/get_htext and created a custom file that allowed to map KO numbers to broader categories as provided by the PICRUSt2 tool. The weighted nearest sequenced taxon index (NSTI) was found to be highly similar over all the replicates and treatments ranging from 0.212 to 0.247 and indicated a well-characterized community with regard to the placement of ASVs in the reference tree. This allowed us to carefully interpret the predicted metagenomes for potential functions and phyla that may react to repeated drought. We applied DESeq2 to identify the predicted functions that were differentially abundant among treatments including the phyla predicted to be contributing to these functions.",
+      "textSha256": "44c5f87d9e15d48ce929c905fe18f84f883ff57199e3a076eb8797d030a7e88b",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:473d8b49eadd3cb96e525ed2a0dc7e749a7c6ea85398516b983bb2632f0f36c3",
+      "text": "1; Supplementary Table 2), with a significant decrease. The NLFA (neutral lipid fatty acid) biomarker 16:1ω5 was assessed as an indicator of AMF biomass and no statistical difference was found between treatments and control (Supplementary Table 2).",
+      "textSha256": "473d8b49eadd3cb96e525ed2a0dc7e749a7c6ea85398516b983bb2632f0f36c3",
+      "section": "Ten years of recurrent drought events cause legacy effects on microbial biomass stoichiometry and community composition",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:47c6ea71fe3434aa5930c584ecf41758789a4b0ac50824cf2a35641217cc7c41",
+      "text": "To compare quantitative differences between control treatments and different years of drought subjection, we calculated the Bray-Curtis dissimilarity index with the function ‘vegdist’ of the package vegan. The index was calculated as an averaged pairwise comparison between plots subjected to drought and the control treatment. We calculated this index in the 2017 campaign from the amplicon sequencing data, for the 16S, ITS1 and AMF primer. We also calculated a response ratio, as the natural logarithm of drought treatments divided by the average of the control (Ln (RR)) for the sampling campaigns of 2011 and 2012. The response ratio is commonly used in ecological studies as a measure of experimental effect because it quantifies the proportionate change that results from an experimental manipulation117. Moreover, it allowed us to compare different variables (enzyme activities and acquisition strategies) in the 2011 and 2012 campaigns, and to relate changes within the control to previous years of drought. We calculated stoichiometric ratios of microbial acquisition strategies by dividing enzymes related to C-cycle (BG, CB, LIP and XYL) into either N-cycle-related enzymes (END, NAG, LAP",
+      "textSha256": "47c6ea71fe3434aa5930c584ecf41758789a4b0ac50824cf2a35641217cc7c41",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:4ca36d1ffae0445b6793eb5ae6e3a3cb4d98e0a949d950dbe9c2f0f2f3cb27e2",
+      "text": "All oligonucleotides were obtained from Biomers.net (Ulm, Germany). First-step PCRs were performed in three analytical replicates of each sample (2 µL DNA, 5 ng µL−1) in a total reaction volume of 25 µL containing 1x Dream Taq Green Buffer including 2 mM MgCl2 (ThermoFisher Scientific), 0.2 mM dNTP (ThermoFisher Scientific), 0.1 mg mL−1 bovine serum albumin (ThermoFisher Scientific), 0.25 µM of each forward and reverse primer and 0.025 U Dream Taq DNA Polymerase (ThermoFisher Scientific). Amplification conditions for SSU rRNA-targeted PCRs (primers 515 F–806 R): 94 °C for 4 min, 25 cycles of 94 °C for 30 s, 52 °C for 30 s and 72 °C for 45 s, followed by final elongation at 72 °C for 10 min. Amplification conditions for ITS1-targeted PCRs (primers ITS1F–ITS2): 94 °C for 4 min, 25 cycles of 94 °C for 30 s, 52 °C for 30 s and 72 °C for 45 s, followed by final elongation at 72 °C for 10 min. Amplification conditions for ITS2-targeted PCRs (primers gITS7ngs–ITS4ngs): 94 °C for 4 min, 30 cycles of 94 °C for 30 s, 52 °C for 45 s, and 72 °C for 60 s, followed by final elongation at 72 °C for 10 min. Amplification conditions for SSU rRNA–ITS–LSU rRNA-targeted PCRs (primers SSUmAf1-2–LSUmAr1",
+      "textSha256": "4ca36d1ffae0445b6793eb5ae6e3a3cb4d98e0a949d950dbe9c2f0f2f3cb27e2",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:4d080c1856668ba96ad96c7b6166845a2eecfcc90bdc5de106657cb89d5a4af2",
+      "text": "This study demonstrates how reinforcing interactions between consecutives stress events may affect the response trajectory of ecosystems to climate change. Such information is of utmost importance for understanding climate change feedbacks. Specifically, long-term exposure to recurrent drought events can select for a more tolerant soil microbial community and create a memory effect, modifying soil processes that mediate and enhance the resistance of soil functions to drought.",
+      "textSha256": "4d080c1856668ba96ad96c7b6166845a2eecfcc90bdc5de106657cb89d5a4af2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:4e53c501e174af0ea51b1cf9a1e4b554231f6fd9f9194effba84c5de6c253baf",
+      "text": "A prerequisite to create the memory of a disturbance such as drought is the presence of material or information legacies9. While material legacy refers to biotic or abiotic structures of a system (e.g. seed dispersal, soil pH, etc.), information legacy represents species life-history traits of a community. Field studies on legacy effects of drought on the soil microbial community are scarce, which has led many conclusions to be drawn from laboratory incubations. Furthermore, drought is a generic term referring to water shortage, which can either be a chronic or a short but intense precipitation reduction. Previous studies have shown that both types of drought can cause changes to the soil microbial community structure10–13 and that chronic precipitation reduction showed no legacy effects after rewetting of soil12,14. On the contrary, when drought was simulated as an intense stress event, it had significant long-lasting legacy effects on the microbial community, altering soil–plant feedback with changes in plant growth, nutrient acquisition, belowground C allocation and ecosystem functioning11,13,15–17. Such legacy effects were found at both during a consecutive drought event and af",
+      "textSha256": "4e53c501e174af0ea51b1cf9a1e4b554231f6fd9f9194effba84c5de6c253baf",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:53ae409ebeebc7010ee16a50641eac7808cbbd12d9d9c721f0b4ae516cb2ec4d",
+      "text": "lity is buffered in response to drought by previous recurrent drought events. We further suggest that microbial community shifts and changes in the microbially mediated cycling of carbon and nutrients likely reflect community-dependent strategies in response to drought and likely controlling soil functions.",
+      "textSha256": "53ae409ebeebc7010ee16a50641eac7808cbbd12d9d9c721f0b4ae516cb2ec4d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:5409b2fea7cb1c475c257f45fc43d5054e7ea83c9c8a8fa3110f61bb766cba72",
+      "text": "Paired reads were demultiplexed according to94 and were processed into merged ASVs using DADA2 v. 1.10.0102 with standard pooled processing (pool = TRUE) and with default parameters. ASVs predicted for fungi (ITS1, ITS2 and AMF-ITS2) were screened with103 ITSx v. 1.0.11. All ASVs were screened for chimeras using UCHIME104. ASVs were taxonomically classified using the RDPclassifier105 as implemented in Mothur106 v 1.39.5. 16S-V4 regions were classified using107 the SILVA SSU database 132 and ITS regions were classified using the Warcup training set V2108.",
+      "textSha256": "5409b2fea7cb1c475c257f45fc43d5054e7ea83c9c8a8fa3110f61bb766cba72",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:5685573b025f093fe0d1d11b2797dfb70ec8a3f20e035af13bfbe680ce9290fd",
+      "text": "As drought events become more frequent, the response of an ecosystem to each new disturbance will likely be contingent on the history of precedent extreme events. Temporal phenomena are fundamental to ecology, as the enduring influences of past experiences and changing conditions often unfold over time71,72. In this context, ecological memory, i.e., ‘the capacity of past states or experiences to influence present or future responses of a community’2, is critical to predict a disturbance effect on ecosystems. The memory effect is transmitted as legacies of species and materials, which are prerequisites. We here examined the extent to which a soil microbial community subjected to long-term recurrent drought diverges from the response to a single drought event. Via a tailored experimental setting and repeated sampling campaigns, we were able to disentangle the effects of single drought vs recurrent drought events and assess whether ecological memory formation, induced by recurrent drought events, expresses during a subsequent drought. We show two key findings: (i) recurrent drought strengthens shifts in the composition of both bacterial and fungal communities; (ii) soil multifunctiona",
+      "textSha256": "5685573b025f093fe0d1d11b2797dfb70ec8a3f20e035af13bfbe680ce9290fd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:66fcb03e9ac106dfe23d9f3c11a0cfb16696ac90fa2527dbe0a68eab278ea8a0",
+      "text": "Conclusions drawn from PICRUSt2 analyses should be interpreted cautiously as these represent a prediction of the functional potential of a community inferred from Illumina amplicon sequencing data. Nevertheless, our communities were well-characterized with regard to placement of ASVs in the per-default reference tree (containing 20,000 full-length 16S rRNA gene sequences), as indicated by the weighted nearest sequenced taxon index (NSTI). We found highly similar NSTI values over all the replicates and treatments ranging from 0.212 to 0.247, which was within the suggested range for well-characterized communities (0.1–0.523). This allowed us to carefully interpret the predicted metagenomes for potential functions and phyla that may react to repeated drought. We did not predict the functional potential of fungal communities due to the high variability of the ITS regions and previous findings indicating that predictions are just slightly better than random for fungal datasets23.",
+      "textSha256": "66fcb03e9ac106dfe23d9f3c11a0cfb16696ac90fa2527dbe0a68eab278ea8a0",
+      "section": "Shifts in microbial physiology and belowground multifunctionality in response to drought",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:67e2cd05e7f2cc120d275396879b66e6c88d1fe93d44b7c7e2302ca2ddedc1ef",
+      "text": "The results of this study illustrate several implications for ecosystem responses to drought. To summarize belowground responses to 10 years of recurrent drought as compared to a single drought event, we calculated a soil multifunctionality index which combines the expression of multiple microbial processes and functions11,55, including activities of 10 extracellular enzymes, soil and microbial biomass nutrients and root biomass productivity. We found that soil multifunctionality is buffered against drought effects when the system is subjected to a history of drought (Fig. 6). Given the pivotal importance of soil microbial communities for multiple ecosystem functions and services56, our results can have several implications. For example, it was shown that plant fitness is strongly linked to the rapid responses of soil microbial community structure to drought57, and that changes in the relative abundance of specific bacterial taxa are associated with increased drought tolerance of plants58. Moreover, the contribution of heterotrophic CO2 emissions from soil can become dominant during periods of drought followed by rewetting pulses59 and can account for up to 60% of net ecosystem CO2",
+      "textSha256": "67e2cd05e7f2cc120d275396879b66e6c88d1fe93d44b7c7e2302ca2ddedc1ef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:681d3d923ec2b53a7b8bacf3c1cca0aab880e6b85bab59d05b59e93a9efbd6da",
+      "text": "cument}Massspecificgrowthrates=CgrowthCmic/time",
+      "textSha256": "681d3d923ec2b53a7b8bacf3c1cca0aab880e6b85bab59d05b59e93a9efbd6da",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:6a42777a97f882e45ff4d3979598a2169308854c2aacdb0b5e434edb7d967b87",
+      "text": "IN Kit for Soil, MP Biomedicals Santa Ana, USA) and quantified by PicoGreen assay (Quant-iT™ PicoGreen® dsDNA Assay Kit; ThermoFischer, Waltham, USA). The abundance of 18O in the extracted DNA was determined for labelled and control samples via a thermochemical elemental analyzer (TC/EA ThermoFisher) coupled via a Conflo III open split system (ThermoFisher) to an Isotope Ratio Mass Spectrometer (Delta V Advantage, ThermoFisher). The synthesis of new DNA was calculated as the difference in 18O abundance between the labelled and non-labelled samples (Oe as the 18O at% excess of the labelled sample), the 18O enrichment (Ol in at%) and the factor of 31.21 describing the proportional mass of O (%) in an average DNA molecule.\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{{\\rm{DNA}}}}}}}_{{{{{{\\rm{produced}}}}}}}={{{{{{\\rm{O}}}}}}}_{{{{{{\\rm{t}}}}}}}* \\frac{{{{{{{\\rm{O}}}}}}}_{{{{{{\\rm{e}}}}}}}}{100}* \\frac{100}{{{{{{{\\rm{O}}}}}}}_{{{{{{\\rm{l}}}}}}}}* \\frac{100}{31.21}$$\\end{document}DNAproduced=Ot*Oe100",
+      "textSha256": "6a42777a97f882e45ff4d3979598a2169308854c2aacdb0b5e434edb7d967b87",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:6e59220bb32f1af889303891f787433b94bfb685b5e36b104d91892398ac93a0",
+      "text": "The soil microbial CUE was calculated as the ratio of the C that was invested into growth to the total C that was taken up78.\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{\\rm{CUE}}}}}}=\\frac{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{growt}}}}}}{{{{{\\rm{h}}}}}}}}{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{uptake}}}}}}}}$$\\end{document}CUE=CgrowthCuptake",
+      "textSha256": "6e59220bb32f1af889303891f787433b94bfb685b5e36b104d91892398ac93a0",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:71d94aead109a329a21d0593662a99bfcf4bcf9053078af860c744bba9c90498",
+      "text": "g mixtures of bacterial and fungal FAMEs (Bacterial Acid Methyl Ester CP Mixture (Mtreya LLC, State College, PA, USA) and 37 Component FAME Mix (Supelco, Bellefonte, PA, USA)) and evaluated using NIST MS library for confirmative identification. FAMEs were quantified against the internal standard (19:0). We used the markers 18:1ω9, 18:2ω6,988 and 16:1ω5 for total fungi, although 16:1ω5 is a marker used for AMF it can also be present in bacteria90. Therefore, the NLFA 16:1ω5 was also measured, as this represents a more specific marker for AMF91. The sum of i15:0, a15:0, i16:0 a16:0, i17:0, a17:0 and a18:0 was used as general Gram‐positive bacterial marker and 16:1ω7, cy17:0 and cy19:0 for Gram‐negative bacteria92. The marker 10Me16:0 and 10Me17:0 were used for Actinobacteria92 and summed with general Gram‐positive, Gram‐negative and 14:0 and 15:0 to give total bacterial PLFAs93. For a number of minor peaks not present in the external standard, the double bond position could not be identified with confidence and therefore they were assigned to the general group altogether with the markers 16:0, 18:0, 17:1ω10 and 19:1w9.",
+      "textSha256": "71d94aead109a329a21d0593662a99bfcf4bcf9053078af860c744bba9c90498",
+      "section": "PLFA analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:865654d734860f1e3e01eda345771d46c3cbf00e35f3a426f96e1448abde9404",
+      "text": " when the microbial community had already repeatedly experienced drought events (i.e., in our 10 years recurrent drought treatment), the composition was significantly altered (representing a biotic legacy) and was better able to cope with drought, as evidenced by the functional capabilities which were more similar to controls than in the single-drought microbial community. We support this with a set of analyses related to community traits. First, we observed an effect of long-term recurrent drought on stoichiometric acquisition strategies. The C:N:P acquisition ratio represents an integral feature to describe soil microbial community demand, linking environmental nutrient availability to the C:N:P stoichiometry of microbial biomass20–22. We found that long-term recurrent drought events increased the acquisition strategy towards C- and N-compounds compared to P, while exposure to single drought maintained acquisition strategies similar to control levels. Community-level physiological parameters also revealed a memory effect, where the microbial community re-exposed to long-term drought showed faster growth and respiration rates and lower CUE values upon rewetting than those subjecte",
+      "textSha256": "865654d734860f1e3e01eda345771d46c3cbf00e35f3a426f96e1448abde9404",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:881431bebd4bcf565b1d44a81a41969dffae9da7392f7fcf9a88951f73a2c46a",
+      "text": "We expressed mass-specific respiration rates [mg CO2-C g−1 Cmic h−1] as ratio between respiration-derived C and MBC over time, whereas the mass-specific growth rate [ng C ng Cmic−1 d−1] was calculated as the ratio of Cgrowth over Cmic.\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{\\rm{Mass}}}}}}\\; {{{{{\\rm{specific}}}}}}\\; {{{{{\\rm{respiration}}}}}}\\; {{{{{\\rm{rates}}}}}}=\\frac{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{respiration}}}}}}}}{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{mic}}}}}}}}/{{{{{\\rm{time}}}}}}$$\\end{document}Massspecificrespirationrates=CrespirationCmic/time\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{\\rm{Mass}}}}}}\\; {{{{{\\rm{specific}}}}}}\\; {{{{{\\rm{growth}}}}}}\\;{{{{{\\rm{rates}}}}}}=\\frac{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{growt}}}}}}{{{{{\\rm{h}}}}}}}}{{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{mic}}}}}}}}/{{{{{\\rm{time}}}}}}$$\\end{do",
+      "textSha256": "881431bebd4bcf565b1d44a81a41969dffae9da7392f7fcf9a88951f73a2c46a",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:89b2b5452b87d715da7638aa1dcb865fa0870691469df5c3251cfb3c66c7a1b0",
+      "text": "Although total microbial biomass (sum of all PLFA biomarkers), remained constant in all drought treatments compared to controls (Supplementary Table 2), drought had a clear impact on the microbial community composition (PERMANOVA: R2 = 0.38; p < 0.05; Supplementary Fig. 4), mostly driven by the 10-year treatment. Indeed, the 10-year drought clearly separated from the control, whereas the microbial community in the 1-year treatment overlapped with both control and 10-year treatment. Results from previous campaigns show that drought did not result in a significant difference between drought treatments and control in the 1-, 2- and 5-year treatments (Supplementary Fig. 5). The separation towards control plots was mostly driven by biomarkers belonging to arbuscular mycorrhizal fungi (AMF), Gram-positive and Gram-negative bacteria (e.g. a17:0, i17:0, 16:1ω5), while shifts in drought plots were related to fungal biomarkers (e.g. 18:2ω6,9). When individual biomarkers were used to estimate the biomass of main microbial groups, significant effects of drought were found only in Gram-negative and Gram-positive bacteria (p = 0.011 and p = 0.016; Supplementary Table 2) and in protozoa (p = 0.00",
+      "textSha256": "89b2b5452b87d715da7638aa1dcb865fa0870691469df5c3251cfb3c66c7a1b0",
+      "section": "Ten years of recurrent drought events cause legacy effects on microbial biomass stoichiometry and community composition",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:8ed8f3e634f8017224bed8f2dd31318cf2de578dc6fc23d4486c28e896fac0aa",
+      "text": "We analysed the nutrient acquisition strategies of the overall community, calculated as stoichiometric ratio of enzymes. The C:N:P acquisition ratio is an integral feature to describe soil microbial community functions, linking environmental nutrient availability to the C:N:P stoichiometry of microbial biomass20–22. We found that 10 years of recurrent drought increased C:P and N:P acquisition ratios (p = 0.001 and p = 0.008, respectively) and a similar trend was also found for C:N (although not significant), whereas acquisition strategies were not affected by the 1-year treatment and remained similar to controls (Fig. 3, bottom right panel).",
+      "textSha256": "8ed8f3e634f8017224bed8f2dd31318cf2de578dc6fc23d4486c28e896fac0aa",
+      "section": "Ecological memory formation in the microbially mediated cycling of C and nutrients",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:9c42dd69c854747e7ca5632a54faca71ad77d831026d7f40ae1f86ca3e8f3649",
+      "text": "The concept of ecological memory is central to ecological theory. It determines an ecosystem’s response trajectory after recurrent stress events. Evidence of ecological memory references to a wide range of ecosystems and organisms subjected to climate change-related stress events30–32. With drought frequency and severity likely going to increase in many areas of the world6, knowing how ecosystems will respond to recurrent drought events is crucial. Most studies have focused on short-term effects of drought, while emerging evidence has highlighted the possible induction of legacy effects15,16,18,33, which are the prerequisite of ecological memory formation. Here we unravel ecological memory formation on microbially mediated soil functions, upon long-term recurrent drought in situ. Specifically, we show the development of biotic legacies, i.e., changes in the microbial community composition and effects on microbially mediated soil functions, with likely repercussions for the whole ecosystem.",
+      "textSha256": "9c42dd69c854747e7ca5632a54faca71ad77d831026d7f40ae1f86ca3e8f3649",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:9ea6c9aeebbc4479cb54b85d5c33344e11735951c088829f1b47b06171d52068",
+      "text": "Further information on research design is available in the Nature Research Reporting Summary linked to this article.",
+      "textSha256": "9ea6c9aeebbc4479cb54b85d5c33344e11735951c088829f1b47b06171d52068",
+      "section": "Reporting summary",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:a50fbb57697903f9c5749b19ef4faaf3a255f92b8a6502b3ea420fdd6382ed68",
+      "text": "It was recently shown that bacterial community’s changes in response to drought are consistent across many studies, indicating that the context of a particular location does not affect the phylogenetic pattern of response35. Drought resistance involves deeply conserved traits such as osmolyte production, cell wall features or spore formation36, which are present in similar groups within soil microbial communities. Indeed, similar to our study, Actinobacteria have previously been found to increase (or show no changes) in relative abundance with drought and Proteobacteria to decline35,37–40. Our results were also similar to previous reports on fungi, where Ascomycota were found to increase and Basidiomycota to decrease, indicating that they are likely more sensitive to drought33,41. These changes only became evident after 10 years of recurrent drought. We also found that AMF showed a trend in decreasing biomass in response to drought, similar to previous studies42, but without any change in composition in single drought42–44, whereas a clear shift was visible after 10 years of recurrent drought. This was especially evident in the fungi of order Diversisporales, which were strongly re",
+      "textSha256": "a50fbb57697903f9c5749b19ef4faaf3a255f92b8a6502b3ea420fdd6382ed68",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:aedaa000aa2adad701e4b475a4952feb94ce0d5edf8aad9df236c6bf49cd6339",
+      "text": "The study site is located in the Austrian Central Alps near Neustift, Stubai valley (47°07’45″N, 11°18’20″E; Supplementary Fig. 15) at 1850 m a.s.l. It is part of a mountain meadow that is annually cut for hay production at peak biomass (late July/early August) and fertilized every 3–4 years. The soil is a Dystric Cambisol (Food and Agriculture Organization-soil classification system) with a pH of 5.4 (in CaCl2). The vegetation is dominated by highly productive perennial grasses and herbs including Anthoxanthum odoratum, Festuca rubra, Alchemilla vulgaris, Leontodon hispidus and Trifolium repens and the meadow is generally characterized by a comparatively high primary productivity and high soil CO2 efflux rates73–75. The mean annual temperature and the mean annual precipitation are 3 °C and 1100 mm, respectively19,73–76.",
+      "textSha256": "aedaa000aa2adad701e4b475a4952feb94ce0d5edf8aad9df236c6bf49cd6339",
+      "section": "Site description",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:afe26b1ccbe642c9974a12096e61fceefa1fecf25d57759cc4ae8c9017a37cd5",
+      "text": "Soils were subjected to a laboratory incubation (24 h), where we applied 18O-labelled water to simulate a short time rewetting event and simultaneously study changes in microbial growth, respiration and CUE upon rewetting. We measured soil microbial activity (mass-specific gross growth rates, mass-specific respiration and CUE) by using 18O-H2O incorporation into microbial DNA77. Briefly, approximately 400 mg of fresh soil were incubated for 24 h at temperatures resembling the ambient field conditions during sampling (ca. 20 °C) after labelling them with 18O-H2O to reach an overall enrichment of 20 at% (97.0 at% water, Campro Scientific). Duplicates, which received the same volume of molecular-grade non-labelled water served as natural abundance controls. In order to calculate microbial respiration, gas samples were taken at the start and end of the incubation period and subsequently analysed for respective CO2 concentrations using a Trace GC Ultra (ThermoFischer, Waltham, USA). Following the collection of last gas sample, incubated soil samples were frozen in liquid nitrogen and stored at −80 °C. Consecutively, total microbial DNA was extracted via a DNA-extraction kit (FastDNA™ SP",
+      "textSha256": "afe26b1ccbe642c9974a12096e61fceefa1fecf25d57759cc4ae8c9017a37cd5",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:b835cf8dc0edcc61cbb2808f715cdc05e2a298107d6b63ba68ac465661830c92",
+      "text": "d in the NCBI Sequence Read Archive under BioProject accession number PRJNA694357.",
+      "textSha256": "b835cf8dc0edcc61cbb2808f715cdc05e2a298107d6b63ba68ac465661830c92",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:bb2b26aa52baadfd43ff6b6513f68a359ad1a96040f41239126a105729f9249c",
+      "text": "We expressed the amount of carbon that was taken up by the microbial community [ng C g−1 DW h−1] as the sum of carbon allocated to respiration plus biomass production (growth).\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$${{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{uptake}}}}}}}={{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{respiration}}}}}}}+{{{{{{\\rm{C}}}}}}}_{{{{{{\\rm{growt}}}}}}{{{{{\\rm{h}}}}}}}$$\\end{document}Cuptake=Crespiration+Cgrowth",
+      "textSha256": "bb2b26aa52baadfd43ff6b6513f68a359ad1a96040f41239126a105729f9249c",
+      "section": "Analysis of soil microbial growth, respiration and carbon use efficiency",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:bceb4964b77083b60ef86b20e4c9d770c9405bf2cdeb31429a3926db6ecfaf15",
+      "text": "This study is part of a long-term field drought experiment in a mountain grassland in Austria19. At this field site, drought is repeatedly implemented as an intense stress event during the growing season by completely excluding precipitation for about 2 consecutive months. In 2017, we compared grassland plots exposed to summer drought for 10 consecutive years with newly exposed ones and ambient controls. This allows us to disentangle drought responses, driven by microbial community shifts, to long-term recurrent drought from short-term physiological responses. Microbially driven carbon (C), nitrogen (N), phosphorous (P) and sulfur (S) cycling is assessed using potential enzymatic activity of 10 different enzymes. In addition, we analyse microbial biomass stoichiometry, microbial growth and carbon use efficiency (CUE), and community composition based on phospholipid fatty acids (PLFAs) and amplicon sequencing approaches. Additional soil data available at this site for plots subjected to 1, 2, 3, 4 and 5 years of recurrent summer drought events (data obtained in 2011 and 2012) is also analysed to understand the temporal aspects leading to an ecological memory development. To our know",
+      "textSha256": "bceb4964b77083b60ef86b20e4c9d770c9405bf2cdeb31429a3926db6ecfaf15",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:bdaa1f44f680dbfcfce2cf29d0879caaada3dd414b5625b0f065fd7a8de26e4a",
+      "text": "We also calculated a multifunctionality index, which represents the expression of multiple ecosystem processes and services together29. We calculated this index using only soil-related parameters including soil nutrients (soil C, N and P), microbial stoichiometry (biomass C, N and P), plant productivity (belowground net primary productivity) and microbially mediated organic matter decomposition (potential enzymatic activities). Thus, representing a soil multifunctionality index. In order to obtain a computable index for each treatment, we standardized each of the variables measured using the z-score transformation. These standardized soil-function values were then averaged to generate a multifunctionality index55.",
+      "textSha256": "bdaa1f44f680dbfcfce2cf29d0879caaada3dd414b5625b0f065fd7a8de26e4a",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:c6988b33a71b130bb96bd57bc4219aca376a753455459288c7c6c3872b09dbed",
+      "text": "nd strong shifts in the microbial community composition, we cannot completely exclude the influence of abiotic legacies, as there could be other relevant edaphic factors that we did not measure. It is also important to highlight that we did not assess whether the microbial community has reached a new stable state or whether community changes emerged only during the period of drought. Many examples of abrupt transitions to alternative states triggered by climate extremes exist34, although their implications for ecosystem functioning are not known.",
+      "textSha256": "c6988b33a71b130bb96bd57bc4219aca376a753455459288c7c6c3872b09dbed",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:c8c5536cd6550c28cf7fb96c27516e1eead02d78b33495c70d9080e77494fdd9",
+      "text": "to generate a soil multifunctionality index as it is part of another manuscript (Bahn et al., in preparation).",
+      "textSha256": "c8c5536cd6550c28cf7fb96c27516e1eead02d78b33495c70d9080e77494fdd9",
+      "section": "Sampling campaigns and experimental set-up",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:cdf241c930441028faaa7c1ea1d15486ea6296d6a4616152b0dac994e2015812",
+      "text": "The biotic legacy that we found at the microbial community level in our study, may be also connected to biotic legacies within the plant community. Indeed, a strong link exists at the root interface between plant and soil microbial community62. This is, for example, supported by the strong changes we observed in the arbuscular mycorrhizae community, which depends to a large extent on plants. At our experimental site, the plant community was indeed altered in response to recurrent droughts (Bahn et al. 2020, unpublished information). However, the influence between plant and microbes is bi-directional, where plants can shape the soil community and its drought response63 and in turn the soil microbes can have important consequences for the plant diversity, community composition and survival64,65. Therefore, it is not possible to conclude to which extent legacy effects in the plant community could determine legacies in soil microbes and vice versa. Drought can also modify plant C inputs into soil. For example, drought can alter the quantity and quality of root exudates66,67, and legacy effects have been shown to cause a reduction of belowground C inputs16. Plant litter chemistry might ",
+      "textSha256": "cdf241c930441028faaa7c1ea1d15486ea6296d6a4616152b0dac994e2015812",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:d9b70c99492fff58c2109e60e94e14a9b7891f54201bb7d54db341e406f1067b",
+      "text": "ncluded for quality control of sequencing data. In addition, a nested PCR approach was used to target AMF. In the nested approach, a sequence of >2 kbp spanning the whole ITS rDNA region was amplified using a set of partially degenerate primers SSUmAf1-2 and LSUmAr1-4101. The resulting PCR product was then used as a template to amplify ITS2 using the 5′-modified primers 5.8S86 and ITS497,98. The complete overview of primers used in this study is given in Supplementary Table 4.",
+      "textSha256": "d9b70c99492fff58c2109e60e94e14a9b7891f54201bb7d54db341e406f1067b",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:e148cb854612bf640103d894382d85363cde8e099c031996f5bcdba1224ab685",
+      "text": "d to a single drought. This indicates that a shift in microbial community was selected by repeatedly occurring drought stress, allowing microbial communities to re-activate faster upon rewetting of soil.",
+      "textSha256": "e148cb854612bf640103d894382d85363cde8e099c031996f5bcdba1224ab685",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:e823161c07326d627baf2604aaa383f046ec8fef7eeea09baa1d1855cd897c55",
+      "text": "We also analysed the functional potential of bacterial traits associated to drought resistance. We compared the effects of a single drought with 10 years of recurrent drought to disentangle short-term effects from long-term effects. The community exposed to 10 years of recurrent drought clearly revealed a shift in the bacterial community to being more tolerant to drought, indicated through a range of genes connected to amino acid, carbohydrate and lipid metabolism as well as membrane transporters and other protein families. In general, bacterial cells resist drought stress by decreasing energy consumption, preventing water loss and increasing water retention, and by protecting DNA and preventing protein damage through the accumulation and expression of osmoprotectants28,48. We found evidence of multiple genes connected to all these functions being enriched in the bacterial community subjected to 10 years of recurrent drought, which is indicative of a more drought-tolerant bacterial community. Indeed, previous studies have shown that microbial communities that acclimatize to drought usually enhance osmolyte production49,50, synthesis of capsules and exopolymeric substances to retain",
+      "textSha256": "e823161c07326d627baf2604aaa383f046ec8fef7eeea09baa1d1855cd897c55",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:e9c3937f5b5fae35f1cd10258b75b051c91d92f31c2d8568eecf6c235c7924e9",
+      "text": "of pairwise ratios111. Detection of differentially abundant ASVs was carried out using the DESeq2 package112. Plots were generated using ggplot2 package113. We classified microbial ASVs into LRGs similarly to Meisner et al.33, but with some modifications. These are defined as groups of organisms with similar response to a change in their environment. Here, we defined groups of ASVs that differ between 10-year and 1-year treatments, which therefore identify groups of microorganisms that do not simply response to drought but that are specific to long-term drought effects. LRGs were extracted from the filtered ASV tables, as described in the ‘Methods’ section, in order to minimize the inflation of rare species in the community analysis. Detection of differentially abundant ASVs was carried out using the DESeq2 package112. LRGs were grouped for those ASVs showing either an enrichment in the 10-year treatment (positive) or a decrease (negative). The ASVs were then phylogenetically assigned to the corresponding phylum (or order for the AMF dataset) and expressed as relative abundance of the 10-year microbial community.",
+      "textSha256": "e9c3937f5b5fae35f1cd10258b75b051c91d92f31c2d8568eecf6c235c7924e9",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:e9f026ab559f2ace26bcbeea5d94bf0e27273921bb34fc244993253c5d8e3fbe",
+      "text": " release during a dry season60. As recently proposed, incorporating microbial community composition into ecosystem process models will help in predicting ecosystem responses to disturbances. This may be especially true for disturbances or other deviations from steady-state conditions, such as drought events61. Increasing climate variability6 will certainly add a further layer of complexity in predicting ecosystem response to disturbances and should be considered more explicitly in future studies.",
+      "textSha256": "e9f026ab559f2ace26bcbeea5d94bf0e27273921bb34fc244993253c5d8e3fbe",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:ebeadc68d5622f55580f8f1ef69070fc2144aed21f6416dcd62901861d0324f7",
+      "text": "For all individual variables collected in 2017, we used a one-way ANOVA to test the main effects of treatments (control vs 1 year vs 10 years). We checked for homogeneity of variances and normality of residuals by inspecting the plot of standardized residuals vs predicted values, frequency histogram and QQ-plot114 (reported in Supplementary Statistical Report). Given the high number of tests presented, we corrected the p-values presented for false discovery rate (FDR), using the Benjamini-Hochberg (BH) procedure with the R function ‘p.adjust()’. We present the ANOVA results with and without correction in Supplementary Table 5. A post hoc test (Tukey HSD test) was used to compare differences between individual treatments. The package ‘effectsize’115 was used to calculate eta-squared effect size (η2) and 90% confidence intervals. Data integrating previous campaigns (2011 and 2012) was analysed by linear models using the function ‘lm’. Data from potential enzymatic activity, PLFA and amplicon sequencing was also analysed by means of permutational analysis of variance (9999 permutations) using the ‘adonis’ function in the package vegan116. Results from the permutational multivariate an",
+      "textSha256": "ebeadc68d5622f55580f8f1ef69070fc2144aed21f6416dcd62901861d0324f7",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:ecff8cb532c46c79aefc73c0fb668be4614184b4fdcd8838b685016f6984f503",
+      "text": "All soil samples were analysed for gravimetric water content, microbial biomass C, N and P, extractable organic C (EOC), extractable organic nitrogen (EON), nitrate (NO3−), ammonium (NH4+), total free amino acids (TFAA), extractable organic P (EOP) and extractable inorganic P (EIP). Soil aliquots were dried at 60 °C for 72 h, weighed and finely ground for subsequent analysis of bulk total C and N contents by EA-IRMS (EA 1110; CE Instruments, Milan, Italy), coupled to a Finnigan MAT Delta Plus IRMS (ThermoFisher Scientific, Waltham, MA, USA). Soil P was measured photometrically based on phosphomolybdate blue reaction79 with prior ignition at 450 °C for 5 h in order to convert organic P to inorganic forms80. Microbial biomass C, N and P (MBC, MBN and MBP) were measured following the chloroform fumigation-extraction technique81, with some modifications. Briefly, 4 g of soil from each treatment was weighed in two different containers. To the first set of containers, 30 mL of 1 M KCl solution (for C and N) or 0.5 M NaHCO3 (for P) was added and shaken for 1 h, before filtering through ash-free cellulose filters and extracts kept frozen at −20 °C for later analyses. The other half of samp",
+      "textSha256": "ecff8cb532c46c79aefc73c0fb668be4614184b4fdcd8838b685016f6984f503",
+      "section": "Analysis of soil, microbial stoichiometry and available nutrients",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:ed2e8ceb13e92f935aecf90fa3d456e6fdc0aec484b92b7ce749bb474699e5e6",
+      "text": "duced. This result is particularly relevant given the important role of AMF in system productivity and C cycling45. We identified multiple LRGs (Supplementary Fig. 12), indicating phylogenetic groups that responded differently to a subsequent drought, when previously exposed to drought events. All the phyla (or orders) identified as LRGs showed both increased and decreased taxa. The increased taxa represented a large proportion of the total relative abundance, although this should be interpreted cautiously, as the decrease in relative abundance of some groups inevitably determines the increase of others.",
+      "textSha256": "ed2e8ceb13e92f935aecf90fa3d456e6fdc0aec484b92b7ce749bb474699e5e6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:f0bfd42b046d164ae14e95b9c942c7cc3f84a3f7d698f245efc17c1ee40b6e50",
+      "text": ", TAP) or P-cycle-related enzyme (PHOS) and also the ratio of N-cycle-related enzymes to P-cycle-related enzymes. For the 2011 and 2012 campaigns we used a reduced set as specified in Supplementary Table 3.",
+      "textSha256": "f0bfd42b046d164ae14e95b9c942c7cc3f84a3f7d698f245efc17c1ee40b6e50",
+      "section": "Calculations and statistical analysis",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:f0da24306f91fc285b3e9dfdfbd3ab1df80e04fa59121fd0a880fd782d558173",
+      "text": "The potential extracellular enzymatic activity (EEA) of 10 different enzymes related to C-, N-, P- and S-cycle was measured (Supplementary Table 3) through a photometric method88, with some modifications. Briefly, 1 g of sieved soil was suspended in 100 mL of sodium acetate buffer (50 mM, pH 5) and ultrasonicated at low energy (total energy output of 0.35 kJ). Then, 200 μL of soil suspension and 50 μL of substrate were pipetted into black microtiter plates in six analytical replicates. Aminomethylcoumarin (AMC) was used for calibration of the proteases (Supplementary Table 3), while methylumbelliferyl (MUF) was used for calibration of all the remaining enzymes. Plates were incubated in the dark at 20 °C and fluorescence was measured every 30 min for six times at an excitation wavelength of 365 nm and an emission wavelength of 450 nm (Tecan Infinite M200 fluorimeter, Werfen, Austria). Activity was then calculated as the increase in fluorescence over time.",
+      "textSha256": "f0da24306f91fc285b3e9dfdfbd3ab1df80e04fa59121fd0a880fd782d558173",
+      "section": "Potential extracellular enzymatic activity",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:f204c39bf8b1406ff9d3a9d8d0c7956f810bb4e2fea71f8f2dd4e66e0ef4e131",
+      "text": "DNA was extracted from freeze-dried samples using the FastDNA™ SPIN Kit for Soil (MP Biomedicals Santa Ana, USA). Extracted DNA was quantified (Quant-iT™ PicoGreen® dsDNA Assay Kit; ThermoFisher, Waltham, USA) and manually normalized to 5 ng µL−1 for each individual sample. Normalized DNA was used to generate amplicon libraries of archaeal, bacterial and fungal communities using a two-step barcoding approach94. In the first PCR step, target amplicons were generated with primers modified at the 5′ end to include a 16 bp head sequence [5′-GCTATGCGCGAGCTGC-3′]. In the second PCR step, products from the first reaction were amplified with barcoding primers that targeted the 16 bp head sequence and included a library-specific 8 bp barcode at the 5′ end. Archaeal and bacterial amplicons were generated using primers 515F95 and 806R96 that targeted the V4 region of the 16S rRNA genes. Fungal amplicons were generated for internal transcribed spacer region 1 (ITS1) using primers ITS1F and ITS297,98, additionally modified by99 and region 2 (ITS2) using primers gITS7ngs and ITS4ngs100. In-house mock communities for both SSU rRNA genes and ITS rDNA, and extraction blanks and water control were i",
+      "textSha256": "f204c39bf8b1406ff9d3a9d8d0c7956f810bb4e2fea71f8f2dd4e66e0ef4e131",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:f7399160f502791363db503613670ea52453d6aaf66b934ed618350079781695",
+      "text": "Amplification conditions for AMF-ITS2-targeted PCRs (primers AM5.8S_ILfor–ITS4): 94 °C for 4 min, 25 cycles of 94 °C for 30 s, 52 °C for 45 s, and 72 °C for 60 s, followed by final elongation at 72 °C for 10 min. The first-step PCR was screened by agarose gel electrophoresis, pooled, purified using the SequalPrep™ Normalization Plate Kit (ThermoFisher Scientific) and used for second-step PCRs. Second-step PCRs were carried out in 50 µL reactions consisting of same concentration of reagents as the first-step PCRs while using 10 µL of template and 0.8 µM of barcoding primers (5′-BARCODE-HEAD-3′). PCR products were screened by agarose gel electrophoresis and purified and normalized using the SequalPrep™ Normalization Plate Kit resulting in an equimolar library. Samples were pooled and concentrated (innuPREP PCRpure PCR Cleanup Kit, analytikjena, Germany). The final pooled library was sent to Microsynth AG (Balgach, Switzerland) for sequencing on a MiSeq system (Illumina) using the TruSeq Nano DNA Library Prep Kit (Illumina, Cat FC-121-4001). The MiSeq was run in the 2 × 300 cycle configuration using the MiSeq Reagent kit v3 (Illumina, Cat MS-102-3003). Resulting datasets were deposite",
+      "textSha256": "f7399160f502791363db503613670ea52453d6aaf66b934ed618350079781695",
+      "section": "Amplicon sequencing",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25675-4:f9d0ef28e2007e70e06bca83d3f5f0dffda6758f45c3b98fa326fbeee73ccb9f",
+      "text": "Soil pH and total soil C, N and P contents (and their respective ratios) did not differ significantly between treatments (Supplementary Table 1). The experiment reduced soil water content throughout the experimental period (Supplementary Fig. 1, Supplementary Table 1 and Supplementary Fig. 2), with no differences between plots subjected to 10 years of recurrent drought events (10-year treatment) and plots exposed to a single drought event (1-year treatment). Similar results were obtained in the previous campaigns that were carried out in 2011 and 2012 (Supplementary Figs. 1 and 2). Independent of the number of drought events, extractable organic C (EOC) concentrations were higher compared to ambient controls. Among the measured available N pools, only NH4+ showed significant differences between treatments, where values followed the order (1 year > 10 years > control). Extractable inorganic and organic P (EIP and EOP) were not significantly affected by drought (Supplementary Table 1).",
+      "textSha256": "f9d0ef28e2007e70e06bca83d3f5f0dffda6758f45c3b98fa326fbeee73ccb9f",
+      "section": "Drought does not affect measured edaphic factors but modifies available C and N",
+      "source": {
+        "pmcid": "PMC8421443",
+        "doi": "10.1038/s41467-021-25675-4",
+        "url": "https://doi.org/10.1038/s41467-021-25675-4",
+        "title": "Ecological memory of recurrent drought modifies soil processes via changes in soil microbial community",
+        "authors": [
+          "Alberto Canarini",
+          "Hannes Schmidt",
+          "Lucia Fuchslueger",
+          "Victoria Martin",
+          "Craig W. Herbold",
+          "David Zezula",
+          "Philipp Gündler",
+          "Roland Hasibeder",
+          "Marina Jecmenica",
+          "Michael Bahn",
+          "Andreas Richter"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ccc44413b9905df6be853ee4578f632566382ff96494b41130aba0e47309f520",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8421443&retmode=xml",
+        "retrievalSha256": "822b647f84055a59861809be42924e167a2f5ac125734af30b35d95e55bef4b6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

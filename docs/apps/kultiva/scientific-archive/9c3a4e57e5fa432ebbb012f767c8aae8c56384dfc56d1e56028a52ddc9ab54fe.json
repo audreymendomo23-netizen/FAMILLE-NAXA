@@ -1,0 +1,1712 @@
+{
+  "source": {
+    "pmcid": "PMC5363343",
+    "doi": "10.1111/nph.14400",
+    "url": "https://doi.org/10.1111/nph.14400",
+    "title": "Complex genetic architecture underlies maize tassel domestication",
+    "authors": [
+      "Guanghui Xu",
+      "Xufeng Wang",
+      "Cheng Huang",
+      "Dingyi Xu",
+      "Dan Li",
+      "Jinge Tian",
+      "Qiuyue Chen",
+      "Chenglong Wang",
+      "Yameng Liang",
+      "Yaoyao Wu",
+      "Xiaohong Yang",
+      "Feng Tian"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+    "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+  },
+  "fragments": [
+    {
+      "id": "10.1111/nph.14400:0b07b41d91405bab1e841657fdca48e22e98e4fc7375faf3d2599709d8b2e490",
+      "text": "rved for plant height, ear height, leaf number and leaf width (Table S5).",
+      "textSha256": "0b07b41d91405bab1e841657fdca48e22e98e4fc7375faf3d2599709d8b2e490",
+      "section": "Inflorescence development genes are significantly enriched in tassel QTLs",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:148178d8cc4ea1e056dce11953add05295bc985ddbed5092246832e3e213e27e",
+      "text": " repeated until significant QTLs could no longer be added. The total phenotypic variation explained by all QTLs was calculated from a full model that fitted all QTL terms in the model using the fitqtl function. The percentage of phenotypic variation explained by each QTL was estimated using a drop‐one‐ANOVA analysis implemented with the fitqtl function. The confidence interval for each QTL was defined using a 2‐LOD support interval.",
+      "textSha256": "148178d8cc4ea1e056dce11953add05295bc985ddbed5092246832e3e213e27e",
+      "section": "QTL mapping",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:15ea4f09e84dee7e6c1afc317ad0063e80edaf5f104e4244e66e69315a63fea4",
+      "text": "Using the NILs developed from the HIF, we narrowed down a major‐effect QTL for tassel length, qTL9‐1, to a 513‐kb physical region. Based on the gene annotation of the B73 reference genome (Schnable et al., 2009), there are 21 genes located in the 513‐kb target region (Tables S2, S9). Among these genes, GRMZM2G098784 encodes a SCARECROW (SCR) subfamily GRAS (GAI, RGA and SCARECROW) transcription factor. GRAS transcription factors are important regulators involved in the control of various biological processes, such as hormone signaling and meristem maintenance and development (Bolle, 2004). SCARECROW (AtSCR) was the first member of the GRAS family identified in Arabidopsis. The loss of function of AtSCR leads to aberrant root growth and impaired inflorescence development (Di Laurenzio et al., 1996). GRMZM2G053199 encodes a ser/thr protein phosphatase family protein, and its Arabidopsis ortholog, Type‐One Protein Phosphatase4 (TOPP4), controls the degradation of the DELLA protein in the gibberellin (GA) signaling pathway (Qin et al., 2014). The mutation of TOPP4 results in a dwarfed phenotype, whereas the overexpression of TOPP4 leads to increased plant height, thickened stems, and e",
+      "textSha256": "15ea4f09e84dee7e6c1afc317ad0063e80edaf5f104e4244e66e69315a63fea4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:17e74ff1d70b12a5207ae82b72871c9aea6b11266095800cb2f8456a610fd534",
+      "text": "nlarged rosette leaves and inflorescences (Qin et al., 2014). GRMZM2G492252 encodes a RING finger E3 ligase, and its Arabidopsis ortholog is involved in abscisic acid‐related stress signal transduction (Zhang et al., 2007). Further fine‐mapping and functional experiments are required to identify the underlying gene for qTL9‐1.",
+      "textSha256": "17e74ff1d70b12a5207ae82b72871c9aea6b11266095800cb2f8456a610fd534",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:183add7dc07aef440d13537277c9793d79853a3af102a3904b8650a57fb533fb",
+      "text": "DNA was extracted from fresh leaves using the CTAB method (Murray & Thompson, 1980) with minor modifications. To develop polymorphic markers, specific primers were developed based on the B73 reference genome (B73 RefGen_v2) (http://www.maizegdb.org/) using the software Primer 3.0 (http://bioinfo.ut.ee/primer3-0.4.0/). PCR was performed as described previously (Huang et al., 2016), and PCR products were directly sequenced in both directions. Sequence alignments were performed with bioedit (v.7.0.9.0; North Carolina State University, Raleigh, NC, USA) and manually edited if necessary. Sequences that showed large insertions or deletions were further developed into InDel markers. If there was no large insertion or deletion difference between the sequences of parents, restriction analysis was conducted to develop cleaved amplified polymorphic sequence (CAP) markers.",
+      "textSha256": "183add7dc07aef440d13537277c9793d79853a3af102a3904b8650a57fb533fb",
+      "section": "Molecular analyses",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:19b6f4baf50479b6b42e27d9c981627e6fbf47338d46789512d9394666252b2c",
+      "text": "In this study, a large population of 866 maize‐teosinte BC2S3 RILs that were genotyped using 19 838 SNP markers was used to perform high‐resolution QTL mapping for five tassel architecture traits, including tassel length, tassel branch length, tassel peduncle length, TBN, and TBA. We characterized the genetic architecture of these tassel traits and evaluated the contribution of known inflorescence development genes in regulating tassel natural variation. Using association mapping, we showed that the maize photoperiod gene ZmCCT may play an important role in regulating maize tassel evolution. Finally, using near‐isogenic lines (NILs) developed from a heterogeneous inbred family (HIF), we narrowed down a major‐effect QTL for tassel length, qTL9‐1, to a 513‐kb physical region.",
+      "textSha256": "19b6f4baf50479b6b42e27d9c981627e6fbf47338d46789512d9394666252b2c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:21757c88e0d8c9b2c15896877889b9376e69038183fbc2db159627e513d3eb80",
+      "text": "The gene barren inflorescence2 (bif2), a maize ortholog of the Arabidopsis serine/threonine kinase PINOID, affects the formation of SPM and BM and can decrease the number of branches, spikelets, and florets on the tassel (McSteen & Hake, 2001). BARREN STALK1 (BA1) encodes a basic helix–loop–helix (bHLH) transcription factor and plays a similar role to bif2 in controlling the initiation and maintenance of the axillary meristems, and the tassels of ba1 mutants are usually unbranched and shortened (Gallavotti et al., 2004). The genes in the ramosa pathway, including ra1, ra2 and ra3, which encode a C2H2 zinc‐finger domain‐containing transcription factor, a LATERAL ORGAN BOUNDARY (LOB) domain‐containing transcription factor and trehalose‐6‐phosphate phosphatase (TPP), respectively, play crucial roles in regulating inflorescence branching (Vollbrecht et al., 2005; Bortiri et al., 2006; Satoh‐Nagasawa et al., 2006). Both indeterminate spikelet1 (ids1) and sister of indeterminate spikelet1 (sid1) encode the ERF family of APETALA2 (AP2) transcription factors and act redundantly to control the timely conversion of the SM into the FM and the determinacy of the SM (Chuck et al., 1998, 2008). ",
+      "textSha256": "21757c88e0d8c9b2c15896877889b9376e69038183fbc2db159627e513d3eb80",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:226a17adcccb12932a4a88dbf317711d3a8da4551030af5207e3091ae6ee9cb8",
+      "text": "In previous studies, a number of genes that control maize inflorescence development have been cloned through mutant analysis (Bommert et al., 2005b; Thompson & Hake, 2009; Tanaka et al., 2013). The mutations at these genes are usually associated with severe defects in tassel morphology; therefore, we determined whether these inflorescence development genes co‐localized with tassel QTLs. Out of 31 known inflorescence development genes (Tables S1, S2), 13 genes were located in the 2‐LOD support intervals of the QTLs for the five tassel traits (Table 2; Fig. 3), which is unlikely to have occurred by chance alone according to a permutation analysis (P < 0.001; Fig. S2). This result suggests that some inflorescence development genes identified by mutagenesis contribute to regulation of natural variation in tassel traits.",
+      "textSha256": "226a17adcccb12932a4a88dbf317711d3a8da4551030af5207e3091ae6ee9cb8",
+      "section": "Inflorescence development genes are significantly enriched in tassel QTLs",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:2e4ec81e7b27644614c286480e81ce32633302e1003f186cc4615cc0dd1be651",
+      "text": "We demonstrated that the known maize inflorescence development genes were significantly enriched in tassel QTL regions, and many of these genes showed significant signals of selection, suggesting that they might play important roles in driving maize tassel evolution. In addition to the inflorescence development genes, we also showed that other types of genes, such as flowering time genes, might be involved in the regulation of tassel natural variation. An association analysis demonstrated that the causal CACTA‐like TE at the ZmCCT promoter for photoperiod sensitivity was also strongly associated with tassel size traits. The early flowering lines that carry the TE insertion were associated with reduced TBN and TL. One simple explanation for this might be that plants with earlier flowering time have less time to grow and photosynthesize and hence have less energy available to fuel the development of reproductive organs. However, increasing evidence has indicated that flowering time genes might act as important timing signals to regulate inflorescence development. Grain number, plant height, and heading date7 (Ghd7), the ZmCCT homolog in rice (Oryza sativa), also showed a pleiotropic ",
+      "textSha256": "2e4ec81e7b27644614c286480e81ce32633302e1003f186cc4615cc0dd1be651",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:2e8f7536372a2ac399fcd3a3fa710b9b7e016aa339e61470e51e6d5dab4c4143",
+      "text": "The gene bif2 is a maize ortholog of the Arabidopsis PINOID gene that controls the initiation and maintenance of axillary meristems (McSteen & Hake, 2001). The bif2 mutant showed decreased tassel branches and spikelets (McSteen & Hake, 2001). Pressoir et al. (2009) performed a candidate gene association analysis at bif2 and detected significant associations for a variety of tassel traits. In our study, we found that bif2 resides in the 2‐LOD support intervals of multiple tassel QTLs (Table 2). These results strongly indicate the functional importance of bif2 in regulating tassel variation. Interestingly, a previous population genomic analysis detected a strong selection signal near bif2 (Hufford et al., 2012) (Fig. 5a), potentially suggesting the role of bif2 in maize tassel domestication. To further delimit the region affected by selection at the bif2 locus, we sequenced a 4.4‐kb region, including a 1.5‐kb bif2 coding sequence, 2‐kb 5′ noncoding sequence and 900‐bp 3′ noncoding sequence, in a panel of diverse maize inbred lines and teosinte accessions using seven amplicons (Tables S3, S6). The nucleotide diversity statistics of each amplicon in the maize and teosinte lines were ca",
+      "textSha256": "2e8f7536372a2ac399fcd3a3fa710b9b7e016aa339e61470e51e6d5dab4c4143",
+      "section": "Evidence of selection at the bif2 locus",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:3017affdbe1e9071cc4ada50a3a970d87b1343075024825865a53857d072b2ac",
+      "text": "directional selection, indicating that ra1 is a domestication locus.",
+      "textSha256": "3017affdbe1e9071cc4ada50a3a970d87b1343075024825865a53857d072b2ac",
+      "section": "Genes showing signals of domestication selection",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:3555ff4d60e8dc6dbf9e1144a89cb515e693b8f77365054ab9374fb4ad109ba5",
+      "text": "In addition to the maize inflorescence development genes, other types of genetic factors might have had an effect on the natural variation in the tassel. We found that several known flowering time genes, including ZmCCT, Zea mays CENTRORADIALIS 8 (ZCN8), delayed flowering1 (dlf1) and vegetative to generative transition 1 (vgt1), co‐localized with several tassel trait QTLs (Fig. 3). In particular, ZmCCT, which encodes a CCT domain‐containing transcription factor (Hung et al., 2012; Yang et al., 2013), was close to the QTL peaks of three tassel QTLs (qTBN10‐1, qTL10‐1 and qTBL10‐1). The maize allele at the ZmCCT locus, which accelerates flowering, was associated with reduced TBN, TL and TBL (Fig. 6b). A previous study showed that a CACTA‐like transposable element (TE) within the ZmCCT promoter was the causative variant in reducing photoperiod sensitivity and was the target of a strong selective sweep during the postdomestication spread of maize (Yang et al., 2013). To determine whether ZmCCT is the underlying gene of the three co‐localized tassel QTLs on chromosome 10, we examined the association of the TE insertion at the promoter of ZmCCT with the spike length and primary branch nu",
+      "textSha256": "3555ff4d60e8dc6dbf9e1144a89cb515e693b8f77365054ab9374fb4ad109ba5",
+      "section": "Flowering time genes affect maize tassel morphology",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:3740456cbb150bec42942b3fff5d1d0cc32b030fbe9cd5fc93213a7903bb6329",
+      "text": "The nucleotide diversity around the bif2 region was investigated in 28 diverse maize inbred lines that maximize the genetic diversity of maize (Liu et al., 2003; Yu et al., 2008) and 21 teosinte accessions that represent a wide geographical distribution of wild teosinte (www.panzea.org). Information on these materials is provided in Table S3. A total of seven pairs of primers were used to amplify a 4.4‐kb sequence around bif2 (accession numbers KY229920–KY230160). Sequencing reactions were performed on the PCR products in both directions. Multiple sequence alignments were performed using bioedit and manually edited if necessary. The number of segregating sites (S), nucleotide polymorphisms (θ) (Watterson, 1975), nucleotide diversity (π) (Tajima, 1983), and Tajima's D statistic (Tajima, 1989) were estimated using dnasp v.5.10.00 (Librado & Rozas, 2009). Insertions and deletions were not included in the analysis. The retention of nucleotide diversity, which is the relative ratio of π in maize to π in teosinte, was calculated for each sequenced region. We evaluated whether the observed loss of genetic diversity in maize relative to that in teosinte could be explained by a domesticatio",
+      "textSha256": "3740456cbb150bec42942b3fff5d1d0cc32b030fbe9cd5fc93213a7903bb6329",
+      "section": "DNA sequencing and selection test",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:38cd090c063eded163f4b97718cfb576a7816b85f7f52935421700c37a1fc438",
+      "text": "Following a previously described approach that minimizes the effects of environmental variation (Buckler et al., 2009; Kump et al., 2011; Tian et al., 2011; Huang et al., 2016; Li et al., 2016), the phenotypic data collected over 2 yr were fitted with a linear mixed model that included effects for the year, the genotype, incomplete blocks, the field range and the field row. For each line, the best linear unbiased predictor (BLUP) was predicted with Sas (v.9.2; SAS Institute Inc., Cary, NC, USA) and used as the phenotypic input in subsequent QTL mapping. Based on the linear mixed model and following the previously described method (Holland et al., 2003; Coles et al., 2010), the line mean‐based broad‐sense heritability for each trait was estimated as H2=σg2/(σg2+σe2/n), where σg2 is the genetic variance, σe2 is the residual error variance, and n is the number of years.",
+      "textSha256": "38cd090c063eded163f4b97718cfb576a7816b85f7f52935421700c37a1fc438",
+      "section": "Field trials and phenotypic analysis",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:502efd54503639e073011d901285b8f9e6dda60cf036dccf55372ce06414cdc9",
+      "text": "mber in an association panel that consisted of 508 diverse maize inbred lines (Yang et al., 2013). Using the same mixed linear model that was used to test the association between ZmCCT and flowering time in the association panel (Yang et al., 2013), we found that the TE at the ZmCCT promoter showed significant associations with both the primary branch number and spike length (P < 0.05, Fig. 6c). This result suggests that ZmCCT shows pleiotropic effects on flowering time and tassel architecture.",
+      "textSha256": "502efd54503639e073011d901285b8f9e6dda60cf036dccf55372ce06414cdc9",
+      "section": "Flowering time genes affect maize tassel morphology",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:576dcbf46daf44d745f75e24baf328dc302cd49513808d930252e9c91f05d96f",
+      "text": "As shown in Fig. 7(a), genotype group X carried a recombination event between markers M1 and M2. No significant phenotypic difference in tassel length was detected between the HR and HNR plants, suggesting that the causal region of qTL9‐1 is located downstream of marker M1. Group II carried a recombination event between markers M8 and M9. Significant phenotypic difference was detected between the HR and HNR plants, suggesting that the causal region of qTL9‐1 is located downstream of marker M8. Using the same method, the location of the QTL effect was determined for each genotype group. The most informative comparisons are from groups I and VI which carried recombination events between M9 and M10 and between M11 and M12, respectively. Groups I and VI delimited qTL9‐1 to a 513‐kb region between M9 and M12 that harbored 21 putative gene models (Fig. 7; Tables S2, S9).",
+      "textSha256": "576dcbf46daf44d745f75e24baf328dc302cd49513808d930252e9c91f05d96f",
+      "section": "Fine mapping of qTL9‐1",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:63cf0295d5bef7ba13d730e0ad533d592e3367d8654bda796f9a62d77493f53c",
+      "text": "We examined the amount of nucleotide diversity retained in maize relative to that in teosinte across the sequenced region, which was measured as the relative ratio of π in maize to π in teosinte (Fig. 5d). The retention of genetic diversity significantly varied across the sequenced region. In the coding region of bif2 (A4, A5 and part of the A6 region), maize retained 49.3–68.3% of the nucleotide diversity found in teosinte, whereas in the 5′ and 3′ noncoding regions, maize retained much less nucleotide diversity compared with teosinte. Particularly, in the A1 region which is 1.4‐kb upstream of bif2, maize retained only 13.4% of the nucleotide diversity of teosinte, suggesting possible selection at this region. We used a coalescent simulation that incorporated the maize domestication bottleneck (Eyre‐Walker et al., 1998; Tenaillon et al., 2004; Wright et al., 2005) to estimate the probability of the observed loss of genetic diversity in maize relative to that of teosinte. Following the previously described procedure (Tian et al., 2009), we simulated the sequence evolution for each region under the bottleneck model with the parameters established in Wright et al. (2005). Significant",
+      "textSha256": "63cf0295d5bef7ba13d730e0ad533d592e3367d8654bda796f9a62d77493f53c",
+      "section": "Evidence of selection at the bif2 locus",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:6523c9b5d386e58f4426fc61d15beddc42b0fc79339313f1bc32472399d8922b",
+      "text": " major factors determining tassel size, are major selection traits for the consistently decreasing tassel size during maize domestication and improvement. Therefore, their evolution was probably initiated by the selection of a few major mutations and the further refinement of many modifier loci with small effects. The traits TBL, TPL and TBA are factors defining the spatial morphology of tassels. No consistent trait change trend was found in them during maize domestication and improvement (Duvick, 2005), and they thus probably evolved through a series of incremental mutations of small effects.",
+      "textSha256": "6523c9b5d386e58f4426fc61d15beddc42b0fc79339313f1bc32472399d8922b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:67daefcb8404435b53808e5f72634200ad912786f91e7b4997b6772c04e74c10",
+      "text": "Using a large maize‐teosinte population, the genetic architecture controlling the tassel morphological differences between maize and its wild progenitor, teosinte, was investigated. Our results showed that the five tassel traits examined in this study were associated with different genetic architecture features. TL and TBN appeared to be controlled by a single large‐effect QTL plus many small‐effect QTLs, whereas TBL, TPL and TBA were controlled by many small‐effect loci. The differences in genetic architecture characteristics between tassel traits might reflect their different evolutionary histories. Traits that have a long evolutionary history and are important for both maize and teosinte should have genetic architectures with a very large number of genes each contributing a small amount to the phenotype (Wallace et al., 2014). Any large‐effect alleles for such traits would presumably have been fixed rapidly (Orr, 1998). Traits that came under strong and recent selection during and after domestication should have architectures with fewer genes and/or larger effect sizes because of the shorter amount of time for variation to accumulate (Wallace et al., 2014). TL and TBN, which are",
+      "textSha256": "67daefcb8404435b53808e5f72634200ad912786f91e7b4997b6772c04e74c10",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:6805a95e56c92b59b560ea309e51653dbe4fb89f1916bbe4f5c2f7edabd54c06",
+      "text": "A large population of 866 BC2S3 RILs derived from a cross between W22, a typical temperate maize (Zea mays ssp. mays) inbred line and CIMMYT accession 8759, a typical accession of teosinte (Zea mays ssp. parviglumis) was obtained from the Maize Coop Stock Center. Detailed information on the BC2S3 RIL population has been previously reported (Shannon, 2012; Huang et al., 2016; Li et al., 2016). The 866 maize‐teosinte BC2S3 RILs were previously genotyped using 19 838 SNPs (Shannon, 2012). As a consequence of the large sample size and high‐density markers, this population has been used as a powerful tool for trait dissection and gene cloning (Hung et al., 2012; Lin et al., 2012; Wills et al., 2013; Lang et al., 2014; Huang et al., 2016; Li et al., 2016).",
+      "textSha256": "6805a95e56c92b59b560ea309e51653dbe4fb89f1916bbe4f5c2f7edabd54c06",
+      "section": "Materials",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:78cb15e1ace0c0be197e5e1a122af934b647bef3befa534592b012592e4f8084",
+      "text": "A total of 72 QTLs were detected for the five tassel traits (Tables 1, S4). For each trait, 11–18 QTLs were detected, and they jointly explained 35.8–55.6% of the total phenotypic variation (Tables 1, S4). According to the distribution of the proportion of phenotypic variance explained by each QTL (r 2), the five tassel traits are controlled by two contrasting genetic architectures (Fig. 2).",
+      "textSha256": "78cb15e1ace0c0be197e5e1a122af934b647bef3befa534592b012592e4f8084",
+      "section": "Distinct genetic architectures underlie tassel traits",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:7c49dd00ac13f8f9e225b6db365726778368dc849265f25ceb7ffae5e99d2996",
+      "text": "To validate the phenotypic effects of the ra1 locus, NILs were developed from an HIF that is heterozygous only in the ra1 region (Fig. S1a). Within a small HIF‐derived F2 family, plants that were homozygous for the W22 allele and teosinte allele (designated NILmaize and NILteosinte, respectively) were identified using markers across the region and then selfed for progeny phenotype testing. NILmaize and NILteosinte were planted in neighboring rows and scored for the tassel traits TL, TBN, and TBL as well as other agronomic traits, including plant height, ear height, leaf length, leaf width and days to anthesis. A t‐test was used to determine the significance of phenotypic differences between NILmaize and NILteosinte at P < 0.01.",
+      "textSha256": "7c49dd00ac13f8f9e225b6db365726778368dc849265f25ceb7ffae5e99d2996",
+      "section": "QTL effect validation and fine mapping",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:7ccf22652f189a0a22b159cbe9ab27c9d127edf1ebaa623042a07f930eab151b",
+      "text": "6% higher than that of plants with intact tassels. Subsequent experiments further showed that small tassels are often associated with improvements in grain production efficiency, especially at a high plant density (Grogan, 1956; Duncan et al., 1967; Hunter et al., 1969), which is because smaller tassels can release more energy for grain production and reduce light interception (Grogan, 1956; Duncan et al., 1967; Hunter et al., 1969). Therefore, dissecting the genetic mechanisms of tassel variation will help to elucidate the maize domestication and improvement process and better enable directed manipulations of tassel architecture to improve maize grain yield potential.",
+      "textSha256": "7ccf22652f189a0a22b159cbe9ab27c9d127edf1ebaa623042a07f930eab151b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:82478a1c6497f52322fc4621cfae7f8bab4dbff6c29aae607ef67858d52acfd2",
+      "text": "The maize‐teosinte BC2S3 RILs were planted at the Shangzhuang Experimental Station of China Agricultural University, Beijing (39.9°N, 116.4°E), China, in the summers of 2012 and 2013. The field trials were the same as those described by Li et al. (2016), who measured leaf number and flowering time in the population. Briefly, in each trial, the 866 BC2S3 RILs were grown according to an augmented incomplete randomized block design that has been widely used to phenotype large populations (Buckler et al., 2009; Kump et al., 2011; Tian et al., 2011; Huang et al., 2016; Li et al., 2016). Two maize inbred lines, W22 and Mo17, were randomly inserted in each incomplete block as controls. Each line was grown in a three‐row plot in 2012 and a single‐row plot in 2013, with 15 plants per row, 25 cm between plants within each row and 50 cm between rows.",
+      "textSha256": "82478a1c6497f52322fc4621cfae7f8bab4dbff6c29aae607ef67858d52acfd2",
+      "section": "Field trials and phenotypic analysis",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:89397524d6587de969764498a233050848f44b5eb1bdbb7e42d4ba0b14f2c61b",
+      "text": "Maize (Zea mays ssp. mays) was domesticated from its wild ancestor Balsas teosinte (Zea mays ssp. parviglumis) c. 9000 yr ago in southwestern Mexico (Matsuoka et al., 2002). Maize and teosinte differ dramatically in a number of traits (Doebley et al., 1990; Doebley & Stec, 1991). The tassel is the male inflorescence that terminates the main culm in both maize and teosinte, and it has long been employed as a crucial morphological structure for taxonomical comparisons between maize and teosinte (Doebley, 1983). The tassel morphology of maize has changed significantly since domestication. The most evident difference between maize and teosinte in tassel morphology is that the tassels of Z. mays ssp. parviglumis are highly branched and usually possess > 50 tassel branches, whereas the tassels of cultivated maize typically possess fewer tassel branches (Fig. 1a). During the past 80 yr of maize improvement, one of the pronounced phenotype changes has been the consistently decreasing tassel size over time (Duvick, 2005). The relationship between tassel size and maize grain yield was first investigated in the early 1890s. Watson (1892) found that the grain yield of detasseled plants was 50.",
+      "textSha256": "89397524d6587de969764498a233050848f44b5eb1bdbb7e42d4ba0b14f2c61b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:89fd4106e7c2fe7b2e396f039b7f0932010f9dead7b8543a55450efc7ffd4673",
+      "text": "effect on panicle branching and functioned as an integrator that linked floral transition and lateral branch development (Xue et al., 2008; Weng et al., 2014). Two key flowering time genes in rice, Heading date 1 (Hd1) and Early heading date 1 (Ehd1), were found to cooperatively control panicle development by regulating the expression of the florigen genes Hd3a and Rice Flowering‐locus T 1 (RFT1) (Endo‐Higashi & Izawa, 2011). An inverse relationship between the number of inflorescence branches and the strength of the floral promoting signal was observed in rice (Endo‐Higashi & Izawa, 2011). In Arabidopsis, the two florigen genes FLOWERING LOCUS T (FT) and TWIN SISTER OF FT (TSF) were also shown to modulate lateral shoot development (Hiraoka et al., 2013). Similarly, Photoperiod‐1 (Ppd‐1), a pseudo‐response regulator gene that controls photoperiod‐dependent floral induction in wheat (Triticum aestivum) (Turner et al., 2005), has recently been shown to play a crucial role in regulating inflorescence architecture and paired spikelet development by modulating the strength of the floral promoting signal (FT) during early reproductive development (Boden et al., 2015). A weak floral signa",
+      "textSha256": "89fd4106e7c2fe7b2e396f039b7f0932010f9dead7b8543a55450efc7ffd4673",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:8e93d645c3658f66296e44978804e231594c38b5c56ab2506b71348ec7d187c2",
+      "text": "Maize exhibits wide natural variation in tassel morphology. Compared with the large number of quantitative trait locus (QTL) mapping studies for ear architecture, relatively limited information has been published for the QTLs that control tassel architecture. Using an Illinois High Oil × Illinois Low Oil F1‐derived S1 population, Berke & Rocheford (1999) mapped 16 QTLs for tassel branch angle (TBA), tassel branch number (TBN) and tassel weight (TW). Mickelson et al. (2002) reported nine QTLs for TBA and TBN in a B73 × Mo17 recombinant inbred population. Upadyayula et al. (2006) conducted QTL mapping for a comprehensive set of tassel architecture traits in a BC1S1 population and detected QTLs that regulate different steps of inflorescence development. Small population size and limited marker density prevent an accurate estimation of the genetic architecture of maize tassel natural variation and the identification of the underlying genes. Using a maize nested association mapping (NAM) population that consists of 25 recombinant inbred line (RIL) populations, each containing 200 RILs (McMullen et al., 2009), Brown et al. (2011) conducted large‐scale QTL mapping and genome‐wide associat",
+      "textSha256": "8e93d645c3658f66296e44978804e231594c38b5c56ab2506b71348ec7d187c2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:96849969da851d8f966fe36cb94ab20d6eeba6b2375760a9b36ebbbd5ff98d6c",
+      "text": "Mutant and development studies have led to considerable progress in our understanding of maize tassel development (Bommert et al., 2005b; Thompson & Hake, 2009; Tanaka et al., 2013). Tassel inflorescences are formed from several types of meristem in a strictly organized manner. As plants transition from the vegetative to the reproductive stage, the shoot apical meristem (SAM) converts into the inflorescence meristem (IM), which first initiates several lateral branch meristems (BMs) that become long branches and then produce spikelet pair meristems (SPMs). Each SPM then produces a pair of spikelet meristems (SMs), which in turn produce a pair of floret meristems (FMs). The FMs eventually produce the florets. A number of genes that affect the differentiation steps from IM to FM have been identified (Bommert et al., 2005b; Thompson & Hake, 2009; Tanaka et al., 2013). For example, thick tassel dwarf1 (td1) and fasciated ear2 (fea2), which encode orthologs of the Arabidopsis CLAVATA1 (CLV1) and CLV2, respectively, affect the transition from SAM to IM, and their mutations cause more tassel branches and an overabundance of spikelets on the tassel (Taguchi‐Shiobara et al., 2001; Bommert et",
+      "textSha256": "96849969da851d8f966fe36cb94ab20d6eeba6b2375760a9b36ebbbd5ff98d6c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:9bb3edfe1b4c8d8b9f155cb51177b57f6e1c679a99dd5373b86e755b6428b136",
+      "text": "The QTL mapping method has been previously described (Shannon, 2012; Huang et al., 2016; Li et al., 2016). Briefly, a modified version of R/qtl software that considers the BC2S3 pedigree of the RILs (Broman et al., 2003) was used for QTL mapping (Shannon, 2012). A multiple QTL mapping procedure was used to identify the QTLs. For each trait, a total of 1000 permutation tests were used to determine the P < 0.05 logarithm of odds (LOD) significance threshold level for claiming QTLs. The scanone command, which uses simple interval mapping, was first used to identify an initial QTL list for subsequent multiple QTL fitting (Broman et al., 2003). The multiple QTL model was confirmed using a drop‐one ANOVA, and only the QTLs with an LOD score greater than the threshold and an ANOVA P‐value < 0.05 were retained in the model. The refineqtl command was then used to further refine the position of each QTL in the model. The likelihood ratio test was used to measure the improvement of the model. Finally, the addqtl tool was used to search for additional QTLs. The ANOVA and refineqtl procedures were repeated to determine whether the newly added QTLs could improve the model. The entire process was",
+      "textSha256": "9bb3edfe1b4c8d8b9f155cb51177b57f6e1c679a99dd5373b86e755b6428b136",
+      "section": "QTL mapping",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:a13dd5d0534bfd0108ba80d242d9b46beb3c31eacc81ae4d3697a82646b4f043",
+      "text": "We compiled a gene list that contains 31 known inflorescence development genes obtained from previous publications (Supporting Information Tables S1, S2). The number of inflorescence development genes that are located in the support interval of tassel QTLs was counted. To determine whether the observed number of co‐localizations was significant, 1000 permutations were performed to evaluate the likelihood of the co‐localization between the known inflorescence development genes and the tassel QTLs occurring by chance alone. To control the influence of QTLs with large support intervals, QTLs with a support interval > 20 Mb were excluded from the co‐localization analysis; thus, 61 QTLs were retained for the subsequent analysis. Because of the overlapping support intervals of many QTLs, the 61 QTLs were further merged into 47 nonoverlapping regions. None of the 47 merged regions were > 20 Mb. For each permutation, 47 nonoverlapping regions were randomly assigned to the maize genome, and the number of known inflorescence development genes residing in the simulated QTL regions was counted. The 1000 permutations produced a simulated distribution of the number of known inflorescence genes l",
+      "textSha256": "a13dd5d0534bfd0108ba80d242d9b46beb3c31eacc81ae4d3697a82646b4f043",
+      "section": "Co‐localization with inflorescence development genes",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:a1f560d73c9a55004aa0094bd852cd3c320352ead94c1e9bb441ca0a73f2fbc2",
+      "text": "To perform fine mapping of qTL9‐1, a large F2 population derived from an HIF that was heterozygous only at qTL9‐1 (Fig. S1b) was planted in a winter nursery in Hainan Province in 2013. Recombinants were identified from the F2 population using markers across the target region. A similar within‐family comparison strategy (Hung et al., 2012; Huang et al., 2016; Li et al., 2016) was used to delimit the region of qTL9‐1. Briefly, within each recombinant‐derived F3 family, homozygous recombinant (HR) and homozygous nonrecombinant (HNR) plants were identified using appropriate markers. The significance of phenotypic differences between the HR and HNR plants within each family was determined. If a significant phenotypic difference was observed between the HR and HNR plants, the parental F2 recombinant was heterozygous for the target QTL; otherwise, the recombinant was homozygous for either parent. To evaluate the significance of the phenotypic differences between the HR and HNR plants (P < 0.01), t‐tests with Bonferroni corrections for multiple testing were used. A substitution mapping procedure (Paterson et al., 1990) was used to delimit the causal QTL region. For each recombinant, the so",
+      "textSha256": "a1f560d73c9a55004aa0094bd852cd3c320352ead94c1e9bb441ca0a73f2fbc2",
+      "section": "QTL effect validation and fine mapping",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:a56ca14686e89853792ad7934ae538a270d475b38f124d6e6a1fa244b60c714a",
+      "text": "urce of the QTL effect was first determined by comparing the marker genotypes of the HR and HNR plants. Through integrating the QTL location information from all recombinants, the causal QTL region can be delimited in a stepwise manner to a marker interval.",
+      "textSha256": "a56ca14686e89853792ad7934ae538a270d475b38f124d6e6a1fa244b60c714a",
+      "section": "QTL effect validation and fine mapping",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:a7d96ea44154e2e0424c6b871d875de4ebf7277b3d922c94bdb287813e36f806",
+      "text": "To evaluate whether the QTLs identified in our maize‐teosinte population were also detected in maize populations, we compared the QTLs detected in this maize‐teosinte BC2S3 population with the largest tassel QTL mapping study, which was recently performed by Wu et al. (2016), who used nearly 8000 maize RILs and inbred lines. Of the 25 TL and TBN QTLs mapped in this study, 14 (56%) QTLs overlapped with the QTLs reported by Wu et al. (2016) and 11 (44%) QTLs were specific to our maize‐teosinte population (Table S4). The commonly mapped QTLs suggested that there are common genetic variants contributing to tassel variation in maize‐teosinte and maize‐maize cross populations. The QTL mapping inconsistencies might be caused by differences in the genetic design and statistical approaches employed in the two studies. It is interesting to note that the specifically mapped QTLs in our maize‐teosinte population might be loci important for tassel domestication. For example, the major‐effect QTL for TBN, qTBN7‐1, overlapped with a TBN QTL mapped in the joint‐linkage analysis of the CN NAM populations (11 RIL populations) but not with a TBN QTL in the joint‐linkage analysis of the US NAM populat",
+      "textSha256": "a7d96ea44154e2e0424c6b871d875de4ebf7277b3d922c94bdb287813e36f806",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:a7e22ad65b5c105dc526b4928e12d66dd5374958535b3d78c6c2dddc188c7557",
+      "text": "The TL and TBN traits were found to be controlled by a single large‐effect QTL (r 2 > 10%) plus many small‐effect QTLs (Fig. 2). Of the detected QTLs for TL and TBN, the QTL with the largest effect showed a more than two‐fold greater effect than the QTL with the second‐largest effect (Fig. 2). In particular, qTL9‐1 on chromosome 9 was a major‐effect QTL for tassel length, and the maize allele at this QTL could decrease tassel length by 1.3 cm (Table S4). qTBN7‐1 was a major‐effect QTL for TBN, and the teosinte allele at this locus could increase the number of tassel branches by 3.3 (Table S4).",
+      "textSha256": "a7e22ad65b5c105dc526b4928e12d66dd5374958535b3d78c6c2dddc188c7557",
+      "section": "Distinct genetic architectures underlie tassel traits",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:ad7955256fed1dcb4277ee4c68d55212beac27ab6e2fde50c148ce9aa66183c7",
+      "text": "The other three tassel traits TBL, TPL and TBA were characterized by many small‐effect QTLs (Fig. 2; Table 1). The phenotypic variation explained by each QTL ranged from 1.0% to 6.8%. The effect sizes of the largest‐effect and second‐largest‐effect QTLs were of similar magnitude (Fig. 2).",
+      "textSha256": "ad7955256fed1dcb4277ee4c68d55212beac27ab6e2fde50c148ce9aa66183c7",
+      "section": "Distinct genetic architectures underlie tassel traits",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:b548158af1ed251dfc96dc086ffced7c52f6d8ccf283cc1516329ba7ae93adcc",
+      "text": "ocated in the randomly generated nonoverlapping regions. With this null distribution, we determined the probability of obtaining the observed number of co‐localizations at P < 0.05.",
+      "textSha256": "b548158af1ed251dfc96dc086ffced7c52f6d8ccf283cc1516329ba7ae93adcc",
+      "section": "Co‐localization with inflorescence development genes",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:b54d395f28cc617242808e0b0395fbcc151398ba91ea79308a91daf3dff23aed",
+      "text": "Five tassel architecture traits, including TL, TBL, TPL, TBN and TBA (Fig. 1b), were measured in the 866 maize‐teosinte BC2S3 RIL population. As shown in Fig. 1(c), the maize‐teosinte BC2S3 RIL population exhibited wide phenotypic variation in the five tassel architecture traits. All tassel traits showed continuous and approximately normal distributions, indicating a quantitative genetic control of the traits studied. TL and TBL were highly correlated, with a correlation coefficient of 0.69; TBL and TBA were moderately correlated, with a correlation coefficient of −0.28; whereas the correlations between TL and TPL, TPL and TBN, TBA and TBN were relatively weak, with absolute values of correlation coefficients of < 0.2.",
+      "textSha256": "b54d395f28cc617242808e0b0395fbcc151398ba91ea79308a91daf3dff23aed",
+      "section": "Large phenotypic variation in tassel architecture traits",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:b5a377b8421b133da640f3847f5b40e43a383e93bf6820ef96bab5ad1cc21bc1",
+      "text": "QTL mapping for tassel length detected a major‐effect QTL on chromosome 9: qTL9‐1. To further delimit the position of qTL9‐1, an F2 population containing 832 plants was created by self‐fertilizing an HIF that segregates only for qTL9‐1 (Fig. S1b). The two markers that flanked qTL9‐1, M1 and M13, were first used to identify recombinants from the F2 population. A total of 110 recombinants were identified. Eleven additional markers were then developed to further resolve the breakpoints of the recombinants (Table S8). Based on the marker genotypes across the qTL9‐1 region, the 110 recombinants can be classified into 10 genotype groups. Because of the limited field space, for each genotype group, only one recombinant family containing > 300 F3 seeds was selected and planted for progeny phenotyping. Following the previously described fine‐mapping procedure (Hung et al., 2012; Huang et al., 2016; Li et al., 2016), HR and HNR plants within each F3 family were identified and compared, to determine the genotype of gene in the parental recombinant (see the Materials and Methods section for details). Stepwise substitution mapping was then conducted across the 10 recombinant families to delimit",
+      "textSha256": "b5a377b8421b133da640f3847f5b40e43a383e93bf6820ef96bab5ad1cc21bc1",
+      "section": "Fine mapping of qTL9‐1",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:b9021bb9c5336f35c1c8cf31453a673405c68de1df7cd4bac59ca409092a07e4",
+      "text": "Five tassel architecture traits, including tassel length (TL), TBN, tassel branch length (TBL), tassel peduncle length (TPL) and TBA (Fig. 1b), were measured 15 d after anthesis in the BC2S3 RIL population. TL is the length from the lowermost primary branch to the tip of the tassel (cm); TBN is the total number of tassel branches, including the primary and secondary branches; TBL is the length of the lowermost primary branch (cm); TPL is the length from the ligule region of the flag leaf to the lowermost primary branch node (cm); and TBA is the angle between the inflorescence main stem and the lowermost primary branch.",
+      "textSha256": "b9021bb9c5336f35c1c8cf31453a673405c68de1df7cd4bac59ca409092a07e4",
+      "section": "Field trials and phenotypic analysis",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:c7c9553b5bc767a72d545d581b3d27e0d12d3aec7fa33211d99d9b1e8081c65f",
+      "text": "n bottleneck alone. Following a previously described procedure (Tian et al., 2009), coalescent simulations that incorporated the domestication bottleneck (Eyre‐Walker et al., 1998; Tenaillon et al., 2004) were performed for each region using the ms program (Hudson, 2002). All parameters in the model were assigned to previously established values (Wright et al., 2005; Tian et al., 2009). The severity of the maize domestication bottleneck (k), which is the ratio of the population size during the bottleneck (N b) to the duration of the bottleneck (d), was 2.45 (Wright et al., 2005; Tian et al., 2009). The population mutation and population recombination parameters were estimated from the teosinte data. For each region, a total of 10 000 coalescent simulations were performed. Significant deviations from the expectations under a neutral domestication bottleneck indicate that selection might have strongly shaped the genetic diversity of the examined region.",
+      "textSha256": "c7c9553b5bc767a72d545d581b3d27e0d12d3aec7fa33211d99d9b1e8081c65f",
+      "section": "DNA sequencing and selection test",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:d8b31f6a4d7cd239bc3271e3fb2f43545ba3b491888ae0c870d5641601841cf6",
+      "text": "Of the 13 inflorescence development genes that co‐localized with the tassel QTLs, the four genes ra1, bif2, ub2 and tunicate1 (tu1) resided in the support interval of multiple tassel QTLs, which may indicate their pleiotropy in the control of tassel natural variation. For example, ra1, a C2H2 zinc finger transcription factor that affects maize inflorescence branching (Vollbrecht et al., 2005), was near the peak of qTL7‐1, qTBN7‐1 and qTBL7‐1 (Fig. 4a). At the ra1 locus, the maize allele was associated with reduced TBN and increased TL and TBL (Table S4). To further validate the phenotypic effects at the ra1 locus, NILs carrying the W22 allele (NILmaize) and the teosinte allele (NILteosinte) at the ra1 locus were developed from an HIF that segregates only for the ra1 locus and were scored for tassel traits and other agronomic traits. Compared with NILteosinte, NILmaize showed a significantly decreased TBN and increased TL and TBL (Fig. 4b), which is consistent with the QTL mapping results in the BC2S3 population. For other agronomic traits, NILmaize and NILteosinte exhibited significant phenotypic differences in leaf length and days to anthesis, but significant effects were not obse",
+      "textSha256": "d8b31f6a4d7cd239bc3271e3fb2f43545ba3b491888ae0c870d5641601841cf6",
+      "section": "Inflorescence development genes are significantly enriched in tassel QTLs",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:e417b3e5ce0bc9463418201c02d0e0c2fa15f4bc9cd499c14be7c206dba38eb9",
+      "text": "Because many inflorescence development genes appear to co‐localize with the QTLs that control tassel morphological differences between maize and teosinte, we speculate that these genes might be selection targets during maize domestication and improvement. To address this question, we examined whether the inflorescence development genes that co‐localized with tassel QTLs were included in the selection gene list of Hufford et al. (2012), who used a population genomics approach to identify a list of genes that are likely to have been under strong selection during maize domestication and improvement. Interestingly, we found that the five inflorescence development genes ra1, bif2, ub2, zea floricaula leafy2 (zfl2), and barren stalk fastigiate1 (baf1) showed evidence of selection (Table 2). Sigmon & Vollbrecht (2010) performed an in‐depth investigation of the nucleotide diversity around the ra1 region in a diverse panel of teosintes and maize landraces. They found that the nucleotide diversity in the 5′ and 3′ noncoding regions of ra1 was significantly reduced in maize landraces compared with teosintes. Further selection tests showed that the 5′ and 3′ noncoding regions are under strong ",
+      "textSha256": "e417b3e5ce0bc9463418201c02d0e0c2fa15f4bc9cd499c14be7c206dba38eb9",
+      "section": "Genes showing signals of domestication selection",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:e8173950245976037e68a7c09375613160850157502ee267b1c9791bdc80eccf",
+      "text": "The SQUAMOSA PROMOTER BINDING (SBP)‐box transcription factors tasselsheath4 (tsh4), unbranched2 (ub2) and unbranched3 (ub3) function as redundant factors that regulate the differentiation of lateral primordias (Chuck et al., 2010, 2014). The single, double and triple mutants of tsh4, ub2 and ub3 show a significant reduction in tassel branch number (Chuck et al., 2014). Despite the significant progress in cloning these tassel development genes, the extent to which these genes play roles in regulating tassel natural variation is not well understood.",
+      "textSha256": "e8173950245976037e68a7c09375613160850157502ee267b1c9791bdc80eccf",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:ec7e85e21625965849644f56c0cf3aa6134121cf0fb1dde6059a9f9d8316af3d",
+      "text": "ions (25 RIL populations). Because of its close position to the QTL peak, strong selection signal and developmental role, we speculate that ra1 is probably the underlying gene for qTBN7‐1. However, significant associations were not detected in the ra1 region in the genome‐wide association mapping of TBN in the study of Wu et al. (2016), who used a panel of 945 maize inbred lines that represented the global maize genetic diversity. These results suggest that the causal ra1 variant might be nearly fixed or remain at a low allele frequency in maize populations, thereby resulting in the low detection power in maize populations. Therefore, further identification of the causal variant of ra1 and in‐depth population genetic analyses in maize and teosinte populations are required to obtain more direct insights into the role of ra1 in controlling maize tassel domestication.",
+      "textSha256": "ec7e85e21625965849644f56c0cf3aa6134121cf0fb1dde6059a9f9d8316af3d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:ed91145dde5363bf60159e96595f3bb55adea8af2a7ee61bc9bbe1f9eac278cc",
+      "text": "l slightly delays the conversion of inflorescence axillary meristems to spikelet meristems, thus facilitating the formation of paired spikelets. It is interesting to note that the FT‐like floral activator gene ZCN8 also co‐localized with a QTL for TL identified in this study, although the causal link requires further study. These results strongly suggest that flowering time genes may play an important role in modulating inflorescence variation by controlling the timing of the conversion between meristems during inflorescence development.",
+      "textSha256": "ed91145dde5363bf60159e96595f3bb55adea8af2a7ee61bc9bbe1f9eac278cc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:edd686c4f6592b3741047aa183c39c525748c368b2d4dd6e1ec4eb35ffd58566",
+      "text": " deviations from expectations under a neutral domestication bottleneck were detected in the A1 (P < 0.01), A2 (P < 0.01) and A3 regions (P < 0.05) (Fig. 5d; Table S7), suggesting that the severe loss of genetic diversity in these regions in maize relative to that in teosinte cannot be explained by the maize domestication bottleneck alone. Thus, our results indicated that the 5′ regulatory region of bif2 was probably the target of selection during maize domestication.",
+      "textSha256": "edd686c4f6592b3741047aa183c39c525748c368b2d4dd6e1ec4eb35ffd58566",
+      "section": "Evidence of selection at the bif2 locus",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:fc494fd5a8b1a88f9cad90734da3ffe77935e3d349b9a58aa33f04a73b71aa79",
+      "text": "F.T. and G.X. designed the research. G.X., X.W., C.H., D.X., D.L., J.T., Q.C., C.W., Y.L. and Y.W. conducted fieldwork. G.X. and X.W. performed molecular experiments and analyzed data. X.Y. performed candidate gene association analysis. F.T. and G.X. wrote the manuscript. All authors read and approved the final manuscript.",
+      "textSha256": "fc494fd5a8b1a88f9cad90734da3ffe77935e3d349b9a58aa33f04a73b71aa79",
+      "section": "Author contributions",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.14400:fd9321ed5611395bafe61109d3d4d15f76207e63f77784a0b973566619b4f283",
+      "text": "ion mapping for four tassel traits. This study identified 33–39 QTLs and 241–325 single nucleotide polymorphism (SNP) associations for the four tassel traits, and the results showed that distinct genetic architectures underlie maize ear and tassel natural variation. Recently, Wu et al. (2016) used nearly 8000 inbred lines, including two sets of NAM populations (US NAM and CN NAM), and a global association panel to dissect the genetic architecture of two tassel traits, TBN and tassel length. A total of 125 QTLs and 965 quantitative trait nucleotides (QTNs) were identified for the two tassel traits. In addition to detecting the known genes in the QTL regions, Wu et al.'s study also identified several new candidate genes. These genetic mapping studies have provided abundant insights into the genetic factors that influence tassel variation within maize populations; however, comprehensive genetic mapping studies have not been performed to identify the genetic architecture that controls the morphological differences in the tassels between maize and its wild ancestor, teosinte.",
+      "textSha256": "fd9321ed5611395bafe61109d3d4d15f76207e63f77784a0b973566619b4f283",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC5363343",
+        "doi": "10.1111/nph.14400",
+        "url": "https://doi.org/10.1111/nph.14400",
+        "title": "Complex genetic architecture underlies maize tassel domestication",
+        "authors": [
+          "Guanghui Xu",
+          "Xufeng Wang",
+          "Cheng Huang",
+          "Dingyi Xu",
+          "Dan Li",
+          "Jinge Tian",
+          "Qiuyue Chen",
+          "Chenglong Wang",
+          "Yameng Liang",
+          "Yaoyao Wu",
+          "Xiaohong Yang",
+          "Feng Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d7050e54da97a0b425fd1ba59a48d9c10f36e9f11d2c5f8a6e2f200a88826e89",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5363343&retmode=xml",
+        "retrievalSha256": "66177190abdff46f747e9b33fe0727322514baa3aeec018acf4d81eaacb5d6ee"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

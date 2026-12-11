@@ -1,0 +1,1564 @@
+{
+  "source": {
+    "pmcid": "PMC8433129",
+    "doi": "10.1038/s41467-021-25655-8",
+    "url": "https://doi.org/10.1038/s41467-021-25655-8",
+    "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+    "authors": [
+      "Daniel Schar",
+      "Cheng Zhao",
+      "Yu Wang",
+      "D. G. Joakim Larsson",
+      "Marius Gilbert",
+      "Thomas P. Van Boeckel"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+    "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+  },
+  "fragments": [
+    {
+      "id": "10.1038/s41467-021-25655-8:009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d",
+      "text": "ry Fig. S18). Our study addresses this uneven geographic representation of point prevalence surveys by identifying—on an objective basis—sub-regions in Asia that would benefit most from further surveillance efforts. Such future surveillance will be essential to an enhanced and refined understanding of resistance trends in Asia.",
+      "textSha256": "009363d73628760ad441717e7d0c8655ef19a62c060a621c2f15a1ed8e7e2e3d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:03351a169cb9e081bd5c8b1eba22a4976f330a4a92610db60605534f9f9fda1a",
+      "text": "Although variable by subregion and foodborne pathogen, high rates of resistance to third-generation and fourth-generation cephalosporins were also observed. These findings are consistent with trends identified in terrestrial animal production26. Ceftriaxone, Ceftazidime, and Cefotaxime resistance in E.coli across subregions was 27.1% (95% CI 25 to 29%), but approached 40% in Western and Southern Asia and exceeded 50% in South-eastern Asia, suggesting that resistance to third-generation cephalosporins is established in at least some members of Enterobacteriaceae in Asia. Notably, resistance in E.coli must be interpreted in the context of human and terrestrial animal fecal pollution and may represent the serial accumulation of antimicrobial resistance genes as has been observed in some human pathogens such as Shigella42. Extended-spectrum beta-lactamase (ESBL)-producing Enterobacteriaceae capable of hydrolyzing third-generation cephalosporins are recognized as a serious threat to human health43. Our finding confirms reports44,45 of an existing pool of ESBL genes that may be plasmid encoded46 and raises the prospect of horizontal gene transfer conferring broader resistance within and ",
+      "textSha256": "03351a169cb9e081bd5c8b1eba22a4976f330a4a92610db60605534f9f9fda1a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:0deff0817cd12222deace25f959473e9c5f125ee32d9b3e618d856d8a81890d3",
+      "text": "red with other animal source foods, aquatic animal products are more likely to be consumed raw, increasing the risk of pathogen transmission.",
+      "textSha256": "0deff0817cd12222deace25f959473e9c5f125ee32d9b3e618d856d8a81890d3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:157470f11375863f032a1117a210cbda6feea219dc9fb0462fbaa28382c136c5",
+      "text": "t in Guangdong Province14. Future work will be important to corroborate these findings and identify factors that have the potential to moderate multi-drug resistance.",
+      "textSha256": "157470f11375863f032a1117a210cbda6feea219dc9fb0462fbaa28382c136c5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:17b7c255bef1b38e08fc8bc80c7eb7af227d2c78cfb4394d44a4c0b4f30621c6",
+      "text": "A scale-up of an antimicrobial resistance surveillance architecture for aquatic food animals is urgently needed to fill gaps in AMR trends at national and sub-national levels. Our findings help direct the prioritization of this future surveillance effort and provide a foundation for establishing time-bound, measurable targets for reducing antimicrobial resistance58,59. The spatial profile of antimicrobial resistance presented here should inform planning for sustainable development of a high-growth aquaculture industry, critical to feeding an expanding global population54,60 while balancing the imperative for healthy freshwater and marine environments, and the preservation of antimicrobial efficacy for future generations.",
+      "textSha256": "17b7c255bef1b38e08fc8bc80c7eb7af227d2c78cfb4394d44a4c0b4f30621c6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:1a59b1989726f0bf000f20be6ed31fe89870e494f3ca9dd165eeb970906bf3fb",
+      "text": "In Western and Southern Asia, Aeromonas spp. isolates exhibit high rates of resistance to tetracyclines, sulfonamides, aminoglycosides, monobactams, carbapenems, and cephalosporins, which, together with moderate resistance to fluoroquinolones, suggests therapeutic options for management of invasive or non-self-limiting Aeromonas infections may already be restricted in this subregion as compared with lower resistance profiles reported outside of Asia35,36. High rates of carbapenem resistance from Aeromonas spp. were also identified in this subregion. Aeromonas spp. produce inducible metallo-beta-lactamases, are inherently resistant to ampicillin, amoxicillin-clavulanate, and cefazolin, and are known to express a carbapenemase encoding gene (cphA) the significance of which remains unknown37. Recent work identified the fish pathogen Aeromonas allosaccharophila as the origin of mobile cephalosporinase genes, which confer resistance to beta-lactams, and may be associated with aquaculture antimicrobial use38. While beta-lactam antimicrobials are utilized in aquaculture5,39, to the best of our knowledge, carbapenems are not used. Elevated carbapenem resistance identified in Western and So",
+      "textSha256": "1a59b1989726f0bf000f20be6ed31fe89870e494f3ca9dd165eeb970906bf3fb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:241eaa503ae4b0846c262ae31033ebca9e0646c744be6204076314c97448d312",
+      "text": "Aquaculture and fisheries contribute a growing share of nutrition for the global population1. Aquatic animals provide 20% of animal protein to the human diet for over 40% of the world, with consumption growth outpacing rates for all other sources of animal protein combined1. Driven by increasing demand, global fish production is experiencing rapid growth. From 1960 to 2018, aquatic animal production for human consumption increased from 21.8 to 156.4 million tons1,2. Asia contributes the largest share—69% in 2018—with China alone representing 35% of global production1.",
+      "textSha256": "241eaa503ae4b0846c262ae31033ebca9e0646c744be6204076314c97448d312",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:2c8c511b6d95bb9f9bac73ab096fdc6f34d296847d3948270a62f9a074d4055b",
+      "text": "In the second step, predictions from child models were stacked and used as covariates for universal kriging. We fit a Matern variogram at a maximum distance of 500 km, which is where the semi-variogram attained the range. The kriging procedure was weighted by the number of isolates at each location. The output of the kriging procedure was a map of predicted freshwater resistance levels, as well as a map of kriging variance quantifying the spatial interpolation uncertainty (Supplementary Fig. S17). We also produced a “need for surveillance” index map for use in identifying optimal locations for future surveys, calculated as the kriging variance (uncertainty) weighted by the product of human population density70 and inland aquaculture production volume2 (described below). We further quantified uncertainty in the interpolation of P50 values by generating a map of the 95% confidence interval on the predicted P50 values (Supplementary Note 4; Supplementary Fig. S18).",
+      "textSha256": "2c8c511b6d95bb9f9bac73ab096fdc6f34d296847d3948270a62f9a074d4055b",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:36519ef4ada9d864842d3dac9a2d02ea0143fa7b940eec4c6fcf8a4c75440c7c",
+      "text": "There were 104 unique species or groups of species represented in our dataset. To facilitate analysis, species were aggregated into six species groups (Supplementary Fig. S12) reflective of aquatic animal and type of aquatic environment: marine fish, freshwater fish, brackish water fish, shrimp, and a mixed group of aquatic animals spanning these groups and for which resistance rates could not be disaggregated. The remaining species were pooled into a sixth group that included other crustaceans (crab), cephalopods (squid), gastropod molluscs (abalone), amphibians (frogs and salamanders), echinoderms (sea cucumbers and sea urchins), and reptiles (turtles).",
+      "textSha256": "36519ef4ada9d864842d3dac9a2d02ea0143fa7b940eec4c6fcf8a4c75440c7c",
+      "section": "Data extraction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:3783c897a4819239e00408447961d1dff6b07dc6ce5243f4843817742a56bae7",
+      "text": "We mapped antimicrobial resistance in freshwater and marine environments at a resolution of 0.08333 decimal degrees, or approximately 10 km at the equator, by interpolating P50 values between point prevalence surveys. In freshwater environments, a two-step procedure was used, in which we first trained multiple child models, and subsequently stacked predictions from these models for universal kriging. Stacked generalization ensemble approaches have been used to model population-level health metrics63, and previous work64 has demonstrated that stacking models improve prediction accuracy compared with individual predictive models. The two-step procedure captures both the relationship between P50 and environmental and anthropogenic covariates, as well as spatial autocorrelation in the distribution of P50. This approach has recently been used to model the distribution of AMR in terrestrial animals in low-income and middle-income countries26. Although there is an inevitable trade-off in improved accuracy at the expense of reduced model interpretability, we chose an ensemble approach for prediction accuracy as the focus of our study was to produce the best possible maps of AMR rather than",
+      "textSha256": "3783c897a4819239e00408447961d1dff6b07dc6ce5243f4843817742a56bae7",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:3aee15cd5d2bd2a21a35fdb9280b396b3e294e702e088b9498c891b85f5c35ba",
+      "text": "One-way analysis of variance (ANOVA) tests conducted on arcsine transformed P50 values were used to analyze the significance of the difference in mean P50 between survey characteristic groups, including culture or wild-caught, history of antimicrobial use, and health status of aquatic animals sampled (Supplementary Figs. S7, S8, and S10). Fisher’s exact test was used to compare prevalence between two-time points.",
+      "textSha256": "3aee15cd5d2bd2a21a35fdb9280b396b3e294e702e088b9498c891b85f5c35ba",
+      "section": "Temporal trends",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:3ee3b4f7945f88cc9cf0887ad895d8065350b08647c38f62aaf5a378a37c02c4",
+      "text": "In marine environments, a root mean square error (RMSE)-weighted ensemble model was used to map AMR. In contrast to the freshwater model, no association between marine covariates and P50 was identified, and we interpolate P50 values using survey coordinates in the marine AMR map. Surveys from inland freshwater sites were excluded. Wild-caught marine animals sampled at land-based post-harvest sites were randomly assigned coordinates to open ocean within a radius of .54 to 81 nautical miles (1 to 150 km) from their nearest coastal location (Supplementary Fig. S15). The marine data set consisted of two groups of surveys: (i) surveys from animals sampled at land-based post-harvest sites randomly assigned to open ocean; and (ii) surveys originating from marine, coastal marine, brackish water, and coastal brackish water sampling locations (Supplementary Note 4).",
+      "textSha256": "3ee3b4f7945f88cc9cf0887ad895d8065350b08647c38f62aaf5a378a37c02c4",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:4518e42cb99c74f481f804314c42304fb60159080a73722b116786a4079265a1",
+      "text": "uthern Asia may reflect inducible resistance under high environmental exposure to beta-lactam antimicrobials in this subregion, and, taken together with increasing carbapenem resistance in Aeromonas spp. recently reported from other regions40,41, may warrant further investigation.",
+      "textSha256": "4518e42cb99c74f481f804314c42304fb60159080a73722b116786a4079265a1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:55c1c72fc2f04aa71618ba908191c3abd797206d0ad37db049262601c27635d4",
+      "text": "We analyzed antimicrobial resistance in surveys at the bacterial genera level. This level of taxonomy was completely available (no missing entries) in our database, whereas the more granular bacterial species and strain level data were either not consistently provided or could not be disaggregated (143 surveys; 19%).",
+      "textSha256": "55c1c72fc2f04aa71618ba908191c3abd797206d0ad37db049262601c27635d4",
+      "section": "Data extraction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:57f3258911fc9ac4503c3b81ff0d90b6bcbdf23d0b5e2914b8e425dcd7d83fd7",
+      "text": "This study identified elevated rates of antimicrobial resistance in bacteria isolated from aquatic animals intended for human consumption in Asia. A growing aquatic food animal production industry may serve as an important pathway for transmission of resistance along the food chain with potential consequences for human health.",
+      "textSha256": "57f3258911fc9ac4503c3b81ff0d90b6bcbdf23d0b5e2914b8e425dcd7d83fd7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:5c0f4fbc2dc5651dc4ff07de939d2f9d7aa1a4bf033cba3c4f2c6e866d9b0a48",
+      "text": "thy (42%) and diseased (58%) animal samples from the surveys and our treatment of intermediately susceptible isolates as susceptible in our analysis. As drug tolerance precedes clinical resistance57, it is possible that our results underestimate non-susceptibility. Fourth, the volume of data is currently insufficient to map AMR across different study periods using spatio-temporal interpolation methods. Overall, there was an increasing volume of surveys conducted in recent years (Supplementary Fig. S4). However, when evaluated by time series that most closely partitions each of the cultured and wild-caught data sets in half (cultured: 2000 to 2010 vs. 2011 to 2018; and wild-caught: 2000 to 2009 vs. 2010 to 2016), the directionality of the regressions remained unchanged, suggesting the increasing volume of surveys does not influence the temporal trends in P50. Fifth, due to the contiguous relationship between aquatic animals and their environmental waters, the interpretation of resistance in commensal isolates such as E.coli must be contextualized as indicative of human and livestock fecal contamination32, either in origin waters or through post-harvest contamination. While character",
+      "textSha256": "5c0f4fbc2dc5651dc4ff07de939d2f9d7aa1a4bf033cba3c4f2c6e866d9b0a48",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:5d6ee5e340a86936c0f2c629dd7d1c56c0e5f7d851797c421c28e4dcd23ebb35",
+      "text": "Data analysis was conducted in R version 3.6.3 (Supplementary Software).",
+      "textSha256": "5d6ee5e340a86936c0f2c629dd7d1c56c0e5f7d851797c421c28e4dcd23ebb35",
+      "section": "Optimizing locations for future surveillance",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:5e754e53a66fc928e2fc1680eb60b0eb9ce7e89d798ae299bed87e45282e73e1",
+      "text": "izing the origin of selective pressures driving resistance is critical to risk mitigation at source, our study documents elevated resistance in bacteria from aquatic animals intended for human consumption—irrespective of origin—and can thus be interpreted as a risk to human health from contact with or consumption of aquatic animals and their products. Finally, it is notable that no surveys were available from Indonesia, despite contributing nearly 10% of global aquatic animal production. Vietnam—the fourth largest global producer of cultured fish1—represented less than 3% of all surveys. An absence of surveys from Myanmar and Laos also illustrates gaps in understanding antimicrobial resistance in aquatic food animals in Asia. Despite our broad search parameters, surveys conducted in these countries and which were either not identified in our search or not available for review could potentially influence our findings. Similarly, in the absence of systematic surveillance, reliance on passive surveillance data presents variability in survey coverage, which could introduce bias, as well as uncertainty in survey geolocation, adding potential uncertainty to predictive models (Supplementa",
+      "textSha256": "5e754e53a66fc928e2fc1680eb60b0eb9ce7e89d798ae299bed87e45282e73e1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:5f204976999704d1c221defe831622d7c5be3f32b9f0d27c8abd677fe8f2b622",
+      "text": "Antimicrobial use exerts selective pressures driving antimicrobial resistance. In terrestrial animals, a growing body of evidence has linked AMR with productivity loss and resistant infections carrying harmful consequences to animal and human health6–9. In aquaculture and fisheries—although more limited than in terrestrial animals—the evidence concerning antimicrobial resistance has also expanded over the last decade10–13. Documenting the movement of resistance determinants in aquatic settings presents challenges, and the body of evidence from which to draw conclusions on antimicrobial resistance transference between aquatic animals and humans remains very limited. Yet the aquatic food animal supply chain may be an under-appreciated route for transmission of antimicrobial-resistant bacteria and resistance genes from aquatic animals and their environment to humans14–18. Mobile genetic elements carrying resistance genes of human clinical significance have been associated with aquaculture and the aquatic environment14,18,19. Aquatic food animal supply chains are highly globalized1, facilitating the distribution of locally generated resistance at a global scale20,21. In addition, compa",
+      "textSha256": "5f204976999704d1c221defe831622d7c5be3f32b9f0d27c8abd677fe8f2b622",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:61f841558b3485ef66b48e377f570db4499f7e0b8177bc4a94cdff5b271aa178",
+      "text": "As capture fisheries production has plateaued since the early 1990s, aquaculture production has risen commensurate with global demand and now accounts for the majority (52%) of aquatic food animal production with continued expansion expected through 20301. Growth in cultured aquatic animals averaged 5.3% annually since 2001 with select countries—notably Indonesia and Bangladesh—exceeding 9% annual growth.",
+      "textSha256": "61f841558b3485ef66b48e377f570db4499f7e0b8177bc4a94cdff5b271aa178",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:672cc1d194bb8357e4fa119562d75d3378e93d7f92da34e69df7fcf4a2d8f62b",
+      "text": "We calculated the pooled prevalence of resistance from individual pathogen-drug resistance rates to report resistance in foodborne pathogens. Analysis of resistance in foodborne pathogens of aquatic animal origin (Vibrio spp., Streptococcus spp. and Aeromonas spp.) was guided by antimicrobial compounds of relevance for therapeutic use in human clinical settings. We also analyzed resistance in E.coli as a marker of potential human and terrestrial animal influence. Resistance rates were calculated for these pathogens from samples originating from marine fish, freshwater fish, and shrimp groups using The Clinical and Laboratory Standards Institute (CLSI M45 and M100) and WHO Advisory Group on Integrated Surveillance of Antimicrobial Resistance (AGISAR)62 pathogen-drug susceptibility testing guidelines (Supplementary Table S1). The 95% confidence interval was calculated on the resistance proportions.",
+      "textSha256": "672cc1d194bb8357e4fa119562d75d3378e93d7f92da34e69df7fcf4a2d8f62b",
+      "section": "AMR in foodborne pathogens",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:6b560cac417f572ec365badd9d01cd2b7b8d5ba9548b89e15059f7f3e5ecb5e6",
+      "text": "In total, 500 surveys were used to map AMR in freshwater environments. Where surveys did not provide precise sampling coordinates, we assigned coordinates at random within a geographic uncertainty range associated with the given sampling location. The uncertainty range was calculated as the mean of the distance in kilometers in the X and Y directions from the centroid to the boundaries of the smallest available administrative unit or place name provided in the survey. We used a random binarization procedure to transform the P50 values into presence (P50 = 1) and absence (P50 = 0) of resistance. We then generated and distributed pseudo-absence points to provide additional covariate values not associated with presence (P50 = 0) using stratified random sampling proportional to the human population density to account for potential P50 observation bias in more densely populated areas. Pseudo-absence points were sampled within a geographic radius of 20 to 500 km from presence points (Supplementary Note 4).",
+      "textSha256": "6b560cac417f572ec365badd9d01cd2b7b8d5ba9548b89e15059f7f3e5ecb5e6",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:6d16462d4b14372f9fc8ed9791945b4256e29fa0c3fc7d74ce2bd4c446d97fce",
+      "text": "Here, we summarize current evidence on AMR in aquatic food animals in Asia using a systematic review of point prevalence surveys. We map AMR levels at 10 km resolution, provide a baseline to monitor future AMR trends, and identify regions where future surveillance efforts should be prioritized.",
+      "textSha256": "6d16462d4b14372f9fc8ed9791945b4256e29fa0c3fc7d74ce2bd4c446d97fce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:710c3ab373933a27937467842e6a5e35fe738b1ea4160e52b1a8982749dc0c8c",
+      "text": "This marine data set (n = 322) was used to produce inverse distance weighted, natural neighbor, and ordinary kriging models. These models were subsequently stacked and weighted according to their root mean square error to capture the fit and variance of each model in the final ensemble model. The weights were taken as the inverse of the RMSE of each constituent model divided by the sum of RMSE for all models and expressed as their relative proportion in the final RMSE-weighted marine AMR ensemble model (Supplementary Table S3). A transparency function was added proportionally to the spatial kernel density of surveys at a bandwidth of 8.333 decimal degrees to reflect the density of the geographic distribution of surveys contributing to the final marine P50 map.",
+      "textSha256": "710c3ab373933a27937467842e6a5e35fe738b1ea4160e52b1a8982749dc0c8c",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:742ac1e560adbb1b6761606bfbe407a52297253829260feb8d4d9a04ea43b283",
+      "text": "Collected data included study details (record identifier, author, year of publication, country), sampling details (latitude and longitude of sample collection, sampling dates, animal species, and whether cultured or wild-caught, number and origin of samples [skin; tissue; intestinal contents; or lesion] collected, health status of animal, history of antimicrobial use), and susceptibility testing details (bacterial genera, species, and strain, number of isolates subjected to antimicrobial susceptibility testing, susceptibility testing method, breakpoints and guidelines used, drug class, compound, resistance rate) (Supplementary Note 2). Where data was missing or required clarifications, the corresponding author was contacted by email. A total of 44 emails were sent requesting clarification, and 15 responses were received (34% response rate). Records were excluded when no response could be provided by the authors, and unclear data precluded further analysis.",
+      "textSha256": "742ac1e560adbb1b6761606bfbe407a52297253829260feb8d4d9a04ea43b283",
+      "section": "Data extraction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:7576a9d31e8f7698ee2ed459c79f1bec1867cc2617bffc1323e5a191c3702d95",
+      "text": "Amongst foodborne pathogens, we observed a concerning dual-threat profile, marked by high rates of resistance to first-line antimicrobial classes and, for Vibrio and Aeromonas spp., moderate to high rates of resistance to antimicrobial classes of last-resort reserved for treatment of multi-drug resistant pathogens.",
+      "textSha256": "7576a9d31e8f7698ee2ed459c79f1bec1867cc2617bffc1323e5a191c3702d95",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:761dc9d7c6bbf6a47e66866f7957809b188d29cc0843c679f166ad4a4e8d207d",
+      "text": "We used the percentage of antimicrobial compounds in each survey with resistance rates exceeding 50% (P50) as a summary metric of multi-drug resistance. The P50 metric was used in the analysis of temporal trends and for geospatial modeling. We compared P50 with two additional metrics: P30 (calculated as the percentage of antimicrobial compounds in each survey with resistance exceeding 30%) and mean resistance (calculated as the total number of resistant isolates divided by the number of isolates * the number of antibiotics tested in each survey). Across all surveys, there is a positive correlation between P50 and mean resistance (Pearson’s correlation coefficient = 0.9596) (Supplementary Note 3; Supplementary Fig. S19). Temporal trends in the P50 for each survey from cultured and wild-caught aquatic food animals were analyzed using generalized linear model regressions with quasibinomial error distribution weighted by the log of the number of isolates in each survey subjected to susceptibility testing. Root mean square error (RMSE) was used to evaluate the goodness of fit for the temporal trends regression models. RMSE indicated model fits were moderate (RMSEcultured = 0.223; and RM",
+      "textSha256": "761dc9d7c6bbf6a47e66866f7957809b188d29cc0843c679f166ad4a4e8d207d",
+      "section": "Temporal trends",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:767900753854eccd869afcd041939aeaea0c3aba90a59d9d5b8d7d7e74bd9f12",
+      "text": "Previous work has shown that bacterial foodborne disease attributable to aquatic animal consumption contributes a non-negligible burden to human morbidity51,52. In this context, the high rates of resistance to multiple classes of critically important antimicrobials in aquatic animal foodborne pathogens in our study raise urgent concerns regarding both therapeutic efficacy of first-line antimicrobials and the further erosion of last-resort therapeutic options for multi-drug resistant infections resulting in severe disease.",
+      "textSha256": "767900753854eccd869afcd041939aeaea0c3aba90a59d9d5b8d7d7e74bd9f12",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:7caad953b142e9a29b241e4b9e257bf325ad333d8540e45ca8282ee5113a0b7b",
+      "text": "As with any modeling study, our analyses come with limitations. First, point prevalence surveys, although numerous in the study (n = 749), present an inherent challenge to standardization of data from susceptibility testing that are subject to variability in methodologies and protocols resulting in uncertainties55. Second, the resistance across species within bacterial genera can vary markedly. Our analyses of drug resistance were conducted at the bacterial genera level—the most granular level at which complete data were available. Although analysis of trends at the bacterial species level may be valuable in context-specific settings, the aim of our study was rather to document temporal trends over twenty years in Asia across a broad range of bacteria. Third, our study includes samples originating from both healthy and diseased animals. An over-representation of samples from diseased animals associated with treatment failure could present a bias toward higher resistance rates56. Indeed, samples from diseased animals had higher median P50 values than samples from healthy animals. However, any influence on resistance across the study is likely moderated by a balanced mix between heal",
+      "textSha256": "7caad953b142e9a29b241e4b9e257bf325ad333d8540e45ca8282ee5113a0b7b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:8277d44b3e5dc6b56014561a2438330d6e42b87f5b041af2a34fe23eff88d9a2",
+      "text": "Elevated colistin resistance in Gram-negative bacteria from aquatic animals observed in this study mirrored high rates identified in terrestrial animals in Asia over a similar study period26. Colistin resistance across a breadth of bacterial genera in Asia may reflect both intrinsic and acquired resistance mechanisms. Intrinsic resistance to polymyxins in Gram-negative bacteria has been documented47. The possibility that a proportion of the colistin resistance identified is acquired cannot be ruled out, particularly through plasmid-mediated transfer amongst members of the Enterobacteriaceae family48. Such resistance may be attributable to the prolific use of colistin and other polymyxins in the region, which is only recently evolving through national regulatory action, and the possible recruitment of mcr-family mobile resistance determinants, their broad dissemination through horizontal gene transfer, and the wide distribution potential of aquatic environments14,48,49. Indeed, the distribution mechanics of AMR in aquatic systems under differing hydrological conditions is an expanding area of research that holds the promise of contributing to an enhanced understanding of AMR risk ac",
+      "textSha256": "8277d44b3e5dc6b56014561a2438330d6e42b87f5b041af2a34fe23eff88d9a2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:87b31291c6b63a0390c7fb19d968185475ffb8f2867f97ea301b57064cd03a7a",
+      "text": "SEwild caught = 0.235), consistent with both the scattered nature and scarcity of the data. The 95% confidence intervals were generated as the fitted values +/− 1.96 * standard error of the fitted value.",
+      "textSha256": "87b31291c6b63a0390c7fb19d968185475ffb8f2867f97ea301b57064cd03a7a",
+      "section": "Temporal trends",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:93004eaa987fc716f129f458c13273af587ffd0435d3ebc537430870636a0e32",
+      "text": "We followed an approach proposed by Zhao et al.72 that exploits a key feature associated with each additional survey conducted, reducing the uncertainty of the geospatial model in its surrounding area. The survey locations were optimized to reduce uncertainty as quantified through the “need for surveillance” index, thereby maximizing information gained for each successive survey (Supplementary Note 4).",
+      "textSha256": "93004eaa987fc716f129f458c13273af587ffd0435d3ebc537430870636a0e32",
+      "section": "Optimizing locations for future surveillance",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:9e8b21e66b17b561ffa845a95647928690a4011b91492a765454afaa8a72b526",
+      "text": "across diverse bacterial genera with the consequent loss of this critically important collection of cephalosporins.",
+      "textSha256": "9e8b21e66b17b561ffa845a95647928690a4011b91492a765454afaa8a72b526",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:9ea6c9aeebbc4479cb54b85d5c33344e11735951c088829f1b47b06171d52068",
+      "text": "Further information on research design is available in the Nature Research Reporting Summary linked to this article.",
+      "textSha256": "9ea6c9aeebbc4479cb54b85d5c33344e11735951c088829f1b47b06171d52068",
+      "section": "Reporting summary",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:a23aad9cb4f7e03760ebef1f810f56cc9e49e7459da4edc4610f872e8a5c8414",
+      "text": "We identify 50 hypothetical future survey locations prioritized to maximize the knowledge gained over the current map of resistance from freshwater in Asia. Weighting the uncertainty in predicted resistance by the product of human population density and inland aquaculture production prioritizes future surveillance effort to locations where potential multi-drug resistance exposure risk and impact on human health and the aquaculture industry may be most significant (Supplementary Note 4). China and India together account for 72% of future surveys, reflecting their comparatively high population density and predominant role globally—first and second, respectively—in inland aquaculture production2. Our approach is scalable to individual country contexts and presents an opportunity to fill national or sub-national knowledge gaps and inform interventions and stewardship under resource-limited settings by maximizing information gained through targeted surveillance.",
+      "textSha256": "a23aad9cb4f7e03760ebef1f810f56cc9e49e7459da4edc4610f872e8a5c8414",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:a4288daa63f8ce5a3aa4a41ae053fd53cfcf38c1e8ba3c7705bc72c5dab86614",
+      "text": "We used the “need for surveillance” index map for freshwater AMR to identify locations for 50 hypothetical surveys—the rounded mean number of annual surveys between 2010 and 2019—that could be conducted across Asia next year. The “need for surveillance” index was calculated as the product of the uncertainty from the spatial interpolation, human population density70, and inland aquaculture production volume2. Human population and aquaculture production terms were standardized to range between 0 and 1 to give equal importance in determining the locations of future surveys. This function weights the necessity for surveillance to locations where the potential exposure risk and impact of AMR is greatest on the aquaculture industry and human health—via local consumption71 and the cyclical exchange of resistant bacteria and their determinants across humans, aquaculture, and the aquatic environment.",
+      "textSha256": "a4288daa63f8ce5a3aa4a41ae053fd53cfcf38c1e8ba3c7705bc72c5dab86614",
+      "section": "Optimizing locations for future surveillance",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:a5a4c99770b7143b6ad6b9b9760278893f182c5237352a501032c8acc6a296dc",
+      "text": "We reviewed and mapped antimicrobial resistance in aquatic food animals in Asia during a period of substantial industry growth. Our findings indicate that between 2000 and 2018, antimicrobial resistance in bacteria from cultured aquatic food animals was stable (33%) while the resistance from wild-caught aquatic food animals decreased sharply (52% to 22%). These trends represent currently available evidence from point prevalence surveys, which serve as a surrogate in the absence of systematic surveillance and should be interpreted cautiously. Structured, systematic surveillance will be imperative to document trends in multi-drug resistance at the sub-national level in the future.",
+      "textSha256": "a5a4c99770b7143b6ad6b9b9760278893f182c5237352a501032c8acc6a296dc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:b86c9ced3e5e1c8bc26e2c859d0caba9557d26e6e7a30a225d7be6d1897227d7",
+      "text": "Temporal trends in P50 rates reflect resistance across multiple bacteria, aquatic animal species, production contexts, and subregions in Asia. Production dynamics, antimicrobial exposure intensity, and regulatory standards, amongst other factors, may be highly variable by location and at timescales shorter than the duration of our analysis. Consequently, these trends may not capture more granular country-level resistance profiles in select pathogen species from specific aquatic animal production settings (Supplementary Fig. S11).",
+      "textSha256": "b86c9ced3e5e1c8bc26e2c859d0caba9557d26e6e7a30a225d7be6d1897227d7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:baba3830e8ed288e10b1ec9a4b4d423ccfd755edc91b35b6271b120f8a8129aa",
+      "text": "Rising AMR rates are expected to disproportionately affect low-income and middle-income countries, jeopardizing development gains in vulnerable communities, widening economic inequality, and contributing to a rise in extreme poverty by 203022. And resistance in pathogens of production significance may reduce treatment options in commercial aquaculture, with potential implications for food security and nutrition13,23,24.",
+      "textSha256": "baba3830e8ed288e10b1ec9a4b4d423ccfd755edc91b35b6271b120f8a8129aa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:bb617e0563e0866902856473b001798e7a8dce926ae35445bd49fb020b6d962e",
+      "text": "In the first step, environmental and anthropogenic covariates relevant to the freshwater environment were used to train three child models to quantify the association between P50 and these covariates. The 13 covariates were: accessibility to cities; gross domestic product; irrigated land percentage; minimum monthly temperature; terrestrial livestock P50; terrestrial livestock antimicrobial use; human population density; and population densities of cattle, pigs raised intensively, pigs raised semi-intensively, pigs raised extensively, chickens raised intensively, and chickens raised extensively (Supplementary Fig. S13 and Table S2). Child models included boosted regression trees (BRT)65; least absolute shrinkage and selection operator applied to logistic regression (LASSO-GLM)66; and overlapped grouped LASSO penalties for General Additive Models selection (LASSO-GAM)67 (Supplementary Fig. S14). BRT models have demonstrated good predictive performance in handling non-linear relationships and interactions amongst a diverse set of covariates and have been frequently used to model disease distribution25,65,68,69. By generating and combining a collection of models (decision trees) in a s",
+      "textSha256": "bb617e0563e0866902856473b001798e7a8dce926ae35445bd49fb020b6d962e",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:c0606e86807081ed235dc2210233d25c05e3fe263e8659d011e48b2ca27cea7b",
+      "text": "The systematic review identified 749 point prevalence surveys reporting antimicrobial resistance rates in aquatic food animals in Asia published between 2000 and 2019. We extracted 12,698 resistance rates representing 11,289 isolates and 45 bacterial genera (Supplementary Figs. S1 and S2; Supplementary Data 1). Eastern Asia accounted for 50.6% (n = 379) of surveys; Western and Southern Asia, 30.7% (n = 230); and South-eastern Asia, 18.7% (n = 140). China, India, and Turkey together contributed nearly two-thirds of all point prevalence surveys across Asia. China alone represented 37.9% (n = 284) of surveys, a fraction that expanded over the last decade. India and Turkey each contributed 12.5% (n = 94) of surveys (Supplementary Figs. S3–S5).",
+      "textSha256": "c0606e86807081ed235dc2210233d25c05e3fe263e8659d011e48b2ca27cea7b",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:c7f4dccc848824f6824a042697f5bd265776c92394bbd1ccb59250918490b838",
+      "text": "The rapid growth in animal protein production has been facilitated by a transition from extensive to intensive farming, which in terrestrial food animal sectors has historically been accompanied by the increasing use of antimicrobials3,4. As a result of this global shift in animal production, and growing demand for animal-source foods, the terrestrial and aquatic food animal production industries have emerged as the largest consumer by volume (73.7% and 5.7%, respectively) of antimicrobials globally3–5. In aquaculture, some species of fish, such as catfish, are associated with antimicrobial use rates per kilogram that exceed those in terrestrial animals and humans5.",
+      "textSha256": "c7f4dccc848824f6824a042697f5bd265776c92394bbd1ccb59250918490b838",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:dada5796cbf2dd3995c24d5fbc89dc046d9c05c618e5778e9258873dd78b98db",
+      "text": "The five most frequently isolated bacteria genera identified in our review—Vibrio, Aeromonas, Streptococcus, Edwardsiella, and Escherichia (E.coli)—together accounted for 68.5% of surveys. Vibrio spp. (n = 191) and Aeromonas spp. (n = 174) contributed nearly half of all surveys.",
+      "textSha256": "dada5796cbf2dd3995c24d5fbc89dc046d9c05c618e5778e9258873dd78b98db",
+      "section": "AMR profiles in foodborne pathogens",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:e93ee2318a6e58184fea70d56d0328a81bae1a41a5eaa02c84ce9078c4c8a8ea",
+      "text": "Our results are consistent with an analysis of antimicrobial resistance in aquaculture-derived bacteria from forty countries, nearly half of which in Asia, which identified a global mean multi-antibiotic resistance index of .25, and a higher index (>.35) in low-income and middle-income countries in Asia27. Although antimicrobial use in surveys from cultured animals was most frequently unspecified, in the limited surveys that recorded whether on-farm antimicrobials were either used or not used (n = 63; 11%), use was associated with higher multi-drug resistance than the absence of use (p < .001) (Supplementary Fig. S8). The combined effect of multi-source antimicrobial introduction15 and persistence30,31 in aquaculture waters and sediments may present a consistent selective pressure facilitating the maintenance of an elevated level of antimicrobial resistance.",
+      "textSha256": "e93ee2318a6e58184fea70d56d0328a81bae1a41a5eaa02c84ce9078c4c8a8ea",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:eb4933986b9c9909210780a2c1a77dbffb704ebb40cd7226c0c27067d2bcd67f",
+      "text": "Declining resistance observed in bacteria from wild-caught aquatic animals could be associated with reduced human and livestock fecal pollution exposure in wild-caught animals over time. Anthropogenic influences such as human and livestock fecal pollution have been positively associated with antimicrobial resistance gene frequency32,33, and in these surveys, we observed a negative correlation between multi-drug resistance and the World Bank basic sanitation index34 (Supplementary Fig. S9). In addition, surveys from the first half of the study period held a significantly higher proportion of diseased animals than those from the latter half, and disease was positively associated with resistance (Supplementary Fig. S10). Importantly, these findings must be considered in the context of relatively scarce point prevalence surveys (11%, n = 81) attributable to capture fisheries. Other contributions—including improved wastewater management and regulatory action—cannot be ruled out and future studies will be valuable in documenting resistance trends and their influencing factors in capture fisheries.",
+      "textSha256": "eb4933986b9c9909210780a2c1a77dbffb704ebb40cd7226c0c27067d2bcd67f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:f2ebf57e01c27b1d0fdb4804ba1cc8471e5a5c96741cb3e34637031ee993b5c9",
+      "text": "equential stepwise fashion, boosting reduces both bias and variance while protecting against model overfitting. In addition, BRT models are insensitive to outliers65. LASSO regression models—here applied to GLM and GAM—facilitate efficient covariate selection by shrinking some regression coefficients and setting others with minor contributions to zero. These features enable a robust selection of covariates, reducing model complexity and strengthening predictive performance. Child models were fitted using three-fold spatial cross-validation aligned to the Asia sub-regions in our study (Supplementary Fig. S3). This cross-validation procedure takes observations from the training and validation sets which are geographically independent, guarding against overfitting and selection of models with poor capacity to predict to new areas68. Models were bootstrapped 10 times to account for variability introduced in the geographic assignment, the random binarization of P50 values, and the stratified random sampling of pseudo-absence points. The mean value of the area under the receiver operator characteristic curve (AUC) for all bootstraps was used to evaluate model predictive ability.",
+      "textSha256": "f2ebf57e01c27b1d0fdb4804ba1cc8471e5a5c96741cb3e34637031ee993b5c9",
+      "section": "Geospatial modeling",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:f438c914d1b749a93aab9d982cd70e8e2ffc0a35cbaa6751d173bf9e752369aa",
+      "text": "In marine coastal environments, the highest rates of AMR were identified in northeastern China on the Yellow and East China Seas; southern China and central Vietnam on the South China Sea; southern India on the Arabian Sea and the Bay of Bengal between southern India and northern Sri Lanka; and the eastern Mediterranean Sea on the coast of Lebanon. Lower AMR rates were observed along Thailand and Malaysian coastal waters both on the Gulf of Thailand and the Andaman Sea. Aquaculture production has been correlated with aminoglycoside resistance gene abundance along estuarine waters of coastal China53. High rates of AMR in waters also identified as carrying the highest potential for marine aquaculture productivity54, such as the coastal waters of Hainan Island on the South China Sea, may help prioritize surveillance in an industry poised for substantial growth. However, marine predicted values should be interpreted with caution, given the comparatively limited availability of marine surveys overall (n = 322) and an absence of surveys from countries such as Indonesia with sizeable marine aquaculture and nearshore marine fisheries industries.",
+      "textSha256": "f438c914d1b749a93aab9d982cd70e8e2ffc0a35cbaa6751d173bf9e752369aa",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:f51d9312c86125c36d6b23ff393c13157b1283581874d662205ba5ed868a1594",
+      "text": "Hotspots of AMR in freshwater environments were predicted along several of the region’s great river systems, including the Yangtze River, and the estuaries of the Mekong and Nile Rivers. Low rates of AMR were predicted in Japan and South Korea. In these countries, the predictions were associated with high uncertainty (Supplementary Fig. S18). In our freshwater data set, South Korea contributed 2.4% of surveys and there were no surveys from Japan. Consequently, predictions in these two countries should be interpreted cautiously, requiring validation through additional surveillance. However, low rates of AMR could indicate less influence from human and livestock fecal pollution. Low AMR may also reflect comparatively lower rates of integrated livestock-aquaculture farming, enhanced environmental pollution regulatory capacities, and a heightened awareness of antimicrobial stewardship principles in these countries. Low AMR in the peri-urban environment of Guangzhou in southern China was unexpected considering the comparatively dense human population, prevalence of integrated livestock-aquaculture farming systems, and broad agricultural and human connectivity with the aquatic environmen",
+      "textSha256": "f51d9312c86125c36d6b23ff393c13157b1283581874d662205ba5ed868a1594",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:f99b1b52c3cb3944fceee8313b646b4672633c9d29ce087f59c36af488890ef6",
+      "text": "Strengthening surveillance to guide AMR interventions is a challenge across sectors. This challenge is particularly acute in the aquaculture and fisheries industry. Presently, even the most heavily consumed aquatic animals globally—freshwater and marine fish—are generally not subject to systematic foodborne pathogen surveillance. Point prevalence surveys provide evidence at discrete geographic and temporal scales and have been used to characterize the global distribution and burden of infectious disease in humans25 and AMR in terrestrial animals26. These surveys may serve as a surrogate in the absence of routine, systematic surveillance, collectively providing a mosaic portrait of antimicrobial resistance trends. Enhanced documentation of AMR trends could then inform targeted surveillance programs and interventions in the world’s most productive aquaculture and fisheries region20,23,27.",
+      "textSha256": "f99b1b52c3cb3944fceee8313b646b4672633c9d29ce087f59c36af488890ef6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:fb4d8931ac654adef682c1bd5bd0700394c06ac0309a16766781e35c5da4340f",
+      "text": "We searched PubMed, Web of Science, Scopus, the China National Knowledge Infrastructure database, and grey literature repositories (AGRIS, CGIAR FISH, IFPRI, WorldFish) for point prevalence surveys (PPS) of phenotypic antimicrobial resistance in bacteria isolated from aquatic animals for human consumption in Asia. The search identified surveys published between January 1, 2000, and September 30, 2019, with samples originating from cultured or wild-caught aquatic animals or their products for human consumption. Reviews and meta-analyses were excluded, as were studies with samples originated from bivalve molluscs or ornamental fish (Supplementary Note 1; Supplementary Data 2). The literature search and systematic review were guided by the Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement and research synthesis norms61 (Supplementary Table S4).",
+      "textSha256": "fb4d8931ac654adef682c1bd5bd0700394c06ac0309a16766781e35c5da4340f",
+      "section": "Literature review",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1038/s41467-021-25655-8:ff80c1c261a501d4ff068a5bc83af8fffadadce2299754073f48ef6f78adb357",
+      "text": "Mean foodborne pathogen resistance to carbapenems was low (2.8%, 95% CI 2 to 4%), with the exception of Aeromonas spp. In Aeromonas spp. across all regions, carbapenem resistance increased from 5.1% (95% CI 2 to 8%) before 2010 to 51.1% (95% CI 43 to 60%) after 2010 (p < 0.0001). Aeromonas spp. in Western and Southern Asia exhibited elevated resistance compared with other subregions, particularly in samples originating from freshwater and marine fish. In these aquatic food animals across all years, mean carbapenem resistance in Aeromonas spp. was 40.3% (95% CI 33 to 48%), aztreonam resistance was 56.6% (95% CI 46 to 67%), and mean resistance to third-generation and fourth-generation cephalosporins was 69.6% (95% CI 65 to 75%).",
+      "textSha256": "ff80c1c261a501d4ff068a5bc83af8fffadadce2299754073f48ef6f78adb357",
+      "section": "AMR profiles in foodborne pathogens",
+      "source": {
+        "pmcid": "PMC8433129",
+        "doi": "10.1038/s41467-021-25655-8",
+        "url": "https://doi.org/10.1038/s41467-021-25655-8",
+        "title": "Twenty-year trends in antimicrobial resistance from aquaculture and fisheries in Asia",
+        "authors": [
+          "Daniel Schar",
+          "Cheng Zhao",
+          "Yu Wang",
+          "D. G. Joakim Larsson",
+          "Marius Gilbert",
+          "Thomas P. Van Boeckel"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8433129/fullTextXML",
+        "retrievalSha256": "b88a06ffca88a8d3afc6601be07fa4532f15c75cbfe0ec1ae1b4f6c5cdab1772"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

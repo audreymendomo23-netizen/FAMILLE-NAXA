@@ -1,0 +1,68 @@
+[
+  {
+    "doi": "10.5897/ajb2004.000-2056",
+    "result": "rejected",
+    "category": "identity",
+    "reason": "document DOI absent or conflicting"
+  },
+  {
+    "doi": "10.3390/su7055875",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.1371/journal.pone.0177675",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.1038/s41467-024-49556-8",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.3390/agronomy8120285",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.5772/intechopen.69073",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.1038/s41598-019-40081-z",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.1155/2019/5794869",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.1007/s00436-019-06343-5",
+    "result": "rejected",
+    "category": "identity",
+    "reason": "title mismatch"
+  },
+  {
+    "doi": "10.5402/2012/916845",
+    "result": "rejected",
+    "category": "rights",
+    "reason": "document rights unresolved"
+  },
+  {
+    "doi": "10.3390/agronomy14081615",
+    "result": "blocked",
+    "category": "rate_limit",
+    "reason": "content HTTP 429"
+  }
+]

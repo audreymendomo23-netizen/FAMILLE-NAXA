@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "fr": "manioc sécheresse",
+      "en": "cassava drought",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 1,
+      "sharedConcepts": [
+        "cassava",
+        "drought"
+      ]
+    },
+    {
+      "fr": "volaille alimentation animale",
+      "en": "poultry feed",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 0,
+      "sharedConcepts": [
+        "feed",
+        "poultry"
+      ]
+    },
+    {
+      "fr": "pisciculture",
+      "en": "aquaculture",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 1,
+      "sharedConcepts": [
+        "aquaculture"
+      ]
+    },
+    {
+      "fr": "sol irrigation",
+      "en": "soil irrigation",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 1,
+      "sharedConcepts": [
+        "irrigation",
+        "soil"
+      ]
+    },
+    {
+      "fr": "maïs rendement",
+      "en": "maize yield",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 1,
+      "sharedConcepts": [
+        "maize",
+        "yield"
+      ]
+    },
+    {
+      "fr": "stockage aflatoxine",
+      "en": "storage aflatoxin",
+      "frHits": 5,
+      "enHits": 5,
+      "overlapDois": 1,
+      "sharedConcepts": [
+        "aflatoxin",
+        "storage"
+      ]
+    }
+  ],
+  "scientificAccuracyEstablished": false
+}

@@ -1,0 +1,704 @@
+{
+  "source": {
+    "pmcid": "PMC7282919",
+    "doi": "10.1098/rspb.2020.0184",
+    "url": "https://doi.org/10.1098/rspb.2020.0184",
+    "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+    "authors": [
+      "William Bernard Perry",
+      "Elle Lindsay",
+      "Christopher James Payne",
+      "Christopher Brodie",
+      "Raminta Kazlauskaite"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+    "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+  },
+  "fragments": [
+    {
+      "id": "10.1098/rspb.2020.0184:0b98aa100da31387e8c9a403496164033453bdedd47ad0aaeeccd5d4a555ef3f",
+      "text": "RAS and biofloc technology (BFT) are forms of aquaculture which use microbial communities to minimize excess nutrients and pathogens in rearing water (figure 4). In these systems, microbial reconditioning of the rearing water is vital as fish are stocked at high densities, resulting in elevated levels of organic material, which can promote microbial growth [95]. Selection of competitive, slow-growing K-strategist bacteria shifts the community from autotrophy to heterotrophy activity. Such shifts allow for a microbial community which maintains both water quality, through nutrient recycling, and inhibits the growth of fast-growing, opportunistic r-strategists, which include many bacterial pathogens such as Aeromonas sp. [96,97]. RAS and BFT could therefore be combined with vaccination against bacterial pathogens such as Aeromonas sp., as previously discussed, to reduce infections. The selection of K-strategist microbial communities differ between RAS and BFT. In RAS; K-selection is achieved by passing rearing water through heterotrophic biofilters [98], whereas in BFT, a high carbon to nitrogen ratio within rearing water is conditioned by the addition of carbohydrate sources, favouri",
+      "textSha256": "0b98aa100da31387e8c9a403496164033453bdedd47ad0aaeeccd5d4a555ef3f",
+      "section": "Manipulating environmental microbiota",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:0e5cec5cc4ff6553eb5ef7a4bdebadc84d911d1fcc5bf7a3d7a9cd423f48704c",
+      "text": "Changes in abiotic conditions in the water column propagate into the gut, as seen with dissolved oxygen concentration [8]. Such parameters are hard to control within the natural environment, but closed-loop systems provide consistent abiotic conditions, and allow for other variables, such as hologenome (figure 4c), to be manipulated with greater ease. The effect of many important physiochemical water properties (e.g. nitrate, ammonia and phosphate) on the teleost gut microbiome has not been studied, however, let alone how these properties interact [112]. Salinity is another important physiochemical property for the gut microbiome in many aquaculture species. When Atlantic salmon transition from freshwater to saltwater, individuals can experience a 100-fold increase in gut bacteria, combined with a shift in dominant microbial taxa [113]. Increasing salinity in RAS systems can, however, negatively impact nitrate removal in bioreactors [114], highlighting the importance of understanding interacting physiochemical properties.",
+      "textSha256": "0e5cec5cc4ff6553eb5ef7a4bdebadc84d911d1fcc5bf7a3d7a9cd423f48704c",
+      "section": "Controlling environmental variables",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:13c3ae9d86952eb4bbefc2eaef1881b371456f8b8eb534b6cab331cf75e99a03",
+      "text": "Gut microbial communities have strong links to immunity [48], which is pertinent in fish as they are in constant contact with water, a source of pathogenic and opportunistic commensal microbes [49]. In addition to this, fish cultured intensively are often stocked at high densities, allowing for easier transmission of microbes. Therefore, a microbially diverse gut microbiome in aquaculture is important to prevent unfavourable microbial colonization [50], and although the mechanisms are not fully understood, some key processes have been identified. For example, Bacillus and Lactobacillus, two common probiotic genera of bacteria used in aquaculture, are able to stimulate expression of inflammatory cytokines in the fish gut [51], increase the number of mucus layer producing goblet cells [52] and increase phagocytic activity [53]. Furthermore, comparison in gene expression between gnotobiotic zebrafish (Danio rerio) and conventionally reared zebrafish has shown bacteria induced expression of myeloperoxidase, an enzyme that allows neutrophil granulocytes to carry out antimicrobial activity [54]. Colonizing microbes can also modulate host gene expression to create favourable gut environme",
+      "textSha256": "13c3ae9d86952eb4bbefc2eaef1881b371456f8b8eb534b6cab331cf75e99a03",
+      "section": "Immunity",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:3aae04c75ea2a03aea3fc5876d54005a850c384d5c57bb21378d16c1918e7dd9",
+      "text": "Within aquaculture, selection has been applied routinely to increase production by enhancing desirable traits such as growth and disease resilience [79,80]. Recent evidence suggests, however, that host genetics plays a fundamental role in determining the gut microbiota in fish [81]. The ‘hologenome’ concept proposes that the host organism, along with their commensal microbial community, form one unit of selection [82]. Host physiology, for example, is determined in part by the host's genome and has the ability to shift gut microbiome composition, as demonstrated in zebrafish, whereby host neural activity and subsequent gut motility is able to destabilize microbial communities [46] (figure 3c). Although not described in teleosts, the reverse has also been seen, whereby microbial communities are able to regulate the host's gut through: (i) serotonin signalling [83,84], (ii) macrophages and enteric neurons interactions [85], (iii) metabolism of bile salts [86] and possibly, (iv) metabolism of short-chain fatty acids such as butyrate [87]. The host–microbe relationship means that traits selected during breeding programmes may be traits from the hologenome. Pyrosequencing studies have a",
+      "textSha256": "3aae04c75ea2a03aea3fc5876d54005a850c384d5c57bb21378d16c1918e7dd9",
+      "section": "Artificial selection",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:4c589060458f899fbf350e6854994c46e87a4cf1a704d92b8d6b5dd71487e17c",
+      "text": "Finally, there are many areas in which synergies between gut microbiomes and aquaculture can be made. These have been highlighted through the review, but, in summary, include a better understanding of the gut microbiome with respect to insect-based feeds, vaccination, mechanism of pro- and prebiotics, artificial selection on the hologenome, in-water bacteriophages in RAS/BFT, physiochemical properties of water and dysbiosis as a biomarker.",
+      "textSha256": "4c589060458f899fbf350e6854994c46e87a4cf1a704d92b8d6b5dd71487e17c",
+      "section": "Conclusion and future applications",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:758d166d9efedc8613afac97149681fb941ededf054656e1fcd192f1160e15d8",
+      "text": "lso shown significant changes in the microbial community composition of genetically improved fish compared with domesticated individuals [88,89]. Artificial selection has also been demonstrated on single species of bacteria, with Aeromonas veronii selected to exhibit greater colonization success in gnotobiotic zebrafish [90]. Environmental filtering of the reservoir of bacteria surrounding the fish generates the potential for improving colonization success of commensal bacteria. Currently, bacterial communities selected by breeding programmes could be neutral, sympathetic or antagonistic to the goals of artificial selection, and understanding this relationship will be vital in manipulating the hologenome.",
+      "textSha256": "758d166d9efedc8613afac97149681fb941ededf054656e1fcd192f1160e15d8",
+      "section": "Artificial selection",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:7604575de1298dce54c8e4f1453edd879eb7646e41b3791af36cf9a302aa3154",
+      "text": "Manipulation of microbes associated with live feed cultures is critical to the production of fish larvae as live feeds often contain opportunistic pathogens (figure 4a), resulting in stochastic mortality [64]. While traditional approaches involve non-selective, temporary methods (i.e. physical/chemical disinfection [101]), more recent efforts have shifted towards targeted manipulation through probiotics, for example, the successful use of Phenylobacterium sp., Gluconobacter sp. and Paracoccus denitrificans in rotifer (Brachionus plicatilis) production [102]. Lytic bacteriophages have also proven somewhat successful in reducing the prevalence of opportunistic pathogens, such as Vibrio sp. [103–105]. Live feed also appears to play a critical role in the delivery and establishment of colonizing gut microbiota in fish larvae upon first feeding [106]. Supplementation of live feed cultures with beneficial microbes, such as the previously mentioned Lactobacillus spp. and Pediococcus sp., has become common practice in hatcheries, with beneficial effects on growth, mucosal immunity and stress tolerance of larvae [17,107,108]. Bacteriophages and probiotics have also been applied directly to ",
+      "textSha256": "7604575de1298dce54c8e4f1453edd879eb7646e41b3791af36cf9a302aa3154",
+      "section": "Manipulating environmental microbiota",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:92efe6075833013df9cbb57315a2ed06f1265992187556c4721648531a5c2889",
+      "text": "Vaccination has become a widespread prophylactic measure applied in aquaculture to improve immune functioning and disease resilience in farmed fish [62]. One study attempted to identify potential alterations in the microbiota structure and localized immune responses caused by a novel recombinant vaccine against Aeromonas hydrophila in grass carp (Ctenopharyngodon idella) [63]. Results from their study suggest that oral vaccines can target Aeromonas sp. through activation of innate and adaptive immune defences within the intestine without causing large disturbances in non-target microbiota populations. Given the importance of the immune response in regulating the gut microbiome [64], only a small number of studies have investigated the influence of vaccines on the resident microbiota composition and function in fish, providing grounds for future study.",
+      "textSha256": "92efe6075833013df9cbb57315a2ed06f1265992187556c4721648531a5c2889",
+      "section": "Antibiotics",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:994f9d43a18965590a215c39add7a20f1a6959b4bb645919d86c44d7222cd3e1",
+      "text": "Starvation is common in the production of valuable species such as salmon [41], sea bream [42], halibut [43] and cod [44], prior to handling, transportation and harvest, but is also used as a method to improve fillet quality. However, starvation is likely to have a substantial impact on host–microbe interactions (figure 3b). Gut microbial communities of the Asian seabass (Lates calcarifer), for example, shifted markedly in response to an 8-day starvation period, causing enrichment of the phylum Bacteroidetes, but a reduction of Betaproteobacteria, resulting in transcriptional changes in both host and microbial genes [45]. Perturbation to the gut microbiome could lead to the opening of niches for other commensal or even pathogenic bacteria [46], especially if this is combined with the compromised immune system of a stressed host [47] (figure 3d). Even if all fish are terminated shortly after starvation, gut microbial community changes before termination could cause long-term impacts to the microbial composition of water and biofilters in closed recirculating aquaculture systems (RAS). RAS systems will be discussed in greater detail later in this review.",
+      "textSha256": "994f9d43a18965590a215c39add7a20f1a6959b4bb645919d86c44d7222cd3e1",
+      "section": "Starvation",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:9de75fbe00590b8ab4586254cc158df09d6958d6d1299f6af46340a8c2ad37d6",
+      "text": "The gut microbiome has long been linked with diet, yielding insights into the commensal relationship between certain microbes and host. It has been shown that the teleost gut microbiome produces a range of enzymes (carbohydrases, cellulases, phosphatases, esterases, lipases and proteases) which contribute to digestion [10,20]. More intimate relationships also exist, for example, anaerobic bacteria in the teleost gut have a role in supplying the host with volatile fatty acids [21], an end product of anaerobic fermentation that provides energy for intestinal epithelial cells [22]. Gut microbes also synthesize vitamins and amino acids in the gut of aquatic vertebrates [23,24]. For example, the amount of vitamin B12 positively correlated with the abundance of anaerobic bacteria belonging to the genera Bacteroides and Clostridium, in Nile tilapia (Oreochromis niloticus) [25]. Here, we discuss this host–microbe relationship in the context of contemporary aquaculture, with a focus on two timely issues: fishmeal and starvation.",
+      "textSha256": "9de75fbe00590b8ab4586254cc158df09d6958d6d1299f6af46340a8c2ad37d6",
+      "section": "Diet",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:a5eb1619baa53b1814c23e93cf4264d57a68409d431881c5fdd64bc3bcce58e2",
+      "text": "The use of closed-loop systems is a progression to a more intensive method of aquaculture, mirroring the progression seen in animal agriculture, and a crucial element to sustainable intensification is welfare. It is possible to measure fish welfare through physiological and behavioural indicators, with a current focus on identifying stress. The microbiome has been identified as another potential biomarker [64] due to its interaction with the host immune system, and its responsive nature to stressors [115,116]. Therefore, identifying imbalances in the gut microbiome, or dysbiosis, could be a useful predictor of stress-related syndromes, which could ultimately lead to mortality. Using non-invasive faecal samples could complement other non-invasive stress biomarkers, such as water cortisol [117], allowing for the optimization of husbandry, alerting operators to chemical (e.g. poor water quality, diet composition imbalance, accumulation of wastes), biological (e.g. overcrowding, social dominance, pathogens), physical (e.g. temperature, light, sounds, dissolved gases) or procedural (e.g. handling, transportation, grading, disease treatment) stressors [118]. More research is needed, howe",
+      "textSha256": "a5eb1619baa53b1814c23e93cf4264d57a68409d431881c5fdd64bc3bcce58e2",
+      "section": "Dysbiosis as a stress biomarker",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:b5ab2c5ec0e06dab8f047e1e92be0b99c8b2092c6af4dd29393b93389d1f140d",
+      "text": "Since its conception in the 1980s describing soil ecology [1], the term microbiome has evolved into an intensely studied area of research. In recent decades, this area has begun expanding from an anthropocentric and medically dominated field, into a taxonomically broad field, examining research questions in non-model species, from trees [2] to frogs [3], and increasingly, fish. The diversification in microbiome studies has been driven by increased access to next generation sequencing (NGS), a tool that is not reliant upon culture-based techniques, which often require previous knowledge of target microbes.",
+      "textSha256": "b5ab2c5ec0e06dab8f047e1e92be0b99c8b2092c6af4dd29393b93389d1f140d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:bd5f8b24512242b14a936bde560c1b786ab4816d7c9e109c6bc2ee8e8057dc56",
+      "text": "As most antibiotics used in aquaculture display broad-spectrum activity, they can affect both pathogens and non-target commensal microbes [58]. Oxytetracycline is one of the most widely used veterinary antibiotics, with 1500 metric tonnes applied between 2000 and 2008 to salmon aquaculture in Chile [59]. However, oxytetracycline was seen to reduce gut microbial diversity in Atlantic salmon (Salmo salar), while enriching possible opportunistic pathogens belonging to the genus Aeromonas, and leading to a high prevalence of multiple tetracycline resistance-encoding bacterial genes [60]. Long-term exposure to oxytetracycline has also been reported to negatively affect growth, immunity and nutrient digestion/metabolism in Nile tilapia (O. niloticus) through antibiotic-induced disruption to the microbiota [61], causing considerable changes in the representation of Bacteroidetes and Firmicutes.",
+      "textSha256": "bd5f8b24512242b14a936bde560c1b786ab4816d7c9e109c6bc2ee8e8057dc56",
+      "section": "Antibiotics",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:bdaf9a629f4c01639c1eccad336f642750e95e06f20138496440995021477bbe",
+      "text": "Fishmeal is an efficient energy source containing high-quality protein, as well as highly digestible essential amino and fatty acids [26], which is included in feed for a range of teleost species. Fish used in fishmeal production is, however, predominantly sourced from capture fisheries, putting pressure on already overfished stocks [13]. Despite a global decrease in fishmeal production, from an average of 6.0 million tonnes between 2001 and 2005 to 4.9 million tonnes between 2006 and 2010 [27], and growth in plant-based substitutes (e.g. wheat gluten, soya bean protein and pea protein), some aquaculture species still require a proportion of fish-sourced amino acids and proteins [28].",
+      "textSha256": "bdaf9a629f4c01639c1eccad336f642750e95e06f20138496440995021477bbe",
+      "section": "Fishmeal",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:bed60e615000893bb6a70936a436ce36698c2639aa639cedff5c5b1a3635ac18",
+      "text": "Many environmental problems plague current aquaculture practices. In addition to those already discussed, there are also issues with parasite transmission to wild fish [91], interactions between wild and escaped farmed fish [92], and release of faeces and excess feed into the environment [93]. One way to better control these problems is to remove aquaculture from ecosystems and bring it into a land-based setting [94].",
+      "textSha256": "bed60e615000893bb6a70936a436ce36698c2639aa639cedff5c5b1a3635ac18",
+      "section": "Closed aquaculture systems",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:bfe4947edb05857b1d75fed893d752755638f4fd8b2d2a0267178528692800d8",
+      "text": "nts, thereby constraining invasion by pathogens [23], while also promoting expression of proinflammatory and antiviral mediators genes, leading to higher viral resistance [55]. Reducing viral and bacterial pathogens, such as Vibrio sp. and Aeromonas sp., is important for fish health in aquaculture, and will be discussed further in the context of closed-loop systems later in the review.",
+      "textSha256": "bfe4947edb05857b1d75fed893d752755638f4fd8b2d2a0267178528692800d8",
+      "section": "Immunity",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:c1cbc1e7e6df672e6ae73f02f4b3b1208f15cf3d3afcb0763554a992f97cf7a4",
+      "text": "tank water (figure 4b); probiotics such as Bacillus spp. preventing fish mortality from Vibrio spp. infections [109] and Flavobacterium columnare-infecting phages have been shown to persist in RAS for up to 21 days [110]. Far less is known about the application of probiotics directly to tank water when compared with feed application [111]; however, and the use of bacteriophages is still in its infancy, providing potential for future research.",
+      "textSha256": "c1cbc1e7e6df672e6ae73f02f4b3b1208f15cf3d3afcb0763554a992f97cf7a4",
+      "section": "Manipulating environmental microbiota",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:c79f9db748bb581f579d04a3ec92da9571fea22ef8896e9025f8ead8a8ebf431",
+      "text": "Current findings, as summarized here, show that the teleost gut microbiome plays an important role in aquaculture, however, the literature is dominated with studies performed on mammals, leading to limited data on functional capacity of fish gut microbiomes [64]. Furthermore, a knowledge gap exists between ascertaining the composition of the microbiome and understanding its function, partly due to the complexity and variability in the ecology of teleost gastrointestinal tracts [119] and unknown bacterial taxa. More specifically, however, it has been caused by the lack of synthesis between multiple cutting-edge molecular techniques. Progression in teleost gut microbiome research will depend on combining function (RNA sequencing), composition (metabarcoding and metagenomics) and spatial distribution (fluorescence in situ hybridization). Understanding host genetic diversity (population genomics) and expression (RNA sequencing) of that diversity, all while incorporating environmental variation, will also be vital.",
+      "textSha256": "c79f9db748bb581f579d04a3ec92da9571fea22ef8896e9025f8ead8a8ebf431",
+      "section": "Conclusion and future applications",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:d47a56fe7b5339c9d9015f6cd5c3ca8209102b1a4107792d7e6e8e83183464be",
+      "text": "Insect meal is increasingly used in aquafeed as a protein source with a high nutritional value [36], and several studies have demonstrated its potential use in manipulating the gut microbiome in fish [37,38]. As insects are chitin rich, these diets have been associated with prebiotic effects, through increased representation of beneficial commensal bacteria such as Pseudomonas sp. and Lactobacillus sp., which in turn improves performance and health in some fish [37]. Despite this, however, the beneficial effects of chitin are species specific, with Atlantic cod (Gadus morhua) and several cyprinid species demonstrating increased growth rates on diets with varying levels of chitin, whereas tilapia hybrids (O. niloticus × O. aureus) and rainbow trout (Oncorhynchus mykiss) both display decreased growth rates [39]. Chitin can therefore not be described as a probiotic for all species. The influence of insect meal on microbial-mediated functions also remains underexplored, with little known about the extent to which species-specific responses to a chitin-rich diet are microbially mediated [40], offering scope for future research.",
+      "textSha256": "d47a56fe7b5339c9d9015f6cd5c3ca8209102b1a4107792d7e6e8e83183464be",
+      "section": "Fishmeal",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:d7366b2a8881c5287d060f20b0cf4aa78cfbd668a0859d03437a710e3df3bb44",
+      "text": "Research into the modulation of gut microbial communities using prebiotic compounds has expanded also. Certain dietary components have been reported to induce changes in gut morphology within the fish host, including vacuolation of enterocytes [76] and enhancing mucosal barrier integrity [77]. Improved mucosal protection and disease resilience are thought to be driven by microbes and associated microbial metabolites. Several prebiotics have been reported to manipulate the resident microbiota community of a host in favour of Firmicutes and short-chain fatty acid producing communities [78]. Mechanistic pathways remain elusive, however, with additional research required.",
+      "textSha256": "d7366b2a8881c5287d060f20b0cf4aa78cfbd668a0859d03437a710e3df3bb44",
+      "section": "Pro- and prebiotic supplementation",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:e1ab6c214753ce313604e299838e26d5f7a2e7ef4fd1bdd859ee44bf869a709c",
+      "text": "As dietary changes can alter the fish gut microbiome [29], there has been a considerable rise in the number of studies investigating the influence of alternative plant-protein sources on host–microbe interactions. Plant-protein sources have been shown to disturb the gut microbiota of some fish, with the production of antinutritional factors (factors that reduce the availability of nutrients) and antigens, impeding host resilience to stress [30], metabolism [31] and immune functioning [32]. Fish fed plant-protein-based diets can exhibit alterations in their intestinal morphology including disruption to the lamina propria and mucosal folds [33], which may modify attachment sites for commensal bacteria [34], and can therefore impact microbial composition [32,35].",
+      "textSha256": "e1ab6c214753ce313604e299838e26d5f7a2e7ef4fd1bdd859ee44bf869a709c",
+      "section": "Fishmeal",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:e5601a9f30a21ec887dc54b5e08bd45d41b906797613f162484cc954763988ed",
+      "text": "ver, in assessing the reliability and accuracy of faecal microbiome sampling in identifying stress.",
+      "textSha256": "e5601a9f30a21ec887dc54b5e08bd45d41b906797613f162484cc954763988ed",
+      "section": "Dysbiosis as a stress biomarker",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:f82065cc279545514fb83b49c9f86db74638e7abf6a037e54e4748e4f1ef7379",
+      "text": "ng heterotrophic K-strategist bacteria [99]. High-carbon conditions in BFT systems also promote nitrogen uptake into microbial biomass, which forms protein-rich bacterial ‘flocs’ that supplement feed [100].",
+      "textSha256": "f82065cc279545514fb83b49c9f86db74638e7abf6a037e54e4748e4f1ef7379",
+      "section": "Manipulating environmental microbiota",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1098/rspb.2020.0184:fb02446e50b85da4aaff1e0bc5fec3451d323af8475a535a928e00c6c62aa037",
+      "text": "The interaction between the gut microbiome and the immune system is bilateral, for example, secretory immunoglobulins in fish recognize and coat intestinal bacteria to prevent them from invading the gut epithelium [56]. Similarly, in wild three-spined stickleback (Gasterosteus aculeatus), a causal chain (diet → immunity → microbiome) was discovered, demonstrating the impact of diet on fish immunity and thus the microbial composition of the gut [57]. Understanding microbial–host–environmental interactions like this are crucial for aquaculture, where, as previously discussed, diet is often manipulated.",
+      "textSha256": "fb02446e50b85da4aaff1e0bc5fec3451d323af8475a535a928e00c6c62aa037",
+      "section": "Immunity",
+      "source": {
+        "pmcid": "PMC7282919",
+        "doi": "10.1098/rspb.2020.0184",
+        "url": "https://doi.org/10.1098/rspb.2020.0184",
+        "title": "The role of the gut microbiome in sustainable teleost aquaculture",
+        "authors": [
+          "William Bernard Perry",
+          "Elle Lindsay",
+          "Christopher James Payne",
+          "Christopher Brodie",
+          "Raminta Kazlauskaite"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1159395a6f3a42709413b185e06c0d424314c876d99335988ec2305878dedafb",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7282919&retmode=xml",
+        "retrievalSha256": "783855969f1e5438fcea2d2f5f7c77242d935df6fb05ac4560f0432c971c69a4"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}
