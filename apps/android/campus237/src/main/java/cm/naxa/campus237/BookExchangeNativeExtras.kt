@@ -29,7 +29,7 @@ internal fun bookArgs(vararg args:Pair<String,Any?>)=JSONObject().apply{args.for
 private suspend fun pngFor(context:android.content.Context,uri:Uri):String=withContext(Dispatchers.IO){
     // Decode bounds before allocating; reject unreasonable dimensions and use sampling.
     val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true}
-    context.contentResolver.openInputStream(uri)?.use{BitmapFactory.decodeStream(it,null,bounds)}?:error("PHOTO")
+    context.contentResolver.openInputStream(uri)?.use{BitmapFactory.decodeStream(it,null,bounds);Unit}?:error("PHOTO")
     require(bounds.outWidth in 1..12000&&bounds.outHeight in 1..12000)
     var sample=1;while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2560)sample*=2
     val original=context.contentResolver.openInputStream(uri)?.use{BitmapFactory.decodeStream(it,null,BitmapFactory.Options().apply{inSampleSize=sample})}?:error("PHOTO")
