@@ -8,3 +8,6 @@ dependencies { testImplementation("junit:junit:4.13.2") }
 
 android.sourceSets.getByName("androidTest").java.srcDir(rootProject.file("packages/duo-android/src/androidTest/java"))
 dependencies { androidTestImplementation("androidx.test.ext:junit:1.2.1"); androidTestImplementation("androidx.test:runner:1.6.2") }
+
+// Same interactive Compose qualification as Campus.
+dependencies { androidTestImplementation(platform("androidx.compose:compose-bom:2024.10.01")); androidTestImplementation("androidx.compose.ui:ui-test-junit4"); debugImplementation("androidx.compose.ui:ui-test-manifest") }
