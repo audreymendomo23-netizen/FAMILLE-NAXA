@@ -1,3 +1,5 @@
+import {costSources} from './cycle-costs.mjs';
+import {herdBlocked} from './herd-safety.mjs';
 // Read-only production dossiers over the canonical journals; no invented harvest, sale or certification.
 export const LOYABLE_TERRAIN='https://loyable.naxa.cm/marketplace';
 export const productionTracks={B01:'Culture végétale',B02:'Élevage',B03:'Aviculture / œufs',B04:'Production laitière',B05:'Pisciculture',B06:'Pêche',B07:'Foncier',B08:'Eau et environnement'};
@@ -25,6 +27,7 @@ export function productionDossiers(s,farmId){
 }
 export function landListingUrl(listingId){return validId(listingId)?LOYABLE_TERRAIN+'?annonce='+encodeURIComponent(listingId):null}
 export function productionOperation(s,c,p){
+ if(['production.outputCost','production.outputCommerce'].includes(c.kind))return commercialOperation(s,c,p);
  if(['production.outputRegister','production.outputEvent','production.landLeadStep'].includes(c.kind))return productionFollowthrough(s,c,p);
  const no=reason=>({ok:false,reason}),kind=c.kind,rows=kind==='production.landLead'?(s.landLeads??[]):(s.productionReviews??[]);
  if(p.confirm!==true||rows.some(r=>r.id===c.entityId||r.farmId===c.farmId&&r.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no('INVALID_PRODUCTION_REVIEW');
@@ -46,7 +49,7 @@ export function productiveSources(s,farmId){
  return [...own(s,'animalProducts',farmId).map(x=>({kind:x.type,id:x.id,date:x.date,quantity:x.quantity,unit:x.unit})),...own(s,'healthLinks',farmId).filter(x=>x.kind==='fishLot').map(x=>({kind:'fish',id:x.id,date:x.date,quantity:x.quantity,unit:'g'})),...own(s,'captures',farmId).map(x=>({kind:'capture',id:x.id,date:x.date,quantity:x.quantityG,unit:'g'}))];
 }
 export function landLeadStatus(s,lead){return (s.landLeadSteps??[]).filter(x=>x.farmId===lead.farmId&&x.leadId===lead.id).at(-1)?.action??'shortlisted_declared'}
-export function outputBalance(s,row){const events=(s.productiveOutputEvents??[]).filter(x=>x.farmId===row.farmId&&x.outputId===row.id);return {quantity:row.initialQuantity-events.filter(x=>x.action==='loss').reduce((n,e)=>n+e.quantity,0),unit:row.unit,location:events.filter(x=>x.action==='transfer').at(-1)?.location??row.location,version:events.length,commercialAuthorized:false}}
+export function outputBalance(s,row){const events=(s.productiveOutputEvents??[]).filter(x=>x.farmId===row.farmId&&x.outputId===row.id);return {quantity:row.initialQuantity-events.filter(x=>x.action==='loss').reduce((n,e)=>n+e.quantity,0)-(s.productiveCommerce??[]).filter(x=>x.farmId===row.farmId&&x.outputId===row.id&&x.action==='dispatch').reduce((n,e)=>n+e.quantity,0),unit:row.unit,location:events.filter(x=>x.action==='transfer').at(-1)?.location??row.location,version:events.length,commercialAuthorized:false}}
 function productionFollowthrough(s,c,p){
  const no=()=>({ok:false,reason:'INVALID_PRODUCTION_FOLLOWTHROUGH'}),kind=c.kind;
  const rows=kind==='production.outputRegister'?(s.productiveOutputs??[]):kind==='production.outputEvent'?(s.productiveOutputEvents??[]):(s.landLeadSteps??[]);
@@ -59,7 +62,7 @@ function productionFollowthrough(s,c,p){
  }else if(kind==='production.outputEvent'){
   const x=(s.productiveOutputs??[]).find(x=>x.id===p.outputId&&x.farmId===c.farmId),events=rows.filter(r=>r.farmId===c.farmId&&r.outputId===p.outputId);
   if(!x||!label(p.note)||p.date<x.date||events.some(e=>e.date>p.date)||p.version!==events.length)return no();
-  const bal=outputBalance(s,x);if(!['count','loss','transfer'].includes(p.action)||bal.quantity<=0)return no();
+  const bal=outputBalance(s,x);if(!['count','loss','transfer'].includes(p.action)||bal.quantity<=0||commerceView(s,x).reserved>0)return no();
   if(p.action==='transfer'){if(!label(p.location)||p.location.trim().toUpperCase()===bal.location.toUpperCase())return no();row={location:p.location.trim()}}
   else if(p.action==='count'){if(!Number.isSafeInteger(p.quantity)||p.quantity<0)return no();row={quantity:p.quantity,expectedQuantity:bal.quantity}}
   else {const count=events.at(-1);if(!count||count.action!=='count'||count.expectedQuantity!==bal.quantity||count.quantity>=bal.quantity||p.countReference!==count.reference||p.quantity!==bal.quantity-count.quantity)return no();row={quantity:p.quantity,countReference:count.reference}}
@@ -72,4 +75,41 @@ function productionFollowthrough(s,c,p){
   key='landLeadSteps';row={leadId:lead.id,action:p.action,note:p.note.trim(),evidenceReference:p.evidenceReference.trim(),rightsVerified:false};
  }
  return {ok:true,state:{...s,[key]:[...rows,{id:c.entityId,farmId:c.farmId,date:p.date,reference:p.reference.trim(),...row}],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+}
+
+export function productiveCost(s,x){const valid=new Set(costSources(s,x.farmId).map(r=>r.id)),rows=own(s,'productiveCostAllocations',x.farmId).filter(r=>r.outputId===x.id);return {totalXaf:rows.filter(r=>valid.has(r.entryId)).reduce((a,r)=>a+BigInt(r.amountXaf),0n).toString(),excluded:rows.filter(r=>!valid.has(r.entryId)).length};}
+export function commerceView(s,x){const rows=own(s,'productiveCommerce',x.farmId).filter(r=>r.outputId===x.id),active=rows.filter(r=>r.action==='reserve'&&!rows.some(q=>['cancel','dispatch'].includes(q.action)&&q.reservationId===r.id));return {version:rows.length,active,reserved:active.reduce((a,r)=>a+r.quantity,0),last:rows.at(-1),review:rows.filter(r=>['review','hold'].includes(r.action)).at(-1),declaredRevenueXaf:rows.filter(r=>r.action==='dispatch').reduce((a,r)=>a+BigInt(r.amountXaf),0n).toString()};}
+// Existing source evidence must be current; no biological threshold or verified authority is inferred.
+export function outputEvidence(s,x,date){
+ const health=own(s,'healthLinks',x.farmId);
+ if(['eggs','milk'].includes(x.sourceKind)){
+  const src=own(s,'animalProducts',x.farmId).find(r=>r.id===x.sourceId);
+  if(!src||src.heldAtRecord||herdBlocked(s,x.farmId,src.herdId,src.date)||herdBlocked(s,x.farmId,src.herdId,date))return null;
+  const q=health.filter(r=>r.kind==='animalProductQuality'&&r.targetId===src.id).at(-1);
+  return q&&q.date<=date&&q.held===false?q.id:null;
+ }
+ if(x.sourceKind==='fish'){const src=health.find(r=>r.kind==='fishLot'&&r.id===x.sourceId);return src&&src.date<=date&&src.waterId&&own(s,'waterChecks',x.farmId).some(r=>r.id===src.waterId&&r.cycleId===src.fishCycleId)?src.id:null;}
+ if(x.sourceKind==='capture'){const q=own(s,'captureCold',x.farmId).filter(r=>r.captureId===x.sourceId).at(-1);return q&&q.date<=date?q.id:null;}
+ return null;
+}
+function commercialOperation(s,c,p){
+ const no=()=>({ok:false,reason:'INVALID_PRODUCTIVE_COMMERCIAL_OPERATION'}),x=own(s,'productiveOutputs',c.farmId).find(r=>r.id===p.outputId),cost=c.kind==='production.outputCost',key=cost?'productiveCostAllocations':'productiveCommerce',rows=s[key]??[];
+ if(!x||p.confirm!==true||p.date<x.date||rows.some(r=>r.id===c.entityId||r.farmId===c.farmId&&r.reference.toUpperCase()===p.reference.trim().toUpperCase()))return no();
+ let row;
+ if(cost){const src=costSources(s,c.farmId).find(r=>r.id===p.entryId);if(!src||p.date<src.date||p.distinct!==true||!Number.isSafeInteger(p.amountXaf)||p.amountXaf<=0||BigInt(p.amountXaf)>BigInt(src.remainingXaf))return no();row={entryId:src.id,amountXaf:p.amountXaf,distinctDeclared:true};}
+ else{
+  const v=commerceView(s,x),bal=outputBalance(s,x),evidence=outputEvidence(s,x,p.date);
+  if(p.version!==v.version||v.last?.date>p.date||own(s,'productiveOutputEvents',c.farmId).some(r=>r.outputId===x.id&&r.date>p.date)||!label(p.note))return no();
+  if(p.action==='review'){if(!evidence||p.evidenceId!==evidence||!label(p.actor)||!label(p.externalReference)||v.reserved>0||bal.quantity<=0)return no();row={actor:p.actor.trim(),evidenceId:evidence,externalReference:p.externalReference.trim(),physicalVersion:bal.version,reviewStatus:'declared_only'};}
+  else if(p.action==='hold'){row={reason:p.note.trim()};}
+  else if(p.action==='cancel'){const r=v.active.find(r=>r.id===p.reservationId);if(!r)return no();row={reservationId:r.id};}
+  else{
+   const review=v.review;if(!review||review.action!=='review'||!evidence||review.evidenceId!==evidence||review.physicalVersion!==bal.version||!label(p.actor)||p.actor.trim().toUpperCase()===review.actor.toUpperCase())return no();
+   if(p.action==='reserve'){if(!Number.isSafeInteger(p.quantity)||p.quantity<=0||p.quantity>bal.quantity-v.reserved||!Number.isSafeInteger(p.amountXaf)||p.amountXaf<=0||!label(p.buyerAlias))return no();row={quantity:p.quantity,amountXaf:p.amountXaf,buyerAlias:p.buyerAlias.trim(),actor:p.actor.trim(),reviewId:review.id};}
+   else if(p.action==='dispatch'){const r=v.active.find(r=>r.id===p.reservationId);if(!r||r.reviewId!==review.id||r.quantity>bal.quantity||!label(p.externalReference))return no();row={reservationId:r.id,quantity:r.quantity,amountXaf:r.amountXaf,actor:p.actor.trim(),externalReference:p.externalReference.trim(),reviewId:review.id};}
+   else return no();
+  }
+  row={...row,action:p.action,note:p.note.trim(),unit:x.unit,paymentVerified:false,sanitaryCertified:false,remoteConfirmed:false};
+ }
+ return {ok:true,state:{...s,[key]:[...rows,{id:c.entityId,farmId:c.farmId,outputId:x.id,date:p.date,reference:p.reference.trim(),...row}],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
 }

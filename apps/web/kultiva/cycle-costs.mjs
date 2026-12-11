@@ -11,7 +11,7 @@ function eligible(s,e){
 }
 export function costSources(s,farmId){
  return (s.ledgerEntries??[]).filter(e=>e.farmId===farmId&&eligible(s,e)).map(e=>{
-  const used=(s.costAllocations??[]).filter(x=>x.farmId===farmId&&x.entryId===e.id).reduce((n,x)=>n+BigInt(x.amountXaf),0n);
+  const used=[...(s.costAllocations??[]),...(s.productiveCostAllocations??[])].filter(x=>x.farmId===farmId&&x.entryId===e.id).reduce((n,x)=>n+BigInt(x.amountXaf),0n);
   return {id:e.id,reference:e.reference,date:e.date,remainingXaf:(BigInt(e.amountXaf)-used).toString()};
  });
 }

@@ -66,3 +66,10 @@ with tempfile.TemporaryDirectory() as d:
     discover(out,reserve,lambda p,d:[] if int(p[3:])<100 else fetch(p,d),lambda _:None)
     r=json.loads(out.read_text());assert r["articles"]==4 and r["requestedArticles"]==8 and r["providers"][-1]["provider"]=="NCBI PMC"
 print("Reserved secondary acquisition budget PASS")
+
+from corpus_discovery import agricultural_title
+assert agricultural_title("Agricultural soil and maize yields")
+assert agricultural_title("Vegetable farming pest management")
+assert not agricultural_title("Community management of nocturnal polyuria")
+assert not agricultural_title("Maize extract in diabetic nephropathy")
+print("Conservative agricultural title triage PASS")

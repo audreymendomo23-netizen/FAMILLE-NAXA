@@ -9,6 +9,9 @@ data class NativeProductionDossier(val track:String,val targetId:String,val name
 @Serializable data class NativeLandLeadStep(val id:String,val farmId:String,val date:String,val reference:String,val leadId:String,val action:String,val note:String,val evidenceReference:String,val rightsVerified:Boolean=false)
 data class NativeProductiveSource(val kind:String,val id:String,val date:String,val quantity:Long,val unit:String)
 data class NativeOutputBalance(val quantity:Long,val unit:String,val location:String,val version:Int)
+@Serializable data class NativeProductiveCost(val id:String,val farmId:String,val outputId:String,val date:String,val reference:String,val entryId:String,val amountXaf:Long)
+@Serializable data class NativeProductiveCommerce(val id:String,val farmId:String,val outputId:String,val date:String,val reference:String,val action:String,val note:String,val unit:String,val actor:String?=null,val evidenceId:String?=null,val externalReference:String?=null,val physicalVersion:Int?=null,val reservationId:String?=null,val quantity:Long?=null,val amountXaf:Long?=null,val buyerAlias:String?=null,val reviewId:String?=null,val paymentVerified:Boolean=false,val sanitaryCertified:Boolean=false,val remoteConfirmed:Boolean=false)
+data class NativeCommerceView(val version:Int,val active:List<NativeProductiveCommerce>,val reserved:Long,val last:NativeProductiveCommerce?,val review:NativeProductiveCommerce?,val declaredRevenueXaf:String)
 object NativeProductionOperations{
  const val LOYABLE_TERRAIN="https://loyable.naxa.cm/marketplace"
  val tracks=mapOf("B01" to "Culture végétale","B02" to "Élevage","B03" to "Aviculture / œufs","B04" to "Production laitière","B05" to "Pisciculture","B06" to "Pêche","B07" to "Foncier","B08" to "Eau et environnement")
@@ -36,7 +39,7 @@ object NativeProductionOperations{
  }
  fun productiveSources(s:FarmState,f:String)=s.animalProducts.filter{it.farmId==f}.map{NativeProductiveSource(it.type,it.id,it.date,it.quantity,it.unit)}+s.nativeHealthLinks.filter{it.farmId==f&&it.kind=="fishLot"}.mapNotNull{it.quantity?.let{q->NativeProductiveSource("fish",it.id,it.date,q,"g")}}+s.nativeCaptures.filter{it.farmId==f}.map{NativeProductiveSource("capture",it.id,it.date,it.quantityG,"g")}
  fun landStatus(s:FarmState,lead:NativeLandLead)=s.nativeLandLeadSteps.lastOrNull{it.farmId==lead.farmId&&it.leadId==lead.id}?.action?:"shortlisted_declared"
- fun balance(s:FarmState,x:NativeProductiveOutput):NativeOutputBalance{val events=s.nativeOutputEvents.filter{it.farmId==x.farmId&&it.outputId==x.id};return NativeOutputBalance(x.initialQuantity-events.filter{it.action=="loss"}.sumOf{it.quantity?:0},x.unit,events.lastOrNull{it.action=="transfer"}?.location?:x.location,events.size)}
+ fun balance(s:FarmState,x:NativeProductiveOutput):NativeOutputBalance{val events=s.nativeOutputEvents.filter{it.farmId==x.farmId&&it.outputId==x.id};return NativeOutputBalance(x.initialQuantity-events.filter{it.action=="loss"}.sumOf{it.quantity?:0}-s.nativeProductiveCommerce.filter{it.farmId==x.farmId&&it.outputId==x.id&&it.action=="dispatch"}.sumOf{it.quantity?:0},x.unit,events.lastOrNull{it.action=="transfer"}?.location?:x.location,events.size)}
  private fun followthrough(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_PRODUCTION_FOLLOWTHROUGH")
   val next=when(c.kind){
@@ -47,7 +50,7 @@ object NativeProductionOperations{
    }
    "production.outputEvent"->{
     val x=s.nativeProductiveOutputs.find{it.id==c.lotId&&it.farmId==c.farmId}?:return no();val events=s.nativeOutputEvents.filter{it.farmId==c.farmId&&it.outputId==x.id};val bal=balance(s,x)
-    if(!label(c.name)||c.date<x.date||events.any{it.date>c.date}||c.studioSecond!=events.size.toLong()||bal.quantity<=0||s.nativeOutputEvents.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
+    if(!label(c.name)||c.date<x.date||events.any{it.date>c.date}||c.studioSecond!=events.size.toLong()||bal.quantity<=0||commerceView(s,x).reserved>0||s.nativeOutputEvents.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
     val base=NativeOutputEvent(c.entityId,c.farmId,c.date,c.reference.trim(),x.id,c.type,c.name.trim(),x.unit)
     val event=when(c.type){
      "count"->{if(c.studioValue !in 0..9007199254740991L)return no();base.copy(quantity=c.studioValue,expectedQuantity=bal.quantity)}
@@ -66,9 +69,46 @@ object NativeProductionOperations{
   }
   return FarmResult(next.copy(outbox=s.outbox+c))
  }
+ fun productiveCost(s:FarmState,x:NativeProductiveOutput):Pair<String,Int>{val valid=NativeCycleCosts.sources(s,x.farmId).map{it.id}.toSet();val rows=s.nativeProductiveCosts.filter{it.farmId==x.farmId&&it.outputId==x.id};return rows.filter{it.entryId in valid}.fold(java.math.BigInteger.ZERO){a,r->a+java.math.BigInteger.valueOf(r.amountXaf)}.toString() to rows.count{it.entryId !in valid}}
+ fun commerceView(s:FarmState,x:NativeProductiveOutput):NativeCommerceView{val rows=s.nativeProductiveCommerce.filter{it.farmId==x.farmId&&it.outputId==x.id};val active=rows.filter{r->r.action=="reserve"&&rows.none{it.action in setOf("cancel","dispatch")&&it.reservationId==r.id}};return NativeCommerceView(rows.size,active,active.sumOf{it.quantity?:0},rows.lastOrNull(),rows.lastOrNull{it.action in setOf("review","hold")},rows.filter{it.action=="dispatch"}.fold(java.math.BigInteger.ZERO){a,r->a+java.math.BigInteger.valueOf(r.amountXaf?:0)}.toString())}
+ fun outputEvidence(s:FarmState,x:NativeProductiveOutput,date:String):String?{
+  val health=s.nativeHealthLinks.filter{it.farmId==x.farmId}
+  return when(x.sourceKind){
+   "eggs","milk"->{val src=s.animalProducts.find{it.id==x.sourceId&&it.farmId==x.farmId}?:return null;if(src.heldAtRecord||NativeHerdSafety.blocked(s,x.farmId,src.herdId,src.date)||NativeHerdSafety.blocked(s,x.farmId,src.herdId,date))return null;health.lastOrNull{it.kind=="animalProductQuality"&&it.targetId==src.id}?.takeIf{it.date<=date&&it.held==false}?.id}
+   "fish"->{val src=health.find{it.kind=="fishLot"&&it.id==x.sourceId}?:return null;src.takeIf{it.date<=date&&it.waterId!=null&&s.nativePondChecks.any{r->r.farmId==x.farmId&&r.id==it.waterId&&r.cycleId==it.fishCycleId}}?.id}
+   "capture"->s.nativeCaptureCold.lastOrNull{it.farmId==x.farmId&&it.captureId==x.sourceId}?.takeIf{it.date<=date}?.id
+   else->null
+  }
+ }
+ private fun commercial(s:FarmState,c:FarmCommand):FarmResult{
+  fun no()=FarmResult(null,"INVALID_PRODUCTIVE_COMMERCIAL_OPERATION")
+  val x=s.nativeProductiveOutputs.find{it.farmId==c.farmId&&it.id==c.lotId}?:return no()
+  if(c.date<x.date)return no()
+  if(c.kind=="production.outputCost"){
+   val src=NativeCycleCosts.sources(s,c.farmId).find{it.id==c.plotId}?:return no()
+   if(c.date<src.date||c.type!="distinct_declared"||c.studioValue !in 1..src.remainingXaf||s.nativeProductiveCosts.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
+   return FarmResult(s.copy(nativeProductiveCosts=s.nativeProductiveCosts+NativeProductiveCost(c.entityId,c.farmId,x.id,c.date,c.reference.trim(),src.id,c.studioValue),outbox=s.outbox+c))
+  }
+  val v=commerceView(s,x);val bal=balance(s,x);val evidence=outputEvidence(s,x,c.date)
+  if(c.studioSecond!=v.version.toLong()||v.last?.let{it.date>c.date}==true||s.nativeOutputEvents.any{it.farmId==c.farmId&&it.outputId==x.id&&it.date>c.date}||!label(c.name)||s.nativeProductiveCommerce.any{it.id==c.entityId||it.farmId==c.farmId&&it.reference.equals(c.reference.trim(),true)})return no()
+  val base=NativeProductiveCommerce(c.entityId,c.farmId,x.id,c.date,c.reference.trim(),c.type,c.name.trim(),x.unit)
+  val event=when(c.type){
+   "review"->{if(evidence==null||c.offerId!=evidence||!label(c.buyerAlias)||!label(c.crop)||v.reserved>0||bal.quantity<=0)return no();base.copy(actor=c.buyerAlias.trim(),evidenceId=evidence,externalReference=c.crop.trim(),physicalVersion=bal.version)}
+   "hold"->base
+   "cancel"->{val r=v.active.find{it.id==c.offerId}?:return no();base.copy(reservationId=r.id)}
+   "reserve","dispatch"->{
+    val review=v.review?:return no();if(review.action!="review"||evidence==null||review.evidenceId!=evidence||review.physicalVersion!=bal.version||!label(c.buyerAlias)||c.buyerAlias.trim().equals(review.actor,true))return no()
+    if(c.type=="reserve"){if(c.studioValue !in 1..(bal.quantity-v.reserved)||c.priceXafPerKg !in 1..9007199254740991L||!label(c.crop))return no();base.copy(quantity=c.studioValue,amountXaf=c.priceXafPerKg,buyerAlias=c.crop.trim(),actor=c.buyerAlias.trim(),reviewId=review.id)}
+    else{val r=v.active.find{it.id==c.offerId}?:return no();val q=r.quantity?:return no();if(r.reviewId!=review.id||q>bal.quantity||!label(c.crop))return no();base.copy(reservationId=r.id,quantity=q,amountXaf=r.amountXaf,actor=c.buyerAlias.trim(),externalReference=c.crop.trim(),reviewId=review.id)}
+   }
+   else->return no()
+  }
+  return FarmResult(s.copy(nativeProductiveCommerce=s.nativeProductiveCommerce+event,outbox=s.outbox+c))
+ }
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_PRODUCTION_REVIEW")
   if(c.expectedVersion!=0||s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference)||c.structure!="confirmed")return no()
+  if(c.kind in setOf("production.outputCost","production.outputCommerce"))return commercial(s,c)
   if(c.kind in setOf("production.outputRegister","production.outputEvent","production.landLeadStep"))return followthrough(s,c)
   val next=if(c.kind=="production.landLead"){
    val url=listingUrl(c.lotId)?:return no()

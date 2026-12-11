@@ -1592,6 +1592,26 @@
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1692,6 +1712,26 @@
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1780,6 +1820,26 @@
         },
         {
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -1873,6 +1933,26 @@
         },
         {
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -1973,6 +2053,26 @@
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -2066,6 +2166,26 @@
         },
         {
           "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -2414,6 +2534,36 @@
         {
           "file": "CommercePartialTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -3683,6 +3833,36 @@
         },
         {
           "file": "NativeCycleCostsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/cycle-costs.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeCycleCosts.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_productive_commerce.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductiveCommerceTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }

@@ -10,7 +10,7 @@ object NativeCycleCosts{
  fun sources(s:FarmState,farmId:String):List<NativeCostSource> = s.ledgerEntries.filter{e->
   e.farmId==farmId&&e.amountXaf>0&&e.reversalOf==null&&e.sourceOrderId==null&&e.sourceAllocationId==null&&
   s.ledgerEntries.none{it.farmId==farmId&&it.reversalOf==e.id}&&s.outbox.any{it.kind=="ledger.post"&&it.farmId==farmId&&it.entityId==e.id}
- }.map{e->NativeCostSource(e.id,e.date,e.reference,e.amountXaf-s.nativeCostAllocations.filter{it.farmId==farmId&&it.entryId==e.id}.sumOf{it.amountXaf})}
+ }.map{e->NativeCostSource(e.id,e.date,e.reference,e.amountXaf-s.nativeCostAllocations.filter{it.farmId==farmId&&it.entryId==e.id}.sumOf{it.amountXaf}-s.nativeProductiveCosts.filter{it.farmId==farmId&&it.entryId==e.id}.sumOf{it.amountXaf})}
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_COST_ALLOCATION")
   val source=sources(s,c.farmId).find{it.id==c.plotId}?:return no()

@@ -4,7 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from corpus_ingest import fetch_article,SEEDS
 QUERY='OPEN_ACCESS:Y AND (LICENSE:"CC BY" OR LICENSE:"CC0") AND (TITLE_ABS:maize OR TITLE_ABS:cassava OR TITLE_ABS:plantain) AND (TITLE_ABS:agriculture OR TITLE_ABS:crop OR TITLE_ABS:disease)'
-NCBI_QUERY='(maize OR cassava OR plantain) AND (agriculture OR crop OR disease) AND open access[filter] AND "cc by license"[filter]'
+NCBI_QUERY='(maize[Title/Abstract] OR cassava[Title/Abstract] OR plantain[Title/Abstract] OR crop[Title/Abstract] OR farming[Title/Abstract]) AND (agriculture[Title/Abstract] OR crop[Title/Abstract] OR farming[Title/Abstract] OR plant disease[Title/Abstract]) AND open access[filter] AND "cc by license"[filter]'
+# Conservative title triage, not scientific validation. Uncertain titles require review outside automatic acquisition.
+def agricultural_title(title):
+    return isinstance(title,str) and bool(re.search(r'\b(maize|cassava|plantain|crop[s]?|farming|agricultur\w*|agronom\w*|seed[s]?|irrigation|soil|harvest\w*|pest[s]?|plant disease|vegetable[s]?|bean[s]?|broiler[s]?|poultry|livestock|aquaculture|fish farming)\b',title,re.I)) and not bool(re.search(r'\b(diabet\w*|nephropathy|polyuria|clinical trial|patients?|human subjects)\b',title,re.I))
 def select_candidates(data,limit=4,excluded=()):
     if not 1<=limit<=4: raise ValueError("batch limit")
     rows=data.get("resultList",{}).get("result",[])
@@ -57,8 +60,10 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
                 try:
                     rows=future.result()
                     if not rows or any(c['source']['pmcid']!=pmc or c['source']['doi'].lower()!=doi.lower() or c.get('scientificValidation') is not False for c in rows):raise ValueError('article identity or empty result')
+                    title=rows[0]['source'].get('title')
+                    if title is not None and not agricultural_title(title):raise ValueError('topic requires manual review')
                     chunks.extend(rows);manifest.append({'pmcid':pmc,'doi':doi})
-                except Exception as e: failures.append({"pmcid":pmc,"reason":str(e)})
+                except Exception as e: failures.append({"pmcid":pmc,"doi":doi,"reason":str(e)})
     def checkpoint():
         n=len({c["source"]["pmcid"] for c in chunks})
         report={"schema":2,"articles":n,"requestedArticles":len(attempted),"failures":failures,"providers":providers,"chunks":chunks,"manifest":manifest,"targetAdditionalArticles":4,"batchStatus":"complete" if n>=4 else "partial" if n else "blocked","scienceValidated":False}
@@ -79,7 +84,7 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
             if not isinstance(cursor,str) or not cursor:break
         except Exception as e:
             providers.append({"provider":"EuropePMC","status":"failed","reason":str(e)});break
-    for page in range(4):
+    for page in range(8):
         if checkpoint()>=4 or len(attempted)>=8:break
         try:
             candidates,more=ncbi_candidates(opener,sleep,excluded=[*excluded,*attempted_pairs],offset=page*25)
