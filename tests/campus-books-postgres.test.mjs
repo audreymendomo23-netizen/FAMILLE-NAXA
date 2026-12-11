@@ -5,6 +5,7 @@ import {createRequire} from 'node:module';
 import {createBookExchangePostgres,createBookParentAuthorizer} from '../apps/web/campus237/server/book-exchange-postgres.mjs';
 import {createBookSourceSync} from '../apps/web/campus237/server/book-exchange-source-sync.mjs';
 import {normalizeBookPhoto} from '../apps/web/campus237/server/book-exchange-photo.mjs';
+import {createBookNoticeAuthorization} from '../apps/web/campus237/server/book-exchange-notice-authorization.mjs';
 import {createBookNoticeScheduler} from '../apps/web/campus237/server/book-exchange-notice-scheduler.mjs';
 import {createBookNoticeWorker} from '../apps/web/campus237/server/book-exchange-notice-worker.mjs';
 import {createBookExchangeHttp} from '../apps/web/campus237/server/book-exchange-http.mjs';
@@ -71,7 +72,7 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query('SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2',[b,rejectedId])).rowCount,0);
   console.log('BOOKS_HD_PRIVATE PASS 1280x720, binary isolation, quarantine, content scope, deletion');
   assert.equal((await go(A,'alerts')).alerts.length,1);
-  let sends=0,verified=false,noticeNow=Date.now();const worker=createBookNoticeWorker({clock:()=>noticeNow,pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:async()=>true,transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
+  let sends=0,verified=false,noticeNow=Date.now();const worker=createBookNoticeWorker({clock:()=>noticeNow,pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:createBookNoticeAuthorization(),transport:async x=>{sends++;assert.deepEqual(Object.keys(x).sort(),['idempotencyKey','message','recipientRef']);return {idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'test-receipt'}},verifyReceipt:async()=>verified});
   const pending={schoolId:a,eventId:'match:'+b+':'+offer+':'+watch,recipientId:buyer};assert.equal((await worker.dispatch(pending)).status,'pending');verified=true;assert.equal((await worker.dispatch(pending)).status,'pending');assert.equal(sends,1);
   const scheduler=createBookNoticeScheduler({pool:runtime,worker,clock:()=>noticeNow,authorizeSchool:async(db,s)=>s===a});assert.equal((await scheduler.tick({schoolIds:[a]})).scanned,0);noticeNow+=31000;const batch=await scheduler.tick({schoolIds:[a,c]});assert.equal(batch.delivered,1);assert.equal(batch.denied,1);assert.equal((await worker.dispatch(pending)).replayed,true);assert.equal(sends,2);
   assert.equal((await worker.dispatch({...pending,schoolId:c})).status,'denied');
