@@ -3,7 +3,7 @@
 // The qualified synchronous domain engine still checks every authorization and transition.
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const prefix='SELECT school_id,kind,record_id,recipient,digest,body FROM campus_books_candidate.ledger WHERE ';
-export const targetedBookActions=new Set(['publish','withdraw','propose','transition','subscribe','unsubscribe','sendMessage','conversation','reportExchange','reviewExchangeReport','stagePhoto','photosForOffer','photoContent','removePhoto','reviewPhoto','moderationPhotoContent','mine','alerts','moderationQueue','networkHoldQueue','reviewNetworkHold','meeting','planMeeting','offerModeration','reportOffer','offerReviewQueue','reviewOfferReport','appealOffer','reviewOfferAppeal']);
+export const targetedBookActions=new Set(['publish','withdraw','propose','transition','subscribe','unsubscribe','sendMessage','conversation','reportExchange','reviewExchangeReport','stagePhoto','photosForOffer','photoContent','removePhoto','reviewPhoto','moderationPhotoContent','mine','alerts','moderationQueue','networkHoldQueue','reviewNetworkHold','meeting','planMeeting','offerModeration','reportOffer','offerReviewQueue','reviewOfferReport','appealOffer','reviewOfferAppeal','appealExchangeReport','exchangeAppealQueue','reviewExchangeAppeal']);
 export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,allowed}){
  const result=new Map(),scope=new Set(allowed);
  const add=rows=>{for(const x of rows){if(!scope.has(x.school_id))throw Error('DEPENDENCY_SCOPE');result.set(JSON.stringify([x.school_id,x.kind,x.record_id,x.recipient]),x)}if(result.size>50000)throw Error('DEPENDENCY_LIMIT');return rows};
@@ -29,6 +29,9 @@ export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,
   await exact(k,'exchanges',args.exchangeId);await related(k,'reports','exchangeId',args.exchangeId);await related(k,'messages','exchangeId',args.exchangeId);
   if(action==='sendMessage')await exact(k,'messages',args.messageId);
   if(action==='reportExchange'){await exact(k,'reports',args.reportId);await exact(k,'messages',args.messageId)}break;
+ case 'appealExchangeReport':await exact(k,'exchanges',args.exchangeId);await exact(k,'reports',args.reportId);await exact(k,'events',args.eventId);break;
+ case 'exchangeAppealQueue':{const list=await query("school_id=$1 AND kind='reports' AND body::jsonb->'appeal'->>'state'='pending'",[s]);for(const row of list)await exact(s,'exchanges',JSON.parse(row.body).exchangeId);break}
+ case 'reviewExchangeAppeal':{const v=await exact(s,'reports',args.reportId);if(v)await exact(s,'exchanges',v.exchangeId);break}
  case 'reviewExchangeReport':{const v=await exact(s,'reports',args.reportId);if(v)await exact(s,'exchanges',v.exchangeId);break}
  case 'stagePhoto':await exact(s,'offers',args.offerId);await exact(s,'photos',args.photoId);await related(s,'photos','offerId',args.offerId);break;
  case 'photosForOffer':case 'photoContent':await exact(photoSchool,'offers',args.offerId);await related(photoSchool,'photos','offerId',args.offerId);break;
