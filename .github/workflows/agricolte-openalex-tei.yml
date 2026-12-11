@@ -1,0 +1,88 @@
+name: AGRICOLTE — OpenAlex TEI and AGROVOC
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/scientific_tei*.py','.github/workflows/agricolte-openalex-tei.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agricolte-openalex-free-budget
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: TEI and graph contracts
+        run: python3 apps/kultiva/backend-candidate/scientific_tei_test.py
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: agricolte-scientific-api-candidates
+          run-id: 48741427683
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-prior
+      - name: Bounded acquisition and semantic mapping
+        env:
+          AGRICOLTE_OPENALEX_API_KEY: ${{ secrets.AGRICOLTE_OPENALEX_API_KEY }}
+        run: python3 apps/kultiva/backend-candidate/scientific_tei.py --archive docs/apps/kultiva/scientific-archive --prior /tmp/agricolte-prior/openalex-recovered.json --out /tmp/agricolte-tei --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-tei-candidate
+          path: /tmp/agricolte-tei
+          retention-days: 30
+          if-no-files-found: error
+  archive:
+    needs: collect
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-tei-candidate
+          path: /tmp/agricolte-tei
+      - name: Preserve validated records and separate graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/work/kultiva
+          python3 apps/kultiva/backend-candidate/corpus_archive.py /tmp/agricolte-tei/snapshot.json docs/apps/kultiva/scientific-archive
+          mkdir -p docs/apps/kultiva/scientific-graph
+          cp /tmp/agricolte-tei/agrovoc-graph.json docs/apps/kultiva/scientific-graph/agrovoc.json
+          git add -- docs/apps/kultiva/scientific-archive/ docs/apps/kultiva/scientific-graph/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(agricolte): archive TEI candidates and AGROVOC mappings"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/work/kultiva
+          git rev-parse HEAD
+  verdict:
+    needs: [collect,archive]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-tei-candidate
+          path: /tmp/agricolte-tei
+      - name: Require actual TEI and graph evidence
+        run: |
+          python3 - <<'PY'
+          import json
+          s=json.load(open('/tmp/agricolte-tei/summary.json'))
+          print(json.dumps(s))
+          assert s['acceptedTEI']>0, 'no directly acquired TEI met rights/identity gates'
+          assert s['agrovocNodes']>0 and s['agrovocMappedFragments']>0, 'graph not qualified'
+          PY

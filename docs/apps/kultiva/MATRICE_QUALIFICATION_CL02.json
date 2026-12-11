@@ -6887,6 +6887,15 @@
         "archived": false,
         "scienceValidated": false
       }
+    },
+    "openalexTeiBulk": {
+      "base": "0436f602325bac44c137a04b517f07265d5bfc37",
+      "baselineArticles": 141,
+      "baselineFragments": 7390,
+      "maxDownloads": 40,
+      "maxSearches": 12,
+      "status": "pending_ci",
+      "scienceValidated": false
     }
   }
 }
