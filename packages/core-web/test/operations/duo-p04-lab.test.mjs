@@ -388,3 +388,41 @@ test('CDC C32-84/C49-10: connector refuses malformed stale forged and remapped r
  link={...studentLink};now=201;assert.equal((await q.ingest(a)).reason,'FRESHNESS_OR_FORMAT');
  }finally{q.close()}
 });
+
+import {meetingWorkflow} from '../../../../apps/web/campus237/src/meeting-workflow.mjs';
+import {prepareSummons} from '../../../../apps/web/campus237/src/summons-workflow.mjs';
+import {familyAssistant} from '../../../../apps/web/campus237/src/family-assistant.mjs';
+import {parentAccess} from '../../../../apps/web/campus237/src/parent-access.mjs';
+test('CDC C43-02 C43-15: ordinary parent or foreign APE mandate denied and summons context bound to recipient',()=>{
+ const meeting={id:'m',schoolId:site,apeId:'ape',organizerId:parentId,agendaRef:'agenda',mode:'hybrid',start:200,end:300,version:0,state:'draft'};
+ const actor={id:parentId,role:'parent'},mandate={actorId:parentId,schoolId:site,apeId:'ape',role:'ape_president',active:true,meetingAllowed:true};
+ const args={meeting,actor,mandate,event:{id:'schedule',action:'schedule',expectedVersion:0},now:100};
+ assert.equal(meetingWorkflow(args).status,'ready_for_server_transaction');
+ for(const bad of [{role:'parent'},{apeId:'foreign'},{schoolId:id(999)},{active:false}])assert.equal(meetingWorkflow({...args,mandate:{...mandate,...bad}}).status,'rejected');
+ const summons={id:'s',schoolId:site,studentId:child.id,parentId,version:1,state:'issued',mode:'in_person',start:200,end:300};
+ const context={...recipient.context,grants:[{...recipient.context.grants[0],permissions:['convocations']}]};
+ const input={summons,actor:{id:parentId,role:'parent',context},event:{id:'ack',action:'acknowledge',expectedVersion:1},now:100};
+ assert.equal(prepareSummons(input).status,'ready_for_server_transaction');
+ assert.equal(prepareSummons({...input,actor:{...input.actor,context:{...context,parentId:id(999)}}}).status,'rejected');
+ assert.equal(prepareSummons({...input,actor:{...input.actor,context:{...context,grants:[]}}}).status,'rejected');
+});
+test('CDC C47-18 C47-40: payment and subscription do not extend parental rights; assistant uses only authorized published facts',()=>{
+ const context={...recipient.context,subscriptionActive:true,payer:true,grants:[{...recipient.context.grants[0],permissions:['family_ai','grades']}]};
+ const snapshot={studentId:child.id,schoolId:site,category:'grades',status:'published',ref:'grades',asOf:90,items:[{id:'grade',label:'Math',score:15,maximum:20,sourceRef:'grade-ref',internalNote:'private'}]};
+ const input={context,child,intent:'grades',snapshot,now:100};
+ const out=familyAssistant(input);assert.equal(out.status,'fact_based_answer');assert.equal(out.items[0].internalNote,undefined);assert.equal(out.automaticDecision,false);
+ for(const ctx of [{...context,grants:[]},{...context,subscriptionActive:false},{...context,level:1},{...context,expiresAt:100}])assert.equal(familyAssistant({...input,context:ctx}).status,'unavailable');
+ for(const changes of [{schoolId:id(999)},{studentId:id(999)},{status:'draft'},{asOf:-1}])assert.equal(familyAssistant({...input,snapshot:{...snapshot,...changes}}).status,'unavailable');
+ const payer={...context,grants:[]};assert.equal(parentAccess(payer,'grades',child,100),false);assert.equal(parentAccess(payer,'convocations',child,100),false);
+});
+test('CDC C32-88 C49-06 C50-03: family provider projection minimizes payload and honors child category grant',()=>{
+ const context={...recipient.context,grants:[{...recipient.context.grants[0],permissions:['attendance']}]};
+ const src={id:'provider',kind:'external',schoolId:site,verified:true,status:'active'};
+ let record={schoolId:site,studentId:child.id,category:'attendance',providerId:src.id,sourceAt:80,receivedAt:90,freshness:'fresh',sourceRef:'external-event',version:1,secret:'hidden',data:{state:'present',occurredAt:80,medicalNote:'hidden'}};
+ const input={context,children:[child],category:'attendance',period:{from:0,until:100},now:100,resolveSources:()=>[src],readSource:()=>({status:'available',records:[record]})};
+ const r=familyConnectP04(input).entries[0].sources[0].records[0];assert.equal(r.secret,undefined);assert.deepEqual(r.data,{state:'present',occurredAt:80});assert.equal(r.sourceRef,'external-event');
+ assert.deepEqual(familyConnectP04({...input,context:{...context,grants:[]}}).entries,[]);
+ assert.deepEqual(familyConnectP04({...input,category:'published_grade'}).entries,[]);
+ assert.equal(familyConnectP04({...input,category:'constructor'}).status,'unavailable');
+ record={...record,data:{state:{private:'hidden'}}};assert.equal(familyConnectP04(input).status,'unavailable');
+});
