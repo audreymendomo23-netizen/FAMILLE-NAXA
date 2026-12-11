@@ -6700,7 +6700,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48735744377,
+    "latestRun": 48737886381,
     "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -6844,13 +6844,18 @@
       "scienceValidated": false
     },
     "scientificBulk": {
-      "base": "95c3493530ed5337d6fa0f6ff2e7ab3598c6b2df",
-      "priorRun": 48735744459,
-      "priorArticles": 52,
-      "priorFragments": 2176,
-      "distinctDiscoveredDois": 102,
-      "status": "candidate_pending_ci",
+      "run": 48737886490,
+      "archiveSha": "18c9881beabf2a51a06996da3946a8041219f775",
+      "articles": 92,
+      "fragments": 4932,
+      "indexedArticles": 92,
+      "status": "archive_success_institutional_targets_failed",
       "scienceValidated": false
+    },
+    "scientificIncremental": {
+      "base": "18c9881beabf2a51a06996da3946a8041219f775",
+      "status": "candidate_pending_ci",
+      "targetAdditional": 54
     }
   }
 }
