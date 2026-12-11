@@ -19,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
@@ -233,7 +234,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
                 Text("ZIPPLE",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(12.dp))
                 Text(tr("Mon compte","My account"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(horizontal=12.dp))
-                if("profile" in allowedIds)NavigationDrawerItem(label={Text(tr("Mon profil","My profile"))},selected=tab=="profile",onClick={navigate("profile");scope.launch{drawerState.close()}})
+                if("profile" in allowedIds)NavigationDrawerItem(label={Text(tr("Mon profil","My profile"))},selected=tab=="profile",modifier=Modifier.testTag("zipple-drawer-profile"),onClick={navigate("profile");scope.launch{drawerState.close()}})
                 accountControls()
                 HorizontalDivider()
                 Text(tr("Autres espaces","More workspaces"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(12.dp))

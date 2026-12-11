@@ -309,8 +309,15 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.getByText(/Production en attente de validation serveur/).waitFor();
   assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[sourcePrep])),beforeOfflineQty);
   await staff.setOffline(false);
-  await page.getByRole("button",{name:"Synchroniser",exact:true}).click();
-  await page.getByText(/En ligne · 0 en attente/).waitFor();
+  const accountPanel=page.locator("details.zp-account-panel");
+  const openAccountPanel=async()=>{
+   await accountPanel.locator("summary").filter({hasText:"Compte et synchronisation"}).waitFor({state:"visible"});
+   if(!await accountPanel.evaluate(node=>node.open)) await accountPanel.locator("summary").click();
+   assert.equal(await accountPanel.evaluate(node=>node.open),true,"Account and sync panel must be open");
+  };
+  const accountAction=async(name)=>{await openAccountPanel();const button=accountPanel.getByRole("button",{name,exact:true});await button.waitFor({state:"visible"});await button.click()};
+  await accountAction("Synchroniser");
+  await accountPanel.getByRole("status").filter({hasText:/En ligne · 0 en attente/}).waitFor({state:"visible"});
   assert.equal(Number(await scalar("select available_qty from zp_menu_items where id=$1",[sourcePrep])),beforeOfflineQty+1);
   assert.equal(Number(await scalar("select count(*) from zp_erp_sync_receipts where org_id=$1 and state='acknowledged'",[org])),1);
   console.log("ZIPPLE_BULK3_REAL_BROWSER_OFFLINE_PRODUCTION_PASS");
@@ -327,16 +334,16 @@ test("actual GoTrue, PostgREST, ZIPPLE business Edge, professional browser and g
   await page.getByText(/Comptage en attente de validation serveur/).waitFor();
   await ok("count_lot",{lot_id:reviewLot,request_id:id(),expected_milli:2000,counted_milli:1500,reason:"Comptage concurrent valide"});
   await staff.setOffline(false);
-  await page.getByRole("button",{name:"Synchroniser",exact:true}).click();
+  await accountAction("Synchroniser");
   await page.waitForFunction(async()=>{const db=await new Promise((ok,fail)=>{const q=indexedDB.open("zipple-outbox-v1",1);q.onsuccess=()=>ok(q.result);q.onerror=fail});try{return await new Promise(ok=>{const q=db.transaction("events").objectStore("events").getAll();q.onsuccess=()=>ok(q.result.some(e=>e.aggregateType==="erp_count_lot"&&e.state==="conflict"))})}finally{db.close()}});
-  await page.getByRole("button",{name:"Revue hors connexion",exact:true}).click();
+  await accountAction("Revue hors connexion");
   await page.getByLabel("Motif de l’abandon de cette opération",{exact:true}).fill("Reprendre sur le nouveau stock réel");
   await page.getByRole("button",{name:"Abandonner après vérification",exact:true}).click();
   await page.getByText(/Revue confirmée. L’opération initiale reste conservée/).waitFor();
   assert.equal(Number(await scalar("select remaining_milli from zp_ingredient_lots where id=$1",[reviewLot])),1500);
   assert.equal(Number(await scalar("select count(*) from zp_erp_sync_reviews where site_id=$1",[site])),1);
   await page.waitForFunction(async()=>{const db=await new Promise(ok=>{const q=indexedDB.open("zipple-outbox-v1",1);q.onsuccess=()=>ok(q.result)});try{return await new Promise(ok=>{const q=db.transaction("events").objectStore("events").getAll();q.onsuccess=()=>ok(q.result.some(e=>e.aggregateType==="erp_count_lot"&&e.state==="reviewed"))})}finally{db.close()}});
-  await page.getByRole("button",{name:"Revue hors connexion",exact:true}).click();
+  await accountAction("Revue hors connexion");
   console.log("ZIPPLE_BULK3_REAL_WEB_OFFLINE_REVIEW_PASS");
   await page.getByRole("button",{name:"Péremption",exact:true}).click();await page.getByRole("heading",{name:"Durées de conservation des préparations"}).waitFor();
   await page.getByLabel("Article à conserver",{exact:true}).selectOption(sourcePrep);

@@ -31,7 +31,14 @@ class Bulk2LiveDeviceTest {
   fun input(text:String,value:String)=step("input "+text){val matcher=hasText(text,substring=false) and hasSetTextAction();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextInput(value);compose.waitForIdle()}
   // Drive the actual drawer instead of clicking a composed but off-screen destination.
   fun go(label:String){
-   if(label=="Commandes"){click(label)}else{click("Menu");awaitText("Autres espaces");click(label)}
+   if(label=="Commandes"){click(label)}else{
+    click("Menu");awaitText("Autres espaces")
+    if(label=="Mon profil") step("click drawer Mon profil"){
+     val matcher=hasTestTag("zipple-drawer-profile") and hasText("Mon profil",substring=false) and hasClickAction() and isEnabled()
+     compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+     val node=compose.onNode(matcher);if(!node.isDisplayed())node.performScrollTo();compose.waitForIdle();node.assertIsDisplayed().performClick();compose.waitForIdle()
+    }else click(label)
+   }
    step("route "+label){val pane=SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.PaneTitle,if(label=="Mon profil")"Profil" else label);compose.waitUntil(30000){compose.onAllNodes(pane).fetchSemanticsNodes().isNotEmpty()}}
   }
   input("Identifiant",login);input("Mot de passe",password);click("Se connecter")
