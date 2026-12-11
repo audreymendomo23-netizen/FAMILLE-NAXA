@@ -52,7 +52,7 @@ export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,
   await exact(k,'exchanges',args.exchangeId);await related(k,'reports','exchangeId',args.exchangeId);if(action==='planMeeting')await exact(k,'events',args.eventId);break;
  case 'offerModeration':case 'appealOffer':case 'reportOffer':
   await exact(s,'offers',args.offerId);if(action==='appealOffer')await exact(s,'events',args.eventId);
-  if(action==='reportOffer'){await exact(s,'reports',args.reportId);await related(s,'reports','offerId',args.offerId)}break;
+  if(action==='reportOffer'){await exact(s,'reports',args.reportId);await related(s,'reports','offerId',args.offerId);await query("school_id=$1 AND kind='reports' AND body::jsonb ? 'offerId' AND body::jsonb->>'actorId'=$2 AND (body::jsonb->>'at')::bigint>floor(extract(epoch from clock_timestamp()-interval '1 day')*1000)",[s,u])}break;
  case 'offerReviewQueue':{
   const list=await query("school_id=$1 AND kind='reports' AND body::jsonb ? 'offerId' AND body::jsonb->>'state'='pending'",[s]);
   for(const row of list)await exact(s,'offers',JSON.parse(row.body).offerId);
