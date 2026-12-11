@@ -1,29 +1,57 @@
 """Bounded Europe PMC OA XML ingestion for research, no automatic agronomic advice.
 Allow only explicit CC BY/CC0 article licenses, skip figures/tables/references.
 Output contains attributed paragraphs, not a product recommendation."""
-import argparse, hashlib, json, re, urllib.request, urllib.error, time, xml.etree.ElementTree as ET
+import argparse, hashlib, json, re, urllib.request, urllib.error, urllib.parse, time, xml.etree.ElementTree as ET
+from threading import Lock
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 SEEDS={"PMC5032846":"10.3389/fpls.2016.01419","PMC7775399":"10.3389/fpls.2020.590889"}
 LICENSE=re.compile(r"^https?://creativecommons\.org/(?:licenses/by/(?:[234]\.0)|publicdomain/zero/1\.0)/?$")
 XLINK="{http://www.w3.org/1999/xlink}href"
+OAI="{http://www.openarchives.org/OAI/2.0/}"
+_REQUEST_LOCK=Lock()
+
+def article_xml(raw):
+    if len(raw)>4_000_000 or b"<!ENTITY" in raw.upper(): raise ValueError("XML bound")
+    root=ET.fromstring(raw)
+    if root.tag in ("pmc-articleset","article-set"):
+        articles=root.findall("article")
+    elif root.tag==OAI+"OAI-PMH":
+        records=root.findall("./"+OAI+"GetRecord/"+OAI+"record/"+OAI+"metadata")
+        articles=[a for m in records for a in m if a.tag.split("}")[-1]=="article"]
+    else: articles=[root]
+    if len(articles)!=1 or articles[0].tag.split("}")[-1]!="article":raise ValueError("article count or wrapper")
+    article=articles[0]
+    if article is root and root.tag=="article":return raw
+    # OAI may qualify JATS elements; preserve xlink attributes and strip element namespaces only.
+    for el in article.iter():el.tag=el.tag.split("}")[-1]
+    return ET.tostring(article,encoding="utf-8")
 def extract(raw,pmcid,doi):
     if len(raw)>4_000_000 or b"<!ENTITY" in raw.upper(): raise ValueError("XML bound")
     root=ET.fromstring(raw); meta=root.find("./front/article-meta")
     if meta is None: raise ValueError("metadata")
     actual=[(x.text or "").strip() for x in meta.findall("article-id") if x.get("pub-id-type")=="doi"]
-    if doi not in actual: raise ValueError("doi mismatch")
+    if doi.strip().casefold() not in {v.casefold() for v in actual}: raise ValueError("doi mismatch")
     ids=[(x.text or "").strip() for x in meta.findall("article-id") if x.get("pub-id-type") in ("pmc","pmcid")]
     if not any(v in (pmcid,pmcid[3:]) for v in ids): raise ValueError("pmc mismatch")
     licenses=meta.findall("./permissions/license")
-    hrefs=[l.get(XLINK,"") for l in licenses]
-    if not hrefs or not all(LICENSE.fullmatch(h) for h in hrefs): raise ValueError("rights unresolved")
+    hrefs=[]
+    for lic in licenses:
+        explicit=lic.get(XLINK,"").strip()
+        links=[x.get(XLINK,"").strip() for x in lic.findall(".//ext-link")]
+        # Only explicit canonical URLs; no inference from free-text or search metadata.
+        candidates=[explicit] if explicit else [h for h in links if "creativecommons.org/" in h]
+        if not candidates or not all(LICENSE.fullmatch(h) for h in candidates):raise ValueError("rights unresolved")
+        if any("creativecommons.org/" in h and not LICENSE.fullmatch(h) for h in links):raise ValueError("rights conflicting")
+        hrefs.extend(candidates)
+    if not hrefs or len({h.replace("http://","https://").rstrip("/") for h in hrefs})!=1:raise ValueError("rights unresolved or conflicting")
     authors=[]
     for person in meta.findall("./contrib-group/contrib"):
         if person.get("contrib-type")=="author":
             name=" ".join("".join(person.findtext("name/"+n,"")).strip() for n in ("given-names","surname")).strip()
             if name: authors.append(name)
-    title=" ".join("".join(meta.find("title-group/article-title").itertext()).split())
+    title_node=meta.find("title-group/article-title")
+    title=" ".join("".join(title_node.itertext()).split()) if title_node is not None else ""
     if not title or not authors: raise ValueError("attribution")
     source={"pmcid":pmcid,"doi":doi,"url":"https://doi.org/"+doi,"title":title,"authors":authors,"license":hrefs[0],"sourceSha256":hashlib.sha256(raw).hexdigest()}
     chunks=[]
@@ -48,28 +76,27 @@ def extract(raw,pmcid,doi):
 def fetch_article(pmcid,doi,opener=urllib.request.urlopen):
     urls=[
       "https://www.ebi.ac.uk/europepmc/webservices/rest/"+pmcid+"/fullTextXML",
-      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id="+pmcid[3:]+"&retmode=xml"
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id="+pmcid[3:]+"&retmode=xml",
+      "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?"+urllib.parse.urlencode({"verb":"GetRecord","identifier":"oai:pubmedcentral.nih.gov:"+pmcid[3:],"metadataPrefix":"pmc"})
     ]
     errors=[]
     for url in urls:
         try:
             req=urllib.request.Request(url,headers={"User-Agent":"AGRICOLTE-research-corpus/1","Accept":"application/xml,text/xml"})
-            with opener(req,timeout=45) as r: raw=r.read(4_000_001)
-            # NCBI efetch may wrap the single article in pmc-articleset.
-            if len(raw)>4_000_000 or b"<!ENTITY" in raw.upper(): raise ValueError("XML bound")
-            root=ET.fromstring(raw)
-            if root.tag in ("pmc-articleset","article-set"):
-                articles=root.findall("article")
-                if len(articles)!=1: raise ValueError("article count")
-                data=ET.tostring(articles[0],encoding="utf-8")
-            else: data=raw
+            # Serialize retrieval across workers, including OAI, with conservative spacing.
+            with _REQUEST_LOCK:
+                try:
+                    with opener(req,timeout=25) as r: raw=r.read(4_000_001)
+                finally:time.sleep(0.4)
+            data=article_xml(raw)
             chunks=extract(data,pmcid,doi)
             for chunk in chunks:
                 chunk["source"]["retrievalUrl"]=url
                 chunk["source"]["retrievalSha256"]=hashlib.sha256(raw).hexdigest()
             return chunks
         except (OSError,ValueError,ET.ParseError,AttributeError) as exc:
-            errors.append(type(exc).__name__)
+            reason=str(exc) if isinstance(exc,ValueError) else ("HTTP "+str(exc.code) if isinstance(exc,urllib.error.HTTPError) else type(exc).__name__)
+            errors.append(urllib.parse.urlsplit(url).netloc+":"+type(exc).__name__+":"+reason[:160])
     raise RuntimeError(pmcid+" retrieval rejected: "+",".join(errors))
 def build(out):
     result=[]; failures=[]

@@ -41,4 +41,12 @@ class NativeCollectionRouteTest{
   val (s,a)=qualificationFixture();for(c in listOf(a.copy(farmId="g"),a.copy(expectedVersion=0),a.copy(quantity=1001)))assertNull(Agriculture.apply(s,c).state)
   val next=checkNotNull(Agriculture.apply(s,a).state);assertEquals("1000",NativeLogistics.plannedG(next.nativeCollectionRoutes.first()).toString());assertNull(Agriculture.apply(next,a.copy(id="other",reference="B",expectedVersion=2,plotId="g",lotId="hg",quantity=1)).state);assertTrue(NativeLocalRecovery.verify(next))
  }
+ @Test fun LOG02G1OrderedLifecycleAndPrematureClosure(){
+  var (s,a)=qualificationFixture();fun add(c:FarmCommand){s=checkNotNull(Agriculture.apply(s,c).state)}
+  add(a);val d="2026-12-01"
+  fun step(id:String,to:String,v:Int)=FarmCommand(id,"logistics.route.step","f","r",type=to,date=d,reference=id,structure="confirmed",expectedVersion=v)
+  add(step("start","started",2));assertNull(Agriculture.apply(s,step("early","closed",3)).state)
+  add(FarmCommand("visit","logistics.route.visit","f","r",offerId="a",type="skipped",date=d,reference="visit",structure="confirmed",expectedVersion=3,name="Absent"))
+  add(step("close","closed",4));assertEquals("closed",s.nativeCollectionRoutes.first().status);assertTrue(NativeLocalRecovery.verify(s))
+ }
 }

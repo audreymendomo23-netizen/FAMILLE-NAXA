@@ -3,8 +3,8 @@ import argparse,json,re,hashlib,urllib.parse,urllib.request,urllib.error,time,xm
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from corpus_ingest import fetch_article,SEEDS
-QUERY='OPEN_ACCESS:Y AND (TITLE_ABS:maize OR TITLE_ABS:cassava OR TITLE_ABS:plantain) AND (TITLE_ABS:agriculture OR TITLE_ABS:crop OR TITLE_ABS:disease)'
-NCBI_QUERY='(maize OR cassava OR plantain) AND (agriculture OR crop OR disease) AND open access[filter]'
+QUERY='OPEN_ACCESS:Y AND (LICENSE:"CC BY" OR LICENSE:"CC0") AND (TITLE_ABS:maize OR TITLE_ABS:cassava OR TITLE_ABS:plantain) AND (TITLE_ABS:agriculture OR TITLE_ABS:crop OR TITLE_ABS:disease)'
+NCBI_QUERY='(maize OR cassava OR plantain) AND (agriculture OR crop OR disease) AND open access[filter] AND "cc by license"[filter]'
 def select_candidates(data,limit=4,excluded=()):
     if not 1<=limit<=4: raise ValueError("batch limit")
     rows=data.get("resultList",{}).get("result",[])
@@ -46,10 +46,10 @@ def ncbi_candidates(opener,sleep,excluded=(),offset=0):
 def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.sleep,excluded=()):
     base="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
     chunks=[];failures=[];attempted=set();dois=set();providers=[];manifest=[];attempted_pairs=[]
-    def acquire(candidates):
+    def acquire(candidates,cap=8):
         selected=[]
         for pmc,doi in candidates:
-            if pmc in attempted or doi.lower() in dois or len(attempted)>=8:continue
+            if pmc in attempted or doi.lower() in dois or len(attempted)>=cap:continue
             attempted.add(pmc);dois.add(doi.lower());selected.append((pmc,doi));attempted_pairs.append((pmc,doi))
         with ThreadPoolExecutor(max_workers=2) as pool:
             futures=[(pmc,doi,pool.submit(fetcher,pmc,doi)) for pmc,doi in selected]
@@ -67,14 +67,14 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
     # Bounded pages permit progress after previous lots exhaust the first page.
     cursor="*"; cursors=set()
     for page in range(4):
-        if checkpoint()>=4 or len(attempted)>=8 or cursor in cursors:break
+        if checkpoint()>=4 or len(attempted)>=4 or cursor in cursors:break
         cursors.add(cursor)
         try:
             url=base+urllib.parse.urlencode({"query":QUERY,"format":"json","pageSize":25,"resultType":"core","cursorMark":cursor})
             data=read_json(url,opener,sleep)
             candidates=select_candidates(data,limit=min(4,4-len(manifest)),excluded=[*excluded,*attempted_pairs])
             providers.append({"provider":"EuropePMC","status":"searched","page":page+1})
-            acquire(candidates)
+            acquire(candidates,cap=4)
             cursor=data.get("nextCursorMark")
             if not isinstance(cursor,str) or not cursor:break
         except Exception as e:
@@ -89,7 +89,7 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
         except Exception as e:
             providers.append({"provider":"NCBI PMC","status":"failed","reason":str(e)});break
     n=checkpoint()
-    print(json.dumps({"additionalDistinctArticles":n,"requested":len(attempted),"failed":len(failures),"providers":providers,"chunks":len(chunks),"artifactSha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False,"target1500Met":False}))
+    print(json.dumps({"additionalDistinctArticles":n,"requested":len(attempted),"failed":len(failures),"rejections":failures,"providers":providers,"chunks":len(chunks),"artifactSha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False,"target1500Met":False}))
     if n<4:raise RuntimeError("Expansion incomplete: fewer than four verified new articles; no false green")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--exclude-manifest",type=Path);args=p.parse_args()

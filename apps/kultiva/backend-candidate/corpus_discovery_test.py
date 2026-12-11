@@ -55,3 +55,14 @@ with tempfile.TemporaryDirectory() as d:
     r=json.loads(out.read_text())
     assert r["articles"]==4 and len(r["providers"])==2 and all(x["pmcid"]!="PMC101" for x in r["manifest"])
 print("Pagination past excluded prior lot PASS (synthetic)")
+
+# A primary provider filling its four-attempt budget cannot starve the secondary.
+def reserve(req,timeout):
+    if "europepmc" in req.full_url:
+        return Response({"resultList":{"result":[row("PMC"+str(i),"10.1234/"+str(i)) for i in range(1,5)]},"nextCursorMark":"next"})
+    return opener(req,timeout)
+with tempfile.TemporaryDirectory() as d:
+    out=Path(d)/"reserve.json"
+    discover(out,reserve,lambda p,d:[] if int(p[3:])<100 else fetch(p,d),lambda _:None)
+    r=json.loads(out.read_text());assert r["articles"]==4 and r["requestedArticles"]==8 and r["providers"][-1]["provider"]=="NCBI PMC"
+print("Reserved secondary acquisition budget PASS")

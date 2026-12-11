@@ -235,21 +235,32 @@ jobs:
           python3 apps/kultiva/backend-candidate/corpus_failover_test.py
   research-corpus:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Fetch two attributed open access publications
         run: python3 apps/kultiva/backend-candidate/corpus_ingest.py --out /tmp/agricolte-research-corpus.json
-      - name: Bounded additional OA discovery and rights-checked XML
+      - name: Catalog and scientific fixtures
         run: |
           python3 apps/kultiva/backend-candidate/corpus_discovery_test.py
-          python3 apps/kultiva/backend-candidate/corpus_discovery.py --out /tmp/agricolte-research-expansion.json
-      - name: Second distinct lot using first verified manifest
+          python3 apps/kultiva/backend-candidate/corpus_catalog_test.py
+      - name: Bounded additional OA discovery and rights-checked XML
+        id: lot1
         run: |
-          python3 -c 'import json; from pathlib import Path; p=Path("/tmp/agricolte-research-expansion.json"); Path("/tmp/agricolte-exclude.json").write_text(json.dumps(json.loads(p.read_text())["manifest"]))'
+          python3 apps/kultiva/backend-candidate/corpus_catalog.py --prior docs/apps/kultiva/CORPUS_CATALOG.json --out /tmp/agricolte-catalog-start.json --exclude /tmp/agricolte-exclude.json --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" /tmp/agricolte-research-corpus.json
+          python3 apps/kultiva/backend-candidate/corpus_discovery.py --exclude-manifest /tmp/agricolte-exclude.json --out /tmp/agricolte-research-expansion.json
+      - name: Second distinct lot using verified partial or complete manifest
+        if: ${{ !cancelled() && (steps.lot1.outcome == 'success' || steps.lot1.outcome == 'failure') }}
+        run: |
+          test -f /tmp/agricolte-research-expansion.json
+          python3 apps/kultiva/backend-candidate/corpus_catalog.py --prior /tmp/agricolte-catalog-start.json --out /tmp/agricolte-catalog-interim.json --exclude /tmp/agricolte-exclude.json --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" /tmp/agricolte-research-expansion.json
           python3 apps/kultiva/backend-candidate/corpus_discovery.py --exclude-manifest /tmp/agricolte-exclude.json --out /tmp/agricolte-research-expansion-2.json
+      - name: Preserve cumulative catalog candidate even on partial collection
+        if: ${{ !cancelled() }}
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_catalog.py --prior docs/apps/kultiva/CORPUS_CATALOG.json --out /tmp/agricolte-catalog.json --exclude /tmp/agricolte-exclude.json --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" /tmp/agricolte-research-corpus.json /tmp/agricolte-research-expansion.json /tmp/agricolte-research-expansion-2.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -259,7 +270,8 @@ jobs:
             /tmp/agricolte-research-expansion.json
             /tmp/agricolte-research-expansion-2.json
             /tmp/agricolte-exclude.json
-          retention-days: 7
+            /tmp/agricolte-catalog.json
+          retention-days: 30
   research-vision-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
