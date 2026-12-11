@@ -31,6 +31,8 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
   if(req.method!=='GET'&&(req.method!=='POST'||req.headers.get('origin')!==u.origin||req.headers.get('content-type')?.split(';')[0]!=='application/json'))return json({status:'denied'},403);
   try{
    const a=await directory.access(req);if(!allowed(a))return json({status:'session_required'},401);
+   const native=req.headers.get('x-duo-native')==='1';
+   if(native&&(req.headers.get('x-duo-actor')!==a.session.userId||req.headers.get('x-duo-device')!==a.session.deviceId||req.headers.get('x-duo-organization')!==a.scope.organizationId||req.headers.get('x-duo-site')!==a.scope.siteId))return json({status:'session_required'},401);
    if(typeof taskActions?.list!=='function'||typeof taskActions?.execute!=='function')return json({status:'unavailable'},503);
    let cmd;
    if(req.method==='POST'){
@@ -39,14 +41,15 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
    }
    const result=await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
    const rows=project(result,current);
-   if(!cmd)return json({siteId:current.scope.siteId,rows});
+   const binding=native?{appId:current.scope.appId,organizationId:current.scope.organizationId,actorId:current.session.userId,deviceId:current.session.deviceId}:{};
+   if(!cmd)return json({siteId:current.scope.siteId,rows,...binding});
    const t=rows.find(x=>x.id===cmd.taskId&&x.version===cmd.expectedVersion&&x.options.some(o=>o.action===cmd.action&&o.referenceId===cmd.referenceId));
    if(!t)return json({status:'review_required'},422);
    const r=await taskActions.execute(current,cmd),after=await directory.access(req);
    if(!same(current,after))return json({status:'session_required'},401);
    const next=cmd.action==='assign'?'assigned':cmd.action==='start'?'in_progress':'completed';
    if(r?.status!=='committed'||r.task?.id!==cmd.taskId||r.task?.kind!==t.kind||r.task?.state!==next||r.task?.version!==cmd.expectedVersion+1)return json({status:'review_required'},422);
-   return json({status:'committed',taskId:cmd.taskId,eventId:cmd.eventId,actorId:after.session.userId,deviceId:after.session.deviceId,siteId:after.scope.siteId,state:next,version:r.task.version});
+   return json({status:'committed',taskId:cmd.taskId,eventId:cmd.eventId,actorId:after.session.userId,deviceId:after.session.deviceId,siteId:after.scope.siteId,state:next,version:r.task.version,...binding});
   }catch{return json({status:'unavailable'},503)}
  }
 }
