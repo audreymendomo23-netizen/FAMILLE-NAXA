@@ -72,3 +72,17 @@ for(const [appId,appCode,kind,leadRole,staffRole] of [['naxa-hotel','naxa_hotel'
   }finally{lab.close()}
  });
 }
+
+test('native task access is explicit opt-in and requires verified actor device organization and site',async()=>{
+ const lead={...row,role_code:'director'},pool={connect:async()=>({query:async()=>({rows:[lead]}),release(){}})};
+ const taskActions={list:async()=>({status:'available',scope,rows:[]}),execute:async()=>{throw Error('UNEXPECTED')}};
+ const headers={origin,'authorization':'Bearer '+ 'a'.repeat(32),'x-duo-native':'1','x-duo-organization':scope.organizationId,'x-duo-site':scope.siteId,'x-duo-actor':user,'x-duo-device':device};
+ const get=(h=headers)=>new Request(origin+'/api/duo/task-actions',{headers:h});
+ assert.equal((await make({pool,taskActions})(get())).status,401);
+ const handle=make({pool,taskActions,allowNativeTaskActions:true});
+ assert.equal((await handle(get({...headers,'x-duo-device':id(99)}))).status,401);
+ assert.equal((await handle(get({...headers,'x-duo-actor':id(99)}))).status,401);
+ assert.equal((await handle(get({...headers,authorization:'invalid'}))).status,401);
+ const result=await handle(get());assert.equal(result.status,200);
+ assert.deepEqual(await result.json(),{siteId:scope.siteId,rows:[],appId:scope.appId,organizationId:scope.organizationId,actorId:user,deviceId:device});
+});
