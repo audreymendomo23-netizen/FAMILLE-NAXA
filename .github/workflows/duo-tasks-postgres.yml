@@ -66,9 +66,10 @@ jobs:
           set -euo pipefail
           backup="$RUNNER_TEMP/duo-fixture.dump"
           target="postgresql://postgres:postgres@localhost:5432/tasks_restore"
-          pg_dump --format=custom --schema=duo_tasks_candidate --schema=duo_episode_candidate --schema=duo_command_candidate --schema=duo_business_candidate --file="$backup" "$DATABASE_URL"
+          service_id="${{ job.services.postgres.id }}"
+          docker exec "$service_id" pg_dump -U postgres -d tasks_lab --format=custom --schema=duo_tasks_candidate --schema=duo_episode_candidate --schema=duo_command_candidate --schema=duo_business_candidate > "$backup"
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE tasks_restore'
-          pg_restore --exit-on-error --dbname="$target" "$backup"
+          docker exec -i "$service_id" pg_restore -U postgres --exit-on-error -d tasks_restore < "$backup"
           fingerprint() {
             psql "$1" -X -A -t -v ON_ERROR_STOP=1 <<'SQL'
           SELECT 'ledgers',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id),'')) FROM duo_tasks_candidate.ledgers t
