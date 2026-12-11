@@ -8,6 +8,7 @@ on:
       - 'supabase/drafts/duo_tasks_industrial_candidate.sql'
       - 'supabase/drafts/duo_operational_episodes_candidate.sql'
       - 'packages/core-web/src/operations/duo-task-episode-postgres.mjs'
+      - 'packages/core-web/src/operations/duo-integral-release-gate.mjs'
       - 'packages/core-web/src/operations/duo-task-postgres.mjs'
       - 'packages/core-web/src/operations/duo-task-reference-provider.mjs'
       - 'packages/core-web/src/operations/duo-task-domain-sources.mjs'
@@ -59,3 +60,33 @@ jobs:
           umask 077
           openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -keyout "$RUNNER_TEMP/duo-notify.key" -out "$RUNNER_TEMP/duo-notify.crt"
       - run: DUO_TLS_KEY="$RUNNER_TEMP/duo-notify.key" DUO_TLS_CERT="$RUNNER_TEMP/duo-notify.crt" NODE_EXTRA_CA_CERTS="$RUNNER_TEMP/duo-notify.crt" NODE_PATH="$RUNNER_TEMP/task-tests/node_modules" node --test tests/duo-tasks-postgres.test.mjs tests/duo-activation-hosted.test.mjs
+      - name: Verify isolated backup and restore with deterministic data fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          backup="$RUNNER_TEMP/duo-fixture.dump"
+          target="postgresql://postgres:postgres@localhost:5432/tasks_restore"
+          pg_dump --format=custom --schema=duo_tasks_candidate --schema=duo_episode_candidate --schema=duo_command_candidate --schema=duo_business_candidate --file="$backup" "$DATABASE_URL"
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE tasks_restore'
+          pg_restore --exit-on-error --dbname="$target" "$backup"
+          fingerprint() {
+            psql "$1" -X -A -t -v ON_ERROR_STOP=1 <<'SQL'
+          SELECT 'ledgers',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id),'')) FROM duo_tasks_candidate.ledgers t
+          UNION ALL SELECT 'episodes',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id,episode_id,source_version),'')) FROM duo_episode_candidate.events t
+          UNION ALL SELECT 'references',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id,kind,id),'')) FROM duo_tasks_candidate.references t
+          UNION ALL SELECT 'task_index',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id,id),'')) FROM duo_tasks_candidate.task_index t
+          UNION ALL SELECT 'notifications',count(*),md5(coalesce(string_agg(to_jsonb(t)::text,E'\n' ORDER BY app_id,organization_id,site_id,dedupe_key),'')) FROM duo_tasks_candidate.notifications t;
+          SQL
+          }
+          fingerprint "$DATABASE_URL" > "$RUNNER_TEMP/duo-before.txt"
+          fingerprint "$target" > "$RUNNER_TEMP/duo-after.txt"
+          diff -u "$RUNNER_TEMP/duo-before.txt" "$RUNNER_TEMP/duo-after.txt"
+          psql "$target" -X -v ON_ERROR_STOP=1 <<'SQL'
+          BEGIN;
+          SET LOCAL ROLE duo_episode_reader;
+          DO $$ BEGIN
+            IF (SELECT count(*) FROM duo_episode_candidate.events)<>0 THEN RAISE EXCEPTION 'RLS_RESTORE_FAILURE'; END IF;
+          END $$;
+          ROLLBACK;
+          SQL
+          echo 'DUO_BACKUP_RESTORE_FINGERPRINTS_AND_RLS PASS'
