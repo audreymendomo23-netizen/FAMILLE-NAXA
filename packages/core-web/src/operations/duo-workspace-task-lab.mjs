@@ -54,6 +54,14 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
  },
  dashboard({scope:s,actor}={}){if(!actorOK(s,actor)||(!lead(s,actor)&&!activeStaff(s,actor)))return deny('SCOPE');const rows=visible(s,actor);return {status:'available',metrics:summarize(rows,clock()),tasks:rows.map(project)}},
  queueReminders({scope:s,actor}={}){if(!lead(s,actor))return deny('SCOPE');return atomic(()=>{let queued=0;const now=clock();for(const t of all(s)){if(!kindOK(s,actor,t.kind)||!t.assigneeId||t.state==='completed'||t.dueAt>now)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;const notice={taskId:t.id,recipientId:t.assigneeId,kind:'overdue',status:'queued',deliveryConfirmed:false};queued+=db.prepare('INSERT OR IGNORE INTO reminders VALUES(?,?,?,?,?,?,?)').run(...key(s),t.id,t.version,'overdue',JSON.stringify(notice)).changes}return {status:'committed',queued,deliveryConfirmed:false}})},
+ pendingReminders({scope:s,actor}={}){
+  if(!lead(s,actor))return deny('SCOPE');
+  const rows=db.prepare('SELECT task,version,body FROM reminders WHERE app=? AND org=? AND site=? ORDER BY task,version').all(...key(s)),notices=[];
+  for(const row of rows){const t=read(s,row.task),n=JSON.parse(row.body);if(!t||!kindOK(s,actor,t.kind)||t.version!==row.version||t.state==='completed'||t.dueAt>clock()||t.assigneeId!==n.recipientId)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;
+   notices.push({dedupeKey:digest([...key(s),t.id,t.version,'overdue']),taskId:t.id,version:t.version,recipientId:t.assigneeId,template:'task_overdue',deliveryConfirmed:false});
+  }
+  if(notices.length>200)return deny('LIMIT');return {status:'available',notices};
+ },
  prepareBriefing({scope:s,actor,businessDate,slot}={}){if(!lead(s,actor)||actor.role==='academic_supervisor'||!date(businessDate)||!['morning','evening'].includes(slot))return deny('SCOPE');return atomic(()=>{const now=clock();const prior=db.prepare('SELECT body FROM briefings WHERE app=? AND org=? AND site=? AND day=? AND slot=?').get(...key(s),businessDate,slot);if(prior)return {status:'committed',report:JSON.parse(prior.body),replayed:true};const report={businessDate,slot,asOf:now,metrics:summarize(all(s),now),deliveryConfirmed:false};db.prepare('INSERT INTO briefings VALUES(?,?,?,?,?,?)').run(...key(s),businessDate,slot,JSON.stringify(report));return {status:'committed',report}})},
  close(){db.close()}
  };
@@ -75,3 +83,19 @@ export function createDuoTaskDashboardLabSource(lab,{clock=Date.now}={}){
    execute(a,{taskId,eventId,action,expectedVersion,referenceId}){const ctx=context(a);return lab.transition({...ctx,taskId,event:{id:eventId,action,expectedVersion,...(action==='assign'?{assigneeId:referenceId}:action==='complete'?{evidenceId:referenceId}:{})}})}
   };
  }
+
+// Explicit scheduler entry point; no implicit cron, no real notification delivery. All ports are host-owned.
+export async function runDuoTaskCycle({lab,scope,actor,listSources,enqueueNotice,businessDate,slot}={}){
+ if(typeof listSources!=='function'||typeof enqueueNotice!=='function'||!scope||!Object.hasOwn(kinds,scope.appId)||!uuid(scope.organizationId)||!uuid(scope.siteId)||actor?.verified!==true||!uuid(actor.id)||actor.appId!==scope.appId||actor.organizationId!==scope.organizationId||actor.siteId!==scope.siteId||!leads[scope.appId].includes(actor.role)||!date(businessDate)||!['morning','evening'].includes(slot)||actor.role==='academic_supervisor')return deny('SCOPE');
+ const ctx={scope,actor},refs=await listSources(ctx);
+ if(!Array.isArray(refs)||refs.length>200||!refs.every(uuid))return deny('REFERENCES');
+ let ingested=0,existing=0,rejected=0;
+ for(const sourceId of new Set(refs)){const h=digest([scope.appId,scope.organizationId,scope.siteId,sourceId]),taskId=h.slice(0,8)+'-'+h.slice(8,12)+'-5'+h.slice(13,16)+'-8'+h.slice(17,20)+'-'+h.slice(20,32);
+  const r=lab.ingest({...ctx,sourceId,taskId});if(r.status==='committed'){if(r.replayed)existing++;else ingested++}else if(r.reason==='SOURCE_ALREADY_LINKED')existing++;else rejected++;
+ }
+ const queued=lab.queueReminders(ctx),report=lab.prepareBriefing({...ctx,businessDate,slot}),pending=lab.pendingReminders(ctx);
+ if(queued.status!=='committed'||report.status!=='committed'||pending.status!=='available')return {status:'review_required',ingested,existing,rejected,deliveryConfirmed:false};
+ let handedOff=0,review=0;
+ for(const n of pending.notices){try{const r=await enqueueNotice({...scope,...n});if(r?.dedupeKey===n.dedupeKey&&['queued','pending','accepted'].includes(r.status))handedOff++;else review++}catch{review++}}
+ return {status:rejected||review?'review_required':'committed',ingested,existing,rejected,queued:queued.queued,handedOff,review,briefing:report.report,deliveryConfirmed:false};
+}
