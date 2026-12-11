@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
+import {createBookBilateralMediation} from '../apps/web/campus237/server/book-exchange-bilateral-mediation.mjs';
+import {createBookRetention} from '../apps/web/campus237/server/book-exchange-retention.mjs';
 import {inspectBookReadiness} from '../apps/web/campus237/server/book-exchange-readiness.mjs';
 import {createBookOperations} from '../apps/web/campus237/server/book-exchange-operations.mjs';
 import {deflateSync} from 'node:zlib';
@@ -260,6 +262,52 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.deepEqual(disposition,{transferred:[second],remaining:[third],relistRequired:true});
   assert.equal((await inspect(b,'offers',left)).state,'exchanged');
   console.log('BOOKS_PARTIAL_BARTER PASS explicit subset, bilateral consent, reservation, handover and remainder');
+
+  // Cross-school partial barter with distinct local references and official equivalence.
+  const aSecond=id(3400),aThird=id(3401),eqSecond=id(3402),eqThird=id(3403),networkLeft=id(3404),networkRight=id(3405),networkExchange=id(3406);
+  await pool.query("UPDATE campus_books_candidate.catalogue SET exchange_key=CASE WHEN id=$1 THEN $3::uuid ELSE $4::uuid END,equivalence_approved=true WHERE school_id=$5 AND id IN ($1,$2)",[second,third,eqSecond,eqThird,b]);
+  await pool.query("INSERT INTO campus_books_candidate.catalogue(school_id,year_id,id,title,grade,subject,edition,exchange_key,equivalence_approved,approved) VALUES($1,$2,$3,'Livre complémentaire','4e','math','2026',$5,true,true),($1,$2,$4,'Livre restant','4e','math','2026',$6,true,true)",[a,year,aSecond,aThird,eqSecond,eqThird]);
+  assert.equal((await go(A2,'publish',{offer:{id:networkLeft,yearId:year,mode:'barter',visibility:'network',allowPartial:true,items:[item(bookA),item(aThird)],wanted:[aSecond]}})).status,'committed');
+  assert.equal((await go(B,'publish',{offer:{id:networkRight,yearId:year,mode:'barter',visibility:'network',allowPartial:true,items:[item(second)],wanted:[bookB]}})).status,'committed');
+  const np={own:[bookA],other:[second]},nargs={exchangeId:networkExchange,ownOfferId:networkLeft,otherOfferId:networkRight,targetSchoolId:b,partial:np};
+  assert.equal((await go(A2,'propose',{...nargs,partial:{own:[aThird],other:[second]}})).status,'rejected');
+  assert.equal((await go(A2,'propose',nargs)).exchange.partial.other[0],second);
+  const naccept={exchangeSchoolId:a,exchangeId:networkExchange,event:{id:id(3407),action:'accept',expectedVersion:0,partialConsent:np}};
+  await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=false WHERE school_id=$1",[b]);
+  assert.equal((await go(B,'transition',naccept)).status,'rejected');
+  await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=true WHERE school_id=$1",[b]);
+  assert.equal((await go(B,'transition',naccept)).exchange.state,'accepted');
+  console.log('BOOKS_NETWORK_PARTIAL PASS equivalent local references, reciprocal opt-in and revocation gate');
+  // Independently verified consent ports simulated, real SQL cancellation/locks and tombstone.
+  const approvals=[id(3410),id(3411),id(3412),id(3413)],coordinator=id(3414);let allowSecond=false;
+  const mediation=createBookBilateralMediation({pool,authorizeCoordinator:async(db,q)=>({verified:true,actorId:coordinator,schoolIds:q.schoolIds,expiresAt:Date.now()+600000}),verifyApproval:async(db,q)=>q.approvalRef===approvals[3]&&!allowSecond?null:{verified:true,role:q.role,schoolId:q.schoolId,approvalRef:q.approvalRef,digest:q.digest,actorId:q.actorId??(q.schoolId===a?id(3415):id(3416)),expiresAt:Date.now()+600000}});
+  const closeCase={schoolId:a,partnerSchoolId:b,exchangeId:networkExchange,eventId:id(3417),expectedVersion:1,approvalRefs:approvals};
+  assert.equal((await mediation.cancel(closeCase)).reason,'NETWORK_ACTIVE');
+  await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=false WHERE school_id=$1",[b]);
+  try{
+   assert.equal((await mediation.cancel(closeCase)).reason,'APPROVAL_REQUIRED');
+   assert.equal((await inspect(b,'offers',networkRight)).state,'reserved');
+   allowSecond=true;const closed=await mediation.cancel(closeCase);assert.equal(closed.state,'cancelled');assert.equal(closed.offersRepublished,false);assert.equal((await mediation.cancel(closeCase)).replayed,true);
+   assert.equal((await inspect(a,'offers',networkLeft)).state,'withdrawn');assert.equal((await inspect(b,'offers',networkRight)).reservation,null);
+   assert.equal((await go(B,'conversation',{exchangeSchoolId:a,exchangeId:networkExchange})).status,'rejected');
+  }finally{await pool.query("UPDATE campus_books_candidate.schools SET network_enabled=true WHERE school_id=$1",[b])}
+  console.log('BOOKS_BILATERAL_MEDIATION PASS four approvals, missing approval rollback, withdrawal and replay without network restoration');
+  // Retention: synthetic local listing, expired photo, independent legal-hold decision.
+  const retOffer=id(3420),retPhoto=id(3421),heldPhoto=id(3422);
+  assert.equal((await go(B,'publish',{offer:{id:retOffer,yearId:year,mode:'donation',items:[item(bookB)],wanted:[]}})).status,'committed');
+  for(const photoId of [retPhoto,heldPhoto])assert.equal((await go(B,'stagePhoto',{offerId:retOffer,photoId,base64:image})).status,'committed');
+  assert.equal((await go(B,'withdraw',{offerId:retOffer,expectedVersion:0})).status,'committed');
+  await pool.query("UPDATE campus_books_candidate.ledger SET body=jsonb_set(body::jsonb,'{at}',to_jsonb($1::bigint))::text WHERE school_id=$2 AND kind='photos' AND record_id=ANY($3::text[])",[Date.now()-90*86400000,b,[retPhoto,heldPhoto]]);
+  const retention=createBookRetention({pool,authorizeSchool:async(db,s)=>({verified:s===b,schoolId:s,expiresAt:Date.now()+600000}),readPolicy:async(db,s)=>({approved:true,schoolId:s,revision:id(3423),noticeDays:30,photoDays:30}),canErase:async(db,q)=>q.kind==='photo'&&q.recordId===retPhoto});
+  assert.equal((await retention.run({schoolId:a})).reason,'RETENTION_POLICY');
+  const dry=await retention.run({schoolId:b});assert.equal(dry.eligible,1);assert.equal(dry.erased,0);
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,retPhoto])).rowCount,1);
+  assert.equal((await retention.run({schoolId:b,dryRun:false})).erased,1);
+  assert.equal((await inspect(b,'photos',retPhoto)).state,'removed');
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,retPhoto])).rowCount,0);
+  assert.equal((await pool.query("SELECT 1 FROM campus_books_candidate.photo_bytes WHERE school_id=$1 AND photo_id=$2",[b,heldPhoto])).rowCount,1);
+  assert.equal((await retention.run({schoolId:b,dryRun:false})).erased,0);
+  console.log('BOOKS_RETENTION PASS dry-run, school deny, photo bytes erased, legal hold preserved and replay tombstone');
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
   const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',author:'Auteur test',publisher:'Éditeur test',approved:true,equivalenceApproved:false}]}};
