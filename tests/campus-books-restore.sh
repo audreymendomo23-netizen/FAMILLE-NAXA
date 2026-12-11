@@ -5,7 +5,9 @@ set -euo pipefail
 [[ "${POSTGRES_CONTAINER:-}" =~ ^[a-f0-9]{12,64}$ ]] || exit 2
 tmp=$(mktemp -d)
 chmod 700 "$tmp"
-trap 'rm -rf "$tmp"' EXIT
+restore_container=''
+cleanup() { if [[ -n "$restore_container" ]]; then docker rm -f -v "$restore_container" >/dev/null 2>&1 || true; fi; rm -rf "$tmp"; }
+trap cleanup EXIT
 db() { docker exec -i "$POSTGRES_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d "$1" "${@:2}"; }
 manifest() {
   local database=$1
@@ -24,7 +26,8 @@ docker exec -i "$POSTGRES_CONTAINER" pg_restore -U postgres --exit-on-error -d b
 manifest books_restore > "$tmp/after"
 diff -u "$tmp/before" "$tmp/after"
 # Compare the restored security configuration; no browser access or unscoped reads.
-db books_restore <<'SQL'
+check_restored() {
+ db books_restore <<'SQL'
 DO $$
 BEGIN
  IF (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='campus_books_candidate' AND c.relkind='r' AND c.relrowsecurity AND c.relforcerowsecurity)<>8 THEN RAISE EXCEPTION 'RESTORE_RLS'; END IF;
@@ -54,4 +57,23 @@ DO $$ BEGIN
 END $$;
 ROLLBACK;
 SQL
+}
+check_restored
 echo "BOOKS_RESTORE PASS eight private tables, family inbox, SHA-256 manifests, RLS, HD bytes, revoked grants, 50001 historical events; elapsed=$(( $(date +%s)-start ))s"
+
+# Fresh cluster with no network and no shared data volume; recreate only the fixture roles.
+# Reuse the exact image already present on the runner (no paid infrastructure or image pull).
+image=$(docker inspect --format '{{.Image}}' "$POSTGRES_CONTAINER")
+restore_container=$(docker run -d --pull=never --network none -e POSTGRES_PASSWORD=fixture-only "$image")
+for i in $(seq 1 40); do
+  if docker exec "$restore_container" pg_isready -U postgres >/dev/null 2>&1 && docker exec "$restore_container" psql -U postgres -Atc 'SELECT 1' >/dev/null 2>&1; then break; fi
+  sleep 1
+done
+docker exec "$restore_container" psql -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE ROLE campus_books_runtime NOLOGIN NOBYPASSRLS; CREATE ROLE campus_books_source NOLOGIN NOBYPASSRLS;"
+docker exec "$restore_container" createdb -U postgres books_restore
+docker exec -i "$restore_container" pg_restore -U postgres --exit-on-error -d books_restore < "$tmp/backup.dump"
+POSTGRES_CONTAINER="$restore_container"
+manifest books_restore > "$tmp/independent"
+diff -u "$tmp/before" "$tmp/independent"
+check_restored
+echo "BOOKS_INDEPENDENT_RESTORE PASS fresh network-isolated cluster, recreated restricted roles, exact row hashes, no API grants"
