@@ -1,11 +1,11 @@
 # DUO — Registre exécutoire de fermeture intégrale (11/12/2026)
 
-Périmètre HOTEL et CAMPUS237 uniquement. Baseline 258 lignes : 107 vert laboratoire, 58 partiel, 93 à qualifier. Les 151 lignes non vertes sont affectées exactement une fois à un lot primaire ; les dépendances transverses ne sont pas comptées deux fois. La stratégie ne remplace pas les preuves du registre P04. Aucun vert hébergé ni physique déduit d'un test laboratoire. Pas de déploiement partiel.
+Périmètre HOTEL et CAMPUS237 uniquement. Baseline 258 lignes : 108 vert laboratoire, 63 partiel, 87 à qualifier. Les 150 lignes non vertes sont affectées exactement une fois à un lot primaire ; les dépendances transverses ne sont pas comptées deux fois. La stratégie ne remplace pas les preuves du registre P04. Aucun vert hébergé ni physique déduit d'un test laboratoire. Pas de déploiement partiel.
 
 | Lot | Domaine | Réserves assignées |
 |---|---|---:|
 | B01 | Infrastructure, restauration, coûts et capacité | 2 |
-| B02 | Invariants et transactions métier : qualification individuelle | 8 |
+| B02 | Invariants et transactions métier : qualification individuelle | 7 |
 | B03 | Raccordements, identités, autorisations et isolation | 31 |
 | B04 | Parcours Web/Android et parité fonctionnelle | 30 |
 | B05 | UI/UX, visibilité des états, accessibilité et bilinguisme | 17 |
@@ -20,7 +20,7 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 | ID | Exigence exacte | État et écart restant du registre source |
 |---|---|---|
 | C32-77 | Les sauvegardes peuvent être restaurées. | PARTIEL — [48735542979](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48735542979) restauration PostgreSQL 17 isolée, cinq tables DUO, empreintes identiques et RLS conservée ; autres données et sauvegardes distantes Campus, RPO/RTO et exercice hébergé à qualifier |
-| C32-80 | Les coûts et limites d'hébergement sont mesurés avant montée en charge. | À QUALIFIER — Identity V2, parent-access, P02 ; sauvegarde/restauration, exploitation et couverture permissions à prouver |
+| C32-80 | Les coûts et limites d'hébergement sont mesurés avant montée en charge. | PARTIEL — préflight Supabase du 11/12 (registre activation DUO) : devis création 0/mois, limite 2/2 projets gratuits et création refusée ; quota CI/charge cible/coût durable non mesurés, aucun engagement payant |
 
 ## B02 — Invariants et transactions métier : qualification individuelle
 
@@ -28,11 +28,10 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 |---|---|---|
 | H14-01 | Une chambre ne peut pas être vendue deux fois pour les mêmes dates ; une réservation hors connexion en conflit devient « à replacer » avec alerte au manager. | PARTIEL — P04 11,21,41 : deux workers exclusifs, groupes atomiques sur même registre des nuitées, conflit offline et alerte persistée ; livraison manager non prouvée |
 | C32-04 | Un bordereau contient les bonnes rubriques et montants. | À QUALIFIER — enrolment-transition, enrolment-exception, payment-audit, payment-transaction, sibling-session ; identité, circuit officiel et pièces à prouver |
-| C32-08 | Une transaction incertaine est mise en file humaine. | À QUALIFIER — enrolment-transition, enrolment-exception, payment-audit, payment-transaction, sibling-session ; identité, circuit officiel et pièces à prouver |
-| C32-09 | Un reçu officiel n'est jamais remplacé par un reçu interne. | À QUALIFIER — enrolment-transition, enrolment-exception, payment-audit, payment-transaction, sibling-session ; identité, circuit officiel et pièces à prouver |
+| C32-09 | Un reçu officiel n'est jamais remplacé par un reçu interne. | PARTIEL — [P04 87](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48743021958) : reçu interne/photo, montant ou bénéficiaire incohérents et référence réutilisée refusés comme preuve ; aucune émission de reçu officiel par l'audit, circuit officiel et documents réels à qualifier |
 | C43-12 | Une résolution peut générer des actions, responsables et échéances. | À QUALIFIER — meeting-workflow, meeting-access, ape-minutes, P03 WIDEMEET ; comptes APE et média/mandats réels à prouver ; nouvelle construction : association-p04-lab : résolutions, responsables et échéances persistées, test 53 en attente |
 | C43-35 | Chaque offre possède une date de validité et un historique. | À QUALIFIER — school-finder ; publication, conversation et historique à prouver |
-| C47-36 | Learning Recovery propose une remédiation sans diagnostic ni décision automatique. | À QUALIFIER — revision-plan, school-intelligence, family-assistant, portfolio-append ; Skill Passport et transparence complète à prouver |
+| C47-36 | Learning Recovery propose une remédiation sans diagnostic ni décision automatique. | PARTIEL — [P04 88](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48743021958) : remédiation issue d'objectifs validés par enseignant, refuse diagnostic, objectif étranger et droit absent ; pas de modification automatique de note ; parcours Learning Recovery hébergé et suivi individuel restant |
 | C47-37 | Skill Passport conserve la provenance et le statut de chaque compétence. | À QUALIFIER — revision-plan, school-intelligence, family-assistant, portfolio-append ; Skill Passport et transparence complète à prouver |
 
 ## B03 — Raccordements, identités, autorisations et isolation
@@ -116,7 +115,7 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 | C32-58 | Les annonces officielles sont distinctes des publications parentales. | À QUALIFIER — community-moderation, parent-access ; recours, contenu et cloisonnement de bout en bout à prouver |
 | C32-64 | Une ressource affiche source et licence. | À QUALIFIER — knowledge-access, knowledge-catalogue, opportunity-publication/application ; liens, téléchargements et modération réels à prouver |
 | C32-70 | Le contenu sponsorisé est clairement identifié. | À QUALIFIER — knowledge-access, knowledge-catalogue, opportunity-publication/application ; liens, téléchargements et modération réels à prouver |
-| C32-90 | Les données tierces affichent leur établissement source, leur prestataire et leur dernière date de synchronisation. | À QUALIFIER — connect-projection, connector-certification, connect-revocation, connect-p04-lab ; contrat, vraie identité, API et exploitation à prouver |
+| C32-90 | Les données tierces affichent leur établissement source, leur prestataire et leur dernière date de synchronisation. | PARTIEL — [P04 86](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740843941) : projection minimale conserve schoolId/providerId/sourceAt/receivedAt et sourceRef autorisé, interdit champs hors contrat ; affichage établissement/prestataire/date de synchronisation dans interface parent réelle restant |
 | C32-91 | Une défaillance ou un retard de synchronisation est visible et n'est pas présenté comme une information en temps réel. | PARTIEL — [P04 17–18 et 35](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48737324084) : retard marqué stale et panne source distinguée en projection ; affichage de bout en bout parent/admin restant |
 | C32-95 | L'accueil parent affiche clairement l'établissement et la source logicielle de chaque dossier. | PARTIEL — P04 35 : source et école explicites dans projection ; accueil UI non monté |
 | C32-96 | Les vues et notifications rassemblent les informations autorisées sans mélanger les identités, les classes ou les établissements. | PARTIEL — P04 35,27 : refus mélange identités/écoles et notices de notes autorisées ; notifications multi-sources non raccordées |
@@ -194,10 +193,10 @@ B01 et B06 : aucune ressource payante ; quota Supabase confirmé, fournisseur et
 
 | ID | Exigence exacte | État et écart restant du registre source |
 |---|---|---|
-| H14-13 | Hors connexion : toutes les fonctions locales marchent ; au retour du réseau, synchronisation sans doublon ; au-delà de la tolérance, accès restreint. | À QUALIFIER — P02 IndexedDB/Room et gateway ; couverture offline intégrale non prouvée |
+| H14-13 | Hors connexion : toutes les fonctions locales marchent ; au retour du réseau, synchronisation sans doublon ; au-delà de la tolérance, accès restreint. | PARTIEL — [48740640973](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740640973) endurance Room accélérée 72h et reprise sans doublon, expiration/revocation ; IndexedDB/Room et commandes ciblées seulement, toutes fonctions locales et 72h physiques restantes |
 | H21-19 | Tester les événements fumée/incendie compatibles, l'autonomie locale du système certifié tiers et les alertes NAXA, sans prétendre remplacer le contrôleur matériel ou les secours humains. | À QUALIFIER — NAXA SECURITY : matériel certifié et autonomie à qualifier |
-| C32-75 | Les opérations hors connexion se synchronisent sans doublon. | PARTIEL — P02 : IndexedDB 48/48 et Room 18/18 ; périmètre commandes qualifiées, pas toutes opérations |
-| C32-76 | Les conflits sont visibles et résolus selon règles explicites. | PARTIEL — P02 et P04 11,21 : conflits retenus et réservation à replacer ; résolution manuelle UI à qualifier |
+| C32-75 | Les opérations hors connexion se synchronisent sans doublon. | PARTIEL — P02 IndexedDB/Room ; [48740640973](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740640973) endurance accélérée et rejeu sans double confirmation ; toutes opérations et endurance physique restent à prouver |
+| C32-76 | Les conflits sont visibles et résolus selon règles explicites. | PARTIEL — P02/P04 11,21 et [48741094461](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48741094461) centre conflit et acquittement manager testés sur deux viewports/app ; résolution métier manuelle complète et backend distant à qualifier |
 | C47-30 | Les alertes de zone et retards sont testées avec perte de réseau et GPS. | PARTIEL — P04 14 : dégradation GPS/réseau testée ; alertes zone/retard non construites |
 | C49-18 | Le système fonctionne avec une synchronisation incrémentale et reprend après interruption sans perte ni doublon. | PARTIEL — P04 17 : versions ordonnées, réouverture et reprise, curseur fournisseur/charge à prouver |
 
@@ -215,3 +214,5 @@ B04/B05 : dd756744 enrichit les 3 tests Compose existants par assertions état/�
 11/12/2026 — Recompte exact 107/58/93, 151 réserves ; B03 31, B06 57, B04 30, B05 17. C43-02 et C47-18 vert laboratoire seulement.
 
 **Complément de vérification — 11/12/2026 :** [48740843941](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740843941) 86/86 PASS, job 149832461108, tests 84/85/86 relus ; réunion institutionnelle WIDEMEET restaurée. [48740843942](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740843942) Web Campus 257/260 à cause de fixtures summons sans parentId ; 8425559e ajoute parentId au contexte nominal et test explicite absent/étranger refusé, sans assouplir la règle. [48741094434](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48741094434) job Campus 149833263260 261/261 PASS, HOTEL Web et commun SUCCESS, Android deux jobs en cours au relevé. [48740673120](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740673120) Chromium 2/2 SUCCESS, nouvelles assertions état/échéance/vide. [48740640973](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48740640973) Android instrumenté en cours. Dernière CI familiale [48741094447](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48741094447) quatre jobs en cours, XML non encore qualifié. Registre P04 e25d2a3b/5143416c et fermeture 12e6ff18 actualisés : C43-02/C47-18 VERT LAB, C43-15/C47-40/C49-06/C50-03 PARTIEL, C32-88 preuve renforcée. Recompte exact HOTEL 22/6/10, CAMPUS 85/52/83, DUO 107/58/93 sur 258 (41,47% verts ciblés), 151 réserves ; B03 31, B06 57, B04 30, B05 17, B01 2, B02 8, B07 6. P04 PARTIEL, activation/terrain non qualifiés, interdiction de livraison maintenue.
+
+11/12/2026 — 108/63/87, 150 réserves, C32-08 vert laboratoire. B01 coût et quota partiel, B05 métadonnées source partiel, B07 reprise ciblée partiel ; pas de livraison ni vert physique.
