@@ -71,8 +71,11 @@ fun NativeTaskActionsPanel(host:NativeTaskActionsHost,session:NativeWorkspaceSes
  var notice by remember(session){mutableStateOf<String?>(null)}
  var busy by remember(session){mutableStateOf(false)}
  var fr by remember{mutableStateOf(true)}
- fun run(action:suspend ()->Unit){if(busy)return;busy=true;notice=null;coroutine.launch{try{action();rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}finally{busy=false}}}
- LaunchedEffect(engine,session){try{rows=engine.available()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();notice="review"}}
+ var cursor by remember(session){mutableStateOf<String?>(null)}
+ var next by remember(session){mutableStateOf<String?>(null)}
+ suspend fun load(){val page=engine.availablePage(cursor);rows=page.rows;next=page.nextCursor}
+ fun run(action:suspend ()->Unit){if(busy)return;busy=true;notice=null;coroutine.launch{try{action();load()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();next=null;notice="review"}finally{busy=false}}}
+ LaunchedEffect(engine,session,cursor){busy=true;try{load()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();next=null;notice="review"}finally{busy=false}}
  if(currentSession!=session||session.expiresAt<=now)return
  Text(if(fr)"Actions opérationnelles" else "Operational actions",style=MaterialTheme.typography.titleMedium)
  OutlinedButton(onClick={fr=!fr}){Text(if(fr)"English" else "Français")}
@@ -80,9 +83,11 @@ fun NativeTaskActionsPanel(host:NativeTaskActionsHost,session:NativeWorkspaceSes
  val labels=mapOf("cleaning" to ("Nettoyage" to "Cleaning"),"maintenance" to ("Maintenance" to "Maintenance"),"booking_conflict" to ("Conflit de réservation" to "Booking conflict"),"cash_review" to ("Contrôle de caisse" to "Cash review"),"lesson_recovery" to ("Rattrapage de cours" to "Lesson recovery"),"admission_conflict" to ("Conflit d’admission" to "Admission conflict"),"library_return" to ("Retour bibliothèque" to "Library return"),"administrative_followup" to ("Suivi administratif" to "Administrative follow-up"))
  for(row in rows){val label=labels[row.kind];Text((if(fr)label?.first else label?.second).orEmpty()+" · "+row.id.takeLast(8))
   for(option in row.options){val action=when(option.action){"assign"->if(fr)"Affecter" else "Assign";"start"->if(fr)"Démarrer" else "Start";else->if(fr)"Clôturer avec preuve" else "Complete with evidence"}
-   Button(modifier=Modifier.testTag("native-task-"+row.id+"-"+option.action+"-"+(option.referenceId?:"")),enabled=!busy,onClick={run{engine.execute(row,option);notice="committed"}}){Text(action+(option.referenceId?.let{" · "+it.takeLast(8)}?:""))}
+   Button(modifier=Modifier.testTag("native-task-"+row.id+"-"+option.action+"-"+(option.referenceId?:"")),enabled=!busy,onClick={run{engine.execute(row,option,cursor);notice="committed"}}){Text(action+(option.referenceId?.let{" · "+it.takeLast(8)}?:""))}
   }
  }
+ if(cursor!=null)OutlinedButton(enabled=!busy,onClick={rows=emptyList();next=null;cursor=null}){Text(if(fr)"Première page" else "First page")}
+ next?.let{n->OutlinedButton(enabled=!busy,onClick={rows=emptyList();next=null;cursor=n}){Text(if(fr)"Page suivante" else "Next page")}}
  if(notice=="committed")Text(if(fr)"Action confirmée par le serveur" else "Action confirmed by server")
  if(notice=="review")Text(if(fr)"Action indisponible ou à vérifier" else "Action unavailable or requires review",color=MaterialTheme.colorScheme.error)
 }
