@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deflateSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {createBookExchangePostgres,createBookParentAuthorizer} from '../apps/web/campus237/server/book-exchange-postgres.mjs';
 import {createBookSourceSync} from '../apps/web/campus237/server/book-exchange-source-sync.mjs';
@@ -119,6 +120,14 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   await pool.query('UPDATE famille_core.notification_preferences SET enabled=false');
   assert.equal((await inbox.transport({...outbound,idempotencyKey:'c'.repeat(64)})).status,'denied');
   assert.equal(await inbox.verifyReceipt(receipt),false);console.log('BOOKS_FAMILY_INBOX PASS verified insertion, idempotence, recipient scope and preference');
+  // Mirror hosted role catalogue shape, retain planned app and deny assignment/activation.
+  await pool.query("UPDATE famille_core.applications SET status='planned'; CREATE TABLE famille_core.role_catalog(app_id uuid REFERENCES famille_core.applications,role_code text,display_name text NOT NULL,scope_type text NOT NULL,is_system boolean NOT NULL DEFAULT true,can_read_transaction_details boolean NOT NULL DEFAULT false,can_write_transactions boolean NOT NULL DEFAULT false,can_read_financial_aggregates boolean NOT NULL DEFAULT false,can_manage_billing boolean NOT NULL DEFAULT false,is_platform_admin boolean NOT NULL DEFAULT false,is_commercial boolean NOT NULL DEFAULT false,is_partner boolean NOT NULL DEFAULT false,PRIMARY KEY(app_id,role_code));");
+  const draft=readFileSync(new URL('../supabase/drafts/campus_books_role_catalog_candidate.sql',import.meta.url),'utf8');
+  await pool.query(draft);await pool.query(draft);
+  assert.deepEqual((await pool.query("SELECT role_code,scope_type,is_platform_admin,can_write_transactions FROM famille_core.role_catalog ORDER BY role_code")).rows,[{role_code:'director',scope_type:'location',is_platform_admin:false,can_write_transactions:false},{role_code:'parent',scope_type:'location',is_platform_admin:false,can_write_transactions:false}]);
+  assert.equal((await pool.query("SELECT status FROM famille_core.applications WHERE code='campus237'")).rows[0].status,'planned');
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM famille_core.memberships')).rows[0].n,1);
+  console.log('BOOKS_ROLE_CATALOG PASS two location roles, no new memberships, app remains planned');
   // Dedicated read-path scalability fixture, after mutation assertions. No production data.
   const template=(await pool.query("SELECT body FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='offers' AND record_id=$2",[b,id(100)])).rows[0].body;
   await pool.query("INSERT INTO campus_books_candidate.ledger(school_id,kind,record_id,body) SELECT $1,'offers',k,jsonb_set($2::jsonb,'{id}',to_jsonb(k))::text FROM (SELECT '00000000-0000-4000-8000-'||lpad(n::text,12,'0') AS k FROM generate_series(1000,2199) n) q",[b,template]);
@@ -150,6 +159,8 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await go(B,'transition',finalCancel)).exchange.state,'cancelled');
   assert.equal((await go(B,'transition',finalCancel)).replayed,true);
   assert.equal((await go(A2,'mine')).watches.some(w=>w.id===newWatch),true);
+  const scaleNoticeWorker=createBookNoticeWorker({pool:runtime,authorizeSchool:async(db,s)=>s===a,authorizeNotice:createBookNoticeAuthorization(),transport:async x=>({idempotencyKey:x.idempotencyKey,status:'delivered',receiptRef:'scale-test-receipt'}),verifyReceipt:async()=>true});
+  assert.equal((await scaleNoticeWorker.dispatch({schoolId:a,eventId:'match:'+b+':'+newOffer+':'+newWatch,recipientId:buyer2})).status,'delivered');
   assert.equal((await go(A2,'unsubscribe',{watchId:newWatch})).status,'committed');
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='notices' AND body::jsonb->>'watchId'=$2",[a,newWatch])).rows[0].n,0);
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='events' AND record_id LIKE 'scale-fixture-%'",[b])).rows[0].n,50001);
