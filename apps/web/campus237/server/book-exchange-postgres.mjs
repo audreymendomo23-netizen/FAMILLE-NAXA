@@ -4,8 +4,8 @@ import {openBookExchangeLab} from './book-exchange-lab.mjs';
 import {verifySupabaseClaims} from '../../../../packages/core-web/src/operations/duo-postgres-http.mjs';
 import {resolveIdentity} from '../../../../packages/core-web/src/operations/duo-identity-postgres.mjs';
 const id=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
-const schema='campus_books_candidate.',actions=['catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange','stagePhoto','photosForOffer','photoContent','removePhoto'];
-const moderationActions=['networkHoldQueue','reviewNetworkHold','moderationQueue','reviewExchangeReport','reviewPhoto','moderationPhotoContent'];
+const schema='campus_books_candidate.',actions=['meeting','planMeeting','offerModeration','reportOffer','appealOffer','catalogue','browse','mine','publish','propose','transition','withdraw','subscribe','unsubscribe','alerts','sendMessage','conversation','reportExchange','stagePhoto','photosForOffer','photoContent','removePhoto'];
+const moderationActions=['offerReviewQueue','reviewOfferReport','reviewOfferAppeal','networkHoldQueue','reviewNetworkHold','moderationQueue','reviewExchangeReport','reviewPhoto','moderationPhotoContent'];
 const deny=reason=>({status:'rejected',reason});
 const setScope=(db,schools)=>db.query("SELECT set_config('campus.books.schools',$1,true)",[schools.join(',')]);
 const key=x=>JSON.stringify([x.school,x.kind,x.id??x.event,x.recipient??'']);
@@ -64,7 +64,7 @@ export function createBookExchangePostgres({pool,authorize,authorizeModerator,cl
     const resolveNetwork=s=>{const x=schoolRows.find(v=>v.school_id===s);return x?.network_enabled&&id(x.network_id)?{verified:true,enabled:true,schoolId:s,networkId:x.network_id,schoolIds:x.peers.filter(k=>allowed.includes(k))}:null};
     const resolveYears=s=>years.filter(y=>y.school_id===s).map(y=>({schoolId:s,id:y.year_id,label:y.label,approved:y.approved}));
     const resolveCatalogue=(s,y)=>books.filter(b=>b.school_id===s&&b.year_id===y).map(b=>({id:b.id,schoolId:s,yearId:y,title:b.title,grade:b.grade,subject:b.subject,edition:b.edition,isbn:b.isbn,author:b.author,publisher:b.publisher,approved:b.approved,exchangeKey:b.exchange_key,equivalenceApproved:b.equivalence_approved}));
-    const openRecords=initialRecords=>openBookExchangeLab({filename:':memory:',initialRecords,rowLimit:['subscribe','publish','transition'].includes(action)?5000:500,hdPhotos:true,resolveParent,resolveNetwork,resolveYears,resolveCatalogue,clock});
+    const openRecords=initialRecords=>openBookExchangeLab({filename:':memory:',initialRecords,rowLimit:['subscribe','publish','transition','reviewOfferAppeal'].includes(action)?5000:500,hdPhotos:true,resolveParent,resolveNetwork,resolveYears,resolveCatalogue,clock});
     const envelope=result=>({...result,draftScope:createHash('sha256').update(JSON.stringify([a.appId,a.organizationId,a.schoolId,a.actorId,a.deviceId,a.role])).digest('hex'),sessionExpiresAt:Math.min(a.expiresAt,moderate?a.expiresAt:Number(grant.expires_ms))});
     if(catalogueOnly||paged){
       let result;
