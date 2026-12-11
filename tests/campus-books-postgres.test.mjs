@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
+import {inspectBookReadiness} from '../apps/web/campus237/server/book-exchange-readiness.mjs';
 import {createBookOperations} from '../apps/web/campus237/server/book-exchange-operations.mjs';
 import {deflateSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
@@ -214,8 +215,10 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await modApi(request(true,device,c,true))).status,401);
   await pool.query("UPDATE famille_private.account_devices SET status='revoked' WHERE id=$1",[device]);assert.equal((await webApi(request(true))).status,401);
   console.log('BOOKS_AUTH_HTTP PASS actual SQL identity, cookie and native bearer, wrong scope and revocation; claims fixture only');
+  const readiness=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(readiness.status,'database_ready');assert.equal(readiness.goLiveAuthorized,false);
   const removed={...sourceDoc,snapshot:{...sourceDoc.snapshot,revision:4,parents:[]}};assert.equal((await ops.importSource(signed(removed))).status,'committed');
   assert.equal((await go(session(c,buyer),'catalogue')).reason,'PARENT_GRANT');
+  const blocked=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(blocked.status,'blocked');assert.equal(blocked.checks.sourcesPresent,false);console.log('BOOKS_READINESS PASS fail-closed after revocation, no automatic go-live');
   console.log('BOOKS_SIGNED_OPERATIONS PASS signed source, planned/active gate, tamper, expiry, key revocation, actual isolated inbox insertion, dedupe, source revocation');
  }finally{await pool.end()}
 });
