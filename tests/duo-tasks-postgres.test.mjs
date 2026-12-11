@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createDuoTaskPostgres} from '../packages/core-web/src/operations/duo-task-postgres.mjs';
+import {createDuoTaskReferenceProvider,createDuoVerifiedBusinessReader} from '../packages/core-web/src/operations/duo-task-reference-provider.mjs';
 const {Pool}=createRequire(import.meta.url)('pg');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const pool=new Pool({connectionString:process.env.DATABASE_URL});
@@ -13,9 +14,14 @@ for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','m
  const permission=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read';let now=100;
  const access=(userId,role)=>({scope,session:{userId,deviceId:device,expiresAt:1000},eligible:new Map([[permission,{roles:[role]}]])});
  let revoked=false;const authorize=async(db,a)=>revoked?null:{userId:a.session.userId,deviceId:device,roles:a.eligible.get(permission).roles,expiresAt:1000};
- const write=async(kind,id,body)=>{const db=await pool.connect();try{await db.query('BEGIN');await db.query('SET LOCAL ROLE duo_tasks_source_writer');await db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",k);await db.query('INSERT INTO '+schema+'references(app_id,organization_id,site_id,kind,id,body) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(app_id,organization_id,site_id,kind,id) DO UPDATE SET body=EXCLUDED.body',[...k,kind,id,JSON.stringify({...scope,id,...body})]);await db.query('COMMIT')}catch(e){await db.query('ROLLBACK');throw e}finally{db.release()}};
+ const records=new Map();let version=0;
+ const read=async(db,{kind,id})=>records.get(kind+':'+id);
+ const provider=createDuoTaskReferenceProvider({pool,readVerifiedReference:createDuoVerifiedBusinessReader({readHotel:read,readCampus:read,readStaff:read,readEvidence:read})});
+ const write=async(kind,id,body)=>{records.set(kind+':'+id,{...scope,id,...body,committed:true,sourceVersion:++version});assert.equal((await provider.publish({scope,kind,id})).status,'committed');assert.equal((await provider.publish({scope,kind,id})).replayed,true)};
+
  await write('source',source,{verified:true,state:'requires_action',kind,dueAt:120});
  await write('staff',staff,{verified:true,active:true,role:staffRole});
+ const bad=id(49);records.set('source:'+bad,{...scope,siteId:id(999),id:bad,committed:true,verified:true,sourceVersion:1,kind,state:'requires_action',dueAt:120});assert.equal((await provider.publish({scope,kind:'source',id:bad})).status,'rejected');
  let service=createDuoTaskPostgres({pool,authorize,clock:()=>now});const L=access(lead,leadRole),S=access(staff,staffRole);
  const cycle={businessDate:'2026-12-11',slot:'morning',enqueueNotice:async n=>({status:'queued',dedupeKey:n.dedupeKey})};
  const imports=await Promise.all([service.cycle(L,cycle),service.cycle(L,cycle)]);assert.equal(imports.reduce((a,b)=>a+b.ingested,0),1);
