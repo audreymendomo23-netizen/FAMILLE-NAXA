@@ -39,3 +39,19 @@ with tempfile.TemporaryDirectory() as d:
     else:raise AssertionError("partial expansion must remain unqualified")
     report=json.loads(out.read_text());assert report["batchStatus"]=="partial" and report["articles"]==1 and report["manifest"]==[{"pmcid":"PMC101","doi":"10.1234/101"}]
 print("Cross-batch exclusion, verified identity and partial manifest fixture PASS")
+
+# A later page must be used after the first page was excluded by the previous lot.
+from urllib.parse import urlparse,parse_qs
+def paged(req,timeout):
+    q=parse_qs(urlparse(req.full_url).query)
+    assert "europepmc" in req.full_url
+    if q["cursorMark"]==["*"]:
+        return Response({"resultList":{"result":[row("PMC101","10.1234/101")]},"nextCursorMark":"second"})
+    assert q["cursorMark"]==["second"]
+    return Response({"resultList":{"result":[row("PMC"+str(i),"10.1234/"+str(i)) for i in range(102,106)]},"nextCursorMark":"second"})
+with tempfile.TemporaryDirectory() as d:
+    out=Path(d)/"page.json"
+    discover(out,paged,fetch,lambda _:None,excluded=[("PMC101","10.1234/101")])
+    r=json.loads(out.read_text())
+    assert r["articles"]==4 and len(r["providers"])==2 and all(x["pmcid"]!="PMC101" for x in r["manifest"])
+print("Pagination past excluded prior lot PASS (synthetic)")

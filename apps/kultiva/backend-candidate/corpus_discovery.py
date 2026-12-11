@@ -28,12 +28,12 @@ def read_json(url,opener,sleep):
             if isinstance(e,urllib.error.HTTPError) and e.code not in (408,429,500,502,503,504): raise
             if attempt==2: raise
             sleep(2**attempt)
-def ncbi_candidates(opener,sleep,excluded=()):
+def ncbi_candidates(opener,sleep,excluded=(),offset=0):
     base="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-    found=read_json(base+"esearch.fcgi?"+urllib.parse.urlencode({"db":"pmc","term":NCBI_QUERY,"retmax":25,"retmode":"json"}),opener,sleep)
+    found=read_json(base+"esearch.fcgi?"+urllib.parse.urlencode({"db":"pmc","term":NCBI_QUERY,"retmax":25,"retstart":offset,"retmode":"json"}),opener,sleep)
     ids=found.get("esearchresult",{}).get("idlist",[])
     if not isinstance(ids,list) or not all(isinstance(x,str) and re.fullmatch(r"[0-9]+",x) for x in ids) or len(ids)>25: raise ValueError("NCBI ids")
-    if not ids:return []
+    if not ids:return [],False
     sleep(1)
     summary=read_json(base+"esummary.fcgi?"+urllib.parse.urlencode({"db":"pmc","id":",".join(ids),"retmode":"json"}),opener,sleep).get("result",{})
     rows=[]
@@ -42,9 +42,9 @@ def ncbi_candidates(opener,sleep,excluded=()):
         doi=next((x.get("value","") for x in item.get("articleids",[]) if x.get("idtype")=="doi"),"")
         # Search filter is only discovery metadata; fetch_article independently checks XML rights.
         rows.append({"pmcid":"PMC"+uid,"doi":doi,"isOpenAccess":"Y"})
-    return select_candidates({"resultList":{"result":rows}},excluded=excluded)
+    return select_candidates({"resultList":{"result":rows}},excluded=excluded),len(ids)==25
 def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.sleep,excluded=()):
-    url="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+urllib.parse.urlencode({"query":QUERY,"format":"json","pageSize":25,"resultType":"core"})
+    base="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
     chunks=[];failures=[];attempted=set();dois=set();providers=[];manifest=[];attempted_pairs=[]
     def acquire(candidates):
         selected=[]
@@ -64,13 +64,30 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
         report={"schema":2,"articles":n,"requestedArticles":len(attempted),"failures":failures,"providers":providers,"chunks":chunks,"manifest":manifest,"targetAdditionalArticles":4,"batchStatus":"complete" if n>=4 else "partial" if n else "blocked","scienceValidated":False}
         tmp=out.with_suffix(out.suffix+".tmp");tmp.write_text(json.dumps(report,ensure_ascii=False),encoding="utf8");tmp.replace(out)
         return n
-    try:
-        candidates=select_candidates(read_json(url,opener,sleep),excluded=excluded);providers.append({"provider":"EuropePMC","status":"searched"});acquire(candidates)
-    except Exception as e:providers.append({"provider":"EuropePMC","status":"failed","reason":str(e)})
-    if checkpoint()<4:
+    # Bounded pages permit progress after previous lots exhaust the first page.
+    cursor="*"; cursors=set()
+    for page in range(4):
+        if checkpoint()>=4 or len(attempted)>=8 or cursor in cursors:break
+        cursors.add(cursor)
         try:
-            candidates=ncbi_candidates(opener,sleep,excluded=[*excluded,*attempted_pairs]);providers.append({"provider":"NCBI PMC","status":"searched"});acquire(candidates)
-        except Exception as e:providers.append({"provider":"NCBI PMC","status":"failed","reason":str(e)})
+            url=base+urllib.parse.urlencode({"query":QUERY,"format":"json","pageSize":25,"resultType":"core","cursorMark":cursor})
+            data=read_json(url,opener,sleep)
+            candidates=select_candidates(data,limit=min(4,4-len(manifest)),excluded=[*excluded,*attempted_pairs])
+            providers.append({"provider":"EuropePMC","status":"searched","page":page+1})
+            acquire(candidates)
+            cursor=data.get("nextCursorMark")
+            if not isinstance(cursor,str) or not cursor:break
+        except Exception as e:
+            providers.append({"provider":"EuropePMC","status":"failed","reason":str(e)});break
+    for page in range(4):
+        if checkpoint()>=4 or len(attempted)>=8:break
+        try:
+            candidates,more=ncbi_candidates(opener,sleep,excluded=[*excluded,*attempted_pairs],offset=page*25)
+            providers.append({"provider":"NCBI PMC","status":"searched","page":page+1})
+            acquire(candidates[:4-len(manifest)])
+            if not more:break
+        except Exception as e:
+            providers.append({"provider":"NCBI PMC","status":"failed","reason":str(e)});break
     n=checkpoint()
     print(json.dumps({"additionalDistinctArticles":n,"requested":len(attempted),"failed":len(failures),"providers":providers,"chunks":len(chunks),"artifactSha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False,"target1500Met":False}))
     if n<4:raise RuntimeError("Expansion incomplete: fewer than four verified new articles; no false green")

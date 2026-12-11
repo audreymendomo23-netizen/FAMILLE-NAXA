@@ -25,6 +25,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Export individual CL02 evidence worklist at exact SHA
+        run: node ../../kultiva/backend-candidate/qualification-worklist.mjs "$GITHUB_SHA" /tmp/agricolte-cl02-worklist.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-cl02-worklist
+          path: /tmp/agricolte-cl02-worklist.json
+          retention-days: 7
       - name: V09-V15 release evidence fail-closed tests
         run: node --test ../../kultiva/backend-candidate/release-readiness.test.mjs
       - name: Syntax check all local modules
@@ -227,7 +235,7 @@ jobs:
           python3 apps/kultiva/backend-candidate/corpus_failover_test.py
   research-corpus:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -238,6 +246,10 @@ jobs:
         run: |
           python3 apps/kultiva/backend-candidate/corpus_discovery_test.py
           python3 apps/kultiva/backend-candidate/corpus_discovery.py --out /tmp/agricolte-research-expansion.json
+      - name: Second distinct lot using first verified manifest
+        run: |
+          python3 -c 'import json; from pathlib import Path; p=Path("/tmp/agricolte-research-expansion.json"); Path("/tmp/agricolte-exclude.json").write_text(json.dumps(json.loads(p.read_text())["manifest"]))'
+          python3 apps/kultiva/backend-candidate/corpus_discovery.py --exclude-manifest /tmp/agricolte-exclude.json --out /tmp/agricolte-research-expansion-2.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -245,6 +257,8 @@ jobs:
           path: |
             /tmp/agricolte-research-corpus.json
             /tmp/agricolte-research-expansion.json
+            /tmp/agricolte-research-expansion-2.json
+            /tmp/agricolte-exclude.json
           retention-days: 7
   research-vision-smoke:
     runs-on: ubuntu-24.04
