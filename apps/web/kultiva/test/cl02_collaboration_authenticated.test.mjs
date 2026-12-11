@@ -42,3 +42,12 @@ test('V11 durable laboratory rejects production and database closure never grant
  try{const opts={path:join(dir,'lab.sqlite'),identityConfig:config,receiptKeys:[],clock:()=>now};assert.throws(()=>openPersistentCollaborationLab({...opts,environment:'production'}));lab=openPersistentCollaborationLab({...opts,environment:'synthetic_lab'});lab.close();const denied=lab.gateway.prepare(token(),request());assert.equal(denied.ok,false);assert.equal(denied.accessGranted,false);lab=null}
  finally{lab?.close();rmSync(dir,{recursive:true,force:true})}
 });
+
+import {startCollaborationHttpLab} from '../../../kultiva/backend-candidate/collaboration-http-lab.mjs';
+test('V11 isolated HTTP end-to-end five signed referrals, deny missing auth and wrong signature',async()=>{
+ const {gateway}=fixture(),server=await startCollaborationHttpLab({gateway,environment:'synthetic_lab'});
+ try{const post=async(path,data,authorization=token())=>{const r=await fetch(server.url+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:authorization},body:JSON.stringify(data)});return {status:r.status,body:await r.json()}};
+ for(const destination of Object.keys(collaborationActions)){const r=request(destination,'http-'+destination),p=await post('/v11/prepare',r);assert.equal(p.status,200);assert.equal(p.body.remoteEffect,false);const q=signed(p.body,r);assert.equal((await post('/v11/acknowledge',{...q,signature:'bad'})).status,403);const ack=await post('/v11/acknowledge',q);assert.equal(ack.status,200);assert.equal(ack.body.accessGranted,false);assert.equal((await post('/v11/acknowledge',q)).body.duplicate,true)}
+ assert.equal((await post('/v11/prepare',request(),'Bearer invalid')).status,403);assert.equal((await fetch(server.url+'/v11/prepare')).status,404);
+ }finally{await server.close()}
+});

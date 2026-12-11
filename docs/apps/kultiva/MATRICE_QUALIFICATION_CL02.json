@@ -60,7 +60,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -119,7 +127,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -178,7 +194,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -233,7 +257,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -348,7 +380,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -403,7 +443,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -458,7 +506,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -517,7 +573,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -572,7 +636,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -631,7 +703,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -686,7 +766,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -738,7 +826,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -793,7 +889,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -848,7 +952,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -905,7 +1017,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -957,7 +1077,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1014,7 +1142,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1076,7 +1212,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1131,7 +1275,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1186,7 +1338,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1243,7 +1403,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1302,7 +1470,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1368,7 +1544,15 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
-        "currentPass": "P03 candidate; CI pending"
+        "currentPass": "P03 candidate; CI pending",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1437,7 +1621,15 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
-        "currentPass": "P03 candidate; CI pending"
+        "currentPass": "P03 candidate; CI pending",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1496,7 +1688,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1555,7 +1755,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1610,7 +1818,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1670,7 +1886,15 @@
         ],
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
-        "currentPass": "P03 candidate; CI pending"
+        "currentPass": "P03 candidate; CI pending",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1729,7 +1953,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1784,7 +2016,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -1847,6 +2087,14 @@
           "webJob": 149619796090,
           "webSuitePassed": 212,
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "latestCandidate": {
@@ -1915,6 +2163,14 @@
           "webJob": 149619796090,
           "webSuitePassed": 212,
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "latestCandidate": {
@@ -1993,6 +2249,14 @@
           "webJob": 149619796090,
           "webSuitePassed": 212,
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "latestCandidate": {
@@ -2053,7 +2317,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2127,6 +2399,14 @@
           "webJob": 149619796090,
           "webSuitePassed": 212,
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "latestCandidate": {
@@ -2197,7 +2477,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2260,7 +2548,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2330,7 +2626,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2468,7 +2772,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2606,7 +2918,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2674,7 +2994,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -2729,7 +3057,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -2824,7 +3160,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -2894,7 +3238,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -2970,6 +3322,14 @@
           ],
           "individualGateQualified": false,
           "instrumentedJob": 149216768137
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
@@ -3065,6 +3425,14 @@
           ],
           "individualGateQualified": false,
           "instrumentedJob": 149216768137
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
@@ -3125,7 +3493,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -3191,7 +3567,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -3246,7 +3630,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -3301,7 +3693,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -3360,7 +3760,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -3426,7 +3834,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -3485,7 +3901,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -3578,6 +4002,14 @@
           ],
           "individualGateQualified": false,
           "instrumentedJob": 149216768137
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
@@ -3671,6 +4103,14 @@
           ],
           "individualGateQualified": false,
           "instrumentedJob": 149216768137
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
@@ -3758,6 +4198,14 @@
           ],
           "individualGateQualified": false,
           "instrumentedJob": 149216768137
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "statusReason": "CI cumulative verte ; portes individuelles, UI, migration, endurance réelle et accessibilité restent ouvertes."
@@ -3832,6 +4280,14 @@
           "webJob": 149619796090,
           "webSuitePassed": 212,
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
+        },
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
         }
       },
       "latestCandidate": {
@@ -3892,7 +4348,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -3947,7 +4411,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4006,7 +4478,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4065,7 +4545,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4120,7 +4608,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4175,7 +4671,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4230,7 +4734,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4285,7 +4797,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4352,7 +4872,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4414,7 +4942,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4476,7 +5012,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4538,7 +5082,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -4606,7 +5158,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4663,7 +5223,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4720,7 +5288,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4777,7 +5353,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4839,7 +5423,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4888,7 +5480,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       }
     },
     {
@@ -4940,7 +5540,15 @@
           "G4/G5/G6: déterminer applicabilité et preuves sécurité, science et runtime selon contrat"
         ],
         "verdict": "OPEN",
-        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés."
+        "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
+        "currentCollectiveBaseline": {
+          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+          "run": 48685300743,
+          "webJob": 149646356090,
+          "androidJob": 149646356659,
+          "instrumentedJob": 149648455505,
+          "scope": "Collective success only; no individual gate promoted"
+        }
       },
       "latestCandidate": {
         "date": "2026-12-11",
@@ -4957,7 +5565,7 @@
   ],
   "lastClosureReview": {
     "date": "2026-12-11",
-    "baseSha": "0c9984f5fdf318f776d78a28a7606db274e69ab0",
+    "baseSha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
     "verdict": "OPEN",
     "inventory": 76,
     "candidateEvidenceRequirements": 76,
@@ -4970,7 +5578,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48676934634,
+    "latestRun": 48685300743,
     "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -4978,21 +5586,21 @@
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
     "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
-    "latestWebPassed": 211,
-    "latestWebTotal": 211,
+    "latestWebPassed": 229,
+    "latestWebTotal": 229,
     "latestWebFailure": null,
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 149617350227,
+    "latestAndroidJob": 149646356659,
     "latestInstrumentedStatus": "success",
-    "latestInstrumentedJob": 149618687360,
-    "latestQualifiedAppSha": "b4808f0b64d34bf34997b5e0a88be6e943476311",
+    "latestInstrumentedJob": 149648455505,
+    "latestQualifiedAppSha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48510595237,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 149617349963,
+    "latestWebJob": 149646356090,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -5003,7 +5611,7 @@
       "G2": "Collective offline tests successful on latest app SHA; real 72h and requirement-level scope still open.",
       "G3": "Latest instrumented job successful; full business FR/EN, TalkBack, per-path UI and physical targets remain open."
     },
-    "latestInstrumentedLogStatus": "Job success verified by run status; not real 72h",
+    "latestInstrumentedLogStatus": "job success verified, not 72h",
     "namedRecipeGate": {
       "sha": "c8a419703c67c66a18e65551f804b6762bede6c6",
       "run": 48404126963,

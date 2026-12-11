@@ -12,3 +12,6 @@ Date : 11 décembre 2026. Périmètre : branche AGRICOLTE, instantané 338f3f57b
 ## Conditions de raccordement réel
 Pour chaque partenaire : SHA donneur, version du contrat, endpoint isolé approuvé (pas production), identité/service audience et scopes, mapping acteur/organisation/site, consentement/révocation, réponse et signature ou mécanisme de preuve convenu, idempotence, contrôle de flux, tests négatifs croisés et preuve de réception réelle. Pour My NAXA : inscription produit, catalogue et compte receveur approuvés, aucune activation/paiement automatique. Pas de suppositions sur prix, tokens ou URL.
 La base SQLite locale de laboratoire n'est pas une migration Supabase ni un service multi-tenant de production. Les cinq parcours synthétiques restent candidats ; aucun partenaire distant homologué.
+
+### Complément JOBLY — 11/12/2026
+Dépôt kenzimayaka-glitch/Jobly main SHA 7d6b0411c2dc814f1b3ec88db9e660d8a912dfc2 inspecté en lecture seule : app/api/jobs/route.ts (auth utilisateur, profils, feed), app/partner/referral/page.tsx (parrainage commercial avec compte Supabase et code partenaire). Ces chemins ne démontrent pas un endpoint employment_referral signé pour AGRICOLTE ; ne pas détourner le parrainage commercial ni appeler une API réelle sans contrat et cible isolée approuvés.
