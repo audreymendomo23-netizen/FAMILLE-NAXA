@@ -84,4 +84,22 @@ class LivingRootNavigationTest{
   assertEquals(returned,returned.navigate(99))
   assertEquals(returned.scrollResetSerial+1,returned.navigate(2).scrollResetSerial)
  }
+ @Test fun contextualMenuUsesOnlyEligibleDestinationsAndUniqueShortcuts(){
+  assertEquals(listOf("receipt","unit","expense"),LivingShortcut.available("owner").map{it.id})
+  assertEquals(listOf("rent","home","maintenance"),LivingShortcut.available("tenant").map{it.id})
+  for(role in listOf("owner","tenant","support","manager","associate")){
+   for(root in LivingRootDestination.values()){
+    val shortcuts=LivingShortcut.contextual(role,root)
+    val direct=LivingDirectDestination.contextual(role,root)
+    assertEquals(shortcuts.size,shortcuts.map{it.id}.toSet().size)
+    assertEquals(direct.size,direct.map{it.id}.toSet().size)
+    assertTrue(shortcuts.all{LivingShortcut.allowed(it.id,it.destination.index,role)&&(root==LivingRootDestination.HOME||it.destination==root)})
+    assertTrue(direct.all{it.allowed(role)})
+    if(role!="owner"&&role!="tenant"){assertTrue(shortcuts.isEmpty());assertTrue(direct.isEmpty())}
+   }
+  }
+  assertEquals(listOf("receipt","expense"),LivingShortcut.contextual("owner",LivingRootDestination.FINANCE).map{it.id})
+  assertEquals(listOf("maintenance"),LivingShortcut.contextual("tenant",LivingRootDestination.SERVICES).map{it.id})
+  assertEquals(listOf(LivingDirectDestination.SUPPORT),LivingDirectDestination.contextual("tenant",LivingRootDestination.SERVICES))
+ }
 }

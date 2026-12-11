@@ -1,0 +1,66 @@
+name: LOYABLE B2 — isolated component acceptance
+on:
+  push:
+    branches: [review/loyable-b2-acceptance-20261209, work/loyable-android-identity-v2-20261208]
+    paths:
+      - 'apps/android/loyable/src/androidTest/java/cm/naxa/loyable/LivingDesignAcceptanceTest.kt'
+      - 'docs/loyable/qualification/b2-design/**'
+      - '.github/workflows/loyable-b2-component-acceptance.yml'
+permissions:
+  contents: read
+env:
+  LOYABLE_NAV3_PROJECT: '1'
+jobs:
+  b2-components:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify or install isolated stable compile SDK 36
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk"
+          if ! test -f "$sdk/platforms/android-36/android.jar"; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if ! test -x "$manager"; then
+              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
+            fi
+            test -x "$manager"
+            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Preflight compile application and instrumented APK before fixture and emulator
+        run: bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Focused synthetic component journeys
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash docs/loyable/qualification/b2-design/run-design-acceptance.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loyable-b2-synthetic-component-evidence
+          path: |
+            living-b2-evidence/
+            apps/android/loyable/build/outputs/androidTest-results/connected/**/*.xml
+          if-no-files-found: error

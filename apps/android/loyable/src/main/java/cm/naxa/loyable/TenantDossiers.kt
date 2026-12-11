@@ -30,7 +30,7 @@ internal class TenantMaintenanceDraft {
  val observed=mutableStateOf("")
  val availability=mutableStateOf("")
 }
-@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState=remember{TenantDossierReadState()},showMaintenance:Boolean=true,showSummary:Boolean=true,autoLoad:Boolean=true,draft:TenantMaintenanceDraft=remember{TenantMaintenanceDraft()}){
+@Composable internal fun TenantDossiers(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState=remember{TenantDossierReadState()},showMaintenance:Boolean=true,showSummary:Boolean=true,autoLoad:Boolean=true,draft:TenantMaintenanceDraft=remember{TenantMaintenanceDraft()},focusRequest:Pair<String,Int>?=null){
  val t=when(locale){"ar"->listOf("ملفاتي الإيجارية","تحديث ملفاتي","عرض البلاغات","عنوان البلاغ","تفاصيل البلاغ","إرسال البلاغ","مستلم","بانتظار إعادة تفعيل المؤجر","الطلب غير متاح");"en"->listOf("My rental records","Refresh my records","View reports","Report title","Report details","Send report","Received","Awaiting landlord reactivation","Request unavailable");"ff-CM"->listOf("Fiilde am","Hesɗitin fiilde","Hollu humpitooji","Tiitoonde humpito","Cifagol humpito","Neldu humpito","Jaɓaama","Nana sabbii","Heɓotaako");else->listOf("Mes dossiers locatifs","Actualiser mes dossiers","Voir les signalements","Titre du signalement","Détails du signalement","Envoyer le signalement","Reçu","En attente de réactivation du bailleur","Demande indisponible")}
  val scope=rememberCoroutineScope()
  var rows by shared.rows;var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by draft.selected;var title by draft.title;var description by draft.description;var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by draft.pending;var pendingKey by draft.pendingKey;var category by draft.category;var urgency by draft.urgency;var observed by draft.observed;var availability by draft.availability;var similar by remember{mutableStateOf(emptyList<JSONObject>())}
@@ -40,7 +40,7 @@ internal class TenantMaintenanceDraft {
  var loaded by shared.loaded
  fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
  if(autoLoad)LaunchedEffect(s.access){refresh()}
- LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0])
+ LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],modifier=Modifier.testTag(if(showMaintenance&&!showSummary)"living-maintenance-target" else "living-home-target").livingFocusTarget(setOf(if(showMaintenance&&!showSummary)"maintenance" else "home"),focusRequest))
  if(showSummary)TenantDossierSummary(shared,locale)
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.fillMaxWidth().testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){

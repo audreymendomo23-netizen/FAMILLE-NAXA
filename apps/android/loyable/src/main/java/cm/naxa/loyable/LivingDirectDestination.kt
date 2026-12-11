@@ -12,5 +12,17 @@ internal enum class LivingDirectDestination(val id:String,private val ownerOnly:
  COLLABORATORS("collaborators",true,listOf("Collaborateurs","Collaborators","Gollodiiɓe","المتعاونون"));
  fun allowed(role:String)=role=="owner"||(role=="tenant"&&!ownerOnly)
  fun title(locale:String)=titles[when(locale){"en"->1;"ff-CM"->2;"ar"->3;else->0}]
- companion object{fun available(role:String)=values().filter{it.allowed(role)}}
+ companion object{
+  fun available(role:String)=values().filter{it.allowed(role)}
+  fun contextual(role:String,root:LivingRootDestination):List<LivingDirectDestination>{
+   val candidates=when(root){
+    LivingRootDestination.HOME->listOf(FAQ,SUPPORT)
+    LivingRootDestination.PROPERTY->listOf(ARCHIVE)
+    LivingRootDestination.FINANCE->listOf(ARCHIVE,SUBSCRIPTION)
+    LivingRootDestination.SERVICES->listOf(SUPPORT,SECURITY)
+    LivingRootDestination.ACCOUNT->listOf(FAQ,BACKUP,SUBSCRIPTION,COLLABORATORS)
+   }
+   return candidates.filter{it.allowed(role)}
+  }
+ }
 }

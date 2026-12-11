@@ -1,0 +1,100 @@
+name: LOYABLE B3 P2 — hosted build qualification (not release)
+on:
+  push:
+    branches: [review/loyable-b3p2-hosted-qualification-20261209, work/loyable-android-identity-v2-20261208]
+    paths:
+      - '.github/workflows/loyable-b3p2-hosted-qualification.yml'
+      - 'apps/android/loyable/**'
+permissions:
+  contents: read
+env:
+  LOYABLE_HOSTED_BUILD: 'true'
+  LOYABLE_AUTH_URL: 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth'
+  LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY || vars.LOYABLE_PUBLIC_KEY }}
+  LOYABLE_MARKETPLACE_URL: 'https://loyable.naxa.cm/marketplace'
+jobs:
+  hosted-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check existing hosted public-client configuration without exposing it
+        run: |
+          set -euo pipefail
+          if test -z "$LOYABLE_PUBLIC_KEY"; then
+            echo "::error::LOYABLE_PUBLIC_KEY repository secret or variable is unavailable; hosted gate cannot run."
+            exit 1
+          fi
+          # Gradle already validates the project and anonymous role; never substitute service_role.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify or install isolated stable compile SDK 36
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk"
+          if ! test -f "$sdk/platforms/android-36/android.jar"; then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if ! test -x "$manager"; then
+              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
+            fi
+            test -x "$manager"
+            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
+          fi
+          test -f "$sdk/platforms/android-36/android.jar"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build and test Android with official Maven Central failover
+        run: |
+          set -euo pipefail
+          log="$(mktemp "$RUNNER_TEMP/loyable-gradle.XXXXXX")"
+          trap 'rm -f "$log"' EXIT
+          gradle_args=(-p apps/android/loyable-navigation3 --no-daemon --stacktrace)
+          tasks=(:loyable:testDebugUnitTest :loyable:assembleDebug :loyable:assembleDebugAndroidTest)
+          alternate=()
+          for attempt in 1 2 3; do
+            set +e
+            gradle "${gradle_args[@]}" "${alternate[@]}" "${tasks[@]}" 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            set -e
+            if test "$status" -eq 0; then exit 0; fi
+            if test "$attempt" -eq 3; then exit "$status"; fi
+            if test "$attempt" -eq 1; then
+              if ! grep -Eq 'repo\.maven\.apache\.org.*(status code 429|Too Many Requests)' "$log"; then exit "$status"; fi
+              echo "LOYABLE_MAVEN_429_FAILOVER: official alternate Maven Central host"
+              alternate=(-I "$GITHUB_WORKSPACE/docs/loyable/qualification/n1-auth/central-alternate.init.gradle")
+            else
+              if ! grep -Eq 'repo1\.maven\.org.*(status code 429|Too Many Requests)' "$log"; then exit "$status"; fi
+              echo "LOYABLE_MAVEN_429_RETRY: alternate host throttled; one bounded retry"
+            fi
+            sleep "$((attempt * 20))"
+          done
+      - name: Verify APK package signature and exact identity
+        run: |
+          set -euo pipefail
+          apk=apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          test -s "$apk"
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          test -x "$tools/apksigner"
+          test -x "$tools/aapt"
+          mkdir -p hosted-proof
+          cp "$apk" hosted-proof/loyable-hosted-qualification-debug.apk
+          "$tools/apksigner" verify --verbose --print-certs hosted-proof/loyable-hosted-qualification-debug.apk > hosted-proof/signature.txt
+          "$tools/aapt" dump badging hosted-proof/loyable-hosted-qualification-debug.apk > hosted-proof/manifest.txt
+          grep -q "^package: name='cm.naxa.loyable'" hosted-proof/manifest.txt
+          (cd hosted-proof && sha256sum loyable-hosted-qualification-debug.apk > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > hosted-proof/candidate-sha.txt
+          printf '%s\n' 'Hosted-configured DEBUG qualification only. No permanent signing, account login or release approval.' > hosted-proof/scope.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-b3p2-hosted-debug-proof
+          retention-days: 3
+          path: hosted-proof/
+          if-no-files-found: error

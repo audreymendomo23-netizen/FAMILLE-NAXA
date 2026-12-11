@@ -542,6 +542,32 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
   rule.waitForIdle()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  // Contextual alternatives must use the same autonomous destinations and role policy.
+  rule.onNodeWithTag("living-context-menu").assertIsDisplayed().performClick()
+  rule.waitForIdle()
+  val ownShortcuts=if(role=="owner")listOf("receipt","unit","expense") else listOf("rent","home","maintenance")
+  val otherShortcuts=if(role=="owner")listOf("rent","home","maintenance") else listOf("receipt","unit","expense")
+  ownShortcuts.forEach{rule.onNodeWithTag("living-context-shortcut-"+it).assertExists()}
+  otherShortcuts.forEach{rule.onNodeWithTag("living-context-shortcut-"+it).assertDoesNotExist()}
+  rule.onNodeWithTag("living-context-direct-faq").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-direct-title-faq").assertIsDisplayed()
+  rule.onNodeWithTag("living-direct-back").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
+  rule.onNodeWithTag("living-nav-3").performClick()
+  rule.onNodeWithTag("living-context-menu").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-context-direct-support").assertExists()
+  if(role=="owner")rule.onNodeWithTag("living-context-direct-security").assertExists()
+  else rule.onNodeWithTag("living-context-direct-security").assertDoesNotExist()
+  rule.onNodeWithTag("living-context-direct-support").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-direct-title-support").assertIsDisplayed()
+  rule.onNodeWithTag("living-direct-back").performClick()
+  rule.waitForIdle()
+  rule.onNodeWithTag("living-nav-3").assertIsSelected()
+  rule.onNodeWithTag("living-nav-0").performClick()
  }
  private fun assertDirectDestinations(role:String){
   val common=listOf("faq" to "FAQ","notifications" to "Notifications","archive" to "Archives documentaires","support" to "Assistance")
