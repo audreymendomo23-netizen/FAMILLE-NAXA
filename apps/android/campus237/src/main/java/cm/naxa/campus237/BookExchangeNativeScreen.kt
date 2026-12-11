@@ -124,7 +124,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     }}){Text(t("Publier en ligne","Publish online"))}
     if(online){
         Text(t("Mes offres et échanges","My offers and exchanges"),style=MaterialTheme.typography.titleLarge)
-        for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id;ownSelection=emptySet()},label={Text(t("Choisir mon lot","Select my lot"))});key(id){BookNativePhotos(o,true,busy,::call,::run)};if(o.optString("state")=="published")OutlinedButton(enabled=!busy,onClick={run{call("withdraw",bookArgs("offerId" to id,"expectedVersion" to o.optInt("version")));reload()}}){Text(t("Retirer","Withdraw"))}}
+        for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id;ownSelection=emptySet()},label={Text(t("Choisir mon lot","Select my lot"))});key(id){BookNativePhotos(o,true,busy,::call,::run);if(o.optString("state")=="suspended")BookNativeAppeal(o,busy,::call,::run){reload()}};if(o.optString("state")=="published")OutlinedButton(enabled=!busy,onClick={run{call("withdraw",bookArgs("offerId" to id,"expectedVersion" to o.optInt("version")));reload()}}){Text(t("Retirer","Withdraw"))}}
         val ownLot=mine?.rows("offers")?.find{it.optString("id")==own}
         if(ownLot?.optBoolean("allowPartial")==true)for(i in ownLot.rows("items")){val ref=i.optString("catalogueId");Row{Checkbox(checked=ref in ownSelection,onCheckedChange={ownSelection=if(it)ownSelection+ref else ownSelection-ref});Text(i.optString("title"))}}
         Button(enabled=!busy,onClick={run{
@@ -139,17 +139,17 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
         OutlinedTextField(value=compensation,onValueChange={compensation=it.take(16)},label={Text(t("Compensation FCFA","Adjustment XAF"))})
         FilterChip(selected=payer=="proposer",onClick={payer=if(payer=="proposer")"recipient" else "proposer"},label={Text(if(payer=="proposer")t("Je verse","I pay") else t("L'autre parent verse","Other parent pays"))})
         for(o in results){val m=o.optString("mode");Text(o.rows("items").joinToString{it.optString("title")+" "+it.optString("edition")});Text(m+" • "+o.optLong("priceXaf")+" FCFA")
-            key(o.optString("schoolId"),o.optString("id")){BookNativePhotos(o,false,busy,::call,::run)}
+            key(o.optString("schoolId"),o.optString("id")){BookNativePhotos(o,false,busy,::call,::run);if(o.optString("schoolId")==scope.siteId)BookNativeListingReport(o,busy,::call,::run)}
             Button(enabled=!busy&&(m in setOf("sale","donation")||own.isNotBlank())&&(m!="compensation"||(compensation.toLongOrNull()?:0)>0),onClick={run{
                 val p=JSONObject().args("exchangeId" to BookNativePolicy.newId(),"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"))
                 if(m in setOf("barter","compensation"))p.put("ownOfferId",own);if(m=="compensation"){p.put("compensationXaf",compensation.toLong());p.put("payer",payer)}
                 call("propose",p);results=emptyList();nextCursor=null;searchArgs=null;reload()
             }}){Text(t("Proposer","Propose"))}
-            if(o.optBoolean("allowPartial")&&ownLot?.optBoolean("allowPartial")==true&&o.optString("schoolId")==scope.siteId){
+            if(o.optBoolean("allowPartial")&&ownLot?.optBoolean("allowPartial")==true ){
                 var selected by remember(o.optString("id"),own){mutableStateOf(setOf<String>())}
                 for(i in o.rows("items")){val ref=i.optString("catalogueId");Row{Checkbox(checked=ref in selected,onCheckedChange={selected=if(it)selected+ref else selected-ref});Text(i.optString("title"))}}
                 OutlinedButton(enabled=!busy&&ownSelection.isNotEmpty()&&selected.isNotEmpty(),onClick={run{
-                    call("propose",bookArgs("exchangeId" to BookNativePolicy.newId(),"ownOfferId" to own,"otherOfferId" to o.optString("id"),"targetSchoolId" to scope.siteId,"partial" to bookArgs("own" to JSONArray(ownSelection.sorted()),"other" to JSONArray(selected.sorted()))));results=emptyList();reload()
+                    call("propose",bookArgs("exchangeId" to BookNativePolicy.newId(),"ownOfferId" to own,"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"),"partial" to bookArgs("own" to JSONArray(ownSelection.sorted()),"other" to JSONArray(selected.sorted()))));results=emptyList();reload()
                 }}){Text(t("Proposer un troc partiel","Propose partial swap"))}
             }
         }
@@ -165,7 +165,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
                 Button(enabled=!busy&&!x.optBoolean("myConfirmed")&&x.optInt("cancellations")==0&&(sum==0L||declared),onClick={action("confirm_handover")}){Text(t("Confirmer la remise","Confirm handover"))}
                 OutlinedButton(enabled=!busy&&!x.optBoolean("myCancelled")&&x.optInt("confirmations")==0,onClick={action("cancel")}){Text(t("Demander / accepter l’annulation","Request / accept cancellation"))}
             }
-            key(x.optString("exchangeSchoolId"),x.optString("id")){BookNativeConversation(x,busy,::call,::run)}
+            key(x.optString("exchangeSchoolId"),x.optString("id")){BookNativeConversation(x,busy,::call,::run);if(state=="accepted")BookNativeMeeting(x,busy,::call,::run){reload()}}
         }
         for(section in listOf("offers","exchanges","watches")){val cursor=historyCursors[section];if(cursor!=null)OutlinedButton(enabled=!busy,onClick={run{val page=call("mine",bookArgs("section" to section,"pageSize" to 50,"cursor" to cursor));val old=mine?:error("HISTORY");val combined=(old.rows(section)+page.rows(section)).distinctBy{it.optString("exchangeSchoolId")+":"+it.optString("id")};mine=JSONObject(old.toString()).put(section,JSONArray(combined));historyCursors=historyCursors.toMutableMap().apply{val next=page.optJSONObject("nextCursor");if(next==null)remove(section)else put(section,next)}}}){Text(t("Historique suivant : ","More history: ")+section)}}
         Text(t("Alertes","Alerts")+" : "+alerts.size)
