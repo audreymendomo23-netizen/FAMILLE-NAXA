@@ -59,3 +59,16 @@ class BookExchangeHttpsHost(
         }
     }
 }
+
+// Application composition root can provide the already authenticated family host and token
+// source, rather than requiring a second independent login or embedding an endpoint.
+interface BookNativeTransportProvider {
+    val bookOrigin:String
+    val bookTokenSource:BookSessionToken
+}
+fun resolveBookNativeHost(application:android.app.Application):BookExchangeNativeHost?{
+    val host=(application as? cm.naxa.duo.offline.NativeWorkspaceHostProvider)?.workspaceHost("campus237")?:return null
+    if(host is BookExchangeNativeHost)return host
+    val config=application as? BookNativeTransportProvider?:return null
+    return BookExchangeHttpsHost(host,config.bookOrigin,config.bookTokenSource)
+}
