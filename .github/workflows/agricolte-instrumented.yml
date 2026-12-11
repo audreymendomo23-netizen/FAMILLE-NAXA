@@ -154,10 +154,26 @@ jobs:
             # Independent fail-closed check of the actual default network.
             grep -Ei '^[[:space:]]*Active default network:[[:space:]]*none[[:space:]]*$' "$report" || return 1
           }
+          # Before tests only: wait for the same emulator's ADB transport.
+          # Do not restart the device or enable any network radio.
+          await_adb_transport() {
+            local stage="$1" state attempt
+            for attempt in $(seq 1 12); do
+              state="$(adb_bounded 5s get-state 2>/dev/null || true)"
+              if [ "$state" = device ] && adb_bounded 5s shell true >/dev/null 2>&1; then
+                echo "ADB transport ready: $stage attempt=$attempt"
+                return 0
+              fi
+              echo "ADB transport unavailable: $stage attempt=$attempt"
+              sleep 3
+            done
+            return 1
+          }
           stabilize_offline() {
             local stage="$1" attempt sample wifi live_wifi stable
             # Only before tests: a late boot/installation service transition can
             # change wifi_on. Require independent service-off + no active network.
+            await_adb_transport "$stage-initial" || return 1
             disable_radios "$stage-initial" || return 1
             for attempt in $(seq 1 6); do
               stable=1
@@ -171,7 +187,8 @@ jobs:
                 return 0
               fi
               echo "Offline stabilization $stage attempt=$attempt: reapply disable via services"
-              disable_radios "$stage-retry-$attempt" || return 1
+              await_adb_transport "$stage-retry-$attempt" || return 1
+              if ! disable_radios "$stage-retry-$attempt"; then sleep 3; continue; fi
               sleep 3
               # Reconcile the Wi-Fi preference only once WifiService reports off;
               # the subsequent checks still require service disabled and no default network.
@@ -193,6 +210,7 @@ jobs:
           adb_bounded 120s install /tmp/agricolte-apks/app.apk
           adb_bounded 120s install -t /tmp/agricolte-apks/test.apk
           # Installation is a separate phase: a fresh stabilization is mandatory.
+          await_adb_transport after-install
           stabilize_offline before-tests
           assert_offline before-tests-final
           echo 'PHASE 5: execute and verify all instrumentation recipes'
