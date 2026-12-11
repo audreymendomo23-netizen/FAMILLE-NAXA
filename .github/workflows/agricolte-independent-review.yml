@@ -1,0 +1,66 @@
+name: AGRICOLTE — independent review and application evidence
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/scientific_independent_review*.py','apps/kultiva/backend-candidate/scientific_release_pack.py','.github/workflows/agricolte-independent-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agricolte-independent-review
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independent technical audit and signed-review intake tests
+        run: |
+          python3 apps/kultiva/backend-candidate/scientific_independent_review_test.py
+          python3 apps/kultiva/backend-candidate/scientific_independent_review.py --archive docs/apps/kultiva/scientific-archive --out /tmp/agricolte-review
+          python3 apps/kultiva/backend-candidate/scientific_evidence.py --archive docs/apps/kultiva/scientific-archive --graph docs/apps/kultiva/scientific-graph/agrovoc.json --out /tmp/agricolte-review
+      - name: Common offline research pack and Web contracts
+        run: |
+          python3 apps/kultiva/backend-candidate/scientific_release_pack.py --archive docs/apps/kultiva/scientific-archive --graph docs/apps/kultiva/scientific-graph/agrovoc.json --out /tmp/agricolte-review/evidence.json
+          node --test apps/web/kultiva/test/scientific_evidence_ui.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agricolte-independent-review-candidate
+          path: /tmp/agricolte-review
+          retention-days: 30
+          if-no-files-found: error
+  preserve:
+    needs: audit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-independent-review-candidate
+          path: /tmp/agricolte-review
+      - name: Preserve review queue and common application evidence pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/work/kultiva
+          mkdir -p docs/apps/kultiva/scientific-review apps/web/kultiva/scientific-data
+          cp /tmp/agricolte-review/independent-review-*.json docs/apps/kultiva/scientific-review/
+          cp /tmp/agricolte-review/review-queue.json docs/apps/kultiva/scientific-review/fragment-review-queue.json
+          cp /tmp/agricolte-review/summary.json docs/apps/kultiva/scientific-review/retrieval-summary.json
+          cp /tmp/agricolte-review/evidence.json apps/web/kultiva/scientific-data/evidence.json
+          git add -- docs/apps/kultiva/scientific-review/ apps/web/kultiva/scientific-data/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(agricolte): preserve pending expert reviews and shared scientific pack"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/work/kultiva

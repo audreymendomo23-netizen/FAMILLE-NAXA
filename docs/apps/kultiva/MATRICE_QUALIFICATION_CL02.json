@@ -6909,17 +6909,38 @@
       "scienceValidated": false
     },
     "scientificRepair": {
-      "base": "92917d3546216b583dbe27c8a79189a23089cfab",
-      "priorRun": 48779553217,
-      "baselineArticles": 142,
-      "baselineFragments": 7459,
-      "baselineMapped": 5109,
-      "priorDois": 540,
-      "maxFallbackArticles": 24,
-      "maxDirectAttempts": 12,
-      "status": "pending_ci",
-      "dailyScheduleActive": false,
+      "run": 48790870840,
+      "archiveSha": "32440058ee47884aa21e5554d7e9a244d3d2f944",
+      "status": "archive_success_verdict_failed",
+      "articles": 166,
+      "fragments": 8725,
+      "agrovocResolvedConcepts": 21,
+      "agrovocMappedFragments": 7433,
+      "acceptedTEI": 0,
+      "attemptedTEI": 4,
+      "priorDiagnostics": {
+        "rights": 8,
+        "identity": 2,
+        "rate_limit": 1
+      },
       "scienceValidated": false
+    },
+    "scientificEvidence": {
+      "qualifiedSha": "cebcf5b19233ddba3d620454489b00de877f553d",
+      "run": 48792232612,
+      "bilingualPairs": 6,
+      "consumerContracts": 7,
+      "reviewQueue": 63,
+      "potentialDivergences": 8,
+      "status": "merged_requalification_pending"
+    },
+    "independentScientificReview": {
+      "status": "pending_ci_and_human_review",
+      "baselineArticles": 166,
+      "baselineFragments": 8725,
+      "realReviewers": 0,
+      "verifiedHumanReviews": 0,
+      "adviceAuthorized": false
     }
   }
 }

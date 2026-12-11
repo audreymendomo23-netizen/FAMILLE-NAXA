@@ -11,6 +11,7 @@ android {
     namespace = "cm.naxa.kultiva"
     compileSdk = 36
     defaultConfig { applicationId = "cm.naxa.kultiva"; minSdk = 24; targetSdk = 36; versionCode = 1; versionName = "0.1.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String", "LAND_SEARCH_URL", "\"$landSearchUrl\"") }
+    sourceSets.getByName("main").assets.srcDir("../../web/kultiva/scientific-data")
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }

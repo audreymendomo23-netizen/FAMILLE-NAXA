@@ -42,6 +42,7 @@ private fun sid()=UUID.randomUUID().toString()
     fun submit(c:FarmCommand){if(!enabled||busy)return;busy=true;scope.launch{try{error=commit(c)}finally{busy=false}}}
     LazyColumn(contentPadding=PaddingValues(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         item{Text("AGRICOLTE — Assistant",style=MaterialTheme.typography.headlineMedium);Text("Carnet local, aucun diagnostic ni modèle biologique validé.");OutlinedButton(onClick=openTwin){Text("Ouvrir Farm Twin")};OutlinedButton(onClick=openBackup){Text("Sauvegarde locale / Local backup")};error?.let{Text(it,color=MaterialTheme.colorScheme.error)}}
+        item{ScientificEvidencePanel()}
         item{Text("Recherche agricole hors connexion",style=MaterialTheme.typography.titleLarge);OutlinedTextField(knowledgeQuestion,{knowledgeQuestion=it.take(500)},label={Text("Question agricole")});if(knowledgeQuestion.isNotBlank()&&NativeAgriculturalSearch.search(knowledgeQuestion).isEmpty())Text("Aucune fiche pertinente : demander conseil.")}
         items(NativeAgriculturalSearch.search(knowledgeQuestion),key={"result-"+it.topic}){c->Card{Column(Modifier.padding(12.dp)){Text(c.title);c.steps.forEach{Text(it)};Text("Sources externes, connexion requise");c.sources.forEach{Text(it)}}}}
         item{Text("Fiches pratiques AGRICOLTE",style=MaterialTheme.typography.titleLarge);Text("Guides de documentation hors connexion, non validés scientifiquement.")}

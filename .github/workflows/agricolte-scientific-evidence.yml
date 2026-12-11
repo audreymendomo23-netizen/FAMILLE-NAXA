@@ -1,0 +1,27 @@
+name: AGRICOLTE — scientific evidence qualification
+on:
+  push:
+    branches: ['work/agricolte-scientific-evidence','work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/scientific_evidence*.py','.github/workflows/agricolte-scientific-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic integrity and abstention contracts
+        run: python3 apps/kultiva/backend-candidate/scientific_evidence_test.py
+      - name: Actual archive retrieval and expert review candidates
+        run: python3 apps/kultiva/backend-candidate/scientific_evidence.py --archive docs/apps/kultiva/scientific-archive --graph docs/apps/kultiva/scientific-graph/agrovoc.json --out /tmp/agricolte-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-evidence-candidate
+          path: /tmp/agricolte-evidence
+          if-no-files-found: error
+          retention-days: 30
