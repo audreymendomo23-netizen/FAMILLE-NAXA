@@ -1,7 +1,228 @@
 {
   "schema": 1,
   "scienceValidated": false,
-  "articles": 0,
-  "records": [],
+  "articles": 10,
+  "records": [
+    {
+      "pmcid": "PMC13848341",
+      "doi": "10.1002/fsn3.72720",
+      "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+      "authors": [
+        "Dila Dönmez",
+        "G. Eric Plum",
+        "Gönül Kaletunç"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+      "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+      "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13848426",
+      "doi": "10.3389/fmicb.2026.2004601",
+      "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+      "authors": [
+        "Qicheng Lu",
+        "Xiaoling Ma",
+        "Yaqin Tang",
+        "Qiuyan Li",
+        "Rongcai Huang",
+        "Junli Niu",
+        "Cunxi Nie",
+        "Wenju Zhang"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+      "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+      "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13850984",
+      "doi": "10.1093/conphys/coag100",
+      "title": "Validation of dual-energy X-ray absorptiometry for assessment of body composition in waterfowl",
+      "authors": [
+        "Nicholas A Enriquez",
+        "Rob H Blenk",
+        "Kevin Ringelman",
+        "Gregory N Kincheloe",
+        "Jehu N Apaflo",
+        "Joshua Labadah",
+        "Sudip Bajpeyi",
+        "Paul Dickson",
+        "Jacob Kraemer",
+        "J Brian Davis",
+        "Michael L Schummer",
+        "Philip Lavretsky"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "b4c3697763345c1e2a6f02bd1caf52fc02205b56c808b2c10af239714328fd1d",
+      "retrievalSha256": "b4c3697763345c1e2a6f02bd1caf52fc02205b56c808b2c10af239714328fd1d",
+      "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850984/fullTextXML",
+      "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13851097",
+      "doi": "10.5194/aab-69-781-2026",
+      "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+      "authors": [
+        "Shreyasi Singh",
+        "Aneet Kour",
+        "Kondaka Sri Rajaravindra",
+        "Lawrence Leslie Leo Prince",
+        "Ullengala Rajkumar",
+        "Subodh Kumar",
+        "Rudra Nath Chatterjee"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+      "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+      "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13851153",
+      "doi": "10.3389/fgene.2026.1970588",
+      "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+      "authors": [
+        "Rihu Ha",
+        "Nan Li",
+        "Mengyang Pan",
+        "Haijun Chen"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+      "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+      "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13851261",
+      "doi": "10.1002/ece3.74883",
+      "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+      "authors": [
+        "Na Zhu",
+        "Zhiyuan Wang",
+        "Heping Fu",
+        "Shuai Yuan"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+      "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+      "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+      "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13851263",
+      "doi": "10.1093/hr/uhag261",
+      "title": "From multi-clove to single-clove: integrative analysis uncovers the genetic architecture of bulb type transition in garlic by GWAS combined with transcriptomics",
+      "authors": [
+        "Tingting Zhang",
+        "Huixia Jia",
+        "Yue Zhu",
+        "Jiangping Song",
+        "Xiaohui Zhang",
+        "Wenlong Yang",
+        "Ruifeng Wang",
+        "Yumin Tan",
+        "Mengzhen Wang",
+        "Jiyan Zang",
+        "Yanhui Pang",
+        "Yanfei Yang",
+        "Haiping Wang"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "ea31264af5c1840f03851a2b89d8c281449e1c2f68fdb14ae59b285c71ced586",
+      "retrievalSha256": "812a500d96b086857b960528f9749eeff0e5cbb2a2127135b0fb5d25f0e47541",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851263&retmode=xml",
+      "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC13851264",
+      "doi": "10.1093/hr/uhag260",
+      "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+      "authors": [
+        "Lili Zhang",
+        "Chen Zhang",
+        "Chaoyan Chen",
+        "Chunyu Suo",
+        "Geng Zhou",
+        "Xuehao Chen",
+        "Xiaodong Yang"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+      "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+      "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC5032846",
+      "doi": "10.3389/fpls.2016.01419",
+      "title": "Using Deep Learning for Image-Based Plant Disease Detection",
+      "authors": [
+        "Sharada P. Mohanty",
+        "David P. Hughes",
+        "Marcel Salathé"
+      ],
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "091b49628cdc2e7c00d6681718fead61f621b589b32c7f780a25d8461f484078",
+      "retrievalSha256": "53db4351bfe451b340c64484d81a1c8f0008f437b203ed64687d932a2e37cdda",
+      "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5032846&retmode=xml",
+      "reportSha256": "323b4c2781bc681f54b4e8b680dd171678727491636cbf6c866a858e4ecf0470",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    },
+    {
+      "pmcid": "PMC7775399",
+      "doi": "10.3389/fpls.2020.590889",
+      "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+      "authors": [
+        "Latifa M. Mrisho",
+        "Neema A. Mbilinyi",
+        "Mathias Ndalahwa",
+        "Amanda M. Ramcharan",
+        "Annalyse K. Kehs",
+        "Peter C. McCloskey",
+        "Harun Murithi",
+        "David P. Hughes",
+        "James P. Legg"
+      ],
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+      "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+      "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+      "reportSha256": "323b4c2781bc681f54b4e8b680dd171678727491636cbf6c866a858e4ecf0470",
+      "run": "48728382378",
+      "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+      "scientificValidation": false
+    }
+  ],
   "target1500Met": false
 }

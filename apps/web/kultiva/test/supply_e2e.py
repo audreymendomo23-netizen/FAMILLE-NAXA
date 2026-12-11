@@ -32,7 +32,15 @@ exec(compile(source.replace("    browser.close()", '''    def section(title):
     f.get_by_label("Nom de l’équipement",exact=True).fill("Tracteur E2E")
     f.get_by_label("Référence",exact=True).fill("EQ-1")
     f.get_by_role("button",name="Enregistrer").click()
-    expect(page.get_by_role("heading",name="Tracteur E2E")).to_be_visible()
+    # Do not retry the write: require one persisted record and the original visible heading.
+    try:
+        expect(page.get_by_role("heading",name="Tracteur E2E")).to_be_visible()
+    except AssertionError:
+        print("EQUIPMENT_E2E_DIAGNOSTIC status="+page.locator("#status").inner_text())
+        print("EQUIPMENT_E2E_DIAGNOSTIC section_open="+str(section("Équipements et maintenance").evaluate("(el)=>el.open")))
+        print("EQUIPMENT_E2E_DIAGNOSTIC cards="+str(page.locator("section[data-equipment-id]").count()))
+        raise
+    assert page.locator("section[data-equipment-id]").filter(has=page.get_by_role("heading",name="Tracteur E2E",exact=True)).count()==1
     f=form("Mettre en maintenance")
     f.get_by_label("Référence de contrôle",exact=True).fill("MAINT-1")
     f.get_by_role("button",name="Enregistrer").click()

@@ -1,0 +1,21 @@
+# Browser route/shortlist, one real local write, offline reload and no network navigation.
+from pathlib import Path
+source=Path(__file__).with_name("browser_e2e.py").read_text()
+assert source.count("    browser.close()")==1
+exec(compile(source.replace("    browser.close()", '''    section=page.locator("details").filter(has=page.locator("summary").get_by_text("Pilotage des huit parcours et recherche LOYABLE",exact=True))
+    section.locator("summary").click()
+    expect(section.get_by_role("link",name="Rechercher un terrain sur LOYABLE")).to_have_attribute("href","https://loyable.naxa.cm/marketplace")
+    section.get_by_label("Date de pilotage",exact=True).fill("2026-12-11")
+    section.get_by_label("Référence de pilotage",exact=True).fill("LAND-E2E")
+    section.get_by_label("Identifiant annonce LOYABLE",exact=True).fill("test-annonce")
+    section.get_by_label("Ville déclarée",exact=True).fill("Douala")
+    section.get_by_label("Confirmer le pilotage",exact=True).check()
+    section.get_by_role("button",name="Retenir une annonce LOYABLE · Ferme E2E",exact=True).click()
+    expect(section.get_by_role("link",name="Douala · test-annonce · non vérifiée")).to_have_attribute("href","https://loyable.naxa.cm/marketplace?annonce=test-annonce")
+    page.reload()
+    section=page.locator("details").filter(has=page.locator("summary").get_by_text("Pilotage des huit parcours et recherche LOYABLE",exact=True))
+    if not section.evaluate("(el)=>el.open"):section.locator("summary").click()
+    expect(section.get_by_role("link",name="Douala · test-annonce · non vérifiée")).to_be_visible()
+    expect(section.get_by_text("Étape : shortlisted_declared",exact=True)).to_be_visible()
+    print("AGRICOLTE B01–B08 LOYABLE source and offline shortlist PASS")
+    browser.close()'''),__file__,"exec"))
