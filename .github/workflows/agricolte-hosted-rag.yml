@@ -1,0 +1,77 @@
+name: AGRICOLTE — RAG and hosted preview
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/web/kultiva/scientific-evidence-ui.mjs','apps/kultiva/backend-candidate/scientific_host_bundle.py','.github/workflows/agricolte-hosted-rag.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agricolte-hosted-preview
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual-corpus Web RAG and syntax
+        run: |
+          node --test apps/web/kultiva/test/scientific_rag.test.mjs
+          node --check apps/web/kultiva/app.mjs
+          node --check apps/web/kultiva/studio-ui.mjs
+          node --check apps/web/kultiva/learning-flow-ui.mjs
+          node --check apps/web/kultiva/sw.js
+      - name: Build isolated static release
+        run: python3 apps/kultiva/backend-candidate/scientific_host_bundle.py --web apps/web/kultiva --archive docs/apps/kultiva/scientific-archive --out /tmp/agricolte-preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agricolte-hosted-preview
+          path: /tmp/agricolte-preview
+          retention-days: 7
+  preview:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: agricolte-hosted-preview
+          path: /tmp/agricolte-preview
+      - name: Confirm exact existing AGRICOLTE Pages project and preview branch
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AGRICOLTE_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.AGRICOLTE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.AGRICOLTE_CLOUDFLARE_PROJECT || 'agricolte' }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'BLOCKED: Cloudflare credentials missing'; exit 1; }
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]] || exit 1
+          [[ "$PROJECT" == agricolte || "$PROJECT" == kultiva ]] || { echo 'BLOCKED: project must be dedicated to AGRICOLTE'; exit 1; }
+          curl -fsS --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" -o /tmp/pages.json
+          jq -e --arg project "$PROJECT" '.success and .result.name==$project and (.result.production_branch|type=="string") and .result.production_branch!="agricolte-rag-preview"' /tmp/pages.json >/dev/null
+          rm /tmp/pages.json
+          echo 'Existing dedicated Pages project confirmed'
+      - name: Install reviewed pinned Pages CLI
+        run: npm install -g wrangler@4.172.1 --ignore-scripts
+      - name: Deploy AGRICOLTE preview only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.AGRICOLTE_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.AGRICOLTE_CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.AGRICOLTE_CLOUDFLARE_PROJECT || 'agricolte' }}
+        run: |
+          set -euo pipefail
+          wrangler pages deploy /tmp/agricolte-preview --project-name="$PROJECT" --branch=agricolte-rag-preview --commit-hash="$GITHUB_SHA" --commit-dirty=true
+          curl -fsS --retry 3 --max-time 30 "https://agricolte-rag-preview.$PROJECT.pages.dev/scientific-data/release.json" -o /tmp/remote-release.json
+          cmp /tmp/remote-release.json /tmp/agricolte-preview/scientific-data/release.json
+          curl -fsS --max-time 30 "https://agricolte-rag-preview.$PROJECT.pages.dev/scientific-data/evidence.json" -o /tmp/remote-evidence.json
+          cmp /tmp/remote-evidence.json /tmp/agricolte-preview/scientific-data/evidence.json
+          echo "Verified preview: https://agricolte-rag-preview.$PROJECT.pages.dev"

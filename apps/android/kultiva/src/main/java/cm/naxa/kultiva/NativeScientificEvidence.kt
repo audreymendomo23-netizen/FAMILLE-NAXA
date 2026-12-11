@@ -32,13 +32,13 @@ object NativeScientificEvidence {
  private var cached:JSONObject?=null
  @Synchronized fun load(context:Context):JSONObject {cached?.let{return it};return context.assets.open("evidence.json").bufferedReader().use{JSONObject(it.readText())}.also{cached=it}}
 }
-@Composable fun ScientificEvidencePanel(){
- val context=LocalContext.current;var question by remember{mutableStateOf("")};var selected by remember{mutableStateOf("Bibliothèque")};var expanded by remember{mutableStateOf(false)}
+@Composable fun ScientificEvidencePanel(fixedContext:String?=null){
+ val context=LocalContext.current;var question by remember{mutableStateOf("")};var selected by remember{mutableStateOf(fixedContext?:"Bibliothèque")};var expanded by remember{mutableStateOf(false)}
  var submitted by remember{mutableStateOf<Pair<String,String>?>(null)};var hits by remember{mutableStateOf(emptyList<NativeScientificEvidence.Hit>())};var status by remember{mutableStateOf("")}
  LaunchedEffect(submitted){val request=submitted?:return@LaunchedEffect;status="Recherche…";hits=emptyList();try{hits=withContext(Dispatchers.IO){NativeScientificEvidence.search(NativeScientificEvidence.load(context),request.first,request.second)};status=if(hits.isEmpty())"Aucune preuve trouvée. Aucun conseil automatique." else ""}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){status="Corpus scientifique indisponible."}}
- Card{Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text("Bibliothèque scientifique — preuves",style=MaterialTheme.typography.titleLarge);Text("Extraits de recherche. Revue indépendante requise, aucun conseil ou diagnostic automatique.")
- Box{OutlinedButton(onClick={expanded=true}){Text(selected)};DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){NativeScientificEvidence.consumers.forEach{n->DropdownMenuItem(text={Text(n)},onClick={selected=n;expanded=false})}}}
+ Card{Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){Text((fixedContext?:"Bibliothèque")+" — preuves scientifiques",style=MaterialTheme.typography.titleLarge);Text("Extraits de recherche. Revue indépendante requise, aucun conseil ou diagnostic automatique.")
+ if(fixedContext==null)Box{OutlinedButton(onClick={expanded=true}){Text(selected)};DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}){NativeScientificEvidence.consumers.forEach{n->DropdownMenuItem(text={Text(n)},onClick={selected=n;expanded=false})}}}
  OutlinedTextField(question,{question=it.take(300)},label={Text("Question scientifique")});Button(enabled=question.isNotBlank(),onClick={submitted=question to selected}){Text("Rechercher les preuves")};if(status.isNotBlank())Text(status)
- hits.forEach{h->HorizontalDivider();Text(h.title,style=MaterialTheme.typography.titleMedium);Text(h.excerpt);Text("https://doi.org/"+h.doi);Text(h.attribution);Text("Revue indépendante requise")}
+ hits.distinctBy{it.doi}.take(3).forEachIndexed{i,h->HorizontalDivider();Text("[${i+1}] "+h.title,style=MaterialTheme.typography.titleMedium);Text(h.excerpt);Text("https://doi.org/"+h.doi);Text(h.attribution);Text("Extrait original — revue indépendante requise")}
  }}
 }

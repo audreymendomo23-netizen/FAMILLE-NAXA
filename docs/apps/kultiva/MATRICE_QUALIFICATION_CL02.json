@@ -6935,11 +6935,23 @@
       "status": "merged_requalification_pending"
     },
     "independentScientificReview": {
-      "status": "pending_ci_and_human_review",
-      "baselineArticles": 166,
-      "baselineFragments": 8725,
-      "realReviewers": 0,
+      "run": 48793714164,
+      "archiveSha": "01d5d5093474dca56dde8f51edb18d49867412fa",
+      "articles": 166,
+      "fragments": 8725,
+      "technicalAuditPassed": true,
+      "pendingHumanReviews": 166,
       "verifiedHumanReviews": 0,
+      "realReviewers": 0,
+      "status": "technical_audit_success_human_review_open"
+    },
+    "scientificRag": {
+      "base": "01d5d5093474dca56dde8f51edb18d49867412fa",
+      "mode": "extractive_rag",
+      "contexts": 7,
+      "neuralGeneration": false,
+      "hostedPreview": "pending_ci",
+      "scienceValidated": false,
       "adviceAuthorized": false
     }
   }

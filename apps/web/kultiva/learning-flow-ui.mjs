@@ -1,8 +1,10 @@
 import {cycleCostSummary} from './cycle-costs.mjs';
+import {mountScientificEvidence} from './scientific-evidence-ui.mjs';
 import {academyQuestions} from './knowledge.mjs';
 export function mountLearningFlow(root,s,commit,enabled){
  const el=(tag,t)=>{const x=document.createElement(tag);if(t)x.textContent=t;return x};
  const box=el('section');box.className='panel';box.append(el('h2','Academy — plans de formation par exploitation'),el('p','Évaluation locale liée à un apprenant déclaré, sans diplôme ni identité vérifiée.'));
+ mountScientificEvidence(box,'academy');
  const field=(title,type='text')=>{const l=el('label',title),i=el('input');i.type=type;l.append(i);box.append(l);return i};
  const learner=field('Alias apprenant'),date=field('Date / échéance','date'),ref=field('Référence de formation');
  const button=(title,fn)=>{const b=el('button',title);b.type='button';b.disabled=!enabled;b.onclick=fn;box.append(b);return b};
