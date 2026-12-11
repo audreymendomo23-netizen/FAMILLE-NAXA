@@ -62,11 +62,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -129,11 +126,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -196,11 +190,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -259,11 +250,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -382,11 +370,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -445,11 +430,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -508,11 +490,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -575,11 +554,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -638,11 +614,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -705,11 +678,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -768,11 +738,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -828,11 +795,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -891,11 +855,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -954,11 +915,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1019,11 +977,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1079,11 +1034,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1144,11 +1096,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1214,11 +1163,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1277,11 +1223,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1340,11 +1283,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1405,11 +1345,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1472,11 +1409,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1546,11 +1480,8 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentPass": "P03 candidate; CI pending",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1623,11 +1554,8 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentPass": "P03 candidate; CI pending",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1690,11 +1618,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1757,11 +1682,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1820,11 +1742,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1888,11 +1807,8 @@
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentPass": "P03 candidate; CI pending",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -1955,11 +1871,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -2018,11 +1931,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -2089,11 +1999,8 @@
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2165,11 +2072,8 @@
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2251,11 +2155,8 @@
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2319,11 +2220,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2401,11 +2299,8 @@
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2479,11 +2374,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2550,11 +2442,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2628,11 +2517,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2774,11 +2660,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2920,11 +2803,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -2996,11 +2876,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3059,11 +2936,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3162,11 +3036,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -3240,11 +3111,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3324,11 +3192,8 @@
           "instrumentedJob": 149216768137
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -3427,11 +3292,8 @@
           "instrumentedJob": 149216768137
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -3495,11 +3357,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -3569,11 +3428,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3632,11 +3488,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3695,11 +3548,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3762,11 +3612,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -3836,11 +3683,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -3903,11 +3747,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -4004,11 +3845,8 @@
           "instrumentedJob": 149216768137
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -4105,11 +3943,8 @@
           "instrumentedJob": 149216768137
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -4200,11 +4035,8 @@
           "instrumentedJob": 149216768137
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -4282,11 +4114,8 @@
           "scope": "Collective suite confirmed; new targeted assertions pending, individual verdict OPEN"
         },
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -4350,11 +4179,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4413,11 +4239,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4480,11 +4303,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4547,11 +4367,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4610,11 +4427,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4673,11 +4487,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4736,11 +4547,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4799,11 +4607,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4874,11 +4679,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -4944,11 +4746,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5014,11 +4813,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5084,11 +4880,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -5160,11 +4953,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5225,11 +5015,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5290,11 +5077,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5355,11 +5139,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5425,11 +5206,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5482,11 +5260,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       }
@@ -5542,11 +5317,8 @@
         "verdict": "OPEN",
         "statusReason": "Les tests candidats existent; les sous-critères et portes individuelles ne sont pas tous démontrés.",
         "currentCollectiveBaseline": {
-          "sha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
-          "run": 48685300743,
-          "webJob": 149646356090,
-          "androidJob": 149646356659,
-          "instrumentedJob": 149648455505,
+          "sha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+          "run": 48687214522,
           "scope": "Collective success only; no individual gate promoted"
         }
       },
@@ -5578,7 +5350,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48685300743,
+    "latestRun": 48687214522,
     "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -5586,21 +5358,21 @@
     "correctedWebTestsTotal": 177,
     "correctedWebBrowserStatus": "failure",
     "correctedWebBrowserFailure": "Strict locator ambiguity: farm h2 and two h3 sections; target exact level 2, preserve visibility assertions.",
-    "latestWebPassed": 229,
-    "latestWebTotal": 229,
+    "latestWebPassed": 234,
+    "latestWebTotal": 234,
     "latestWebFailure": null,
     "latestAndroidStatus": "success",
-    "latestAndroidJob": 149646356659,
+    "latestAndroidJob": 149652993998,
     "latestInstrumentedStatus": "success",
-    "latestInstrumentedJob": 149648455505,
-    "latestQualifiedAppSha": "e1e8e597f559e3e93843a886e534bdd19cececf6",
+    "latestInstrumentedJob": 149654349900,
+    "latestQualifiedAppSha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
     "reviewedContractRequirements": 76,
     "priorQualifiedRun": 48510595237,
     "gatePolicy": "No promotion from collective success or document review; require exact SHA and all applicable individual gates.",
-    "latestWebJob": 149646356090,
+    "latestWebJob": 149652994161,
     "priorParityRun": 48398393442,
     "priorParityGeneralJobs": "5/5 success",
     "priorParityAndroidJob": 148641041406,
@@ -5665,6 +5437,10 @@
     },
     "currentPass": "V05-V08 partial candidates; V09-V15 evidence preparation",
     "latestCumulativePartialRun": 48672590705,
-    "latestCumulativePartialStatus": "5/6 success; instrumented SDK setup failed"
+    "latestCumulativePartialStatus": "5/6 success; instrumented SDK setup failed",
+    "latestPartialRun": 48687440260,
+    "latestPartialSha": "3cd82e8fb6ae3670283ab2736c0b2240e520fb72",
+    "latestPartialStatus": "5/6; Europe PMC HTTP 503",
+    "individualEvidenceSlots": 1140
   }
 }
