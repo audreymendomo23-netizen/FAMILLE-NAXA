@@ -82,6 +82,13 @@ jobs:
           assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in cases)
           assert sum(x.get("classname","").endswith("NativeWorkspaceInstrumentedTest") for x in cases)==3
           print("9 instrumented Room/workspace tests passed")
+          task=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("NativeTaskActionsInstrumentedTest")]
+          expected_task={"assignStartComplete","wrongScopeDuplicateAndStaleOptionsDenied","wrongReceiptAndRevokedSessionDenied"}
+          assert len(task)==3 and {x.get("name") for x in task}==expected_task
+          assert all(not any(x.find(tag) is not None for tag in ("failure","error","skipped")) for x in task)
+          for case in sorted(task,key=lambda x:x.get("name","")):
+              print("NATIVE_TASK_ACTION "+case.get("name")+" PASS")
+          print("NATIVE_TASK_ACTION 3/3 PASS")
           if "${{ matrix.app }}"=="campus237":
               vault=[x for p in root.rglob("*.xml") for x in ET.parse(p).iter("testcase") if x.get("classname","").endswith("BookDraftVaultInstrumentedTest")]
               assert len(vault)==1, f"expected 1 encrypted draft test, got {len(vault)}"
