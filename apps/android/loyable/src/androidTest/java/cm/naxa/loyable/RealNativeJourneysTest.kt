@@ -975,16 +975,25 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val finance=PropertyWorkspaceDraft(2)
    property.label.value="synthetic property"
    property.tab.intValue=1
-   property.retry.value="operation" to "synthetic event"
+   // Property/finance drafts intentionally share a session journal, not their form fields.
+   val sharedWorkspace=PropertyWorkspaceState()
+   val event=PropertyPendingMutation("create_unit","{}",java.util.UUID.randomUUID().toString(),property,attempted=true)
+   sharedWorkspace.pending.value=event
    finance.amount.value="12500"
    assertEquals("",finance.label.value)
    assertEquals("",property.amount.value)
    assertEquals(2,finance.tab.intValue)
-   assertNull(finance.retry.value)
+   assertSame(property,sharedWorkspace.pending.value?.origin)
+   assertNotSame(finance,sharedWorkspace.pending.value?.origin)
+   assertEquals(event.id,sharedWorkspace.pending.value?.id)
    val fresh=PropertyWorkspaceDraft(0)
    assertEquals("",fresh.label.value)
    assertEquals(0,fresh.tab.intValue)
-   assertNull(fresh.retry.value)
+   val freshWorkspace=PropertyWorkspaceState()
+   assertNull(freshWorkspace.pending.value)
+   assertNull(freshWorkspace.data.value)
+   assertFalse(freshWorkspace.busy.value)
+   assertEquals(event.id,sharedWorkspace.pending.value?.id)
    val advanced=PropertyAdvancedDraft(1)
    advanced.note.value="synthetic note"
    advanced.retry.value="operation" to "synthetic event"
