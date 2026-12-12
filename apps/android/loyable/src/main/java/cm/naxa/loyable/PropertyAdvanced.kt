@@ -188,6 +188,7 @@ internal class PropertyAdvancedDraft(initialTab:Int){
   key(id){
    RentDeclarationSection(kind,Modifier.testTag("rental-contract-card-"+id)){
     Text(r.getString("created_at").take(10),style=MaterialTheme.typography.bodyMedium)
+    if(r.optBoolean("revoked"))Text(ext[5],style=MaterialTheme.typography.labelLarge)
     if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}
    }
   }
@@ -255,9 +256,57 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  6->{if(owner){choices(avCopy[1],leases,avLease,{avLease=it},::leaseName,"advance-lease");field(avCopy[2],"advance-amount",avAmount){avAmount=it};channels();field(avCopy[3],"advance-ref",avRef){avRef=it};Row{Checkbox(avConfirmed,{avConfirmed=it},enabled=!busy,modifier=Modifier.testTag("advance-confirm"));Text(avCopy[4])};Button(enabled=!busy&&avLease.isNotEmpty()&&money(avAmount)&&avRef.isNotBlank()&&avConfirmed,onClick={run("receive_advance",json("lease_id" to avLease,"amount" to avAmount.toLong(),"channel" to channel,"reference" to avRef.trim(),"confirmed" to true))}){Text(avCopy[5])}}
  val advances=rows("advances");advances.forEach{r->Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA");Text(avCopy[10]+" : "+r.getLong("balance")+" FCFA");Text(refundCopy[5]+" : "+r.optLong("refunded")+" FCFA")}
  if(owner){val av=advances.find{it.getString("id")==avId};val eligible=dues.filter{it.getString("lease_id")==av?.getString("lease_id")};choices(avCopy[6],advances.filter{it.getLong("balance")>0},avId,{avId=it;avDue=""},{it.getString("reference")+" — "+it.getLong("balance")+" FCFA"},"advance");choices(avCopy[7],eligible,avDue,{avDue=it},::dueName,"advance-due");field(avCopy[8],"advance-allocate-amount",avAlloc){avAlloc=it};Button(enabled=!busy&&avId.isNotEmpty()&&avDue.isNotEmpty()&&money(avAlloc)&&(avAlloc.toLongOrNull()?:Long.MAX_VALUE)<=minOf(av?.getLong("balance")?:0L,eligible.find{it.getString("id")==avDue}?.getLong("balance")?:0L),onClick={run("allocate_advance",json("advance_id" to avId,"due_id" to avDue,"amount" to avAlloc.toLong()))}){Text(avCopy[9])};field(refundCopy[0],"advance-refund-amount",refundAmount){refundAmount=it};field(refundCopy[1],"advance-refund-ref",refundRef){refundRef=it};field(refundCopy[2],"advance-refund-note",refundNote){refundNote=it};Row{Checkbox(refundConfirmed,{refundConfirmed=it},enabled=!busy,modifier=Modifier.testTag("advance-refund-confirm"));Text(refundCopy[3])};Button(enabled=!busy&&avId.isNotEmpty()&&money(refundAmount)&&(refundAmount.toLongOrNull()?:Long.MAX_VALUE)<=(av?.getLong("balance")?:0L)&&refundRef.isNotBlank()&&refundNote.trim().length>=10&&refundConfirmed,modifier=Modifier.testTag("advance-refund-submit"),onClick={run("refund_advance",json("advance_id" to avId,"amount" to refundAmount.toLong(),"channel" to channel,"reference" to refundRef.trim(),"note" to refundNote.trim(),"confirmed" to true))}){Text(refundCopy[4])}}}
- 8->{Text(reqCopy[14]);val kinds=listOf("renewal","notice","termination");if(!owner){choices(cal[4],leases.filter{it.isNull("closed_at")},reqLease,{reqLease=it},::leaseName,"request-lease");Text(reqCopy[1]);kinds.forEachIndexed{i,k->Row{RadioButton(reqKind==k,{reqKind=k},enabled=!busy);Text(reqCopy[2+i])}};field(reqCopy[5],"request-date",reqDate){reqDate=it};field(reqCopy[6],"request-note",reqNote){reqNote=it};Button(enabled=!busy&&reqLease.isNotEmpty()&&reqDate.length==10&&reqNote.trim().length>=10,onClick={run("submit_lease_request",json("lease_id" to reqLease,"kind" to reqKind,"proposed_on" to reqDate,"note" to reqNote.trim()))}){Text(reqCopy[7])}}
- if(owner)field(reqCopy[8],"request-answer",reqAnswer){reqAnswer=it}
- rows("lease_requests").forEach{r->val id=r.getString("id");val state=r.getString("state");Text(reqCopy[2+kinds.indexOf(r.getString("kind"))]+" — "+r.getString("proposed_on"));Text(r.getString("note"));Text(reqCopy[when(state){"approved"->12;"rejected"->13;else->11}]);if(!r.isNull("decision_note"))Text(r.getString("decision_note"));if(owner&&state=="pending"){listOf("approved","rejected").forEachIndexed{i,d->Button(enabled=!busy&&reqAnswer.trim().length>=10,modifier=Modifier.testTag("request-"+d+"-"+id),onClick={run("decide_lease_request",json("request_id" to id,"decision" to d,"note" to reqAnswer.trim()))}){Text(reqCopy[9+i])}}}}}
+ 8->{
+  Text(reqCopy[14],style=MaterialTheme.typography.bodyMedium)
+  val kinds=listOf("renewal","notice","termination")
+  if(!owner){
+   RentDeclarationSection(reqCopy[0],Modifier.testTag("lease-request-form")){
+    choices(cal[4],leases.filter{it.isNull("closed_at")},reqLease,{reqLease=it},::leaseName,"request-lease")
+    Text(reqCopy[1],style=MaterialTheme.typography.titleSmall)
+    kinds.forEachIndexed{i,kind->
+     LivingChoice(reqCopy[2+i],reqKind==kind,!busy,{reqKind=kind},Modifier.fillMaxWidth())
+    }
+    field(reqCopy[5],"request-date",reqDate){reqDate=it}
+    field(reqCopy[6],"request-note",reqNote){reqNote=it}
+    Button(enabled=!busy&&reqLease.isNotEmpty()&&reqDate.length==10&&reqNote.trim().length>=10,
+     modifier=Modifier.fillMaxWidth().testTag("lease-request-submit"),
+     onClick={run("submit_lease_request",json("lease_id" to reqLease,"kind" to reqKind,"proposed_on" to reqDate,"note" to reqNote.trim()))}){Text(reqCopy[7])}
+   }
+  }
+  val requests=rows("lease_requests")
+  if(owner&&requests.any{it.getString("state")=="pending"}){
+   RentDeclarationSection(reqCopy[8],Modifier.testTag("lease-request-review")){
+    field(reqCopy[8],"request-answer",reqAnswer){reqAnswer=it}
+   }
+  }
+  if(requests.isEmpty())Text(when(locale){
+   "en"->"No lease requests."
+   "ff-CM"->"Alaa ɗaɓɓitanɗe konngol."
+   else->"Aucune demande de bail."
+  },style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  requests.forEach{r->
+   val id=r.getString("id")
+   val state=r.getString("state")
+   val kindLabel=kinds.indexOf(r.getString("kind")).takeIf{it>=0}?.let{reqCopy[2+it]}?:reqCopy[0]
+   key(id){
+    RentDeclarationSection(kindLabel,Modifier.testTag("lease-request-card-"+id)){
+     Text(r.getString("proposed_on"),style=MaterialTheme.typography.titleMedium)
+     Text(reqCopy[when(state){"approved"->12;"rejected"->13;else->11}],
+      modifier=Modifier.testTag("lease-request-status-"+id),style=MaterialTheme.typography.labelLarge)
+     Text(r.getString("note"))
+     if(!r.isNull("decision_note"))Text(r.getString("decision_note"))
+     if(owner&&state=="pending"){
+      Button(enabled=!busy&&reqAnswer.trim().length>=10,
+       modifier=Modifier.fillMaxWidth().testTag("request-approved-"+id),
+       onClick={run("decide_lease_request",json("request_id" to id,"decision" to "approved","note" to reqAnswer.trim()))}){Text(reqCopy[9])}
+      OutlinedButton(enabled=!busy&&reqAnswer.trim().length>=10,
+       modifier=Modifier.fillMaxWidth().testTag("request-rejected-"+id),
+       onClick={run("decide_lease_request",json("request_id" to id,"decision" to "rejected","note" to reqAnswer.trim()))}){Text(reqCopy[10])}
+     }
+    }
+   }
+  }
+ }
  7->{field(cal[1],"calendar-date",calDate){calDate=it};Row{OutlinedButton(enabled=!busy,onClick={calView="month"}){Text(cal[2])};OutlinedButton(enabled=!busy,onClick={calView="day"}){Text(cal[3])}}
  val events=mutableListOf<Triple<String,String,String>>()
  rows("renewal_reminders").forEach{r->events.add(Triple(r.getString("remind_on"),rm[11],leases.find{it.getString("id")==r.getString("lease_id")}?.getString("unit")?:""))}

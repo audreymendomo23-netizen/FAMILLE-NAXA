@@ -46,3 +46,6 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 - Run 48923295710 : 10/10 parcours instrumentés, aucun ignoré. La tâche CI de compilation/unitaires séparée a échoué ; cause non encore confirmée. La capture Déclarations affiche l'ancien bouton d'actualisation initial, pas le formulaire chargé.
 - Nouveau chargement à l'ouverture visible de Déclarations via la lecture existante ; aucune modification de données. Progression et reprise manuelle ; preuve attendue par formulaire visible sans actualisation et bouton d'envoi initialement désactivé. Recette du nouveau candidat à exécuter.
 - Contrats privés : cartes par document, libellés PDF/PNG/JPEG, date et état vide. Dépôt, téléchargement et révocation restent soumis aux règles existantes. Recette du nouveau candidat à exécuter.
+
+### Demandes de bail
+- Locataire : formulation par type, bail éligible, date et motif. Bailleur : cartes distinctes, statut lisible, actions séparées et motif toujours obligatoire. Preuve attendue : les deux actions sont inactives sans motif ; une décision acceptée apparaît pour le locataire sans renouveler réellement le bail. Vérification émulateur spécifique à exécuter.
