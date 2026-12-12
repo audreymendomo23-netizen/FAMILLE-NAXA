@@ -36,3 +36,7 @@ Le run 48970231850 (`6f2916dd`) valide 8/11 scénarios, dont le nouveau parcours
 
 ## Consolidation des deux écarts restants — 12 décembre 2026
 Runs 48973139246 et 48974617389 : 9/11, quittance/gestion et accueil locataire réussis. Prix et navigation bailleur : corrections ciblées et diagnostics expurgés dans android-v2-coverage.md. Nouvelle qualification intégrale exigée, aucune clôture commerciale.
+
+
+## Reprise après diagnostics du 12 décembre
+Run 48976002386 : 9/11, compte demandé mais Services reste actif. Run 48976128430 : build réussi, 6/11 réussis, 2 échoués, 3 non exécutés. Correctif intégré prix/titre dans hero, accès compte fixe et tiroir stabilisé, isolation des onze recettes sur APK identiques. Voir registre V2. Aucune promotion commerciale ni modification backend/Web/PWA.

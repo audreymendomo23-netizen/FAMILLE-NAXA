@@ -284,10 +284,10 @@ class MainActivity:ComponentActivity(){
  SideEffect{val window=(context as android.app.Activity).window;val controller=WindowCompat.getInsetsController(window,window.decorView);controller.isAppearanceLightStatusBars=!dark;controller.isAppearanceLightNavigationBars=!dark}
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
-  if(roleNav)ModalDrawerSheet(drawerState=drawerState){
+  if(roleNav)ModalDrawerSheet(drawerState=drawerState,modifier=if(drawerState.currentValue==DrawerValue.Open&&drawerState.targetValue==DrawerValue.Open)Modifier.testTag("living-drawer-ready") else Modifier){
    val drawerScroll=rememberScrollState()
    LaunchedEffect(drawerState.isOpen){if(drawerState.isOpen)drawerScroll.scrollTo(0)}
-   Column(Modifier.verticalScroll(drawerScroll).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Column(Modifier.fillMaxHeight().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(118.dp).height(30.dp),contentScale=ContentScale.Fit)
     val labels=loyableNavLabels(session!!.role,locale)
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -295,6 +295,7 @@ class MainActivity:ComponentActivity(){
      Text(f.getValue(session!!.role),style=MaterialTheme.typography.titleMedium)
     }
     NavigationDrawerItem(label={Text(labels[4])},selected=activeDirect==null&&selectedNav==4,onClick={navigateLiving(4);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-4"),icon={LoyableNavIcon(4,selectedNav==4)})
+    Column(Modifier.weight(1f).verticalScroll(drawerScroll),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
      LoyableLanguageMenu(locale){locale=it;message=""}
      Text(when(locale){"en"->"Dark theme";"ar"->"المظهر الداكن";"ff-CM"->"Jamma";else->"Mode nuit"},modifier=Modifier.weight(1f))
@@ -303,6 +304,7 @@ class MainActivity:ComponentActivity(){
     HorizontalDivider()
     LivingDirectDestination.available(session!!.role).forEach{destination->
      NavigationDrawerItem(label={Text(destination.title(locale))},selected=activeDirect==destination,onClick={openDirect(destination);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-secondary-"+destination.id))
+    }
     }
    }
   }

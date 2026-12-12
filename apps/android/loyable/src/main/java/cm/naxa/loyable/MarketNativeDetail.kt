@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -90,7 +91,7 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  val configuration=LocalConfiguration.current
  val density=LocalDensity.current
  // Keep the primary price visible on compact phones without sacrificing the edge-to-edge photo or touch targets.
- val heroHeight=if(configuration.screenHeightDp<=640||configuration.screenWidthDp<=360||density.fontScale>=1.3f)160.dp else 205.dp
+ val heroHeight=(if(configuration.screenHeightDp<=640||configuration.screenWidthDp<=360)195.dp else 225.dp)+(if(density.fontScale>1.3f)48.dp else 0.dp)
  val statusPx=WindowInsets.statusBars.getTop(density)
  val onPhoto=cover!=null&&scroll.value<(with(density){heroHeight.roundToPx()}-statusPx).coerceAtLeast(0)
  val window=(LocalView.current.parent as? DialogWindowProvider)?.window
@@ -132,6 +133,15 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    }
   }
  }
+ @Composable fun summary(onImage:Boolean,modifier:Modifier=Modifier){
+  Surface(modifier=modifier.fillMaxWidth(),color=if(onImage)Color(0xDD13294D) else MaterialTheme.colorScheme.surface,contentColor=if(onImage)Color.White else MaterialTheme.colorScheme.onSurface){
+   Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+    Text(d.optString("title"),style=MaterialTheme.typography.titleMedium,maxLines=if(onImage)1 else 2,overflow=TextOverflow.Ellipsis,modifier=Modifier.testTag("living-market-title-"+id))
+    val rent=d.optLong("rent",-1L)
+    Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+   }
+  }
+ }
  Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().testTag("living-market-detail-window"),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(cover!=null){
    Box(Modifier.fillMaxWidth().height(heroHeight).testTag("living-market-hero-edge")){
@@ -139,15 +149,15 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
      modifier=Modifier.matchParentSize().testTag("living-market-cover"),contentScale=ContentScale.Crop)
     Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha=.66f),.55f to Color.Transparent,1f to Color.Transparent)))
     controls(true)
+    summary(true,Modifier.align(Alignment.BottomCenter))
    }
   }else{
    controls(false)
+   summary(false)
    if(!photosFinished)LivingSkeletonBlock(Modifier.fillMaxWidth().height(140.dp))
   }
   Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-   Text(d.optString("title"),style=MaterialTheme.typography.titleLarge,modifier=Modifier.testTag("living-market-title-"+id))
-   val rent=d.optLong("rent",-1L)
-   Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+
    Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")

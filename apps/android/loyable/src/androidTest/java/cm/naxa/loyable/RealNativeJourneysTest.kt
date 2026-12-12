@@ -662,7 +662,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   }
   rule.onNodeWithTag("living-drawer-open").performClick()
   rule.waitForIdle()
-  listOf("living-language-menu","living-profile-avatar","living-drawer-theme").forEach{rule.onNodeWithTag(it).performScrollTo().assertIsDisplayed().assertHasClickAction()}
+  rule.onNodeWithTag("living-profile-avatar").assertIsDisplayed().assertHasClickAction()
+  listOf("living-language-menu","living-drawer-theme").forEach{rule.onNodeWithTag(it).performScrollTo().assertIsDisplayed().assertHasClickAction()}
   captureLivingPng("dashboard-drawer-"+role+".png")
   android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
   rule.waitForIdle()
@@ -719,7 +720,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    try{
      if(destination==4){
       rule.onNodeWithTag("living-drawer-open").assertIsDisplayed().assertIsEnabled().performClick()
-      rule.waitForIdle()
+      rule.waitUntil(5000){rule.onAllNodesWithTag("living-drawer-ready",useUnmergedTree=true).fetchSemanticsNodes().size==1}
       rule.onNodeWithTag("living-drawer-4").assertIsDisplayed().assertIsEnabled().performClick()
      }else rule.onNodeWithTag("living-nav-"+destination).assertIsDisplayed().assertIsEnabled().performClick()
     }catch(e:Throwable){android.util.Log.e("LoyableQualification","ROOT_NAV role="+role+" target="+destination+" stage=control");throw e}
@@ -893,7 +894,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-2").performClick()
   rule.onNodeWithTag("living-drawer-open").performClick()
   rule.waitForIdle()
-  rule.onNodeWithTag("living-drawer-4").performScrollTo().performClick()
+  rule.waitUntil(5000){rule.onAllNodesWithTag("living-drawer-ready",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("living-drawer-4").assertIsDisplayed().assertIsEnabled().performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-route-heading-4").assertIsDisplayed()
   rule.runOnIdle{rule.activity.onBackPressedDispatcher.onBackPressed()}
