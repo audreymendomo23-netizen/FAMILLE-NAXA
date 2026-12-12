@@ -150,6 +150,7 @@ class MainActivity:ComponentActivity(){
   latestNavigationGeneration==lockGeneration&&navigationScope==(localScope(it) to it.role)&&it.role in setOf("owner","tenant")&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()&&(it.role=="owner"||(it.discoveryCompleted&&it.tourCompleted))
  }==true
  val roleNav=canNavigate()
+ val exploreMemory=remember(session?.org,session?.member,session?.device,lockGeneration){B5PageMemory()}
  var rootNavigation by remember(session?.org,session?.member,session?.device,session?.role,roleNav,lockGeneration){mutableStateOf(LivingRootNavigation())}
  val selectedNav=rootNavigation.selected
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
@@ -467,6 +468,9 @@ class MainActivity:ComponentActivity(){
     val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.RENT
     LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)
     if(homeShortcuts.size>1)LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)
+    OutlinedButton(enabled=homeActive,onClick={openDirect(LivingDirectDestination.EXPLORE)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-home-explore")){
+     Text(LivingDirectDestination.EXPLORE.title(locale))
+    }
     if(!owner){
      FilledTonalButton(enabled=homeActive,onClick={openHomeShortcut(LivingShortcut.DECLARATION)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-home-declare-payment")){
       Text(LivingShortcut.DECLARATION.title(locale))
@@ -582,6 +586,7 @@ class MainActivity:ComponentActivity(){
    LivingDirectHost(directStack,locale,{closeDirect(directRevision)}){destination->
     if(destination.allowed(s.role)){
      when(destination){
+      LivingDirectDestination.EXPLORE->LivingExploreMarketplace(api,s,locale,exploreMemory)
       LivingDirectDestination.SUBSCRIPTION->BillingPanel(api,s,legacyLocale,referralFocus,showTitle=false)
       LivingDirectDestination.COLLABORATORS->OwnerAccounts(api,s,legacyLocale)
       else->LoyableTransverse(api,s,locale,setOf(destination.id),false,directTab=destination.id)

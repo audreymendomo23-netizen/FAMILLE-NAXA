@@ -227,17 +227,35 @@ internal class B5RootMemory {
 private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject{
  val j=JSONObject();fields.forEach{f->val v=values[f.key]?.trim().orEmpty();if(v.isNotEmpty())j.put(f.key,if(f.key=="manual_tariff_review")v=="true" else if(f.kind=="number")v.toLong() else v)};return j
 }
-@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String,memory:B5PageMemory=remember{B5PageMemory()}){
+@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String,memory:B5PageMemory=remember{B5PageMemory()},featured:Boolean=false){
  val en=locale=="en"
  val scope=rememberCoroutineScope();var filters by memory.filters;var values by memory.values;var rows by memory.rows;var loaded by memory.loaded;var selected by memory.selected;var actionOp by memory.actionOp;var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var pendingKey by memory.pendingKey;var pendingId by memory.pendingId;var offset by memory.offset;var next by memory.next;var direct by memory.direct;var applied by memory.applied;var detail by remember{mutableStateOf<JSONObject?>(null)}
  suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(s==null)api.b5PublicMarketplace(input) else api.b5Page(s,op,input)}
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;actionOp=null;values=emptyMap();confirmed=false}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";actionOp=null;message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
- LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true)
+ var filterOpen by remember{mutableStateOf(false)}
+ LaunchedEffect(featured,s?.access){if(featured&&!loaded)run{load()}}
+ if(featured){
+  val phrase=page.filters.first{it.key=="query"}
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+   OutlinedTextField(filters[phrase.key].orEmpty(),{filters=filters+(phrase.key to it.take(160))},
+    singleLine=true,label={Text(b5Label(locale,"Search properties","Rechercher un bien"))},
+    modifier=Modifier.weight(1f).testTag("living-explore-search"))
+   Button(enabled=!busy,onClick={run{load()}},modifier=Modifier.heightIn(min=48.dp).testTag("living-explore-submit")){
+    Text(b5Label(locale,"Search","Chercher"))
+   }
+  }
+  TextButton(onClick={filterOpen=!filterOpen},modifier=Modifier.heightIn(min=48.dp).testTag("living-explore-filters")){
+   Text(if(filterOpen)b5Label(locale,"Hide filters","Masquer les filtres") else b5Label(locale,"Filters","Filtres"))
+  }
+ }
+ if(!featured)LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true)
+ if(!featured||filterOpen){
  if(page.id in setOf("market","geo")){ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)};if(filters.containsKey("latitude")||filters.containsKey("longitude"))TextButton(onClick={filters=filters- setOf("latitude","longitude","radius_km")}){Text(if(locale=="ar")"إزالة موقعي" else if(en)"Remove my location" else "Retirer ma position")}}
- page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
+ page.filters.filter{!featured||it.key!="query"}.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
  if(page.id=="market")OutlinedTextField(value=direct,onValueChange={direct=it.take(36)},label={Text(if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")})
- Button(enabled=!busy,onClick={run{load()}},modifier=Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch)){Text(b5Label(locale,"Search / refresh","Rechercher / actualiser"))}
+ Button(enabled=!busy,onClick={run{load()}},modifier=Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch)){Text(if(featured)b5Label(locale,"Apply filters","Appliquer les filtres") else b5Label(locale,"Search / refresh","Rechercher / actualiser"))}
+ }
  if(page.id=="market"&&loaded)Row{TextButton(enabled=!busy&&offset>0,onClick={run{load((offset-20).coerceAtLeast(0),applied)}}){Text(if(locale=="ar")"السابق" else if(en)"Previous" else "Précédent")};Text((offset/20+1).toString());TextButton(enabled=!busy&&next!=null,onClick={run{load(requireNotNull(next),applied)}}){Text(if(locale=="ar")"التالي" else if(en)"Next" else "Suivant")}}
  if(busy&&!loaded)LivingListSkeleton()
  if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),"")
@@ -250,7 +268,18 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
   val id=r.getString("id")
   val cover=covers[id]
   val open={run{detail=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}}}
-  LivingRecord(Modifier.testTag("living-market-card-"+id)){
+  if(featured){
+   OutlinedCard(onClick=open,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-market-card-"+id)){
+    if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
+     modifier=Modifier.fillMaxWidth().aspectRatio(1.9f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
+    Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+     Text(r.optString("title"),style=MaterialTheme.typography.titleMedium)
+     val location=listOf(r.optString("neighborhood"),r.optString("city")).filter{it.isNotBlank()}.distinct().joinToString(" · ")
+     if(location.isNotBlank())Text(location,style=MaterialTheme.typography.bodyMedium)
+     r.optLong("rent",-1).takeIf{it>=0}?.let{Text(loyableHomeMoney(it,locale),style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)}
+    }
+   }
+  }else LivingRecord(Modifier.testTag("living-market-card-"+id)){
    if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
     modifier=Modifier.fillMaxWidth().aspectRatio(2.3f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
    page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text(b5Label(locale,eg,fr)+": "+r.optString(k),
@@ -275,3 +304,8 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
 }
 
 @Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String){var open by remember{mutableStateOf(false)};TextButton(onClick={open=!open}){Text(b5Label(locale,"Property marketplace","Marketplace immobilière"))};if(open){val p=b5Pages.first{it.id=="market"};B5PageBody(api,null,p,locale)}}
+
+@Composable internal fun LivingExploreMarketplace(api:LoyableAuth,s:NativeSession,locale:String,memory:B5PageMemory){
+ if(s.role !in setOf("owner","tenant"))return
+ B5PageBody(api,s,b5Pages.first{it.id=="market"},locale,memory,featured=true)
+}

@@ -100,3 +100,9 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 
 - aa5f7ed / run 48965753472 : dix scénarios exécutés et réussis. Le locataire de test voit 45 000 FCFA et la date du 31 janvier 2027 ; la fixture sans bail voit le message de repli sans montant.
 - Responsable et associé : espace métier visible en premier, Quittances réservé au responsable et Services séparé. Les composants et leurs contrôles d’accès existants sont conservés ; l’UI n’affiche qu’un espace à la fois. Le scénario authentifié contrôle la navigation et la séparation lecture/écriture. Nouveau lot à qualifier, pas de validation téléphone physique.
+
+### Parcours d’exploration native : qualification en cours
+
+- 4246a56 / 48967393518 : compilation et scénarios responsable/associé verts. L’ensemble des parcours commerciaux, les rôles secondaires et le test smartphone physique ne sont pas clôturés.
+- L’accueil ouvre « Explorer les biens » des deux côtés. L’écran montre d’abord la recherche courte et les annonces en cartes réellement cliquables avec photo publique autorisée. Les filtres restent à la demande et la même photo est transmise à la fiche. Retour vers la liste et le point d’origine ; aucune exposition des photos privées.
+- Patrimoine bailleur : cartes cliquables vers une fiche à part, photo privée obtenue par la lecture propriétaire déjà autorisée (fenêtre protégée), retour et lien vers les baux du logement. Les baux enregistrés précèdent l’action Nouveau bail. Trois onglets de haut niveau sur une rangée et actualisation accessible. La création d’un logement garde son contrôle de compacité. Scénarios sur profils de test, sans publication et sans promesse de Go Live.

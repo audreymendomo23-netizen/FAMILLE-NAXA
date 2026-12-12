@@ -300,6 +300,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // The profile editor separates identity, optional fields, history and private photos.
   click("Actualiser le patrimoine")
   click("Patrimoine")
+  rule.onNodeWithTag("owner-property-unit-"+unit).performScrollTo().assertIsDisplayed().performClick()
+  rule.onNodeWithTag("owner-property-story-title").assertIsDisplayed().assertTextEquals("Studio Android rénové")
+  readyTag("owner-property-story-photo")
+  rule.onNodeWithTag("owner-property-story-photo").assertIsDisplayed()
+  rule.onNodeWithTag("owner-property-story-back").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("owner-property-story").assertDoesNotExist()
   rule.onNodeWithTag("owner-property-buildings-toggle").performScrollTo().performClick()
   visible("Immeuble natif fixture")
   rule.onNodeWithTag("owner-property-buildings-toggle").performScrollTo().performClick()
@@ -573,6 +579,22 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
   rule.waitForIdle()
   assertDirectDestinations(role)
+  rule.onNodeWithTag("living-home-explore").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-direct-title-explore").assertIsDisplayed()
+  rule.onNodeWithTag("living-explore-search").assertIsDisplayed()
+  val listingId=fixture().getJSONObject("market").getString("listing")
+  readyTag("living-market-preview-"+listingId)
+  val listingCard=rule.onNodeWithTag("living-market-card-"+listingId)
+  listingCard.assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed().performClick()
+  listingCard.assertIsDisplayed()
+  rule.onNodeWithTag("b5-field-city").assertDoesNotExist()
+  rule.onNodeWithTag("living-explore-filters").performClick()
+  rule.onNodeWithTag("b5-field-city").assertExists()
+  rule.onNodeWithTag("living-explore-filters").performClick()
+  rule.onNodeWithTag("b5-field-city").assertDoesNotExist()
+  rule.onNodeWithTag("living-direct-back").performClick()
+  rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
   val firstHomeAction=rule.onNodeWithTag("living-quick-0").assertIsDisplayed().assertIsEnabled()
   val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot
   val fixedDock=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot
@@ -715,6 +737,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    assertTrue("Property form starts at $panelTop and action ends at ${actionBounds.bottom} (window ${actionWindow.bottom}); viewport=$viewport, screenHeight=$screenHeight",
     panelTop>=viewport.top&&actionBounds.bottom<=viewport.top+viewport.height/2f+1f&&actionWindow.bottom<=screenHeight/2f&&actionBounds.height>0f)
    rule.onNodeWithTag("owner-property-create-close").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+   val compactTabs=listOf(0,1,4).map{i->rule.onNodeWithTag("property-workspace-tab-"+i).assertIsDisplayed().fetchSemanticsNode().boundsInWindow}
+   assertTrue("The three property destinations must share one row",compactTabs.zipWithNext().all{(left,right)->left.right<=right.left+1f&&kotlin.math.abs(left.top-right.top)<=1f})
+   rule.onNodeWithTag("property-list-refresh").assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()

@@ -5,6 +5,7 @@ internal enum class LivingDirectDestination(val id:String,private val ownerOnly:
  NOTIFICATIONS("notifications",false,listOf("Notifications","Notifications","Tintine","الإشعارات")),
  ARCHIVE("archive",false,listOf("Archives documentaires","Document archive","Fiilde","أرشيف المستندات")),
  SUPPORT("support",false,listOf("Assistance","Support","Ballal","الدعم")),
+ EXPLORE("explore",false,listOf("Explorer les biens","Explore properties","Yiylo cuudi","استكشاف العقارات")),
  FAQ("faq",false,listOf("FAQ","FAQ","Naamne","الأسئلة الشائعة")),
  BACKUP("backup",true,listOf("Sauvegarde","Backup","Danndugol","النسخ الاحتياطي")),
  SECURITY("security",true,listOf("Vidéosurveillance","Video security","Kisal kamera","المراقبة بالفيديو")),
@@ -16,7 +17,7 @@ internal enum class LivingDirectDestination(val id:String,private val ownerOnly:
   fun available(role:String)=values().filter{it.allowed(role)}
   fun contextual(role:String,root:LivingRootDestination):List<LivingDirectDestination>{
    val candidates=when(root){
-    LivingRootDestination.HOME->listOf(FAQ,SUPPORT)
+    LivingRootDestination.HOME->listOf(EXPLORE,FAQ,SUPPORT)
     LivingRootDestination.PROPERTY->listOf(ARCHIVE)
     LivingRootDestination.FINANCE->listOf(ARCHIVE,SUBSCRIPTION)
     LivingRootDestination.SERVICES->listOf(SUPPORT,SECURITY)
