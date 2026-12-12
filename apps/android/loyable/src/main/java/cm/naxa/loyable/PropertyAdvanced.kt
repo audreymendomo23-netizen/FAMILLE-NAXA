@@ -146,12 +146,26 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val leases=rows("leases");val dues=rows("dues").filter{it.getLong("balance")>0}
  fun leaseName(r:JSONObject)=r.getString("unit")+" — "+r.getString("starts_on")
  fun dueName(r:JSONObject)=r.getString("due_on")+" — "+r.getLong("balance")+" FCFA"
- LivingSectionTitle(t[0]);Button(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ LivingSectionTitle(t[0])
+ if(data==null)Button(enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ else OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
  if(data!=null){
- availableTabs.filter{it<=5}.forEach{i->LivingChoice(t[2+i],tab==i,!busy,{tab=i;lease="";due="";expense="";amount="";reference="";note="";confirmed=false;msg="";pendingDocument=null;preparedReminder=null},Modifier.fillMaxWidth().testTag("advanced-tab-"+i))}
- if(6 in availableTabs)LivingChoice(avCopy[0],tab==6,!busy,{tab=6;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-6"))
- if(7 in availableTabs)LivingChoice(cal[0],tab==7,!busy,{tab=7;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-7"))
- if(8 in availableTabs)LivingChoice(reqCopy[0],tab==8,!busy,{tab=8;msg=""},Modifier.fillMaxWidth().testTag("advanced-tab-8"))
+  fun label(i:Int)=when(i){6->avCopy[0];7->cal[0];8->reqCopy[0];else->t[2+i]}
+  fun open(i:Int){
+   tab=i;msg=""
+   if(i<=5){lease="";due="";expense="";amount="";reference="";note="";confirmed=false;pendingDocument=null;preparedReminder=null}
+  }
+  BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-finance-advanced-destinations")){
+   val columns=if(maxWidth>=300.dp&&androidx.compose.ui.platform.LocalDensity.current.fontScale<=1.3f)2 else 1
+   Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+    availableTabs.chunked(columns).forEach{group->
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      group.forEach{i->LivingChoice(label(i),tab==i,!busy,{open(i)},Modifier.weight(1f).testTag("advanced-tab-"+i))}
+      repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+     }
+    }
+   }
+  }
  when(tab){
  0->{if(owner){choices(t[8],leases,lease,{lease=it},::leaseName);Button(enabled=!busy&&lease.isNotEmpty(),onClick={upload.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(t[14])}}
  rows("contracts").forEach{r->Text(r.getString("created_at")+" — "+r.getString("mime")+" — "+r.getInt("byte_count")+" B");if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}}
