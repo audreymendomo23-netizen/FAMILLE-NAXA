@@ -41,3 +41,8 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 ### Recette du candidat 07946d90
 - Run 48921919308 : compilation et unitaires verts, 9/10 parcours émulateur, aucun ignoré. Les deux accueils passent le contrôle de la taille tactile. Le seul écart est l’assertion sur l’onglet Quittances au retour dans Loyers, après ouverture explicite des Déclarations depuis l’accueil.
 - Sélection locale explicite et limitée à la session autorisée. Le test distingue arrivée initiale sur Quittances, ouverture depuis le raccourci et conservation du sous-onglet au retour, puis exige de pouvoir basculer vers Quittances. Recette de cette correction à exécuter.
+
+### Recette du candidat 2440ed62 et chargement locataire
+- Run 48923295710 : 10/10 parcours instrumentés, aucun ignoré. La tâche CI de compilation/unitaires séparée a échoué ; cause non encore confirmée. La capture Déclarations affiche l'ancien bouton d'actualisation initial, pas le formulaire chargé.
+- Nouveau chargement à l'ouverture visible de Déclarations via la lecture existante ; aucune modification de données. Progression et reprise manuelle ; preuve attendue par formulaire visible sans actualisation et bouton d'envoi initialement désactivé. Recette du nouveau candidat à exécuter.
+- Contrats privés : cartes par document, libellés PDF/PNG/JPEG, date et état vide. Dépôt, téléchargement et révocation restent soumis aux règles existantes. Recette du nouveau candidat à exécuter.

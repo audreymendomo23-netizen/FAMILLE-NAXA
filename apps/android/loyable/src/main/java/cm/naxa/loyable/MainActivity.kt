@@ -511,7 +511,7 @@ class MainActivity:ComponentActivity(){
      }
      if(tenantDeclarationsSelected){
       Box(Modifier.testTag("tenant-rent-declarations-panel")){
-       LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
+       LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft,autoLoad=selectedNav==2&&activeDirect==null)}
       }
      }else{
       Box(Modifier.testTag("tenant-rent-documents-panel")){

@@ -431,6 +431,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.waitForIdle()
    rule.onNodeWithTag("tenant-rent-declarations").assertIsSelected()
    rule.onNodeWithTag("tenant-rent-declarations-panel").assertExists()
+   readyTag("rent-declaration-form")
+   rule.onNodeWithTag("rent-declaration-submit").assertIsNotEnabled()
+   rule.onNodeWithTag("rent-declaration-form").performScrollTo().assertIsDisplayed()
+   captureLivingPng("tenant-declaration-form.png")
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}

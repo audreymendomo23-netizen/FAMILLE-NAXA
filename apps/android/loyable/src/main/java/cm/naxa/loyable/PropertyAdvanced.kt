@@ -72,7 +72,7 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val retry=mutableStateOf<Pair<String,String>?>(null)
  val shareRetry=mutableStateOf<Triple<String,String,String>?>(null)
 }
-@Composable internal fun PropertyAdvanced(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<Int>?=null,draft:PropertyAdvancedDraft=remember(s.role,tabIds){PropertyAdvancedDraft(livingAdvancedTabs(s.role=="owner",tabIds).firstOrNull()?:0)}){
+@Composable internal fun PropertyAdvanced(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<Int>?=null,draft:PropertyAdvancedDraft=remember(s.role,tabIds){PropertyAdvancedDraft(livingAdvancedTabs(s.role=="owner",tabIds).firstOrNull()?:0)},autoLoad:Boolean=false){
  val owner=s.role=="owner"
  val t=when(locale){
  "en"->listOf("Advanced rental management","Refresh operations","Private contracts","Rent declarations","Rent allocation","Overdue reminders","Expense rebilling","Cash journal","Lease","Due","Amount FCFA","Channel","Reference","Confirm actual receipt","Upload contract","Download contract","Revoke contract","Declare rent","Confirm declaration","Reject declaration","Decision note","Confirm allocation","Reminder level","Prepare reminder","Approve reminder","Dismiss reminder","Actual expense","Rebilling authorization verified","Record rebilling","Accounting month","Load journal","Export CSV","Operation saved","Request refused or unavailable","No automatic sending","Add allocation","Remove")
@@ -149,8 +149,13 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val leases=rows("leases");val dues=rows("dues").filter{it.getLong("balance")>0}
  fun leaseName(r:JSONObject)=r.getString("unit")+" — "+r.getString("starts_on")
  fun dueName(r:JSONObject)=r.getString("due_on")+" — "+r.getLong("balance")+" FCFA"
- LivingSectionTitle(t[0])
- if(data==null)Button(enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ LaunchedEffect(autoLoad,draft,s){
+  if(autoLoad&&data==null&&!busy)run("bulk_list",mutate=false)
+ }
+ if(!autoLoad)LivingSectionTitle(t[0])
+ if(autoLoad&&data==null&&busy){
+  LinearProgressIndicator(Modifier.fillMaxWidth().testTag("rent-declaration-loading"))
+ }else if(data==null)Button(enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
  else OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
  if(data!=null){
   fun label(i:Int)=when(i){6->avCopy[0];7->cal[0];8->reqCopy[0];else->t[2+i]}
@@ -171,13 +176,34 @@ internal class PropertyAdvancedDraft(initialTab:Int){
   }
  when(tab){
  0->{if(owner){choices(t[8],leases,lease,{lease=it},::leaseName);Button(enabled=!busy&&lease.isNotEmpty(),onClick={upload.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(t[14])}}
- rows("contracts").forEach{r->Text(r.getString("created_at")+" — "+r.getString("mime")+" — "+r.getInt("byte_count")+" B");if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}}
+ val contracts=rows("contracts")
+ if(contracts.isEmpty())Text(when(locale){
+  "en"->"No private contracts."
+  "ff-CM"->"Alaa konnguɗi cuuɗiiɗi."
+  else->"Aucun contrat privé."
+ },style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ contracts.forEach{r->
+  val id=r.getString("id")
+  val kind=when(r.getString("mime")){"application/pdf"->"PDF";"image/png"->"PNG";"image/jpeg"->"JPEG";else->t[2]}
+  key(id){
+   RentDeclarationSection(kind,Modifier.testTag("rental-contract-card-"+id)){
+    Text(r.getString("created_at").take(10),style=MaterialTheme.typography.bodyMedium)
+    if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}
+   }
+  }
+ }
  pendingDocument?.let{r->Button(enabled=!busy,onClick={exportBytes=Base64.decode(r.getString("content"),Base64.DEFAULT);val ext=when(r.getString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};save.launch("LOYABLE_Contrat_"+r.getString("id")+"."+ext);pendingDocument=null}){Text(t[15]+" — "+r.getString("mime"))}}
  }
  1->{
    if(!owner){
     RentDeclarationSection(t[17],Modifier.testTag("rent-declaration-form")){
-     choices(t[9],dues,due,{due=it},::dueName);OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
+     choices(t[9],dues,due,{due=it},::dueName)
+     if(dues.isEmpty())Text(when(locale){
+      "en"->"No outstanding rent instalments."
+      "ff-CM"->"Alaa njoɓdi heddiiɗi."
+      else->"Aucune échéance à régler."
+     },style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
       keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
       modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
      Text(t[11],style=MaterialTheme.typography.titleSmall)
