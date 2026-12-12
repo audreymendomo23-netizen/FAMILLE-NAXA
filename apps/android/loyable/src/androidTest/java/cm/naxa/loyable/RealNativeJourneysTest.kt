@@ -69,7 +69,35 @@ class RealNativeJourneysTest{
   visible("Services immobiliers")
   for(label in listOf("Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY")){
    click(label);visible("Rechercher / actualiser");click("Rechercher / actualiser")
+   if(label=="Marketplace immobilière"){
+    val market=f.getJSONObject("market")
+    val listing=market.getString("listing")
+    val publicPhotos=api.marketPublicPhoto(listing).getJSONArray("rows")
+    assertEquals(1,publicPhotos.length())
+    assertEquals(market.getString("photo"),publicPhotos.getJSONObject(0).getString("id"))
+    assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
+    val previewTag="living-market-preview-"+listing
+    rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag).fetchSemanticsNodes().size==1}
+    rule.onNodeWithTag(previewTag).performScrollTo().assertIsDisplayed()
+    click("Voir l’annonce")
+    val hero=rule.onNodeWithTag("living-market-hero-edge")
+    val back=rule.onNodeWithTag("living-market-hero-back")
+    rule.waitUntil(20000){rule.onAllNodesWithTag("living-market-cover").fetchSemanticsNodes().size==1}
+    hero.assertIsDisplayed()
+    back.assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+    val frame=hero.fetchSemanticsNode().boundsInWindow
+    val action=back.fetchSemanticsNode().boundsInWindow
+    assertTrue("Real listing photo must enter the status bar region while the back control starts below it",frame.top<=2f&&action.top>frame.top+8f&&action.bottom<frame.bottom)
+    rule.onNodeWithTag("living-market-rent").assertIsDisplayed().assertTextContains("95000 FCFA",substring=true)
+    rule.onNodeWithTag("living-market-hero-options").assertIsDisplayed().performClick()
+    rule.onNodeWithText("Partager sur WhatsApp").assertIsDisplayed()
+    android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+    rule.onNodeWithText("Partager sur WhatsApp").assertDoesNotExist()
+    back.performClick()
+    hero.assertDoesNotExist()
+   }else{
    rule.waitUntil(20000){rule.onAllNodesWithText("Rechercher / actualiser").fetchSemanticsNodes().isNotEmpty()&&rule.onAllNodesWithText("Aucun résultat").fetchSemanticsNodes().isNotEmpty()}
+   }
    rule.onNodeWithText("Service indisponible ou accès refusé. Aucune opération n’est confirmée.").assertDoesNotExist()
   }
  }
