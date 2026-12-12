@@ -32,3 +32,7 @@
 
 ## Contre-audit Marketplace du 12 décembre
 Le run 48970231850 (`6f2916dd`) valide 8/11 scénarios, dont le nouveau parcours Marketplace public, mais échoue sur le prix de la fiche et l'attente de photo dans les deux accueils. Le registre Android V2 documente les causes observées, les hypothèses et le correctif de densité/sémantique. Aucune clôture sur la seule compilation. Annexe de confidentialité Marketplace distincte de la politique 2026-11-v1, à valider avant publication. Aucun envoi réel de message ou appel durant les recettes.
+
+
+## Consolidation des deux écarts restants — 12 décembre 2026
+Runs 48973139246 et 48974617389 : 9/11, quittance/gestion et accueil locataire réussis. Prix et navigation bailleur : corrections ciblées et diagnostics expurgés dans android-v2-coverage.md. Nouvelle qualification intégrale exigée, aucune clôture commerciale.

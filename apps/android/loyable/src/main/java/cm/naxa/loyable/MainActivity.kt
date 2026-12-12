@@ -285,7 +285,9 @@ class MainActivity:ComponentActivity(){
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
   if(roleNav)ModalDrawerSheet(drawerState=drawerState){
-   Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   val drawerScroll=rememberScrollState()
+   LaunchedEffect(drawerState.isOpen){if(drawerState.isOpen)drawerScroll.scrollTo(0)}
+   Column(Modifier.verticalScroll(drawerScroll).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(118.dp).height(30.dp),contentScale=ContentScale.Fit)
     val labels=loyableNavLabels(session!!.role,locale)
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){

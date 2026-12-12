@@ -268,7 +268,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(page.id=="market")rows.forEach{r->
   val id=r.getString("id")
   val cover=covers[id]
-  val open={run(preserveResults=true){detail=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}}}
+  val open={run(preserveResults=true){val record=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())};require(record.getString("id")==id);detail=record}}
   if(featured){
    OutlinedCard(onClick=open,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-market-card-"+id)){
     if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
@@ -288,7 +288,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
     modifier=Modifier.fillMaxWidth().aspectRatio(2.3f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
    page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text(b5Label(locale,eg,fr)+": "+r.optString(k),
     style=if(k in setOf("title","rent"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium)}
-   TextButton(enabled=!busy,onClick=open,modifier=Modifier.heightIn(min=48.dp)){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}
+   TextButton(enabled=!busy,onClick=open,modifier=Modifier.heightIn(min=48.dp).testTag("living-market-open-"+id)){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}
    Text((if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")+": "+id,style=MaterialTheme.typography.bodySmall)
   }
  }

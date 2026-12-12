@@ -145,8 +145,9 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    if(!photosFinished)LivingSkeletonBlock(Modifier.fillMaxWidth().height(140.dp))
   }
   Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-   Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
-   Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+   Text(d.optString("title"),style=MaterialTheme.typography.titleLarge,modifier=Modifier.testTag("living-market-title-"+id))
+   val rent=d.optLong("rent",-1L)
+   Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
    Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")

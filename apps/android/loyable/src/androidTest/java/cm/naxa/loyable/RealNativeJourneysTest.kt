@@ -80,7 +80,7 @@ class RealNativeJourneysTest{
     val previewTag="living-market-preview-"+listing
     rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag).fetchSemanticsNodes().size==1}
     rule.onNodeWithTag(previewTag).performScrollTo().assertIsDisplayed()
-    rule.onNode(hasText("Voir l’annonce") and hasAnyAncestor(hasTestTag("living-market-card-"+listing))).performScrollTo().performClick()
+    rule.onNodeWithTag("living-market-open-"+listing).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
     val hero=rule.onNodeWithTag("living-market-hero-edge")
     val back=rule.onNodeWithTag("living-market-hero-back")
     rule.waitUntil(20000){rule.onAllNodesWithTag("living-market-cover").fetchSemanticsNodes().size==1}
@@ -89,7 +89,12 @@ class RealNativeJourneysTest{
     val frame=hero.fetchSemanticsNode().boundsInWindow
     val action=back.fetchSemanticsNode().boundsInWindow
     assertTrue("Real listing photo must enter the status bar region while the back control starts below it",frame.top<=2f&&action.top>frame.top+8f&&action.bottom<frame.bottom)
-    rule.onNodeWithTag("living-market-rent").assertIsDisplayed().assertTextContains("95000 FCFA",substring=true)
+    val price=rule.onNodeWithTag("living-market-rent",useUnmergedTree=true)
+    try{rule.onNodeWithTag("living-market-title-"+listing,useUnmergedTree=true).assertExists()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE identity=false");throw e}
+    try{price.assertExists()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE node=false");throw e}
+    try{price.assertTextContains("95000 FCFA",substring=true)}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE expectedAmount=false");throw e}
+    try{price.assertIsDisplayed()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE expectedAmount=true visible=false");throw e}
+    android.util.Log.e("LoyableQualification","MARKET_PRICE identity=true expectedAmount=true visible=true")
     rule.onNodeWithTag("living-market-hero-options").assertIsDisplayed().performClick()
     rule.onNodeWithText("Voir les informations").assertIsDisplayed()
     if(marketCanonicalLink(listing)!=null)rule.onNodeWithText("Partager sur WhatsApp").assertIsDisplayed()
@@ -711,7 +716,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-route-heading-1").assertIsDisplayed()
   rule.onNodeWithTag("living-nav-0").performClick()
   for(destination in listOf(1,2,3,4,0)){
-   if(destination==4){rule.onNodeWithTag("living-drawer-open").performClick();rule.waitForIdle();rule.onNodeWithTag("living-drawer-4").performClick()}else rule.onNodeWithTag("living-nav-"+destination).performClick()
+   try{
+     if(destination==4){
+      rule.onNodeWithTag("living-drawer-open").assertIsDisplayed().assertIsEnabled().performClick()
+      rule.waitForIdle()
+      rule.onNodeWithTag("living-drawer-4").assertIsDisplayed().assertIsEnabled().performClick()
+     }else rule.onNodeWithTag("living-nav-"+destination).assertIsDisplayed().assertIsEnabled().performClick()
+    }catch(e:Throwable){android.util.Log.e("LoyableQualification","ROOT_NAV role="+role+" target="+destination+" stage=control");throw e}
    rule.waitForIdle()
    val heading=if(destination==0)"living-hero-"+role else "living-route-heading-"+destination
    val routeTag="living-route-"+destination
