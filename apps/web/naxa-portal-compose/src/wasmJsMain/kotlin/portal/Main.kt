@@ -12,11 +12,11 @@ import androidx.compose.ui.window.ComposeViewport
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
-    var location by mutableStateOf(browserPath())
-    listenPop{location=browserPath()}
+    var popRevision by mutableStateOf(0)
+    listenPop{popRevision++}
     ComposeViewport {
-        key(location) {
-            Portal(initial=location,onRoute=::pushPath,onBack=::browserBack,external=::openMail,reducedMotion=reducedMotion())
+        key(popRevision) {
+            Portal(initial=browserPath(),onRoute=::pushPath,onBack=::browserBack,external=::openMail,reducedMotion=reducedMotion())
         }
     }
 }

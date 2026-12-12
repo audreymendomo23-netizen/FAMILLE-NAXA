@@ -59,7 +59,7 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                             TextButton(onClick={open(localized("/",lang))}) { Text("NAXA",style=MaterialTheme.typography.headlineSmall,color=green) }
                             if(wide) navPaths.take(5).drop(1).forEach { path-> TextButton(onClick={open(localized(path,lang))}) { Text(navLabel(path,lang)) } }
                             Row(verticalAlignment=Alignment.CenterVertically) {
-                                TextButton(onClick=onBack) { Text("‹") }
+                                TextButton(onClick={ if(stack.size>1) onBack() else open(localized("/",lang)) }) { Text("‹") }
                                 TextButton(onClick={menu=!menu}) { Text(label(lang,"Menu","Menu","القائمة")) }
                                 DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
                                     navPaths.forEach { path-> DropdownMenuItem(text={Text(navLabel(path,lang))},onClick={menu=false;open(localized(path,lang))}) }
@@ -69,7 +69,7 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                             }
                         }
                         HorizontalDivider()
-                        NavDisplay(backStack=stack,modifier=Modifier.weight(1f),onBack=onBack,entryProvider={ route ->
+                        NavDisplay(backStack=stack,modifier=Modifier.weight(1f),onBack={ if(stack.size>1) onBack() else open(localized("/",lang)) },entryProvider={ route ->
                             NavEntry(route) {
                                 val l=language(route)
                                 when(unlocalized(route)){
@@ -131,7 +131,7 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                 }
             }
         }
-        pages[localized("/",lang)]?.blocks?.filter{it.kind=="p"}?.distinctBy{it.text}?.forEach{Text(it.text)}
+        // The original home copy is retained in PageData; avoid obsolete 15-product claims in the new home.
         PageFooter(lang,open)
     }
 }

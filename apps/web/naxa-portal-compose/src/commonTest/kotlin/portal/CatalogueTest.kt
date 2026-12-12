@@ -12,6 +12,8 @@ class CatalogueTest {
         assertTrue(pages.keys.containsAll(listOf("/", "/en/", "/ar/", "/solutions/agricolte/", "/en/solutions/agricolte/", "/ar/solutions/agricolte/")))
         assertEquals("/en/solutions/agricolte/", localized("/solutions/agricolte/", "en"))
         assertEquals("/solutions/agricolte/", normalizedRoute("/solutions/agricolte"))
+        assertEquals("/en/solutions/agricolte/", normalizedRoute("/en/solutions/agricolte?ref=preview"))
+        assertEquals("/ar/", localized("/en/", "ar"))
         assertTrue(normalizedRoute("/not-a-route/").endsWith("404.html"))
     }
     @Test fun unknown() { assertTrue(catalogue("non-existent-product").isEmpty()) }

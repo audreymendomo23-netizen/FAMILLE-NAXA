@@ -7,7 +7,7 @@ fun unlocalized(path: String) = if(language(path)=="fr") path else path.drop(3)
 fun localized(path: String, lang: String): String = if(lang=="fr") unlocalized(path) else "/"+lang+unlocalized(path)
 fun normalizedRoute(path: String): String {
     val raw=path.substringBefore('?').substringBefore('#')
-    val clean=if(raw.endsWith("/")||raw.endsWith(".html")) raw else "$"+"raw/"
+    val clean=if(raw.endsWith("/")||raw.endsWith(".html")) raw else raw + "/"
     return clean.takeIf { it in pages } ?: localized("/404.html",language(clean)).takeIf { it in pages } ?: "/404.html"
 }
 fun label(lang: String,fr: String,en: String,ar: String) = when(lang) {"en"->en;"ar"->ar;else->fr}
