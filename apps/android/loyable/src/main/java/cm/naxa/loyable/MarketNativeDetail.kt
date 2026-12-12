@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -20,7 +23,28 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
 
+private fun decodeMarketPhoto(p:JSONObject,maxSide:Int):Bitmap?{
+ if(p.optString("mime") !in setOf("image/jpeg","image/png"))return null
+ val bytes=Base64.decode(p.getString("content"),Base64.DEFAULT)
+ val size=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+ BitmapFactory.decodeByteArray(bytes,0,bytes.size,size)
+ if(size.outWidth<=0||size.outHeight<=0)return null
+ var sample=1
+ while(maxOf(size.outWidth,size.outHeight)/sample>maxSide)sample*=2
+ return BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample})
+}
+internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withContext(Dispatchers.IO){
+ try{
+  val rows=api.marketPublicPhoto(id).getJSONArray("rows")
+  if(rows.length()==0)null else decodeMarketPhoto(api.marketPublicPhoto(id,rows.getJSONObject(0).getString("id")),960)
+ }catch(e:CancellationException){throw e}catch(_:Exception){null}
+}
+
 @Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,onClose:()->Unit){
+ MarketNativeDetail(api,d,locale,null,onClose)
+}
+
+@Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,preview:Bitmap?,onClose:()->Unit){
  val context=LocalContext.current
  val scope=rememberCoroutineScope()
  fun t(fr:String,en:String,ar:String)=when(locale){"en"->en;"ar"->ar;else->fr}
@@ -38,18 +62,28 @@ import java.util.UUID
  fun launchIntent(intent:Intent){try{context.startActivity(intent)}catch(_:Exception){message=t("Application indisponible.","Application unavailable.","التطبيق غير متاح")}}
  fun wa(number:String,body:String)=Uri.parse("https://wa.me/"+number.filter{it in '0'..'9'}+"?text="+Uri.encode(body))
  LaunchedEffect(id){
-  photos=withContext(Dispatchers.IO){try{val rows=api.marketPublicPhoto(id).getJSONArray("rows");(0 until minOf(rows.length(),6)).mapNotNull{i->try{val p=api.marketPublicPhoto(id,rows.getJSONObject(i).getString("id"));if(p.optString("mime") !in setOf("image/jpeg","image/png"))null else{val bytes=Base64.decode(p.getString("content"),Base64.DEFAULT);val opts=BitmapFactory.Options().apply{inSampleSize=2};BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts)}}catch(e:CancellationException){throw e}catch(_:Exception){null}}}catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
+  photos=withContext(Dispatchers.IO){try{
+   val rows=api.marketPublicPhoto(id).getJSONArray("rows")
+   (0 until minOf(rows.length(),6)).mapNotNull{i->
+    try{decodeMarketPhoto(api.marketPublicPhoto(id,rows.getJSONObject(i).getString("id")),1600)}
+    catch(e:CancellationException){throw e}catch(_:Exception){null}
+   }
+  }catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
   photosFinished=true
  }
- Column(Modifier.fillMaxWidth().padding(8.dp)){
-  TextButton(onClick=onClose){Text(t("Retour aux annonces","Back to listings","العودة إلى الإعلانات"))}
-  Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
-  if(!photosFinished)LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f/10f))
-  else if(photos.isEmpty())Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-  photos.forEachIndexed{index,bitmap->key(index){
-   LivingDetailReveal{Image(bitmap.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن")+" "+(index+1),modifier=Modifier.fillMaxWidth().heightIn(max=220.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)}
-  }}
-  Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"));Text(d.optString("city")+" · "+d.optString("neighborhood"))
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).padding(horizontal=8.dp)){Text(t("Retour aux annonces","Back to listings","العودة إلى الإعلانات"))}
+  val cover=if(photosFinished)photos.firstOrNull() else preview
+  when{
+   cover!=null->Image(cover.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),
+    modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).testTag("living-market-cover"),contentScale=ContentScale.Crop)
+   !photosFinished->LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f/9f))
+  }
+  Column(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
+   Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+   if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")
   if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
   Text(d.optString("description"))
@@ -74,5 +108,17 @@ import java.util.UUID
    }
   }
   if(message.isNotBlank())Text(message)
+  val secondary=photos.drop(1)
+  var galleryOpen by remember(id){mutableStateOf(false)}
+  if(secondary.isNotEmpty()){
+   OutlinedButton(onClick={galleryOpen=!galleryOpen},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-gallery")){
+    Text(if(galleryOpen)t("Réduire la galerie","Hide gallery","طي المعرض") else t("Voir les autres photos","See more photos","عرض الصور الأخرى")+" ("+secondary.size+")")
+   }
+   if(galleryOpen)secondary.forEachIndexed{index,bitmap->key(index){
+    Image(bitmap.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن")+" "+(index+2),
+     modifier=Modifier.fillMaxWidth().heightIn(max=220.dp).clip(MaterialTheme.shapes.medium),contentScale=ContentScale.Fit)
+   }}
+  }
+  }
  }
 }

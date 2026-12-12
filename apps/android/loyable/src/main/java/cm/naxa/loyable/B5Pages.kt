@@ -5,6 +5,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -238,12 +241,30 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(page.id=="market"&&loaded)Row{TextButton(enabled=!busy&&offset>0,onClick={run{load((offset-20).coerceAtLeast(0),applied)}}){Text(if(locale=="ar")"السابق" else if(en)"Previous" else "Précédent")};Text((offset/20+1).toString());TextButton(enabled=!busy&&next!=null,onClick={run{load(requireNotNull(next),applied)}}){Text(if(locale=="ar")"التالي" else if(en)"Next" else "Suivant")}}
  if(busy&&!loaded)LivingListSkeleton()
  if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),"")
- rows.forEach{r->LivingRecord{page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k),style=if(k in setOf("title","name","rent","amount"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurface)};if(page.id=="market"){TextButton(enabled=!busy,onClick={run{detail=withContext(Dispatchers.IO){api.marketPublicDetail(r.getString("id"),UUID.randomUUID().toString())}}}){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}};if(page.id=="market")Text((if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")+": "+r.getString("id"));if(s!=null&&page.id in setOf("listings","assisted")&&selected==r.getString("id")&&s.role in setOf("owner","publisher"))key(selected){LoyableAttachments(api,s,locale,"listing_photo",selected)};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.op=="n5_maintenance_inbox"&&s!=null)key(r.getString("id")){MaintenanceFollowup(api,s,locale,r.getString("id"))};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");actionOp=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
+ val coverIds=if(page.id=="market")rows.take(3).map{it.getString("id")} else emptyList()
+ var covers by remember(rows,s?.member){mutableStateOf(emptyMap<String,android.graphics.Bitmap>())}
+ LaunchedEffect(rows,s?.member){
+  coverIds.forEach{id->readMarketCover(api,id)?.let{covers=covers+(id to it)}}
+ }
+ if(page.id=="market")rows.forEach{r->
+  val id=r.getString("id")
+  val cover=covers[id]
+  val open={run{detail=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}}}
+  LivingRecord(Modifier.testTag("living-market-card-"+id)){
+   if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
+    modifier=Modifier.fillMaxWidth().aspectRatio(2.3f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
+   page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text(b5Label(locale,eg,fr)+": "+r.optString(k),
+    style=if(k in setOf("title","rent"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium)}
+   TextButton(enabled=!busy,onClick=open,modifier=Modifier.heightIn(min=48.dp)){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}
+   Text((if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")+": "+id,style=MaterialTheme.typography.bodySmall)
+  }
+ }
+ else rows.forEach{r->LivingRecord{page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k),style=if(k in setOf("title","name","rent","amount"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurface)};if(s!=null&&page.id in setOf("listings","assisted")&&selected==r.getString("id")&&s.role in setOf("owner","publisher"))key(selected){LoyableAttachments(api,s,locale,"listing_photo",selected)};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.op=="n5_maintenance_inbox"&&s!=null)key(r.getString("id")){MaintenanceFollowup(api,s,locale,r.getString("id"))};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");actionOp=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
  if(page.id=="market")detail?.let{d->key(d.getString("id")){
   androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
    Surface(modifier=Modifier.fillMaxWidth(.94f).fillMaxHeight(.9f),shape=MaterialTheme.shapes.large){
     Column(Modifier.verticalScroll(rememberScrollState()).testTag("living-market-detail-window")){
-     LivingDetailReveal{MarketNativeDetail(api,d,locale){detail=null}}
+     LivingDetailReveal{MarketNativeDetail(api,d,locale,covers[d.getString("id")]){detail=null}}
     }
    }
   }
