@@ -27,7 +27,7 @@ class LivingRootNavigationTest{
 
  @Test fun registryHasFiveUniqueRootsAndRoleScopedShortcuts(){
   assertEquals((0..4).toList(),LivingRootDestination.values().map{it.index})
-  assertEquals(6,LivingShortcut.values().map{it.id}.toSet().size)
+  assertEquals(7,LivingShortcut.values().map{it.id}.toSet().size)
   LivingShortcut.values().forEach{shortcut->
    assertTrue(LivingShortcut.allowed(shortcut.id,shortcut.destination.index,shortcut.role))
    assertFalse(LivingShortcut.allowed(shortcut.id,shortcut.destination.index,if(shortcut.role=="owner")"tenant" else "owner"))
@@ -86,7 +86,7 @@ class LivingRootNavigationTest{
  }
  @Test fun contextualMenuUsesOnlyEligibleDestinationsAndUniqueShortcuts(){
   assertEquals(listOf("receipt","unit","expense"),LivingShortcut.available("owner").map{it.id})
-  assertEquals(listOf("rent","home","maintenance"),LivingShortcut.available("tenant").map{it.id})
+  assertEquals(listOf("rent","home","maintenance","declaration"),LivingShortcut.available("tenant").map{it.id})
   for(role in listOf("owner","tenant","support","manager","associate")){
    for(root in LivingRootDestination.values()){
     val shortcuts=LivingShortcut.contextual(role,root)

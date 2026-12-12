@@ -13,12 +13,14 @@ internal enum class LivingShortcut(val id:String,val destination:LivingRootDesti
  EXPENSE("expense",LivingRootDestination.FINANCE,"owner"),
  RENT("rent",LivingRootDestination.FINANCE,"tenant"),
  HOME("home",LivingRootDestination.PROPERTY,"tenant"),
- MAINTENANCE("maintenance",LivingRootDestination.SERVICES,"tenant");
+ MAINTENANCE("maintenance",LivingRootDestination.SERVICES,"tenant"),
+ DECLARATION("declaration",LivingRootDestination.FINANCE,"tenant");
  fun title(locale:String):String {
   val labels=when(this){
    RECEIPT->listOf("Quittances","Rent receipts","Seedeeji","إيصالات الإيجار")
    UNIT->listOf("Ajouter un bien","Add a property","Ɓeydu suudu","إضافة عقار")
    EXPENSE->listOf("Enregistrer une dépense","Record an expense","Winndu ceede jaltuɗe","تسجيل مصروف")
+   DECLARATION->listOf("Déclarer un paiement","Report a payment","Hollit joɓdi","التصريح بالدفع")
    RENT->listOf("Mes loyers","Rent","Njoɓdi","الإيجار")
    HOME->listOf("Mon logement","My home","Suudu am","مسكني")
    MAINTENANCE->listOf("Signalement","Report a problem","Ɗaɓɓitanɗe","الإبلاغ عن مشكلة")

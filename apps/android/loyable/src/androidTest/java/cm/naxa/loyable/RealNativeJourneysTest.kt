@@ -401,42 +401,32 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // Check the actual measured authenticated header, not merely the presence of the image.
   val brand=rule.onNodeWithTag("living-header-wordmark").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
   val density=rule.activity.resources.displayMetrics.density
-  val avatar=rule.onNodeWithTag("living-profile-avatar").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-  assertTrue("Profile touch target must be at least 48dp",avatar.width>=48*density-1f&&avatar.height>=48*density-1f)
   assertTrue("Header logo must retain at least 96dp of horizontal space",brand.width>=96*density)
   assertTrue("Header logo must retain at least 36dp of vertical space",brand.height>=36*density)
-  listOf("living-drawer-open","living-language-menu","living-notifications","living-profile-avatar").forEach{tag->
+  listOf("living-drawer-open","living-notifications","living-context-menu").forEach{tag->
    val control=rule.onNodeWithTag(tag).assertIsDisplayed().assertHasClickAction().fetchSemanticsNode().boundsInRoot
    val overlaps=brand.left<control.right&&brand.right>control.left&&brand.top<control.bottom&&brand.bottom>control.top
    assertFalse("Header wordmark overlaps "+tag,overlaps)
+   assertTrue("Header touch targets remain 48dp",control.width>=48*density-1&&control.height>=48*density-1)
   }
-  assertDirectDestinations(role)
-  // Require the exact role-specific bundled bitmap to be decoded, not just the hero container.
-  val photoAsset=if(role=="owner")"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg"
-  rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("living-drawer-open").performClick()
   rule.waitForIdle()
-  // Only synthetic fixture dashboards and the blank login are captured; never PIN or passwords.
-  // Home must surface the first role action without scrolling, not under the fixed dock.
+  listOf("living-language-menu","living-profile-avatar","living-drawer-theme").forEach{rule.onNodeWithTag(it).performScrollTo().assertIsDisplayed().assertHasClickAction()}
+  captureLivingPng("dashboard-drawer-"+role+".png")
+  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+  rule.waitForIdle()
+  assertDirectDestinations(role)
   val firstHomeAction=rule.onNodeWithTag("living-quick-0").assertIsDisplayed().assertIsEnabled()
   val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot
   val fixedDock=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot
   assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().performTouchInput{click()}
-  rule.waitForIdle()
-  rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
-  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertIsDisplayed()
-  rule.onNodeWithTag("living-photo-close").assertIsDisplayed().performClick()
-  rule.waitForIdle()
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
-  rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().performClick()
-  rule.waitForIdle()
-  rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().size==1}
-  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertExists()
-  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
-   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
-   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).assertExists()
-  rule.onNodeWithTag("living-photo-detail",useUnmergedTree=true).assertDoesNotExist()
+  if(role=="tenant"){
+   firstHomeAction.performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("tenant-rent-declarations").assertIsSelected()
+   rule.onNodeWithTag("tenant-rent-declarations-panel").assertExists()
+  }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}
   rule.waitForIdle()
@@ -539,7 +529,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
   if(role=="tenant"){
-   rule.onNodeWithTag("living-tenant-support").assertHasClickAction().performClick()
+   rule.onNodeWithTag("living-tenant-support").performScrollTo().assertIsDisplayed().assertHasClickAction().performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("living-direct-title-support").assertIsDisplayed()
    rule.onNodeWithTag("living-direct-support").assertIsDisplayed()

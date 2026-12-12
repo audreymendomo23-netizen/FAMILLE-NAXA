@@ -152,7 +152,6 @@ class MainActivity:ComponentActivity(){
  val roleNav=canNavigate()
  var rootNavigation by remember(session?.org,session?.member,session?.device,session?.role,roleNav,lockGeneration){mutableStateOf(LivingRootNavigation())}
  val selectedNav=rootNavigation.selected
- var dashboardPhoto by remember(session?.org,session?.member,session?.device,lockGeneration){mutableStateOf<Pair<androidx.compose.ui.graphics.ImageBitmap,String>?>(null)}
  var backProgress by remember(session?.org,session?.member,session?.device,lockGeneration){mutableFloatStateOf(0f)}
  var backDirection by remember{mutableIntStateOf(1)}
  val drawerState=key(roleNav,lockGeneration){rememberDrawerState(DrawerValue.Closed)}
@@ -247,7 +246,7 @@ class MainActivity:ComponentActivity(){
   if(shortcut!=null&&session?.role?.let{LivingShortcut.allowed(shortcut,target,it)}!=true)return
   val next=rootNavigation.navigate(target,shortcut)
   if(next==rootNavigation)return
-  dashboardPhoto=null;backProgress=0f;focusManager.clearFocus(force=true);rootNavigation=next
+  backProgress=0f;focusManager.clearFocus(force=true);rootNavigation=next
  }
  fun completeLivingBack(expectedRevision:Long){
   if(!canNavigate())return
@@ -260,7 +259,7 @@ class MainActivity:ComponentActivity(){
   val role=session?.role?:return
   val next=rootNavigation.openDirect(destination,role)
   if(next==rootNavigation)return
-  focusManager.clearFocus(force=true);dashboardPhoto=null;backProgress=0f;rootNavigation=next
+  focusManager.clearFocus(force=true);backProgress=0f;rootNavigation=next
  }
  fun closeDirect(expectedRevision:Long){
   if(!canNavigate())return
@@ -287,9 +286,17 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
     val labels=loyableNavLabels(session!!.role,locale)
-    labels.forEachIndexed{i,label->NavigationDrawerItem(label={Text(label)},selected=activeDirect==null&&selectedNav==i,onClick={navigateLiving(i);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-"+i),icon={LoyableNavIcon(i,selectedNav==i)})}
+    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     LivingProfileAvatar(ownProfile,locale){navigateLiving(4);scope.launch{drawerState.close()}}
+     Text(f.getValue(session!!.role),style=MaterialTheme.typography.titleMedium)
+    }
+    NavigationDrawerItem(label={Text(labels[4])},selected=activeDirect==null&&selectedNav==4,onClick={navigateLiving(4);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-4"),icon={LoyableNavIcon(4,selectedNav==4)})
+    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     LoyableLanguageMenu(locale){locale=it;message=""}
+     Text(when(locale){"en"->"Dark theme";"ar"->"المظهر الداكن";"ff-CM"->"Jamma";else->"Mode nuit"},modifier=Modifier.weight(1f))
+     Switch(checked=dark,onCheckedChange={dark=it},modifier=Modifier.testTag("living-drawer-theme"))
+    }
     HorizontalDivider()
-    Text(when(locale){"en"->"More";"ar"->"المزيد";"ff-CM"->"Goɗɗum";else->"Autres destinations"},style=MaterialTheme.typography.titleSmall)
     LivingDirectDestination.available(session!!.role).forEach{destination->
      NavigationDrawerItem(label={Text(destination.title(locale))},selected=activeDirect==destination,onClick={openDirect(destination);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-secondary-"+destination.id))
     }
@@ -329,27 +336,21 @@ class MainActivity:ComponentActivity(){
    }
    @Composable fun Actions(){
     Row(verticalAlignment=Alignment.CenterVertically){
-     LoyableLanguageMenu(locale){locale=it;message=""}
      IconButton(onClick={openDirect(LivingDirectDestination.NOTIFICATIONS)},modifier=Modifier.testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
-     LivingProfileAvatar(ownProfile,locale){navigateLiving(4)}
+     val role=session?.role
+     if(role!=null&&activeDirect==null)LivingContextMenu(role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)})
     }
    }
-   val fontScale=LocalDensity.current.fontScale
    BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-auth-header")){
-    if(livingHeaderSingleRow(maxWidth.value,fontScale)){
-     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    if(maxWidth>=260.dp){
+     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
       Menu()
-      Brand(Modifier.weight(1f).widthIn(max=172.dp))
+      Brand(Modifier.weight(1f).widthIn(max=156.dp))
       Actions()
      }
     }else{
-     // Reserve real brand width; do not let controls measure the wordmark down to zero.
      Column(Modifier.fillMaxWidth()){
-      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-       Menu()
-       Brand(Modifier.weight(1f).widthIn(max=172.dp))
-       Spacer(Modifier.width(48.dp))
-      }
+      Row(verticalAlignment=Alignment.CenterVertically){Menu();Brand(Modifier.weight(1f))}
       Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterEnd){Actions()}
      }
     }
@@ -358,7 +359,7 @@ class MainActivity:ComponentActivity(){
  }
  val assistantOwner=session?.takeIf{activeDirect==null&&it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  val assistantLabel=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"}
- Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=16.dp,end=16.dp,top=if(s==null)4.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
+ Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=16.dp,end=16.dp,top=if(s==null)4.dp else 6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 8.dp)){
  if(roleNav)EntryHeader()
  BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport")){
  val compactLogin=s==null&&maxHeight<650.dp
@@ -450,22 +451,24 @@ class MainActivity:ComponentActivity(){
   when(destination){
   LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    // The route owns preview interactivity; actual modal windows intercept touches separately.
-    // Check live overlay/session state again at the single root opening boundary.
-    val homeShortcuts=LivingShortcut.available(s.role)
-    val homeActive=selectedNav==0&&activeDirect==null
+    val homeShortcuts=LivingShortcut.available(s.role).filter{it!=LivingShortcut.DECLARATION}
+    val homeActive=selectedNav==0&&activeDirect==null&&!drawerState.isOpen&&!assistantOpen
     val openHomeShortcut:(LivingShortcut)->Unit={shortcut->
-     if(rootNavigation.selected==0&&rootNavigation.directStack.isEmpty()&&!drawerState.isOpen&&!assistantOpen)
+     if(canNavigate()&&rootNavigation.selected==0&&rootNavigation.directStack.isEmpty()&&!drawerState.isOpen&&!assistantOpen)
       navigateLiving(shortcut.destination.index,shortcut.id)
     }
-    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0,primaryAction={
-     homeShortcuts.firstOrNull()?.let{shortcut->LivingQuickAction(shortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)}
-    }){bitmap,description->
-     if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
+    Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-hero-"+s.role))
+    if(owner)OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value,homeStyle=true)
+    else LoyableTenantHomeSummary(api,s,locale,tenantState,homeActive)
+    val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.DECLARATION
+    LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)
+    if(homeShortcuts.size>1)LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)
+    if(!owner){
+     TenantHomeReceipt(api,s,legacyLocale,homeActive)
+     if(session?.role=="tenant")OutlinedButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.fillMaxWidth().testTag("living-tenant-support")){
+      Text(LivingDirectDestination.SUPPORT.title(locale))
+     }
     }
-    if(homeShortcuts.size>1)LoyableModule{LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)}
-    if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
-    
    }
   }
   LivingRootDestination.PROPERTY->key("living-property:"+localScope(s),lockGeneration){
@@ -495,11 +498,11 @@ class MainActivity:ComponentActivity(){
     if(owner){
      LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
      LoyableModule{ReceiptArchive(api,s,legacyLocale)}
-     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale)}
+     LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale,storyVisible=selectedNav==2&&activeDirect==null)}
     }else{
      val rentShortcut=secondaryRequest.takeIf{selectedNav==2}
      var showDeclarations by remember { mutableStateOf(false) }
-     LaunchedEffect(rentShortcut){ if(rentShortcut!=null)showDeclarations=false }
+     LaunchedEffect(rentShortcut){ if(rentShortcut!=null)showDeclarations=rentShortcut.first==LivingShortcut.DECLARATION.id }
      val documentsLabel=when(locale){"en"->"Receipts";"ar"->"الإيصالات";"ff-CM"->"Seedeeji";else->"Quittances"}
      val declarationsLabel=when(locale){"en"->"Declarations";"ar"->"التصريحات";"ff-CM"->"Hollirde";else->"Déclarations"}
      TabRow(selectedTabIndex=if(showDeclarations)1 else 0,modifier=Modifier.testTag("tenant-rent-card")){
@@ -513,7 +516,7 @@ class MainActivity:ComponentActivity(){
      }else{
       Box(Modifier.testTag("tenant-rent-documents-panel")){
        Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
-        LivingFocusedModule("rent",rentShortcut){ReceiptHistory(api,s,legacyLocale)}
+        LivingFocusedModule("rent",rentShortcut){ReceiptHistory(api,s,legacyLocale,storyVisible=selectedNav==2&&activeDirect==null&&!showDeclarations)}
         LoyableModule{ReceiptArchive(api,s,legacyLocale)}
        }
       }
@@ -583,14 +586,12 @@ class MainActivity:ComponentActivity(){
  if(roleNav&&activeDirect==null){
   // Measured siblings: scroll viewport never extends beneath fixed navigation or assistance controls.
   Column(Modifier.fillMaxWidth().testTag("living-fixed-dock"),verticalArrangement=Arrangement.spacedBy(4.dp)){
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){
-    if(session!=null)LivingContextMenu(session!!.role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)})
-
- if(roleNav&&activeDirect==null&&session?.role=="tenant"){
-  val supportLabel=when(locale){"en"->"Support";"ar"->"الدعم";"ff-CM"->"Ballal";else->"Assistance"}
-  FilledTonalButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.testTag("living-tenant-support"),shape=MaterialTheme.shapes.large){Text(supportLabel)}
- }
- if(assistantOwner!=null){val label=assistantLabel;OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.semantics{contentDescription=label},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})}}
+   if(assistantOwner!=null&&selectedNav==0){
+    Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterEnd){
+     OutlinedButton(onClick={assistantOpen=true},modifier=Modifier.semantics{contentDescription=assistantLabel},shape=MaterialTheme.shapes.small,colors=ButtonDefaults.outlinedButtonColors(containerColor=colors.surface,contentColor=colors.primary)){
+      Text(when(locale){"en"->"Property assistant";"ar"->"المساعد العقاري";"ff-CM"->"Ballal cuudi";else->"Assistant immobilier"})
+     }
+    }
    }
  Surface(modifier=Modifier.fillMaxWidth(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}
   }
@@ -598,17 +599,13 @@ class MainActivity:ComponentActivity(){
  }
  if(assistantOwner!=null&&assistantOpen)Dialog(onDismissRequest={assistantOpen=false},properties=DialogProperties(usePlatformDefaultWidth=false)){Surface(modifier=Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.85f),shape=MaterialTheme.shapes.large){Column(Modifier.fillMaxSize().padding(16.dp)){Text(assistantLabel,style=MaterialTheme.typography.titleLarge);TextButton(onClick={assistantOpen=false}){Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})};Column(Modifier.weight(1f).verticalScroll(rememberScrollState())){OwnerInsightPanel(api,assistantOwner,locale)}}}}
  }
- if(roleNav&&activeDirect==null&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto?.let{(bitmap,description)->
-  LivingPhotoDetailWindow(bitmap,description,locale){dashboardPhoto=null}
- }
- LaunchedEffect(roleNav,selectedNav,drawerState.isOpen,assistantOpen){if(!roleNav||selectedNav!=0||drawerState.isOpen||assistantOpen)dashboardPhoto=null}
  if(themeMotion.busy)Canvas(Modifier.matchParentSize().testTag("living-theme-transition")){
   val frame=themeMotion.oldFrame
   val alpha=themeMotion.veil.value.coerceIn(0f,1f)
   if(frame!=null)drawImage(frame,dstSize=IntSize(size.width.toInt(),size.height.toInt()),alpha=alpha)
   else drawRect(Color.Black,alpha=alpha)
  }
- BoxWithConstraints(Modifier.align(Alignment.TopCenter).widthIn(max=920.dp).fillMaxWidth().fillMaxHeight()){
+ if(!roleNav)BoxWithConstraints(Modifier.align(Alignment.TopCenter).widthIn(max=920.dp).fillMaxWidth().fillMaxHeight()){
   val cord=(maxHeight*.18f).coerceIn(64.dp,156.dp)
   LivingHangingLamp(dark,locale,themeMotion,cord,Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))){
    if(!themeMotion.busy){
@@ -741,23 +738,6 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Njoɓdi","Carwe","Konte")
  else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement",if(role=="owner")"Finances" else "Loyers","Services","Compte")
 }
-@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean,primaryAction:@Composable ()->Unit,onOpen:(androidx.compose.ui.graphics.ImageBitmap,String)->Unit){
- 
- val owner=role=="owner"
- val subtitle=when(locale){
-  "en"->if(owner)"Your property portfolio, in your hands." else "Your home and rental life, in one place."
-  "ar"->if(owner)"أدر ممتلكاتك في مكان واحد." else "مسكنك وحياتك الإيجارية في مكان واحد."
-  "ff-CM"->if(owner)"Toppito cuudi maa." else "Suudu maa e nokkuure woore."
-  else->if(owner)"Votre patrimoine, en toute maîtrise." else "Votre logement et votre vie locative, au même endroit."
- }
- Surface(Modifier.fillMaxWidth().testTag("living-hero-"+role),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
- Text(title,style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onPrimaryContainer)
- primaryAction()
- Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
- LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active,showCaption=false,displayRatio=3.3f,onOpen=onOpen)
- }}
-}
-
 @Composable private fun LoyableNavIcon(index:Int,selected:Boolean=false){
  val res=when(index){
   0->if(selected)R.drawable.ly_symbol_home_filled else R.drawable.ly_symbol_home
@@ -770,20 +750,25 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
 }
 
 @Composable private fun LivingQuickActions(shortcuts:List<LivingShortcut>,locale:String,active:Boolean,onNavigate:(LivingShortcut)->Unit){
- Text(when(locale){"en"->"Quick access";"ar"->"وصول سريع";"ff-CM"->"Naatgol yaawngol";else->"Accès rapides"},style=MaterialTheme.typography.titleLarge)
- Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-  shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate)}
+ BoxWithConstraints(Modifier.fillMaxWidth()){
+  if(maxWidth>=250.dp&&LocalDensity.current.fontScale<=1.3f){
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate,layout=Modifier.weight(1f))}
+   }
+  }else Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+   shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate)}
+  }
  }
 }
 
-@Composable private fun LivingQuickAction(shortcut:LivingShortcut,index:Int,locale:String,active:Boolean,primary:Boolean,onNavigate:(LivingShortcut)->Unit){
+@Composable private fun LivingQuickAction(shortcut:LivingShortcut,index:Int,locale:String,active:Boolean,primary:Boolean,onNavigate:(LivingShortcut)->Unit,layout:Modifier=Modifier.fillMaxWidth()){
  val interaction=remember{MutableInteractionSource()}
  val pressed by interaction.collectIsPressedAsState()
  val motion=livingMotionEnabled()
  val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
- val modifier=Modifier.fillMaxWidth().testTag("living-quick-"+index).graphicsLayer{scaleX=scale;scaleY=scale}
- if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale))}
- else FilledTonalButton(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale))}
+ val modifier=layout.heightIn(min=48.dp).testTag("living-quick-"+index).graphicsLayer{scaleX=scale;scaleY=scale}
+ if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier,colors=ButtonDefaults.buttonColors(containerColor=Color(0xFFF78A32),contentColor=Color(0xFF102551))){Text(shortcut.title(locale))}
+ else FilledTonalButton(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
 }
 
 /** App-local swipe, limited to the navigation bar content. Never requests system gesture exclusion. */

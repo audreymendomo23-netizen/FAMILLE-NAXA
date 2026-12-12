@@ -21,10 +21,10 @@ import java.time.OffsetDateTime
 internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,month:String):Long =
  payments.filter{it.getString("due_id") in dueIds && runCatching{YearMonth.from(OffsetDateTime.parse(it.getString("confirmed_at")).atZoneSameInstant(ZoneId.of("Africa/Douala"))).toString()==month}.getOrDefault(false)}.sumOf{it.getLong("amount")}
 
-@Composable internal fun OwnerRentPhoto(data:JSONObject?,locale:String,busy:Boolean){
+@Composable internal fun OwnerRentPhoto(data:JSONObject?,locale:String,busy:Boolean,homeStyle:Boolean=false){
  val palette=MaterialTheme.colorScheme
- val heroColor=palette.primaryContainer
- val heroText=palette.onPrimaryContainer
+ val heroColor=if(homeStyle)Color(0xFF102551) else palette.primaryContainer
+ val heroText=if(homeStyle)Color.White else palette.onPrimaryContainer
  val month=YearMonth.now(ZoneId.of("Africa/Douala")).toString()
  val amount=runCatching{
   val d=requireNotNull(data)
@@ -47,20 +47,22 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  val label=when(locale){"en"->"Collected rent";"ar"->"الإيجارات المحصلة";"ff-CM"->"Njoɓdi keɓaaɗi";else->"Loyers encaissés"}
  val scope=when(locale){"en"->"All sites";"ar"->"جميع المواقع";"ff-CM"->"Nokkuuji fuu";else->"Tous les sites"}
  val status=when(locale){"en"->if(busy)"Loading…" else "Information unavailable";"ar"->if(busy)"جار التحميل…" else "المعلومات غير متاحة";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Informations indisponibles"}
- if(busy&&data==null){LivingDashboardSkeleton();return}
+ if(busy&&data==null&&!homeStyle){LivingDashboardSkeleton();return}
  val motion=livingMotionEnabled()
  Column(Modifier.fillMaxWidth().then(if(motion)Modifier.animateContentSize(animationSpec=livingMotionSpec(true,240)) else Modifier),verticalArrangement=Arrangement.spacedBy(10.dp)){
  Box(Modifier.fillMaxWidth().heightIn(min=136.dp).clip(RoundedCornerShape(24.dp)).background(heroColor)){
-  Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
-  Box(Modifier.matchParentSize().background(heroColor.copy(alpha=.94f)))
+  if(!homeStyle){
+   Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
+   Box(Modifier.matchParentSize().background(heroColor.copy(alpha=.94f)))
+  }
   Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
    Text("$month · $scope",color=heroText,style=MaterialTheme.typography.labelMedium)
    Text(label,color=heroText,style=MaterialTheme.typography.titleMedium)
    val text=amount?.let{java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(it)+" FCFA"}?:"—"
-   Text(text,color=heroText,style=MaterialTheme.typography.headlineSmall)
+   Text(text,color=heroText,style=MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings="tnum"))
    if(amount==null)Text(status,color=heroText,style=MaterialTheme.typography.bodySmall)
    if(progress!=null){
-    LivingMetricProgress(progress)
+    if(homeStyle)LinearProgressIndicator(progress={progress},modifier=Modifier.fillMaxWidth(),color=Color(0xFF52DEBE),trackColor=Color(0xFF385274)) else LivingMetricProgress(progress)
     Text(when(locale){"en"->"Monthly rent settled: ";"ar"->"الإيجار الشهري المسدد: ";"ff-CM"->"Njoɓdi lewru: ";else->"Échéances du mois soldées : "}+kotlin.math.round(progress*100).toInt()+" %",color=heroText,style=MaterialTheme.typography.labelMedium)
    }
   }
@@ -72,6 +74,6 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  else->listOf("Logements","Baux enregistrés")
  }
  val values=listOf("units","leases").map{k->data?.optJSONArray(k)?.length()?.toString()}
- LivingMetricGroup(labels.mapIndexed{i,label->LivingMetric(label,values[i])},"—")
+ if(!homeStyle)LivingMetricGroup(labels.mapIndexed{i,label->LivingMetric(label,values[i])},"—")
  }
 }
