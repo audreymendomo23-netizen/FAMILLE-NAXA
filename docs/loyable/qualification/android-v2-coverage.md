@@ -57,3 +57,5 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 - Sans échéance, carte d’état seule, pas de formulaire ni bouton d’envoi. Avec échéance, carte claire, montant, choix du moyen dans un seul contrôle, action de déclaration distincte ; historique et justificatifs conservés. Le test de l’état vide exige l’absence de champs. Il reste à qualifier en images le cas avec une échéance autorisée, plus grands caractères et défilement sur appareil.
 
 - Vérification du placement initial : carte d’état visible sans défilement et bord bas proche du milieu de la hauteur disponible, sur le téléphone de recette à taille de texte normale. La grande police reste traitée séparément.
+
+- Logo réduit dans le bandeau connecté et le tiroir, même fichier officiel. Connexion inchangée ; commandes à 48 dp conservées. Taille et alignement à contrôler sur les captures suivantes.

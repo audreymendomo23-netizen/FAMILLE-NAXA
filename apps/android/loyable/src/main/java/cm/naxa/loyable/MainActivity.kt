@@ -284,7 +284,7 @@ class MainActivity:ComponentActivity(){
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
   if(roleNav)ModalDrawerSheet(drawerState=drawerState){
    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-    Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(172.dp).height(44.dp),contentScale=ContentScale.Fit)
+    Image(painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(118.dp).height(30.dp),contentScale=ContentScale.Fit)
     val labels=loyableNavLabels(session!!.role,locale)
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
      LivingProfileAvatar(ownProfile,locale){navigateLiving(4);scope.launch{drawerState.close()}}
@@ -310,8 +310,8 @@ class MainActivity:ComponentActivity(){
  },contentAlignment=Alignment.TopCenter){
  val s=session
  // Keep the actual brand artwork; use an opaque light backing in dark mode instead of tinting it.
- @Composable fun EntryBrand(modifier:Modifier){
-  Surface(modifier=modifier.height(44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
+ @Composable fun EntryBrand(modifier:Modifier,compact:Boolean=false){
+  Surface(modifier=modifier.height(if(compact)32.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
    Image(painterResource(R.drawable.loyable_ui_wordmark),null,modifier=Modifier.fillMaxSize().padding(horizontal=4.dp,vertical=2.dp),contentScale=ContentScale.Fit)
   }
  }
@@ -332,7 +332,9 @@ class MainActivity:ComponentActivity(){
     IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.size(48.dp).testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
    }
    @Composable fun Brand(modifier:Modifier){
-    EntryBrand(modifier.testTag("living-header-wordmark"))
+    Box(modifier,contentAlignment=Alignment.CenterStart){
+     EntryBrand(Modifier.widthIn(max=120.dp).fillMaxWidth().testTag("living-header-wordmark"),compact=true)
+    }
    }
    @Composable fun Actions(){
     Row(verticalAlignment=Alignment.CenterVertically){
@@ -345,7 +347,7 @@ class MainActivity:ComponentActivity(){
     if(maxWidth>=260.dp){
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
       Menu()
-      Brand(Modifier.weight(1f).widthIn(max=156.dp))
+      Brand(Modifier.weight(1f))
       Actions()
      }
     }else{
