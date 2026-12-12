@@ -46,7 +46,7 @@ internal class TenantMaintenanceDraft {
  var rows by shared.rows;var reports by remember{mutableStateOf(emptyList<JSONObject>())};var selected by draft.selected;var title by draft.title;var description by draft.description;var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf(false)};var pending by draft.pending;var pendingKey by draft.pendingKey;var category by draft.category;var urgency by draft.urgency;var observed by draft.observed;var availability by draft.availability;var similar by remember{mutableStateOf(emptyList<JSONObject>())}
  suspend fun op(name:String,input:JSONObject=JSONObject())=withContext(Dispatchers.IO){api.property(s,name,input)}
  fun unpack(data:JSONObject):List<JSONObject>{val a=data.getJSONArray("rows");return (0 until a.length()).map{a.getJSONObject(it)}}
- fun run(action:suspend ()->Unit){busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true;reports=emptyList()}finally{busy=false}}}
+ fun run(action:suspend ()->Unit){if(busy)return;busy=true;error=false;scope.launch{try{action()}catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}}}
  var loaded by shared.loaded
  fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
  if(autoLoad)LaunchedEffect(s.access){refresh()}
@@ -64,9 +64,23 @@ internal class TenantMaintenanceDraft {
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.fillMaxWidth().testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){
   LaunchedEffect(rows){if(rows.none{it.optString("lease_id")==selected}){selected="";reports=emptyList()}}
- for(row in rows){val id=row.getString("lease_id");LivingChoice(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"),selected==id,!busy,{selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""},Modifier.fillMaxWidth().testTag("n5-lease-"+id))}
+ for(row in rows){val id=row.getString("lease_id");LivingChoice(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"),selected==id,!busy,{if(selected!=id){selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""}},Modifier.fillMaxWidth().testTag("n5-lease-"+id))}
  if(selected.isNotEmpty()){
    var detailsOpen by remember(selected){mutableStateOf(false)}
+   var reportsAttempted by remember(selected){mutableStateOf(false)}
+   var reportsLoaded by remember(selected){mutableStateOf(false)}
+   var reportsError by remember(selected){mutableStateOf(false)}
+   var reportSent by remember(selected){mutableStateOf(false)}
+   suspend fun readReports(leaseId:String){
+    reportsAttempted=true
+    reportsError=false
+    try{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",leaseId)));reportsLoaded=true}
+    catch(e:CancellationException){throw e}
+    catch(_:Exception){reportsError=true}
+   }
+   LaunchedEffect(selected,busy){
+    if(!busy&&!reportsAttempted)run{readReports(selected)}
+   }
    Surface(Modifier.fillMaxWidth().testTag("tenant-report-form"),shape=MaterialTheme.shapes.large,
     color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
@@ -92,10 +106,23 @@ internal class TenantMaintenanceDraft {
        OutlinedTextField(value=category,onValueChange={category=it.take(120)},label={Text(if(locale=="en")"Problem category" else "Nature du problème")});Text(if(locale=="en")"Perceived urgency" else "Urgence ressentie");listOf("low","normal","urgent","critical").forEachIndexed{i,u->val label=when(locale){"en"->listOf("Low","Normal","Urgent","Critical")[i];"ar"->listOf("منخفض","عادي","عاجل","حرج")[i];"ff-CM"->u;else->listOf("Faible","Normale","Urgente","Critique")[i]};LivingChoice(label,urgency==u,true,{urgency=u},Modifier.fillMaxWidth())};OutlinedTextField(value=observed,onValueChange={observed=it},label={Text(if(locale=="en")"Observed at (ISO)" else "Constat (ISO)")});OutlinedTextField(value=availability,onValueChange={availability=it.take(500)},label={Text(if(locale=="en")"Access availability" else "Disponibilités d’accès")});TextButton(enabled=!busy&&title.isNotBlank(),onClick={run{similar=unpack(op("n5_maintenance_similar",JSONObject().put("lease_id",selected).put("title",title).put("category",category)))}}){Text(if(locale=="en")"Check similar reports" else "Vérifier les signalements similaires")};similar.forEach{Text(it.optString("title")+" — "+it.optString("state"))}
       }
      }
-     Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList()}},modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("n5-send")){Text(t[5])}
+     Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{reportSent=false;val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList();reportSent=true;readReports(selected)}},modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("n5-send")){Text(t[5])}
     }
    }
-   OutlinedButton(enabled=!busy,onClick={run{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)))}}){Text(t[2])}
+   val tracking=when(locale){
+    "ar"->listOf("متابعة البلاغات","لا توجد بلاغات","تعذر تحميل البلاغات","إعادة المحاولة","تم إرسال البلاغ")
+    "en"->listOf("Track reports","No reports yet","Couldn't load reports","Try again","Report sent")
+    "ff-CM"->listOf("Humpitooji","Alaa humpitooji","Heɓotaako","Fuɗɗito","Neldaama")
+    else->listOf("Suivi des signalements","Aucun signalement pour le moment","Impossible de charger les signalements","Réessayer","Signalement envoyé")
+   }
+   if(reportSent)Text(tracking[4],style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+   LivingSectionTitle(tracking[0],compact=true)
+   if(busy&&reportsAttempted&&!reportsLoaded)LivingListSkeleton()
+   if(reportsError)Text(tracking[2],style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.error)
+   if(reportsLoaded&&!reportsError&&reports.isEmpty())Text(tracking[1],style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   TextButton(enabled=!busy,onClick={run{readReports(selected)}},modifier=Modifier.heightIn(min=48.dp).testTag("n5-report-refresh")){
+    Text(if(reportsError)tracking[3] else t[2])
+   }
   for(row in reports){key(row.getString("id")){LivingRecord{Text(row.getString("title"),style=MaterialTheme.typography.titleMedium);Text(row.getString("description"));Text(when(row.getString("state")){"received"->t[6];"awaiting_landlord_reactivation"->t[7];"qualified"->if(locale=="en")"Qualified" else "Qualifié";"clarification_requested"->if(locale=="en")"Clarification requested" else "Précisions demandées";"assigned"->if(locale=="en")"Assigned" else "Affecté";"in_progress"->if(locale=="en")"In progress" else "En cours";"work_completed"->if(locale=="en")"Work completed" else "Intervention terminée";"rework_requested"->if(locale=="en")"Rework requested" else "Reprise demandée";"closed"->if(locale=="en")"Closed" else "Clôturé";else->t[8]},style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary);LivingMaintenanceProgress(row.getString("state"),locale);MaintenanceFollowup(api,s,locale,row.getString("id"))}}}
  }
  }
