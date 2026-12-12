@@ -74,9 +74,15 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                                 val l=language(route)
                                 when(unlocalized(route)){
                                     "/" -> ImmersiveHome(l,::open,reducedMotion)
-                                    "/solutions/","/applications/" -> CatalogueScreen(l,unlocalized(route)=="/applications/",::open)
-                                    "/contact/" -> ContactScreen(l,external)
-                                    "/composer/" -> BuilderScreen(l,::open)
+                                    "/solutions/" -> CatalogueScreen(l,false,::open)
+                                    "/applications/" -> AccessPage(l,::open,external)
+                                    "/groupe/" -> AboutPage(pages[route],l,::open)
+                                    "/carriere/" -> CareersPage(l,::open)
+                                    "/academy/" -> AcademyPage(l,::open)
+                                    "/assistance/" -> SupportPage(l,::open,external)
+                                    "/legal/","/legal/confidentialite/" -> LegalPage(pages[route],l,::open)
+                                    "/contact/" -> ContactPage(l,external)
+                                    "/composer/" -> ComposerPage(l,::open)
                                     else -> {
                                         val product=products.firstOrNull{unlocalized(route)=="/solutions/"+it.slug+"/"}
                                         if(product!=null) ImmersiveProduct(pages[route],product,l,::open) else EditorialPage(pages[route],null,l,::open,external)
@@ -142,26 +148,5 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
         }
         items(page?.links.orEmpty().filter{search.isBlank()||it.label.contains(search,true)}){link->TextButton(onClick={open(link.path)}){Text(link.label)}}
         item{PageFooter(lang,open)}
-    }
-}
-@Composable private fun ContactScreen(lang:String,external:(String)->Unit){
-    var name by remember{mutableStateOf("")}
-    var message by remember{mutableStateOf("")}
-    var email by remember{mutableStateOf("")}
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
-        Text(navLabel("/contact/",lang),style=MaterialTheme.typography.displaySmall)
-        OutlinedTextField(name,{name=it.take(120)},label={Text(label(lang,"Nom","Name","الاسم"))},modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(email,{email=it.take(180)},label={Text("E-mail")},modifier=Modifier.fillMaxWidth())
-        OutlinedTextField(message,{message=it.take(2000)},label={Text(label(lang,"Message","Message","الرسالة"))},modifier=Modifier.fillMaxWidth(),minLines=4)
-        Text(label(lang,"Votre messagerie s’ouvrira. Aucun message n’est envoyé automatiquement.","Your email application will open. Nothing is sent automatically.","سيتم فتح تطبيق البريد دون إرسال تلقائي."))
-        Button(enabled=name.isNotBlank()&&email.contains("@")&&message.isNotBlank(),onClick={external("contact@naxa.cm\n"+name+"\n"+email+"\n"+message)}){Text(label(lang,"Ouvrir ma messagerie","Open my email app","فتح البريد"))}
-    }
-}
-@Composable private fun BuilderScreen(lang:String,open:(String)->Unit){
-    var selected by remember{mutableStateOf(setOf<String>())}
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Text(navLabel("/composer/",lang),style=MaterialTheme.typography.displaySmall)
-        ecosystems.forEach{e->Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=e in selected,onCheckedChange={selected=if(it)selected+e else selected-e});Text(e)}}
-        products.filter{it.ecosystem in selected}.forEach{p->TextButton(onClick={open(localized("/solutions/"+p.slug+"/",lang))}){Text(p.name)}}
     }
 }

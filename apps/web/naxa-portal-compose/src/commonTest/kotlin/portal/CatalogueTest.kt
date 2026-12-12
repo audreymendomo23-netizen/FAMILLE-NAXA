@@ -16,5 +16,14 @@ class CatalogueTest {
         assertEquals("/ar/", localized("/en/", "ar"))
         assertTrue(normalizedRoute("/not-a-route/").endsWith("404.html"))
     }
+    @Test fun commercialGuards() {
+        assertEquals(14,previewRoles.size)
+        assertEquals(11,tariffs.size)
+        assertEquals(5,knownWebEntries.size)
+        assertEquals(7000,estimate(setOf("zipple","grillad"),mapOf("zipple" to "ACCESS","grillad" to "ACCÈS"),false).total)
+        assertNull(estimate(setOf("agricolte"),emptyMap(),false).total)
+        assertNull(estimate(setOf("naxa-hotel","naxa-security"),mapOf("naxa-security" to "Essentiel"),true).total)
+        assertTrue(estimate(setOf("naxa-hotel","naxa-security"),emptyMap(),false).overlap)
+    }
     @Test fun unknown() { assertTrue(catalogue("non-existent-product").isEmpty()) }
 }

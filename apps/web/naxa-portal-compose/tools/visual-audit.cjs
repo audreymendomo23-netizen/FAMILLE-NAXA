@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const out=process.env.VISUAL_OUTPUT;
 fs.mkdirSync(out,{recursive:true});
-const routes=['/','/solutions/','/solutions/loyable/','/solutions/naxa/','/solutions/jobly/','/solutions/agricolte/','/groupe/','/carriere/','/contact/','/en/solutions/','/ar/contact/'];
+const routes=['/','/solutions/','/solutions/loyable/','/solutions/naxa/','/solutions/jobly/','/solutions/agricolte/','/groupe/','/carriere/','/contact/','/applications/','/composer/','/academy/','/assistance/','/legal/','/en/solutions/','/ar/contact/'];
 const sizes=[{width:390,height:844},{width:900,height:1024},{width:1440,height:900}];
 (async()=>{
   const b=await chromium.launch({args:['--lang=en-US']});

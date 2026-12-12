@@ -8,7 +8,7 @@ import androidx.compose.ui.window.ComposeViewport
 @JsFun("() => window.history.back()") external fun browserBack()
 @JsFun("(callback) => { window.addEventListener('popstate', callback); }") external fun listenPop(callback:()->Unit)
 @JsFun("() => window.matchMedia('(prefers-reduced-motion: reduce)').matches") external fun reducedMotion():Boolean
-@JsFun("(payload) => { const i=payload.indexOf('\\n'); const body=payload.slice(i+1); window.location.href='mailto:contact@naxa.cm?subject=NAXA&body='+encodeURIComponent(body); }") external fun openMail(payload:String)
+@JsFun("(payload) => { if(payload.startsWith('https://')) { window.open(payload,'_blank','noopener,noreferrer'); return; } const i=payload.indexOf('\\n'); const to=payload.slice(0,i); if(to!=='contact@naxa.cm'&&to!=='support@naxa.cm') return; const body=payload.slice(i+1); window.location.href='mailto:'+to+'?subject=NAXA&body='+encodeURIComponent(body); }") external fun openMail(payload:String)
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
