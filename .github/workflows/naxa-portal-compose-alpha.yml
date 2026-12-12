@@ -35,6 +35,8 @@ jobs:
         run: npm install --no-audit --no-fund && npm run build
       - name: Import native content and resources
         run: python3 tools/import_baseline.py
+      - name: Verify dependency recovery policy
+        run: bash tools/test-gradle-build.sh
       - name: Compile Wasm with bounded dependency recovery
         run: bash tools/gradle-build.sh wasmJsBrowserDistribution
       - name: Package route entry points
