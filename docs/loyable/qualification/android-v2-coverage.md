@@ -114,3 +114,8 @@ Base verte 4246a56c143b62872fc3ef7c080eaf44345a54fc, run 48967393518. La révisi
 | Signalement et assistance | Composants natifs et accès existants, preuve de navigation et dépôt à distinguer | Envoi, suivi, réponse et clôture, pièces autorisées, hors ligne/reprise et séparation des rôles |
 
 Statut : code correctif candidat, CI à exécuter ; aucun passage au vert commercial anticipé. Aucune mutation de production, aucun paiement réel, aucun déploiement ni signature. Recettes appareil physique et environnement hébergé restent indispensables.
+
+
+### 12 décembre — résultat et lancement du bulk résiduel Gestion et Services
+- Run 48970202800 sur 4e16b666 : 2/2 jobs, dix scénarios natifs exécutés sans omission, 34 fichiers de preuve récupérés. Compilation et recette isolée réussies ; export via sélecteur système et preuve hébergée restent ouverts.
+- Campagne résiduelle : [registre du bulk](gestion-services-bulk.md). Qualification SQL/transport parallèle et extension de la recette native QR ; aucun changement du produit Web/PWA, aucune mise en production. Clôture commerciale non acquise.

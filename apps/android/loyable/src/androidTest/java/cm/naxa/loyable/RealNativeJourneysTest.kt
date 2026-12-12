@@ -425,6 +425,42 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else {TenantMemberships(api,current.value,"fr",qrCode);PrivateDraftPanel(current.value,"fr")}}}}}
   readyTag("tenant-qr-png");readyTag("tenant-qr-pdf");readyTag("landlord-qr-png");readyTag("landlord-qr-pdf")
   val universal=TenantEntry.universalBitmap();val universalPng=java.io.ByteArrayOutputStream();LandlordSticker.png(universal,universalPng);val exported=android.graphics.BitmapFactory.decodeByteArray(universalPng.toByteArray(),0,universalPng.size());val exportedPixels=IntArray(exported.width*exported.height);exported.getPixels(exportedPixels,0,exported.width,0,0,exported.width,exported.height);assertEquals(TenantEntry.LINK,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(exported.width,exported.height,exportedPixels)))).text);universal.recycle();exported.recycle()
+  // Exercise the real Android Storage Access Framework, not only renderer output.
+  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun shellBytes(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).use{it.readBytes()}
+  fun saveUsingPicker(tag:String,filename:String,expected:String,success:String){
+   require(filename.matches(Regex("[A-Za-z0-9._-]+")))
+   shellBytes("rm -f /sdcard/Download/"+filename)
+   readyTag(tag);rule.onNodeWithTag(tag).performScrollTo().assertIsEnabled().performClick()
+   val deadline=System.currentTimeMillis()+20000
+   var saved=false
+   while(!saved&&System.currentTimeMillis()<deadline){
+    val root=automation.rootInActiveWindow
+    if(root!=null&&root.packageName?.toString()?.contains("documentsui",ignoreCase=true)==true){
+     val candidates=listOf("Save","SAVE","Enregistrer","ENREGISTRER").flatMap{root.findAccessibilityNodeInfosByText(it)}.filter{it.text?.toString()?.equals("save",true)==true||it.text?.toString()?.equals("enregistrer",true)==true}
+     for(candidate in candidates){var node:android.view.accessibility.AccessibilityNodeInfo?=candidate;while(node!=null){if(node.isClickable&&node.isEnabled&&node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)){saved=true;break};node=node.parent};if(saved)break}
+    }
+    if(!saved)Thread.sleep(250)
+   }
+   assertTrue("Android document picker Save action: "+filename,saved)
+   visible(success)
+   val bytes=shellBytes("cat /sdcard/Download/"+filename)
+   assertTrue("Nonempty system-exported document: "+filename,bytes.size>100)
+   val bitmap=if(filename.endsWith(".pdf")){
+    assertTrue(String(bytes.take(4).toByteArray(),Charsets.US_ASCII)=="%PDF")
+    val temp=java.io.File.createTempFile("qr-export-ci",".pdf",rule.activity.cacheDir)
+    try{temp.writeBytes(bytes);val fd=android.os.ParcelFileDescriptor.open(temp,android.os.ParcelFileDescriptor.MODE_READ_ONLY);android.graphics.pdf.PdfRenderer(fd).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->android.graphics.Bitmap.createBitmap(page.width*2,page.height*2,android.graphics.Bitmap.Config.ARGB_8888).also{it.eraseColor(android.graphics.Color.WHITE);page.render(it,null,null,android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)}}}}finally{temp.delete()}
+   }else requireNotNull(android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size))
+   try{
+    val area=if(expected==TenantEntry.LINK)bitmap else android.graphics.Bitmap.createBitmap(bitmap,bitmap.width*309/1055,bitmap.height*599/1491,bitmap.width*436/1055,bitmap.height*436/1491)
+    try{val px=IntArray(area.width*area.height);area.getPixels(px,0,area.width,0,0,area.width,area.height);assertEquals(expected,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(area.width,area.height,px)))).text)}finally{if(area!==bitmap)area.recycle()}
+   }finally{bitmap.recycle();shellBytes("rm -f /sdcard/Download/"+filename)}
+  }
+  saveUsingPicker("tenant-qr-png","LOYABLE-QR-locataire.png",TenantEntry.LINK,"QR enregistré")
+  saveUsingPicker("tenant-qr-pdf","LOYABLE-QR-locataire.pdf",TenantEntry.LINK,"QR enregistré")
+  saveUsingPicker("landlord-qr-png","LOYABLE-sticker-bailleur.png",stickerLink,"Sticker enregistré")
+  saveUsingPicker("landlord-qr-pdf","LOYABLE-sticker-bailleur.pdf",stickerLink,"Sticker enregistré")
+  android.util.Log.i("LoyableQualification","LOYABLE_SYSTEM_QR_EXPORT_PASS: four actual Android documents decoded")
   val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)
   readyTag("tenant-name");fill("tenant-name","Native universal fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer un compte personnel")
   val id=text("tenant-login");val pw=text("tenant-password");assertEquals(link,text("tenant-link"));click("Masquer définitivement")

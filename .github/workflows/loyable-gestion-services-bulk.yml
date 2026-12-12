@@ -1,0 +1,211 @@
+name: LOYABLE — Gestion et Services bulk residual qualification
+on:
+  push:
+    branches: [work/loyable-android-gestion-services-20261212]
+    paths:
+      - '.github/workflows/loyable-gestion-services-bulk.yml'
+      - 'docs/loyable/qualification/gestion-services-bulk.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  billing-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n2
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n2"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Credit parser contradiction checks
+        run: node --test docs/loyable/qualification/n2/subscription-credit.test.mjs
+      - name: Build disposable auth schema boundary and N2 candidate
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n2/test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n2 -v ON_ERROR_STOP=1
+  rent-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n4
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n4"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Real property lease and rent transaction
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n4/test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n4 -v ON_ERROR_STOP=1
+  concurrent-business:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_race
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_race"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare isolated B1-B4 schema and run concurrent business transactions
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_race -v ON_ERROR_STOP=1
+          bash docs/loyable/qualification/n4/concurrent-business.sh "${{ job.services.postgres.id }}"
+  tenant-maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n5
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n5"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolated tenant dossiers and maintenance SQL qualification
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n5/test.sql docs/loyable/qualification/n4/all-acl.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n5 -v ON_ERROR_STOP=1
+  application-contracts:
+    name: B5 CAP-${{ matrix.cap }} — application functions
+    strategy:
+      fail-fast: false
+      matrix:
+        cap: ['24','25','26','27','28','29','30']
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n5
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n5"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute isolated application functions and role boundaries
+        env:
+          CAP: ${{ matrix.cap }}
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql; printf "select set_config('loyable.test_cap','%s',false);\n" "$CAP"; cat docs/loyable/qualification/n5/application-test.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n5 -v ON_ERROR_STOP=1
+  schema-preflight:
+    name: PostgreSQL 17 — compile N1-N6 and inspect catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n6
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n6"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile full schema and verify object inventory and access boundaries
+        run: |
+          set -euo pipefail
+          { echo 'set check_function_bodies=on; create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql docs/loyable/qualification/n6/schema-preflight.sql; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
+  database:
+    needs: schema-preflight
+    name: SQL — ${{ matrix.domain }}
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [acl, support, media, maintenance, marketplace, notifications]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: loyable_n6
+        options: >-
+          --health-cmd "pg_isready -U postgres -d loyable_n6"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply complete unmodified schema and exercise domain
+        env:
+          DOMAIN: ${{ matrix.domain }}
+        run: |
+          set -euo pipefail
+          { echo 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);'; cat docs/loyable/qualification/n1-auth/schema.sql docs/loyable/qualification/n2/schema.sql docs/loyable/qualification/n3/schema.sql docs/loyable/qualification/n4/schema.sql docs/loyable/qualification/n5/schema.sql docs/loyable/qualification/n6/schema.sql; printf "select set_config('loyable.technical_domain','%s',false);\n" "$DOMAIN"; if test "$DOMAIN" = maintenance; then cat docs/loyable/qualification/n6/maintenance-test.sql; else cat docs/loyable/qualification/n6/technical-test.sql; fi; } | docker exec -i "${{ job.services.postgres.id }}" psql -X -U postgres -d loyable_n6 -v ON_ERROR_STOP=1
+  transport:
+    needs: schema-preflight
+    name: JS — ${{ matrix.domain }}
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [notification, bridge, worker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Server transport and failure semantics without external traffic
+        env:
+          DOMAIN: ${{ matrix.domain }}
+        run: |
+          set -euo pipefail
+          if test "$DOMAIN" = owner-tools; then node --test docs/loyable/qualification/n6/owner-tools.test.mjs; elif test "$DOMAIN" = notification; then node --test docs/loyable/qualification/n6/notification-catalog.test.mjs; else node --test --test-name-pattern="^$DOMAIN " docs/loyable/qualification/n6/technical-transport.test.mjs; fi
+  hosted-edge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing hosted authorization smoke (no fixture mutations)
+        run: node docs/loyable/qualification/hosted-backend-smoke.mjs edge
