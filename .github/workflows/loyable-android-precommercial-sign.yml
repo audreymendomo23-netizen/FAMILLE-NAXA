@@ -5,9 +5,11 @@ on:
     paths: ['.github/workflows/loyable-android-precommercial-sign.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: loyable-precommercial-signature
-  cancel-in-progress: false
+  # Do not let an obsolete approval hold the protected signing queue.
+  cancel-in-progress: true
 jobs:
   sign:
     if: github.repository == 'audreymendomo23-netizen/FAMILLE-NAXA' && github.ref == 'refs/heads/work/loyable-android-precommercial'
@@ -15,12 +17,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      CANDIDATE_SHA: '55fc53969aaf5de6297d52492e3aa554769751fa'
+      CANDIDATE_SHA: '51ea588113dc2df3e41f0349f4881411ea6ecbe7'
+      QUALIFICATION_RUN: '48979511878'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 4
+      - name: Verify ancestry and successful qualification of the exact candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git merge-base --is-ancestor "$CANDIDATE_SHA" HEAD
+          expected=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/loyable-android-navigation3.yml" --jq .id)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" | jq -e --arg sha "$CANDIDATE_SHA" --argjson wf "$expected" '.head_sha==$sha and .workflow_id==$wf and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN/jobs?per_page=100" | jq -e '(.jobs|any(.name=="native-real-auth" and .conclusion=="success")) and (.jobs|any(.name=="android" and .conclusion=="success"))' >/dev/null
       - name: Compile qualified revision in an isolated container without signing secrets
         env:
           LOYABLE_HOSTED_BUILD: 'true'
