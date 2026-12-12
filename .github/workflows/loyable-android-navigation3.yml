@@ -18,6 +18,7 @@ env:
   LOYABLE_NAV3_PROJECT: '1'
 jobs:
   native-real-auth:
+    needs: android
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -34,31 +35,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+      - uses: actions/download-artifact@v4
         with:
-          distribution: temurin
-          java-version: '17'
-      - name: Verify or install isolated stable compile SDK 36
+          name: loyable-nav3-instrumentation-input
+          path: ${{ runner.temp }}/loyable-instrumentation-input
+      - name: Verify exact revision and integrity of the paired APKs
+        env:
+          INPUT_DIR: ${{ runner.temp }}/loyable-instrumentation-input
         run: |
           set -euo pipefail
-          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          test -d "$sdk"
-          if ! test -f "$sdk/platforms/android-36/android.jar"; then
-            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
-            if ! test -x "$manager"; then
-              manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager -executable | sort -V | tail -1)"
-            fi
-            test -x "$manager"
-            "$manager" --sdk_root="$sdk" --install 'platforms;android-36'
-          fi
-          test -f "$sdk/platforms/android-36/android.jar"
-          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.11.1'
-      - name: Preflight compile application and instrumented APK before fixture and emulator
-        run: bash docs/loyable/qualification/n1-auth/prepare-native-build.sh
+          cd "$INPUT_DIR"
+          test "$(cat revision)" = "$GITHUB_SHA"
+          sha256sum --strict --check SHA256SUMS
+          test -s app.apk
+          test -s instrumentation.apk
+          echo "LOYABLE_PREBUILT_APKS=$INPUT_DIR" >> "$GITHUB_ENV"
       - uses: supabase/setup-cli@v3
         with:
           version: 2.75.0
@@ -209,4 +200,21 @@ jobs:
           name: loyable-nav3-isolated-debug-apk
           retention-days: 3
           path: apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk
+          if-no-files-found: error
+
+      - name: Pair the two APKs from this build
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/loyable-instrumentation-input"
+          mkdir -p "$out"
+          cp apps/android/loyable/build/outputs/apk/debug/loyable-debug.apk "$out/app.apk"
+          cp apps/android/loyable/build/outputs/apk/androidTest/debug/loyable-debug-androidTest.apk "$out/instrumentation.apk"
+          cd "$out"
+          printf '%s\n' "$GITHUB_SHA" > revision
+          sha256sum app.apk instrumentation.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loyable-nav3-instrumentation-input
+          retention-days: 1
+          path: ${{ runner.temp }}/loyable-instrumentation-input
           if-no-files-found: error

@@ -2,7 +2,13 @@
 set -u
 adb reverse tcp:4444 tcp:4444
 result=0
-bash docs/loyable/qualification/n1-auth/run-native-journeys.sh || result=$?
+output_dir=apps/android/loyable/build/outputs/connected_android_test_additional_output
+if [[ -n "${LOYABLE_PREBUILT_APKS:-}" ]]; then
+  output_dir="$RUNNER_TEMP/loyable-instrumentation-captures"
+  bash docs/loyable/qualification/n1-auth/run-prebuilt-navigation3.sh "$output_dir" || result=$?
+else
+  bash docs/loyable/qualification/n1-auth/run-native-journeys.sh || result=$?
+fi
 mkdir -p living-evidence
 adb pull /sdcard/Download/loyable-theme-motion.mp4 living-evidence/loyable-theme-motion.mp4 || result=1
 if test -s living-evidence/loyable-theme-motion.mp4; then
@@ -17,7 +23,7 @@ else
   result=1
 fi
 for name in login-owner.png login-day.png login-night.png dashboard-owner.png dashboard-tenant.png subscription-offers.png subscription-payment.png tenant-home.png tenant-rent.png tenant-rent-declarations.png tenant-declaration-form.png tenant-declaration-due.png dashboard-drawer-owner.png dashboard-drawer-tenant.png tenant-services.png tenant-account.png direct-owner-faq.png direct-owner-notifications.png direct-owner-archive.png direct-owner-support.png direct-owner-backup.png direct-owner-security.png direct-owner-subscription.png direct-owner-collaborators.png direct-tenant-faq.png direct-tenant-notifications.png direct-tenant-archive.png direct-tenant-support.png shortcut-owner.png shortcut-tenant.png; do
-  file=$(find apps/android/loyable/build/outputs/connected_android_test_additional_output -type f -name "$name" -print -quit 2>/dev/null || true)
+  file=$(find "$output_dir" -type f -name "$name" -print -quit 2>/dev/null || true)
   if test -n "$file" && test -s "$file"; then
     cp "$file" "living-evidence/$name" || result=1
   else
