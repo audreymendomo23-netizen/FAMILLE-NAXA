@@ -50,6 +50,19 @@ jobs:
           test -s app.apk
           test -s instrumentation.apk
           echo "LOYABLE_PREBUILT_APKS=$INPUT_DIR" >> "$GITHUB_ENV"
+      - name: Ensure video qualification tool is installed
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            # This job uses Ubuntu 24.04. ffmpeg is packaged by Ubuntu;
+            # unrelated third-party runner feeds must not block installation.
+            ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+            test -r "$ubuntu_sources"
+            apt_sources=(-o "Dir::Etc::sourcelist=$ubuntu_sources" -o "Dir::Etc::sourceparts=-")
+            sudo apt-get "${apt_sources[@]}" update
+            sudo apt-get "${apt_sources[@]}" install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
       - uses: supabase/setup-cli@v3
         with:
           version: 2.75.0
@@ -94,14 +107,6 @@ jobs:
           node docs/loyable/qualification/n1-auth/native-fixture.mjs > "$RUNNER_TEMP/loyable-native.log" 2>&1 &
           for i in $(seq 1 30); do test -s "$LOYABLE_NATIVE_FIXTURE" && curl -fsS --cacert "$LOYABLE_TEST_TLS_CERT" https://localhost:4444/ready && break; sleep 1; done
           test -s "$LOYABLE_NATIVE_FIXTURE"
-      - name: Ensure video qualification tool is installed
-        run: |
-          set -euo pipefail
-          if ! command -v ffprobe >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          ffprobe -version
       - name: Check remaining disk before emulator installation
         run: |
           df -h "$ANDROID_HOME"
