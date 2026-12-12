@@ -4,12 +4,12 @@ data class Product(val slug: String, val name: String, val sector: String, val e
 
 // Baseline a64f267eb: original catalogue fields retained; AGRICOLTE added by founder mandate.
 val products = listOf(
-    Product("naxa", "NAXA+", "sante", "Business", "Gérez votre pharmacie ou recherchez et réservez vos médicaments auprès des pharmacies participantes."),
+    Product("naxa", "NAXA+", "sante", "ERP", "Gérez votre pharmacie ou recherchez et réservez vos médicaments auprès des pharmacies participantes."),
     Product("naxa-security", "NAXA SECURITY", "entreprise", "Business", "Sécurité, surveillance et pointage."),
     Product("naxa-hotel", "NAXA HOTEL", "restauration", "Business", "Gestion des établissements hôteliers."),
     Product("naxa-services", "NAXA SERVICES", "services", "Business", "Gestion des pressings, salons et parfumeries."),
     Product("zipple", "ZIPPLE", "restauration", "ERP", "Gestion des restaurants, bars et snacks."),
-    Product("grillad", "GRILLAD", "restauration", "Business", "Gestion des activités de grillades."),
+    Product("grillad", "GRILLAD", "restauration", "ERP", "Gestion des activités de grillades."),
     Product("bootik", "BOOTIK", "commerce", "ERP", "Caisse, stocks et pilotage du commerce."),
     Product("loyable", "LOYABLE", "services", "ERP", "Gestion locative et immobilier."),
     Product("kiosko", "KIOSKO", "finance", "Fintech", "Gestion des activités de callbox."),
