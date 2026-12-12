@@ -100,3 +100,17 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 
 - aa5f7ed / run 48965753472 : dix scénarios exécutés et réussis. Le locataire de test voit 45 000 FCFA et la date du 31 janvier 2027 ; la fixture sans bail voit le message de repli sans montant.
 - Responsable et associé : espace métier visible en premier, Quittances réservé au responsable et Services séparé. Les composants et leurs contrôles d’accès existants sont conservés ; l’UI n’affiche qu’un espace à la fois. Le scénario authentifié contrôle la navigation et la séparation lecture/écriture. Nouveau lot à qualifier, pas de validation téléphone physique.
+
+
+### 12 décembre 2026 — Gestion et Services (branche isolée)
+Base verte 4246a56c143b62872fc3ef7c080eaf44345a54fc, run 48967393518. La révision parallèle a2e6bbe a échoué (run 48968833771) ; ne pas écraser le chantier exploration/Marketplace. Android natif uniquement. Objectif : clôture intégrale avec preuves par rôle et SHA exact, sans livraison partielle.
+
+| Parcours | Preuve déjà disponible / écart | Porte de clôture |
+|---|---|---|
+| Recherche et annonces privées | B5Pages et MarketOwnerPanel existants ; recette B5 isolée | Recherche/filtres, création/modification, publication/retrait, retour, restrictions par rôle ; preuve hébergée et visuelle |
+| Encaissement | propertyRealOwnerJourney : confirmation, encaissement fictif, quittance, déclaration et solde | Contrôler doublon/reprise/partiel et vrai export, sans transfert réel |
+| Abonnement et confirmation | BillingPanel et billingRealOwnerInteractions : déclaration fictive non confirmée ; chargement automatique ajouté | Offre/durée/canal, montant, attente, rapprochement autoritatif My NAXA, activation/rejet/expiration ; aucune activation sur déclaration seule |
+| QR téléchargeable | Sticker bailleur déjà exportable ; QR universel locataire PNG/PDF ajouté, revalidation bailleur avant partage et export, recette étendue | Décoder le QR exporté, fichiers réels via sélecteur Android, désactivation/expiration, anciens liens refusés, nom et logo |
+| Signalement et assistance | Composants natifs et accès existants, preuve de navigation et dépôt à distinguer | Envoi, suivi, réponse et clôture, pièces autorisées, hors ligne/reprise et séparation des rôles |
+
+Statut : code correctif candidat, CI à exécuter ; aucun passage au vert commercial anticipé. Aucune mutation de production, aucun paiement réel, aucun déploiement ni signature. Recettes appareil physique et environnement hébergé restent indispensables.

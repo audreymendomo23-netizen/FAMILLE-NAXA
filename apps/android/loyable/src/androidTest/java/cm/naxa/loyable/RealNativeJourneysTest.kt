@@ -160,7 +160,7 @@ class RealNativeJourneysTest{
   visible("Mon abonnement");visible("Choisissez votre formule")
   rule.onNodeWithTag("billing-offers").assertIsDisplayed()
   captureLivingPng("subscription-offers.png")
-  click("Consulter mon abonnement");visible("Chambres en gestion : 1")
+  visible("Chambres en gestion : 1");click("Consulter mon abonnement");visible("Chambres en gestion : 1")
   visible("Durée");visible("Moyen de paiement");visible("Orange Money");visible("MTN MoMo");visible("Montant à payer")
   rule.onNodeWithText("Montant à payer").performScrollTo()
   captureLivingPng("subscription-payment.png")
@@ -423,6 +423,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   plain.recycle();named.recycle()
   lateinit var current:MutableState<NativeSession>
   rule.setContent{MaterialTheme{current=remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="owner")TenantAccounts(api,current.value,"fr") else {TenantMemberships(api,current.value,"fr",qrCode);PrivateDraftPanel(current.value,"fr")}}}}}
+  readyTag("tenant-qr-png");readyTag("tenant-qr-pdf");readyTag("landlord-qr-png");readyTag("landlord-qr-pdf")
+  val universal=TenantEntry.universalBitmap();val universalPng=java.io.ByteArrayOutputStream();LandlordSticker.png(universal,universalPng);val exported=android.graphics.BitmapFactory.decodeByteArray(universalPng.toByteArray(),0,universalPng.size());val exportedPixels=IntArray(exported.width*exported.height);exported.getPixels(exportedPixels,0,exported.width,0,0,exported.width,exported.height);assertEquals(TenantEntry.LINK,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(exported.width,exported.height,exportedPixels)))).text);universal.recycle();exported.recycle()
   val link=text("tenant-link");assertEquals(TenantEntry.LINK,link);val matrix=TenantEntry.matrix();val pixels=IntArray(matrix.width*matrix.height){i->if(matrix[i%matrix.width,i/matrix.width])0xff000000.toInt() else -1};assertEquals(link,MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(matrix.width,matrix.height,pixels)))).text)
   readyTag("tenant-name");fill("tenant-name","Native universal fixture tenant");rule.onNodeWithTag("tenant-site-"+initial.sites.single().id).performScrollTo().performClick();click("Créer un compte personnel")
   val id=text("tenant-login");val pw=text("tenant-password");assertEquals(link,text("tenant-link"));click("Masquer définitivement")

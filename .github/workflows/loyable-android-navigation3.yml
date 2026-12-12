@@ -3,7 +3,7 @@
 name: LOYABLE Android — Navigation 3 isolated qualification
 on:
   push:
-    branches: [work/loyable-android-living-experience-20261207, work/loyable-android-stable-integration-20261207, work/loyable-android-identity-v2-20261208, work/loyable-android-precommercial]
+    branches: [work/loyable-android-living-experience-20261207, work/loyable-android-stable-integration-20261207, work/loyable-android-identity-v2-20261208, work/loyable-android-precommercial, work/loyable-android-gestion-services-20261212]
     paths:
       - 'docs/loyable/qualification/b7/campaign.json'
       - 'docs/loyable/qualification/bulk-n0-n2.md'

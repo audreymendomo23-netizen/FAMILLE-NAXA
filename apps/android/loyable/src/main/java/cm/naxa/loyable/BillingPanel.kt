@@ -90,6 +90,7 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
   }
  }
+ LaunchedEffect(s.org,s.member,s.device,s.access){action("billing_status")}
  val subscriptionTitle=when(locale){"en"->"My subscription";"ff-CM"->t[0];"ar"->"اشتراكي";else->"Mon abonnement"}
  val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
  if(showTitle) LivingSectionTitle(subscriptionTitle)

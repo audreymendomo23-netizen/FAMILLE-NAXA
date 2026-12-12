@@ -1,5 +1,7 @@
 package cm.naxa.loyable
 import android.graphics.Bitmap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -21,6 +23,7 @@ internal object TenantEntry{
  fun isEntry(value:String)=isUniversal(value)||landlordCode(value)!=null
  fun landlordLink(value:String):String{require(code.matches(value));return LINK+"?b="+value}
  fun matrix(value:String=LINK):com.google.zxing.common.BitMatrix{require(isEntry(value));return QRCodeWriter().encode(value,BarcodeFormat.QR_CODE,256,256)}
+ fun universalBitmap():Bitmap{val m=matrix();return Bitmap.createBitmap(IntArray(m.width*m.height){i->if(m[i%m.width,i/m.width])android.graphics.Color.BLACK else android.graphics.Color.WHITE},m.width,m.height,Bitmap.Config.ARGB_8888)}
 }
 private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locataire","Site autorisé","Créer un compte personnel","Rattacher un locataire existant","Identifiant LOYABLE du locataire","Envoyer une invitation","Afficher les rattachements","Terminer le rattachement","Confirmer la fin du rattachement ?","QR universel LOYABLE Locataire","Partager le lien universel","Identifiant et mot de passe temporaire","Remettre uniquement au locataire vérifié.","Masquer définitivement","Demande non aboutie","Mes rattachements","Accepter","Refuser","En attente","Actif","Refusé","Terminé","Invitation enregistrée","Aucun rattachement"),
 "en" to listOf("Tenant access","Tenant name","Authorized site","Create personal account","Link an existing tenant","Tenant LOYABLE ID","Send invitation","Show memberships","End membership","Confirm ending this membership?","Universal LOYABLE Tenant QR","Share universal link","ID and temporary password","Hand only to the verified tenant.","Hide permanently","Request unsuccessful","My memberships","Accept","Decline","Pending","Active","Declined","Ended","Invitation registered","No memberships"),
@@ -39,8 +42,20 @@ private val tenantCopy=mapOf("fr" to listOf("Accès locataires","Nom du locatair
  if(!owner&&focus!=null){Text(if(locale=="en")"Landlord workspace" else if(locale=="ff-CM")"Nokkuure joom suudu" else "Espace de ce bailleur");Button(enabled=!busy,onClick={onClear();run("tenant_memberships",selected=null)}){Text(if(locale=="en")"Show all memberships" else if(locale=="ff-CM")"Hollu jokke fof" else "Voir tous mes rattachements")}}
  if(owner){
   LandlordQrPanel(api,s,locale)
-  val image=remember{val m=TenantEntry.matrix();val pixels=IntArray(m.width*m.height){i->if(m[i%m.width,i/m.width])android.graphics.Color.BLACK else android.graphics.Color.WHITE};Bitmap.createBitmap(pixels,m.width,m.height,Bitmap.Config.ARGB_8888).asImageBitmap()}
+  val bitmap=remember{TenantEntry.universalBitmap()};val image=remember(bitmap){bitmap.asImageBitmap()}
+  var exportBusy by remember{mutableStateOf(false)};var exportStatus by remember{mutableStateOf("")}
+  val exportLabels=when(locale){"en"->listOf("Download tenant QR (PNG)","Download tenant QR (PDF)","QR saved","Download unsuccessful");"ff-CM"->listOf("Aawto QR (PNG)","Aawto QR (PDF)","QR danndaama",t[15]);else->listOf("Télécharger le QR locataire (PNG)","Télécharger le QR locataire (PDF)","QR enregistré","Téléchargement non abouti")}
+  fun saveQr(uri:android.net.Uri?,pdf:Boolean){
+   if(uri==null){exportBusy=false;return}
+   scope.launch(Dispatchers.Main.immediate){try{withContext(Dispatchers.IO){requireNotNull(context.contentResolver.openOutputStream(uri,"wt")).use{if(pdf)LandlordSticker.pdf(bitmap,it)else LandlordSticker.png(bitmap,it)}};exportStatus=exportLabels[2]}catch(e:CancellationException){throw e}catch(e:Exception){exportStatus=exportLabels[3]}finally{exportBusy=false}}
+  }
+  val png=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")){saveQr(it,false)}
+  val pdf=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){saveQr(it,true)}
+  fun downloadQr(asPdf:Boolean){if(exportBusy)return;exportBusy=true;exportStatus="";try{if(asPdf)pdf.launch("LOYABLE-QR-locataire.pdf")else png.launch("LOYABLE-QR-locataire.png")}catch(e:Exception){exportBusy=false;exportStatus=exportLabels[3]}}
   Text(t[10]);Image(image,t[10],Modifier.size(240.dp).testTag("tenant-qr"));Text(TenantEntry.LINK,Modifier.testTag("tenant-link"))
+  Button(enabled=!exportBusy,modifier=Modifier.testTag("tenant-qr-png"),onClick={downloadQr(false)}){Text(exportLabels[0])}
+  Button(enabled=!exportBusy,modifier=Modifier.testTag("tenant-qr-pdf"),onClick={downloadQr(true)}){Text(exportLabels[1])}
+  if(exportStatus.isNotBlank())Text(exportStatus)
   Button(onClick={context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT,TenantEntry.LINK),t[11]))}){Text(t[11])}
  }
  val access=secret
