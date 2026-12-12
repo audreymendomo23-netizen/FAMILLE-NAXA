@@ -88,8 +88,9 @@ class RealNativeJourneysTest{
     rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
     val card=rule.onNodeWithTag("living-market-card-"+listing)
     card.performScrollTo().assertIsDisplayed().assertIsEnabled()
-    rule.onNodeWithTag(previewTag,useUnmergedTree=true).assertIsDisplayed()
-    card.performClick()
+    // A partially visible card can still have its photo outside the scroll viewport.
+    rule.onNodeWithTag(previewTag,useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+    card.assertIsDisplayed().performClick()
     val hero=rule.onNodeWithTag("living-market-hero-edge")
     val back=rule.onNodeWithTag("living-market-hero-back")
     rule.waitUntil(20000){rule.onAllNodesWithTag("living-market-cover").fetchSemanticsNodes().size==1}
