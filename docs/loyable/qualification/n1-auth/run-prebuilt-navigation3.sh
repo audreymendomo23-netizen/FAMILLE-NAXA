@@ -23,7 +23,7 @@ import sys
 
 expected = {
     "centralOperatorRealTotpProvisionAndRecovery", "tenantUniversalAccountAndMembership",
-    "billingRealOwnerInteractions", "propertyRealOwnerJourney",
+    "billingRealOwnerInteractions", "propertyRealOwnerJourney", "propertyMutationRecovery",
     "architectureManagerAssociateRealJourneys", "b5OwnerPagesRealJourneys",
     "livingOwnerDashboardCapture", "livingTenantDashboardCapture",
     "encryptedCopyReadOnlyAndResponsive", "photoDetailNativeWindow",
@@ -48,6 +48,8 @@ for line in open(sys.argv[1], encoding="utf-8"):
         final = int(m[1])
 seen = set(statuses)
 bad = {name: numbers for name, numbers in statuses.items() if numbers != [1, 0]}
+for scenario in sorted(expected):
+    print("LOYABLE_NATIVE_CASE", scenario, statuses.get(scenario, []))
 if expected != seen or bad or final != -1:
     print("Missing tests:", sorted(expected - seen))
     print("Unexpected tests:", sorted(seen - expected))
@@ -55,6 +57,6 @@ if expected != seen or bad or final != -1:
     print("Instrumentation exit code:", final)
     print("Test source frames (without exception payloads):", sorted(source_frames))
     sys.exit(1)
-print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all ten scenarios ran, none skipped")
+print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all eleven scenarios ran, none skipped")
 PY
 exit "$status"

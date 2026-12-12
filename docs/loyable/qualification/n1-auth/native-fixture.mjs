@@ -21,6 +21,11 @@ await post("/rest/v1/ly_auth_personal_tenants",{account_id:propertyTenant.id,per
 await post("/rest/v1/ly_auth_tenant_memberships",{id:propertyMembership,tenant_id:propertyTenant.id,landlord_org_id:propertyOwner.org,site_id:propertySite,created_by:propertyOwner.id,state:"active"});
 await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
 
+// Independent recovery case: no writes to the long property journey's fixture.
+const propertyRecovery=await member("owner","LY-NATIVEREP","Native mutation recovery fixture"),recoverySite=crypto.randomUUID();
+await post("/rest/v1/ly_auth_sites",{id:recoverySite,org_id:propertyRecovery.org,name:"Recovery site"});
+await post("/rest/v1/ly_bill_subscription",{org_id:propertyRecovery.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
+const recoveryFaults=new Map();
 // Dedicated dashboard owner prevents cross-journey account/device mutation.
 const dashboardOwner=await member("owner","LY-NATIVEDASH","Native dashboard owner fixture"),dashboardSite=crypto.randomUUID();
 await post("/rest/v1/ly_auth_sites",{id:dashboardSite,org_id:dashboardOwner.org,name:"Native dashboard site"});
@@ -40,10 +45,30 @@ const handler=createLoyableAuth({url,anonKey:anon,serviceKey:key,diagnostic:s=>c
 const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),cert:await readFile(process.env.LOYABLE_TEST_TLS_CERT)},async(req,res)=>{
  try{if(req.url==="/ready"&&req.method==="GET"){res.end("ready");return}if(req.url!=="/auth"||req.method!=="POST"){res.statusCode=404;res.end();return}
   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>3*1024*1024)throw Error();chunks.push(chunk)}
-  const raw=Buffer.concat(chunks);let action="invalid";try{const candidate=JSON.parse(raw.toString("utf8")).action;if(["operator_mfa_setup","operator_mfa_verify","provision_owner","billing_referral_review","property_workspace","login","list_recovery_requests","complete_recovery"].includes(candidate))action=candidate;else action="other"}catch{};
-  const response=await handler(new Request("https://localhost:4444/auth",{method:"POST",headers:req.headers,body:raw}));let readKind="";if(action==="property_workspace"){try{const op=JSON.parse(raw.toString("utf8")).operation;readKind=op==="list"?"property-list":op==="owner_profile_get"?"profile-read":"other-property";}catch{readKind="invalid";}}console.log("NATIVE_AUTH_RESULT",action,response.status,readKind);res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
+  const raw=Buffer.concat(chunks);let action="invalid",operation="",payload={};
+  try{const body=JSON.parse(raw.toString("utf8"));const candidate=body.action;operation=body.operation;payload=body.input??{};action=["operator_mfa_setup","operator_mfa_verify","provision_owner","billing_referral_review","property_workspace","login","list_recovery_requests","complete_recovery"].includes(candidate)?candidate:"other"}catch{}
+  const token=req.headers.authorization??"";
+  const fault=recoveryFaults.get(token);
+  if(action==="property_workspace"&&operation==="list"&&fault?.reads>0){
+   fault.reads--;console.log("LOYABLE_RECOVERY_FIXTURE_READ_503");res.statusCode=503;res.end("{}");return;
+  }
+  const recoveryWrite=action==="property_workspace"&&operation==="create_unit"&&payload.site_id===recoverySite&&payload.label==="Studio reprise CI"&&typeof payload.event_id==="string"&&token.length>0;
+  if(recoveryWrite&&fault&&fault.id!==payload.event_id){console.log("LOYABLE_RECOVERY_FIXTURE_EVENT_CHANGED");res.statusCode=409;res.end("{}");return;}
+  if(recoveryWrite&&!fault)await new Promise(resolve=>setTimeout(resolve,650));
+  const response=await handler(new Request("https://localhost:4444/auth",{method:"POST",headers:req.headers,body:raw}));
+  if(recoveryWrite&&response.ok&&(await response.clone().json()).ok===true){
+   if(!fault){
+    recoveryFaults.set(token,{id:payload.event_id,reads:0,replayed:false});
+    console.log("LOYABLE_RECOVERY_FIXTURE_COMMITTED_RESPONSE_503");
+    res.statusCode=503;res.end("{}");return;
+   }
+   if(!fault.replayed){fault.replayed=true;fault.reads=2;console.log("LOYABLE_RECOVERY_FIXTURE_SAME_EVENT_REPLAY");}
+  }
+  const allowedOps=["list","create_unit","create_lease","create_due","confirm_payment","owner_profile_get","bulk_list","declare_rent"];
+  const readKind=action==="property_workspace"?(allowedOps.includes(operation)?operation:"other-property"):"";
+  console.log("NATIVE_AUTH_RESULT",action,response.status,readKind);res.statusCode=response.status;for(const [k,v] of response.headers)res.setHeader(k,v);res.end(Buffer.from(await response.arrayBuffer()));
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,market:{listing:marketFixture,photo:marketPhoto,unpublished:marketUnpublished},dashboardOwner,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,market:{listing:marketFixture,photo:marketPhoto,unpublished:marketUnpublished},dashboardOwner,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},propertyRecovery:{login:propertyRecovery.login,password:propertyRecovery.password,site:recoverySite},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");

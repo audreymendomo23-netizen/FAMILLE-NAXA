@@ -119,3 +119,10 @@ Statut : code correctif candidat, CI à exécuter ; aucun passage au vert commer
 ### 12 décembre — résultat et lancement du bulk résiduel Gestion et Services
 - Run 48970202800 sur 4e16b666 : 2/2 jobs, dix scénarios natifs exécutés sans omission, 34 fichiers de preuve récupérés. Compilation et recette isolée réussies ; export via sélecteur système et preuve hébergée restent ouverts.
 - Campagne résiduelle : [registre du bulk](gestion-services-bulk.md). Qualification SQL/transport parallèle et extension de la recette native QR ; aucun changement du produit Web/PWA, aucune mise en production. Clôture commerciale non acquise.
+
+
+### 12 décembre — bulk correctif contradictoire Gestion et Services
+- 357346d5 : campagne métier 48972001422, 22/22 succès ; campagne Android 48972001303, compilation verte, 9/10 scénarios ; échec propertyRealOwnerJourney ligne 216 (assertion immédiate). Quatre captures manquantes en cascade. Les exports QR ont réussi. La comparaison des SHA confirme que le produit n'avait pas été modifié lors de ce dernier échec.
+- C01–C04 : confirmation de l'écriture distincte de la lecture, journal de mutation partagé par workspace/session, UUID identique en cas de résultat incertain, reprise explicite, aucune réémission après acquittement, contrôle de la projection par UUID. Test du logement/bail/échéance par identité et état sauvegardé plutôt que texte du formulaire ou premier résultat.
+- C05–C07 : fixture indépendante de reprise, latence injectée, réponse 503 après écriture commise, rejeu de même UUID, deux échecs de lecture, reprise sans nouvelle mutation, contrôle strict d'un seul logement ; onze scénarios obligatoires et statuts individuels expurgés. Le parcours locatif complet est conservé et les quatre captures restent obligatoires. Pas de relance des 22 jobs métier inchangés.
+- Limites : journal en mémoire de la session, pas de garantie de reprise après destruction du processus ; aucune transaction réelle, aucun déploiement, aucune qualification commerciale ou téléphone physique anticipée. Attendre les preuves du nouveau SHA pour clôturer.

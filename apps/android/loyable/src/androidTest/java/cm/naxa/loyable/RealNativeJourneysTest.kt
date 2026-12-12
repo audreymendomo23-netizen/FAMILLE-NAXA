@@ -180,6 +180,37 @@ class RealNativeJourneysTest{
   val remaining=kotlinx.coroutines.runBlocking{db.events().pending(s.org,s.member,s.device)}
   assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
  }
+ @Test fun propertyMutationRecovery(){
+  val f=fixture();val p=f.getJSONObject("propertyRecovery");val api=api(f);val s=api.login(p.getString("login"),p.getString("password"),true)
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr")}}}
+  readyTag("owner-property-create-toggle")
+  rule.onNodeWithTag("owner-property-empty").assertExists()
+  rule.onNodeWithTag("owner-property-create-toggle").performScrollTo().performClick()
+  rule.onNodeWithTag("owner-property-site").performScrollTo().performClick()
+  rule.onNodeWithTag("property-choice-"+p.getString("site")).performClick()
+  fill("property-field-7","Studio reprise CI")
+  click("Ajouter le logement")
+  rule.waitUntil(20000){rule.onAllNodesWithTag("property-pending-unknown").fetchSemanticsNodes().size==1}
+  readyTag("property-recover")
+  fun onlyUnit():String{
+   val rows=api.property(s,"list").getJSONArray("units")
+   assertEquals("Exactly one persisted unit despite lost response",1,rows.length())
+   val unit=rows.getJSONObject(0)
+   assertEquals("Studio reprise CI",unit.getString("label"));assertEquals(p.getString("site"),unit.getString("site_id"))
+   return unit.getString("id")
+  }
+  val id=onlyUnit()
+  rule.onNodeWithTag("property-recover").performScrollTo().performClick()
+  rule.waitUntil(20000){rule.onAllNodesWithTag("property-pending-confirmed").fetchSemanticsNodes().size==1}
+  readyTag("property-recover")
+  assertEquals(id,onlyUnit())
+  rule.onNodeWithTag("property-recover").performScrollTo().performClick()
+  rule.waitUntil(20000){rule.onAllNodesWithTag("property-pending-confirmed").fetchSemanticsNodes().isEmpty()&&rule.onAllNodesWithTag("owner-property-unit-"+id).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("owner-property-unit-"+id).performScrollTo().assertIsDisplayed()
+  rule.onNode(hasText("Studio reprise CI") and hasAnyAncestor(hasTestTag("owner-property-unit-"+id)),useUnmergedTree=true).assertExists()
+  assertEquals(id,onlyUnit())
+  rule.onNodeWithTag("property-recover").assertDoesNotExist()
+ }
  @Test fun propertyRealOwnerJourney(){
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
   val declarationTenant=mutableStateOf<NativeSession?>(null)
@@ -205,18 +236,26 @@ class RealNativeJourneysTest{
    rule.onNodeWithTag("property-choice-"+id).assertIsDisplayed().performClick()
   }
   fun selectCollection(id:String)=chooseFrom("owner-collection-due",id)
-  fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
+  fun matching(key:String,match:(JSONObject)->Boolean):JSONObject{
+   val a=api.property(s,"list").getJSONArray(key)
+   val rows=(0 until a.length()).map{a.getJSONObject(it)}.filter(match)
+   assertEquals("Exactly one matching persisted "+key,1,rows.size);return rows.single()
+  }
+  fun saved(){rule.waitUntil(20000){rule.onAllNodes(hasTestTag("property-operation-status") and hasText("Enregistré")).fetchSemanticsNodes().size==1};readyTag("property-list-refresh")}
   click("Actualiser le patrimoine");readyTag("owner-property-create-toggle")
   rule.onNodeWithTag("owner-property-empty").assertExists()
   rule.onNodeWithTag("owner-property-create-toggle").performScrollTo().performClick()
   chooseFrom("owner-property-site",p.getString("site"))
   fill("property-field-7","Studio Android");click("Ajouter le logement")
-  visible("Studio Android")
-  val unit=first("units")
-  rule.onNodeWithTag("owner-property-unit-"+unit).assertExists()
-  click("Baux");rule.onNodeWithTag("owner-lease-submit").assertIsNotEnabled();chooseFrom("owner-lease-unit",unit);chooseFrom("owner-lease-tenant",p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
-  val lease=first("leases");click("Loyers");chooseFrom("owner-due-lease",lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");visible("Enregistré")
-  val due=first("dues");click("Encaissements");selectCollection(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
+  saved()
+  val unit=matching("units"){it.optString("label")=="Studio Android"&&it.optString("site_id")==p.getString("site")}.getString("id")
+  val unitTag="owner-property-unit-"+unit
+  rule.waitUntil(20000){rule.onAllNodesWithTag(unitTag).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag(unitTag).performScrollTo().assertIsDisplayed()
+  rule.onNode(hasText("Studio Android") and hasAnyAncestor(hasTestTag(unitTag)),useUnmergedTree=true).assertExists()
+  click("Baux");rule.onNodeWithTag("owner-lease-submit").assertIsNotEnabled();chooseFrom("owner-lease-unit",unit);chooseFrom("owner-lease-tenant",p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");saved()
+  val lease=matching("leases"){it.optString("unit_id")==unit&&it.optString("membership_id")==p.getString("membership")&&it.optString("starts_on")=="2026-12-01"}.getString("id");click("Loyers");chooseFrom("owner-due-lease",lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");saved()
+  val due=matching("dues"){it.optString("lease_id")==lease&&it.optString("due_on")=="2026-12-05"}.getString("id");click("Encaissements");selectCollection(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
   rule.onNodeWithText("Confirmer l’encaissement").assertIsNotEnabled()
   rule.onNodeWithTag("property-confirm").performScrollTo().performClick()
   rule.onNodeWithTag("owner-collection-submit").assertIsEnabled()
@@ -232,8 +271,8 @@ class RealNativeJourneysTest{
   rule.onNodeWithTag("property-confirm").performScrollTo().performClick()
   click("Confirmer l’encaissement");visible("ANDROID-RENT-01 — 20000 FCFA")
   click("Loyers");visible("2026-12-05 — Solde : 30000 FCFA")
-  assertEquals(30000L,api.property(s,"list").getJSONArray("dues").getJSONObject(0).getLong("balance"))
-  val lookup=api.property(s,"list").getJSONArray("payments").getJSONObject(0).getString("lookup_id")
+  assertEquals(30000L,matching("dues"){it.optString("id")==due}.getLong("balance"))
+  val lookup=matching("payments"){it.optString("due_id")==due&&it.optString("reference")=="ANDROID-RENT-01"}.getString("lookup_id")
   val archived=api.receipt(s,lookup);assertEquals(20000L,archived.getLong("paid"));assertEquals(30000L,archived.getLong("remaining"))
   click("Encaissements");click("Retrouver le reçu");visible("Télécharger le reçu (PNG)");visible("Télécharger le reçu (PDF)");visible("Partager le reçu (PNG)");visible("Partager le reçu (PDF)")
   val bitmap=ReceiptRender.compose(rule.activity,archived)

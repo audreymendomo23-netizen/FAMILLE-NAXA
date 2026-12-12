@@ -27,15 +27,17 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
 
+// Session-scoped journal: one unresolved mutation per shared property workspace.
+internal data class PropertyPendingMutation(val operation:String,val input:String,val id:String,val origin:PropertyWorkspaceDraft,val attempted:Boolean=false,val acknowledged:Boolean=false)
 internal class PropertyWorkspaceState {
  val data=mutableStateOf<JSONObject?>(null)
  val busy=mutableStateOf(false)
+ val pending=mutableStateOf<PropertyPendingMutation?>(null)
 }
 /** Mutable form state held by the authorized root session, not Android saved state. */
 internal class PropertyWorkspaceDraft(initialTab:Int){
  val tab=mutableIntStateOf(initialTab)
  val createOpen=mutableStateOf(false)
- val retry=mutableStateOf<Pair<String,String>?>(null)
  val photoRetry=mutableStateOf<Pair<String,String>?>(null)
  val site=mutableStateOf("")
  val label=mutableStateOf("")
@@ -95,13 +97,69 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  var tenantEmail by draft.tenantEmail;var civilite by draft.civilite
  var tenantSearch by draft.tenantSearch;var tenantId by draft.tenantId;var phone by draft.phone;var contactName by draft.contactName;var contactPhone by draft.contactPhone
  fun validPhone(v:String)=v.isBlank()||v.matches(Regex("[+]?[0-9]{7,15}"))
- var through by draft.through;var day by draft.day;var retry by draft.retry;var historicAmount by draft.historicAmount;var evidence by draft.evidence
+ var through by draft.through;var day by draft.day;var historicAmount by draft.historicAmount;var evidence by draft.evidence;var pending by shared.pending
+ val recoveryCopy=when(locale){
+  "en"->listOf("The result is not yet confirmed. Resume the same operation.","Saved on the server. Refresh the workspace.","Resume operation","Refresh saved data")
+  "ar"->listOf("لم يتم تأكيد النتيجة بعد. استأنف العملية نفسها.","تم الحفظ على الخادم. حدّث البيانات.","استئناف العملية","تحديث البيانات المحفوظة")
+  "ff-CM"->listOf("Juunin tabbitinaaka. Jokkitu golle ɗen.","Danndaama. Hesɗitin humpito.","Jokkitu golle","Hesɗitin humpito")
+  else->listOf("Résultat non confirmé. Reprenez la même opération.","Enregistré sur le serveur. Actualisation à reprendre.","Reprendre l’opération","Actualiser les données enregistrées")
+ }
+ fun completeMutation(p:PropertyPendingMutation){
+  val original=JSONObject(p.input)
+  if(p.operation=="create_unit"&&p.origin.label.value.trim()==original.optString("label"))p.origin.label.value=""
+  if(p.operation=="confirm_payment"&&p.origin.reference.value.trim()==original.optString("reference")){
+   p.origin.reference.value="";p.origin.amount.value="";if(p.origin===draft)confirm=false
+  }
+  pending=null;message=t[23]
+ }
+ fun refreshed(p:PropertyPendingMutation?,snapshot:JSONObject):Boolean{
+  val key=when(p?.operation){"create_unit"->"units";"create_lease"->"leases";"create_due"->"dues";"confirm_payment"->"payments";else->null}
+  if(p==null||key==null)return true
+  val rows=snapshot.optJSONArray(key)?:return false
+  return (0 until rows.length()).any{rows.optJSONObject(it)?.optString("id")==p.id}
+ }
  fun run(op:String,input:JSONObject=JSONObject()){
-  if(busy)return;busy=true;message="";scope.launch{try{if(op!="list"){val k=op+input.toString();val id=retry?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();retry=k to id;val payload=JSONObject(input.toString()).put("event_id",id);withContext(Dispatchers.IO){api.property(s,op,payload)};retry=null};data=livingReadWithRetry{api.property(s,"list")};if(op!="list"){message=t[23];if(op=="create_unit")label="";if(op=="confirm_payment"){confirm=false;reference="";amount=""}}}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}
+  if(busy)return
+  val existing=pending
+  if(op!="list"&&existing!=null&&(existing.operation!=op||existing.input!=input.toString())){
+   message=recoveryCopy[if(existing.acknowledged)1 else 0];return
+  }
+  val mutation=if(op=="list")existing else existing?:PropertyPendingMutation(op,input.toString(),UUID.randomUUID().toString(),draft)
+  if(op!="list")pending=mutation
+  busy=true;message=""
+  scope.launch{
+   var current=mutation
+   try{
+    if(op!="list"&&current!=null&&!current.acknowledged){
+     val before=current
+     current=before.copy(attempted=true);pending=current
+     val payload=JSONObject(before.input).put("event_id",before.id)
+     try{
+      val response=withContext(Dispatchers.IO){api.property(s,before.operation,payload)}
+      check(response.optString("id")==before.id){"Mutation acknowledgement mismatch"}
+     }catch(e:CancellationException){throw e}catch(e:Exception){
+      // A first definitive refusal can be corrected; an ambiguous result keeps its original UUID.
+      val definitive=(e is AuthFailure&&e.status in 400..499&&e.status !in setOf(408,429))||e is IllegalArgumentException
+      if(!before.attempted&&definitive){pending=null;message=t[24];return@launch}
+      throw e
+     }
+     current=before.copy(attempted=true,acknowledged=true);pending=current
+    }
+    val snapshot=livingReadWithRetry{api.property(s,"list")}
+    data=snapshot
+    val resolved=current
+    if(resolved!=null&&resolved.acknowledged){
+     if(refreshed(resolved,snapshot))completeMutation(resolved)
+     else message=recoveryCopy[1]
+    }else if(resolved!=null)message=recoveryCopy[0]
+   }catch(e:CancellationException){throw e}catch(_:Exception){
+    val remaining=pending;message=if(remaining==null)t[24] else recoveryCopy[if(remaining.acknowledged)1 else 0]
+   }finally{busy=false}
+  }
  }
  val mediaCopy=when(locale){"en"->listOf("Private unit photos","Add photo","Open photo","Profile history","Close photo");"ff-CM"->listOf("Nate suudu cuuɗiiɗe","Ɓeydu natal","Uddit natal","Aslol fiilde","Udditu natal");else->listOf("Photos privées du logement","Ajouter une photo","Ouvrir la photo","Historique des fiches","Fermer la photo")}
  val ctx=LocalContext.current;var photoTarget by draft.photoTarget;var photoRetry by draft.photoRetry;var photoViewId by remember{mutableStateOf("")};var photoBitmap by remember{mutableStateOf<android.graphics.Bitmap?>(null)}
- val pickPhoto=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy&&photoTarget.isNotBlank()){val target=photoTarget;busy=true;scope.launch{try{val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("image/jpeg","image/png"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=stream.read(buf);if(n<0)break;require(out.size()+n<=2097152);out.write(buf,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)};val key=target+pair.second;val id=photoRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString();photoRetry=key to id;withContext(Dispatchers.IO){api.property(s,"unit_photo_put",JSONObject().put("unit_id",target).put("photo_id",id).put("mime",pair.first).put("content",pair.second))};photoRetry=null;data=livingReadWithRetry{api.property(s,"list")};message=t[23]}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}}
+ val pickPhoto=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null&&!busy&&pending==null&&photoTarget.isNotBlank()){val target=photoTarget;busy=true;scope.launch{try{val pair=withContext(Dispatchers.IO){val mime=ctx.contentResolver.getType(uri)?:error("mime");require(mime in setOf("image/jpeg","image/png"));val bytes=requireNotNull(ctx.contentResolver.openInputStream(uri)).use{stream->val out=java.io.ByteArrayOutputStream();val buf=ByteArray(8192);while(true){val n=stream.read(buf);if(n<0)break;require(out.size()+n<=2097152);out.write(buf,0,n)};out.toByteArray()};require(bytes.isNotEmpty());mime to Base64.encodeToString(bytes,Base64.NO_WRAP)};val key=target+pair.second;val id=photoRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString();photoRetry=key to id;withContext(Dispatchers.IO){api.property(s,"unit_photo_put",JSONObject().put("unit_id",target).put("photo_id",id).put("mime",pair.first).put("content",pair.second))};data=livingReadWithRetry{api.property(s,"list")};photoRetry=null;message=t[23]}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}}
  fun openPhoto(unitId:String,id:String){if(busy)return;busy=true;scope.launch{try{val bitmap=withContext(Dispatchers.IO){val r=api.property(s,"unit_photo_get",JSONObject().put("unit_id",unitId).put("photo_id",id));require(r.getString("mime") in setOf("image/jpeg","image/png"));val b=Base64.decode(r.getString("content"),Base64.DEFAULT);val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(b,0,b.size,bounds);require(bounds.outWidth>0&&bounds.outHeight>0);var sample=1;while(bounds.outWidth/sample>2048||bounds.outHeight/sample>2048)sample*=2;requireNotNull(BitmapFactory.decodeByteArray(b,0,b.size,BitmapFactory.Options().apply{inSampleSize=sample}))};photoBitmap=bitmap;photoViewId=id}catch(e:CancellationException){throw e}catch(_:Exception){message=t[24]}finally{busy=false}}}
  fun rows(key:String):List<JSONObject>{val a=data?.optJSONArray(key)?:return emptyList();return (0 until a.length()).map{a.getJSONObject(it)}}
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
@@ -525,5 +583,11 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   }
  }
  if(showFinance)data?.let{PropertyFinance(api,s,it,locale,busy,focusRequest=focusRequest){op,payload->run(op,payload)}}
- if(message.isNotEmpty())Text(message);Spacer(Modifier.height(12.dp))
+ pending?.let{p->
+  LivingRecord(Modifier.testTag(if(p.acknowledged)"property-pending-confirmed" else "property-pending-unknown")){
+   Text(recoveryCopy[if(p.acknowledged)1 else 0])
+   Button(enabled=!busy,onClick={if(p.acknowledged)run("list") else run(p.operation,JSONObject(p.input))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("property-recover")){Text(recoveryCopy[if(p.acknowledged)3 else 2])}
+  }
+ }
+ if(message.isNotEmpty())Text(message,modifier=Modifier.testTag("property-operation-status"));Spacer(Modifier.height(12.dp))
 }
