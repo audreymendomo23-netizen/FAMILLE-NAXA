@@ -74,8 +74,18 @@ for a in assets:
     light=source/"media/light"/(a["id"]+".webp")
     if light.exists(): src=light
     shutil.copyfile(src,draw/("photo_"+a["id"].replace("-","_")+src.suffix))
-hero=source/"media/light/hero.webp"
-if not hero.exists(): hero=source/"media/vecteezy_a-young-woman-with-glasses-her-face-overlaid-with-a-digital_69635272.jpg"
-if hero.exists(): shutil.copyfile(hero,draw/("hero"+hero.suffix))
+display=json.loads((source/"media/display-manifest.json").read_text())["images"]
+hero=source/display["institutional-hero"]["file"]
+assert hero.is_file(), "Missing verified hero"
+shutil.copyfile(hero,draw/("hero"+hero.suffix))
+corporate=source/"media/naxa-logo.png"
+assert corporate.is_file(), "Missing corporate mark"
+shutil.copyfile(corporate,draw/"corporate.png")
+capture_manifest=json.loads((source/"media/interface-capture-manifest.json").read_text())["images"]
+import hashlib
+for slug,cap in capture_manifest.items():
+    src=source/cap["file"]
+    assert cap["approved"] and hashlib.sha256(src.read_bytes()).hexdigest()==cap["sha256"], "Capture not verified"
+    shutil.copyfile(src,draw/("capture_"+slug.replace("-","_")+".webp"))
 assert len(list(draw.glob("logo_*.webp")))==15, "missing baseline logos"
 print(f"Imported {len(routes)} baseline routes + 6 AGRICOLTE routes and {len(list(draw.iterdir()))} authentic assets.")

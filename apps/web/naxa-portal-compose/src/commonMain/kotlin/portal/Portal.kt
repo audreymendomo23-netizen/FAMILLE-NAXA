@@ -56,7 +56,7 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                     Column(Modifier.fillMaxSize()) {
                         Row(Modifier.fillMaxWidth().background(Color.White).padding(horizontal=16.dp,vertical=10.dp),
                             verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
-                            TextButton(onClick={open(localized("/",lang))}) { Text("NAXA",style=MaterialTheme.typography.headlineSmall,color=green) }
+                            TextButton(onClick={open(localized("/",lang))}) { Media("corporate","NAXA",Modifier.width(100.dp).height(34.dp)) }
                             if(wide) navPaths.take(5).drop(1).forEach { path-> TextButton(onClick={open(localized(path,lang))}) { Text(navLabel(path,lang)) } }
                             Row(verticalAlignment=Alignment.CenterVertically) {
                                 TextButton(onClick={ if(stack.size>1) onBack() else open(localized("/",lang)) }) { Text("‹") }

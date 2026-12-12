@@ -157,28 +157,64 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
         HorizontalDivider()
     }
 }
+private val captureProducts=setOf("widemeet","grillad","zipple","naxa-security","bootik","cotiz","loyable","jobly")
+private val fixtureProducts=setOf("loyable","jobly")
+@Composable private fun ProductVisual(p:Product,lang:String,modifier:Modifier){
+    Column(modifier,verticalArrangement=Arrangement.spacedBy(4.dp)){
+        if(p.slug in captureProducts){
+            Surface(color=Color.White,shape=RoundedCornerShape(12.dp)){
+                Media("capture_"+slug(p),p.name,Modifier.fillMaxWidth().aspectRatio(16f/9f).padding(6.dp))
+            }
+            if(p.slug in fixtureProducts)Text(label(lang,"Données d’exemple","Example data","بيانات توضيحية"),style=MaterialTheme.typography.labelSmall,color=Color.White)
+        }else if(p.slug!="agricolte") Media("photo_"+slug(p),p.name,Modifier.fillMaxWidth().aspectRatio(16f/10f).clip(RoundedCornerShape(16.dp)),true)
+    }
+}
 @Composable internal fun ImmersiveProduct(page:PageData?,p:Product,lang:String,open:(String)->Unit){
     val tone=accent(p)
     val blocks=page?.blocks.orEmpty()
-    Column(Modifier.fillMaxSize().background(paper).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(24.dp)){
-        BoxWithConstraints(Modifier.fillMaxWidth().background(tone)){
+    val opening=blocks.filter{it.kind=="p"}.take(2).map{it.text}
+    var active by remember(p.slug){mutableStateOf(-1)}
+    val groups=remember(page){
+        val result=mutableListOf<Pair<String,List<Block>>>()
+        var heading=label(lang,"Présentation","Overview","نظرة عامة")
+        var items=mutableListOf<Block>()
+        blocks.forEach{b->
+            if(b.kind=="h2"){
+                if(items.isNotEmpty())result.add(heading to items.toList())
+                heading=b.text;items=mutableListOf()
+            }else if(b.text !in opening && b.text!=p.name)items.add(b)
+        }
+        if(items.isNotEmpty())result.add(heading to items.toList())
+        result.toList()
+    }
+    Column(Modifier.fillMaxSize().background(paper).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(22.dp)){
+        BoxWithConstraints(Modifier.fillMaxWidth().background(night)){
             val wide=maxWidth>=720.dp
-            if(wide) Row(Modifier.fillMaxWidth().padding(36.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(24.dp)){
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(16.dp)){ProductIntro(p,lang,open)}
-                if(p.slug!="agricolte") Media("photo_"+slug(p),p.name,Modifier.weight(1f).height(400.dp).clip(RoundedCornerShape(32.dp)),true)
-            }else Column(Modifier.fillMaxWidth().padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-                if(p.slug!="agricolte") Media("photo_"+slug(p),p.name,Modifier.fillMaxWidth().height(240.dp).clip(RoundedCornerShape(24.dp)),true)
-                ProductIntro(p,lang,open)
+            if(wide) Row(Modifier.fillMaxWidth().padding(36.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(28.dp)){
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(12.dp)){ProductIntro(p,lang,opening,open)}
+                if(p.slug!="agricolte")ProductVisual(p,lang,Modifier.weight(1f))
+            }else Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+                ProductIntro(p,lang,opening,open)
+                if(p.slug!="agricolte")ProductVisual(p,lang,Modifier.fillMaxWidth())
             }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal=24.dp),verticalArrangement=Arrangement.spacedBy(20.dp)){
-            // Preserve original editorial content; vary the hierarchy according to its original headings.
-            blocks.forEach{b->
-                when(b.kind){
-                    "h1" -> if(b.text!=p.name) Text(b.text,style=MaterialTheme.typography.headlineLarge)
-                    "h2","h3","h4" -> { Spacer(Modifier.height(8.dp));Text(b.text,color=tone,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold) }
-                    "summary" -> Text(b.text,style=MaterialTheme.typography.titleLarge)
-                    else -> Text(b.text,style=MaterialTheme.typography.bodyLarge)
+        Column(Modifier.fillMaxWidth().padding(horizontal=20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+            if(groups.isNotEmpty()){
+                var menu by remember{mutableStateOf(false)}
+                Box{
+                    OutlinedButton(onClick={menu=true}){Text(if(active in groups.indices)groups[active].first else label(lang,"Explorer les rubriques","Explore sections","استكشف الأقسام"))}
+                    DropdownMenu(expanded=menu,onDismissRequest={menu=false}){
+                        DropdownMenuItem(text={Text(label(lang,"Toutes les rubriques","All sections","جميع الأقسام"))},onClick={active=-1;menu=false})
+                        groups.forEachIndexed{i,g->DropdownMenuItem(text={Text(g.first)},onClick={active=i;menu=false})}
+                    }
+                }
+            }
+            groups.filterIndexed{i,_->active<0||i==active}.forEachIndexed{i,(title,content)->
+                Text(title,color=tone,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+                Surface(color=if(i%2==0)Color.White else tone.copy(alpha=.07f),shape=RoundedCornerShape(20.dp)){
+                    Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+                        content.forEach{b->Text(b.text,style=if(b.kind in listOf("h3","h4","summary"))MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge)}
+                    }
                 }
             }
             page?.links.orEmpty().forEach{link->TextButton(onClick={open(link.path)}){Text(link.label)}}
@@ -186,12 +222,15 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
         }
     }
 }
-@Composable private fun ProductIntro(p:Product,lang:String,open:(String)->Unit){
-    if(p.slug!="agricolte") Surface(color=Color.White,shape=RoundedCornerShape(16.dp)){
-        Media("logo_"+slug(p),p.name,Modifier.width(170.dp).height(65.dp).padding(10.dp))
+@Composable private fun ProductIntro(p:Product,lang:String,opening:List<String>,open:(String)->Unit){
+    if(p.slug!="agricolte") Surface(color=Color.White,shape=RoundedCornerShape(12.dp)){
+        Media("logo_"+slug(p),p.name,Modifier.width(150.dp).height(48.dp).padding(7.dp))
     }
-    Text(p.ecosystem,color=mint,style=MaterialTheme.typography.labelLarge)
-    Text(p.name,color=Color.White,style=MaterialTheme.typography.displayMedium,fontWeight=FontWeight.Bold)
-    Text(description(p,lang),color=Color.White,style=MaterialTheme.typography.titleLarge)
-    Button(onClick={open(localized("/contact/",lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Contacter NAXA","Contact NAXA","اتصل بـ NAXA"))}
+    Text(p.name,color=Color.White,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+    Text(opening.firstOrNull()?:description(p,lang),color=Color.White,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium)
+    opening.getOrNull(1)?.let{Text(it,color=Color.White,style=MaterialTheme.typography.bodyLarge)}
+    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        Button(onClick={open(localized("/contact/",lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Demander un devis","Request a quote","اطلب عرض سعر"))}
+        TextButton(onClick={open(localized("/applications/",lang))}){Text(label(lang,"Accès","Access","الوصول"),color=Color.White)}
+    }
 }

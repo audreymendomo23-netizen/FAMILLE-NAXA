@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 concurrency:
   group: naxa-portal-compose-alpha-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   wasm-build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     defaults:
       run:
         working-directory: apps/web/naxa-portal-compose
