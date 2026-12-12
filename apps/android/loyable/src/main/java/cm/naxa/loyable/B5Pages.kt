@@ -1,5 +1,27 @@
 package cm.naxa.loyable
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.window.SecureFlagPolicy
+import kotlin.math.roundToInt
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -13,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
@@ -233,7 +256,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
 }
 @Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String,memory:B5PageMemory=remember{B5PageMemory()},featured:Boolean=false,externalLauncher:((android.content.Intent)->Unit)?=null){
  val en=locale=="en"
- val scope=rememberCoroutineScope();var filters by memory.filters;var values by memory.values;var rows by memory.rows;var loaded by memory.loaded;var selected by memory.selected;var actionOp by memory.actionOp;var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var pendingKey by memory.pendingKey;var pendingId by memory.pendingId;var offset by memory.offset;var next by memory.next;var direct by memory.direct;var applied by memory.applied;var detail by remember{mutableStateOf<JSONObject?>(null)}
+ val scope=rememberCoroutineScope();var filters by memory.filters;var values by memory.values;var rows by memory.rows;var loaded by memory.loaded;var selected by memory.selected;var actionOp by memory.actionOp;var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var pendingKey by memory.pendingKey;var pendingId by memory.pendingId;var offset by memory.offset;var next by memory.next;var direct by memory.direct;var applied by memory.applied;var detail by remember{mutableStateOf<JSONObject?>(null)};var detailOrigin by remember{mutableStateOf<Rect?>(null)};var detailPhoto by remember{mutableStateOf<android.graphics.Bitmap?>(null)}
  suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(page.id=="market")api.b5PublicMarketplace(input) else api.b5Page(requireNotNull(s),op,input)}
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;actionOp=null;values=emptyMap();confirmed=false}
  fun run(preserveResults:Boolean=false,block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){if(!preserveResults){loaded=false;rows=emptyList();selected="";actionOp=null};message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
@@ -272,11 +295,19 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(page.id=="market")rows.forEach{r->
   val id=r.getString("id")
   val cover=covers[id]
-  val open={run(preserveResults=true){val record=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())};require(record.getString("id")==id);detail=record}}
+  val photoCoordinates=remember(id){arrayOfNulls<LayoutCoordinates>(1)}
+  val listingView=LocalView.current
+  val open={run(preserveResults=true){
+   val record=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}
+   require(record.getString("id")==id)
+   detailPhoto=covers[id]
+   detailOrigin=photoCoordinates[0]?.marketPhotoOnScreen(listingView)
+   detail=record
+  }}
   if(featured){
    OutlinedCard(onClick=open,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-market-card-"+id)){
     if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
-     modifier=Modifier.fillMaxWidth().aspectRatio(1.9f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
+     modifier=Modifier.fillMaxWidth().aspectRatio(1.9f).onGloballyPositioned{photoCoordinates[0]=it}.testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
     else if(id !in finishedCovers)LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1.9f))
     else Text(b5Label(locale,"Photo unavailable","Photo indisponible"),modifier=Modifier.padding(12.dp),style=MaterialTheme.typography.bodySmall)
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
@@ -289,7 +320,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
    }
   }else LivingRecord(Modifier.testTag("living-market-card-"+id)){
    if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
-    modifier=Modifier.fillMaxWidth().aspectRatio(2.3f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
+    modifier=Modifier.fillMaxWidth().aspectRatio(2.3f).onGloballyPositioned{photoCoordinates[0]=it}.testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
    page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text(b5Label(locale,eg,fr)+": "+r.optString(k),
     style=if(k in setOf("title","rent"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium)}
    TextButton(enabled=!busy,onClick=open,modifier=Modifier.heightIn(min=48.dp).testTag("living-market-open-"+id)){Text(if(locale=="ar")"عرض الإعلان" else if(en)"View listing" else "Voir l’annonce")}
@@ -298,17 +329,105 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  }
  else rows.forEach{r->LivingRecord{page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k),style=if(k in setOf("title","name","rent","amount"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurface)};if(s!=null&&page.id in setOf("listings","assisted")&&selected==r.getString("id")&&s.role in setOf("owner","publisher"))key(selected){LoyableAttachments(api,s,locale,"listing_photo",selected)};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.op=="n5_maintenance_inbox"&&s!=null)key(r.getString("id")){MaintenanceFollowup(api,s,locale,r.getString("id"))};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");actionOp=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
  if(page.id=="market")detail?.let{d->key(d.getString("id")){
-  androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,
-   decorFitsSystemWindows=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
-   Surface(modifier=Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
-    MarketNativeDetail(api,d,locale,covers[d.getString("id")],externalLauncher){detail=null}
-   }
-  }
+  MarketPhotoDialog(api,d,locale,detailPhoto,detailOrigin,externalLauncher){detail=null;detailPhoto=null;detailOrigin=null}
  }}
  if(loaded){page.actions.filter{!it.selected||selected.isNotBlank()}.forEach{a->TextButton(enabled=!busy,onClick={actionOp=a.op;values=emptyMap();confirmed=false}){Text(b5Label(locale,a.en,a.fr))}}
  page.actions.firstOrNull{it.op==actionOp&&(!it.selected||rows.any{row->row.optString("id")==selected})}?.let{a->Text(b5Label(locale,a.en,a.fr));a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),locale){values=values+(f.key to it);confirmed=false}};Row{Checkbox(checked=confirmed,onCheckedChange={confirmed=it});Text(b5Label(locale,"I confirm this action","Je confirme cette action"))}
  Button(enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)},onClick={run{val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected);val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()};val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey="";message=(b5Label(locale,"Action confirmed by server","Action confirmée par le serveur"))+": "+result.optString("state");try{load()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";actionOp=null}}}){Text(b5Label(locale,a.en,a.fr))};TextButton(onClick={actionOp=null}){Text(b5Label(locale,"Cancel","Annuler"))}}}
  if(message.isNotEmpty())Text(message)
+}
+
+private fun LayoutCoordinates.marketPhotoOnScreen(view:android.view.View):Rect?{
+ if(!isAttached||!view.isAttachedToWindow||size.width<=0||size.height<=0)return null
+ val onScreen=IntArray(2).also(view::getLocationOnScreen)
+ val inWindow=IntArray(2).also(view::getLocationInWindow)
+ val p=positionInWindow()+Offset((onScreen[0]-inWindow[0]).toFloat(),(onScreen[1]-inWindow[1]).toFloat())
+ if(!p.x.isFinite()||!p.y.isFinite())return null
+ return Rect(p.x,p.y,p.x+size.width,p.y+size.height)
+}
+
+private fun marketPhotoMix(a:Float,b:Float,f:Float)=a+(b-a)*f
+
+// The detail stays in a secure full-screen dialog. A copy of the very same
+// listing photo bridges the two windows; the list stays mounted underneath.
+@Composable private fun MarketPhotoDialog(
+ api:LoyableAuth,record:JSONObject,locale:String,preview:android.graphics.Bitmap?,
+ origin:Rect?,externalLauncher:((android.content.Intent)->Unit)?,onClose:()->Unit
+){
+ Dialog(onDismissRequest=onClose,properties=DialogProperties(
+  usePlatformDefaultWidth=false,decorFitsSystemWindows=false,
+  dismissOnBackPress=false,dismissOnClickOutside=false,securePolicy=SecureFlagPolicy.SecureOn)){
+  val enabled=livingMotionEnabled()
+  val dialogView=LocalView.current
+  val dialogWindow=(dialogView.parent as? DialogWindowProvider)?.window
+  SideEffect{
+   dialogWindow?.setWindowAnimations(0)
+   dialogWindow?.setBackgroundDrawableResource(android.R.color.transparent)
+   dialogWindow?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+  }
+  val progress=remember{Animatable(if(enabled)0f else 1f)}
+  val scope=rememberCoroutineScope()
+  val density=LocalDensity.current
+  val screenHeight=LocalConfiguration.current.screenHeightDp
+  val photoHeight=with(density){livingHeroHeightDp(screenHeight).dp.toPx()}
+  var host by remember{mutableStateOf<Rect?>(null)}
+  var moved by remember{mutableStateOf(false)}
+  var closing by remember{mutableStateOf(false)}
+  var returning by remember{mutableStateOf(false)}
+  val watchScroll=remember{
+   object:NestedScrollConnection{
+    override fun onPostScroll(consumed:Offset,available:Offset,source:NestedScrollSource):Offset{
+     if(kotlin.math.abs(consumed.y)>.5f)moved=true
+     return Offset.Zero
+    }
+   }
+  }
+  val close:()->Unit={
+   if(!closing){
+    closing=true
+    returning=true
+    if(!enabled)onClose()
+    else scope.launch{progress.animateTo(0f,tween(230,easing=FastOutSlowInEasing));onClose()}
+   }
+  }
+  LaunchedEffect(host!=null,enabled){
+   if(host!=null&&!closing&&!returning)progress.animateTo(1f,tween(if(enabled)320 else 0,easing=FastOutSlowInEasing))
+  }
+  PredictiveBackHandler(enabled=!closing){events->
+   returning=true
+   try{
+    events.collect{event->if(enabled)progress.snapTo(1f-event.progress.coerceIn(0f,1f))}
+    close()
+   }catch(e:CancellationException){
+    if(!closing)scope.launch{
+     if(enabled)progress.animateTo(1f,tween(180,easing=FastOutSlowInEasing))
+     returning=false
+    }
+    throw e
+   }
+  }
+  Box(Modifier.fillMaxSize().onGloballyPositioned{host=it.marketPhotoOnScreen(dialogView)}){
+   val frame=host
+   val f=progress.value.coerceIn(0f,1f)
+   val crosses=enabled&&preview!=null&&origin!=null&&frame!=null&&
+    origin.top>=frame.top&&origin.bottom<=frame.bottom&&origin.left>=frame.left-1f&&origin.right<=frame.right+1f&&(!returning||!moved)
+   val sceneAlpha=if(!enabled)1f else if(crosses)((f-.34f)/.66f).coerceIn(0f,1f) else f
+   Surface(Modifier.fillMaxSize().nestedScroll(watchScroll).graphicsLayer{alpha=sceneAlpha},color=MaterialTheme.colorScheme.background){
+    MarketNativeDetail(api,record,locale,preview,externalLauncher,close)
+   }
+   if(crosses&&f<1f&&preview!=null&&origin!=null&&frame!=null){
+    val left=marketPhotoMix(origin.left-frame.left,0f,f)
+    val top=marketPhotoMix(origin.top-frame.top,0f,f)
+    val width=marketPhotoMix(origin.width,frame.width,f)
+    val height=marketPhotoMix(origin.height,photoHeight,f)
+    Image(preview.asImageBitmap(),contentDescription=null,contentScale=ContentScale.Crop,
+     modifier=Modifier.absoluteOffset{IntOffset(left.roundToInt(),top.roundToInt())}
+      .size(with(density){width.toDp()},with(density){height.toDp()})
+      .graphicsLayer{alpha=(1f-((f-.78f)/.22f)).coerceIn(0f,1f)}
+      .testTag("living-market-photo-transition"))
+   }
+  }
+ }
 }
 
 @Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String,externalLauncher:((android.content.Intent)->Unit)?=null){
