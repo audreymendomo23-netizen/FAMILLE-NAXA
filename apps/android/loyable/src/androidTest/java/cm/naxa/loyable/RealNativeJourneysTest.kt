@@ -184,26 +184,32 @@ class RealNativeJourneysTest{
   val f=fixture();val p=f.getJSONObject("services");val api=api(f)
   fun login(role:String):NativeSession{val a=p.getJSONObject(role);return api.login(a.getString("login"),a.getString("password"),true)}
   val tenant=login("tenant");val owner=login("owner");val staff=login("staff");val lease=p.getString("lease")
-  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){TenantDossiers(api,tenant,"fr",showSummary=false)}}}
-  readyTag("n5-lease-"+lease);rule.onNodeWithTag("n5-lease-"+lease).performScrollTo().performClick()
-  fill("n5-title","Fuite fixture CI");fill("n5-description","Fuite sous le lavabo du logement de qualification.")
-  readyTag("n5-send");rule.onNodeWithTag("n5-send").performScrollTo().performClick()
-  visible("Reçu")
-  val reports=api.property(tenant,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows")
-  assertEquals(1,reports.length());val id=reports.getJSONObject(0).getString("id")
-  rule.onNodeWithTag("n5-report-"+id).assertExists()
-  fun transition(actor:NativeSession,op:String,state:String,extra:Pair<String,String>?=null){
-   val body=JSONObject().put("record_id",id).put("event_id",java.util.UUID.randomUUID().toString()).put("confirmed",true).put("note","Synthetic authorized fixture reason")
-   extra?.let{body.put(it.first,it.second)}
-   assertEquals(state,api.b5Page(actor,op,body).getString("state"))
+  val current=mutableStateOf(tenant)
+  rule.setContent{MaterialTheme{key(current.value.member){Column(Modifier.verticalScroll(rememberScrollState())){if(current.value.role=="tenant")TenantDossiers(api,current.value,"fr",showSummary=false) else B5Pages(api,current.value,"fr",pageIds=setOf("maintenance"))}}}}
+  fun tap(tag:String){readyTag(tag);rule.onNodeWithTag(tag).performScrollTo().performClick()}
+  tap("n5-lease-"+lease);fill("n5-title","Fuite fixture CI");fill("n5-description","Fuite sous le lavabo du logement de qualification.");tap("n5-send");visible("Reçu")
+  fun reports()=api.property(tenant,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows")
+  val initial=reports();assertEquals(1,initial.length());val id=initial.getJSONObject(0).getString("id");rule.onNodeWithTag("n5-report-"+id).assertExists()
+  fun switch(actor:NativeSession){rule.runOnIdle{current.value=actor};tap("living-service-maintenance");click("Rechercher / actualiser");readyTag("maintenance-select-"+id)}
+  fun transition(op:String,state:String,extra:Pair<String,String>?=null){
+   tap("maintenance-select-"+id);tap("maintenance-action-"+op)
+   if(op=="n5_maintenance_triage")click("Normale")
+   extra?.let{fill("b5-field-"+it.first,it.second)}
+   fill("b5-field-note","Motif de qualification autorisé")
+   tap("maintenance-confirm");tap("maintenance-submit")
+   visible("Action confirmée par le serveur: "+state)
+   readyTag("maintenance-select-"+id)
+   assertEquals(state,reports().getJSONObject(0).getString("state"))
   }
-  fun refreshState(label:String){readyTag("n5-reports-refresh");rule.onNodeWithTag("n5-reports-refresh").performScrollTo().performClick();rule.waitUntil(20000){rule.onAllNodes(hasText(label) and hasAnyAncestor(hasTestTag("n5-report-"+id)),useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}}
-  transition(owner,"n5_maintenance_triage","qualified","priority" to "normal");refreshState("Qualifié")
-  transition(owner,"n5_maintenance_assign","assigned","assignee_id" to staff.member);refreshState("Affecté")
-  transition(staff,"n5_maintenance_start","in_progress");refreshState("En cours")
-  transition(staff,"n5_maintenance_complete","work_completed");refreshState("Intervention terminée")
-  transition(owner,"n5_maintenance_close","closed");refreshState("Clôturé")
-  assertEquals("closed",api.property(tenant,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows").getJSONObject(0).getString("state"))
+  switch(owner);transition("n5_maintenance_triage","qualified");transition("n5_maintenance_assign","assigned","assignee_id" to staff.member)
+  switch(staff);rule.onNodeWithTag("maintenance-select-"+id).performScrollTo().performClick();rule.onNodeWithTag("maintenance-action-n5_maintenance_close").assertDoesNotExist()
+  transition("n5_maintenance_start","in_progress");transition("n5_maintenance_complete","work_completed")
+  switch(owner);transition("n5_maintenance_rework","rework_requested")
+  switch(staff);transition("n5_maintenance_start","in_progress");transition("n5_maintenance_complete","work_completed")
+  switch(owner);transition("n5_maintenance_close","closed")
+  rule.runOnIdle{current.value=tenant};tap("n5-lease-"+lease);tap("n5-reports-refresh")
+  rule.waitUntil(20000){rule.onAllNodes(hasText("Clôturé") and hasAnyAncestor(hasTestTag("n5-report-"+id)),useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
+  assertEquals("closed",reports().getJSONObject(0).getString("state"))
  }
  @Test fun supportNativeLifecycle(){
   val f=fixture();val p=f.getJSONObject("services");val api=api(f)
