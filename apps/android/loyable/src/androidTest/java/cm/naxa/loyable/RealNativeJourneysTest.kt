@@ -434,7 +434,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    readyTag("rent-declaration-empty")
    rule.onNodeWithTag("rent-declaration-form").assertDoesNotExist()
    rule.onNodeWithTag("rent-declaration-submit").assertDoesNotExist()
-   rule.onNodeWithTag("rent-declaration-empty").performScrollTo().assertIsDisplayed()
+   val emptyState=rule.onNodeWithTag("rent-declaration-empty").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+   val dockBottom=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot.bottom
+   assertTrue("The empty declaration must fit in the upper half without a scroll",emptyState.bottom<=dockBottom*0.58f)
    captureLivingPng("tenant-declaration-form.png")
   }
   rule.onNodeWithTag("living-nav-0").performClick()
