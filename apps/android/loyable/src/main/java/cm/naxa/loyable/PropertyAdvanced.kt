@@ -5,11 +5,13 @@ import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -172,8 +174,51 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  rows("contracts").forEach{r->Text(r.getString("created_at")+" — "+r.getString("mime")+" — "+r.getInt("byte_count")+" B");if(!r.optBoolean("revoked")){Button(enabled=!busy,onClick={run("contract_get",json("contract_id" to r.getString("id")),false)}){Text(t[15])};if(owner)OutlinedButton(enabled=!busy,onClick={run("contract_revoke",json("contract_id" to r.getString("id")))}){Text(t[16])}}}
  pendingDocument?.let{r->Button(enabled=!busy,onClick={exportBytes=Base64.decode(r.getString("content"),Base64.DEFAULT);val ext=when(r.getString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};save.launch("LOYABLE_Contrat_"+r.getString("id")+"."+ext);pendingDocument=null}){Text(t[15]+" — "+r.getString("mime"))}}
  }
- 1->{if(!owner){choices(t[9],dues,due,{due=it},::dueName);field(t[10],"advanced-amount",amount){amount=it};channels();field(t[12],"advanced-ref",reference){reference=it};Button(enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank(),onClick={run("declare_rent",json("due_id" to due,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))}){Text(t[17])}}else{field(t[20],"advanced-note",note){note=it};check(t[13])}
- rows("declarations").forEach{r->Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA — "+r.getString("state"));if(!r.isNull("decision_note"))Text(proofCopy[3]+" : "+r.getString("decision_note"));if(!r.isNull("proof_id"))Button(enabled=!busy,onClick={run("proof_get",json("declaration_id" to r.getString("id"),"proof_id" to r.getString("proof_id")),false)}){Text(proofCopy[2])};if(!owner&&r.getString("state")=="pending"&&r.isNull("proof_id"))Button(enabled=!busy,onClick={proofTarget=r.getString("id");uploadProof.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(proofCopy[0])};if(owner&&r.getString("state")=="pending"){Button(enabled=!busy&&confirmed&&note.trim().length>=10,onClick={run("decide_declaration",json("declaration_id" to r.getString("id"),"decision" to "confirmed","confirmed" to true,"note" to note.trim()))}){Text(t[18])};OutlinedButton(enabled=!busy&&note.trim().length>=10,onClick={run("decide_declaration",json("declaration_id" to r.getString("id"),"decision" to "rejected","note" to note.trim()))}){Text(t[19])}}}
+ 1->{
+   if(!owner){
+    RentDeclarationSection(t[17],Modifier.testTag("rent-declaration-form")){
+     choices(t[9],dues,due,{due=it},::dueName);OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
+      keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
+      modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
+     Text(t[11],style=MaterialTheme.typography.titleSmall)
+     val labels=when(locale){
+      "en"->listOf("Cash","MTN MoMo","Orange Money")
+      "ff-CM"->listOf("Ceede e junngo","MTN MoMo","Orange Money")
+      else->listOf("Espèces","MTN MoMo","Orange Money")
+     }
+     listOf("cash","mtn_momo","orange_money").forEachIndexed{i,value->
+      LivingChoice(labels[i],channel==value,!busy,{channel=value},Modifier.fillMaxWidth())
+     };field(t[12],"advanced-ref",reference){reference=it}
+     Button(modifier=Modifier.fillMaxWidth().testTag("rent-declaration-submit"),enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank(),onClick={run("declare_rent",json("due_id" to due,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))}){Text(t[17])}
+    }
+   }else{
+    RentDeclarationSection(t[3],Modifier.testTag("rent-declaration-review")){field(t[20],"advanced-note",note){note=it};check(t[13])}
+   }
+   val declarations=rows("declarations")
+   if(declarations.isEmpty()) Text(when(locale){
+    "en"->"No payment declarations."
+    "ff-CM"->"Alaa hollirde njoɓdi."
+    else->"Aucune déclaration de paiement."
+   },style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   declarations.forEach{r->
+    val id=r.getString("id")
+    val state=r.getString("state")
+    val userStatus=when(state){
+     "pending"->reqCopy[11]
+     "confirmed"->when(locale){"en"->"Confirmed";"ff-CM"->"Tabbitaama";else->"Confirmée"}
+     "rejected"->reqCopy[13]
+     else->"•"
+    }
+    key(id){
+     RentDeclarationSection(r.getString("reference"),Modifier.testTag("rent-declaration-card-"+id)){
+      Text(r.getLong("amount").toString()+" FCFA",style=MaterialTheme.typography.titleLarge)
+      Text(userStatus,modifier=Modifier.testTag("rent-declaration-status-"+id),
+       color=if(state=="rejected")MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+       style=MaterialTheme.typography.labelLarge)
+      if(!r.isNull("decision_note"))Text(proofCopy[3]+" : "+r.getString("decision_note"));if(!r.isNull("proof_id"))Button(enabled=!busy,onClick={run("proof_get",json("declaration_id" to r.getString("id"),"proof_id" to r.getString("proof_id")),false)}){Text(proofCopy[2])};if(!owner&&r.getString("state")=="pending"&&r.isNull("proof_id"))Button(enabled=!busy,onClick={proofTarget=r.getString("id");uploadProof.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(proofCopy[0])};if(owner&&r.getString("state")=="pending"){Button(enabled=!busy&&confirmed&&note.trim().length>=10,onClick={run("decide_declaration",json("declaration_id" to r.getString("id"),"decision" to "confirmed","confirmed" to true,"note" to note.trim()))}){Text(t[18])};OutlinedButton(enabled=!busy&&note.trim().length>=10,onClick={run("decide_declaration",json("declaration_id" to r.getString("id"),"decision" to "rejected","note" to note.trim()))}){Text(t[19])}}
+     }
+    }
+   }
  }
  2->{choices(t[8],leases,lease,{lease=it;allocations=listOf("" to "","" to "")},::leaseName);channels();field(t[12],"advanced-ref",reference){reference=it};val eligible=dues.filter{it.getString("lease_id")==lease}
  allocations.forEachIndexed{i,p->choices(t[9]+" "+(i+1),eligible,p.first,{id->allocations=allocations.mapIndexed{j,x->if(j==i)id to x.second else x}},::dueName);field(t[10]+" "+(i+1),"advanced-allocation-"+i,p.second){v->allocations=allocations.mapIndexed{j,x->if(j==i)x.first to v else x}};if(allocations.size>2)OutlinedButton(enabled=!busy,onClick={allocations=allocations.filterIndexed{j,_->j!=i}}){Text(t[36])}}
@@ -207,6 +252,15 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  }
  if(tab==1)pendingProof?.let{r->Button(enabled=!busy,onClick={exportBytes=Base64.decode(r.getString("content"),Base64.DEFAULT);val ext=when(r.getString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};save.launch("LOYABLE_Justificatif_"+r.getString("id")+"."+ext);pendingProof=null}){Text(proofCopy[2]+" — "+r.getString("mime"))}}
  if(msg.isNotEmpty())Text(msg)
+}
+
+@Composable private fun RentDeclarationSection(title:String,modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){
+ Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceVariant){
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Text(title,style=MaterialTheme.typography.titleMedium)
+   content()
+  }
+ }
 }
 
 internal fun reminderMessage(r:JSONObject):String{val labels=when(r.optString("message_locale")){"en"->listOf("Hello, a friendly reminder about your rent.","Your rent payment remains outstanding.","Please settle your outstanding rent.","Due date","Outstanding balance","Please contact your landlord.","Draft formal notice — review before sending.");"ff-CM"->listOf("Jam, min tintinii maa njoɓdi suudu.","Njoɓdi suudu heddii.","Tiiɗno yoɓ njoɓdi heddiiɗi.","Ñalngu","Ko heddii","Jokkondir jom suudu.","Ɓatakuru tintinol — ƴeewto hade neldol.");else->listOf("Bonjour, petit rappel concernant votre loyer.","Votre échéance de loyer reste impayée.","Nous vous demandons de régulariser votre loyer.","Échéance","Solde à régulariser","Merci de contacter votre bailleur.","Projet de mise en demeure — à vérifier avant envoi.")};return (if(r.getInt("level")==3)labels[6]+"\n" else "")+labels[when(r.optString("tone")){"firm"->2;"neutral"->1;else->0}]+"\n"+labels[3]+" : "+r.getString("due_on")+"\n"+labels[4]+" : "+r.getLong("balance")+" FCFA.\n"+labels[5]}

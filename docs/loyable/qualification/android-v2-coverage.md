@@ -34,3 +34,10 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 ### Contrôle du premier candidat V2
 - Tentative 2 du run 48918254037 : compilation et unitaires réussis ; 8/10 parcours instrumentés passent. Les deux accueils s’arrêtent sur la taille mesurée des commandes d'en-tête (48 dp exigés). Les captures d’accueil n’ont pas été produites ; ne pas considérer le design V2 comme accepté visuellement.
 - Correction : dimension explicite 48 dp pour les trois commandes tactiles, assertion inchangée avec diagnostic par bouton. Recette groupée avec Services, Finances, Patrimoine et modules transverses à exécuter ensuite.
+
+### Corps d’écran : déclaration de loyer
+- Refonte du formulaire locataire et des cartes de suivi : clavier numérique, libellés des canaux, état vide, montant et statut séparés de la référence. Bailleur : motif et confirmation de l’encaissement toujours requis. Pièces jointes et mutations inchangées. Preuves émulateur et appareil à obtenir.
+
+### Recette du candidat 07946d90
+- Run 48921919308 : compilation et unitaires verts, 9/10 parcours émulateur, aucun ignoré. Les deux accueils passent le contrôle de la taille tactile. Le seul écart est l’assertion sur l’onglet Quittances au retour dans Loyers, après ouverture explicite des Déclarations depuis l’accueil.
+- Sélection locale explicite et limitée à la session autorisée. Le test distingue arrivée initiale sur Quittances, ouverture depuis le raccourci et conservation du sous-onglet au retour, puis exige de pouvoir basculer vers Quittances. Recette de cette correction à exécuter.

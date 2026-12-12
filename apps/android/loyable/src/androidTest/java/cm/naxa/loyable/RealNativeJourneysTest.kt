@@ -187,7 +187,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertArrayEquals(bytes,android.util.Base64.decode(api.property(ts,"contract_get",JSONObject().put("contract_id",ct)).getString("content"),android.util.Base64.DEFAULT))
   api.property(s,"contract_revoke",event("contract_id" to ct));try{api.property(ts,"contract_get",JSONObject().put("contract_id",ct));fail("Revoked contract readable")}catch(_:Exception){}
   val dec=api.property(ts,"declare_rent",event("due_id" to ar,"amount" to 10000,"channel" to "cash","reference" to "NATIVE-DECL-01")).getString("id");val proofId=java.util.UUID.randomUUID().toString();api.property(ts,"proof_put",JSONObject().put("declaration_id",dec).put("proof_id",proofId).put("mime","application/pdf").put("content",android.util.Base64.encodeToString(bytes,android.util.Base64.NO_WRAP)));assertArrayEquals(bytes,android.util.Base64.decode(api.property(s,"proof_get",JSONObject().put("declaration_id",dec).put("proof_id",proofId)).getString("content"),android.util.Base64.DEFAULT))
-  refreshAdvanced();advancedTab(1);visible("NATIVE-DECL-01 — 10000 FCFA — pending");fill("advanced-note","Native fixture actual receipt");rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Confirmer la déclaration");visible("NATIVE-DECL-01 — 10000 FCFA — confirmed")
+  refreshAdvanced();advancedTab(1);visible("NATIVE-DECL-01");visible("En attente");rule.onNodeWithTag("rent-declaration-review").assertExists();rule.onNodeWithText("Confirmer la déclaration").assertIsNotEnabled();fill("advanced-note","Native fixture actual receipt");rule.onNodeWithText("Confirmer la déclaration").assertIsNotEnabled();rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Confirmer la déclaration");visible("Confirmée");rule.onNodeWithTag("rent-declaration-status-"+dec).assertExists()
   advancedTab(3);rule.onNodeWithTag("advanced-choice-Échéance-"+ar).performScrollTo().performClick();click("Préparer la relance");click("Approuver la relance");visible("Niveau de relance 1 — 70000 FCFA — approved");click("Publier dans l’espace locataire");visible("Publiée");val tr=api.property(ts,"bulk_list").getJSONArray("reminders").getJSONObject(0).getString("id");api.property(ts,"read_rent_reminder",event("reminder_id" to tr));refreshAdvanced();visible("Publiée — Lue")
   advancedTab(2);rule.onNodeWithTag("advanced-choice-Bail-"+lease).performScrollTo().performClick();fill("advanced-ref","NATIVE-BATCH-01");rule.onNodeWithTag("advanced-choice-Échéance 1-"+ar).performScrollTo().performClick();fill("advanced-allocation-0","5000");rule.onNodeWithTag("advanced-choice-Échéance 2-"+jn).performScrollTo().performClick();fill("advanced-allocation-1","5000");rule.onNodeWithTag("advanced-confirm").performScrollTo().performClick();click("Confirmer la ventilation");visible("NATIVE-BATCH-01 — 10000 FCFA")
   advancedTab(6);rule.onNodeWithTag("advanced-choice-advance-lease-"+lease).performScrollTo().performClick();fill("advance-amount","15000");fill("advance-ref","NATIVE-ADVANCE-01");rule.onNodeWithTag("advance-confirm").performScrollTo().performClick();click("Enregistrer l’avance");visible("Solde d’avance : 15000 FCFA");val aid=api.property(s,"bulk_list").getJSONArray("advances").getJSONObject(0).getString("id");rule.onNodeWithTag("advanced-choice-advance-"+aid).performScrollTo().performClick();rule.onNodeWithTag("advanced-choice-advance-due-"+ar).performScrollTo().performClick();fill("advance-allocate-amount","5000");click("Affecter l’avance");visible("Solde d’avance : 10000 FCFA");assertEquals(10000L,api.property(ts,"bulk_list").getJSONArray("advances").getJSONObject(0).getLong("balance"))
@@ -422,6 +422,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
   if(role=="tenant"){
+   rule.onNodeWithTag("living-nav-2").performClick()
+   rule.waitForIdle()
+   rule.onNodeWithTag("tenant-rent-documents").assertIsSelected()
+   rule.onNodeWithTag("living-nav-0").performClick()
+   rule.waitForIdle()
    firstHomeAction.performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("tenant-rent-declarations").assertIsSelected()
@@ -444,7 +449,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     rule.onNodeWithTag(tag).assertExists()
     captureLivingPng(listOf("","tenant-home.png","tenant-rent.png","tenant-services.png","tenant-account.png")[destination])
     if(destination==2){
-     rule.onNodeWithTag("tenant-rent-documents").assertIsDisplayed().assertIsSelected()
+     rule.onNodeWithTag("tenant-rent-declarations").assertIsDisplayed().assertIsSelected()
+     rule.onNodeWithTag("tenant-rent-declarations-panel").assertExists()
+     rule.onNodeWithTag("tenant-rent-documents").performClick().assertIsSelected()
      rule.onNodeWithTag("tenant-rent-documents-panel").assertExists()
      rule.onNodeWithTag("tenant-rent-declarations-panel").assertDoesNotExist()
      rule.onNodeWithTag("tenant-rent-declarations").assertIsDisplayed().performClick().assertIsSelected()

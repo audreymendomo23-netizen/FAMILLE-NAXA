@@ -447,6 +447,7 @@ class MainActivity:ComponentActivity(){
   val serviceB5Memory=remember(localScope(s),s.role,lockGeneration){B5RootMemory()}
   val propertyAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.propertyAdvanced).firstOrNull()?:0)}
   val financeAdvancedDraft=remember(localScope(s),s.role,lockGeneration){PropertyAdvancedDraft(livingAdvancedTabs(owner,LivingSections.financeAdvanced).firstOrNull()?:0)}
+  var tenantDeclarationsSelected by remember(localScope(s),s.role,lockGeneration){mutableStateOf(false)}
   LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
   when(destination){
   LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
@@ -501,22 +502,21 @@ class MainActivity:ComponentActivity(){
      LivingFocusedModule("rent",secondaryRequest.takeIf{selectedNav==2}){ReceiptHistory(api,s,legacyLocale,storyVisible=selectedNav==2&&activeDirect==null)}
     }else{
      val rentShortcut=secondaryRequest.takeIf{selectedNav==2}
-     var showDeclarations by remember { mutableStateOf(false) }
-     LaunchedEffect(rentShortcut){ if(rentShortcut!=null)showDeclarations=rentShortcut.first==LivingShortcut.DECLARATION.id }
+     LaunchedEffect(rentShortcut){ if(rentShortcut!=null)tenantDeclarationsSelected=rentShortcut.first==LivingShortcut.DECLARATION.id }
      val documentsLabel=when(locale){"en"->"Receipts";"ar"->"الإيصالات";"ff-CM"->"Seedeeji";else->"Quittances"}
      val declarationsLabel=when(locale){"en"->"Declarations";"ar"->"التصريحات";"ff-CM"->"Hollirde";else->"Déclarations"}
-     TabRow(selectedTabIndex=if(showDeclarations)1 else 0,modifier=Modifier.testTag("tenant-rent-card")){
-      Tab(selected=!showDeclarations,onClick={showDeclarations=false},text={Text(documentsLabel)},modifier=Modifier.testTag("tenant-rent-documents"))
-      Tab(selected=showDeclarations,onClick={showDeclarations=true},text={Text(declarationsLabel)},modifier=Modifier.testTag("tenant-rent-declarations"))
+     TabRow(selectedTabIndex=if(tenantDeclarationsSelected)1 else 0,modifier=Modifier.testTag("tenant-rent-card")){
+      Tab(selected=!tenantDeclarationsSelected,onClick={tenantDeclarationsSelected=false},text={Text(documentsLabel)},modifier=Modifier.testTag("tenant-rent-documents"))
+      Tab(selected=tenantDeclarationsSelected,onClick={tenantDeclarationsSelected=true},text={Text(declarationsLabel)},modifier=Modifier.testTag("tenant-rent-declarations"))
      }
-     if(showDeclarations){
+     if(tenantDeclarationsSelected){
       Box(Modifier.testTag("tenant-rent-declarations-panel")){
        LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft)}
       }
      }else{
       Box(Modifier.testTag("tenant-rent-documents-panel")){
        Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
-        LivingFocusedModule("rent",rentShortcut){ReceiptHistory(api,s,legacyLocale,storyVisible=selectedNav==2&&activeDirect==null&&!showDeclarations)}
+        LivingFocusedModule("rent",rentShortcut){ReceiptHistory(api,s,legacyLocale,storyVisible=selectedNav==2&&activeDirect==null&&!tenantDeclarationsSelected)}
         LoyableModule{ReceiptArchive(api,s,legacyLocale)}
        }
       }
