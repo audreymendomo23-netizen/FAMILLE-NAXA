@@ -261,11 +261,10 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  }
  else rows.forEach{r->LivingRecord{page.columns.forEach{(k,fr,eg)->if(r.has(k)&&!r.isNull(k)&&(r.opt(k) is String||r.opt(k) is Number))Text((b5Label(locale,eg,fr))+": "+r.optString(k),style=if(k in setOf("title","name","rent","amount"))MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurface)};if(s!=null&&page.id in setOf("listings","assisted")&&selected==r.getString("id")&&s.role in setOf("owner","publisher"))key(selected){LoyableAttachments(api,s,locale,"listing_photo",selected)};if(page.id=="messages"){val history=r.optJSONArray("messages");if(history!=null){Text(b5Label(locale,"Message history","Historique des messages"));for(i in 0 until history.length()){val msg=history.getJSONObject(i);Text((if(msg.optString("author_role")=="provider"){b5Label(locale,"Provider","Prestataire")}else{b5Label(locale,"Landlord","Bailleur")})+": "+msg.optString("body"));Text(msg.optString("created_at")+" — "+msg.optString("state"))}}};if(page.op=="n5_maintenance_inbox"&&s!=null)key(r.getString("id")){MaintenanceFollowup(api,s,locale,r.getString("id"))};if(page.actions.any{it.selected})TextButton(enabled=!busy,onClick={selected=r.getString("id");actionOp=null;confirmed=false}){Text((b5Label(locale,"Select","Sélectionner"))+(if(selected==r.getString("id"))" ✓" else ""))}}}
  if(page.id=="market")detail?.let{d->key(d.getString("id")){
-  androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
-   Surface(modifier=Modifier.fillMaxWidth(.94f).fillMaxHeight(.9f),shape=MaterialTheme.shapes.large){
-    Column(Modifier.verticalScroll(rememberScrollState()).testTag("living-market-detail-window")){
-     LivingDetailReveal{MarketNativeDetail(api,d,locale,covers[d.getString("id")]){detail=null}}
-    }
+  androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,
+   decorFitsSystemWindows=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
+   Surface(modifier=Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
+    MarketNativeDetail(api,d,locale,covers[d.getString("id")]){detail=null}
    }
   }
  }}

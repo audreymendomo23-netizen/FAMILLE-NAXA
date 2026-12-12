@@ -653,9 +653,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val panel=rule.onNodeWithTag("owner-property-create-panel",useUnmergedTree=true)
    panel.assertIsDisplayed()
    val panelTop=panel.fetchSemanticsNode().boundsInRoot.top
-   val tabsTop=rule.onNodeWithTag("living-property-destinations",useUnmergedTree=true).fetchSemanticsNode().boundsInRoot.top
    val viewport=rule.onNodeWithTag("living-content-viewport").fetchSemanticsNode().boundsInRoot
-   assertTrue("Creation must start before the secondary tabs and above the midpoint",panelTop<tabsTop&&panelTop<=viewport.top+viewport.height/2f)
+   val create=rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsDisplayed()
+   val actionBounds=create.fetchSemanticsNode().boundsInRoot
+   assertTrue("Creation must start in the upper half and keep its action visible without scrolling",
+    panelTop>=viewport.top&&panelTop<=viewport.top+viewport.height/2f&&actionBounds.bottom<=viewport.bottom+1f&&actionBounds.height>0f)
    captureLivingPng("owner-property-shortcut-form.png")
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()

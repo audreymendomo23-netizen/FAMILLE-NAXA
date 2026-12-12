@@ -6,6 +6,19 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -71,15 +84,62 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   }catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
   photosFinished=true
  }
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).padding(horizontal=8.dp)){Text(t("Retour aux annonces","Back to listings","العودة إلى الإعلانات"))}
-  val cover=if(photosFinished)photos.firstOrNull() else preview
-  when{
-   cover!=null->Image(cover.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),
-    modifier=Modifier.fillMaxWidth().aspectRatio(16f/9f).testTag("living-market-cover"),contentScale=ContentScale.Crop)
-   !photosFinished->LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f/9f))
+ val cover=if(photosFinished)photos.firstOrNull() else preview
+ val scroll=rememberScrollState()
+ val heroHeight=205.dp
+ val density=LocalDensity.current
+ val statusPx=WindowInsets.statusBars.getTop(density)
+ val onPhoto=cover!=null&&scroll.value<(with(density){heroHeight.roundToPx()}-statusPx).coerceAtLeast(0)
+ val window=(LocalView.current.parent as? DialogWindowProvider)?.window
+ val background=MaterialTheme.colorScheme.background
+ val lightBars=background.luminance()>.5f
+ SideEffect{
+  window?.let{w->
+   @Suppress("DEPRECATION")
+   w.statusBarColor=android.graphics.Color.TRANSPARENT
+   if(android.os.Build.VERSION.SDK_INT>=29)w.isStatusBarContrastEnforced=false
+   val bars=WindowCompat.getInsetsController(w,w.decorView)
+   bars.isAppearanceLightStatusBars=lightBars&&!onPhoto
+   bars.isAppearanceLightNavigationBars=lightBars
   }
-  Column(Modifier.fillMaxWidth().padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ }
+ var optionsOpen by remember(id){mutableStateOf(false)}
+ val link=marketCanonicalLink(id)
+ val shareLabel=t("Partager sur WhatsApp","Share on WhatsApp","مشاركة عبر واتساب")
+ val share:(String)->Unit={url->launchIntent(Intent(Intent.ACTION_VIEW,wa("",d.optString("title")+" · "+d.optString("rent")+" FCFA · "+d.optString("city")+" "+d.optString("neighborhood")+"\n"+url)))}
+ val backLabel=t("Retour aux annonces","Back to listings","العودة إلى الإعلانات")
+ val optionsLabel=t("Actions de l’annonce","Listing actions","إجراءات الإعلان")
+ @Composable fun controls(overImage:Boolean){
+  Row(Modifier.fillMaxWidth().statusBarsPadding().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=10.dp,vertical=4.dp),
+   horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+   val tone=if(overImage)Color.White.copy(alpha=.92f) else MaterialTheme.colorScheme.surface
+   val iconInk=if(overImage)Color(0xFF13294D) else MaterialTheme.colorScheme.onSurface
+   Surface(shape=MaterialTheme.shapes.medium,color=tone,contentColor=iconInk){
+    IconButton(onClick=onClose,modifier=Modifier.size(48.dp).testTag("living-market-hero-back").semantics{contentDescription=backLabel}){Text("‹",style=MaterialTheme.typography.headlineSmall)}
+   }
+   if(link!=null)Box{
+    Surface(shape=MaterialTheme.shapes.medium,color=tone,contentColor=iconInk){
+     IconButton(onClick={optionsOpen=true},modifier=Modifier.size(48.dp).testTag("living-market-hero-options").semantics{contentDescription=optionsLabel}){Text("⋮",style=MaterialTheme.typography.titleLarge)}
+    }
+    DropdownMenu(expanded=optionsOpen,onDismissRequest={optionsOpen=false}){
+     DropdownMenuItem(text={Text(shareLabel)},onClick={optionsOpen=false;share(link)})
+    }
+   }
+  }
+ }
+ Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().testTag("living-market-detail-window"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  if(cover!=null){
+   Box(Modifier.fillMaxWidth().height(heroHeight).testTag("living-market-hero-edge")){
+    Image(cover.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),
+     modifier=Modifier.matchParentSize().testTag("living-market-cover"),contentScale=ContentScale.Crop)
+    Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha=.66f),.55f to Color.Transparent,1f to Color.Transparent)))
+    controls(true)
+   }
+  }else{
+   controls(false)
+   if(!photosFinished)LivingSkeletonBlock(Modifier.fillMaxWidth().height(140.dp))
+  }
+  Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
    Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
@@ -94,7 +154,6 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   }
   val phone=valOf("public_phone");if(phone.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))}){Text(t("Appeler","Call","اتصال"))}
   val whatsapp=valOf("public_whatsapp");if(whatsapp.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))}){Text("WhatsApp")}
-  marketCanonicalLink(id)?.let{url->TextButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa("",d.optString("title")+" · "+d.optString("rent")+" FCFA · "+d.optString("city")+" "+d.optString("neighborhood")+"\n"+url)))}){Text(t("Partager sur WhatsApp","Share on WhatsApp","مشاركة عبر واتساب"))}}
   if(d.optBoolean("partner")&&valOf("caution").isNotEmpty()&&valOf("advance_months").isNotEmpty()){
    TextButton(enabled=!busy,onClick={opened=!opened}){Text(t("Faire une proposition","Make an offer","تقديم عرض"))}
    if(opened){
