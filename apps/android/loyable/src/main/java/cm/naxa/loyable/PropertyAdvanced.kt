@@ -226,10 +226,11 @@ internal class PropertyAdvancedDraft(initialTab:Int){
       color=MaterialTheme.colorScheme.surface, border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
       Column(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
        var showDues by remember{mutableStateOf(false)}
+       val selectedDue=dues.firstOrNull{it.getString("id")==due} ?: dues.singleOrNull()
        Box{
         OutlinedButton(onClick={showDues=true},enabled=!busy,
          modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-due-picker")){
-         Text(dues.firstOrNull{it.getString("id")==due}?.let(::dueName) ?: t[9])
+         Text(selectedDue?.let(::dueName) ?: t[9])
         }
         DropdownMenu(expanded=showDues,onDismissRequest={showDues=false}){
          dues.forEach{installment->
@@ -239,9 +240,6 @@ internal class PropertyAdvancedDraft(initialTab:Int){
          }
         }
        }
-       OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
-        keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
-        modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
        val labels=when(locale){
         "en"->listOf("Cash","MTN MoMo","Orange Money")
         "ff-CM"->listOf("Ceede e junngo","MTN MoMo","Orange Money")
@@ -249,21 +247,52 @@ internal class PropertyAdvancedDraft(initialTab:Int){
        }
        val channels=listOf("cash","mtn_momo","orange_money")
        var showChannels by remember{mutableStateOf(false)}
-       Box{
-        OutlinedButton(onClick={showChannels=true},enabled=!busy,
-         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-channel")){
-         Text(t[11]+" : "+labels[channels.indexOf(channel).coerceAtLeast(0)])
-        }
-        DropdownMenu(expanded=showChannels,onDismissRequest={showChannels=false}){
-         channels.forEachIndexed{i,value->
-          DropdownMenuItem(text={Text(labels[i])},onClick={channel=value;showChannels=false},enabled=!busy)
+       @Composable fun amountField(modifier:Modifier){
+        OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
+         keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
+         modifier=modifier.testTag("advanced-amount"))
+       }
+       @Composable fun channelField(modifier:Modifier,compact:Boolean){
+        val label=labels[channels.indexOf(channel).coerceAtLeast(0)]
+        Box(modifier){
+         OutlinedButton(onClick={showChannels=true},enabled=!busy,contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),
+          modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-channel")){
+          Column(horizontalAlignment=androidx.compose.ui.Alignment.CenterHorizontally){
+           if(compact)Text(t[11],style=MaterialTheme.typography.labelSmall)
+           Text(if(compact)label else t[11]+" : "+label)
+          }
+         }
+         DropdownMenu(expanded=showChannels,onDismissRequest={showChannels=false}){
+          channels.forEachIndexed{i,value->
+           DropdownMenuItem(text={Text(labels[i])},onClick={channel=value;showChannels=false},enabled=!busy)
+          }
          }
         }
        }
-       field(t[12],"advanced-ref",reference){reference=it}
-       Button(modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("rent-declaration-submit"),
-        enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank(),
-        onClick={run("declare_rent",json("due_id" to due,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))}){Text(t[17])}
+       BoxWithConstraints(Modifier.fillMaxWidth()){
+        if(maxWidth>=320.dp&&androidx.compose.ui.platform.LocalDensity.current.fontScale<=1.15f){
+         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),
+          verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+          amountField(Modifier.weight(1f))
+          channelField(Modifier.weight(1f),true)
+         }
+        }else Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+         amountField(Modifier.fillMaxWidth())
+         channelField(Modifier.fillMaxWidth(),false)
+        }
+       }
+       OutlinedTextField(reference,{reference=it},label={Text(t[12])},singleLine=true,
+        enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-ref"))
+       Button(modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-submit"),
+        enabled=!busy&&selectedDue!=null&&money(amount)&&reference.isNotBlank(),
+        onClick={
+         selectedDue?.getString("id")?.let{dueId->
+          run("declare_rent",json("due_id" to dueId,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))
+         }
+        }){Text(t[17])}
+       if(locale=="fr"||locale=="en")Text(
+        if(locale=="en")"A declaration is not a payment confirmation." else "Déclarer un paiement ne le confirme pas.",
+        style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
       }
      }
     }
