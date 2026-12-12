@@ -23,7 +23,7 @@ import sys
 
 expected = {
     "centralOperatorRealTotpProvisionAndRecovery", "tenantUniversalAccountAndMembership",
-    "billingRealOwnerInteractions", "propertyRealOwnerJourney", "propertyMutationRecovery",
+    "billingRealOwnerInteractions", "propertyRealOwnerJourney", "propertyMutationRecovery", "maintenanceNativeLifecycle", "supportNativeLifecycle",
     "architectureManagerAssociateRealJourneys", "b5OwnerPagesRealJourneys",
     "livingOwnerDashboardCapture", "livingTenantDashboardCapture",
     "encryptedCopyReadOnlyAndResponsive", "photoDetailNativeWindow",
@@ -57,6 +57,6 @@ if expected != seen or bad or final != -1:
     print("Instrumentation exit code:", final)
     print("Test source frames (without exception payloads):", sorted(source_frames))
     sys.exit(1)
-print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all eleven scenarios ran, none skipped")
+print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all thirteen scenarios ran, none skipped")
 PY
 exit "$status"

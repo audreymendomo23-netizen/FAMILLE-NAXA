@@ -17,6 +17,7 @@ import java.util.UUID
  suspend fun load(){val d=call("n6_maintenance_history",JSONObject());val a=d.getJSONArray("rows");rows=(0 until a.length()).map{a.getJSONObject(it)};state=d.getString("state")}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;status="";scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){rows=emptyList();state="";status=t[18]}finally{busy=false}}}
  val allowed=when{ s.role=="tenant"->if(state=="clarification_requested")listOf("clarification_reply")else emptyList(); state=="closed"->if(s.role=="owner")listOf("tenant_report")else emptyList();state.isEmpty()->emptyList();else->buildList{if(state=="clarification_requested")add("clarification_request");add("internal_note");if(s.role in listOf("owner","manager")&&state in listOf("qualified","assigned","in_progress","rework_requested")){add("visit");add("visit_cancel")};if(state in listOf("in_progress","rework_requested"))add("work_step");if(state in listOf("qualified","assigned","rework_requested"))add("proof_before");if(state=="in_progress"){add("proof_during");add("proof_after")};if(state=="work_completed")add("proof_after")}}
+ LaunchedEffect(id,s.access){run{load()}}
  Text(t[0]);TextButton(enabled=!busy,onClick={run{load()}}){Text(t[1])}
  if(state.isNotEmpty())LoyableAttachments(api,s,locale,"maintenance_proof",id)
  if(state.isNotEmpty()&&s.role in listOf("owner","manager"))MaintenanceReview(api,s,locale,id)

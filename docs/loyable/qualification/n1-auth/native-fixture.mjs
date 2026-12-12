@@ -21,6 +21,19 @@ await post("/rest/v1/ly_auth_personal_tenants",{account_id:propertyTenant.id,per
 await post("/rest/v1/ly_auth_tenant_memberships",{id:propertyMembership,tenant_id:propertyTenant.id,landlord_org_id:propertyOwner.org,site_id:propertySite,created_by:propertyOwner.id,state:"active"});
 await post("/rest/v1/ly_bill_subscription",{org_id:propertyOwner.org,room_count:0,paid_rooms:0,valid_until:new Date(Date.now()+3600000).toISOString()});
 
+// Dedicated service qualification accounts; never share the property/recovery fixtures.
+const serviceOwner=await member("owner","LY-NATIVESVO","Native service owner"),serviceTenant=await member("tenant","LY-NATIVESVT","Native service tenant"),serviceAgent=await member("support","LY-NATIVESVA","Native support agent");
+const serviceSite=crypto.randomUUID(),serviceUnit=crypto.randomUUID(),serviceMembership=crypto.randomUUID(),serviceLease=crypto.randomUUID(),serviceStaffId=crypto.randomUUID(),serviceStaffPassword="ServiceFixture!"+crypto.randomUUID(),serviceStaffAlias="ly-"+serviceStaffId+"@example.invalid";
+await post("/rest/v1/ly_auth_operators",{account_id:serviceAgent.id});
+await post("/rest/v1/ly_auth_sites",{id:serviceSite,org_id:serviceOwner.org,name:"Native service site"});
+await post("/rest/v1/ly_auth_personal_tenants",{account_id:serviceTenant.id,personal_org_id:serviceTenant.org});
+await post("/rest/v1/ly_auth_tenant_memberships",{id:serviceMembership,tenant_id:serviceTenant.id,landlord_org_id:serviceOwner.org,site_id:serviceSite,created_by:serviceOwner.id,state:"active"});
+await post("/rest/v1/ly_bill_subscription",{org_id:serviceOwner.org,room_count:1,paid_rooms:1,valid_until:new Date(Date.now()+3600000).toISOString()});
+await post("/rest/v1/ly_property_unit",{id:serviceUnit,org_id:serviceOwner.org,site_id:serviceSite,label:"Native service unit"});
+await post("/rest/v1/ly_property_lease",{id:serviceLease,org_id:serviceOwner.org,unit_id:serviceUnit,membership_id:serviceMembership,starts_on:new Date(Date.now()-86400000*30).toISOString().slice(0,10),ends_on:new Date(Date.now()+86400000*365).toISOString().slice(0,10),monthly_rent:50000});
+const serviceStaffUser=await post("/auth/v1/admin/users",{email:serviceStaffAlias,password:serviceStaffPassword,email_confirm:true});
+await post("/rest/v1/ly_auth_accounts",{id:serviceStaffId,org_id:serviceOwner.org,auth_user_id:serviceStaffUser.id,login_id:"LY-NATIVESVC",auth_alias:serviceStaffAlias,display_name:"Native service concierge",role_code:"concierge",password_change_required:false,discovery_completed:true,tour_completed:true,accepted_legal_documents:["terms:2026-11-v1","privacy:2026-11-v1"]});
+await post("/rest/v1/ly_auth_scopes",{account_id:serviceStaffId,org_id:serviceOwner.org,site_id:serviceSite});
 // Independent recovery case: no writes to the long property journey's fixture.
 const propertyRecovery=await member("owner","LY-NATIVEREP","Native mutation recovery fixture"),recoverySite=crypto.randomUUID();
 await post("/rest/v1/ly_auth_sites",{id:recoverySite,org_id:propertyRecovery.org,name:"Recovery site"});
@@ -70,5 +83,5 @@ const server=createServer({key:await readFile(process.env.LOYABLE_TEST_TLS_KEY),
  }catch{res.statusCode=400;res.end()}
 });
 await new Promise((ok,fail)=>{server.once("error",fail);server.listen(4444,"127.0.0.1",ok)});
-await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,market:{listing:marketFixture,photo:marketPhoto,unpublished:marketUnpublished},dashboardOwner,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},propertyRecovery:{login:propertyRecovery.login,password:propertyRecovery.password,site:recoverySite},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
+await writeFile(process.env.LOYABLE_NATIVE_FIXTURE,JSON.stringify({anon,market:{listing:marketFixture,photo:marketPhoto,unpublished:marketUnpublished},dashboardOwner,architecture:{owner:architectureOwner,manager:arcManager,associate:arcAssociate,site:arcSite,other:arcOther},services:{owner:serviceOwner,tenant:serviceTenant,agent:serviceAgent,staff:{id:serviceStaffId,login:"LY-NATIVESVC",password:serviceStaffPassword},lease:serviceLease},propertyRecovery:{login:propertyRecovery.login,password:propertyRecovery.password,site:recoverySite},property:{login:propertyOwner.login,password:propertyOwner.password,site:propertySite,emptySite,membership:propertyMembership,tenantLogin:propertyTenant.login,tenantPassword:propertyTenant.password},billing:{login:billOwner.login,password:billOwner.password},operator:{login:operator.login,password:operator.password},landlord:{login:landlord.login,password:landlord.password},recovery:{login:recovery.login,password:recovery.password}}),{mode:0o600});
 console.log("LOYABLE_NATIVE_FIXTURE_READY");

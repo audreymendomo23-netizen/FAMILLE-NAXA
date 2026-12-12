@@ -180,6 +180,54 @@ class RealNativeJourneysTest{
   val remaining=kotlinx.coroutines.runBlocking{db.events().pending(s.org,s.member,s.device)}
   assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
  }
+ @Test fun maintenanceNativeLifecycle(){
+  val f=fixture();val p=f.getJSONObject("services");val api=api(f)
+  fun login(role:String):NativeSession{val a=p.getJSONObject(role);return api.login(a.getString("login"),a.getString("password"),true)}
+  val tenant=login("tenant");val owner=login("owner");val staff=login("staff");val lease=p.getString("lease")
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){TenantDossiers(api,tenant,"fr",showSummary=false)}}}
+  readyTag("n5-lease-"+lease);rule.onNodeWithTag("n5-lease-"+lease).performScrollTo().performClick()
+  fill("n5-title","Fuite fixture CI");fill("n5-description","Fuite sous le lavabo du logement de qualification.")
+  readyTag("n5-send");rule.onNodeWithTag("n5-send").performScrollTo().performClick()
+  visible("Reçu")
+  val reports=api.property(tenant,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows")
+  assertEquals(1,reports.length());val id=reports.getJSONObject(0).getString("id")
+  rule.onNodeWithTag("n5-report-"+id).assertExists()
+  fun transition(actor:NativeSession,op:String,state:String,extra:Pair<String,String>?=null){
+   val body=JSONObject().put("record_id",id).put("event_id",java.util.UUID.randomUUID().toString()).put("confirmed",true).put("note","Synthetic authorized fixture reason")
+   extra?.let{body.put(it.first,it.second)}
+   assertEquals(state,api.b5Page(actor,op,body).getString("state"))
+  }
+  fun refreshState(label:String){readyTag("n5-reports-refresh");rule.onNodeWithTag("n5-reports-refresh").performScrollTo().performClick();rule.waitUntil(20000){rule.onAllNodes(hasText(label) and hasAnyAncestor(hasTestTag("n5-report-"+id)),useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}}
+  transition(owner,"n5_maintenance_triage","qualified","priority" to "normal");refreshState("Qualifié")
+  transition(owner,"n5_maintenance_assign","assigned","assignee_id" to staff.member);refreshState("Affecté")
+  transition(staff,"n5_maintenance_start","in_progress");refreshState("En cours")
+  transition(staff,"n5_maintenance_complete","work_completed");refreshState("Intervention terminée")
+  transition(owner,"n5_maintenance_close","closed");refreshState("Clôturé")
+  assertEquals("closed",api.property(tenant,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows").getJSONObject(0).getString("state"))
+ }
+ @Test fun supportNativeLifecycle(){
+  val f=fixture();val p=f.getJSONObject("services");val api=api(f)
+  fun login(role:String):NativeSession{val a=p.getJSONObject(role);return api.login(a.getString("login"),a.getString("password"),true)}
+  val owner=login("owner");val initial=login("agent");val setup=api.operatorSetup(initial)
+  val agent=api.operatorVerify(initial,setup.getJSONArray("factors").getJSONObject(0).getString("id"),totp(setup.getString("secret")))
+  val current=mutableStateOf(owner)
+  rule.setContent{MaterialTheme{key(current.value.member){Column(Modifier.verticalScroll(rememberScrollState())){LoyableTransverse(api,current.value,"fr",directTab="support",showLocaleSetting=false)}}}}
+  readyTag("living-support-subject");fill("living-support-subject","Assistance fixture CI");fill("support-create-message","Question de qualification locale")
+  readyTag("support-create");rule.onNodeWithTag("support-create").performScrollTo().performClick();visible("Assistance fixture CI · open")
+  val rows=api.transverse(owner,"n6_support_list").getJSONArray("rows")
+  val ticket=(0 until rows.length()).map{rows.getJSONObject(it)}.single{it.getString("subject")=="Assistance fixture CI"}.getString("id")
+  rule.runOnIdle{current.value=agent}
+  readyTag("support-claim-"+ticket);rule.onNodeWithTag("support-claim-"+ticket).performScrollTo().performClick();visible("Assistance fixture CI · assigned")
+  readyTag("support-reply-message");fill("support-reply-message","Réponse de qualification")
+  readyTag("support-reply");rule.onNodeWithTag("support-reply").performScrollTo().performClick();visible("Assistance fixture CI · waiting_customer")
+  readyTag("support-resolve");rule.onNodeWithTag("support-resolve").performScrollTo().performClick();visible("Assistance fixture CI · resolved")
+  rule.runOnIdle{current.value=owner}
+  readyTag("support-ticket-"+ticket);rule.onNodeWithTag("support-ticket-"+ticket).performScrollTo().performClick();visible("Réponse de qualification")
+  readyTag("support-close");rule.onNodeWithTag("support-close").performScrollTo().performClick();visible("Assistance fixture CI · closed")
+  rule.onNodeWithTag("support-reply").assertDoesNotExist()
+  val result=api.transverse(owner,"n6_support_list").getJSONArray("rows")
+  assertEquals("closed",(0 until result.length()).map{result.getJSONObject(it)}.single{it.getString("id")==ticket}.getString("state"))
+ }
  @Test fun propertyMutationRecovery(){
   val f=fixture();val p=f.getJSONObject("propertyRecovery");val api=api(f);val s=api.login(p.getString("login"),p.getString("password"),true)
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr")}}}

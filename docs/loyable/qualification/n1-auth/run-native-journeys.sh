@@ -23,8 +23,8 @@ for c in cases:
    print('ASSERTION:',e.get('message','').splitlines()[0][:350] if e.get('message') else '')
    print('\n'.join((e.text or '').splitlines()[:30]))
 names={c.get('name') for c in cases if not any(c.find(x) is not None for x in ['failure','error','skipped'])}
-assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney','propertyMutationRecovery','architectureManagerAssociateRealJourneys','b5OwnerPagesRealJourneys','livingOwnerDashboardCapture','livingTenantDashboardCapture','encryptedCopyReadOnlyAndResponsive','photoDetailNativeWindow'} <= names,names
-print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: eleven native scenarios passed, including independent mutation recovery, none skipped')
+assert {'centralOperatorRealTotpProvisionAndRecovery','tenantUniversalAccountAndMembership','billingRealOwnerInteractions','propertyRealOwnerJourney','propertyMutationRecovery','maintenanceNativeLifecycle','supportNativeLifecycle','architectureManagerAssociateRealJourneys','b5OwnerPagesRealJourneys','livingOwnerDashboardCapture','livingTenantDashboardCapture','encryptedCopyReadOnlyAndResponsive','photoDetailNativeWindow'} <= names,names
+print('LOYABLE_NATIVE_REAL_JOURNEYS_PASS: thirteen native scenarios passed, including independent mutation recovery, none skipped')
 PY
 
 exit "$result"
