@@ -111,7 +111,8 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   var open by remember{mutableStateOf(false)}
   Box(modifier){
    OutlinedButton(enabled=!busy&&items.isNotEmpty(),onClick={open=true},
-    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)){
+    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag),
+    contentPadding=if(singleLine)PaddingValues(horizontal=10.dp,vertical=8.dp) else ButtonDefaults.ContentPadding){
     val value=items.firstOrNull{it.getString("id")==selected}?.let(display)?:label
     if(singleLine)Text(value,maxLines=1,overflow=TextOverflow.Ellipsis) else Text(value)
    }
@@ -142,15 +143,18 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
     @Composable fun sitePicker(modifier:Modifier,oneLine:Boolean=false){
      compactChoice(t[6],"owner-property-site",sites,site,{it.getString("name")},modifier=modifier,singleLine=oneLine){site=it}
     }
-    @Composable fun propertyName(modifier:Modifier){
-     OutlinedTextField(label,{label=it},label={Text(t[7])},enabled=!busy,singleLine=true,
+    @Composable fun propertyName(modifier:Modifier,compact:Boolean=false){
+     val shortName=when(locale){"en"->"Name";"ar"->"الاسم";"ff-CM"->"Innde";else->"Nom"}
+     OutlinedTextField(label,{label=it},label={
+      if(compact)Text(shortName,maxLines=1,modifier=Modifier.semantics{contentDescription=t[7]}) else Text(t[7])
+     },enabled=!busy,singleLine=true,
       modifier=modifier.testTag("property-field-7").livingFocusTarget(setOf("unit"),focusRequest))
     }
     BoxWithConstraints(Modifier.fillMaxWidth()){
      if(maxWidth>=264.dp&&LocalDensity.current.fontScale<=1.15f){
       Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
        sitePicker(Modifier.weight(.44f),true)
-       propertyName(Modifier.weight(.56f))
+       propertyName(Modifier.weight(.56f),compact=true)
       }
      }else{
       Column(verticalArrangement=Arrangement.spacedBy(4.dp)){

@@ -484,7 +484,9 @@ class MainActivity:ComponentActivity(){
      LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"),compact=owner)
     }
     if(owner){
-     LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)}
+     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+      PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)
+     }
      LoyableModule{TenantAccounts(api,s,legacyLocale,active=selectedNav==1)}
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages,memory=propertyB5Memory)}
