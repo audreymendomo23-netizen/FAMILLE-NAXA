@@ -109,6 +109,7 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  val share:(String)->Unit={url->launchIntent(Intent(Intent.ACTION_VIEW,wa("",d.optString("title")+" · "+d.optString("rent")+" FCFA · "+d.optString("city")+" "+d.optString("neighborhood")+"\n"+url)))}
  val backLabel=t("Retour aux annonces","Back to listings","العودة إلى الإعلانات")
  val optionsLabel=t("Actions de l’annonce","Listing actions","إجراءات الإعلان")
+ val infoLabel=t("Voir les informations","View listing details","عرض معلومات الإعلان")
  @Composable fun controls(overImage:Boolean){
   Row(Modifier.fillMaxWidth().statusBarsPadding().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=10.dp,vertical=4.dp),
    horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
@@ -117,12 +118,13 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    Surface(shape=MaterialTheme.shapes.medium,color=tone,contentColor=iconInk){
     IconButton(onClick=onClose,modifier=Modifier.size(48.dp).testTag("living-market-hero-back").semantics{contentDescription=backLabel}){Text("‹",style=MaterialTheme.typography.headlineSmall)}
    }
-   if(link!=null)Box{
+   Box{
     Surface(shape=MaterialTheme.shapes.medium,color=tone,contentColor=iconInk){
      IconButton(onClick={optionsOpen=true},modifier=Modifier.size(48.dp).testTag("living-market-hero-options").semantics{contentDescription=optionsLabel}){Text("⋮",style=MaterialTheme.typography.titleLarge)}
     }
     DropdownMenu(expanded=optionsOpen,onDismissRequest={optionsOpen=false}){
-     DropdownMenuItem(text={Text(shareLabel)},onClick={optionsOpen=false;share(link)})
+     if(link!=null)DropdownMenuItem(text={Text(shareLabel)},onClick={optionsOpen=false;share(link)})
+     DropdownMenuItem(text={Text(infoLabel)},onClick={optionsOpen=false;scope.launch{scroll.animateScrollTo(if(cover!=null)with(density){(heroHeight-32.dp).roundToPx()} else 0)}})
     }
    }
   }

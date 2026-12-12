@@ -90,9 +90,11 @@ class RealNativeJourneysTest{
     assertTrue("Real listing photo must enter the status bar region while the back control starts below it",frame.top<=2f&&action.top>frame.top+8f&&action.bottom<frame.bottom)
     rule.onNodeWithTag("living-market-rent").assertIsDisplayed().assertTextContains("95000 FCFA",substring=true)
     rule.onNodeWithTag("living-market-hero-options").assertIsDisplayed().performClick()
-    rule.onNodeWithText("Partager sur WhatsApp").assertIsDisplayed()
+    rule.onNodeWithText("Voir les informations").assertIsDisplayed()
+    if(marketCanonicalLink(listing)!=null)rule.onNodeWithText("Partager sur WhatsApp").assertIsDisplayed()
+    else rule.onNodeWithText("Partager sur WhatsApp").assertDoesNotExist()
     android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
-    rule.onNodeWithText("Partager sur WhatsApp").assertDoesNotExist()
+    rule.onNodeWithText("Voir les informations").assertDoesNotExist()
     back.performClick()
     hero.assertDoesNotExist()
    }else{
@@ -685,7 +687,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val create=rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsDisplayed()
    val actionBounds=create.fetchSemanticsNode().boundsInRoot
    assertTrue("Creation must start in the upper half and keep its action visible without scrolling",
-    panelTop>=viewport.top&&panelTop<=viewport.top+viewport.height/2f&&actionBounds.bottom<=viewport.bottom+1f&&actionBounds.height>0f)
+    panelTop>=viewport.top&&actionBounds.bottom<=viewport.top+viewport.height/2f+1f&&actionBounds.height>0f)
+   rule.onNodeWithTag("owner-property-create-close").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
    captureLivingPng("owner-property-shortcut-form.png")
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()

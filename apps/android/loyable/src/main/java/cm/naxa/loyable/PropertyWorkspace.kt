@@ -12,6 +12,11 @@ import android.graphics.BitmapFactory
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -102,12 +107,13 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
  @Composable fun choice(title:String,items:List<JSONObject>,selected:String,set:(String)->Unit,name:(JSONObject)->String){Text(title,style=MaterialTheme.typography.titleMedium);items.forEach{r->val id=r.getString("id");LivingChoice(name(r),selected==id,!busy,{set(id)},Modifier.fillMaxWidth().testTag("property-choice-"+id))}}
  @Composable fun field(i:Int,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(t[i])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("property-field-"+i).then(when(i){7->Modifier.livingFocusTarget(setOf("unit"),focusRequest);19->Modifier.livingFocusTarget(setOf("receipt"),focusRequest);else->Modifier}))}
- @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,onSelect:(String)->Unit){
+ @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,modifier:Modifier=Modifier.fillMaxWidth(),singleLine:Boolean=false,onSelect:(String)->Unit){
   var open by remember{mutableStateOf(false)}
-  Box(Modifier.fillMaxWidth()){
+  Box(modifier){
    OutlinedButton(enabled=!busy&&items.isNotEmpty(),onClick={open=true},
     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)){
-    Text(items.firstOrNull{it.getString("id")==selected}?.let(display)?:label)
+    val value=items.firstOrNull{it.getString("id")==selected}?.let(display)?:label
+    if(singleLine)Text(value,maxLines=1,overflow=TextOverflow.Ellipsis) else Text(value)
    }
    DropdownMenu(expanded=open,onDismissRequest={open=false},modifier=Modifier.heightIn(max=320.dp)){
     items.forEach{item->
@@ -131,14 +137,36 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   if(!createOpen){
    Button(enabled=!busy,onClick={createOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-create-toggle")){Text(copy[0])}
   }else{
-   LivingRecord(Modifier.testTag("owner-property-create-panel")){
-    Text(copy[0],style=MaterialTheme.typography.titleMedium)
-    compactChoice(t[6],"owner-property-site",sites,site,{it.getString("name")}){site=it}
-    field(7,label){label=it}
+   Column(Modifier.fillMaxWidth().testTag("owner-property-create-panel"),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+     Text(copy[0],modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+     IconButton(enabled=!busy,onClick={createOpen=false},
+      modifier=Modifier.size(48.dp).testTag("owner-property-create-close").semantics{contentDescription=copy[1]}){Text("×",style=MaterialTheme.typography.titleLarge)}
+    }
+    @Composable fun sitePicker(modifier:Modifier,oneLine:Boolean=false){
+     compactChoice(t[6],"owner-property-site",sites,site,{it.getString("name")},modifier=modifier,singleLine=oneLine){site=it}
+    }
+    @Composable fun propertyName(modifier:Modifier){
+     OutlinedTextField(label,{label=it},label={Text(t[7])},enabled=!busy,singleLine=true,
+      modifier=modifier.testTag("property-field-7").livingFocusTarget(setOf("unit"),focusRequest))
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()){
+     if(maxWidth>=264.dp&&LocalDensity.current.fontScale<=1.15f){
+      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       sitePicker(Modifier.weight(.44f),true)
+       propertyName(Modifier.weight(.56f))
+      }
+     }else{
+      Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+       sitePicker(Modifier.fillMaxWidth())
+       propertyName(Modifier.fillMaxWidth())
+      }
+     }
+    }
     Button(enabled=!busy&&sites.any{it.getString("id")==site}&&label.isNotBlank(),
      modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("property-create-unit"),
-     onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))}){Text(t[8])}
-    TextButton(enabled=!busy,onClick={createOpen=false},modifier=Modifier.heightIn(min=48.dp)){Text(copy[1])}
+     onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))},
+     colors=ButtonDefaults.buttonColors(containerColor=MaterialTheme.colorScheme.tertiary,contentColor=MaterialTheme.colorScheme.onTertiary)){Text(t[8])}
    }
   }
  }
