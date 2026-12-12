@@ -30,6 +30,7 @@ expected = {
 }
 statuses = collections.defaultdict(list)
 name = None
+source_frames = set()
 final = None
 for line in open(sys.argv[1], encoding="utf-8"):
     m = re.fullmatch(r"INSTRUMENTATION_STATUS: test=([A-Za-z0-9_]+)", line.strip())
@@ -39,6 +40,9 @@ for line in open(sys.argv[1], encoding="utf-8"):
     if m and name:
         statuses[name].append(int(m[1]))
         name = None
+    frame = re.search(r"\bat cm\.naxa\.loyable\.[\w$]+\.[\w$<>-]+\((?:RealNativeJourneysTest|OfflineResponsiveTest)\.kt:\d+\)", line)
+    if frame:
+        source_frames.add(frame[0])
     m = re.fullmatch(r"INSTRUMENTATION_CODE: (-?\d+)", line.strip())
     if m:
         final = int(m[1])
@@ -49,6 +53,7 @@ if expected != seen or bad or final != -1:
     print("Unexpected tests:", sorted(seen - expected))
     print("Failed, interrupted or ignored tests (Android status):", bad)
     print("Instrumentation exit code:", final)
+    print("Test source frames (without exception payloads):", sorted(source_frames))
     sys.exit(1)
 print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all ten scenarios ran, none skipped")
 PY

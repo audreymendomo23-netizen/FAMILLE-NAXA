@@ -41,6 +41,14 @@ internal class TenantMaintenanceDraft {
  fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
  if(autoLoad)LaunchedEffect(s.access){refresh()}
  LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],modifier=Modifier.testTag(if(showMaintenance&&!showSummary)"living-maintenance-target" else "living-home-target").livingFocusTarget(setOf(if(showMaintenance&&!showSummary)"maintenance" else "home"),focusRequest))
+ if(!showMaintenance){
+  TenantHousingCards(shared,locale)
+  if(!shared.error.value) TextButton(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.heightIn(min=48.dp).testTag("n5-refresh")){Text(t[1])}
+  else OutlinedButton(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.heightIn(min=48.dp).testTag("n5-refresh")){
+   Text(when(locale){"en"->"Try again";"ar"->"إعادة المحاولة";"ff-CM"->"Fuɗɗito";else->"Réessayer"})
+  }
+  return
+ }
  if(showSummary)TenantDossierSummary(shared,locale)
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.fillMaxWidth().testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){
@@ -79,8 +87,41 @@ internal class TenantMaintenanceDraft {
    OutlinedButton(enabled=!busy,onClick={run{reports=unpack(op("n5_maintenance_list",JSONObject().put("lease_id",selected)))}}){Text(t[2])}
   for(row in reports){key(row.getString("id")){LivingRecord{Text(row.getString("title"),style=MaterialTheme.typography.titleMedium);Text(row.getString("description"));Text(when(row.getString("state")){"received"->t[6];"awaiting_landlord_reactivation"->t[7];"qualified"->if(locale=="en")"Qualified" else "Qualifié";"clarification_requested"->if(locale=="en")"Clarification requested" else "Précisions demandées";"assigned"->if(locale=="en")"Assigned" else "Affecté";"in_progress"->if(locale=="en")"In progress" else "En cours";"work_completed"->if(locale=="en")"Work completed" else "Intervention terminée";"rework_requested"->if(locale=="en")"Rework requested" else "Reprise demandée";"closed"->if(locale=="en")"Closed" else "Clôturé";else->t[8]},style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary);MaintenanceFollowup(api,s,locale,row.getString("id"))}}}
  }
- }else if(!showMaintenance&&!shared.error.value){rows.forEach{row->key(row.getString("lease_id")){LivingRecord{Text(row.getString("unit"),style=MaterialTheme.typography.titleMedium);Text(row.getString("landlord"));Text(row.getString("starts_on")+" / "+row.getString("ends_on"),style=MaterialTheme.typography.labelMedium)}}}}
+ }
  if(error||shared.error.value)Text(t[8],color=MaterialTheme.colorScheme.error)
+}
+@Composable private fun TenantHousingCards(shared:TenantDossierReadState,locale:String){
+ val rows=shared.rows.value
+ val labels=when(locale){
+  "en"->listOf("No property linked","Your property will appear here once it is linked to your account.","Properties unavailable","We couldn’t load the properties linked to your account.","Landlord","Lease period")
+  "ar"->listOf("لا يوجد مسكن مرتبط","سيظهر مسكنك هنا بعد ربطه بحسابك.","المساكن غير متاحة","تعذر تحميل المساكن المرتبطة بحسابك.","المؤجر","مدة العقد")
+  "ff-CM"->listOf("Alaa suudu jokkaaɗo","Suudu maa maa feeñ ɗoo so jokkaama e konte maa.","Suuɗi keɓotaako","Min mbaawaani loowde suuɗi jokkondiraaɗi e konte maa.","Joom suudu","Sahaa konngol")
+  else->listOf("Aucun logement associé","Ton logement apparaîtra ici dès qu’il sera associé à ton compte.","Logements indisponibles","Impossible de charger les logements associés à ton compte.","Bailleur","Période du bail")
+ }
+ Column(Modifier.fillMaxWidth().testTag("tenant-housing-content"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  when{
+   shared.error.value || (shared.loaded.value && rows.isEmpty())->{
+    val failed=shared.error.value
+    Column(Modifier.fillMaxWidth().testTag(if(failed)"tenant-housing-error" else "tenant-housing-empty")){
+     LivingRecord{
+      Text(labels[if(failed)2 else 0],style=MaterialTheme.typography.titleMedium)
+      Text(labels[if(failed)3 else 1],style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     }
+    }
+   }
+   !shared.loaded.value->LivingListSkeleton()
+   else->rows.forEach{row->key(row.getString("lease_id")){
+    Column(Modifier.fillMaxWidth().testTag("tenant-housing-property")){
+     LivingRecord{
+      Text(row.getString("unit"),style=MaterialTheme.typography.titleLarge)
+      Text(labels[4]+" : "+row.getString("landlord"),style=MaterialTheme.typography.bodyMedium)
+      Text(labels[5]+" : "+row.getString("starts_on")+" → "+row.getString("ends_on"),
+       style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     }
+    }
+   }}
+  }
+ }
 }
 @Composable internal fun TenantDossierSummary(shared:TenantDossierReadState,locale:String){
  val rows=shared.rows.value;val loaded=shared.loaded.value;val error=shared.error.value;val busy=shared.loading.value

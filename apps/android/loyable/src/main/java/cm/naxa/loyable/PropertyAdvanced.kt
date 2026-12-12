@@ -152,17 +152,23 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  LaunchedEffect(autoLoad,draft,s){
   if(autoLoad&&data==null&&!busy)run("bulk_list",mutate=false)
  }
+ val primaryDeclaration=!owner && autoLoad && tab==1
+ @Composable fun refreshAction(){
+  if(autoLoad&&data==null&&busy){
+   LinearProgressIndicator(Modifier.fillMaxWidth().testTag("rent-declaration-loading"))
+  }else if(data==null)Button(enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+  else if(primaryDeclaration)TextButton(enabled=!busy,modifier=Modifier.heightIn(min=48.dp).testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+  else OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ }
  if(!autoLoad)LivingSectionTitle(t[0])
- if(autoLoad&&data==null&&busy){
-  LinearProgressIndicator(Modifier.fillMaxWidth().testTag("rent-declaration-loading"))
- }else if(data==null)Button(enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
- else OutlinedButton(enabled=!busy,modifier=Modifier.testTag("advanced-refresh"),onClick={run("bulk_list")}){Text(t[1])}
+ if(!primaryDeclaration || data==null)refreshAction()
  if(data!=null){
   fun label(i:Int)=when(i){6->avCopy[0];7->cal[0];8->reqCopy[0];else->t[2+i]}
   fun open(i:Int){
    tab=i;msg=""
    if(i<=5){lease="";due="";expense="";amount="";reference="";note="";confirmed=false;pendingDocument=null;preparedReminder=null}
   }
+  @Composable fun destinations(){
   BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-finance-advanced-destinations")){
    val columns=if(maxWidth>=300.dp&&androidx.compose.ui.platform.LocalDensity.current.fontScale<=1.3f)2 else 1
    Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -174,6 +180,8 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     }
    }
   }
+  }
+  if(!primaryDeclaration)destinations()
  when(tab){
  0->{if(owner){choices(t[8],leases,lease,{lease=it},::leaseName);Button(enabled=!busy&&lease.isNotEmpty(),onClick={upload.launch(arrayOf("application/pdf","image/png","image/jpeg"))}){Text(t[14])}}
  val contracts=rows("contracts")
@@ -200,16 +208,16 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     if(dues.isEmpty()){
      Surface(Modifier.fillMaxWidth().testTag("rent-declaration-empty"),shape=MaterialTheme.shapes.large,
       color=MaterialTheme.colorScheme.secondaryContainer,contentColor=MaterialTheme.colorScheme.onSecondaryContainer){
-      Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+      Column(Modifier.padding(horizontal=16.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
        Text(when(locale){
         "en"->"No rent instalment due"
         "ff-CM"->"Alaa njoɓdi heddiiɗi"
         else->"Aucune échéance à régler"
        },style=MaterialTheme.typography.titleLarge)
        Text(when(locale){
-        "en"->"You can still review your previous declarations below."
+        "en"->"Your declarations are listed below."
         "ff-CM"->"Aɗa waawi yiytude hollirde njoɓdi les ɗoo."
-        else->"Tes précédentes déclarations restent consultables ci-dessous."
+        else->"Retrouve tes déclarations ci-dessous."
        },style=MaterialTheme.typography.bodyMedium)
       }
      }
@@ -218,7 +226,20 @@ internal class PropertyAdvancedDraft(initialTab:Int){
       color=MaterialTheme.colorScheme.surface, border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
       Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
        Text(t[17],style=MaterialTheme.typography.titleLarge)
-       choices(t[9],dues,due,{due=it},::dueName)
+       var showDues by remember{mutableStateOf(false)}
+       Box{
+        OutlinedButton(onClick={showDues=true},enabled=!busy,
+         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-due-picker")){
+         Text(dues.firstOrNull{it.getString("id")==due}?.let(::dueName) ?: t[9])
+        }
+        DropdownMenu(expanded=showDues,onDismissRequest={showDues=false}){
+         dues.forEach{installment->
+          val id=installment.getString("id")
+          DropdownMenuItem(text={Text(dueName(installment))},enabled=!busy,
+           onClick={due=id;showDues=false},modifier=Modifier.testTag("advanced-choice-"+t[9]+"-"+id))
+         }
+        }
+       }
        OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
         keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
         modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
@@ -249,6 +270,15 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     }
    }else{
     RentDeclarationSection(t[3],Modifier.testTag("rent-declaration-review")){field(t[20],"advanced-note",note){note=it};check(t[13])}
+   }
+   if(primaryDeclaration){
+    var moreActions by remember{mutableStateOf(false)}
+    TextButton(onClick={moreActions=!moreActions},modifier=Modifier.heightIn(min=48.dp)){
+     Text(when(locale){"en"->"Other rent actions";"ff-CM"->"Golle njoɓdi goɗɗe";else->"Autres démarches"})
+    }
+    androidx.compose.animation.AnimatedVisibility(moreActions){
+     Column{destinations();refreshAction()}
+    }
    }
    val declarations=rows("declarations")
    if(declarations.isEmpty()) Text(when(locale){

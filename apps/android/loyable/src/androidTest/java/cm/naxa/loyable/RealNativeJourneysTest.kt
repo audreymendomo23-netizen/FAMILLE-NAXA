@@ -266,12 +266,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   readyTag("rent-declaration-form")
   rule.onNodeWithTag("rent-declaration-empty").assertDoesNotExist()
   rule.onNodeWithTag("rent-declaration-submit").assertIsNotEnabled()
-  rule.onNodeWithTag("advanced-choice-Échéance-"+payableId).performScrollTo().performClick()
+  rule.onNodeWithTag("rent-declaration-due-picker").performScrollTo().performClick()
+  rule.onNodeWithTag("advanced-choice-Échéance-"+payableId).performClick()
   fill("advanced-amount","1000")
   rule.onNodeWithTag("rent-declaration-channel").performScrollTo().performClick()
   click("MTN MoMo")
   fill("advanced-ref","NATIVE-DECL-FILLED")
   rule.onNodeWithTag("rent-declaration-submit").assertIsEnabled()
+  rule.runOnIdle{
+   val window=rule.activity.window
+   androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+  }
   rule.onNodeWithTag("rent-declaration-form").performScrollTo()
   captureLivingPng("tenant-declaration-due.png")
   rule.onNodeWithTag("rent-declaration-submit").performScrollTo().performClick()
@@ -469,8 +474,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("rent-declaration-submit").assertDoesNotExist()
    val emptyState=rule.onNodeWithTag("rent-declaration-empty").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
    val dockBottom=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot.bottom
-   assertTrue("The empty declaration must fit in the upper half without a scroll",emptyState.bottom<=dockBottom*0.58f)
    captureLivingPng("tenant-declaration-form.png")
+   assertTrue("Empty declaration bottom: "+(emptyState.bottom/dockBottom)+" of usable height (max 0.58)",emptyState.bottom<=dockBottom*0.58f)
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-bottom-bar").performTouchInput{swipeLeft(startX=width*.80f,endX=width*.20f,durationMillis=350)}
@@ -487,6 +492,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    if(role=="tenant"&&destination in 1..4){
     val tag=listOf("","tenant-home-card","tenant-rent-card","tenant-services-card","tenant-account-card")[destination]
     rule.onNodeWithTag(tag).assertExists()
+    if(destination==1){
+     rule.onNodeWithTag("tenant-housing-content").assertIsDisplayed()
+     rule.waitUntil(12_000){
+      rule.onAllNodesWithTag("tenant-housing-property").fetchSemanticsNodes().isNotEmpty() ||
+       rule.onAllNodesWithTag("tenant-housing-empty").fetchSemanticsNodes().isNotEmpty()
+     }
+    }
     captureLivingPng(listOf("","tenant-home.png","tenant-rent.png","tenant-services.png","tenant-account.png")[destination])
     if(destination==2){
      rule.onNodeWithTag("tenant-rent-declarations").assertIsDisplayed().assertIsSelected()
