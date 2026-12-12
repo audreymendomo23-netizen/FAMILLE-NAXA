@@ -15,11 +15,9 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalResourceApi::class)
 fun main() {
     configureWebResources { resourcePathMapping { path -> "/" + path.trimStart('/') } }
-    var popRevision by mutableStateOf(0)
-    listenPop{popRevision++}
+    var location by mutableStateOf(browserPath())
+    listenPop{location=browserPath()}
     ComposeViewport {
-        key(popRevision) {
-            Portal(initial=browserPath(),onRoute=::pushPath,onBack=::browserBack,external=::openMail,reducedMotion=reducedMotion())
-        }
+        Portal(initial=location,onRoute={ path -> pushPath(path); location=path },onBack=::browserBack,external=::openMail,reducedMotion=reducedMotion())
     }
 }

@@ -147,12 +147,12 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
             Surface(Modifier.align(Alignment.BottomStart).padding(12.dp),color=Color.White,shape=RoundedCornerShape(12.dp)){
                 Box(Modifier.width(116.dp).height(44.dp).padding(6.dp),contentAlignment=Alignment.Center){
                     if(p.slug=="agricolte") Text("AGRICOLTE",color=green,fontWeight=FontWeight.Bold)
-                    else Media("logo_"+slug(p),p.name,Modifier.fillMaxSize())
+                    else Media("logo_"+slug(p),p.name,Modifier.fillMaxSize().portalShared("product-logo-"+p.slug))
                 }
             }
         }
         Text(p.ecosystem,color=tone,style=MaterialTheme.typography.labelLarge)
-        Text(p.name,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold)
+        Text(p.name,modifier=Modifier.portalShared("product-name-"+p.slug),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold)
         Text(description(p,lang),style=MaterialTheme.typography.bodyMedium)
         HorizontalDivider()
     }
@@ -169,7 +169,7 @@ private val fixtureProducts=setOf("loyable","jobly")
         }else if(p.slug!="agricolte") Media("photo_"+slug(p),p.name,Modifier.fillMaxWidth().aspectRatio(16f/10f).clip(RoundedCornerShape(16.dp)),true)
     }
 }
-@Composable internal fun ImmersiveProduct(page:PageData?,p:Product,lang:String,open:(String)->Unit){
+@Composable internal fun ImmersiveProduct(page:PageData?,p:Product,lang:String,open:(String)->Unit,external:(String)->Unit){
     val tone=accent(p)
     val blocks=page?.blocks.orEmpty()
     val opening=blocks.filter{it.kind=="p"}.take(2).map{it.text}
@@ -217,6 +217,7 @@ private val fixtureProducts=setOf("loyable","jobly")
                     }
                 }
             }
+            ProductAccessSection(p,lang,open,external)
             page?.links.orEmpty().forEach{link->TextButton(onClick={open(link.path)}){Text(link.label)}}
             PageFooter(lang,open)
         }
@@ -224,13 +225,50 @@ private val fixtureProducts=setOf("loyable","jobly")
 }
 @Composable private fun ProductIntro(p:Product,lang:String,opening:List<String>,open:(String)->Unit){
     if(p.slug!="agricolte") Surface(color=Color.White,shape=RoundedCornerShape(12.dp)){
-        Media("logo_"+slug(p),p.name,Modifier.width(150.dp).height(48.dp).padding(7.dp))
+        Media("logo_"+slug(p),p.name,Modifier.width(150.dp).height(48.dp).padding(7.dp).portalShared("product-logo-"+p.slug))
     }
-    Text(p.name,color=Color.White,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+    Text(p.name,modifier=Modifier.portalShared("product-name-"+p.slug),color=Color.White,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
     Text(opening.firstOrNull()?:description(p,lang),color=Color.White,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium)
     opening.getOrNull(1)?.let{Text(it,color=Color.White,style=MaterialTheme.typography.bodyLarge)}
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
         Button(onClick={open(localized("/contact/",lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Demander un devis","Request a quote","اطلب عرض سعر"))}
         TextButton(onClick={open(localized("/applications/",lang))}){Text(label(lang,"Accès","Access","الوصول"),color=Color.White)}
+    }
+}
+
+@Composable private fun ProductAccessSection(p:Product,lang:String,open:(String)->Unit,external:(String)->Unit){
+    var annual by remember(p.slug){mutableStateOf(false)}
+    val plans=tariffs.filter{it.slug==p.slug}
+    if(plans.isNotEmpty()){
+        Text(label(lang,"Offres et tarifs","Plans and prices","العروض والأسعار"),style=MaterialTheme.typography.headlineMedium)
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+            FilterChip(selected=!annual,onClick={annual=false},label={Text(label(lang,"Mensuel","Monthly","شهري"))})
+            FilterChip(selected=annual,onClick={annual=true},label={Text(label(lang,"Annuel","Annual","سنوي"))})
+        }
+        plans.forEach{plan->
+            Surface(color=Color.White,shape=RoundedCornerShape(20.dp)){
+                Row(Modifier.fillMaxWidth().padding(18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+                    Text(plan.name,style=MaterialTheme.typography.titleMedium,modifier=Modifier.weight(1f))
+                    Text((if(annual)plan.annual else plan.monthly).toString()+" FCFA",color=green,fontWeight=FontWeight.Bold)
+                }
+            }
+        }
+    }
+    Surface(color=accent(p),contentColor=Color.White,shape=RoundedCornerShape(24.dp)){
+        Column(Modifier.fillMaxWidth().padding(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+            Text(label(lang,"Accéder à "+p.name,"Access "+p.name,"الوصول إلى "+p.name),style=MaterialTheme.typography.headlineMedium)
+            val web=knownWebEntries[p.slug]
+            if(web!=null){
+                Text(label(lang,"Accès Web connu — version commerciale non certifiée.","Known web access — commercial release not certified.","رابط ويب معروف، الإصدار التجاري غير معتمد."))
+                Button(onClick={external(web)},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Ouvrir l’application Web","Open web application","فتح تطبيق الويب"))}
+            }else Text(label(lang,"Contactez-nous pour connaître la disponibilité.","Contact us to confirm availability.","تواصل معنا للتحقق من التوفر."))
+            TextButton(onClick={open(localized("/academy/"+p.slug+"/",lang))}){Text(label(lang,"Préparer la prise en main","Explore the guide","استكشف الدليل"),color=Color.White)}
+            TextButton(onClick={open(localized("/contact/",lang))}){Text(label(lang,"Demander une présentation","Request a presentation","اطلب عرضًا"),color=Color.White)}
+        }
+    }
+    val related=products.filter{it.slug!=p.slug&&it.ecosystem==p.ecosystem}
+    if(related.isNotEmpty()){
+        Text(label(lang,"Solutions complémentaires","Related solutions","حلول مكملة"),style=MaterialTheme.typography.headlineMedium)
+        related.forEach{other->TextButton(onClick={open(target(other,lang))}){Text(other.name)}}
     }
 }

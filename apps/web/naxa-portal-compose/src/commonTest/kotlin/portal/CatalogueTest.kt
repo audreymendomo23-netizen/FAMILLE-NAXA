@@ -25,5 +25,11 @@ class CatalogueTest {
         assertNull(estimate(setOf("naxa-hotel","naxa-security"),mapOf("naxa-security" to "Essentiel"),true).total)
         assertTrue(estimate(setOf("naxa-hotel","naxa-security"),emptyMap(),false).overlap)
     }
+    @Test fun productAccessConsistency() {
+        assertTrue(knownWebEntries.keys.all{slug->products.any{it.slug==slug}})
+        assertTrue(tariffs.all{plan->products.any{it.slug==plan.slug} && plan.monthly>0 && plan.annual>0})
+        assertEquals(11,tariffs.map{it.slug to it.name}.toSet().size)
+        assertTrue(products.all{p->pages.containsKey("/academy/"+p.slug+"/")})
+    }
     @Test fun unknown() { assertTrue(catalogue("non-existent-product").isEmpty()) }
 }

@@ -2,6 +2,14 @@ package portal
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -40,10 +48,18 @@ private fun navLabel(path: String,lang: String)=when(path){
     "/applications/"->label(lang,"Applications","Applications","التطبيقات")
     else->pages[localized(path,lang)]?.title ?: path
 }
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external: (String)->Unit, reducedMotion: Boolean=false) {
     val stack=remember { mutableStateListOf(normalizedRoute(initial)) }
+    LaunchedEffect(initial) {
+        val next=normalizedRoute(initial)
+        if(stack.last()!=next){
+            val index=stack.indexOfLast{it==next}
+            if(index>=0) while(stack.lastIndex>index) stack.removeAt(stack.lastIndex)
+            else stack.add(next)
+        }
+    }
     fun open(path:String) { val next=normalizedRoute(path); if(stack.last()!=next){stack.add(next);onRoute(next)} }
     val current=stack.last()
     val lang=language(current)
@@ -69,7 +85,11 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                             }
                         }
                         HorizontalDivider()
-                        NavDisplay(backStack=stack,modifier=Modifier.weight(1f),onBack={ if(stack.size>1) onBack() else open(localized("/",lang)) },entryProvider={ route ->
+                        SharedTransitionLayout(modifier=Modifier.weight(1f).fillMaxWidth()) {
+                        CompositionLocalProvider(LocalPortalSharedScope provides if(reducedMotion) null else this@SharedTransitionLayout) {
+                        NavDisplay(backStack=stack,modifier=Modifier.fillMaxSize(),
+                            transitionSpec={ if(reducedMotion) ContentTransform(EnterTransition.None,ExitTransition.None) else ContentTransform(fadeIn(tween(280)),fadeOut(tween(220))) },
+                            popTransitionSpec={ if(reducedMotion) ContentTransform(EnterTransition.None,ExitTransition.None) else ContentTransform(fadeIn(tween(280)),fadeOut(tween(220))) },onBack={ if(stack.size>1) onBack() else open(localized("/",lang)) },entryProvider={ route ->
                             NavEntry(route) {
                                 val l=language(route)
                                 when(unlocalized(route)){
@@ -85,11 +105,13 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                                     "/composer/" -> ComposerPage(l,::open)
                                     else -> {
                                         val product=products.firstOrNull{unlocalized(route)=="/solutions/"+it.slug+"/"}
-                                        if(product!=null) ImmersiveProduct(pages[route],product,l,::open) else EditorialPage(pages[route],null,l,::open,external)
+                                        if(product!=null) ImmersiveProduct(pages[route],product,l,::open,external) else EditorialPage(pages[route],null,l,::open,external)
                                     }
                                 }
                             }
                         })
+                        }
+                        }
                         if(!wide) Row(Modifier.fillMaxWidth().background(Color.White),horizontalArrangement=Arrangement.SpaceEvenly) {
                             navPaths.take(2).plus("/contact/").forEach { path-> TextButton(onClick={open(localized(path,lang))}){Text(navLabel(path,lang))} }
                         }
