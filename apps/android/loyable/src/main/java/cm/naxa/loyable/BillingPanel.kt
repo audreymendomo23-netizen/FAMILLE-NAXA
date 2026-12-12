@@ -17,6 +17,11 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.util.UUID
 import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 private val billingCopy=mapOf(
@@ -24,6 +29,14 @@ private val billingCopy=mapOf(
  "en" to listOf("Subscription and referrals","View subscription","Managed rooms","Monthly amount","Expiry","Active","Expired or suspended","Renew","Monthly","Annual","Prepare renewal","Awaiting confirmation","No payment has been confirmed.","My referral code","Qualified referrals","Attach a code","Sponsor code","Unavailable","Try again","Period history","Rewards","Expiry reminders"),
  "ff-CM" to listOf("Joɓdi e ballal","Hollu joɓdi am","Cuɓi toppitaaɗi","Joɓdi lewru","Ñalngu timmugol","Huuwata","Timmii walla dartii","Hesɗitin","Lewru","Hitaande","Hebul hesɗitingol","Faddu tabbitinol","Joɓdi tabbitinaaka.","Kode ballal am","Ɓe tabbitinaaɓe","Jokkondir kode","Kode ballooɗo","Heɓotaako","Eto kadi","Aslol joɓdi","Njoɓdi ballal","Tintinol timmugol")
 )
+internal fun billingExpiryLabel(value:String?, locale:String):String{
+ if(value.isNullOrBlank())return "—"
+ val date=runCatching{LocalDate.parse(value)}.getOrElse{
+  runCatching{OffsetDateTime.parse(value).atZoneSameInstant(ZoneId.of("Africa/Douala")).toLocalDate()}.getOrNull()
+ }?:return "—"
+ return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)))
+}
+
 @Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String=""){
  val t=billingCopy[locale]?:billingCopy.getValue("fr");val scope=rememberCoroutineScope();val context=LocalContext.current
  val share=if(locale=="en")listOf("Share referral link","Referral QR") else if(locale=="ff-CM")listOf("Lollin jokkol ballal","QR ballal") else listOf("Partager le lien de parrainage","QR de parrainage")
@@ -80,13 +93,25 @@ private val billingCopy=mapOf(
  val subscriptionTitle=when(locale){"en"->"My subscription";"ff-CM"->t[0];"ar"->"اشتراكي";else->"Mon abonnement"}
  val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
  LivingSectionTitle(subscriptionTitle)
+ LivingSectionTitle(chooseTitle,compact=true)
+ val d=data
+ if(d?.optBoolean("configured")==true){
+  Surface(Modifier.fillMaxWidth().testTag("billing-current-summary"),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
+   Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text(if(d.optBoolean("active")||d.optBoolean("free_active"))t[5]else t[6],style=MaterialTheme.typography.titleMedium)
+    Text(t[2]+" : "+d.getInt("rooms"))
+    Text(t[3]+" : "+money(if(d.optBoolean("free_active"))0L else d.getLong("monthly_amount")))
+    Text(t[4]+" : "+billingExpiryLabel(d.optString("valid_until"),locale))
+   }
+  }
+ }
+ Button(modifier=Modifier.fillMaxWidth(),enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
  Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){
   Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Image(androidx.compose.ui.res.painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(150.dp).height(38.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
    LoyableEditorialPhoto(locale,"images/editorial/dec02/photo-14.jpg",showCaption=false,maxDecodeSize=1000,evidenceTag="living-billing-photo")
   }
  }
- LivingSectionTitle(chooseTitle,compact=true)
  if(busy&&data==null)LivingListSkeleton()
  val catalogue=when(locale){
   "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Monthly rates by number of properties. Eligible annual plans offer a year for the price of ten months.")
@@ -106,13 +131,10 @@ private val billingCopy=mapOf(
  LivingOfferCard("FREE — "+money(0L),catalogue[0]+"\n"+catalogue[1],Modifier.fillMaxWidth())
  Text(catalogue[4])
  listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2))}
- Button(enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
- val d=data
  if(d?.optBoolean("free_available")==true&&!d.optBoolean("free_active"))Button(enabled=!busy,onClick={action("billing_enable_free")}){Text(when(locale){"en"->"Activate FREE";"ar"->"تفعيل FREE";"ff-CM"->"Fuɗɗo FREE";else->"Activer FREE"})}
  if(d?.optBoolean("free_active")==true)Text("FREE — "+money(0L))
  if(d!=null){
   if(!d.optBoolean("configured"))Text(t[17])else{
-   Text(if(d.optBoolean("active")||d.optBoolean("free_active"))t[5]else t[6]);Text(t[2]+" : "+d.getInt("rooms"));Text(t[3]+" : "+money(if(d.optBoolean("free_active"))0L else d.getLong("monthly_amount")));Text(t[4]+" : "+if(d.isNull("valid_until"))"—" else d.getString("valid_until"))
    val selectedPlanValid=plan.isEmpty()||(d.optString("catalogue_version")=="marginal-v1"&&plan in listOf("access","premium")&&(!d.optBoolean("active")||plan==d.optString("paid_plan")))
    val selectedQuote=if(selectedPlanValid&&plan.isNotEmpty())d.optJSONObject("plan_quotes")?.optJSONObject(plan) else null
    fun amountOrNull(obj:JSONObject?,key:String):Long? { val raw=obj?.opt(key);return if(raw is Number&&raw.toDouble().isFinite()&&raw.toDouble()>=0&&raw.toDouble()<=9007199254740991.0&&raw.toDouble()==raw.toLong().toDouble())raw.toLong() else null }
@@ -122,7 +144,9 @@ private val billingCopy=mapOf(
    if(d.optString("catalogue_version")=="marginal-v1"){
     Text(when(locale){"en"->"Plan";"ar"->"الباقة";"ff-CM"->"Joɓdi";else->"Formule"})
     listOf("","access","premium").filter{it.isEmpty()||!d.optBoolean("active")||it==d.optString("paid_plan")}.forEach{choice->
-     LivingChoice(if(choice.isEmpty())if(d.optBoolean("free_active"))"—" else d.optString("paid_plan","—").uppercase() else choice.uppercase(),plan==choice,!busy,{plan=choice;cadence="monthly";requestId=null;intent=null},Modifier.fillMaxWidth())
+     val currentLabel=when(locale){"en"->"Current plan";"ar"->"الباقة الحالية";"ff-CM"->"Joɓdi jooni";else->"Formule actuelle"}
+     val label=if(choice.isNotEmpty())choice.uppercase(Locale.ROOT) else if(d.optBoolean("free_active"))"FREE" else when(val paid=d.optString("paid_plan")){"access","premium"->paid.uppercase(Locale.ROOT);else->currentLabel}
+     LivingChoice(label,plan==choice,!busy,{plan=choice;cadence="monthly";requestId=null;intent=null},Modifier.fillMaxWidth())
     }
     if(plan.isNotEmpty())amountOrNull(selectedQuote,cadence)?.let{Text(money(it))}
    }
