@@ -20,6 +20,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.text.NumberFormat
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.ZoneId
 import java.util.Locale
 
@@ -33,9 +35,21 @@ internal fun singleActiveLease(rows:List<JSONObject>,today:LocalDate):JSONObject
   }.getOrDefault(false)
  }.singleOrNull()
 
+internal data class TenantHomeDue(val date:LocalDate,val balance:Long)
+
+internal fun upcomingTenantDue(rows:List<JSONObject>,lease:JSONObject,today:LocalDate):TenantHomeDue? {
+ val id=lease.optString("lease_id").takeIf{it.isNotBlank()}?:return null
+ val ends=runCatching{LocalDate.parse(lease.getString("ends_on"))}.getOrNull()?:return null
+ return rows.asSequence().filter{it.optString("lease_id")==id}.mapNotNull{row->
+  val date=runCatching{LocalDate.parse(row.getString("due_on"))}.getOrNull()?:return@mapNotNull null
+  val balance=row.optLong("balance",0)
+  if(date>=today&&date<=ends&&balance>0)TenantHomeDue(date,balance) else null
+ }.minByOrNull{it.date}
+}
+
 private val HomeNavy=Color(0xFF102551)
 
-@Composable internal fun LoyableTenantHomeSummary(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState,active:Boolean){
+@Composable internal fun LoyableTenantHomeSummary(api:LoyableAuth,s:NativeSession,locale:String,shared:TenantDossierReadState,active:Boolean,today:LocalDate=LocalDate.now(ZoneId.of("Africa/Douala"))){
  LaunchedEffect(s.access,active){
   if(active&&!shared.loaded.value&&!shared.loading.value&&!shared.error.value){
    shared.loading.value=true
@@ -47,25 +61,46 @@ private val HomeNavy=Color(0xFF102551)
    finally{shared.loading.value=false}
   }
  }
- val subtitle=when(locale){"en"->"Monthly rent in your lease";"ar"->"الإيجار الشهري في العقد";"ff-CM"->"Njoɓdi lewru";else->"Loyer mensuel du bail"}
- val fallback=when(locale){
-  "en"->"Find your rentals and receipts in your workspace."
-  "ar"->"اعثر على عقودك وإيصالاتك في مساحتك."
-  "ff-CM"->"Hollu fiilde e seedeeji maa."
-  else->"Retrouve tes dossiers et quittances dans ton espace."
+ val lease=singleActiveLease(shared.rows.value,today).takeUnless{shared.error.value}
+ val leaseId=lease?.optString("lease_id")
+ var due by remember(s.access,leaseId,today){mutableStateOf<TenantHomeDue?>(null)}
+ LaunchedEffect(s.access,leaseId,active,today){
+  if(active&&lease!=null&&!leaseId.isNullOrBlank()){
+   due=null
+   try{
+    val rows=withContext(Dispatchers.IO){api.property(s,"bulk_list").getJSONArray("dues")}
+    due=upcomingTenantDue((0 until rows.length()).mapNotNull{rows.optJSONObject(it)},lease,today)
+   }catch(e:CancellationException){throw e}catch(_:Exception){due=null}
+  }
  }
- val lease=singleActiveLease(shared.rows.value,LocalDate.now(ZoneId.of("Africa/Douala"))).takeUnless{shared.error.value}
  val amount=lease?.optLong("monthly_rent",-1)?.takeIf{it>=0}
+ val next=due
+ val title=when{
+  next!=null->when(locale){"en"->"Next rent due";"ar"->"الإيجار القادم";"ff-CM"->"Njoɓdi ardoowi";else->"Prochaine échéance"}
+  amount!=null->when(locale){"en"->"Monthly rent in your lease";"ar"->"الإيجار الشهري في العقد";"ff-CM"->"Njoɓdi lewru";else->"Loyer mensuel du bail"}
+  else->when(locale){"en"->"Your rent and receipts";"ar"->"الإيجار والإيصالات";"ff-CM"->"Njoɓdi e seedeeji";else->"Vos loyers et quittances"}
+ }
  Surface(Modifier.fillMaxWidth().testTag("living-home-business"),shape=MaterialTheme.shapes.large,color=HomeNavy,contentColor=Color.White){
   Column(Modifier.padding(11.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-   Text(subtitle,style=MaterialTheme.typography.titleMedium)
-   if(amount!=null){
-    Text(loyableHomeMoney(amount,locale),style=MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings="tnum"))
-    val activeLabel=when(locale){"en"->"Active lease";"ar"->"عقد نشط";"ff-CM"->"Konngol jooni";else->"Bail actif"}
+   Text(title,style=MaterialTheme.typography.titleMedium)
+   val displayAmount=next?.balance?:amount
+   if(displayAmount!=null){
+    Text(loyableHomeMoney(displayAmount,locale),style=MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings="tnum"))
     val unit=lease?.optString("unit")?.takeIf{it.isNotBlank()}
-    Text(listOfNotNull(activeLabel,unit).joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=Color(0xFF9FE7D2))
+    val detail=if(next!=null){
+     next.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(locale)))
+    }else when(locale){"en"->"Active lease";"ar"->"عقد نشط";"ff-CM"->"Konngol jooni";else->"Bail actif"}
+    Text(listOfNotNull(detail,unit).joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=Color(0xFF9FE7D2))
    }else if(shared.loading.value)Text("…",style=MaterialTheme.typography.headlineSmall)
-   else Text(fallback,style=MaterialTheme.typography.bodyMedium,color=Color(0xFFDDE9FF))
+   else{
+    val fallback=when(locale){
+     "en"->"View your payment history and documents."
+     "ar"->"اطّلع على سجل المدفوعات والمستندات."
+     "ff-CM"->"Hollu fiilde e seedeeji maa."
+     else->"Retrouvez vos paiements et justificatifs."
+    }
+    Text(fallback,style=MaterialTheme.typography.bodyMedium,color=Color(0xFFDDE9FF))
+   }
   }
  }
 }

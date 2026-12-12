@@ -176,13 +176,15 @@ class RealNativeJourneysTest{
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
   val declarationTenant=mutableStateOf<NativeSession?>(null)
   val receiptPreview=mutableStateOf<JSONObject?>(null)
+  val tenantOverview=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id")){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
       if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      else if(tenantOverview.value)LoyableTenantHomeSummary(api,renter,"fr",remember{TenantDossierReadState()},true,java.time.LocalDate.parse("2027-01-12"))
       else if(preview!=null)ReceiptStoryCard(api,renter,"fr",preview)
       else PropertyAdvanced(api,renter,"fr",setOf(1),autoLoad=true)
      }
@@ -385,6 +387,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-receipt-story-detail").fetchSemanticsNodes().isEmpty()}
   rule.onNodeWithTag("living-receipt-story-open").assertIsDisplayed()
 
+  // Use the already authenticated tenant and server-backed lease/dues, not the empty home fixture.
+  rule.runOnIdle{tenantOverview.value=true}
+  readyTag("living-home-business")
+  visible("Prochaine échéance")
+  val nextDate=java.time.LocalDate.parse("2027-01-31")
+  val expectedDate=nextDate.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(java.util.Locale.FRENCH))
+  rule.onNodeWithText(expectedDate,substring=true).assertIsDisplayed()
+  rule.onNodeWithText(loyableHomeMoney(45000,"fr")).assertIsDisplayed()
+  captureLivingPng("tenant-active-rent-summary.png")
+
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }
  @Test fun tenantUniversalAccountAndMembership(){
@@ -559,6 +571,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
   if(role=="tenant"){
+   rule.onNodeWithText("Vos loyers et quittances").assertIsDisplayed()
    firstHomeAction.assertTextEquals("Mes loyers").performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("tenant-rent-documents").assertIsSelected()
