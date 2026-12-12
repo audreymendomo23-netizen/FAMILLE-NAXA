@@ -173,6 +173,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
+          # Save the dependencies warmed by this push-only debug branch.
+          # Never share test fixture state or release signing inputs.
+          cache-read-only: ${{ github.ref != 'refs/heads/work/loyable-android-precommercial' }}
+          gradle-home-cache-excludes: |
+            caches/build-cache-1
       - name: Build and test Android with official Maven Central failover
         run: |
           set -euo pipefail
@@ -208,6 +213,17 @@ jobs:
           PY
           }
           tasks=(:loyable:testDebugUnitTest :loyable:assembleDebug :loyable:assembleDebugAndroidTest)
+          if gradle "${gradle_args[@]}" --offline "${tasks[@]}" >"$log" 2>&1; then
+            echo "Unit tests and both Android APKs built from cached dependencies"
+            exit 0
+          else
+            status=$?
+          fi
+          if ! grep -Eqi 'no cached .*available for offline mode|not available for offline mode|Plugin \[id: .* was not found in any of the following sources' "$log"; then
+            report_failure
+            exit "$status"
+          fi
+          echo "LOYABLE_GRADLE_CACHE_MISS: build needs dependencies from the configured official repositories"
           alternate=()
           for attempt in 1 2 3; do
             set +e
