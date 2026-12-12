@@ -724,7 +724,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
      rule.onNodeWithTag("living-route-"+other,useUnmergedTree=true).assertIsNotDisplayed()
     }
    }catch(error:Throwable){
-    // Only this authenticated synthetic test account is used for evidence; secure windows remain protected.
+    // Record only synthetic role and numeric UI state, never the Compose tree or text.
+    runCatching{
+     val selected=(0..3).filter{index->rule.onAllNodes(hasTestTag("living-nav-"+index) and isSelected()).fetchSemanticsNodes().isNotEmpty()}
+     val roots=(0..4).filter{index->rule.onAllNodesWithTag("living-route-"+index,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
+     val headingCount=rule.onAllNodesWithTag(heading,useUnmergedTree=true).fetchSemanticsNodes().size
+     android.util.Log.i("LoyableNavProof","role="+role+" target="+destination+" selected="+selected.joinToString(",")+" roots="+roots.joinToString(",")+" heading="+headingCount)
+    }
+    // A secure fixture window can refuse a capture; never disable that protection.
     runCatching{captureLivingPng("navigation-failure-"+role+"-"+destination+".png")}
     throw error
    }

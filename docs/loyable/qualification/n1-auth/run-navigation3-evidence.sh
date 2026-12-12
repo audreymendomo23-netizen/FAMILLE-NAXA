@@ -10,6 +10,11 @@ else
   bash docs/loyable/qualification/n1-auth/run-native-journeys.sh || result=$?
 fi
 mkdir -p living-evidence
+# Preserve only named synthetic navigation-failure captures and validated numeric diagnostics.
+while IFS= read -r file; do
+  test ! -s "$file" || cp "$file" living-evidence/ || true
+done < <(find "$output_dir" -type f -name 'navigation-failure-*.png' 2>/dev/null | grep -E '/navigation-failure-(owner|tenant)-[0-4]\.png$')
+adb logcat -d -v brief -s LoyableNavProof:I '*:S' | grep -oE 'role=(owner|tenant) target=[0-4] selected=[0-4,]* roots=[0-4,]* heading=[0-9]+$' || true
 adb pull /sdcard/Download/loyable-theme-motion.mp4 living-evidence/loyable-theme-motion.mp4 || result=1
 if test -s living-evidence/loyable-theme-motion.mp4; then
   if command -v ffprobe >/dev/null 2>&1; then
