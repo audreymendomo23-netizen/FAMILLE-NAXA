@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
@@ -79,7 +80,7 @@ class RealNativeJourneysTest{
     val previewTag="living-market-preview-"+listing
     rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag).fetchSemanticsNodes().size==1}
     rule.onNodeWithTag(previewTag).performScrollTo().assertIsDisplayed()
-    click("Voir l’annonce")
+    rule.onNode(hasText("Voir l’annonce") and hasAnyAncestor(hasTestTag("living-market-card-"+listing))).performScrollTo().performClick()
     val hero=rule.onNodeWithTag("living-market-hero-edge")
     val back=rule.onNodeWithTag("living-market-hero-back")
     rule.waitUntil(20000){rule.onAllNodesWithTag("living-market-cover").fetchSemanticsNodes().size==1}
@@ -102,6 +103,60 @@ class RealNativeJourneysTest{
    }
    rule.onNodeWithText("Service indisponible ou accès refusé. Aucune opération n’est confirmée.").assertDoesNotExist()
   }
+ }
+ @Test fun publicMarketplaceSearchPhotoContactAndReturn(){
+  val f=fixture();val api=api(f);val market=f.getJSONObject("market")
+  val listing=market.getString("listing")
+  val extra=market.getJSONArray("extra").getString(2)
+  val captured=mutableListOf<android.content.Intent>()
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
+  readyTag("living-explore-search")
+  rule.onNodeWithTag("living-explore-search").performTextReplacement("zz_no_public_listing_zz")
+  rule.onNodeWithTag("living-explore-submit").performClick()
+  visible("Aucun résultat")
+  rule.onNodeWithTag("living-explore-search").performTextReplacement("Maison témoin LOYABLE")
+  rule.onNodeWithTag("living-explore-submit").performClick()
+  readyTag("living-market-card-"+listing)
+  rule.onNodeWithTag("living-explore-filters").performClick()
+  fill("b5-field-city","Douala")
+  fill("b5-field-max_rent","95000")
+  click("Appliquer les filtres")
+  readyTag("living-market-card-"+listing)
+  rule.onNodeWithTag("living-market-card-"+extra).assertDoesNotExist()
+  fill("b5-field-max_rent","100000")
+  click("Appliquer les filtres")
+  readyTag("living-market-card-"+extra)
+  rule.onNodeWithTag("living-explore-filters").performScrollTo().performClick()
+  val preview="living-market-preview-"+extra
+  rule.waitUntil(30000){rule.onAllNodesWithTag(preview,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
+  val card=rule.onNodeWithTag("living-market-card-"+extra)
+  card.performScrollTo().assertIsDisplayed()
+  val scroll=rule.onNodeWithTag("public-market-scroll")
+  val before=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+  card.performClick()
+  readyTag("living-market-hero-back")
+  rule.onNodeWithTag("living-market-cover").assertIsDisplayed()
+  rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
+  rule.onNodeWithTag("living-market-call").performScrollTo().performClick()
+  rule.onNodeWithTag("living-market-whatsapp").performScrollTo().performClick()
+  rule.onNodeWithTag("living-market-visit").performScrollTo().performClick()
+  rule.runOnIdle{
+   assertEquals(3,captured.size)
+   assertEquals(android.content.Intent.ACTION_DIAL,captured[0].action)
+   assertEquals("+237699000001",captured[0].data?.schemeSpecificPart)
+   assertEquals("wa.me",captured[1].data?.host)
+   assertEquals("/237699000002",captured[2].data?.path)
+   assertTrue(captured[2].data?.getQueryParameter("text").orEmpty().contains("visiter ce bien"))
+  }
+  rule.onNodeWithTag("living-market-hero-back").performScrollTo().performClick()
+  card.assertIsDisplayed()
+  assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
+  card.performClick()
+  readyTag("living-market-hero-back")
+  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+  card.assertIsDisplayed()
+  assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
+  assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
  }
  @Test fun architectureManagerAssociateRealJourneys(){
   val f=fixture();val a=f.getJSONObject("architecture");val api=api(f)

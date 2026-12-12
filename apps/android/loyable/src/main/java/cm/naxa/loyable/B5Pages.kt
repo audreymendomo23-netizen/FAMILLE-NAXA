@@ -227,12 +227,12 @@ internal class B5RootMemory {
 private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject{
  val j=JSONObject();fields.forEach{f->val v=values[f.key]?.trim().orEmpty();if(v.isNotEmpty())j.put(f.key,if(f.key=="manual_tariff_review")v=="true" else if(f.kind=="number")v.toLong() else v)};return j
 }
-@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String,memory:B5PageMemory=remember{B5PageMemory()},featured:Boolean=false){
+@Composable private fun B5PageBody(api:LoyableAuth,s:NativeSession?,page:B5Page,locale:String,memory:B5PageMemory=remember{B5PageMemory()},featured:Boolean=false,externalLauncher:((android.content.Intent)->Unit)?=null){
  val en=locale=="en"
  val scope=rememberCoroutineScope();var filters by memory.filters;var values by memory.values;var rows by memory.rows;var loaded by memory.loaded;var selected by memory.selected;var actionOp by memory.actionOp;var confirmed by remember{mutableStateOf(false)};var busy by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var pendingKey by memory.pendingKey;var pendingId by memory.pendingId;var offset by memory.offset;var next by memory.next;var direct by memory.direct;var applied by memory.applied;var detail by remember{mutableStateOf<JSONObject?>(null)}
- suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(s==null)api.b5PublicMarketplace(input) else api.b5Page(s,op,input)}
+ suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(page.id=="market")api.b5PublicMarketplace(input) else api.b5Page(requireNotNull(s),op,input)}
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;actionOp=null;values=emptyMap();confirmed=false}
- fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";actionOp=null;message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
+ fun run(preserveResults:Boolean=false,block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){if(!preserveResults){loaded=false;rows=emptyList();selected="";actionOp=null};message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
  var filterOpen by remember{mutableStateOf(false)}
  LaunchedEffect(featured,s?.access){if(featured&&!loaded)run{load()}}
  if(featured){
@@ -259,24 +259,28 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(page.id=="market"&&loaded)Row{TextButton(enabled=!busy&&offset>0,onClick={run{load((offset-20).coerceAtLeast(0),applied)}}){Text(if(locale=="ar")"السابق" else if(en)"Previous" else "Précédent")};Text((offset/20+1).toString());TextButton(enabled=!busy&&next!=null,onClick={run{load(requireNotNull(next),applied)}}){Text(if(locale=="ar")"التالي" else if(en)"Next" else "Suivant")}}
  if(busy&&!loaded)LivingListSkeleton()
  if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),"")
- val coverIds=if(page.id=="market")rows.take(3).map{it.getString("id")} else emptyList()
+ val coverIds=if(page.id=="market")rows.map{it.getString("id")} else emptyList()
  var covers by remember(rows,s?.member){mutableStateOf(emptyMap<String,android.graphics.Bitmap>())}
+ var finishedCovers by remember(rows,s?.member){mutableStateOf(emptySet<String>())}
  LaunchedEffect(rows,s?.member){
-  coverIds.forEach{id->readMarketCover(api,id)?.let{covers=covers+(id to it)}}
+  coverIds.forEach{id->readMarketCover(api,id)?.let{covers=covers+(id to it)};finishedCovers=finishedCovers+id}
  }
  if(page.id=="market")rows.forEach{r->
   val id=r.getString("id")
   val cover=covers[id]
-  val open={run{detail=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}}}
+  val open={run(preserveResults=true){detail=withContext(Dispatchers.IO){api.marketPublicDetail(id,UUID.randomUUID().toString())}}}
   if(featured){
    OutlinedCard(onClick=open,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-market-card-"+id)){
     if(cover!=null)Image(cover.asImageBitmap(),contentDescription=b5Label(locale,"Property photo","Photo du logement"),
      modifier=Modifier.fillMaxWidth().aspectRatio(1.9f).testTag("living-market-preview-"+id),contentScale=ContentScale.Crop)
+    else if(id !in finishedCovers)LivingSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1.9f))
+    else Text(b5Label(locale,"Photo unavailable","Photo indisponible"),modifier=Modifier.padding(12.dp),style=MaterialTheme.typography.bodySmall)
     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
      Text(r.optString("title"),style=MaterialTheme.typography.titleMedium)
      val location=listOf(r.optString("neighborhood"),r.optString("city")).filter{it.isNotBlank()}.distinct().joinToString(" · ")
      if(location.isNotBlank())Text(location,style=MaterialTheme.typography.bodyMedium)
      r.optLong("rent",-1).takeIf{it>=0}?.let{Text(loyableHomeMoney(it,locale),style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)}
+     r.optLong("caution",-1).takeIf{it>=0}?.let{Text(b5Label(locale,"Deposit","Caution")+" : "+loyableHomeMoney(it,locale),style=MaterialTheme.typography.bodySmall)}
     }
    }
   }else LivingRecord(Modifier.testTag("living-market-card-"+id)){
@@ -293,7 +297,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
   androidx.compose.ui.window.Dialog(onDismissRequest={detail=null},properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,
    decorFitsSystemWindows=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
    Surface(modifier=Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
-    MarketNativeDetail(api,d,locale,covers[d.getString("id")]){detail=null}
+    MarketNativeDetail(api,d,locale,covers[d.getString("id")],externalLauncher){detail=null}
    }
   }
  }}
@@ -303,7 +307,10 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(message.isNotEmpty())Text(message)
 }
 
-@Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String){var open by remember{mutableStateOf(false)};TextButton(onClick={open=!open}){Text(b5Label(locale,"Property marketplace","Marketplace immobilière"))};if(open){val p=b5Pages.first{it.id=="market"};B5PageBody(api,null,p,locale)}}
+@Composable internal fun B5PublicMarketplace(api:LoyableAuth,locale:String,externalLauncher:((android.content.Intent)->Unit)?=null){
+ val memory=remember{B5PageMemory()}
+ B5PageBody(api,null,b5Pages.first{it.id=="market"},locale,memory,featured=true,externalLauncher=externalLauncher)
+}
 
 @Composable internal fun LivingExploreMarketplace(api:LoyableAuth,s:NativeSession,locale:String,memory:B5PageMemory){
  if(s.role !in setOf("owner","tenant"))return

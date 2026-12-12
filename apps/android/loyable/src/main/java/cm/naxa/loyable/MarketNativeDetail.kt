@@ -49,15 +49,15 @@ private fun decodeMarketPhoto(p:JSONObject,maxSide:Int):Bitmap?{
 internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withContext(Dispatchers.IO){
  try{
   val rows=api.marketPublicPhoto(id).getJSONArray("rows")
-  if(rows.length()==0)null else decodeMarketPhoto(api.marketPublicPhoto(id,rows.getJSONObject(0).getString("id")),960)
+  if(rows.length()==0)null else decodeMarketPhoto(api.marketPublicPhoto(id,rows.getJSONObject(0).getString("id")),480)
  }catch(e:CancellationException){throw e}catch(_:Exception){null}
 }
 
 @Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,onClose:()->Unit){
- MarketNativeDetail(api,d,locale,null,onClose)
+ MarketNativeDetail(api,d,locale,null,onClose=onClose)
 }
 
-@Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,preview:Bitmap?,onClose:()->Unit){
+@Composable internal fun MarketNativeDetail(api:LoyableAuth,d:JSONObject,locale:String,preview:Bitmap?,externalLauncher:((Intent)->Unit)?=null,onClose:()->Unit){
  val context=LocalContext.current
  val scope=rememberCoroutineScope()
  fun t(fr:String,en:String,ar:String)=when(locale){"en"->en;"ar"->ar;else->fr}
@@ -72,7 +72,7 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  var pending by remember{mutableStateOf<Pair<String,String>?>(null)}
  val id=d.getString("id")
  fun valOf(k:String)=if(d.isNull(k))"" else d.optString(k)
- fun launchIntent(intent:Intent){try{context.startActivity(intent)}catch(_:Exception){message=t("Application indisponible.","Application unavailable.","التطبيق غير متاح")}}
+ fun launchIntent(intent:Intent){try{if(externalLauncher!=null)externalLauncher(intent) else context.startActivity(intent)}catch(_:Exception){message=t("Application indisponible.","Application unavailable.","التطبيق غير متاح")}}
  fun wa(number:String,body:String)=Uri.parse("https://wa.me/"+number.filter{it in '0'..'9'}+"?text="+Uri.encode(body))
  LaunchedEffect(id){
   photos=withContext(Dispatchers.IO){try{
@@ -154,8 +154,17 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    Text("$lat, $lon")
    TextButton(onClick={try{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("geo:$lat,$lon?q=$lat,$lon")))}catch(_:Exception){launchIntent(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode("$lat,$lon"))))}}){Text(t("Ouvrir la carte","Open map","فتح الخريطة"))}
   }
-  val phone=valOf("public_phone");if(phone.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))}){Text(t("Appeler","Call","اتصال"))}
-  val whatsapp=valOf("public_whatsapp");if(whatsapp.matches(Regex("\\+?[0-9]{7,15}")))TextButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))}){Text("WhatsApp")}
+  val phone=valOf("public_phone").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
+  val whatsapp=valOf("public_whatsapp").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
+  if(phone!=null||whatsapp!=null){
+   Text(t("Contacter le bailleur","Contact the landlord","الاتصال بالمؤجر"),style=MaterialTheme.typography.titleMedium)
+   if(phone!=null)OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-call")){Text(t("Appeler","Call","اتصال"))}
+   if(whatsapp!=null){
+    OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-whatsapp")){Text("WhatsApp")}
+    Button(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, je souhaite visiter ce bien : ","Hello, I would like to visit this property: ","مرحبًا، أود زيارة هذا العقار: ")+d.optString("title")+" · "+d.optString("city")+" "+d.optString("neighborhood")+(link?.let{"\n"+it}?: ""))))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-visit")){Text(t("Demander une visite","Request a viewing","طلب زيارة"))}
+    Text(t("La demande s’ouvre dans WhatsApp. Le bailleur confirme le rendez-vous.","The request opens in WhatsApp. The landlord confirms the appointment.","يفتح الطلب في واتساب ويؤكد المؤجر الموعد."),style=MaterialTheme.typography.bodySmall)
+   }
+  }else Text(t("Coordonnées non publiées","Contact details not published","بيانات الاتصال غير منشورة"),style=MaterialTheme.typography.bodyMedium)
   if(d.optBoolean("partner")&&valOf("caution").isNotEmpty()&&valOf("advance_months").isNotEmpty()){
    TextButton(enabled=!busy,onClick={opened=!opened}){Text(t("Faire une proposition","Make an offer","تقديم عرض"))}
    if(opened){
