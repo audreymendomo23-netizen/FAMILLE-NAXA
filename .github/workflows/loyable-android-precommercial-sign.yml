@@ -1,0 +1,97 @@
+name: LOYABLE Android - private precommercial signature
+on:
+  push:
+    branches: [work/loyable-android-precommercial]
+    paths: ['.github/workflows/loyable-android-precommercial-sign.yml']
+permissions:
+  contents: read
+concurrency:
+  group: loyable-precommercial-signature
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.repository == 'audreymendomo23-netizen/FAMILLE-NAXA' && github.ref == 'refs/heads/work/loyable-android-precommercial'
+    environment: loyable-signing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CANDIDATE_SHA: '55fc53969aaf5de6297d52492e3aa554769751fa'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Compile qualified revision in an isolated container without signing secrets
+        env:
+          LOYABLE_HOSTED_BUILD: 'true'
+          LOYABLE_AUTH_URL: 'https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/loyable-auth'
+          LOYABLE_PUBLIC_KEY: ${{ secrets.LOYABLE_PUBLIC_KEY }}
+          LOYABLE_MARKETPLACE_URL: 'https://loyable.naxa.cm/marketplace'
+          LOYABLE_FIREBASE_PROJECT: 'loyable-5a66e'
+          LOYABLE_FIREBASE_SENDER: '389109647265'
+          LOYABLE_FIREBASE_APP_ID: '1:389109647265:android:fb43e02c37dcf0f3042de0'
+          LOYABLE_FIREBASE_API_KEY: ${{ vars.LOYABLE_FIREBASE_API_KEY || secrets.LOYABLE_FIREBASE_API_KEY }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          stage="$(mktemp -d "$RUNNER_TEMP/loyable.XXXXXX")"
+          trap 'rm -rf -- "$stage"' EXIT
+          mkdir "$stage/source"
+          git archive "$CANDIDATE_SHA" | tar -xf - -C "$stage/source"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar" || sdkmanager 'platforms;android-36'
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" || sdkmanager 'build-tools;35.0.0'
+          test -n "$LOYABLE_PUBLIC_KEY" || { echo "::error::LOYABLE public client configuration is missing"; exit 1; }
+          test -n "$LOYABLE_FIREBASE_API_KEY" || { echo "::error::LOYABLE Firebase client configuration is missing"; exit 1; }
+          image='gradle:8.11.1-jdk17@sha256:91d559b8d55f522de5bc6882f73bcedc4e2cc7b0a58e839a9fa0ed95811a988d'
+          build_flags=(--rm --cap-drop ALL --security-opt no-new-privileges --pids-limit 768
+            --user "$(id -u):$(id -g)" --workdir /repo --entrypoint gradle
+            -v "$stage/source:/repo" -v "$ANDROID_HOME:/sdk:ro"
+            -e HOME=/tmp -e GRADLE_USER_HOME=/tmp/gradle -e ANDROID_HOME=/sdk -e ANDROID_SDK_ROOT=/sdk
+            -e LOYABLE_HOSTED_BUILD -e LOYABLE_AUTH_URL -e LOYABLE_PUBLIC_KEY -e LOYABLE_MARKETPLACE_URL
+            -e LOYABLE_FIREBASE_PROJECT -e LOYABLE_FIREBASE_SENDER -e LOYABLE_FIREBASE_APP_ID -e LOYABLE_FIREBASE_API_KEY)
+          docker run "${build_flags[@]}" "$image" -p apps/android/loyable-navigation3 --no-daemon :loyable:assembleRelease
+          unsigned="$stage/source/apps/android/loyable/build/outputs/apk/release/loyable-release-unsigned.apk"
+          test -s "$unsigned" && test ! -L "$unsigned"
+          tar -cf "$RUNNER_TEMP/loyable-unsigned.tar" -C "$(dirname "$unsigned")" "$(basename "$unsigned")"
+      - name: Sign, verify the official certificate, and encrypt the APK before upload
+        env:
+          KEYSTORE_B64: ${{ secrets.LOYABLE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.LOYABLE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.LOYABLE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.LOYABLE_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          stage="$(mktemp -d "$RUNNER_TEMP/loyable-sign.XXXXXX")"
+          trap 'rm -rf -- "$stage"; rm -f "$RUNNER_TEMP/loyable-unsigned.tar"' EXIT
+          tar -xf "$RUNNER_TEMP/loyable-unsigned.tar" -C "$stage" --no-same-owner -- loyable-release-unsigned.apk
+          test -s "$stage/loyable-release-unsigned.apk"
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          test "$KEY_ALIAS" = loyable
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$stage/signing.p12"
+          unset KEYSTORE_B64
+          keytool -exportcert -alias "$KEY_ALIAS" -storetype PKCS12 -keystore "$stage/signing.p12" -storepass:env STORE_PASSWORD -file "$stage/cert.der" >/dev/null
+          expected=ee4ae58ceed87fdd9576f037f2bd3b2deadc0135051a2258000c31b77b86f493
+          test "$(sha256sum "$stage/cert.der" | cut -d' ' -f1)" = "$expected"
+          "$sdk/zipalign" -P 16 -f 4 "$stage/loyable-release-unsigned.apk" "$stage/aligned.apk"
+          "$sdk/apksigner" sign --ks "$stage/signing.p12" --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$stage/loyable-release.apk" "$stage/aligned.apk"
+          unset STORE_PASSWORD KEY_PASSWORD
+          "$sdk/apksigner" verify --print-certs "$stage/loyable-release.apk" > "$stage/verification.txt"
+          actual="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$stage/verification.txt" | tr '[:upper:]' '[:lower:]')"
+          test "$actual" = "$expected"
+          "$sdk/aapt" dump badging "$stage/loyable-release.apk" > "$stage/badging.txt"
+          grep -q "^package: name='cm.naxa.loyable'" "$stage/badging.txt"
+          ! grep -q '^application-debuggable' "$stage/badging.txt"
+          mkdir -m 700 "$RUNNER_TEMP/loyable-delivery"
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in "$stage/loyable-release.apk" -out "$RUNNER_TEMP/loyable-delivery/loyable-release.cms" -recip docs/loyable/qualification/android-delivery-recipient.pem -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          printf 'Revision: %s\nPackage: cm.naxa.loyable\nCertificate SHA-256: %s\nAPK SHA-256: %s\n' "$CANDIDATE_SHA" "$actual" "$(sha256sum "$stage/loyable-release.apk" | cut -d' ' -f1)" > "$RUNNER_TEMP/loyable-delivery/proof.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: loyable-precommercial-encrypted
+          path: |
+            ${{ runner.temp }}/loyable-delivery/loyable-release.cms
+            ${{ runner.temp }}/loyable-delivery/proof.txt
+          if-no-files-found: error
+          retention-days: 2
