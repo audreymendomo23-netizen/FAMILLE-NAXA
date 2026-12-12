@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 // Stable Material 3 tokens, shared by the existing modules and the isolated design laboratory.
 // No navigation, network, session, pricing or persistence logic belongs here.
@@ -33,10 +34,14 @@ internal object LivingSpace {
 
 @Composable internal fun LivingSectionTitle(title:String,modifier:Modifier=Modifier,compact:Boolean=false){
  val c=MaterialTheme.colorScheme
- Column(modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
-  Row(Modifier.fillMaxWidth().padding(vertical=LivingSpace.sm),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(LivingSpace.md)){
-   Surface(Modifier.width(4.dp).height(26.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
-   Text(title,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,color=c.onSurface,modifier=Modifier.weight(1f).semantics{heading()})
+ val useCompactSpacing=LocalDensity.current.fontScale<=1.25f
+ val baseStyle=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge
+ val style=if(!compact&&useCompactSpacing)baseStyle.copy(fontSize=(baseStyle.fontSize.value-1f).sp) else baseStyle
+ Column(modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(if(useCompactSpacing)6.dp else LivingSpace.sm)){
+  Row(Modifier.fillMaxWidth().padding(vertical=if(useCompactSpacing)6.dp else LivingSpace.sm),verticalAlignment=Alignment.CenterVertically,
+   horizontalArrangement=Arrangement.spacedBy(if(useCompactSpacing)10.dp else LivingSpace.md)){
+   Surface(Modifier.width(if(useCompactSpacing)3.dp else 4.dp).height(if(useCompactSpacing)22.dp else 26.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
+   Text(title,style=style,color=c.onSurface,modifier=Modifier.weight(1f).semantics{heading()})
   }
   HorizontalDivider(color=c.outlineVariant)
  }
@@ -44,7 +49,7 @@ internal object LivingSpace {
 @Composable internal fun LivingOfferCard(title:String,description:String,modifier:Modifier=Modifier,emphasized:Boolean=false){
  val c=MaterialTheme.colorScheme
  Surface(modifier,shape=MaterialTheme.shapes.large,color=if(emphasized)c.primaryContainer else c.surfaceContainerLow,border=BorderStroke(1.dp,if(emphasized)c.primary else c.outlineVariant)){
-  Column(Modifier.padding(LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+  Column(Modifier.padding(if(LocalDensity.current.fontScale<=1.25f)14.dp else LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
    Text(title,style=MaterialTheme.typography.titleMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurface)
    Text(description,style=MaterialTheme.typography.bodyMedium,color=if(emphasized)c.onPrimaryContainer else c.onSurfaceVariant)
   }
@@ -63,7 +68,7 @@ internal object LivingSpace {
 @Composable internal fun LivingRecord(modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){
  val c=MaterialTheme.colorScheme
  Surface(modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerLow,border=BorderStroke(1.dp,c.outlineVariant)){
-  Column(Modifier.padding(LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm),content=content)
+  Column(Modifier.padding(if(LocalDensity.current.fontScale<=1.25f)14.dp else LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm),content=content)
  }
 }
 
@@ -122,7 +127,7 @@ internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
 
 @Composable internal fun LivingStatePanel(state:LivingPanelState,title:String,detail:String,modifier:Modifier=Modifier,actionLabel:String?=null,onAction:(()->Unit)?=null,actionEnabled:Boolean=true){
  val c=MaterialTheme.colorScheme
- Column(modifier.fillMaxWidth().padding(vertical=LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+ Column(modifier.fillMaxWidth().padding(vertical=if(LocalDensity.current.fontScale<=1.25f)14.dp else LivingSpace.lg),verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
   if(state==LivingPanelState.LOADING){
    if(livingMotionEnabled())LinearProgressIndicator(Modifier.fillMaxWidth())
    else LivingSkeletonBlock(Modifier.fillMaxWidth().height(4.dp).clearAndSetSemantics{progressBarRangeInfo=ProgressBarRangeInfo.Indeterminate})
