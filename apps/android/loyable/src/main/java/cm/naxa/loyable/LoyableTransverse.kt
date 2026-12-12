@@ -40,7 +40,9 @@ private fun eventId()=UUID.randomUUID().toString()
  if(s.role=="owner")tabs.add("assistant" to (if(locale=="ar")"المساعد العقاري" else if(locale=="en")"Property assistant" else if(locale=="ff-CM")"Ballal cuudi" else "Assistant immobilier"))
  LaunchedEffect(secondaryRequest){val id=secondaryRequest?.first;if(id!=null&&tabs.any{it.first==id}&&(tabIds==null||id in tabIds))selectedTab=id}
  if(directTab!=null)require(tabs.any{it.first==directTab}&&(tabIds==null||directTab in tabIds))
- if(directTab==null)tabs.filter{(id,_)->tabIds==null||id in tabIds}.forEach{(id,label)->LivingChoice(label,tab==id,!busy,{selectedTab=if(tab==id)"" else id},Modifier.fillMaxWidth())}
+ if(directTab==null)LivingDestinationGrid(tabs.filter{(id,_)->tabIds==null||id in tabIds}){ (id,label),tile ->
+  LivingChoice(label,tab==id,!busy,{selectedTab=if(tab==id)"" else id},tile.testTag("living-workspace-destination-"+id))
+ }
  if(showLocaleSetting)TextButton(enabled=!busy,onClick={run{call("n6_locale_set",data("locale" to locale))}}){Text(t[5]+" · "+t[25])}
  when(tab){
  "backup"->key(s){OwnerBackupPanel(api,s,locale)}

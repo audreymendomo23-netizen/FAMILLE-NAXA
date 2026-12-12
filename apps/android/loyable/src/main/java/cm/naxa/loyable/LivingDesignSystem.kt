@@ -169,3 +169,22 @@ internal enum class LivingPanelState { LOADING, EMPTY, ERROR, OFFLINE }
   }
  }
 }
+
+/** Visually group sibling actions without changing navigation state or touch targets. */
+internal fun livingDestinationColumns(widthDp:Float,fontScale:Float):Int =
+ if(widthDp>=320f&&fontScale<=1.3f)2 else 1
+
+@Composable internal fun <T> LivingDestinationGrid(items:List<T>,modifier:Modifier=Modifier,content:@Composable (T,Modifier)->Unit){
+ if(items.isEmpty())return
+ BoxWithConstraints(modifier.fillMaxWidth()){
+  val columns=livingDestinationColumns(maxWidth.value,LocalDensity.current.fontScale)
+  Column(verticalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+   items.chunked(columns).forEach{row->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(LivingSpace.sm)){
+     row.forEach{content(it,Modifier.weight(1f))}
+     repeat(columns-row.size){Spacer(Modifier.weight(1f))}
+    }
+   }
+  }
+ }
+}

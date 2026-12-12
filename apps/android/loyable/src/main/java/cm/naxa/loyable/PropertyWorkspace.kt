@@ -142,8 +142,9 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  if(busy&&data==null)LivingListSkeleton()
  if(data!=null){
   if(0 in availableTabs)Spacer(Modifier.height(1.dp).testTag("property-snapshot-ready"))
-  availableTabs.filter{it<4}.forEach{i->LivingChoice(t[i+2],tab==i,!busy,{tab=i;message=""},Modifier.fillMaxWidth())}
-  if(4 in availableTabs)LivingChoice(tenantCopy[0],tab==4,!busy,{tab=4;message=""},Modifier.fillMaxWidth())
+  LivingDestinationGrid(availableTabs,modifier=Modifier.testTag("living-property-destinations")){ i,tile ->
+   LivingChoice(if(i==4)tenantCopy[0] else t[i+2],tab==i,!busy,{tab=i;message=""},tile.testTag("property-workspace-tab-"+i))
+  }
   when(tab){
    0->workspaceTab0()
    1->workspaceTab1()

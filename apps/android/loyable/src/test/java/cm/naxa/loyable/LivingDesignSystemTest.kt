@@ -36,4 +36,10 @@ class LivingDesignSystemTest {
   assertEquals(0.42f,requireNotNull(livingQualifiedProgress("42",0.42f)),0f)
   assertEquals(1f,requireNotNull(livingQualifiedProgress("100",1f)),0f)
  }
+ @Test fun destinationGridPrioritizesSmallScreenAndLargeText(){
+  assertEquals(1,livingDestinationColumns(319f,1.0f))
+  assertEquals(2,livingDestinationColumns(320f,1.0f))
+  assertEquals(2,livingDestinationColumns(720f,1.3f))
+  assertEquals(1,livingDestinationColumns(720f,1.5f))
+ }
 }
