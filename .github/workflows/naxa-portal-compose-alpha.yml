@@ -4,6 +4,9 @@ on:
     branches: ['work/naxa-portal-compose-web-alpha-20261212']
     paths: ['apps/web/naxa-portal-compose/**', '.github/workflows/naxa-portal-compose-alpha.yml']
   workflow_dispatch:
+concurrency:
+  group: naxa-portal-compose-alpha-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -22,8 +25,28 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild qualified source data and media
+        working-directory: apps/web/naxa-portal
+        run: npm install --no-audit --no-fund && npm run build
+      - name: Import native content and resources
+        run: python3 tools/import_baseline.py
       - run: gradle --no-daemon wasmJsBrowserDistribution
+      - name: Package route entry points
+        run: python3 tools/package_routes.py
       - run: gradle --no-daemon wasmJsBrowserTest
+      - name: Browser load smoke (Chromium)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/compose-browser" --no-save playwright@1.51.1
+          node "$RUNNER_TEMP/compose-browser/node_modules/playwright/cli.js" install chromium
+          python3 -m http.server 8099 --directory build/dist/wasmJs/productionExecutable > /tmp/compose-http.log 2>&1 &
+          cd "$RUNNER_TEMP/compose-browser"
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch();try{for(const width of [390,1440]){const p=await b.newPage({viewport:{width,height:900}});let errors=[];p.on('pageerror',e=>errors.push(e.message));for(const url of ['/','/solutions/agricolte/','/en/solutions/','/ar/contact/']){const r=await p.goto('http://127.0.0.1:8099'+url);if(!r.ok())throw Error('HTTP '+url);await p.locator('canvas').first().waitFor({state:'visible',timeout:60000});if(errors.length)throw Error(errors.join('; '));}await p.close()}}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: naxa-portal-compose-alpha

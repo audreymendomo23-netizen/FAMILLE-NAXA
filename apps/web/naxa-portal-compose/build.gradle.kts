@@ -14,9 +14,12 @@ kotlin {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.ui)
+            implementation(compose.components.resources)
             implementation("org.jetbrains.compose.material3:material3:1.12.0-alpha03")
             implementation("org.jetbrains.androidx.navigation3:navigation3-ui:1.2.0-alpha02")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
     }
 }
+
+compose.resources { packageOfResClass = "portal.assets" }

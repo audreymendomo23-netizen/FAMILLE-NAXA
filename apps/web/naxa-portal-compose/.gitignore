@@ -1,0 +1,6 @@
+.gradle/
+build/
+.kotlin/
+kotlin-js-store/
+src/commonMain/kotlin/portal/GeneratedPages.kt
+src/commonMain/composeResources/drawable/

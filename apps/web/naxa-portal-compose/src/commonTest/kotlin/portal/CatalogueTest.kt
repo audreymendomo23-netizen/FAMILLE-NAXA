@@ -7,5 +7,12 @@ class CatalogueTest {
         assertEquals(setOf("naxa", "grillad", "bootik", "zipple", "loyable"), catalogue(ecosystem="ERP").map { it.slug }.toSet())
         assertEquals(setOf("naxa-security", "naxa-hotel", "naxa-services", "naxa360", "widemeet", "my-naxa"), catalogue(ecosystem="Business").map { it.slug }.toSet())
     }
+    @Test fun routeInventory() {
+        assertTrue(pages.size >= 204)
+        assertTrue(pages.keys.containsAll(listOf("/", "/en/", "/ar/", "/solutions/agricolte/", "/en/solutions/agricolte/", "/ar/solutions/agricolte/")))
+        assertEquals("/en/solutions/agricolte/", localized("/solutions/agricolte/", "en"))
+        assertEquals("/solutions/agricolte/", normalizedRoute("/solutions/agricolte"))
+        assertTrue(normalizedRoute("/not-a-route/").endsWith("404.html"))
+    }
     @Test fun unknown() { assertTrue(catalogue("non-existent-product").isEmpty()) }
 }
