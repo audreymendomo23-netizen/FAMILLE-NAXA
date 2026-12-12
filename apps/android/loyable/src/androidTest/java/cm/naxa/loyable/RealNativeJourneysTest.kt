@@ -145,12 +145,15 @@ class RealNativeJourneysTest{
  @Test fun propertyRealOwnerJourney(){
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
   val declarationTenant=mutableStateOf<NativeSession?>(null)
+  val receiptPreview=mutableStateOf<JSONObject?>(null)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
-    key(renter!=null){
+    val preview=receiptPreview.value
+    key(renter!=null,preview?.optString("lookup_id")){
      Column(Modifier.verticalScroll(rememberScrollState())){
       if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      else if(preview!=null)ReceiptStoryCard(api,renter,"fr",preview)
       else PropertyAdvanced(api,renter,"fr",setOf(1),autoLoad=true)
      }
     }
@@ -285,6 +288,21 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertTrue((0 until declarations.length()).any{i->declarations.getJSONObject(i).let{
    it.getString("reference")=="NATIVE-DECL-FILLED"&&it.getString("state")=="pending"&&it.getLong("amount")==1000L
   }})
+
+  val tenantReceipt=tenantHistory.let{items->(0 until items.length()).map{items.getJSONObject(it)}
+   .first{it.getString("lookup_id")==q.getString("lookup_id")}}
+  rule.runOnIdle{receiptPreview.value=tenantReceipt}
+  rule.onNodeWithTag("living-receipt-story-open").assertIsDisplayed().performClick()
+  readyTag("receipt-detail-download-pdf")
+  rule.onNodeWithTag("receipt-detail-download-pdf").assertIsDisplayed().assertHasClickAction()
+  rule.onNodeWithTag("receipt-detail-share-pdf").assertIsDisplayed().assertHasClickAction()
+  rule.onNodeWithText("Télécharger la quittance (PNG)").assertDoesNotExist()
+  captureLivingPng("tenant-receipt-detail.png")
+  rule.onNodeWithTag("receipt-detail-image-options").performScrollTo().performClick()
+  rule.onNodeWithText("Télécharger la quittance (PNG)").assertHasClickAction()
+  rule.onNodeWithTag("living-receipt-story-close").performScrollTo().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("living-receipt-story-detail").fetchSemanticsNodes().isEmpty()}
+  rule.onNodeWithTag("living-receipt-story-open").assertIsDisplayed()
 
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }

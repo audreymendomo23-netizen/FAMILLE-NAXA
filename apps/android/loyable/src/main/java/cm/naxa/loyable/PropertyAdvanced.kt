@@ -210,11 +210,11 @@ internal class PropertyAdvancedDraft(initialTab:Int){
       color=MaterialTheme.colorScheme.secondaryContainer,contentColor=MaterialTheme.colorScheme.onSecondaryContainer){
       Column(Modifier.padding(horizontal=16.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
        Text(when(locale){
-        "en"->"No rent instalment due"
+        "en"->"Nothing due"
         "ff-CM"->"Alaa njoɓdi heddiiɗi"
-        else->"Aucune échéance à régler"
+        else->"Rien à régler"
        },style=MaterialTheme.typography.titleLarge)
-       Text(when(locale){
+       if(rows("declarations").isNotEmpty())Text(when(locale){
         "en"->"Your declarations are listed below."
         "ff-CM"->"Aɗa waawi yiytude hollirde njoɓdi les ɗoo."
         else->"Retrouve tes déclarations ci-dessous."
@@ -224,8 +224,7 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     }else{
      Surface(Modifier.fillMaxWidth().testTag("rent-declaration-form"),shape=MaterialTheme.shapes.large,
       color=MaterialTheme.colorScheme.surface, border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
-      Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-       Text(t[17],style=MaterialTheme.typography.titleLarge)
+      Column(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
        var showDues by remember{mutableStateOf(false)}
        Box{
         OutlinedButton(onClick={showDues=true},enabled=!busy,
@@ -281,7 +280,7 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     }
    }
    val declarations=rows("declarations")
-   if(declarations.isEmpty()) Text(when(locale){
+   if(declarations.isEmpty() && (!primaryDeclaration || dues.isNotEmpty())) Text(when(locale){
     "en"->"No payment declarations."
     "ff-CM"->"Alaa hollirde njoɓdi."
     else->"Aucune déclaration de paiement."

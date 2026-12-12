@@ -12,6 +12,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
@@ -95,16 +98,50 @@ internal object ReceiptRender{
  if(busy&&visualDetail)LivingListSkeleton()
  LivingSectionTitle(t[0],compact=true);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy);if(!visualDetail||failed)Button(enabled=!busy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
  val r=record;val b=image;if(r!=null&&b!=null){
+  val pdfActions=when(locale){
+   "en"->listOf("Download PDF","Share PDF","Image options")
+   "ff-CM"->listOf("Aawto PDF","Lollin PDF","Cuɓe natal")
+   else->listOf("Télécharger PDF","Partager PDF","Options image")
+  }
   if(visualDetail){
    Text(loyableHomeMoney(r.getLong("paid"),locale),style=MaterialTheme.typography.headlineSmall)
-   Button(modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.buttonColors(containerColor=androidx.compose.ui.graphics.Color(0xFFF78A32),contentColor=androidx.compose.ui.graphics.Color(0xFF102551)),onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(t[4])}
-   OutlinedButton(modifier=Modifier.fillMaxWidth(),onClick={share(true)}){Text(t[6])}
+   @Composable fun download(modifier:Modifier){
+    Button(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-download-pdf"),
+     colors=ButtonDefaults.buttonColors(containerColor=androidx.compose.ui.graphics.Color(0xFFF78A32),contentColor=androidx.compose.ui.graphics.Color(0xFF102551)),
+     onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(pdfActions[0])}
+   }
+   @Composable fun sharePdf(modifier:Modifier){
+    OutlinedButton(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-share-pdf"),onClick={share(true)}){Text(pdfActions[1])}
+   }
+   BoxWithConstraints(Modifier.fillMaxWidth().testTag("receipt-detail-actions")){
+    if(maxWidth>=280.dp && LocalDensity.current.fontScale<=1.15f){
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      download(Modifier.weight(1f))
+      sharePdf(Modifier.weight(1f))
+     }
+    }else Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+     download(Modifier.fillMaxWidth())
+     sharePdf(Modifier.fillMaxWidth())
+    }
+   }
+   var imageOptions by remember(r.optString("lookup_id")){mutableStateOf(false)}
+   TextButton(onClick={imageOptions=!imageOptions},modifier=Modifier.heightIn(min=48.dp).testTag("receipt-detail-image-options")){
+    Text(pdfActions[2])
+   }
+   androidx.compose.animation.AnimatedVisibility(imageOptions){
+    Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+     OutlinedButton(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])}
+     OutlinedButton(onClick={share(false)}){Text(t[5])}
+    }
+   }
   }
   Image(b.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f))
-  Button(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])}
-  if(!visualDetail)Button(onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(t[4])}
-  Button(onClick={share(false)}){Text(t[5])}
-  if(!visualDetail)Button(onClick={share(true)}){Text(t[6])}
+  if(!visualDetail){
+   Button(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])}
+   Button(onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(t[4])}
+   Button(onClick={share(false)}){Text(t[5])}
+   Button(onClick={share(true)}){Text(t[6])}
+  }
   if(s.role=="owner"&&r.getString("number").startsWith("LY-RCP-")){Button(enabled=!busy,onClick={mailConfirm=true}){Text(mail[0])};if(mailConfirm){Text(mail[1]);Button(enabled=!busy,onClick={queueMail()}){Text(mail[0])};OutlinedButton(onClick={mailConfirm=false}){Text("×")}};if(mailQueued)Text(mail[2])}}
  if(failed)Text(t[7],color=MaterialTheme.colorScheme.error)
 }

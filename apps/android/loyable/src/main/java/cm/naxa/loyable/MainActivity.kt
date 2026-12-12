@@ -494,7 +494,7 @@ class MainActivity:ComponentActivity(){
    }
   }
   LivingRootDestination.FINANCE->key("living-finance:"+localScope(s),lockGeneration){
-   Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(2,selectedNav),verticalArrangement=Arrangement.spacedBy(if(owner)12.dp else 8.dp)){
     LivingSectionTitle(labels[2],modifier=Modifier.testTag("living-route-heading-2"))
     if(owner)LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.financeWorkspace,false,true,false,secondaryRequest.takeIf{selectedNav==2},draft=financeDraft)}
     if(owner)LoyableModule{OfflineSummaryPanel(api,s,locale)}
@@ -513,7 +513,9 @@ class MainActivity:ComponentActivity(){
      }
      if(tenantDeclarationsSelected){
       Box(Modifier.testTag("tenant-rent-declarations-panel")){
-       LoyableModule{PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft,autoLoad=selectedNav==2&&activeDirect==null)}
+       Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+        PropertyAdvanced(api,s,legacyLocale,LivingSections.financeAdvanced,draft=financeAdvancedDraft,autoLoad=selectedNav==2&&activeDirect==null)
+       }
       }
      }else{
       Box(Modifier.testTag("tenant-rent-documents-panel")){
