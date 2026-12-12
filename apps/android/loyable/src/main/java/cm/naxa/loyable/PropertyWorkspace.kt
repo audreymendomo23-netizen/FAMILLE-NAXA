@@ -104,11 +104,98 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  @Composable fun workspaceTab0(){
   choice(t[6],rows("sites"),site,{site=it},{it.getString("name")});field(7,label){label=it};Button(enabled=!busy&&site.isNotEmpty()&&label.isNotBlank(),modifier=Modifier.testTag("property-create-unit"),onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))}){Text(t[8])};choice(renameCopy[0],rows("units"),renameUnit,{renameUnit=it;renameLabel=rows("units").find{r->r.getString("id")==it}?.getString("label")?:""},{it.getString("label")});OutlinedTextField(renameLabel,{renameLabel=it.take(120)},label={Text(renameCopy[1])},enabled=!busy,modifier=Modifier.testTag("property-rename-label"));Button(enabled=!busy&&renameUnit.isNotBlank()&&renameLabel.isNotBlank()&&renameLabel.trim()!=rows("units").find{it.getString("id")==renameUnit}?.getString("label"),onClick={run("rename_unit",JSONObject().put("unit_id",renameUnit).put("label",renameLabel.trim()))}){Text(renameCopy[2])};Text(areaCopy[1]);val areas=rows("unit_profiles").map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted();(listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}).forEach{(key,name)->Row{RadioButton(neighborhoodFilter==key,{neighborhoodFilter=key},enabled=!busy);Text(name)}};rows("units").filter{u->val n=rows("unit_profiles").find{it.getString("unit_id")==u.getString("id")}?.optString("neighborhood")?:"";neighborhoodFilter.isBlank()||(if(neighborhoodFilter=="__none__")n.isBlank() else neighborhoodFilter=="area:"+n)}.forEach{Text(it.getString("label"))};OutlinedButton(enabled=!busy,onClick={buildingOpen=!buildingOpen}){Text(bp[0])};if(buildingOpen){choice(bp[1],rows("sites"),buildingSite,{buildingSite=it},{it.getString("name")});OutlinedTextField(buildingName,{buildingName=it.take(120)},label={Text(bp[2])},enabled=!busy);OutlinedTextField(buildingAddress,{buildingAddress=it.take(250)},label={Text(bp[3])},enabled=!busy);Button(enabled=!busy&&buildingSite.isNotBlank()&&buildingName.trim().length>=2,onClick={run("create_building",JSONObject().put("site_id",buildingSite).put("name",buildingName.trim()).put("address",buildingAddress.trim()))}){Text(bp[4])};rows("buildings").forEach{Text(it.getString("name")+" — "+it.getString("address"))}};OutlinedButton(enabled=!busy,onClick={profileOpen=!profileOpen}){Text(bp[5])};if(profileOpen){choice(bp[6],rows("units"),profileUnit,{id->profileUnit=id;val p=rows("unit_profiles").find{it.getString("unit_id")==id};profileBuilding=if(p==null||p.isNull("building_id"))"" else p.getString("building_id");profileAddress=p?.optString("address")?:"";profileType=p?.optString("property_type")?:"";profileRooms=if(p==null||p.isNull("room_count"))"" else p.getInt("room_count").toString();profileEquipment=p?.optString("equipment")?:"";neighborhood=p?.optString("neighborhood")?:""},{it.getString("label")});choice(bp[7],rows("buildings").filter{b->b.getString("site_id")==rows("units").find{it.getString("id")==profileUnit}?.getString("site_id")},profileBuilding,{profileBuilding=it},{it.getString("name")});OutlinedButton(enabled=!busy&&profileUnit.isNotBlank(),onClick={profileBuilding=""}){Text("—")};OutlinedTextField(profileAddress,{profileAddress=it.take(250)},label={Text(bp[8])},enabled=!busy);OutlinedTextField(neighborhood,{neighborhood=it.take(120)},label={Text(areaCopy[0])},enabled=!busy&&profileUnit.isNotBlank());OutlinedTextField(profileType,{profileType=it.take(80)},label={Text(bp[9])},enabled=!busy);OutlinedTextField(profileRooms,{profileRooms=it.take(4)},label={Text(bp[10])},enabled=!busy);OutlinedTextField(profileEquipment,{profileEquipment=it.take(1000)},label={Text(bp[11])},enabled=!busy);Button(enabled=!busy&&profileUnit.isNotBlank()&&(profileRooms.isBlank()||(profileRooms.toIntOrNull()?:-1) in 0..1000),onClick={run("save_unit_profile",JSONObject().put("unit_id",profileUnit).put("building_id",if(profileBuilding.isBlank())JSONObject.NULL else profileBuilding).put("address",profileAddress).put("property_type",profileType).put("room_count",profileRooms.toIntOrNull()?:JSONObject.NULL).put("equipment",profileEquipment).put("neighborhood",neighborhood.trim()))}){Text(bp[12])};if(profileUnit.isNotBlank()){Text(mediaCopy[3]);rows("unit_profile_history").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.optString("address")+" — "+r.optString("neighborhood").ifBlank{areaCopy[3]}+" — "+r.optString("property_type")+" — "+(if(r.isNull("room_count"))"—" else r.getInt("room_count").toString())+" — "+r.optString("equipment")+" — "+(rows("buildings").find{it.getString("id")==r.optString("building_id")}?.getString("name")?:"—"))};Text(mediaCopy[0]);Button(enabled=!busy,onClick={photoTarget=profileUnit;pickPhoto.launch(arrayOf("image/jpeg","image/png"))}){Text(mediaCopy[1])};rows("unit_photos").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.getInt("byte_count"));Button(enabled=!busy,onClick={openPhoto(profileUnit,r.getString("id"))}){Text(mediaCopy[2])};if(photoViewId==r.getString("id")){photoBitmap?.let{Image(it.asImageBitmap(),contentDescription=mediaCopy[0],modifier=Modifier.fillMaxWidth().heightIn(max=320.dp))};OutlinedButton(onClick={photoBitmap=null;photoViewId=""}){Text(mediaCopy[4])}}}}}
  }
+ @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,onSelect:(String)->Unit){
+  var open by remember{mutableStateOf(false)}
+  Box(Modifier.fillMaxWidth()){
+   OutlinedButton(enabled=!busy&&items.isNotEmpty(),onClick={open=true},
+    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)){
+    Text(items.firstOrNull{it.getString("id")==selected}?.let(display)?:label)
+   }
+   DropdownMenu(expanded=open,onDismissRequest={open=false},modifier=Modifier.heightIn(max=320.dp)){
+    items.forEach{item->
+     val id=item.getString("id")
+     DropdownMenuItem(text={Text(display(item))},enabled=!busy,onClick={onSelect(id);open=false},modifier=Modifier.testTag("property-choice-"+id))
+    }
+   }
+  }
+ }
  @Composable fun workspaceTab1(){
-  choice(t[9],rows("units"),unit,{unit=it;member=""},{it.getString("label")});val siteId=rows("units").find{it.getString("id")==unit}?.getString("site_id");choice(t[10],rows("memberships").filter{it.getString("site_id")==siteId},member,{member=it},{it.getString("name")});field(11,start){start=it};field(12,end){end=it};field(13,rent){rent=it};Button(enabled=!busy&&unit.isNotEmpty()&&member.isNotEmpty()&&start.isNotEmpty()&&end>=start&&money(rent),onClick={run("create_lease",JSONObject().put("unit_id",unit).put("membership_id",member).put("starts_on",start).put("ends_on",end).put("monthly_rent",rent.toLong()))}){Text(t[14])};rows("leases").forEach{leaseRow->LivingRecord{Text(leaseRow.getString("starts_on")+" — "+leaseRow.getString("ends_on")+" — "+leaseRow.getLong("monthly_rent")+" FCFA",style=MaterialTheme.typography.bodyLarge)}}
+  val copy=when(locale){
+   "en"->listOf("New lease","Select a property","Select a tenant","Existing leases")
+   "ar"->listOf("عقد جديد","اختيار المسكن","اختيار المستأجر","العقود الحالية")
+   "ff-CM"->listOf("Konngol kesol","Suɓo suudu","Suɓo hodɗo","Konngi jooni")
+   else->listOf("Nouveau bail","Choisir un logement","Choisir un locataire","Baux enregistrés")
+  }
+  val units=rows("units")
+  val unitRow=units.firstOrNull{it.getString("id")==unit}
+  val tenants=rows("memberships").filter{it.getString("site_id")==unitRow?.getString("site_id")}
+  LivingRecord(Modifier.testTag("owner-lease-form")){
+   Text(copy[0],style=MaterialTheme.typography.titleMedium)
+   compactChoice(copy[1],"owner-lease-unit",units,unit,{it.getString("label")}){if(it!=unit){unit=it;member=""}}
+   compactChoice(copy[2],"owner-lease-tenant",tenants,member,{it.getString("name")}){member=it}
+   field(11,start){start=it}
+   field(12,end){end=it}
+   OutlinedTextField(rent,{rent=it},label={Text(t[13])},enabled=!busy,singleLine=true,
+    keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),modifier=Modifier.fillMaxWidth().testTag("property-field-13"))
+   Button(enabled=!busy&&unitRow!=null&&tenants.any{it.getString("id")==member}&&start.isNotEmpty()&&end>=start&&money(rent),
+    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-lease-submit"),
+    onClick={run("create_lease",JSONObject().put("unit_id",unit).put("membership_id",member).put("starts_on",start).put("ends_on",end).put("monthly_rent",rent.toLong()))}){Text(t[14])}
+  }
+  val leases=rows("leases")
+  if(leases.isNotEmpty())LivingSectionTitle(copy[3],compact=true)
+  leases.forEach{leaseRow->key(leaseRow.getString("id")){LivingRecord{
+   units.firstOrNull{it.getString("id")==leaseRow.optString("unit_id")}?.optString("label")?.let{Text(it,style=MaterialTheme.typography.titleMedium)}
+   Text(loyableHomeMoney(leaseRow.getLong("monthly_rent"),locale),style=MaterialTheme.typography.titleLarge)
+   Text(leaseRow.getString("starts_on")+" → "+leaseRow.getString("ends_on"),style=MaterialTheme.typography.bodyMedium)
+  }}}
  }
  @Composable fun workspaceTab2(){
-  choice(t[15],rows("leases"),lease,{lease=it},{it.getString("starts_on")+" — "+it.getLong("monthly_rent")+" FCFA"});field(16,date){date=it};Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty(),onClick={run("create_due",JSONObject().put("lease_id",lease).put("due_on",date))}){Text(t[17])};OutlinedTextField(through,{through=it},modifier=Modifier.testTag("property-schedule-through"),label={Text(if(locale=="en")"Schedule through" else if(locale=="ff-CM")"Timmirde" else "Fin de l’échéancier")},enabled=!busy);OutlinedTextField(day,{day=it},modifier=Modifier.testTag("property-schedule-day"),label={Text(if(locale=="en")"Monthly due day" else if(locale=="ff-CM")"Ñalngu lewru" else "Jour mensuel d’échéance")},enabled=!busy);Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty()&&through>=date&&(day.toIntOrNull()?:0) in 1..31,onClick={run("generate_schedule",JSONObject().put("lease_id",lease).put("from",date).put("through",through).put("day",day.toInt()))}){Text(if(locale=="en")"Generate schedule" else if(locale=="ff-CM")"Sos ñalɗi" else "Générer l’échéancier")};rows("dues").forEach{dueRow->LivingRecord{Text(dueRow.getString("due_on")+" — "+t[25]+" : "+dueRow.getLong("balance")+" FCFA",style=MaterialTheme.typography.bodyLarge)}};Text(if(locale=="en")"Opening arrears" else if(locale=="ff-CM")"Njoɓdi ɓooyɗi" else "Arriérés antérieurs");OutlinedTextField(historicAmount,{historicAmount=it},label={Text(if(locale=="en")"Amount" else "Montant")},enabled=!busy);OutlinedTextField(evidence,{evidence=it.take(500)},label={Text(if(locale=="en")"Evidence note" else "Justificatif / référence")},enabled=!busy);Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty()&&money(historicAmount)&&evidence.trim().length>=10,onClick={run("import_arrears",JSONObject().put("lease_id",lease).put("due_on",date).put("amount",historicAmount.toLong()).put("evidence_note",evidence.trim()))}){Text(if(locale=="en")"Import arrears" else "Reprendre les arriérés")};rows("arrears").forEach{Text((if(locale=="en")"Overdue: " else "Arriérés : ")+it.getLong("outstanding")+" FCFA")}
+  val copy=when(locale){
+   "en"->listOf("Add a rent instalment","Select a lease","Monthly schedule","Opening arrears","Existing instalments")
+   "ar"->listOf("إضافة استحقاق","اختيار العقد","الجدول الشهري","متأخرات سابقة","الاستحقاقات المسجلة")
+   "ff-CM"->listOf("Ɓeydu ñalngu","Suɓo konngol","Dogol lewru","Njoɓdi ɓooyɗi","Ñalɗi danndaɗi")
+   else->listOf("Ajouter une échéance","Choisir un bail","Échéancier mensuel","Reprise d’arriérés","Échéances enregistrées")
+  }
+  val leases=rows("leases")
+  var scheduleOpen by remember{mutableStateOf(false)}
+  var arrearsOpen by remember{mutableStateOf(false)}
+  val canUseLease=!busy&&leases.any{it.getString("id")==lease}&&date.isNotEmpty()
+  LivingRecord(Modifier.testTag("owner-due-form")){
+   Text(copy[0],style=MaterialTheme.typography.titleMedium)
+   compactChoice(copy[1],"owner-due-lease",leases,lease,{it.getString("starts_on")+" · "+loyableHomeMoney(it.getLong("monthly_rent"),locale)}){lease=it}
+   field(16,date){date=it}
+   Button(enabled=canUseLease,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),
+    onClick={run("create_due",JSONObject().put("lease_id",lease).put("due_on",date))}){Text(t[17])}
+  }
+  TextButton(onClick={scheduleOpen=!scheduleOpen},modifier=Modifier.heightIn(min=48.dp).testTag("owner-due-schedule-toggle")){Text(copy[2])}
+  androidx.compose.animation.AnimatedVisibility(scheduleOpen){
+   LivingRecord(Modifier.testTag("owner-due-schedule")){
+    OutlinedTextField(through,{through=it},modifier=Modifier.fillMaxWidth().testTag("property-schedule-through"),label={Text(if(locale=="en")"Schedule through" else if(locale=="ff-CM")"Timmirde" else "Fin de l’échéancier")},enabled=!busy)
+    OutlinedTextField(day,{day=it},modifier=Modifier.fillMaxWidth().testTag("property-schedule-day"),
+     label={Text(if(locale=="en")"Monthly due day" else if(locale=="ff-CM")"Ñalngu lewru" else "Jour mensuel d’échéance")},
+     enabled=!busy,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+    Button(enabled=canUseLease&&through>=date&&(day.toIntOrNull()?:0) in 1..31,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),
+     onClick={run("generate_schedule",JSONObject().put("lease_id",lease).put("from",date).put("through",through).put("day",day.toInt()))}){
+     Text(if(locale=="en")"Generate schedule" else if(locale=="ff-CM")"Sos ñalɗi" else "Générer l’échéancier")
+    }
+   }
+  }
+  TextButton(onClick={arrearsOpen=!arrearsOpen},modifier=Modifier.heightIn(min=48.dp).testTag("owner-due-arrears-toggle")){Text(copy[3])}
+  androidx.compose.animation.AnimatedVisibility(arrearsOpen){
+   LivingRecord{
+    OutlinedTextField(historicAmount,{historicAmount=it},label={Text(if(locale=="en")"Amount" else "Montant")},enabled=!busy,singleLine=true,
+     keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),modifier=Modifier.fillMaxWidth())
+    OutlinedTextField(evidence,{evidence=it.take(500)},label={Text(if(locale=="en")"Evidence note" else "Justificatif / référence")},enabled=!busy,modifier=Modifier.fillMaxWidth())
+    Button(enabled=canUseLease&&money(historicAmount)&&evidence.trim().length>=10,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),
+     onClick={run("import_arrears",JSONObject().put("lease_id",lease).put("due_on",date).put("amount",historicAmount.toLong()).put("evidence_note",evidence.trim()))}){
+     Text(if(locale=="en")"Import arrears" else "Reprendre les arriérés")
+    }
+   }
+  }
+  val dues=rows("dues")
+  if(dues.isNotEmpty())LivingSectionTitle(copy[4],compact=true)
+  dues.forEach{dueRow->LivingRecord{Text(dueRow.getString("due_on")+" — "+t[25]+" : "+dueRow.getLong("balance")+" FCFA",style=MaterialTheme.typography.bodyLarge)}}
+  rows("arrears").forEach{Text((if(locale=="en")"Overdue: " else "Arriérés : ")+it.getLong("outstanding")+" FCFA")}
  }
  @Composable fun workspaceTab3(){
   val openDues=rows("dues").filter{it.getLong("balance")>0}
