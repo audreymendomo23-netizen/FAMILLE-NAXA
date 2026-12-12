@@ -329,14 +329,14 @@ class MainActivity:ComponentActivity(){
    }
   }else{
    @Composable fun Menu(){
-    IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
+    IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.size(48.dp).testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
    }
    @Composable fun Brand(modifier:Modifier){
     EntryBrand(modifier.testTag("living-header-wordmark"))
    }
    @Composable fun Actions(){
     Row(verticalAlignment=Alignment.CenterVertically){
-     IconButton(onClick={openDirect(LivingDirectDestination.NOTIFICATIONS)},modifier=Modifier.testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
+     IconButton(onClick={openDirect(LivingDirectDestination.NOTIFICATIONS)},modifier=Modifier.size(48.dp).testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
      val role=session?.role
      if(role!=null&&activeDirect==null)LivingContextMenu(role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)})
     }
@@ -796,7 +796,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  if(shortcuts.isEmpty()&&destinations.isEmpty())return
  val title=when(locale){"en"->"More actions";"ar"->"إجراءات إضافية";"ff-CM"->"Goɗɗum";else->"Autres actions"}
  Box{
-  IconButton(enabled=active,onClick={open=true},modifier=Modifier.testTag("living-context-menu").semantics{contentDescription=title}){Text("⋮",style=MaterialTheme.typography.headlineMedium)}
+  IconButton(enabled=active,onClick={open=true},modifier=Modifier.size(48.dp).testTag("living-context-menu").semantics{contentDescription=title}){Text("⋮",style=MaterialTheme.typography.headlineMedium)}
   DropdownMenu(expanded=open&&active,onDismissRequest={open=false}){
    shortcuts.forEach{shortcut->DropdownMenuItem(text={Text(shortcut.title(locale))},onClick={open=false;if(active)onShortcut(shortcut)},modifier=Modifier.testTag("living-context-shortcut-"+shortcut.id))}
    if(shortcuts.isNotEmpty()&&destinations.isNotEmpty())HorizontalDivider()

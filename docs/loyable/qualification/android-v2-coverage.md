@@ -29,3 +29,8 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 3. Tester l'état vide, le chargement lisible, les refus d'accès, l'erreur et la reprise. Pas de donnée inventée ou de perte de filtres, saisies et position au retour.
 4. Appliquer mouvement et haptique uniquement quand ils donnent un retour utile ; qualifier geste interrompu/annulé, retour prédictif, mode animations réduites et défilement sur téléphone, pas uniquement en capture.
 5. Vérifier droits par rôle, mutations sensibles et résultats métier. Ne pas lancer de paiement, envoi, publication ni mutation hors recette autorisée.
+
+
+### Contrôle du premier candidat V2
+- Tentative 2 du run 48918254037 : compilation et unitaires réussis ; 8/10 parcours instrumentés passent. Les deux accueils s’arrêtent sur la taille mesurée des commandes d'en-tête (48 dp exigés). Les captures d’accueil n’ont pas été produites ; ne pas considérer le design V2 comme accepté visuellement.
+- Correction : dimension explicite 48 dp pour les trois commandes tactiles, assertion inchangée avec diagnostic par bouton. Recette groupée avec Services, Finances, Patrimoine et modules transverses à exécuter ensuite.

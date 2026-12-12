@@ -407,7 +407,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val control=rule.onNodeWithTag(tag).assertIsDisplayed().assertHasClickAction().fetchSemanticsNode().boundsInRoot
    val overlaps=brand.left<control.right&&brand.right>control.left&&brand.top<control.bottom&&brand.bottom>control.top
    assertFalse("Header wordmark overlaps "+tag,overlaps)
-   assertTrue("Header touch targets remain 48dp",control.width>=48*density-1&&control.height>=48*density-1)
+   assertTrue("Header touch target $tag is ${control.width/density}×${control.height/density}dp; expected 48dp",control.width>=48*density-1&&control.height>=48*density-1)
   }
   rule.onNodeWithTag("living-drawer-open").performClick()
   rule.waitForIdle()
