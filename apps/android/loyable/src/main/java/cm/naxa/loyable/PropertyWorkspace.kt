@@ -102,7 +102,82 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  @Composable fun choice(title:String,items:List<JSONObject>,selected:String,set:(String)->Unit,name:(JSONObject)->String){Text(title,style=MaterialTheme.typography.titleMedium);items.forEach{r->val id=r.getString("id");LivingChoice(name(r),selected==id,!busy,{set(id)},Modifier.fillMaxWidth().testTag("property-choice-"+id))}}
  @Composable fun field(i:Int,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(t[i])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("property-field-"+i).then(when(i){7->Modifier.livingFocusTarget(setOf("unit"),focusRequest);19->Modifier.livingFocusTarget(setOf("receipt"),focusRequest);else->Modifier}))}
  @Composable fun workspaceTab0(){
-  choice(t[6],rows("sites"),site,{site=it},{it.getString("name")});field(7,label){label=it};Button(enabled=!busy&&site.isNotEmpty()&&label.isNotBlank(),modifier=Modifier.testTag("property-create-unit"),onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))}){Text(t[8])};choice(renameCopy[0],rows("units"),renameUnit,{renameUnit=it;renameLabel=rows("units").find{r->r.getString("id")==it}?.getString("label")?:""},{it.getString("label")});OutlinedTextField(renameLabel,{renameLabel=it.take(120)},label={Text(renameCopy[1])},enabled=!busy,modifier=Modifier.testTag("property-rename-label"));Button(enabled=!busy&&renameUnit.isNotBlank()&&renameLabel.isNotBlank()&&renameLabel.trim()!=rows("units").find{it.getString("id")==renameUnit}?.getString("label"),onClick={run("rename_unit",JSONObject().put("unit_id",renameUnit).put("label",renameLabel.trim()))}){Text(renameCopy[2])};Text(areaCopy[1]);val areas=rows("unit_profiles").map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted();(listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}).forEach{(key,name)->Row{RadioButton(neighborhoodFilter==key,{neighborhoodFilter=key},enabled=!busy);Text(name)}};rows("units").filter{u->val n=rows("unit_profiles").find{it.getString("unit_id")==u.getString("id")}?.optString("neighborhood")?:"";neighborhoodFilter.isBlank()||(if(neighborhoodFilter=="__none__")n.isBlank() else neighborhoodFilter=="area:"+n)}.forEach{Text(it.getString("label"))};OutlinedButton(enabled=!busy,onClick={buildingOpen=!buildingOpen}){Text(bp[0])};if(buildingOpen){choice(bp[1],rows("sites"),buildingSite,{buildingSite=it},{it.getString("name")});OutlinedTextField(buildingName,{buildingName=it.take(120)},label={Text(bp[2])},enabled=!busy);OutlinedTextField(buildingAddress,{buildingAddress=it.take(250)},label={Text(bp[3])},enabled=!busy);Button(enabled=!busy&&buildingSite.isNotBlank()&&buildingName.trim().length>=2,onClick={run("create_building",JSONObject().put("site_id",buildingSite).put("name",buildingName.trim()).put("address",buildingAddress.trim()))}){Text(bp[4])};rows("buildings").forEach{Text(it.getString("name")+" — "+it.getString("address"))}};OutlinedButton(enabled=!busy,onClick={profileOpen=!profileOpen}){Text(bp[5])};if(profileOpen){choice(bp[6],rows("units"),profileUnit,{id->profileUnit=id;val p=rows("unit_profiles").find{it.getString("unit_id")==id};profileBuilding=if(p==null||p.isNull("building_id"))"" else p.getString("building_id");profileAddress=p?.optString("address")?:"";profileType=p?.optString("property_type")?:"";profileRooms=if(p==null||p.isNull("room_count"))"" else p.getInt("room_count").toString();profileEquipment=p?.optString("equipment")?:"";neighborhood=p?.optString("neighborhood")?:""},{it.getString("label")});choice(bp[7],rows("buildings").filter{b->b.getString("site_id")==rows("units").find{it.getString("id")==profileUnit}?.getString("site_id")},profileBuilding,{profileBuilding=it},{it.getString("name")});OutlinedButton(enabled=!busy&&profileUnit.isNotBlank(),onClick={profileBuilding=""}){Text("—")};OutlinedTextField(profileAddress,{profileAddress=it.take(250)},label={Text(bp[8])},enabled=!busy);OutlinedTextField(neighborhood,{neighborhood=it.take(120)},label={Text(areaCopy[0])},enabled=!busy&&profileUnit.isNotBlank());OutlinedTextField(profileType,{profileType=it.take(80)},label={Text(bp[9])},enabled=!busy);OutlinedTextField(profileRooms,{profileRooms=it.take(4)},label={Text(bp[10])},enabled=!busy);OutlinedTextField(profileEquipment,{profileEquipment=it.take(1000)},label={Text(bp[11])},enabled=!busy);Button(enabled=!busy&&profileUnit.isNotBlank()&&(profileRooms.isBlank()||(profileRooms.toIntOrNull()?:-1) in 0..1000),onClick={run("save_unit_profile",JSONObject().put("unit_id",profileUnit).put("building_id",if(profileBuilding.isBlank())JSONObject.NULL else profileBuilding).put("address",profileAddress).put("property_type",profileType).put("room_count",profileRooms.toIntOrNull()?:JSONObject.NULL).put("equipment",profileEquipment).put("neighborhood",neighborhood.trim()))}){Text(bp[12])};if(profileUnit.isNotBlank()){Text(mediaCopy[3]);rows("unit_profile_history").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.optString("address")+" — "+r.optString("neighborhood").ifBlank{areaCopy[3]}+" — "+r.optString("property_type")+" — "+(if(r.isNull("room_count"))"—" else r.getInt("room_count").toString())+" — "+r.optString("equipment")+" — "+(rows("buildings").find{it.getString("id")==r.optString("building_id")}?.getString("name")?:"—"))};Text(mediaCopy[0]);Button(enabled=!busy,onClick={photoTarget=profileUnit;pickPhoto.launch(arrayOf("image/jpeg","image/png"))}){Text(mediaCopy[1])};rows("unit_photos").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.getInt("byte_count"));Button(enabled=!busy,onClick={openPhoto(profileUnit,r.getString("id"))}){Text(mediaCopy[2])};if(photoViewId==r.getString("id")){photoBitmap?.let{Image(it.asImageBitmap(),contentDescription=mediaCopy[0],modifier=Modifier.fillMaxWidth().heightIn(max=320.dp))};OutlinedButton(onClick={photoBitmap=null;photoViewId=""}){Text(mediaCopy[4])}}}}}
+  val copy=when(locale){
+   "en"->listOf("New property","Close form","Edit a property name","Properties","No property","No property in this neighborhood")
+   "ar"->listOf("مسكن جديد","إغلاق النموذج","تعديل اسم المسكن","المساكن","لا توجد مساكن","لا توجد مساكن في هذا الحي")
+   "ff-CM"->listOf("Suudu kesu","Uddu ɗerewol","Waylu innde suudu","Suuɗi","Alaa suudu","Alaa suudu e nokku oo")
+   else->listOf("Nouveau logement","Fermer le formulaire","Modifier le nom d’un logement","Logements","Aucun logement enregistré","Aucun logement dans ce quartier")
+  }
+  val units=rows("units")
+  val sites=rows("sites")
+  val profiles=rows("unit_profiles").associateBy{it.getString("unit_id")}
+  val areas=profiles.values.map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted()
+  val filters=listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}
+  val filtered=units.filter{unitRow->
+   val neighborhood=profiles[unitRow.getString("id")]?.optString("neighborhood")?.trim().orEmpty()
+   neighborhoodFilter.isBlank() || if(neighborhoodFilter=="__none__")neighborhood.isBlank() else neighborhoodFilter=="area:"+neighborhood
+  }
+  var filterOpen by remember{mutableStateOf(false)}
+  var createOpen by remember{mutableStateOf(false)}
+  var renameOpen by remember{mutableStateOf(false)}
+  LaunchedEffect(focusRequest){if(focusRequest?.first=="unit")createOpen=true}
+  if(!createOpen){
+   Button(enabled=!busy,onClick={createOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-create-toggle")){Text(copy[0])}
+  }else{
+   LivingRecord(Modifier.testTag("owner-property-create-panel")){
+    Text(copy[0],style=MaterialTheme.typography.titleMedium)
+    compactChoice(t[6],"owner-property-site",sites,site,{it.getString("name")}){site=it}
+    field(7,label){label=it}
+    Button(enabled=!busy&&sites.any{it.getString("id")==site}&&label.isNotBlank(),
+     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("property-create-unit"),
+     onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))}){Text(t[8])}
+    TextButton(enabled=!busy,onClick={createOpen=false},modifier=Modifier.heightIn(min=48.dp)){Text(copy[1])}
+   }
+  }
+  LivingSectionTitle(copy[3],compact=true)
+  Column(Modifier.fillMaxWidth().testTag("owner-property-inventory"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   if(units.isNotEmpty()){
+    Box(Modifier.fillMaxWidth()){
+     OutlinedButton(enabled=!busy,onClick={filterOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-neighborhood")){
+      Text(areaCopy[1]+" : "+(filters.firstOrNull{it.first==neighborhoodFilter}?.second?:areaCopy[2]))
+     }
+     DropdownMenu(expanded=filterOpen,onDismissRequest={filterOpen=false},modifier=Modifier.heightIn(max=320.dp)){
+      filters.forEach{(key,name)->DropdownMenuItem(text={Text(name)},enabled=!busy,onClick={neighborhoodFilter=key;filterOpen=false})}
+     }
+    }
+   }
+   if(filtered.isEmpty())LivingRecord(Modifier.testTag("owner-property-empty")){
+    Text(copy[if(units.isEmpty())4 else 5],style=MaterialTheme.typography.titleMedium)
+   }
+   filtered.forEach{unitRow->
+    val id=unitRow.getString("id")
+    key(id){LivingRecord(Modifier.testTag("owner-property-unit-"+id)){
+     Text(unitRow.getString("label"),style=MaterialTheme.typography.titleMedium)
+     val profile=profiles[id]
+     val location=listOfNotNull(
+      sites.firstOrNull{it.getString("id")==unitRow.optString("site_id")}?.optString("name")?.takeIf{it.isNotBlank()},
+      profile?.optString("neighborhood")?.takeIf{it.isNotBlank()}
+     ).joinToString(" · ")
+     if(location.isNotBlank())Text(location,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    }}
+   }
+  }
+  TextButton(enabled=!busy&&units.isNotEmpty(),onClick={renameOpen=!renameOpen},
+   modifier=Modifier.heightIn(min=48.dp).testTag("owner-property-rename-toggle")){Text(copy[2])}
+  if(renameOpen){
+   LivingRecord{
+    compactChoice(renameCopy[0],"owner-property-rename-choice",units,renameUnit,{it.getString("label")}){id->
+     renameUnit=id;renameLabel=units.firstOrNull{it.getString("id")==id}?.getString("label").orEmpty()
+    }
+    OutlinedTextField(renameLabel,{renameLabel=it.take(120)},label={Text(renameCopy[1])},enabled=!busy,singleLine=true,
+     modifier=Modifier.fillMaxWidth().testTag("property-rename-label"))
+    val original=units.firstOrNull{it.getString("id")==renameUnit}?.getString("label")
+    Button(enabled=!busy&&original!=null&&renameLabel.isNotBlank()&&renameLabel.trim()!=original,
+     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),
+     onClick={run("rename_unit",JSONObject().put("unit_id",renameUnit).put("label",renameLabel.trim()))}){Text(renameCopy[2])}
+   }
+  }
+  OutlinedButton(enabled=!busy,onClick={buildingOpen=!buildingOpen}){Text(bp[0])};if(buildingOpen){choice(bp[1],rows("sites"),buildingSite,{buildingSite=it},{it.getString("name")});OutlinedTextField(buildingName,{buildingName=it.take(120)},label={Text(bp[2])},enabled=!busy);OutlinedTextField(buildingAddress,{buildingAddress=it.take(250)},label={Text(bp[3])},enabled=!busy);Button(enabled=!busy&&buildingSite.isNotBlank()&&buildingName.trim().length>=2,onClick={run("create_building",JSONObject().put("site_id",buildingSite).put("name",buildingName.trim()).put("address",buildingAddress.trim()))}){Text(bp[4])};rows("buildings").forEach{Text(it.getString("name")+" — "+it.getString("address"))}};OutlinedButton(enabled=!busy,onClick={profileOpen=!profileOpen}){Text(bp[5])};if(profileOpen){choice(bp[6],rows("units"),profileUnit,{id->profileUnit=id;val p=rows("unit_profiles").find{it.getString("unit_id")==id};profileBuilding=if(p==null||p.isNull("building_id"))"" else p.getString("building_id");profileAddress=p?.optString("address")?:"";profileType=p?.optString("property_type")?:"";profileRooms=if(p==null||p.isNull("room_count"))"" else p.getInt("room_count").toString();profileEquipment=p?.optString("equipment")?:"";neighborhood=p?.optString("neighborhood")?:""},{it.getString("label")});choice(bp[7],rows("buildings").filter{b->b.getString("site_id")==rows("units").find{it.getString("id")==profileUnit}?.getString("site_id")},profileBuilding,{profileBuilding=it},{it.getString("name")});OutlinedButton(enabled=!busy&&profileUnit.isNotBlank(),onClick={profileBuilding=""}){Text("—")};OutlinedTextField(profileAddress,{profileAddress=it.take(250)},label={Text(bp[8])},enabled=!busy);OutlinedTextField(neighborhood,{neighborhood=it.take(120)},label={Text(areaCopy[0])},enabled=!busy&&profileUnit.isNotBlank());OutlinedTextField(profileType,{profileType=it.take(80)},label={Text(bp[9])},enabled=!busy);OutlinedTextField(profileRooms,{profileRooms=it.take(4)},label={Text(bp[10])},enabled=!busy);OutlinedTextField(profileEquipment,{profileEquipment=it.take(1000)},label={Text(bp[11])},enabled=!busy);Button(enabled=!busy&&profileUnit.isNotBlank()&&(profileRooms.isBlank()||(profileRooms.toIntOrNull()?:-1) in 0..1000),onClick={run("save_unit_profile",JSONObject().put("unit_id",profileUnit).put("building_id",if(profileBuilding.isBlank())JSONObject.NULL else profileBuilding).put("address",profileAddress).put("property_type",profileType).put("room_count",profileRooms.toIntOrNull()?:JSONObject.NULL).put("equipment",profileEquipment).put("neighborhood",neighborhood.trim()))}){Text(bp[12])};if(profileUnit.isNotBlank()){Text(mediaCopy[3]);rows("unit_profile_history").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.optString("address")+" — "+r.optString("neighborhood").ifBlank{areaCopy[3]}+" — "+r.optString("property_type")+" — "+(if(r.isNull("room_count"))"—" else r.getInt("room_count").toString())+" — "+r.optString("equipment")+" — "+(rows("buildings").find{it.getString("id")==r.optString("building_id")}?.getString("name")?:"—"))};Text(mediaCopy[0]);Button(enabled=!busy,onClick={photoTarget=profileUnit;pickPhoto.launch(arrayOf("image/jpeg","image/png"))}){Text(mediaCopy[1])};rows("unit_photos").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.getInt("byte_count"));Button(enabled=!busy,onClick={openPhoto(profileUnit,r.getString("id"))}){Text(mediaCopy[2])};if(photoViewId==r.getString("id")){photoBitmap?.let{Image(it.asImageBitmap(),contentDescription=mediaCopy[0],modifier=Modifier.fillMaxWidth().heightIn(max=320.dp))};OutlinedButton(onClick={photoBitmap=null;photoViewId=""}){Text(mediaCopy[4])}}}}}
  }
  @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,onSelect:(String)->Unit){
   var open by remember{mutableStateOf(false)}
