@@ -558,6 +558,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-route-"+destination).assertExists()
    rule.onNodeWithTag(heading).assertIsDisplayed()
    (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
+   if(destination==4){
+    rule.onNodeWithTag("living-profile-summary").assertIsDisplayed()
+    rule.onNodeWithTag("living-profile-choose").assertIsDisplayed()
+    rule.onNodeWithTag("living-profile-camera").assertDoesNotExist()
+    rule.onNodeWithTag("living-profile-options").performScrollTo().assertIsDisplayed().performClick()
+    rule.onNodeWithTag("living-profile-camera").performScrollTo().assertIsDisplayed()
+    rule.onNodeWithTag("living-profile-options").performScrollTo().performClick()
+    rule.onNodeWithTag("living-profile-camera").assertDoesNotExist()
+    rule.onNodeWithTag("living-account-preferences").assertExists()
+    rule.onNodeWithTag(heading).performScrollTo().assertIsDisplayed()
+   }
    if(role=="tenant"&&destination in 1..4){
     val tag=listOf("","tenant-home-card","tenant-rent-card","tenant-services-card","tenant-account-card")[destination]
     rule.onNodeWithTag(tag).assertExists()
@@ -625,7 +636,6 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-nav-0").assertIsNotSelected()
    rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
-   field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    // A site is now chosen in a menu. The closed selector must show its current value.
    val siteLabel="Native dashboard site"
    val siteSelector=rule.onNodeWithTag("owner-property-site")
@@ -638,6 +648,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNode(propertySite).assertIsDisplayed().performClick()
    rule.onAllNodes(propertySite).assertCountEquals(0)
    siteSelector.assertTextContains(siteLabel)
+   rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsNotEnabled()
+   rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+   captureLivingPng("owner-property-shortcut-form.png")
+   field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()
    rule.waitForIdle()
@@ -660,8 +674,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    siteSelector.performScrollTo().assertTextContains(siteLabel)
    field.performScrollTo().performTextReplacement("")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsNotEnabled()
-   siteSelector.performScrollTo()
-   captureLivingPng("owner-property-shortcut-form.png")
+
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
@@ -734,7 +747,18 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     "security"->rule.onNodeWithTag("living-security-gateway").assertIsDisplayed()
     "backup"->rule.onNodeWithText("Connecter Google Drive").assertIsDisplayed().assertHasClickAction()
     "subscription"->rule.onNodeWithText("Choisissez votre formule").assertIsDisplayed()
-    "collaborators"->rule.onNodeWithText("Nom du collaborateur").assertIsDisplayed()
+    "collaborators"->{
+     rule.onNodeWithTag("owner-collaborator-name").assertDoesNotExist()
+     rule.onNodeWithTag("owner-collaborator-create").assertIsDisplayed().performClick()
+     rule.onNodeWithTag("owner-collaborator-name").assertIsDisplayed()
+     rule.onNodeWithTag("owner-collaborator-submit").assertIsNotEnabled()
+     rule.onNodeWithTag("owner-collaborator-recovery").performScrollTo().performClick()
+     rule.onNodeWithTag("owner-collaborator-name").assertDoesNotExist()
+     rule.onNodeWithTag("owner-collaborator-recovery-panel").assertExists()
+     rule.onNodeWithTag("owner-collaborator-recovery").performScrollTo().performClick()
+     rule.onNodeWithTag("owner-collaborator-recovery-panel").assertDoesNotExist()
+     rule.onNodeWithTag("living-direct-title-collaborators").assertIsDisplayed()
+    }
    }
    captureLivingPng("direct-"+role+"-"+id+".png")
    if(id=="faq"){

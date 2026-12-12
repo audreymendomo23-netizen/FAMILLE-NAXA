@@ -548,7 +548,8 @@ class MainActivity:ComponentActivity(){
     if(selectedNav==4)key(localScope(s),lockGeneration){LoyableModule{LivingProfilePhoto(api,s,locale,ownProfile){canNavigate()&&rootNavigation.selected==4&&rootNavigation.directStack.isEmpty()&&session==s}}}
     
     LoyableModule{
-     Text(when(locale){"en"->"Appearance follows your wallpaper on Android 12 and later.";"ar"->"يتبع المظهر خلفية جهازك في Android 12 والإصدارات الأحدث.";"ff-CM"->"Noone natal kaɓirgol e Android 12 e ɓuri." ;else->"L’apparence suit les couleurs de votre fond d’écran à partir d’Android 12."},style=MaterialTheme.typography.bodySmall)
+      val preferences=when(locale){"en"->"Preferences";"ar"->"التفضيلات";"ff-CM"->"Cuɓe";else->"Préférences"}
+      LivingSectionTitle(preferences,compact=true,modifier=Modifier.testTag("living-account-preferences"))
      LoyableTransverse(api,s,locale,emptySet(),true)
     }
    }

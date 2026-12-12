@@ -124,22 +124,35 @@ internal suspend fun readOwnProfile(api:LoyableAuth,s:NativeSession):String?=wit
   if(uri!=null&&!state.busy&&authorized()){state.busy=true;message="";scope.launch{try{val next=withContext(Dispatchers.IO){normalizeProfile(context,uri)};if(authorized())state.draft=next}catch(e:CancellationException){throw e}catch(_:Exception){message=w[5]}finally{state.busy=false}}}
  }
  if(cameraOpen&&authorized())LivingProfileCamera(cameraLabels,authorized,{cameraOpen=false},{value->if(authorized()){state.draft=value;message=""};cameraOpen=false},{message=cameraLabels[2];cameraOpen=false})
- LivingSectionTitle(w[0],compact=true)
+ val moreCopy=when(locale){"en"->"Photo options";"ar"->"خيارات الصورة";"ff-CM"->"Cuɓe natal";else->"Options de la photo"}
+ var optionsOpen by remember{mutableStateOf(false)}
  val image=remember(state.draft,photo){runCatching{profileImage(state.draft?:photo)}.getOrNull()}
-  if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(112.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
- else Surface(Modifier.size(112.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text(w[0],modifier=Modifier.padding(10.dp),style=MaterialTheme.typography.labelSmall)}}
- if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
- if(state.draft!=null){Button(enabled=!busy,onClick={submit("put",state.draft)},modifier=Modifier.fillMaxWidth()){Text(w[3])};TextButton(enabled=!busy,onClick={state.draft=null}){Text(w[4])}}
- else{Button(enabled=!busy,onClick={if(authorized())picker.launch("image/*")},modifier=Modifier.fillMaxWidth().testTag("living-profile-choose")){Text(w[1])}
- Button(enabled=!busy&&!cameraOpen,onClick={
-  if(authorized()){
-   message=""
-   if(!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))message=cameraLabels[2]
-   else if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)cameraOpen=true
-   else permission.launch(Manifest.permission.CAMERA)
+ Row(Modifier.fillMaxWidth().testTag("living-profile-summary"),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+  if(image!=null)Image(image.asImageBitmap(),w[0],Modifier.size(56.dp).clip(CircleShape).testTag("living-profile-photo"),contentScale=ContentScale.Crop)
+  else Surface(Modifier.size(56.dp),shape=CircleShape,color=MaterialTheme.colorScheme.secondaryContainer){
+   Box(contentAlignment=androidx.compose.ui.Alignment.Center){Text("•",style=MaterialTheme.typography.titleMedium)}
   }
- },modifier=Modifier.fillMaxWidth().testTag("living-profile-camera")){Text(cameraLabels[0])}
- if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth()){Text(w[2])}}
- TextButton(enabled=!busy,onClick={submit("get")}){Text(w[7])}
+  Text(w[0],modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+ }
+ if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+ if(state.draft!=null){
+  Button(enabled=!busy,onClick={submit("put",state.draft)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(w[3])}
+  TextButton(enabled=!busy,onClick={state.draft=null},modifier=Modifier.heightIn(min=48.dp)){Text(w[4])}
+ }else{
+  Button(enabled=!busy,onClick={if(authorized())picker.launch("image/*")},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-profile-choose")){Text(w[1])}
+  TextButton(enabled=!busy,onClick={optionsOpen=!optionsOpen},modifier=Modifier.heightIn(min=48.dp).testTag("living-profile-options")){Text(moreCopy)}
+  if(optionsOpen){
+   OutlinedButton(enabled=!busy&&!cameraOpen,onClick={
+    if(authorized()){
+     message=""
+     if(!context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))message=cameraLabels[2]
+     else if(ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)cameraOpen=true
+     else permission.launch(Manifest.permission.CAMERA)
+    }
+   },modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-profile-camera")){Text(cameraLabels[0])}
+   if(photo!=null)OutlinedButton(enabled=!busy,onClick={submit("delete")},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(w[2])}
+   TextButton(enabled=!busy,onClick={submit("get")},modifier=Modifier.heightIn(min=48.dp)){Text(w[7])}
+  }
+ }
  if(message.isNotBlank()||state.failed)Text(if(message.isNotBlank())message else w[5],color=if(state.failed||message==w[5])MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
 }
