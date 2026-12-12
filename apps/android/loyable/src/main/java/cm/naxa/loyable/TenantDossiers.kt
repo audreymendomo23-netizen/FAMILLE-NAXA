@@ -3,6 +3,16 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -93,6 +103,8 @@ internal class TenantMaintenanceDraft {
 }
 @Composable private fun TenantHousingCards(shared:TenantDossierReadState,locale:String,modifier:Modifier=Modifier){
  val rows=shared.rows.value
+ var selectedId by remember{mutableStateOf("")}
+ val today=LocalDate.now(ZoneId.of("Africa/Douala"))
  val labels=when(locale){
   "en"->listOf("No property linked","Your property will appear here once it is linked to your account.","Properties unavailable","We couldn’t load the properties linked to your account.","Landlord","Lease period")
   "ar"->listOf("لا يوجد مسكن مرتبط","سيظهر مسكنك هنا بعد ربطه بحسابك.","المساكن غير متاحة","تعذر تحميل المساكن المرتبطة بحسابك.","المؤجر","مدة العقد")
@@ -112,17 +124,59 @@ internal class TenantMaintenanceDraft {
     }
    }
    !shared.loaded.value->LivingListSkeleton()
-   else->rows.forEach{row->key(row.getString("lease_id")){
-    Column(Modifier.fillMaxWidth().testTag("tenant-housing-property")){
-     LivingRecord{
-      Text(row.getString("unit"),style=MaterialTheme.typography.titleLarge)
-      Text(labels[4]+" : "+row.getString("landlord"),style=MaterialTheme.typography.bodyMedium)
-      Text(labels[5]+" : "+row.getString("starts_on")+" → "+row.getString("ends_on"),
-       style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+   else->rows.sortedWith(compareByDescending<JSONObject>{tenantLeaseInForce(it,today)}.thenByDescending{it.optString("starts_on")}).forEach{row->
+    val id=row.getString("lease_id")
+    key(id){OutlinedCard(onClick={selectedId=id},modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("tenant-housing-property")){
+     Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+      Text(row.getString("unit"),style=MaterialTheme.typography.titleMedium)
+      Text(row.getString("landlord"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      if(tenantLeaseInForce(row,today)){
+       val activeLabel=when(locale){"en"->"Active lease";"ar"->"عقد نشط";"ff-CM"->"Konngol jooni";else->"Bail actif"}
+       Text(activeLabel,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+      }
+     }
+    }}
+   }
+  }
+  }
+ }
+ if(!shared.error.value)rows.firstOrNull{selectedId.isNotBlank()&&it.optString("lease_id")==selectedId}?.let{row->
+  TenantHomeDetail(row,locale,labels){selectedId=""}
+ }
+}
+private fun tenantLeaseInForce(row:JSONObject,today:LocalDate):Boolean =
+ !row.optBoolean("closed",true)&&runCatching{
+  val start=LocalDate.parse(row.getString("starts_on"))
+  val end=LocalDate.parse(row.getString("ends_on"))
+  today in start..end
+ }.getOrDefault(false)
+
+@Composable private fun TenantHomeDetail(row:JSONObject,locale:String,labels:List<String>,onClose:()->Unit){
+ val words=when(locale){
+  "en"->listOf("Back to my home","Monthly rent")
+  "ar"->listOf("العودة إلى مسكني","الإيجار الشهري")
+  "ff-CM"->listOf("Rutto e suudu am","Njoɓdi lewru")
+  else->listOf("Retour à mon logement","Loyer mensuel")
+ }
+ val localizedDate=DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(locale))
+ fun format(value:String)=runCatching{LocalDate.parse(value).format(localizedDate)}.getOrDefault(value)
+ Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false,securePolicy=SecureFlagPolicy.SecureOn)){
+  Surface(Modifier.fillMaxSize().testTag("tenant-property-detail"),color=MaterialTheme.colorScheme.background){
+   Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal=12.dp).verticalScroll(rememberScrollState()),
+    verticalArrangement=Arrangement.spacedBy(8.dp)){
+    TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).testTag("tenant-property-detail-back")){Text(words[0])}
+    Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title"))
+    LivingRecord{
+     Text(labels[4],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+     Text(row.getString("landlord"),style=MaterialTheme.typography.bodyLarge)
+     Text(labels[5],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+     Text(format(row.getString("starts_on"))+" → "+format(row.getString("ends_on")),style=MaterialTheme.typography.bodyMedium)
+     row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{
+      Text(words[1],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+      Text(loyableHomeMoney(it,locale),style=MaterialTheme.typography.titleLarge)
      }
     }
-   }}
-  }
+   }
   }
  }
 }

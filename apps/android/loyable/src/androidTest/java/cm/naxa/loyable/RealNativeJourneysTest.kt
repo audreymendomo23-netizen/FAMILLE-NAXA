@@ -185,13 +185,15 @@ class RealNativeJourneysTest{
   val declarationTenant=mutableStateOf<NativeSession?>(null)
   val receiptPreview=mutableStateOf<JSONObject?>(null)
   val tenantOverview=mutableStateOf(false)
+  val tenantHousing=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
       if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      else if(tenantHousing.value)TenantDossiers(api,renter,"fr",showMaintenance=false)
       else if(tenantOverview.value)LoyableTenantHomeSummary(api,renter,"fr",remember{TenantDossierReadState()},true,java.time.LocalDate.parse("2027-01-12"))
       else if(preview!=null)ReceiptStoryCard(api,renter,"fr",preview)
       else PropertyAdvanced(api,renter,"fr",setOf(1),autoLoad=true)
@@ -410,6 +412,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithText(expectedDate,substring=true).assertIsDisplayed()
   rule.onNodeWithText(loyableHomeMoney(45000,"fr")).assertIsDisplayed()
   captureLivingPng("tenant-active-rent-summary.png")
+  rule.runOnIdle{tenantHousing.value=true}
+  val currentHome=hasTestTag("tenant-housing-property") and hasText("Studio Android rénové") and hasText("Bail actif")
+  rule.waitUntil(20000){rule.onAllNodes(currentHome).fetchSemanticsNodes().size==1}
+  rule.onNode(currentHome).assertIsDisplayed().performClick()
+  rule.onNodeWithTag("tenant-property-detail-title").assertIsDisplayed().assertTextEquals("Studio Android rénové")
+  rule.onNodeWithText(loyableHomeMoney(50000,"fr")).assertIsDisplayed()
+  rule.onNodeWithTag("tenant-property-detail-back").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("tenant-property-detail").assertDoesNotExist()
+  rule.onNode(currentHome).assertIsDisplayed()
 
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }
