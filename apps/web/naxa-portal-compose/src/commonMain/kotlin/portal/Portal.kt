@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
@@ -135,21 +136,22 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
     var search by remember{mutableStateOf("")}
     var group by remember{mutableStateOf<String?>(null)}
     var filters by remember{mutableStateOf(false)}
-    val results=products.filter{p->(group==null||p.ecosystem==group)&&(search.isBlank()||listOf(p.name,p.description,p.ecosystem,pages[localized("/solutions/"+p.slug+"/",lang)]?.description.orEmpty()).any{it.contains(search.trim(),true)})}
-    Column(Modifier.fillMaxSize().padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Text(navLabel(if(access)"/applications/" else "/solutions/",lang),style=MaterialTheme.typography.headlineMedium)
-        OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text(label(lang,"Rechercher","Search","بحث"))})
-        OutlinedButton(onClick={filters=!filters}){Text(group?:label(lang,"Tous les écosystèmes","All ecosystems","جميع المنظومات"))}
-        AnimatedVisibility(filters){Column{
-            TextButton(onClick={group=null;filters=false}){Text(label(lang,"Tous","All","الكل"))}
-            ecosystems.forEach{e->TextButton(onClick={group=e;filters=false}){Text(e)}}
-        }}
-        Text(results.size.toString())
-        LazyVerticalGrid(columns=GridCells.Adaptive(300.dp),modifier=Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)){
-            items(results,key={it.slug}){p->
-                CatalogueFeature(p,lang,open)
+    val results=products.filter{p->(group==null||p.ecosystem==group)&&(search.isBlank()||listOf(p.name,p.description,p.ecosystem,p.sector,pages[localized("/solutions/"+p.slug+"/",lang)]?.description.orEmpty()).any{it.contains(search.trim(),true)})}
+    LazyVerticalGrid(columns=GridCells.Adaptive(300.dp),modifier=Modifier.fillMaxSize().padding(horizontal=20.dp),contentPadding=PaddingValues(top=20.dp,bottom=24.dp),horizontalArrangement=Arrangement.spacedBy(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)){
+        item(span={GridItemSpan(maxLineSpan)}){CatalogueOpening(lang)}
+        item(span={GridItemSpan(maxLineSpan)}){
+            Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
+                OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text(label(lang,"Rechercher une solution ou un métier","Search by solution or profession","ابحث عن حل أو مهنة"))})
+                OutlinedButton(onClick={filters=!filters}){Text(group?:label(lang,"Tous les écosystèmes","All ecosystems","جميع المنظومات"))}
+                AnimatedVisibility(filters){Column{
+                    TextButton(onClick={group=null;filters=false}){Text(label(lang,"Tous","All","الكل"))}
+                    ecosystems.forEach{e->TextButton(onClick={group=e;filters=false}){Text(e)}}
+                }}
+                Text(results.size.toString()+" "+label(lang,"solutions","solutions","حلول"),style=MaterialTheme.typography.titleMedium)
             }
         }
+        items(results,key={it.slug}){p->CatalogueFeature(p,lang,open)}
+        item(span={GridItemSpan(maxLineSpan)}){Column{PageFooter(lang,open)}}
     }
 }
 @Composable private fun EditorialPage(page:PageData?,product:Product?,lang:String,open:(String)->Unit,external:(String)->Unit){

@@ -191,10 +191,10 @@ private val fixtureProducts=setOf("loyable","jobly")
         BoxWithConstraints(Modifier.fillMaxWidth().background(night)){
             val wide=maxWidth>=720.dp
             if(wide) Row(Modifier.fillMaxWidth().padding(36.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(28.dp)){
-                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(12.dp)){ProductIntro(p,lang,opening,open)}
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(12.dp)){ProductIntro(p,lang,opening,open,true)}
                 if(p.slug!="agricolte")ProductVisual(p,lang,Modifier.weight(1f))
             }else Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
-                ProductIntro(p,lang,opening,open)
+                ProductIntro(p,lang,opening,open,false)
                 if(p.slug!="agricolte")ProductVisual(p,lang,Modifier.fillMaxWidth())
             }
         }
@@ -223,13 +223,13 @@ private val fixtureProducts=setOf("loyable","jobly")
         }
     }
 }
-@Composable private fun ProductIntro(p:Product,lang:String,opening:List<String>,open:(String)->Unit){
+@Composable private fun ProductIntro(p:Product,lang:String,opening:List<String>,open:(String)->Unit,wide:Boolean){
     if(p.slug!="agricolte") Surface(color=Color.White,shape=RoundedCornerShape(12.dp)){
         Media("logo_"+slug(p),p.name,Modifier.width(150.dp).height(48.dp).padding(7.dp).portalShared("product-logo-"+p.slug))
     }
-    Text(p.name,modifier=Modifier.portalShared("product-name-"+p.slug),color=Color.White,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
-    Text(opening.firstOrNull()?:description(p,lang),color=Color.White,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Medium)
-    opening.getOrNull(1)?.let{Text(it,color=Color.White,style=MaterialTheme.typography.bodyLarge)}
+    Text(p.name,modifier=Modifier.portalShared("product-name-"+p.slug),color=Color.White,fontSize=if(wide)48.sp else 32.sp,lineHeight=if(wide)54.sp else 38.sp,fontWeight=FontWeight.Bold)
+    Text(opening.firstOrNull()?:description(p,lang),color=Color.White,fontSize=if(wide)40.sp else 25.sp,lineHeight=if(wide)46.sp else 30.sp,fontWeight=FontWeight.Medium)
+    opening.getOrNull(1)?.let{Text(it,color=Color.White,style=if(wide)MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge)}
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
         Button(onClick={open(localized("/contact/",lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Demander un devis","Request a quote","اطلب عرض سعر"))}
         TextButton(onClick={open(localized("/applications/",lang))}){Text(label(lang,"Accès","Access","الوصول"),color=Color.White)}
@@ -271,4 +271,22 @@ private val fixtureProducts=setOf("loyable","jobly")
         Text(label(lang,"Solutions complémentaires","Related solutions","حلول مكملة"),style=MaterialTheme.typography.headlineMedium)
         related.forEach{other->TextButton(onClick={open(target(other,lang))}){Text(other.name)}}
     }
+}
+
+@Composable internal fun CatalogueOpening(lang:String){
+    BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(night)){
+        val wide=maxWidth>=720.dp
+        if(wide) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+            Column(Modifier.weight(1f).padding(34.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){CatalogueOpeningText(lang,true)}
+            Media("photo_my_naxa","",Modifier.weight(1f).height(340.dp),true)
+        }else Column(Modifier.fillMaxWidth()){
+            Column(Modifier.padding(22.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){CatalogueOpeningText(lang,false)}
+            Media("photo_my_naxa","",Modifier.fillMaxWidth().height(170.dp),true)
+        }
+    }
+}
+@Composable private fun CatalogueOpeningText(lang:String,wide:Boolean){
+    Text("NAXA / 16",color=mint,style=MaterialTheme.typography.labelLarge)
+    Text(label(lang,"Nos solutions,\nvos ambitions.","Our solutions,\nyour ambitions.","حلولنا،\nطموحاتكم."),color=Color.White,fontSize=if(wide)48.sp else 34.sp,lineHeight=if(wide)54.sp else 39.sp,fontWeight=FontWeight.Bold)
+    Text(label(lang,"Des outils conçus pour répondre aux besoins de votre métier. Découvrez les solutions adaptées à votre activité.","Tools designed for your business needs. Discover the solutions suited to your activity.","أدوات مصممة لتلبية احتياجات أعمالك. اكتشف الحلول المناسبة لنشاطك."),color=Color.White,style=MaterialTheme.typography.titleMedium)
 }
