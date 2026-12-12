@@ -567,7 +567,7 @@ class MainActivity:ComponentActivity(){
    LivingDirectHost(directStack,locale,{closeDirect(directRevision)}){destination->
     if(destination.allowed(s.role)){
      when(destination){
-      LivingDirectDestination.SUBSCRIPTION->BillingPanel(api,s,legacyLocale,referralFocus)
+      LivingDirectDestination.SUBSCRIPTION->BillingPanel(api,s,legacyLocale,referralFocus,showTitle=false)
       LivingDirectDestination.COLLABORATORS->OwnerAccounts(api,s,legacyLocale)
       else->LoyableTransverse(api,s,locale,setOf(destination.id),false,directTab=destination.id)
      }

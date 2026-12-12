@@ -14,3 +14,9 @@
 ## Contrôle visuel de la révision 04015299
 - Run [48902360058](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48902360058) : 10/10 sur émulateur, aucun sauté. Artefact visuel 16584918978 : 26 PNG, dont les deux modes Loyers, et MP4 5,154 s. Les captures des deux rôles montrent un accès direct au contenu et la séparation Quittances/Déclarations. La vidéo de thème ne prouve ni fluidité des parcours métier ni rendu physique.
 - Sur la même preuve, l’illustration occupe encore le premier écran et le premier raccourci est partiellement ou totalement sous le dock. Correctif préparé : action principale du rôle dans l’accueil au-dessus de la photo, autres raccourcis séparés, visuel plus compact sans mention technique visible. Une assertion exige que l’action soit visible sans défilement et au-dessus du dock pour les deux rôles. Les routes, données et contrats métier restent inchangés. Réception à prouver sur la nouvelle révision.
+
+## Recette d’accueil et chaîne de signature
+
+- Run Android `48907530324` : les deux jobs réussissent. Captures `16588300501` : « Quittances » et « Mes loyers » sont visibles avant défilement, au-dessus du dock. Il s’agit de preuves sur émulateur, pas sur téléphone physique.
+- L’abonnement ne répète plus le titre du conteneur natif et ne place plus d’illustration avant les formules. Le test vérifie la visibilité des offres sans défilement. Nouvelle recette attendue.
+- Sur Windows, utiliser `docs/loyable/qualification/b8/sign-local.ps1` depuis un clone propre de `work/loyable-android-precommercial` : Gradle 8.11.1 (SHA-256 de la distribution épinglé), JDK 17, plateforme API 36 et projet Navigation 3 isolé. Garder les entrées privées hors du dépôt, valider par empreinte le certificat permanent existant, ne pas régénérer de clé. Aucune exécution Windows/signature ni qualification physique à ce stade.

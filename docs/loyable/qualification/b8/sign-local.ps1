@@ -20,13 +20,13 @@ function Assert-OutsideRepo([string]$path) {
 Assert-OutsideRepo $keystorePath
 Assert-OutsideRepo $firebasePath
 Assert-OutsideRepo $outputPath
-if (-not (Test-Path (Join-Path $root 'settings.gradle.kts') -PathType Leaf)) { throw 'Repository root not found.' }
+if (-not (Test-Path (Join-Path $root 'apps\android\loyable-navigation3\settings.gradle.kts') -PathType Leaf)) { throw 'Repository root not found.' }
 # Identify exact revision before installing tools or handling credentials.
 $git = (Get-Command git -ErrorAction Stop).Source
 $revision = (& $git -C $root rev-parse HEAD | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or $revision -notmatch '^[a-f0-9]{40}$') { throw 'Use a Git checkout of the LOYABLE branch.' }
 $branch = (& $git -C $root branch --show-current | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or $branch -ne 'work/loyable-capitalisation-20261129') { throw 'Checkout the active LOYABLE branch.' }
+if ($LASTEXITCODE -ne 0 -or $branch -ne 'work/loyable-android-precommercial') { throw 'Checkout the active LOYABLE branch.' }
 $dirty = (& $git -C $root status --porcelain --untracked-files=normal | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Use a clean checkout (tracked and untracked files).' }
 
@@ -67,25 +67,25 @@ foreach ($candidate in $jdkCandidates) {
 if (-not $jdk) { throw 'JDK 17 not found: set JAVA_HOME to the installed JDK directory.' }
 $env:JAVA_HOME = $jdk
 
-$gradleHome = Join-Path $toolHome 'gradle-8.7'
+$gradleHome = Join-Path $toolHome 'gradle-8.11.1'
 $gradle = Join-Path $gradleHome 'bin\gradle.bat'
 if (-not (Test-Path -LiteralPath $gradle -PathType Leaf)) {
     $cmd = Get-Command gradle.bat -ErrorAction SilentlyContinue
     if ($cmd) {
         $version = (& $cmd.Source --version | Out-String)
-        if ($LASTEXITCODE -eq 0 -and $version -match '(?m)^Gradle 8\.7\s*$') { $gradle = $cmd.Source }
+        if ($LASTEXITCODE -eq 0 -and $version -match '(?m)^Gradle 8\.11\.1\s*$') { $gradle = $cmd.Source }
     }
 }
 if (-not (Test-Path -LiteralPath $gradle -PathType Leaf)) {
-    if (-not $InstallMissingTools) { throw 'Gradle 8.7 missing; rerun with -InstallMissingTools.' }
-    Expand-VerifiedZip 'https://services.gradle.org/distributions/gradle-8.7-bin.zip' '544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d' $gradleHome 'gradle-8.7'
+    if (-not $InstallMissingTools) { throw 'Gradle 8.11.1 missing; rerun with -InstallMissingTools.' }
+    Expand-VerifiedZip 'https://services.gradle.org/distributions/gradle-8.11.1-bin.zip' 'f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6' $gradleHome 'gradle-8.11.1'
 }
 $version = (& $gradle --version | Out-String)
-if ($LASTEXITCODE -ne 0 -or $version -notmatch '(?m)^Gradle 8\.7\s*$') { throw 'Gradle 8.7 required.' }
+if ($LASTEXITCODE -ne 0 -or $version -notmatch '(?m)^Gradle 8\.11\.1\s*$') { throw 'Gradle 8.11.1 required.' }
 
-function Test-Sdk35([string]$dir) {
+function Test-NavigationSdk([string]$dir) {
     if (-not $dir) { return $false }
-    foreach ($relative in @('platforms\android-35\android.jar','build-tools\35.0.0\apksigner.bat','build-tools\35.0.0\aapt.exe','build-tools\35.0.0\aapt2.exe')) {
+    foreach ($relative in @('platforms\android-36\android.jar','build-tools\35.0.0\apksigner.bat','build-tools\35.0.0\aapt.exe','build-tools\35.0.0\aapt2.exe')) {
         if (-not (Test-Path -LiteralPath (Join-Path $dir $relative) -PathType Leaf)) { return $false }
     }
     return $true
@@ -93,10 +93,10 @@ function Test-Sdk35([string]$dir) {
 $sdk = $null
 $dedicatedSdk = Join-Path $toolHome 'android-sdk'
 foreach ($candidate in @($env:ANDROID_HOME,$env:ANDROID_SDK_ROOT,(Join-Path $env:LOCALAPPDATA 'Android\Sdk'),$dedicatedSdk)) {
-    if (Test-Sdk35 $candidate) { $sdk = $candidate; break }
+    if (Test-NavigationSdk $candidate) { $sdk = $candidate; break }
 }
 if (-not $sdk) {
-    if (-not $InstallMissingTools) { throw 'SDK API35/Build Tools 35.0.0 missing; rerun with -InstallMissingTools.' }
+    if (-not $InstallMissingTools) { throw 'SDK API36/Build Tools 35.0.0 missing; rerun with -InstallMissingTools.' }
     # Do not modify a shared incomplete SDK. Use a dedicated LOYABLE SDK.
     $sdk = $dedicatedSdk
     $cli = Join-Path $sdk 'cmdline-tools\15859902'
@@ -109,18 +109,18 @@ if (-not $sdk) {
     # Interactive license decisions belong to the user. Never pipe automatic yes.
     & $manager "--sdk_root=$sdk" --licenses
     if ($LASTEXITCODE -ne 0) { throw 'Android SDK licenses not completed.' }
-    & $manager "--sdk_root=$sdk" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Sdk35 $sdk)) { throw 'Android SDK installation incomplete.' }
+    & $manager "--sdk_root=$sdk" 'platforms;android-36' 'build-tools;35.0.0' 'platform-tools'
+    if ($LASTEXITCODE -ne 0 -or -not (Test-NavigationSdk $sdk)) { throw 'Android SDK installation incomplete.' }
 }
 $env:ANDROID_HOME = $sdk
 $env:ANDROID_SDK_ROOT = $sdk
-Write-Host 'LOYABLE prerequisites verified: JDK 17, Gradle 8.7, Android SDK 35, Build Tools 35.0.0.'
+Write-Host 'LOYABLE prerequisites verified: JDK 17, Gradle 8.11.1, Android SDK 36, Build Tools 35.0.0.'
 $tools = Join-Path $sdk 'build-tools\35.0.0'
 $signer = Join-Path $tools 'apksigner.bat'
 $aapt = Join-Path $tools 'aapt.exe'
 $aapt2 = Join-Path $tools 'aapt2.exe'
-foreach ($p in @($signer,$aapt,$aapt2,(Join-Path $sdk 'platforms\android-35\android.jar'))) {
-    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Install Android SDK Platform 35 and Build Tools 35.0.0.' }
+foreach ($p in @($signer,$aapt,$aapt2,(Join-Path $sdk 'platforms\android-36\android.jar'))) {
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw 'Install Android SDK Platform 36 and Build Tools 35.0.0.' }
 }
 $config = Get-Content -LiteralPath $firebasePath -Raw | ConvertFrom-Json
 $clients = @($config.client | Where-Object {$_.client_info.android_client_info.package_name -eq 'cm.naxa.loyable'})
@@ -183,7 +183,7 @@ try {
     $env:LOYABLE_FIREBASE_API_KEY = $apiKeys[0]
     Push-Location $root
     $locationPushed = $true
-    & $gradle --no-daemon --no-build-cache --no-configuration-cache --rerun-tasks :loyable:assembleRelease
+    & $gradle -p 'apps\android\loyable-navigation3' --no-daemon --no-build-cache --no-configuration-cache --rerun-tasks :loyable:assembleRelease
     if ($LASTEXITCODE -ne 0) { throw 'Release build failed.' }
     $apk = Join-Path $root 'apps\android\loyable\build\outputs\apk\release\loyable-release.apk'
     if (-not (Test-Path -LiteralPath $apk -PathType Leaf)) { throw 'Release APK missing.' }

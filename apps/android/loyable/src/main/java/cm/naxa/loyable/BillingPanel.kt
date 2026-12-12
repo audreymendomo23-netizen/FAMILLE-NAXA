@@ -37,7 +37,7 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
  return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)))
 }
 
-@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String=""){
+@Composable internal fun BillingPanel(api:LoyableAuth,s:NativeSession,locale:String,initialReferral:String="",showTitle:Boolean=true){
  val t=billingCopy[locale]?:billingCopy.getValue("fr");val scope=rememberCoroutineScope();val context=LocalContext.current
  val share=if(locale=="en")listOf("Share referral link","Referral QR") else if(locale=="ff-CM")listOf("Lollin jokkol ballal","QR ballal") else listOf("Partager le lien de parrainage","QR de parrainage")
  var data by remember{mutableStateOf<JSONObject?>(null)}
@@ -92,8 +92,7 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
  }
  val subscriptionTitle=when(locale){"en"->"My subscription";"ff-CM"->t[0];"ar"->"اشتراكي";else->"Mon abonnement"}
  val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
- LivingSectionTitle(subscriptionTitle)
- LivingSectionTitle(chooseTitle,compact=true)
+ if(showTitle) LivingSectionTitle(subscriptionTitle)
  val d=data
  if(d?.optBoolean("configured")==true){
   Surface(Modifier.fillMaxWidth().testTag("billing-current-summary"),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
@@ -106,12 +105,6 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
   }
  }
  Button(modifier=Modifier.fillMaxWidth(),enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
- Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.extraLarge,color=MaterialTheme.colorScheme.primaryContainer){
-  Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-   Image(androidx.compose.ui.res.painterResource(R.drawable.loyable_ui_wordmark),"LOYABLE",modifier=Modifier.width(150.dp).height(38.dp),contentScale=androidx.compose.ui.layout.ContentScale.Fit)
-   LoyableEditorialPhoto(locale,"images/editorial/dec02/photo-14.jpg",showCaption=false,maxDecodeSize=1000,evidenceTag="living-billing-photo")
-  }
- }
  if(busy&&data==null)LivingListSkeleton()
  val catalogue=when(locale){
   "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Monthly rates by number of properties. Eligible annual plans offer a year for the price of ten months.")
@@ -119,7 +112,8 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
   "ar"->listOf("وحدة سكنية واحدة ومستأجران كحد أقصى. لا صيانة ولا وصول إلى NAXA SERVICES.","السوق: 2000 فرنك لستة إعلانات و500 لكل إعلان إضافي لمدة شهرين.","موقع واحد وإدارة متقدمة وصيانة وسوق وNAXA SERVICES.","كل مزايا Access ومواقع وملاك وشركاء متعددون.","الأسعار الشهرية حسب عدد الوحدات السكنية. للباقات المؤهلة، سنة بسعر عشرة أشهر.")
   else->listOf("1 logement et 2 locataires maximum. Gestion essentielle. Sans centre de maintenance ni accès NAXA SERVICES.","Marketplace : 2 000 FCFA / 6 annonces, 500 FCFA supplémentaire, 2 mois.","Monosite, gestion avancée, maintenance, Marketplace et NAXA SERVICES.","Toutes les fonctions Access, multisite, multi-propriétaires et multi-associés.","Tarifs mensuels selon le nombre de logements. Pour les offres éligibles, un an au prix de dix mois.")
  }
- BoxWithConstraints(Modifier.fillMaxWidth()){
+ LivingSectionTitle(chooseTitle,compact=true)
+ BoxWithConstraints(Modifier.fillMaxWidth().testTag("billing-offers")){
   if(maxWidth>=320.dp)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
    LivingOfferCard("ACCESS — "+money(500L),catalogue[2],Modifier.weight(1f))
    LivingOfferCard("PREMIUM — "+money(1000L),catalogue[3],Modifier.weight(1f),emphasized=true)

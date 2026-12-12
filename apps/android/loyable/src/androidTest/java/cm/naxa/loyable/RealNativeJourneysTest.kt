@@ -120,8 +120,7 @@ class RealNativeJourneysTest{
   val f=fixture();val offline=java.util.concurrent.atomic.AtomicBoolean(false);val api=api(f){offline.get()};val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){BillingPanel(api,s,"fr")}}}
   visible("Mon abonnement");visible("Choisissez votre formule")
-  rule.waitUntil(20000){rule.onAllNodesWithTag("living-billing-photo").fetchSemanticsNodes().isNotEmpty()}
-  rule.onNodeWithText("Choisissez votre formule").performScrollTo()
+  rule.onNodeWithTag("billing-offers").assertIsDisplayed()
   captureLivingPng("subscription-offers.png")
   click("Consulter mon abonnement");visible("Chambres en gestion : 1")
   visible("Durée");visible("Moyen de paiement");visible("Orange Money");visible("MTN MoMo");visible("Montant à payer")
