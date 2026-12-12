@@ -144,7 +144,18 @@ class RealNativeJourneysTest{
  }
  @Test fun propertyRealOwnerJourney(){
   val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
-  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}}}
+  val declarationTenant=mutableStateOf<NativeSession?>(null)
+  rule.setContent{
+   MaterialTheme{
+    val renter=declarationTenant.value
+    key(renter!=null){
+     Column(Modifier.verticalScroll(rememberScrollState())){
+      if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      else PropertyAdvanced(api,renter,"fr",setOf(1),autoLoad=true)
+     }
+    }
+   }
+  }
   fun select(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing property selection: "+id,e)};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
   fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
   click("Actualiser le patrimoine");select(p.getString("site"));fill("property-field-7","Studio Android");click("Ajouter le logement");visible("Studio Android")
@@ -247,6 +258,28 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   api.property(s,"revoke_journal_share",event("share_id" to shareId))
   assertTrue(api.property(s,"bulk_list").getJSONArray("journal_shares").let{a->(0 until a.length()).any{a.getJSONObject(it).getString("id")==shareId&&a.getJSONObject(it).getBoolean("revoked")}})
   println("LOYABLE_NATIVE_N4_EXPANDED_BUSINESS_PASS")
+
+  val duesForTenant=api.property(ts,"bulk_list").getJSONArray("dues")
+  val payable=(0 until duesForTenant.length()).map{duesForTenant.getJSONObject(it)}.first{it.getLong("balance")>0}
+  val payableId=payable.getString("id")
+  rule.runOnIdle{declarationTenant.value=ts}
+  readyTag("rent-declaration-form")
+  rule.onNodeWithTag("rent-declaration-empty").assertDoesNotExist()
+  rule.onNodeWithTag("rent-declaration-submit").assertIsNotEnabled()
+  rule.onNodeWithTag("advanced-choice-Échéance-"+payableId).performScrollTo().performClick()
+  fill("advanced-amount","1000")
+  rule.onNodeWithTag("rent-declaration-channel").performScrollTo().performClick()
+  click("MTN MoMo")
+  fill("advanced-ref","NATIVE-DECL-FILLED")
+  rule.onNodeWithTag("rent-declaration-submit").assertIsEnabled()
+  rule.onNodeWithTag("rent-declaration-form").performScrollTo()
+  captureLivingPng("tenant-declaration-due.png")
+  rule.onNodeWithTag("rent-declaration-submit").performScrollTo().performClick()
+  visible("NATIVE-DECL-FILLED")
+  val declarations=api.property(ts,"bulk_list").getJSONArray("declarations")
+  assertTrue((0 until declarations.length()).any{i->declarations.getJSONObject(i).let{
+   it.getString("reference")=="NATIVE-DECL-FILLED"&&it.getString("state")=="pending"&&it.getLong("amount")==1000L
+  }})
 
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }

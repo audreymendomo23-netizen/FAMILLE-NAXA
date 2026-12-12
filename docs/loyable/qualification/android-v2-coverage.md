@@ -59,3 +59,5 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 - Vérification du placement initial : carte d’état visible sans défilement et bord bas proche du milieu de la hauteur disponible, sur le téléphone de recette à taille de texte normale. La grande police reste traitée séparément.
 
 - Logo réduit dans le bandeau connecté et le tiroir, même fichier officiel. Connexion inchangée ; commandes à 48 dp conservées. Taille et alignement à contrôler sur les captures suivantes.
+
+- Preuve avec échéance préparée dans la recette existante : locataire synthétique avec un solde autorisé, choix MTN MoMo, référence, contrôle du CTA, capture et enregistrement en attente côté serveur de test. Pas de règlement réel ; capture de composant native à distinguer du plein écran connecté.
