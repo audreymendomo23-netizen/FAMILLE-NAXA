@@ -34,6 +34,7 @@ internal class PropertyWorkspaceState {
 /** Mutable form state held by the authorized root session, not Android saved state. */
 internal class PropertyWorkspaceDraft(initialTab:Int){
  val tab=mutableIntStateOf(initialTab)
+ val leaseInspectionUnit=mutableStateOf("")
  val createOpen=mutableStateOf(false)
  val retry=mutableStateOf<Pair<String,String>?>(null)
  val photoRetry=mutableStateOf<Pair<String,String>?>(null)
@@ -124,7 +125,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    }
   }
  }
- var leaseInspectionUnit by remember{mutableStateOf("")}
+ var leaseInspectionUnit by draft.leaseInspectionUnit
  val propertyCopy=when(locale){
    "en"->listOf("New property","Close form","Edit a property name","Properties","No property","No property in this neighborhood")
    "ar"->listOf("مسكن جديد","إغلاق النموذج","تعديل اسم المسكن","المساكن","لا توجد مساكن","لا توجد مساكن في هذا الحي")

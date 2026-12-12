@@ -241,13 +241,15 @@ class RealNativeJourneysTest{
   val receiptPreview=mutableStateOf<JSONObject?>(null)
   val tenantOverview=mutableStateOf(false)
   val tenantHousing=mutableStateOf(false)
+  val ownerHomeCard=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,ownerHomeCard.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
-      if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      if(ownerHomeCard.value)OwnerHomeHoldings(api,s,"fr",remember{PropertyWorkspaceState()},true,{},{})
+      else if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
       else if(tenantHousing.value)TenantDossiers(api,renter,"fr",showMaintenance=false)
       else if(tenantOverview.value)LoyableTenantHomeSummary(api,renter,"fr",remember{TenantDossierReadState()},true,java.time.LocalDate.parse("2027-01-12"))
       else if(preview!=null)ReceiptStoryCard(api,renter,"fr",preview)
@@ -462,7 +464,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("receipt-detail-share-pdf").assertIsDisplayed().assertHasClickAction()
   rule.onNodeWithTag("receipt-detail-image-options").performScrollTo().performClick()
   rule.onNodeWithText("Télécharger la quittance (PNG)").assertHasClickAction()
-  rule.onNodeWithTag("living-receipt-story-close").performScrollTo().performClick()
+  rule.onNodeWithTag("living-receipt-story-close").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).performClick()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-receipt-story-detail").fetchSemanticsNodes().isEmpty()}
   rule.onNodeWithTag("living-receipt-story-open").assertIsDisplayed()
 
@@ -484,6 +486,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("tenant-property-detail-back").assertIsDisplayed().performClick()
   rule.onNodeWithTag("tenant-property-detail").assertDoesNotExist()
   rule.onNode(currentHome).assertIsDisplayed()
+
+  rule.runOnIdle{ownerHomeCard.value=true}
+  readyTag("owner-home-property-card")
+  rule.onNodeWithTag("owner-home-property-card").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("owner-property-story-title").assertIsDisplayed().assertTextEquals("Studio Android rénové")
+  rule.onNodeWithTag("owner-property-story-back").performClick()
+  rule.onNodeWithTag("owner-home-property-card").assertIsDisplayed()
 
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }

@@ -463,8 +463,16 @@ class MainActivity:ComponentActivity(){
       navigateLiving(shortcut.destination.index,shortcut.id)
     }
     Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-hero-"+s.role))
-    if(owner)OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value,homeStyle=true)
-    else LoyableTenantHomeSummary(api,s,locale,tenantState,homeActive)
+    if(owner){
+     OwnerHomeHoldings(api,s,locale,propertyState,homeActive,
+      onPortfolio={navigateLiving(LivingRootDestination.PROPERTY.index)},
+      onUnitLeases={id->
+       propertyDraft.leaseInspectionUnit.value=id
+       propertyDraft.tab.intValue=1
+       navigateLiving(LivingRootDestination.PROPERTY.index)
+      })
+     OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value,homeStyle=true)
+    }else LoyableTenantHomeSummary(api,s,locale,tenantState,homeActive)
     val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.RENT
     LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)
     if(homeShortcuts.size>1)LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)
