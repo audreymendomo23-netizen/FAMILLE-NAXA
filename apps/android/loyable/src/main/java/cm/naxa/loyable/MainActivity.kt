@@ -452,10 +452,18 @@ class MainActivity:ComponentActivity(){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     // The route owns preview interactivity; actual modal windows intercept touches separately.
     // Check live overlay/session state again at the single root opening boundary.
-    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0){bitmap,description->
+    val homeShortcuts=LivingShortcut.available(s.role)
+    val homeActive=selectedNav==0&&activeDirect==null
+    val openHomeShortcut:(LivingShortcut)->Unit={shortcut->
+     if(rootNavigation.selected==0&&rootNavigation.directStack.isEmpty()&&!drawerState.isOpen&&!assistantOpen)
+      navigateLiving(shortcut.destination.index,shortcut.id)
+    }
+    LoyableRoleHero(s.role,locale,f.getValue(s.role),selectedNav==0,primaryAction={
+     homeShortcuts.firstOrNull()?.let{shortcut->LivingQuickAction(shortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)}
+    }){bitmap,description->
      if(roleNav&&selectedNav==0&&!drawerState.isOpen&&!assistantOpen)dashboardPhoto=bitmap to description
     }
-    LoyableModule{LivingQuickActions(owner,locale,active=selectedNav==0&&activeDirect==null,onNavigate={route,id->if(rootNavigation.selected==0&&rootNavigation.directStack.isEmpty())navigateLiving(route,id)})}
+    if(homeShortcuts.size>1)LoyableModule{LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)}
     if(owner)LoyableModule{OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value)} else LoyableModule{TenantDossierSummary(tenantState,locale)}
     
    }
@@ -733,7 +741,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  "ff-CM"->listOf("Jaɓɓorgo",if(role=="owner")"Cuudi" else "Suudu am","Njoɓdi","Carwe","Konte")
  else->listOf("Accueil",if(role=="owner")"Patrimoine" else "Mon logement",if(role=="owner")"Finances" else "Loyers","Services","Compte")
 }
-@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean,onOpen:(androidx.compose.ui.graphics.ImageBitmap,String)->Unit){
+@Composable private fun LoyableRoleHero(role:String,locale:String,title:String,active:Boolean,primaryAction:@Composable ()->Unit,onOpen:(androidx.compose.ui.graphics.ImageBitmap,String)->Unit){
  
  val owner=role=="owner"
  val subtitle=when(locale){
@@ -744,8 +752,9 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  }
  Surface(Modifier.fillMaxWidth().testTag("living-hero-"+role),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
  Text(title,style=MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onPrimaryContainer)
+ primaryAction()
  Text(subtitle,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
- LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active,displayRatio=2.8f,onOpen=onOpen)
+ LoyableEditorialPhoto(locale,if(owner)"images/editorial/dec02/photo-14.jpg" else "images/editorial/cuisine-bleue.jpg",interactive=true,active=active,showCaption=false,displayRatio=3.3f,onOpen=onOpen)
  }}
 }
 
@@ -760,18 +769,21 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  Icon(painterResource(res),contentDescription=null,modifier=Modifier.size(24.dp))
 }
 
-@Composable private fun LivingQuickActions(owner:Boolean,locale:String,active:Boolean,onNavigate:(Int,String)->Unit){
- val shortcuts=LivingShortcut.available(if(owner)"owner" else "tenant")
+@Composable private fun LivingQuickActions(shortcuts:List<LivingShortcut>,locale:String,active:Boolean,onNavigate:(LivingShortcut)->Unit){
  Text(when(locale){"en"->"Quick access";"ar"->"وصول سريع";"ff-CM"->"Naatgol yaawngol";else->"Accès rapides"},style=MaterialTheme.typography.titleLarge)
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-  shortcuts.forEachIndexed{i,shortcut->
-   val interaction=remember{MutableInteractionSource()}
-   val pressed by interaction.collectIsPressedAsState()
-   val motion=livingMotionEnabled()
-   val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
-   FilledTonalButton(enabled=active,onClick={onNavigate(shortcut.destination.index,shortcut.id)},interactionSource=interaction,modifier=Modifier.fillMaxWidth().testTag("living-quick-"+i).graphicsLayer{scaleX=scale;scaleY=scale}){Text(shortcut.title(locale))}
-  }
+  shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate)}
  }
+}
+
+@Composable private fun LivingQuickAction(shortcut:LivingShortcut,index:Int,locale:String,active:Boolean,primary:Boolean,onNavigate:(LivingShortcut)->Unit){
+ val interaction=remember{MutableInteractionSource()}
+ val pressed by interaction.collectIsPressedAsState()
+ val motion=livingMotionEnabled()
+ val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
+ val modifier=Modifier.fillMaxWidth().testTag("living-quick-"+index).graphicsLayer{scaleX=scale;scaleY=scale}
+ if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale))}
+ else FilledTonalButton(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale))}
 }
 
 /** App-local swipe, limited to the navigation bar content. Never requests system gesture exclusion. */

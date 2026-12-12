@@ -417,6 +417,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.waitUntil(30000){rule.onAllNodesWithTag("living-photo-"+photoAsset, useUnmergedTree=true).fetchSemanticsNodes().size==1}
   rule.waitForIdle()
   // Only synthetic fixture dashboards and the blank login are captured; never PIN or passwords.
+  // Home must surface the first role action without scrolling, not under the fixed dock.
+  val firstHomeAction=rule.onNodeWithTag("living-quick-0").assertIsDisplayed().assertIsEnabled()
+  val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot
+  val fixedDock=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot
+  assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
   rule.onNodeWithTag("living-photo-"+photoAsset,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().performTouchInput{click()}
   rule.waitForIdle()
