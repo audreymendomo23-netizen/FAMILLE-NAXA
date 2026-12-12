@@ -681,7 +681,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
   rule.waitForIdle()
   assertDirectDestinations(role)
-  rule.onNodeWithTag("living-home-explore").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-nav-market").assertIsDisplayed().performClick()
   rule.onNodeWithTag("living-direct-title-explore").assertIsDisplayed()
   rule.onNodeWithTag("living-explore-search").assertIsDisplayed()
   val listingId=fixture().getJSONObject("market").getString("listing")
@@ -731,10 +731,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-nav-0").performClick()
   for(destination in listOf(1,2,3,4,0)){
    try{
-     if(destination==4){
+     if(destination in 3..4){
       rule.onNodeWithTag("living-drawer-open").assertIsDisplayed().assertIsEnabled().performClick()
       rule.waitUntil(5000){rule.onAllNodesWithTag("living-drawer-ready",useUnmergedTree=true).fetchSemanticsNodes().size==1}
-      rule.onNodeWithTag("living-drawer-4").assertIsDisplayed().assertIsEnabled().performClick()
+      rule.onNodeWithTag(if(destination==3)"living-drawer-services" else "living-drawer-4").assertIsDisplayed().assertIsEnabled().performClick()
      }else rule.onNodeWithTag("living-nav-"+destination).assertIsDisplayed().assertIsEnabled().performClick()
     }catch(e:Throwable){android.util.Log.e("LoyableQualification","ROOT_NAV role="+role+" target="+destination+" stage=control");throw e}
    rule.waitForIdle()
@@ -744,7 +744,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
     // Observe the active pane and the visible heading independently of merged accessibility nodes.
     rule.waitUntil(5_000){rule.onAllNodesWithTag(routeTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
     rule.onNodeWithTag(heading,useUnmergedTree=true).assertIsDisplayed()
-    if(destination!=4)rule.onNodeWithTag("living-nav-"+destination).assertIsSelected()
+    if(destination in 0..2)rule.onNodeWithTag("living-nav-"+destination).assertIsSelected()
     (0..4).filter{it!=destination}.forEach{other->
      rule.onNodeWithTag("living-route-"+other,useUnmergedTree=true).assertIsNotDisplayed()
     }
@@ -930,7 +930,9 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-direct-back").performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
-  rule.onNodeWithTag("living-nav-3").performClick()
+  rule.onNodeWithTag("living-drawer-open").performClick()
+  rule.waitUntil(5000){rule.onAllNodesWithTag("living-drawer-ready",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("living-drawer-services").performClick()
   rule.onNodeWithTag("living-context-menu").performClick()
   rule.waitForIdle()
   rule.onNodeWithTag("living-context-direct-support").assertExists()
@@ -941,7 +943,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-direct-title-support").assertIsDisplayed()
   rule.onNodeWithTag("living-direct-back").performClick()
   rule.waitForIdle()
-  rule.onNodeWithTag("living-nav-3").assertIsSelected()
+  rule.onNodeWithTag("living-route-heading-3",useUnmergedTree=true).assertIsDisplayed()
   rule.onNodeWithTag("living-nav-0").performClick()
  }
  private fun assertDirectDestinations(role:String){

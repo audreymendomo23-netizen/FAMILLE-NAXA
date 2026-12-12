@@ -8,6 +8,9 @@ import android.util.Base64
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Brush
@@ -91,7 +94,8 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  val configuration=LocalConfiguration.current
  val density=LocalDensity.current
  // Keep the primary price visible on compact phones without sacrificing the edge-to-edge photo or touch targets.
- val heroHeight=(if(configuration.screenHeightDp<=640||configuration.screenWidthDp<=360)195.dp else 225.dp)+(if(density.fontScale>1.3f)48.dp else 0.dp)
+ val heroHeight=livingHeroHeightDp(configuration.screenHeightDp).dp
+ val motion=livingMotionEnabled()
  val statusPx=WindowInsets.statusBars.getTop(density)
  val onPhoto=cover!=null&&scroll.value<(with(density){heroHeight.roundToPx()}-statusPx).coerceAtLeast(0)
  val window=(LocalView.current.parent as? DialogWindowProvider)?.window
@@ -134,23 +138,25 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   }
  }
  @Composable fun summary(onImage:Boolean,modifier:Modifier=Modifier){
-  Surface(modifier=modifier.fillMaxWidth(),color=if(onImage)Color(0xDD13294D) else MaterialTheme.colorScheme.surface,contentColor=if(onImage)Color.White else MaterialTheme.colorScheme.onSurface){
+  Surface(modifier=modifier.fillMaxWidth(),shape=if(onImage)RoundedCornerShape(topStart=24.dp,topEnd=24.dp) else RoundedCornerShape(0.dp),color=MaterialTheme.colorScheme.surface,contentColor=MaterialTheme.colorScheme.onSurface){
    Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
-    Text(d.optString("title"),style=MaterialTheme.typography.titleMedium,maxLines=if(onImage)1 else 2,overflow=TextOverflow.Ellipsis,modifier=Modifier.testTag("living-market-title-"+id))
+    Text(d.optString("title"),style=MaterialTheme.typography.headlineSmall,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.testTag("living-market-title-"+id))
     val rent=d.optLong("rent",-1L)
-    Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+    Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-market-rent"))
+    if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA",style=MaterialTheme.typography.bodyMedium)
    }
   }
  }
  Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().testTag("living-market-detail-window"),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(cover!=null){
-   Box(Modifier.fillMaxWidth().height(heroHeight).testTag("living-market-hero-edge")){
+   Box(Modifier.fillMaxWidth().height(heroHeight).clipToBounds().testTag("living-market-hero-edge")){
     Image(cover.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),
-     modifier=Modifier.matchParentSize().testTag("living-market-cover"),contentScale=ContentScale.Crop)
+     modifier=Modifier.matchParentSize().graphicsLayer { if(motion){ translationY=(scroll.value*.16f).coerceAtMost(size.height*.12f); scaleY=1.19f; scaleX=1.19f } }.testTag("living-market-cover"),contentScale=ContentScale.Crop)
     Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha=.66f),.55f to Color.Transparent,1f to Color.Transparent)))
     controls(true)
-    summary(true,Modifier.align(Alignment.BottomCenter))
+
    }
+   Box(Modifier.offset(y=(-24).dp)){summary(true)}
   }else{
    controls(false)
    summary(false)
@@ -160,7 +166,7 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
 
    Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-  if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")
+
   if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
   Text(d.optString("description"))
   val lat=valOf("latitude").toDoubleOrNull();val lon=valOf("longitude").toDoubleOrNull()

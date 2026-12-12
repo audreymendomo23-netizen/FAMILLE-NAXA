@@ -25,14 +25,14 @@ import androidx.compose.ui.unit.dp
 
 // Brand colors are stable in light mode; wallpaper colors never tint page backgrounds.
 internal val LoyableLight = lightColorScheme(
-    primary = Color(0xFF16548A), onPrimary = Color.White,
-    primaryContainer = Color(0xFFE7F2FF), onPrimaryContainer = Color(0xFF133658),
-    secondary = Color(0xFF086756), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE2F4EC), onSecondaryContainer = Color(0xFF075346),
+    primary = Color(0xFF00764B), onPrimary = Color.White,
+    primaryContainer = Color(0xFFD9F4E5), onPrimaryContainer = Color(0xFF00452A),
+    secondary = Color(0xFF174FCC), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE7EFFF), onSecondaryContainer = Color(0xFF103675),
     tertiary = Color(0xFFF78A32), onTertiary = Color(0xFF102551),
     tertiaryContainer = Color(0xFFFFEAD8), onTertiaryContainer = Color(0xFF723808),
-    background = Color.White, onBackground = Color(0xFF13294D),
-    surface = Color.White, onSurface = Color(0xFF13294D),
+    background = Color.White, onBackground = Color.Black,
+    surface = Color.White, onSurface = Color.Black,
     surfaceVariant = Color(0xFFF1F5F9), onSurfaceVariant = Color(0xFF4F6178),
     surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White, surfaceContainer = Color(0xFFF3F7FB),
     surfaceContainerHigh = Color(0xFFECF2F8), surfaceContainerHighest = Color(0xFFE8EFF6),
@@ -40,9 +40,9 @@ internal val LoyableLight = lightColorScheme(
     error = Color(0xFFAA2734), onError = Color.White, errorContainer = Color(0xFFFFE7E8), onErrorContainer = Color(0xFF731B27)
 )
 internal val LoyableDark = darkColorScheme(
-    primary = Color(0xFFB8D8FF), onPrimary = Color(0xFF122B49),
-    primaryContainer = Color(0xFF22456C), onPrimaryContainer = Color(0xFFE2EAFF),
-    secondary = Color(0xFF80D8BE), onSecondary = Color(0xFF123D34),
+    primary = Color(0xFF83DBAE), onPrimary = Color(0xFF003920),
+    primaryContainer = Color(0xFF124D35), onPrimaryContainer = Color(0xFFC4F5D8),
+    secondary = Color(0xFFB8D8FF), onSecondary = Color(0xFF122B49),
     secondaryContainer = Color(0xFF21473D), onSecondaryContainer = Color(0xFFCEEEE4),
     tertiary = Color(0xFFFFA35C), onTertiary = Color(0xFF172033),
     tertiaryContainer = Color(0xFF56321C), onTertiaryContainer = Color(0xFFFFDFC3),
@@ -72,16 +72,17 @@ internal fun LoyableModule(content: @Composable () -> Unit) {
 internal fun loyableTypography(locale: String): Typography {
  val arabic=FontFamily(Font(R.font.loyable_arabic))
  val family=if(locale=="ar")arabic else FontFamily(
-  Font(R.font.loyable_jakarta,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
-  Font(R.font.loyable_jakarta,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
-  Font(R.font.loyable_jakarta,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700))))
+  Font(R.font.loyable_manrope,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
+  Font(R.font.loyable_manrope,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
+  Font(R.font.loyable_manrope,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700)),
+  Font(R.font.loyable_manrope,weight=FontWeight.ExtraBold,variationSettings=FontVariation.Settings(FontVariation.weight(800))))
  val body=if(locale=="ar")arabic else FontFamily(
   Font(R.font.loyable_inter,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
   Font(R.font.loyable_inter,weight=FontWeight.Medium,variationSettings=FontVariation.Settings(FontVariation.weight(500))))
  val t = Typography()
  return Typography(
-  displayLarge=t.displayLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), displayMedium=t.displayMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), displaySmall=t.displaySmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
-  headlineLarge=t.headlineLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), headlineMedium=t.headlineMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), headlineSmall=t.headlineSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
+  displayLarge=t.displayLarge.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"), displayMedium=t.displayMedium.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"), displaySmall=t.displaySmall.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"),
+  headlineLarge=t.headlineLarge.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"), headlineMedium=t.headlineMedium.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"), headlineSmall=t.headlineSmall.copy(fontFamily=family,fontWeight=if(locale=="ar") FontWeight.Bold else FontWeight.ExtraBold,fontFeatureSettings="tnum"),
   titleLarge=t.titleLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), titleMedium=t.titleMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"), titleSmall=t.titleSmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum"),
   bodyLarge=t.bodyLarge.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"), bodyMedium=t.bodyMedium.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"), bodySmall=t.bodySmall.copy(fontFamily=body,fontWeight=FontWeight.Normal,fontFeatureSettings="tnum"),
   labelLarge=t.labelLarge.copy(fontFamily=body,fontWeight=FontWeight.Medium), labelMedium=t.labelMedium.copy(fontFamily=body,fontWeight=FontWeight.Medium), labelSmall=t.labelSmall.copy(fontFamily=body,fontWeight=FontWeight.Medium)

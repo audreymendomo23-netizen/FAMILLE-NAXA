@@ -5,6 +5,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -281,7 +285,14 @@ class MainActivity:ComponentActivity(){
  // Keep a true white canvas and brand accents in the light theme.
  val colors=if(dark)LoyableDark else LoyableLight
  val compactContent=LocalDensity.current.fontScale<=1.25f
- SideEffect{val window=(context as android.app.Activity).window;val controller=WindowCompat.getInsetsController(window,window.decorView);controller.isAppearanceLightStatusBars=!dark;controller.isAppearanceLightNavigationBars=!dark}
+ val configuration=LocalConfiguration.current
+ val heroOnHome=roleNav&&activeDirect==null&&selectedNav==0&&compactContent&&configuration.screenHeightDp>=650
+ val heroOnLogin=session==null&&!recovery&&!restoreRetry&&compactContent&&configuration.screenHeightDp>=740
+ val immersiveHero=heroOnHome||heroOnLogin
+ val heroHeight=livingHeroHeightDp(configuration.screenHeightDp).dp
+ val topInset=WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+ val heroAsset=if(heroOnLogin)"images/editorial/dec02/photo-15.jpg" else if(session?.role=="owner")"images/editorial/slides/photo-06.jpg" else "images/editorial/interieur-lumiere.jpg"
+ SideEffect{val window=(context as android.app.Activity).window;val controller=WindowCompat.getInsetsController(window,window.decorView);controller.isAppearanceLightStatusBars=!dark&&!immersiveHero;controller.isAppearanceLightNavigationBars=!dark}
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
   if(roleNav)ModalDrawerSheet(drawerState=drawerState,modifier=if(drawerState.currentValue==DrawerValue.Open&&drawerState.targetValue==DrawerValue.Open)Modifier.testTag("living-drawer-ready") else Modifier){
@@ -295,6 +306,7 @@ class MainActivity:ComponentActivity(){
      Text(f.getValue(session!!.role),style=MaterialTheme.typography.titleMedium)
     }
     NavigationDrawerItem(label={Text(labels[4])},selected=activeDirect==null&&selectedNav==4,onClick={navigateLiving(4);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-4"),icon={LoyableNavIcon(4,selectedNav==4)})
+    NavigationDrawerItem(label={Text(labels[3])},selected=activeDirect==null&&selectedNav==3,onClick={navigateLiving(3);scope.launch{drawerState.close()}},modifier=Modifier.testTag("living-drawer-services"),icon={LoyableNavIcon(3,selectedNav==3)})
     Column(Modifier.weight(1f).verticalScroll(drawerScroll),verticalArrangement=Arrangement.spacedBy(8.dp)){
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
      LoyableLanguageMenu(locale){locale=it;message=""}
@@ -315,9 +327,10 @@ class MainActivity:ComponentActivity(){
   drawLayer(themeContent)
  },contentAlignment=Alignment.TopCenter){
  val s=session
+ if(immersiveHero)LivingEdgeHero(heroAsset,heroHeight)
  // Keep the actual brand artwork; use an opaque light backing in dark mode instead of tinting it.
  @Composable fun EntryBrand(modifier:Modifier,compact:Boolean=false){
-  Surface(modifier=modifier.height(if(compact)36.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
+  Surface(modifier=modifier.height(if(compact)36.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark||immersiveHero)Color.White else Color.Transparent){
    Image(painterResource(R.drawable.loyable_ui_wordmark),null,modifier=Modifier.fillMaxSize().padding(horizontal=4.dp,vertical=2.dp),contentScale=ContentScale.Fit)
   }
  }
@@ -335,7 +348,7 @@ class MainActivity:ComponentActivity(){
    }
   }else{
    @Composable fun Menu(){
-    IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.size(48.dp).testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null)}
+    IconButton(onClick={scope.launch{drawerState.open()}},modifier=Modifier.size(48.dp).testTag("living-drawer-open").semantics{contentDescription=when(locale){"en"->"Open navigation menu";"ar"->"افتح القائمة";"ff-CM"->"Uddit dosol";else->"Ouvrir le menu"}}){Icon(painterResource(R.drawable.ly_symbol_menu),contentDescription=null,tint=if(immersiveHero)Color.White else LocalContentColor.current)}
    }
    @Composable fun Brand(modifier:Modifier){
     Box(modifier,contentAlignment=Alignment.CenterStart){
@@ -344,9 +357,9 @@ class MainActivity:ComponentActivity(){
    }
    @Composable fun Actions(){
     Row(verticalAlignment=Alignment.CenterVertically){
-     IconButton(onClick={openDirect(LivingDirectDestination.NOTIFICATIONS)},modifier=Modifier.size(48.dp).testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"})}
+     IconButton(onClick={openDirect(LivingDirectDestination.NOTIFICATIONS)},modifier=Modifier.size(48.dp).testTag("living-notifications")){Icon(painterResource(R.drawable.ly_symbol_notifications),when(locale){"en"->"Notifications";"ar"->"الإشعارات";"ff-CM"->"Tintine";else->"Notifications"},tint=if(immersiveHero)Color.White else LocalContentColor.current)}
      val role=session?.role
-     if(role!=null&&activeDirect==null)LivingContextMenu(role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)})
+     if(role!=null&&activeDirect==null)LivingContextMenu(role,rootNavigation.root,locale,active=canNavigate()&&!drawerState.isOpen&&!assistantOpen,onShortcut={shortcut->navigateLiving(shortcut.destination.index,shortcut.id)},onDirect={destination->openDirect(destination)},onPhoto=immersiveHero)
     }
    }
    BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-auth-header")){
@@ -368,15 +381,16 @@ class MainActivity:ComponentActivity(){
  val assistantOwner=session?.takeIf{activeDirect==null&&it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  val assistantLabel=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"}
  Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=if(roleNav&&compactContent)12.dp else 16.dp,end=if(roleNav&&compactContent)12.dp else 16.dp,top=if(s==null)4.dp else 6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 8.dp)){
- if(roleNav)EntryHeader()
- BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport")){
+ if(roleNav||heroOnLogin)EntryHeader()
+ if(immersiveHero)Spacer(Modifier.height((heroHeight-topInset-56.dp).coerceAtLeast(0.dp)))
+ BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport").then(if(immersiveHero)Modifier.clip(RoundedCornerShape(topStart=24.dp,topEnd=24.dp)).background(colors.background).padding(horizontal=10.dp,vertical=8.dp) else Modifier)){
  val compactLogin=s==null&&maxHeight<650.dp
  val shortLogin=s==null&&maxHeight<440.dp
  // Keep primary form composition but place only the current destination.
  Layout(content={
- Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else Modifier).padding(bottom=if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else if(roleNav&&compactContent)8.dp else 12.dp)){
- if(!roleNav&&!shortLogin)EntryHeader()
- if(s==null&&!shortLogin&&!recovery&&!restoreRetry)LoyableLoginHero(locale,compactLogin)
+ Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else if(heroOnLogin)Modifier.verticalScroll(fallbackScroll) else Modifier).padding(bottom=if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else if(roleNav&&compactContent)8.dp else 12.dp)){
+ if(!roleNav&&!shortLogin&&!heroOnLogin)EntryHeader()
+ if(s==null&&!shortLogin&&!recovery&&!restoreRetry&&!heroOnLogin)LoyableLoginHero(locale,compactLogin)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
  if(s!=null&&!(roleNav&&s.role=="owner"&&selectedNav==1))Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
@@ -398,7 +412,7 @@ class MainActivity:ComponentActivity(){
  if(s?.mustChange==true){OutlinedTextField(next,{next=it},label={Text(tr("new_password"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth());OutlinedTextField(confirm,{confirm=it},label={Text(tr("confirm_password"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())}
  else Row(verticalAlignment=Alignment.CenterVertically){Checkbox(rememberMe,{rememberMe=it});Text(tr("remember_me"))}
  }
- Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=colors.tertiary,contentColor=colors.onTertiary),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
+ Button(onClick={submit()},enabled=!busy&&(if(s?.mustChange==true)password.isNotBlank()&&next.length>=10&&next==confirm else identifier.isNotBlank()&&(recovery||password.isNotBlank())),colors=ButtonDefaults.buttonColors(containerColor=colors.primary,contentColor=colors.onPrimary),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){if(busy)CircularProgressIndicator(Modifier.size(20.dp))else Text(tr(if(s?.mustChange==true)"save_password" else if(recovery)"send_recovery" else "sign_in"))}
  if(s==null)TextButton(onClick={recovery=!recovery;password="";message=""},enabled=!busy){Text(tr(if(recovery)"back_to_login" else "forgot_password"))}
  if(s==null&&!recovery)TextButton(onClick={password="";message="";activationOpen=true},enabled=!busy){Text("Première connexion")}
  if(s==null&&activationOpen)ActivationV2Dialog(api,identifier,onClose={activationOpen=false},onActivated={id->identifier=id;password="";activationOpen=false;message="Compte activé. Connectez-vous avec vos nouveaux accès."})
@@ -612,7 +626,7 @@ class MainActivity:ComponentActivity(){
   layout(active.width,active.height){active.placeRelative(0,0)}
  }
  }
- if(roleNav&&activeDirect==null){
+ if(roleNav&&(activeDirect==null||activeDirect==LivingDirectDestination.EXPLORE)){
   // Measured siblings: scroll viewport never extends beneath fixed navigation or assistance controls.
   Column(Modifier.fillMaxWidth().testTag("living-fixed-dock"),verticalArrangement=Arrangement.spacedBy(4.dp)){
    if(assistantOwner!=null&&selectedNav==0){
@@ -622,7 +636,18 @@ class MainActivity:ComponentActivity(){
      }
     }
    }
- Surface(modifier=Modifier.fillMaxWidth(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(selectedNav,locale){navigateLiving(it)},containerColor=MaterialTheme.colorScheme.surface,windowInsets=WindowInsets(0,0,0,0)){val labels=loyableNavLabels(session!!.role,locale);labels.take(4).forEachIndexed{i,label->NavigationBarItem(modifier=Modifier.testTag("living-nav-"+i),selected=selectedNav==i,onClick={navigateLiving(i)},icon={LoyableNavIcon(i,selectedNav==i)},label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}}}
+ val dockIndex=when{activeDirect==LivingDirectDestination.EXPLORE->2;selectedNav==2->3;selectedNav in 0..1->selectedNav;else->-1}
+ fun selectDock(i:Int){when(i){0,1->navigateLiving(i);2->openDirect(LivingDirectDestination.EXPLORE);3->navigateLiving(2)}}
+ Surface(modifier=Modifier.fillMaxWidth(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){
+  NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(dockIndex,locale){selectDock(it)},containerColor=colors.surface,windowInsets=WindowInsets(0,0,0,0)){
+   val labels=loyableNavLabels(session!!.role,locale)
+   val tabs=listOf(labels[0],labels[1],LivingDirectDestination.EXPLORE.title(locale),labels[2])
+   tabs.forEachIndexed{i,label->NavigationBarItem(
+    modifier=Modifier.testTag(when(i){2->"living-nav-market";3->"living-nav-2";else->"living-nav-"+i}),
+    selected=dockIndex==i,onClick={selectDock(i)},icon={if(i==2)LivingSearchIcon() else LoyableNavIcon(if(i==3)2 else i,dockIndex==i)},
+    label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}
+  }
+ }
   }
  }
  }
@@ -796,7 +821,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  val motion=livingMotionEnabled()
  val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
  val modifier=layout.heightIn(min=48.dp).testTag("living-quick-"+index).graphicsLayer{scaleX=scale;scaleY=scale}
- if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier,colors=ButtonDefaults.buttonColors(containerColor=Color(0xFFF78A32),contentColor=Color(0xFF102551))){Text(shortcut.title(locale))}
+ if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier,colors=ButtonDefaults.buttonColors()){Text(shortcut.title(locale))}
  else{
   val colors=MaterialTheme.colorScheme
   val tone=when(shortcut.id){
@@ -825,7 +850,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
 }
 
 /** Root-scoped action menu; uses the same typed navigation and permission gates as the drawer. */
-@Composable private fun LivingContextMenu(role:String,root:LivingRootDestination,locale:String,active:Boolean,onShortcut:(LivingShortcut)->Unit,onDirect:(LivingDirectDestination)->Unit){
+@Composable private fun LivingContextMenu(role:String,root:LivingRootDestination,locale:String,active:Boolean,onShortcut:(LivingShortcut)->Unit,onDirect:(LivingDirectDestination)->Unit,onPhoto:Boolean=false){
  val shortcuts=LivingShortcut.contextual(role,root)
  val destinations=LivingDirectDestination.contextual(role,root)
  var open by remember(role,root){mutableStateOf(false)}
@@ -833,7 +858,7 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  if(shortcuts.isEmpty()&&destinations.isEmpty())return
  val title=when(locale){"en"->"More actions";"ar"->"إجراءات إضافية";"ff-CM"->"Goɗɗum";else->"Autres actions"}
  Box{
-  IconButton(enabled=active,onClick={open=true},modifier=Modifier.size(48.dp).testTag("living-context-menu").semantics{contentDescription=title}){Text("⋮",style=MaterialTheme.typography.headlineMedium)}
+  IconButton(enabled=active,onClick={open=true},modifier=Modifier.size(48.dp).testTag("living-context-menu").semantics{contentDescription=title}){Text("⋮",style=MaterialTheme.typography.headlineMedium,color=if(onPhoto)Color.White else LocalContentColor.current)}
   DropdownMenu(expanded=open&&active,onDismissRequest={open=false}){
    shortcuts.forEach{shortcut->DropdownMenuItem(text={Text(shortcut.title(locale))},onClick={open=false;if(active)onShortcut(shortcut)},modifier=Modifier.testTag("living-context-shortcut-"+shortcut.id))}
    if(shortcuts.isNotEmpty()&&destinations.isNotEmpty())HorizontalDivider()
