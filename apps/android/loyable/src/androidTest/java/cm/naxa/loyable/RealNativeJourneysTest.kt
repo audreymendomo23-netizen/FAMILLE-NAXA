@@ -160,13 +160,29 @@ class RealNativeJourneysTest{
    }
   }
   fun select(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("property-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing property selection: "+id,e)};rule.onNodeWithTag("property-choice-"+id).performScrollTo().performClick()}
+  fun selectCollection(id:String){
+   rule.onNodeWithTag("owner-collection-due").performScrollTo().performClick()
+   rule.onNodeWithTag("property-choice-"+id).assertIsDisplayed().performClick()
+  }
   fun first(key:String)=api.property(s,"list").getJSONArray(key).getJSONObject(0).getString("id")
   click("Actualiser le patrimoine");select(p.getString("site"));fill("property-field-7","Studio Android");click("Ajouter le logement");visible("Studio Android")
   val unit=first("units");click("Baux");select(unit);select(p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
   val lease=first("leases");click("Loyers");select(lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");visible("Enregistré")
-  val due=first("dues");click("Encaissements");select(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
+  val due=first("dues");click("Encaissements");selectCollection(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
   rule.onNodeWithText("Confirmer l’encaissement").assertIsNotEnabled()
-  rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("ANDROID-RENT-01 — 20000 FCFA")
+  rule.onNodeWithTag("property-confirm").performScrollTo().performClick()
+  rule.onNodeWithTag("owner-collection-submit").assertIsEnabled()
+  fill("property-field-20","ANDROID-RENT-01-EDIT")
+  rule.onNodeWithTag("owner-collection-submit").assertIsNotEnabled()
+  fill("property-field-20","ANDROID-RENT-01")
+  rule.runOnIdle{
+   val window=rule.activity.window
+   androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+  }
+  rule.onNodeWithTag("owner-collection-form").performScrollTo()
+  captureLivingPng("owner-collection-form.png")
+  rule.onNodeWithTag("property-confirm").performScrollTo().performClick()
+  click("Confirmer l’encaissement");visible("ANDROID-RENT-01 — 20000 FCFA")
   click("Loyers");visible("2026-12-05 — Solde : 30000 FCFA")
   assertEquals(30000L,api.property(s,"list").getJSONArray("dues").getJSONObject(0).getLong("balance"))
   val lookup=api.property(s,"list").getJSONArray("payments").getJSONObject(0).getString("lookup_id")
@@ -182,7 +198,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val file=java.io.File.createTempFile("receipt-ci",".pdf",rule.activity.cacheDir);try{file.outputStream().use{LandlordSticker.pdf(bitmap,it)};android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY)).use{renderer->assertEquals(1,renderer.pageCount);renderer.openPage(0).use{page->assertEquals(595,page.width);assertEquals(842,page.height)}}}finally{file.delete();bitmap.recycle()}
   assertEquals(archived.toString(),api.receipt(s,lookup).toString())
   click("Loyers");select(lease);fill("property-field-16","2026-12-01");fill("property-schedule-through","2027-03-31");fill("property-schedule-day","31");click("Générer l’échéancier");visible("2027-02-28 — Solde : 50000 FCFA")
-  click("Encaissements");assertEquals(0,api.property(s,"list").getJSONArray("quittances").length());select(due);fill("property-field-19","30000");fill("property-field-20","ANDROID-RENT-02");rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("Quittance de loyer — 2026-12 — Studio Android")
+  click("Encaissements");assertEquals(0,api.property(s,"list").getJSONArray("quittances").length());selectCollection(due);fill("property-field-19","30000");fill("property-field-20","ANDROID-RENT-02");rule.onNodeWithTag("property-confirm").performScrollTo().performClick();click("Confirmer l’encaissement");visible("Quittance de loyer — 2026-12 — Studio Android")
   val q=api.property(s,"list").getJSONArray("quittances").getJSONObject(0);val discharge=api.receipt(s,q.getString("lookup_id"));assertEquals("quittance",discharge.getString("document_kind"));assertEquals(50000L,discharge.getLong("paid"));assertEquals(0L,discharge.getLong("remaining"))
   click("Devis et dépenses")
   fun financeSelect(id:String){try{rule.waitUntil(20000){rule.onAllNodesWithTag("finance-choice-"+id).fetchSemanticsNodes().isNotEmpty()}}catch(e:Exception){throw AssertionError("Missing finance selection: "+id,e)};rule.onNodeWithTag("finance-choice-"+id).performScrollTo().performClick()}

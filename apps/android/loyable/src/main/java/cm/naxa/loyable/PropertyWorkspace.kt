@@ -1,6 +1,8 @@
 package cm.naxa.loyable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -109,7 +111,69 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   choice(t[15],rows("leases"),lease,{lease=it},{it.getString("starts_on")+" — "+it.getLong("monthly_rent")+" FCFA"});field(16,date){date=it};Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty(),onClick={run("create_due",JSONObject().put("lease_id",lease).put("due_on",date))}){Text(t[17])};OutlinedTextField(through,{through=it},modifier=Modifier.testTag("property-schedule-through"),label={Text(if(locale=="en")"Schedule through" else if(locale=="ff-CM")"Timmirde" else "Fin de l’échéancier")},enabled=!busy);OutlinedTextField(day,{day=it},modifier=Modifier.testTag("property-schedule-day"),label={Text(if(locale=="en")"Monthly due day" else if(locale=="ff-CM")"Ñalngu lewru" else "Jour mensuel d’échéance")},enabled=!busy);Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty()&&through>=date&&(day.toIntOrNull()?:0) in 1..31,onClick={run("generate_schedule",JSONObject().put("lease_id",lease).put("from",date).put("through",through).put("day",day.toInt()))}){Text(if(locale=="en")"Generate schedule" else if(locale=="ff-CM")"Sos ñalɗi" else "Générer l’échéancier")};rows("dues").forEach{dueRow->LivingRecord{Text(dueRow.getString("due_on")+" — "+t[25]+" : "+dueRow.getLong("balance")+" FCFA",style=MaterialTheme.typography.bodyLarge)}};Text(if(locale=="en")"Opening arrears" else if(locale=="ff-CM")"Njoɓdi ɓooyɗi" else "Arriérés antérieurs");OutlinedTextField(historicAmount,{historicAmount=it},label={Text(if(locale=="en")"Amount" else "Montant")},enabled=!busy);OutlinedTextField(evidence,{evidence=it.take(500)},label={Text(if(locale=="en")"Evidence note" else "Justificatif / référence")},enabled=!busy);Button(enabled=!busy&&lease.isNotEmpty()&&date.isNotEmpty()&&money(historicAmount)&&evidence.trim().length>=10,onClick={run("import_arrears",JSONObject().put("lease_id",lease).put("due_on",date).put("amount",historicAmount.toLong()).put("evidence_note",evidence.trim()))}){Text(if(locale=="en")"Import arrears" else "Reprendre les arriérés")};rows("arrears").forEach{Text((if(locale=="en")"Overdue: " else "Arriérés : ")+it.getLong("outstanding")+" FCFA")}
  }
  @Composable fun workspaceTab3(){
-  choice(t[18],rows("dues").filter{it.getLong("balance")>0},due,{due=it},{it.getString("due_on")+" — "+it.getLong("balance")+" FCFA"});field(19,amount){amount=it};listOf("cash" to "Espèces / Cash","mtn_momo" to "MTN MoMo","orange_money" to "Orange Money").forEach{(id,name)->Row{RadioButton(channel==id,{channel=id},enabled=!busy);Text(name)}};field(20,reference){reference=it};Row{Checkbox(confirm,{confirm=it},enabled=!busy,modifier=Modifier.testTag("property-confirm"));Text(t[21])};Button(enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank()&&confirm,onClick={run("confirm_payment",JSONObject().put("due_id",due).put("amount",amount.toLong()).put("channel",channel).put("reference",reference.trim()))}){Text(t[22])};rows("payments").forEach{r->key(r.getString("id")){Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA");if(!r.isNull("lookup_id"))ReceiptArchive(api,s,locale,r.getString("lookup_id"))}};rows("quittances").forEach{q->key("qt-"+q.getString("id")){Text((if(locale=="en")"Rent discharge" else if(locale=="ff-CM")"Ɗerewol njoɓdi" else "Quittance de loyer")+" — "+q.getString("period")+" — "+q.getString("unit"));ReceiptArchive(api,s,locale,q.getString("lookup_id"),true)}}
+  val openDues=rows("dues").filter{it.getLong("balance")>0}
+  val selectedDue=openDues.firstOrNull{it.getString("id")==due}
+  val captions=when(locale){
+   "en"->listOf("Select an instalment","Payment method","Cash","No instalments to collect","Payments and documents")
+   "ar"->listOf("اختيار الاستحقاق","طريقة الدفع","نقدًا","لا توجد مستحقات للتحصيل","المدفوعات والمستندات")
+   "ff-CM"->listOf("Suɓo ñalngu","Laawol njoɓdi","Ceede e junngo","Alaa ñalɗi jaɓɓeteeɗi","Njoɓdi e ɗereeji")
+   else->listOf("Choisir une échéance","Moyen de paiement","Espèces","Aucune échéance à encaisser","Encaissements et justificatifs")
+  }
+  if(openDues.isEmpty()){
+   LivingRecord(Modifier.testTag("owner-collection-empty")){Text(captions[3],style=MaterialTheme.typography.titleMedium)}
+  }else{
+   var showDues by remember{mutableStateOf(false)}
+   var showMethods by remember{mutableStateOf(false)}
+   val methods=listOf("cash" to captions[2],"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money")
+   fun dueLabel(row:JSONObject)=row.getString("due_on")+" · "+loyableHomeMoney(row.getLong("balance"),locale)
+   LivingRecord(Modifier.testTag("owner-collection-form")){
+    Text(when(locale){"en"->"New payment";"ar"->"دفعة جديدة";"ff-CM"->"Njoɓdi heseri";else->"Nouvel encaissement"},style=MaterialTheme.typography.titleMedium)
+    Box(Modifier.fillMaxWidth()){
+     OutlinedButton(enabled=!busy,onClick={showDues=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-due")){
+      Text(selectedDue?.let(::dueLabel)?:captions[0])
+     }
+     DropdownMenu(expanded=showDues,onDismissRequest={showDues=false},modifier=Modifier.heightIn(max=320.dp)){
+      openDues.forEach{row->
+       val id=row.getString("id")
+       DropdownMenuItem(text={Text(dueLabel(row))},enabled=!busy,onClick={if(due!=id)confirm=false;due=id;showDues=false},
+        modifier=Modifier.testTag("property-choice-"+id))
+      }
+     }
+    }
+    OutlinedTextField(amount,{amount=it;confirm=false},label={Text(t[19])},enabled=!busy,singleLine=true,
+     keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),
+     modifier=Modifier.fillMaxWidth().testTag("property-field-19").livingFocusTarget(setOf("receipt"),focusRequest))
+    Box(Modifier.fillMaxWidth()){
+     OutlinedButton(enabled=!busy,onClick={showMethods=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-method")){
+      Text(captions[1]+" : "+(methods.firstOrNull{it.first==channel}?.second?:captions[2]))
+     }
+     DropdownMenu(expanded=showMethods,onDismissRequest={showMethods=false}){
+      methods.forEach{(id,name)->DropdownMenuItem(text={Text(name)},enabled=!busy,
+       onClick={if(channel!=id)confirm=false;channel=id;showMethods=false})}
+     }
+    }
+    OutlinedTextField(reference,{reference=it;confirm=false},label={Text(t[20])},enabled=!busy,singleLine=true,
+     modifier=Modifier.fillMaxWidth().testTag("property-field-20"))
+    Row(Modifier.fillMaxWidth(),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+     Checkbox(confirm,{confirm=it},enabled=!busy,modifier=Modifier.testTag("property-confirm"))
+     Text(t[21],style=MaterialTheme.typography.bodyMedium)
+    }
+    Button(modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-submit"),
+     enabled=!busy&&selectedDue!=null&&money(amount)&&reference.isNotBlank()&&confirm,
+     onClick={run("confirm_payment",JSONObject().put("due_id",due).put("amount",amount.toLong()).put("channel",channel).put("reference",reference.trim()))}){Text(t[22])}
+   }
+  }
+  val payments=rows("payments")
+  val receipts=rows("quittances")
+  if(payments.isNotEmpty()||receipts.isNotEmpty())LivingSectionTitle(captions[4],compact=true)
+  payments.forEach{r->key(r.getString("id")){LivingRecord{
+   Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA",style=MaterialTheme.typography.titleMedium)
+   if(!r.isNull("lookup_id"))ReceiptArchive(api,s,locale,r.getString("lookup_id"))
+  }}}
+  receipts.forEach{q->key("qt-"+q.getString("id")){LivingRecord{
+   Text((if(locale=="en")"Rent discharge" else if(locale=="ff-CM")"Ɗerewol njoɓdi" else "Quittance de loyer")+" — "+q.getString("period")+" — "+q.getString("unit"),style=MaterialTheme.typography.titleMedium)
+   ReceiptArchive(api,s,locale,q.getString("lookup_id"),true)
+  }}}
  }
  @Composable fun workspaceTab4(){
   OutlinedTextField(tenantSearch,{tenantSearch=it;tenantId="";phone="";contactName="";contactPhone="";tenantEmail="";civilite=""},label={Text(tenantCopy[1])},enabled=!busy,modifier=Modifier.testTag("tenant-record-search"))
