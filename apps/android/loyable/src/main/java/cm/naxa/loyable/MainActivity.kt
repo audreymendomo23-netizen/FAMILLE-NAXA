@@ -562,14 +562,13 @@ class MainActivity:ComponentActivity(){
   }
   }
   }
+ }else if(s.role=="manager"||s.role=="associate"){
+  key(localScope(s),lockGeneration){CollaboratorWorkspace(api,s,locale,legacyLocale)}
  }else{
   LoyableModule{Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.primary);Text(tr("login_subtitle"),style=MaterialTheme.typography.bodyMedium)}
   key("n6:"+localScope(s),lockGeneration){LoyableModule{LoyableTransverse(api,s,locale)}}
   key("b5:"+localScope(s),lockGeneration){LoyableModule{B5Pages(api,s,locale)}}
-  if(s.role=="manager")key("receipt:"+localScope(s),lockGeneration){LoyableModule{ReceiptArchive(api,s,legacyLocale)};LoyableModule{ReceiptHistory(api,s,legacyLocale)}}
   if(s.role=="concierge")key("concierge:"+localScope(s),lockGeneration){LoyableModule{SupervisionTaskPanel(api,s,legacyLocale)}}
-  if(s.role=="manager")key("manager:"+localScope(s),lockGeneration){LoyableModule{ManagerPanel(api,s,legacyLocale)}}
-  if(s.role=="associate")key("associate:"+localScope(s),lockGeneration){LoyableModule{AssociatePanel(api,s,legacyLocale)}}
   if(s.role=="support")key(localScope(s),lockGeneration){SupportAccounts(api,s,legacyLocale){verified->if(session==s){if(rememberMe)vault.save(verified) else vault.clear();session=verified}}}
  }
  if(locale=="ar")Text("بعض الشاشات القديمة متاحة حاليًا باللغة الفرنسية.")

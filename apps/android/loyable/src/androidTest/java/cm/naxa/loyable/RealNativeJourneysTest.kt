@@ -120,9 +120,17 @@ class RealNativeJourneysTest{
   assertEquals(2500,api.property(associate,"associate_view",JSONObject().put("month",month)).getJSONArray("units").getJSONObject(0).getInt("bps"))
   assertTrue(runCatching{api.property(associate,"rename_unit",event("unit_id" to unit.getString("event_id"),"label" to "Forbidden"))}.isFailure)
   lateinit var current:MutableState<NativeSession>
-  rule.setContent{MaterialTheme{current=remember{mutableStateOf(manager)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){if(current.value.role=="manager")ManagerPanel(api,current.value,"fr") else AssociatePanel(api,current.value,"fr")}}}}
+  rule.setContent{MaterialTheme{current=remember{mutableStateOf(manager)};Column(Modifier.verticalScroll(rememberScrollState())){key(current.value.member){CollaboratorWorkspace(api,current.value,"fr")}}}}
   visible("Espace responsable");visible("ARC site — ARC native unit");visible("Gestion déléguée")
+  rule.onNodeWithTag("collaborator-nav-work").assertIsSelected().assertIsDisplayed()
+  rule.onNodeWithTag("collaborator-nav-receipts").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("collaborator-panel-receipts").assertIsDisplayed()
+  rule.onNodeWithText("Gestion déléguée").assertIsNotDisplayed()
+  rule.onNodeWithTag("collaborator-nav-work").performClick()
+  rule.onNodeWithText("Gestion déléguée").assertExists()
   rule.runOnIdle{current.value=associate};visible("Espace associé — lecture seule");visible("ARC native unit — 25.0%")
+  rule.onNodeWithTag("collaborator-nav-receipts").assertDoesNotExist()
+  rule.onNodeWithTag("collaborator-nav-work").assertIsSelected()
   rule.onNodeWithText("Gestion déléguée").assertDoesNotExist();rule.onNodeWithText("Enregistrer").assertDoesNotExist()
   api.property(owner,"associate_scope_revoke",event("account_id" to aid,"unit_id" to unit.getString("event_id")))
   assertEquals(0,api.property(associate,"associate_view",JSONObject().put("month",month)).getJSONArray("units").length())
