@@ -714,9 +714,20 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    if(destination==4){rule.onNodeWithTag("living-drawer-open").performClick();rule.waitForIdle();rule.onNodeWithTag("living-drawer-4").performClick()}else rule.onNodeWithTag("living-nav-"+destination).performClick()
    rule.waitForIdle()
    val heading=if(destination==0)"living-hero-"+role else "living-route-heading-"+destination
-   rule.onNodeWithTag("living-route-"+destination).assertExists()
-   rule.onNodeWithTag(heading).assertIsDisplayed()
-   (0..4).filter{it!=destination}.forEach{other->rule.onNodeWithTag("living-route-"+other).assertIsNotDisplayed()}
+   val routeTag="living-route-"+destination
+   try{
+    // Observe the active pane and the visible heading independently of merged accessibility nodes.
+    rule.waitUntil(5_000){rule.onAllNodesWithTag(routeTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
+    rule.onNodeWithTag(heading,useUnmergedTree=true).assertIsDisplayed()
+    if(destination!=4)rule.onNodeWithTag("living-nav-"+destination).assertIsSelected()
+    (0..4).filter{it!=destination}.forEach{other->
+     rule.onNodeWithTag("living-route-"+other,useUnmergedTree=true).assertIsNotDisplayed()
+    }
+   }catch(error:Throwable){
+    // Only this authenticated synthetic test account is used for evidence; secure windows remain protected.
+    runCatching{captureLivingPng("navigation-failure-"+role+"-"+destination+".png")}
+    throw error
+   }
    if(destination==4){
     rule.onNodeWithTag("living-profile-summary").assertIsDisplayed()
     rule.onNodeWithTag("living-profile-choose").assertIsDisplayed()
