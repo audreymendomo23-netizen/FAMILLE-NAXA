@@ -74,7 +74,7 @@ internal fun loyableTypography(locale: String): Typography {
  val family=if(locale=="ar")arabic else FontFamily(
   Font(R.font.loyable_manrope,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
   Font(R.font.loyable_manrope,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
-  Font(R.font.loyable_manrope,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700)),
+  Font(R.font.loyable_manrope,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700))),
   Font(R.font.loyable_manrope,weight=FontWeight.ExtraBold,variationSettings=FontVariation.Settings(FontVariation.weight(800))))
  val body=if(locale=="ar")arabic else FontFamily(
   Font(R.font.loyable_inter,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
