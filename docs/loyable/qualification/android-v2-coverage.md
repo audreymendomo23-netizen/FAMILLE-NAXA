@@ -66,3 +66,7 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 
 ### Signalement locataire
 - Premier niveau : logement autorisé, titre, description et envoi. Nature/urgence/constat/disponibilités et recherche de similaires dans les détails facultatifs, sans changer leurs valeurs ni règles. L’historique se distingue de l’envoi. La recette visuelle et le test de non-régression du parcours restent à exécuter.
+
+### Recette du 12 décembre : parcours locataire
+- Run 48939809704, commit `ca2c778c` : compilation et tests unitaires verts ; dix scénarios sur émulateur, aucun ignoré. Capture du panneau Déclarations sans échéance à 320 px de large : bloc principal dans la moitié haute, aucun champ ni bouton d’envoi. La déclaration d’une échéance fictive avec MTN MoMo est enregistrée en attente, sans paiement.
+- Captures produites pour Mon logement en état vide et pour le détail d’une quittance du compte de test. Les deux actions PDF sont accessibles au premier écran ; les options PNG, l’ouverture et le retour à la carte sont vérifiés. Le test ne confirme pas un export via l’interface système, l’ensemble des états de logement, ni l’usage sur appareil physique. Ce candidat d’émulateur ne vaut pas signature ou validation commerciale.

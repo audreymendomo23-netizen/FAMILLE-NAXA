@@ -485,7 +485,9 @@ class MainActivity:ComponentActivity(){
      LoyableModule{PropertyDraftPanel(api,s,locale)}
      LoyableModule{B5Pages(api,s,locale,LivingSections.propertyPages,memory=propertyB5Memory)}
     }else{
-     LoyableModule{TenantDossiers(api,s,locale,tenantState,showMaintenance=false,focusRequest=secondaryRequest.takeIf{selectedNav==1})}
+     Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+      TenantDossiers(api,s,locale,tenantState,showMaintenance=false,focusRequest=secondaryRequest.takeIf{selectedNav==1})
+     }
      key(landlordFocus){LoyableModule{TenantMemberships(api,s,legacyLocale,landlordFocus){landlordFocus=null}}}
      LoyableModule{PrivateDraftPanel(s,legacyLocale)}
     }

@@ -516,6 +516,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
       rule.onAllNodesWithTag("tenant-housing-property").fetchSemanticsNodes().isNotEmpty() ||
        rule.onAllNodesWithTag("tenant-housing-empty").fetchSemanticsNodes().isNotEmpty()
      }
+     rule.onNodeWithText("Mes dossiers locatifs").assertDoesNotExist()
+     rule.onNodeWithTag("living-home-target").assertIsDisplayed()
     }
     captureLivingPng(listOf("","tenant-home.png","tenant-rent.png","tenant-services.png","tenant-account.png")[destination])
     if(destination==2){

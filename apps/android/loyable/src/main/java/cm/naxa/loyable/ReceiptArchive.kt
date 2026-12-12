@@ -107,11 +107,13 @@ internal object ReceiptRender{
    Text(loyableHomeMoney(r.getLong("paid"),locale),style=MaterialTheme.typography.headlineSmall)
    @Composable fun download(modifier:Modifier){
     Button(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-download-pdf"),
+     contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),
      colors=ButtonDefaults.buttonColors(containerColor=androidx.compose.ui.graphics.Color(0xFFF78A32),contentColor=androidx.compose.ui.graphics.Color(0xFF102551)),
      onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(pdfActions[0])}
    }
    @Composable fun sharePdf(modifier:Modifier){
-    OutlinedButton(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-share-pdf"),onClick={share(true)}){Text(pdfActions[1])}
+    OutlinedButton(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-share-pdf"),
+     contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),onClick={share(true)}){Text(pdfActions[1])}
    }
    BoxWithConstraints(Modifier.fillMaxWidth().testTag("receipt-detail-actions")){
     if(maxWidth>=280.dp && LocalDensity.current.fontScale<=1.15f){

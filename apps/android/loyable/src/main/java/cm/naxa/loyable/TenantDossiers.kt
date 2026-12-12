@@ -40,15 +40,16 @@ internal class TenantMaintenanceDraft {
  var loaded by shared.loaded
  fun refresh(){if(!busy&&!shared.loading.value)run{shared.loading.value=true;try{rows=unpack(op("n5_dossiers"));loaded=true;shared.error.value=false;if(rows.none{it.getString("lease_id")==selected}){selected="";reports=emptyList()}}catch(e:CancellationException){throw e}catch(e:Exception){shared.error.value=true;throw e}finally{shared.loading.value=false}}}
  if(autoLoad)LaunchedEffect(s.access){refresh()}
- LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],modifier=Modifier.testTag(if(showMaintenance&&!showSummary)"living-maintenance-target" else "living-home-target").livingFocusTarget(setOf(if(showMaintenance&&!showSummary)"maintenance" else "home"),focusRequest))
+
  if(!showMaintenance){
-  TenantHousingCards(shared,locale)
+  TenantHousingCards(shared,locale,Modifier.testTag("living-home-target").livingFocusTarget(setOf("home"),focusRequest))
   if(!shared.error.value) TextButton(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.heightIn(min=48.dp).testTag("n5-refresh")){Text(t[1])}
   else OutlinedButton(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.heightIn(min=48.dp).testTag("n5-refresh")){
    Text(when(locale){"en"->"Try again";"ar"->"إعادة المحاولة";"ff-CM"->"Fuɗɗito";else->"Réessayer"})
   }
   return
  }
+ LivingSectionTitle(if(showMaintenance&&!showSummary)when(locale){"en"->"Maintenance requests";"ar"->"طلبات الصيانة";"ff-CM"->"Ɗaɓɓitanɗe";else->"Signalements et interventions"} else t[0],modifier=Modifier.testTag(if(showMaintenance&&!showSummary)"living-maintenance-target" else "living-home-target").livingFocusTarget(setOf(if(showMaintenance&&!showSummary)"maintenance" else "home"),focusRequest))
  if(showSummary)TenantDossierSummary(shared,locale)
  Button(enabled=!busy&&!shared.loading.value,onClick={refresh()},modifier=Modifier.fillMaxWidth().testTag("n5-refresh")){Text(t[1])}
  if(showMaintenance&&!shared.error.value){
@@ -90,7 +91,7 @@ internal class TenantMaintenanceDraft {
  }
  if(error||shared.error.value)Text(t[8],color=MaterialTheme.colorScheme.error)
 }
-@Composable private fun TenantHousingCards(shared:TenantDossierReadState,locale:String){
+@Composable private fun TenantHousingCards(shared:TenantDossierReadState,locale:String,modifier:Modifier=Modifier){
  val rows=shared.rows.value
  val labels=when(locale){
   "en"->listOf("No property linked","Your property will appear here once it is linked to your account.","Properties unavailable","We couldn’t load the properties linked to your account.","Landlord","Lease period")
@@ -99,6 +100,7 @@ internal class TenantMaintenanceDraft {
   else->listOf("Aucun logement associé","Ton logement apparaîtra ici dès qu’il sera associé à ton compte.","Logements indisponibles","Impossible de charger les logements associés à ton compte.","Bailleur","Période du bail")
  }
  Column(Modifier.fillMaxWidth().testTag("tenant-housing-content"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Column(modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
   when{
    shared.error.value || (shared.loaded.value && rows.isEmpty())->{
     val failed=shared.error.value
@@ -120,6 +122,7 @@ internal class TenantMaintenanceDraft {
      }
     }
    }}
+  }
   }
  }
 }
