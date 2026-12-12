@@ -31,5 +31,12 @@ class CatalogueTest {
         assertEquals(11,tariffs.map{it.slug to it.name}.toSet().size)
         assertTrue(products.all{p->pages.containsKey("/academy/"+p.slug+"/")})
     }
+    @Test fun agricultureEditorialCoverage() {
+        for(lang in listOf("fr","en","ar")){
+            val p=pages.getValue(localized("/solutions/agricolte/",lang))
+            assertTrue(p.blocks.count{it.kind=="h2"}>=4)
+            assertTrue(p.links.any{it.path==localized("/academy/agricolte/",lang)})
+        }
+    }
     @Test fun unknown() { assertTrue(catalogue("non-existent-product").isEmpty()) }
 }

@@ -5,6 +5,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -72,7 +76,7 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
 }
 @Composable private fun OrbitalShowcase(lang:String,open:(String)->Unit,reducedMotion:Boolean){
     var selected by remember{mutableStateOf<Product?>(null)}
-    val angle=if(reducedMotion||selected!=null) 0f else {
+    val angle=if(reducedMotion) 0f else {
         val transition=rememberInfiniteTransition(label="orbit")
         transition.animateFloat(0f,360f,infiniteRepeatable(tween(90000,easing=LinearEasing)),label="rotation").value
     }
@@ -93,15 +97,22 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
                     }
                 }
                 Column(Modifier.align(Alignment.Center),horizontalAlignment=Alignment.CenterHorizontally){
-                    Text(selected?.name?:"NAXA",color=Color.White,fontSize=if(side<450.dp)26.sp else 42.sp,fontWeight=FontWeight.Bold)
-                    Text(selected?.ecosystem?: "16",color=mint,style=MaterialTheme.typography.labelLarge)
-                    if(selected!=null) TextButton(onClick={selected?.let{open(target(it,lang))}}){Text(label(lang,"Découvrir","Explore","اكتشف"),color=yellow)}
+                    if(selected==null){
+                        Media("corporate","NAXA",Modifier.width(if(side<450.dp)100.dp else 150.dp).height(48.dp))
+                        Text("16",color=mint,style=MaterialTheme.typography.labelLarge)
+                    }
                 }
                 products.forEachIndexed{i,p->
                     val theta=(i*360.0/products.size+angle)*PI/180
-                    val x=center+radius*cos(theta).toFloat()-node/2
-                    val y=center+radius*sin(theta).toFloat()-node/2
-                    Surface(onClick={selected=p},modifier=Modifier.offset(x,y).size(node),shape=CircleShape,color=if(selected==p)yellow else Color.White,tonalElevation=0.dp){
+                    val interaction=remember(p.slug){MutableInteractionSource()}
+                    val hovered by interaction.collectIsHoveredAsState()
+                    val chosen=selected==p
+                    val centerBlend by animateFloatAsState(if(chosen)1f else 0f,animationSpec=tween(if(reducedMotion)0 else 480),label="orbit-center")
+                    val sizeBoost by animateFloatAsState(if(chosen)1.45f else if(hovered)1.18f else 1f,animationSpec=tween(if(reducedMotion)0 else 200),label="orbit-hover")
+                    val n=node*sizeBoost
+                    val x=center+radius*cos(theta).toFloat()*(1f-centerBlend)-n/2
+                    val y=center+radius*sin(theta).toFloat()*(1f-centerBlend)-n/2
+                    Surface(onClick={if(chosen)open(target(p,lang))else selected=p},modifier=Modifier.offset(x,y).size(n).hoverable(interaction),shape=CircleShape,color=if(chosen)yellow else Color.White,tonalElevation=0.dp){
                         Box(Modifier.fillMaxSize().padding(5.dp),contentAlignment=Alignment.Center){
                             if(p.slug=="agricolte") Text("AGRI",color=green,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelSmall)
                             else Media("logo_"+slug(p),p.name,Modifier.fillMaxSize())
@@ -109,7 +120,14 @@ private fun accent(p:Product)=when(p.ecosystem){"ERP"->Color(0xFF126A43);"Fintec
                     }
                 }
             }
-            if(selected!=null) TextButton(onClick={selected=null}){Text(label(lang,"Voir tout l’écosystème","View the ecosystem","عرض المنظومة"),color=mint)}
+            selected?.let{p->
+                Text(p.name,color=Color.White,style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold)
+                Text(p.ecosystem,color=mint,style=MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    Button(onClick={open(target(p,lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Découvrir","Explore","اكتشف"))}
+                    TextButton(onClick={selected=null}){Text(label(lang,"Retour","Back","رجوع"),color=mint)}
+                }
+            }
             // Stationary alternative for keyboard access, dense small screens and motion preferences.
             TextButton(onClick={open(localized("/solutions/",lang))}){Text(label(lang,"Toutes les applications","All applications","جميع التطبيقات"),color=Color.White)}
         }

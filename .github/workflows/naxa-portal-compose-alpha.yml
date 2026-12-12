@@ -12,7 +12,7 @@ permissions:
 jobs:
   wasm-build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 65
     defaults:
       run:
         working-directory: apps/web/naxa-portal-compose
@@ -25,6 +25,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
+          cache-read-only: false
+          cache-cleanup: on-success
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,10 +35,12 @@ jobs:
         run: npm install --no-audit --no-fund && npm run build
       - name: Import native content and resources
         run: python3 tools/import_baseline.py
-      - run: gradle --no-daemon wasmJsBrowserDistribution
+      - name: Compile Wasm with bounded dependency recovery
+        run: bash tools/gradle-build.sh wasmJsBrowserDistribution
       - name: Package route entry points
         run: python3 tools/package_routes.py
-      - run: gradle --no-daemon wasmJsBrowserTest
+      - name: Run Wasm tests with cached dependencies
+        run: bash tools/gradle-build.sh wasmJsBrowserTest
       - name: Comparative visual capture and browser diagnostics
         env:
           LANG: en_US.UTF-8
@@ -53,10 +57,12 @@ jobs:
         if: always()
         with:
           name: naxa-compose-comparative-visual-evidence
-          path: apps/web/naxa-portal-compose/build/visual-audit/
+          path: |
+            apps/web/naxa-portal-compose/build/visual-audit/
+            apps/web/naxa-portal-compose/build/qualification/
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: naxa-portal-compose-alpha
           path: apps/web/naxa-portal-compose/build/dist/wasmJs/productionExecutable/

@@ -51,6 +51,44 @@ for lang,prefix,title,desc,guide in [
     ("ar","/ar","AGRICOLTE","دعم رقمي للأنشطة الزراعية والتشخيص والمعرفة العلمية والاستشارات المتخصصة.","دليل AGRICOLTE")]:
     pages.append(dict(path=prefix+"/solutions/agricolte/",lang=lang,title=title,description=desc,blocks=[("p",desc)],links=[(guide,prefix+"/academy/agricolte/")]))
     pages.append(dict(path=prefix+"/academy/agricolte/",lang=lang,title=guide,description=desc,blocks=[("p",desc)],links=[(title,prefix+"/solutions/agricolte/")]))
+# AGRICOLTE: product scope from founder-approved vision and existing AGRICOLTE project.
+# Describes the intended solution, not certified feature availability.
+agri_copy={
+ "fr": [
+ ("h2","Accompagner le travail agricole, du terrain à la décision"),
+ ("p","AGRICOLTE est conçu pour les exploitants, producteurs et professionnels des filières agricoles."),
+ ("h2","Production et exploitation"),
+ ("p","Cultures, élevage, pisciculture et pêche : organiser les activités, suivre les opérations et préparer les décisions de gestion."),
+ ("h2","Connaissances et accompagnement"),
+ ("p","Diagnostic assisté, bibliothèque scientifique et mise en relation avec des experts. Les conseils doivent rester adaptés au contexte de terrain et ne remplacent pas une validation spécialisée."),
+ ("h2","Préparer votre prise en main"),
+ ("p","Identifiez votre filière, vos besoins et les informations utiles avant de contacter NAXA. Les modalités d’accès et tarifs restent à confirmer.")
+ ],
+ "en":[
+ ("h2","Supporting farming, from the field to decisions"),
+ ("p","AGRICOLTE is designed for farmers, producers and agricultural professionals."),
+ ("h2","Production and farm management"),
+ ("p","Crops, livestock, aquaculture and fishing: organise activities, track operations and prepare management decisions."),
+ ("h2","Knowledge and support"),
+ ("p","Assisted diagnosis, scientific resources and connections with experts. Advice must be adapted to field conditions and does not replace specialist validation."),
+ ("h2","Prepare to get started"),
+ ("p","Identify your sector, needs and relevant information before contacting NAXA. Access arrangements and prices remain to be confirmed.")
+ ],
+ "ar":[
+ ("h2","دعم العمل الزراعي من الميدان إلى اتخاذ القرار"),
+ ("p","صُمم AGRICOLTE للمزارعين والمنتجين والعاملين في القطاعات الزراعية."),
+ ("h2","الإنتاج وإدارة المزرعة"),
+ ("p","المحاصيل وتربية الماشية والاستزراع السمكي والصيد: تنظيم الأنشطة ومتابعة العمليات والاستعداد لاتخاذ القرارات."),
+ ("h2","المعرفة والدعم"),
+ ("p","التشخيص المساعد والمصادر العلمية والتواصل مع الخبراء. يجب تكييف الإرشادات مع ظروف الميدان ولا تغني عن التحقق المتخصص."),
+ ("h2","الاستعداد للبدء"),
+ ("p","حدد قطاعك واحتياجاتك والمعلومات اللازمة قبل التواصل مع NAXA. لا تزال شروط الوصول والأسعار قيد التأكيد.")
+ ]
+}
+for entry in pages:
+    if entry["path"].endswith("/agricolte/"):
+        entry["blocks"].extend(agri_copy[entry["lang"]])
+
 def page(p):
     blocks=", ".join("Block("+k(t)+", "+k(v)+")" for t,v in p["blocks"])
     links=", ".join("PageLink("+k(t)+", "+k(v)+")" for t,v in p["links"])
