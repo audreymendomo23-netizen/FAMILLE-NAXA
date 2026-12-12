@@ -193,12 +193,29 @@ internal class B5RootMemory {
  fun page(id:String):B5PageMemory=pages.getOrPut(id){B5PageMemory()}
 }
 @Composable internal fun B5Pages(api:LoyableAuth,s:NativeSession,locale:String,pageIds:Set<String>?=null,memory:B5RootMemory=remember(s.org,s.member,s.device,s.role,pageIds){B5RootMemory()}){
- val en=locale=="en";val pages=b5Pages.filter{s.role in it.roles&&(pageIds==null||it.id in pageIds)}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})};var selected by memory.selected
+ val pages=b5Pages.filter{s.role in it.roles&&(pageIds==null||it.id in pageIds)}.map{p->p.copy(actions=p.actions.filter{b5ActionAllowed(s.role,it.op)})}
+ var selected by memory.selected
  if(pages.isEmpty())return
  if(pageIds==null)LivingSectionTitle(b5Label(locale,"Property services","Services immobiliers"))
- if(locale=="ff-CM")Text("Traduction Fulfulde de ces nouvelles pages à valider.")
- pages.forEach{p->LivingChoice(b5Label(locale,p.en,p.fr)+(if(selected==p.id)" ✓" else ""),selected==p.id,true,{selected=p.id},Modifier.fillMaxWidth())}
- pages.find{it.id==selected}?.let{p->key(p.id){B5PageBody(api,s,p,locale,remember(memory,p.id){memory.page(p.id)});if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}}
+ BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-service-destinations")){
+  val columns=if(maxWidth>=280.dp&&androidx.compose.ui.platform.LocalDensity.current.fontScale<=1.3f)2 else 1
+  Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+   pages.chunked(columns).forEach{group->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+     group.forEach{p->
+      val chosen=selected==p.id
+      FilterChip(selected=chosen,onClick={selected=p.id},
+       label={Text(b5Label(locale,p.en,p.fr),style=MaterialTheme.typography.labelLarge)},
+       modifier=Modifier.weight(1f).heightIn(min=LivingSpace.touch).testTag("living-service-"+p.id))
+     }
+     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+    }
+   }
+  }
+ }
+ pages.find{it.id==selected}?.let{p->key(p.id){
+  LivingDetailReveal{B5PageBody(api,s,p,locale,remember(memory,p.id){memory.page(p.id)});if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}
+ }}
 }
 @Composable private fun B5Entry(f:B5Field,value:String,locale:String,change:(String)->Unit){
  if(f.kind=="select"){Text(b5Label(locale,f.en,f.fr));f.options.forEach{o->LivingChoice(b5Label(locale,o.en,o.fr)+(if(value==o.value)" ✓" else ""),value==o.value,true,{change(o.value)},Modifier.fillMaxWidth())}}
@@ -213,7 +230,7 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  suspend fun call(op:String,input:JSONObject)=withContext(Dispatchers.IO){if(s==null)api.b5PublicMarketplace(input) else api.b5Page(s,op,input)}
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;actionOp=null;values=emptyMap();confirmed=false}
  fun run(block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";actionOp=null;message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
- LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true);Text(b5Label(locale,page.de,page.desc),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true)
  if(page.id in setOf("market","geo")){ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)};if(filters.containsKey("latitude")||filters.containsKey("longitude"))TextButton(onClick={filters=filters- setOf("latitude","longitude","radius_km")}){Text(if(locale=="ar")"إزالة موقعي" else if(en)"Remove my location" else "Retirer ma position")}}
  page.filters.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
  if(page.id=="market")OutlinedTextField(value=direct,onValueChange={direct=it.take(36)},label={Text(if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")})

@@ -1,0 +1,31 @@
+# LOYABLE Android V2 — registre de couverture par écran
+
+Ce registre ne confond pas une page native existante, une page visuellement reprise et une page qualifiée sur appareil. La référence est la maquette LOYABLE V2 approuvée comme direction (8/10), pas une validation d'APK. Android uniquement ; aucune modification Web/PWA/backend.
+
+**États :** À reprendre · Codé/non qualifié · Qualifié émulateur · Qualifié appareil. Une ligne regroupée n'est verte que si chaque parcours et son rôle ont leur propre preuve. Enregistrer SHA, séquence, taille de viewport et mode réduit ; conserver tests des droits et confirmations.
+
+| Espace / profils existants | Écrans et états à qualifier individuellement | État de ce lot |
+|---|---|---|
+| Avant connexion · tous profils | Splash, connexion et langue, récupération, première connexion, validation légale, onboarding/découverte, création PIN, verrouillage, biométrie et accès expiré, accès par lien | À reprendre / ne pas régresser |
+| Accueil · bailleur | Synthèse encaissements, raccourcis quittance/bien/dépense, assistant, absence de données et reprises | V2 codée, recette dédiée |
+| Accueil · locataire | Loyer contractuel et baux multiples/absents, déclaration, dernière quittance, logement, signalement et assistance | V2 codée, recette dédiée |
+| Patrimoine · bailleur | Liste des biens, filtres et sélection, immeubles, détail/édition de logement et photo, locataires/contacts/comptes, baux et historique, annonces | Écrans séparés à reprendre |
+| Logement · locataire | Dossiers et bail, logements multiples, dossiers désactivés, accès bailleurs, brouillons et annonces autorisées | À reprendre |
+| Finances · bailleur et fonctions déléguées | Locataires/baux, échéances, encaissements et confirmation, loyers impayés, dépenses, charges, avances, cautions, déclarations, relances, bilans/calendrier, situation hors connexion | À reprendre |
+| Loyers · locataire | Quittances et filtrage/pagination, détail, PDF, PNG, partage, déclaration, confirmation/restauration de l'état | Carte/détail codés ; formulaires et états à reprendre |
+| Services B5 · profils autorisés | Marketplace publique/privée et détail, annonces propres, publications assistées, prestataires et géolocalisation, maintenance, missions, messagerie, caméras, règlements externes | Sélecteur et présentation codés ; chaque corps d'écran reste à reprendre et qualifier |
+| Compte · bailleur/locataire | Profil/photo, réglages, sécurité PIN, biométrie, thèmes et traduction, déconnexion, affichage des droits | À reprendre |
+| Destinations du tiroir | Notifications, archives, assistance, FAQ, sauvegarde/Drive, vidéosurveillance, abonnement/renouvellement, collaborateurs | Navigation V2 codée ; contenu à reprendre séparément |
+| Responsable · manager | Supervision, sites et permissions, finance déléguée, documents, services et actions autorisées | À reprendre par profil |
+| Associé · associate | Participation au patrimoine, reporting, périodes, droits et actions autorisées | À reprendre par profil |
+| Concierge · concierge | Tâches, constats, interventions, assistance et suivi autorisé | À reprendre par profil |
+| Publication · publisher | Annonces, brouillons, preuves et actions de publication sous autorisation | À reprendre par profil |
+| Support · support | Dossiers de récupération, assistance, publications assistées, configuration et statuts autorisés | À reprendre par profil |
+
+## Critères de recette par écran
+
+1. Action principale visible et libellé spécifique au métier ; navigation secondaire dans le tiroir et actions locales dans les trois points quand elles existent. Ne pas mélanger navigation et paiement/publication.
+2. Contrôler petit écran, paysage/tablette si applicable, police agrandie, clair/sombre, langues autorisées et TalkBack. Les actions restent atteignables sans être recouvertes.
+3. Tester l'état vide, le chargement lisible, les refus d'accès, l'erreur et la reprise. Pas de donnée inventée ou de perte de filtres, saisies et position au retour.
+4. Appliquer mouvement et haptique uniquement quand ils donnent un retour utile ; qualifier geste interrompu/annulé, retour prédictif, mode animations réduites et défilement sur téléphone, pas uniquement en capture.
+5. Vérifier droits par rôle, mutations sensibles et résultats métier. Ne pas lancer de paiement, envoi, publication ni mutation hors recette autorisée.
