@@ -29,9 +29,9 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import portal.assets.Res
 import portal.assets.allDrawableResources
 
-private val green=Color(0xFF008C45)
-private val yellow=Color(0xFFFFCC00)
-private val ink=Color(0xFF14251B)
+internal val green=Color(0xFF008C45)
+internal val yellow=Color(0xFFFFCC00)
+internal val ink=Color(0xFF14251B)
 private val scheme=lightColorScheme(primary=green,onPrimary=Color.White,secondary=yellow,onSecondary=ink,background=Color(0xFFF9FAF7),surface=Color.White,onSurface=ink)
 private val navPaths=listOf("/","/solutions/","/groupe/","/carriere/","/contact/","/applications/","/composer/","/academy/","/assistance/","/legal/")
 private fun navLabel(path: String,lang: String)=when(path){
@@ -73,13 +73,13 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
                             NavEntry(route) {
                                 val l=language(route)
                                 when(unlocalized(route)){
-                                    "/" -> Home(l,::open)
+                                    "/" -> ImmersiveHome(l,::open,reducedMotion)
                                     "/solutions/","/applications/" -> CatalogueScreen(l,unlocalized(route)=="/applications/",::open)
                                     "/contact/" -> ContactScreen(l,external)
                                     "/composer/" -> BuilderScreen(l,::open)
                                     else -> {
                                         val product=products.firstOrNull{unlocalized(route)=="/solutions/"+it.slug+"/"}
-                                        EditorialPage(pages[route],product,l,::open,external)
+                                        if(product!=null) ImmersiveProduct(pages[route],product,l,::open) else EditorialPage(pages[route],null,l,::open,external)
                                     }
                                 }
                             }
@@ -94,51 +94,14 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
     }
 }
 @OptIn(ExperimentalResourceApi::class)
-@Composable private fun Media(name:String,description:String,modifier:Modifier=Modifier,cover:Boolean=false) {
+@Composable internal fun Media(name:String,description:String,modifier:Modifier=Modifier,cover:Boolean=false) {
     val resource=Res.allDrawableResources[name]
     if(resource!=null) Image(painterResource(resource),description,modifier,contentScale=if(cover) ContentScale.Crop else ContentScale.Fit)
 }
-@Composable private fun PageFooter(lang:String,open:(String)->Unit){
+@Composable internal fun PageFooter(lang:String,open:(String)->Unit){
     HorizontalDivider()
     TextButton(onClick={open(localized("/legal/",lang))}) { Text(label(lang,"Informations légales","Legal information","المعلومات القانونية")) }
     Text("© 2026 NAXA",style=MaterialTheme.typography.bodySmall)
-}
-@Composable private fun Home(lang:String,open:(String)->Unit){
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)){
-        Surface(color=green,contentColor=Color.White,shape=RoundedCornerShape(32.dp)){
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(24.dp)){
-                if(maxWidth>=650.dp) Row(verticalAlignment=Alignment.CenterVertically){
-                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(14.dp)){HeroText(lang,open)}
-                    Media("hero","",Modifier.weight(1f).height(280.dp),true)
-                } else Column(verticalArrangement=Arrangement.spacedBy(14.dp)){Media("hero","",Modifier.fillMaxWidth().height(180.dp),true);HeroText(lang,open)}
-            }
-        }
-        Text(label(lang,"16 applications, cinq écosystèmes","16 applications, five ecosystems","16 تطبيقًا وخمس منظومات"),style=MaterialTheme.typography.headlineMedium)
-        ecosystems.forEach { ecosystem ->
-            OutlinedCard(modifier=Modifier.fillMaxWidth(),onClick={open(localized("/solutions/",lang))}){
-                Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-                    Text(ecosystem,style=MaterialTheme.typography.titleLarge)
-                    catalogue(ecosystem=ecosystem).chunked(3).forEach{ chunk ->
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                            chunk.forEach { product ->
-                                Column(Modifier.weight(1f),horizontalAlignment=Alignment.CenterHorizontally){
-                                    Media("logo_"+product.slug.replace("-","_"),product.name,Modifier.height(48.dp))
-                                    TextButton(onClick={open(localized("/solutions/"+product.slug+"/",lang))}){Text(product.name)}
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        // The original home copy is retained in PageData; avoid obsolete 15-product claims in the new home.
-        PageFooter(lang,open)
-    }
-}
-@Composable private fun HeroText(lang:String,open:(String)->Unit){
-    Text(label(lang,"Concevoir. Construire. Grandir.","Design. Build. Grow.","نصمم. نبني. ننمو."),style=MaterialTheme.typography.displayMedium)
-    Text(label(lang,"Des solutions numériques conçues pour les réalités de votre métier.","Digital solutions designed for your business.","حلول رقمية مصممة لواقع أعمالك."),style=MaterialTheme.typography.titleLarge)
-    Button(onClick={open(localized("/solutions/",lang))},colors=ButtonDefaults.buttonColors(containerColor=yellow,contentColor=ink)){Text(label(lang,"Découvrir nos solutions","Explore our solutions","اكتشف حلولنا"))}
 }
 @Composable private fun CatalogueScreen(lang:String,access:Boolean,open:(String)->Unit){
     var search by remember{mutableStateOf("")}
@@ -154,17 +117,9 @@ fun Portal(initial: String, onRoute: (String)->Unit, onBack: ()->Unit, external:
             ecosystems.forEach{e->TextButton(onClick={group=e;filters=false}){Text(e)}}
         }}
         Text(results.size.toString())
-        LazyVerticalGrid(columns=GridCells.Adaptive(260.dp),modifier=Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        LazyVerticalGrid(columns=GridCells.Adaptive(300.dp),modifier=Modifier.weight(1f),horizontalArrangement=Arrangement.spacedBy(20.dp),verticalArrangement=Arrangement.spacedBy(24.dp)){
             items(results,key={it.slug}){p->
-                Card(onClick={open(localized("/solutions/"+p.slug+"/",lang))},modifier=Modifier.fillMaxWidth()){
-                    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-                        Media("photo_"+p.slug.replace("-","_"),p.name,Modifier.fillMaxWidth().height(128.dp),true)
-                        Media("logo_"+p.slug.replace("-","_"),p.name,Modifier.height(38.dp))
-                        Text(p.ecosystem,color=green,style=MaterialTheme.typography.labelLarge)
-                        Text(p.name,style=MaterialTheme.typography.headlineSmall)
-                        Text(pages[localized("/solutions/"+p.slug+"/",lang)]?.description.orEmpty())
-                    }
-                }
+                CatalogueFeature(p,lang,open)
             }
         }
     }
