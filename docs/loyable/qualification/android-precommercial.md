@@ -44,3 +44,8 @@ Run 48976002386 : 9/11, compte demandé mais Services reste actif. Run 489761284
 
 ## Dernier écart B5 — 12 décembre 2026
 Run 48977779711 : 10/11, tous exécutés, accueil bailleur et public verts. Seul B5 connecté reste rouge (identité sémantique du titre). Réutilisation des cartes featured déjà qualifiées et contrôle renforcé de la fiche autoritative et de son titre/loyer affichés, sans modification des autres pages. Nouvelle campagne intégrale exigée. Aucune promotion commerciale.
+
+
+## Qualification automatisée intégrale — 12 décembre 2026
+- Candidat `51ea588113dc2df3e41f0349f4881411ea6ecbe7`, [run 48979511878](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48979511878) : jobs `android` et `native-real-auth` réussis ; 11/11 scénarios, aucun échec, aucun ignoré. Journal `MARKET_PRICE identity=true expectedAmount=true visible=true` et `LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all eleven scenarios ran, none skipped`.
+- APK debug isolé : [artefact 16619406137](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48979511878/artifacts/16619406137). Preuves visuelles : artefact 16618394251. Les preuves s'appliquent au SHA testé et à la fixture isolée, pas à une signature commerciale ni à la production hébergée. Les vérifications physiques, photos réelles hébergées et retour depuis WhatsApp réel restent à qualifier. Aucune modification fonctionnelle ni relance redondante après succès.
