@@ -61,3 +61,5 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 - Logo réduit dans le bandeau connecté et le tiroir, même fichier officiel. Connexion inchangée ; commandes à 48 dp conservées. Taille et alignement à contrôler sur les captures suivantes.
 
 - Preuve avec échéance préparée dans la recette existante : locataire synthétique avec un solde autorisé, choix MTN MoMo, référence, contrôle du CTA, capture et enregistrement en attente côté serveur de test. Pas de règlement réel ; capture de composant native à distinguer du plein écran connecté.
+
+- Recette 48928176845 (relance) : 8/10. Les deux accueils échouent avant les captures sur le repère existant de 36 dp de hauteur. Le mot-symbole garde sa largeur réduite, mais son cadre reprend les 36 dp exigés, sans desserrer le test ni les cibles tactiles de 48 dp. Nouvelle recette nécessaire.

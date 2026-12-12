@@ -311,7 +311,7 @@ class MainActivity:ComponentActivity(){
  val s=session
  // Keep the actual brand artwork; use an opaque light backing in dark mode instead of tinting it.
  @Composable fun EntryBrand(modifier:Modifier,compact:Boolean=false){
-  Surface(modifier=modifier.height(if(compact)32.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
+  Surface(modifier=modifier.height(if(compact)36.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark)Color.White else Color.Transparent){
    Image(painterResource(R.drawable.loyable_ui_wordmark),null,modifier=Modifier.fillMaxSize().padding(horizontal=4.dp,vertical=2.dp),contentScale=ContentScale.Fit)
   }
  }
