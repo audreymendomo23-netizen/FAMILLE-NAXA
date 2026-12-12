@@ -28,3 +28,7 @@
 - Accueil bailleur : encaissements réels du mois d’après le patrimoine autorisé. Accueil locataire : loyer contractuel uniquement pour un bail actif unique ; aucun montant, échéance ou état de paiement fictif. Accès direct au parcours existant de déclaration et à la dernière quittance disponible après contrôle serveur.
 - Les quittances s’ouvrent depuis leur carte avec continuité visuelle ; l’archive vérifie toujours les droits pour consulter, exporter ou partager. Le retour local ferme la fiche, et l’animation respecte la préférence système. Préserver sécurité, PNG, PDF, partage, exports et reçus des autres types.
 - Recette à exécuter sur émulateur : cibles tactiles, menus, deux accueils, entrée déclaration et restauration de défilement. L’ambition d’une finition de motion cohérente sur toutes les pages reste à qualifier par parcours sur téléphone et inclut retours, scroll et typographie ; aucun feu vert commercial par simple comparaison de maquettes.
+
+
+## Contre-audit Marketplace du 12 décembre
+Le run 48970231850 (`6f2916dd`) valide 8/11 scénarios, dont le nouveau parcours Marketplace public, mais échoue sur le prix de la fiche et l'attente de photo dans les deux accueils. Le registre Android V2 documente les causes observées, les hypothèses et le correctif de densité/sémantique. Aucune clôture sur la seule compilation. Annexe de confidentialité Marketplace distincte de la politique 2026-11-v1, à valider avant publication. Aucun envoi réel de message ou appel durant les recettes.

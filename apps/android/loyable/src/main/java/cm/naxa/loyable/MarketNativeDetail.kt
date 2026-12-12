@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -86,8 +87,10 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  }
  val cover=if(photosFinished)photos.firstOrNull() else preview
  val scroll=rememberScrollState()
- val heroHeight=205.dp
+ val configuration=LocalConfiguration.current
  val density=LocalDensity.current
+ // Keep the primary price visible on compact phones without sacrificing the edge-to-edge photo or touch targets.
+ val heroHeight=if(configuration.screenHeightDp<=640||configuration.screenWidthDp<=360||density.fontScale>=1.3f)160.dp else 205.dp
  val statusPx=WindowInsets.statusBars.getTop(density)
  val onPhoto=cover!=null&&scroll.value<(with(density){heroHeight.roundToPx()}-statusPx).coerceAtLeast(0)
  val window=(LocalView.current.parent as? DialogWindowProvider)?.window
@@ -143,8 +146,8 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   }
   Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(d.optString("title"),style=MaterialTheme.typography.titleLarge)
-   Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    Text(d.optString("rent")+" FCFA / "+t("mois","month","شهر"),style=MaterialTheme.typography.titleMedium,modifier=Modifier.testTag("living-market-rent"))
+   Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
   if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA")
   if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))

@@ -657,9 +657,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-direct-title-explore").assertIsDisplayed()
   rule.onNodeWithTag("living-explore-search").assertIsDisplayed()
   val listingId=fixture().getJSONObject("market").getString("listing")
-  readyTag("living-market-preview-"+listingId)
+  // A clickable card merges descendant semantics; verify the actual photo in the unmerged tree.
+  val previewTag="living-market-preview-"+listingId
+  rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag(previewTag,useUnmergedTree=true).assertIsDisplayed()
   val listingCard=rule.onNodeWithTag("living-market-card-"+listingId)
-  listingCard.assertIsDisplayed().performClick()
+  listingCard.assertIsDisplayed().assertIsEnabled().performClick()
   rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed().performClick()
   listingCard.assertIsDisplayed()
   rule.onNodeWithTag("b5-field-city").assertDoesNotExist()
