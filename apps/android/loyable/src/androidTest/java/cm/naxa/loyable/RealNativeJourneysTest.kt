@@ -599,14 +599,18 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
    val field=rule.onNode(propertyField,useUnmergedTree=true)
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
-   // Both the property and tenant modules expose this label; identify the property selector.
-   val propertySite=hasText("Native dashboard site",substring=false) and SemanticsMatcher("Property site choice"){node->
+   // A site is now chosen in a menu. The closed selector must show its current value.
+   val siteLabel="Native dashboard site"
+   val siteSelector=rule.onNodeWithTag("owner-property-site")
+   val propertySite=hasText(siteLabel,substring=false) and SemanticsMatcher("Property site choice"){node->
     node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("property-choice-")==true
    } and hasClickAction() and isEnabled()
-   rule.onAllNodes(propertySite).assertCountEquals(1)
-   rule.onNode(propertySite).performScrollTo().assertIsDisplayed().performClick()
-   rule.waitForIdle()
-   rule.onNode(propertySite).assertIsSelected()
+   rule.onAllNodes(propertySite).assertCountEquals(0)
+   siteSelector.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+   rule.waitUntil(15000){rule.onAllNodes(propertySite).fetchSemanticsNodes().size==1}
+   rule.onNode(propertySite).assertIsDisplayed().performClick()
+   rule.onAllNodes(propertySite).assertCountEquals(0)
+   siteSelector.assertTextContains(siteLabel)
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()
    rule.waitForIdle()
@@ -626,8 +630,11 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    assertEquals("Direct return restores the exact root scroll before any corrective scrolling",beforeOverlay,scrollNode.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
    field.performScrollTo().assertIsDisplayed()
    assertEquals("Brouillon synthétique non enregistré",field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
-   rule.onNode(propertySite).performScrollTo().assertIsSelected()
+   siteSelector.performScrollTo().assertTextContains(siteLabel)
    field.performScrollTo().performTextReplacement("")
+   rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsNotEnabled()
+   siteSelector.performScrollTo()
+   captureLivingPng("owner-property-shortcut-form.png")
   }
   rule.onNodeWithTag("living-nav-0").performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
