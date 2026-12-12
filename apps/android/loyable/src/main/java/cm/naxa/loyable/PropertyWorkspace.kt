@@ -29,6 +29,7 @@ internal class PropertyWorkspaceState {
 /** Mutable form state held by the authorized root session, not Android saved state. */
 internal class PropertyWorkspaceDraft(initialTab:Int){
  val tab=mutableIntStateOf(initialTab)
+ val createOpen=mutableStateOf(false)
  val retry=mutableStateOf<Pair<String,String>?>(null)
  val photoRetry=mutableStateOf<Pair<String,String>?>(null)
  val site=mutableStateOf("")
@@ -116,25 +117,16 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    }
   }
  }
- @Composable fun workspaceTab0(){
-  val copy=when(locale){
+ val propertyCopy=when(locale){
    "en"->listOf("New property","Close form","Edit a property name","Properties","No property","No property in this neighborhood")
    "ar"->listOf("مسكن جديد","إغلاق النموذج","تعديل اسم المسكن","المساكن","لا توجد مساكن","لا توجد مساكن في هذا الحي")
    "ff-CM"->listOf("Suudu kesu","Uddu ɗerewol","Waylu innde suudu","Suuɗi","Alaa suudu","Alaa suudu e nokku oo")
    else->listOf("Nouveau logement","Fermer le formulaire","Modifier le nom d’un logement","Logements","Aucun logement enregistré","Aucun logement dans ce quartier")
   }
-  val units=rows("units")
+ var createOpen by draft.createOpen
+ @Composable fun workspaceCreate(){
+  val copy=propertyCopy
   val sites=rows("sites")
-  val profiles=rows("unit_profiles").associateBy{it.getString("unit_id")}
-  val areas=profiles.values.map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted()
-  val filters=listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}
-  val filtered=units.filter{unitRow->
-   val neighborhood=profiles[unitRow.getString("id")]?.optString("neighborhood")?.trim().orEmpty()
-   neighborhoodFilter.isBlank() || if(neighborhoodFilter=="__none__")neighborhood.isBlank() else neighborhoodFilter=="area:"+neighborhood
-  }
-  var filterOpen by remember{mutableStateOf(false)}
-  var createOpen by remember{mutableStateOf(false)}
-  var renameOpen by remember{mutableStateOf(false)}
   LaunchedEffect(focusRequest){if(focusRequest?.first=="unit")createOpen=true}
   if(!createOpen){
    Button(enabled=!busy,onClick={createOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-create-toggle")){Text(copy[0])}
@@ -149,6 +141,20 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
     TextButton(enabled=!busy,onClick={createOpen=false},modifier=Modifier.heightIn(min=48.dp)){Text(copy[1])}
    }
   }
+ }
+ @Composable fun workspaceTab0(){
+  val copy=propertyCopy
+  val units=rows("units")
+  val sites=rows("sites")
+  val profiles=rows("unit_profiles").associateBy{it.getString("unit_id")}
+  val areas=profiles.values.map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted()
+  val filters=listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}
+  val filtered=units.filter{unitRow->
+   val neighborhood=profiles[unitRow.getString("id")]?.optString("neighborhood")?.trim().orEmpty()
+   neighborhoodFilter.isBlank() || if(neighborhoodFilter=="__none__")neighborhood.isBlank() else neighborhoodFilter=="area:"+neighborhood
+  }
+  var filterOpen by remember{mutableStateOf(false)}
+  var renameOpen by remember{mutableStateOf(false)}
   LivingSectionTitle(copy[3],compact=true)
   Column(Modifier.fillMaxWidth().testTag("owner-property-inventory"),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(units.isNotEmpty()){
@@ -467,7 +473,11 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   }
   if(showOverview)OwnerRentPhoto(data,locale,busy)
  }
- LivingSectionTitle(t[0]);Button(enabled=!busy,onClick={run("list")},modifier=Modifier.testTag(if(availableTabs.contains(0))"property-list-refresh" else "finance-list-refresh")){Text(t[1])}
+ val connectedInventory=!showOverview&&0 in availableTabs
+ if(!connectedInventory)LivingSectionTitle(t[0])
+ if(data!=null&&connectedInventory&&tab==0)workspaceCreate()
+ if(connectedInventory)TextButton(enabled=!busy,onClick={run("list")},modifier=Modifier.heightIn(min=48.dp).testTag("property-list-refresh")){Text(t[1])}
+ else Button(enabled=!busy,onClick={run("list")},modifier=Modifier.testTag(if(0 in availableTabs)"property-list-refresh" else "finance-list-refresh")){Text(t[1])}
  if(busy&&data==null)LivingListSkeleton()
  if(data!=null){
   if(0 in availableTabs)Spacer(Modifier.height(1.dp).testTag("property-snapshot-ready"))
@@ -475,7 +485,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    LivingChoice(if(i==4)tenantCopy[0] else t[i+2],tab==i,!busy,{tab=i;message=""},tile.testTag("property-workspace-tab-"+i))
   }
   when(tab){
-   0->workspaceTab0()
+   0->{if(!connectedInventory)workspaceCreate();workspaceTab0()}
    1->workspaceTab1()
    2->workspaceTab2()
    3->workspaceTab3()

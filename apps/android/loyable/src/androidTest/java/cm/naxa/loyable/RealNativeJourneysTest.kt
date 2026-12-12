@@ -650,6 +650,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    siteSelector.assertTextContains(siteLabel)
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsNotEnabled()
    rule.onNodeWithTag("living-route-heading-1",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
+   val panel=rule.onNodeWithTag("owner-property-create-panel",useUnmergedTree=true)
+   panel.assertIsDisplayed()
+   val panelTop=panel.fetchSemanticsNode().boundsInRoot.top
+   val tabsTop=rule.onNodeWithTag("living-property-destinations",useUnmergedTree=true).fetchSemanticsNode().boundsInRoot.top
+   val viewport=rule.onNodeWithTag("living-content-viewport").fetchSemanticsNode().boundsInRoot
+   assertTrue("Creation must start before the secondary tabs and above the midpoint",panelTop<tabsTop&&panelTop<=viewport.top+viewport.height/2f)
    captureLivingPng("owner-property-shortcut-form.png")
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
@@ -660,6 +666,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    field.performScrollTo().assertIsDisplayed()
    assertEquals("Brouillon synthétique non enregistré",field.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
    val scrollNode=rule.onNodeWithTag("living-authenticated-scroll")
+   rule.onNodeWithTag("owner-property-buildings-toggle").performScrollTo().assertIsDisplayed()
    val beforeOverlay=scrollNode.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
    assertTrue("Property form must have a nonzero scroll position",beforeOverlay>0f)
    rule.onNodeWithTag("living-notifications").assertHasClickAction().performClick()
