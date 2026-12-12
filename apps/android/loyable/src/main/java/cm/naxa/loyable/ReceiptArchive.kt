@@ -168,8 +168,62 @@ internal object ReceiptRender{
 }
 
 @Composable internal fun ReceiptHistory(api:LoyableAuth,s:NativeSession,locale:String,storyVisible:Boolean=true){
- val t=when(locale){"en"->listOf("Document history","Show documents","Next page","Previous page","No documents","Archive unavailable");"ff-CM"->listOf("Aslol ɗereeji","Hollu ɗereeji","Yeeso","Caggal","Alaa ɗereeji","Heɓotaako");else->listOf("Historique des justificatifs","Afficher mes justificatifs","Page suivante","Page précédente","Aucun justificatif","Archives indisponibles")}
- val scope=rememberCoroutineScope();var rows by remember{mutableStateOf<org.json.JSONArray?>(null)};var offset by remember{mutableIntStateOf(0)};var busy by remember{mutableStateOf(false)};var failed by remember{mutableStateOf(false)}
- fun load(n:Int){if(busy)return;busy=true;failed=false;scope.launch(Dispatchers.Main.immediate){try{rows=withContext(Dispatchers.IO){api.receiptHistory(s,n)};offset=n}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
- LivingSectionTitle(t[0]);Button(enabled=!busy,onClick={load(0)}){Text(t[1])};rows?.let{items->if(items.length()==0)Text(t[4]);for(i in 0 until items.length()){val r=items.getJSONObject(i);key(r.getString("lookup_id")){ReceiptStoryCard(api,s,locale,r,storyVisible)}};Button(enabled=!busy&&offset>0,onClick={load(offset-50)}){Text(t[3])};Button(enabled=!busy&&items.length()==50,onClick={load(offset+50)}){Text(t[2])}};if(failed)Text(t[5])
+ val t=when(locale){
+  "en"->listOf("Document history","Show documents","Next page","Previous page","No documents yet","Couldn’t load documents","Refresh","Try again")
+  "ff-CM"->listOf("Aslol ɗereeji","Hollu ɗereeji","Yeeso","Caggal","Alaa ɗereeji","Heɓotaako","Hesɗitin","Fuɗɗito")
+  else->listOf("Historique des justificatifs","Afficher mes justificatifs","Page suivante","Page précédente","Aucun justificatif pour le moment","Impossible de charger les justificatifs","Actualiser","Réessayer")
+ }
+ val scope=rememberCoroutineScope()
+ var rows by remember(s){mutableStateOf<org.json.JSONArray?>(null)}
+ var offset by remember(s){mutableIntStateOf(0)}
+ var busy by remember(s){mutableStateOf(false)}
+ var failed by remember(s){mutableStateOf(false)}
+ var requestedOffset by remember(s){mutableIntStateOf(0)}
+ var started by remember(s){mutableStateOf(false)}
+ fun load(n:Int){
+  if(busy)return
+  started=true;busy=true;failed=false;requestedOffset=n
+  scope.launch(Dispatchers.Main.immediate){
+   try{rows=withContext(Dispatchers.IO){api.receiptHistory(s,n)};offset=n}
+   catch(e:CancellationException){throw e}
+   catch(_:Exception){failed=true}
+   finally{busy=false}
+  }
+ }
+ // Only fetch automatically when the tenant's document panel is visible.
+ LaunchedEffect(s,storyVisible){if(storyVisible&&s.role=="tenant"&&!started)load(0)}
+ Row(Modifier.fillMaxWidth(),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+  Box(Modifier.weight(1f)){LivingSectionTitle(t[0],compact=true)}
+  if(rows!=null&&!failed)TextButton(enabled=!busy,onClick={load(0)},
+   modifier=Modifier.heightIn(min=48.dp).testTag("rent-receipt-history-refresh")){Text(t[6])}
+ }
+ if(busy){
+  if(rows==null)LivingListSkeleton()
+  else LinearProgressIndicator(Modifier.fillMaxWidth().testTag("rent-receipt-history-loading"))
+ }
+ if(failed){
+  Surface(Modifier.fillMaxWidth().testTag("rent-receipt-history-error"),shape=MaterialTheme.shapes.medium,
+   color=MaterialTheme.colorScheme.errorContainer,contentColor=MaterialTheme.colorScheme.onErrorContainer){
+   Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
+    Text(t[5],style=MaterialTheme.typography.bodyMedium)
+    TextButton(onClick={load(requestedOffset)},modifier=Modifier.heightIn(min=48.dp)){Text(t[7])}
+   }
+  }
+ }else if(rows==null&&!busy){
+  Button(enabled=!busy,onClick={load(0)}){Text(t[1])}
+ }
+ rows?.let{items->
+  if(items.length()==0&&!failed&&!busy){
+   Surface(Modifier.fillMaxWidth().testTag("rent-receipt-history-empty"),shape=MaterialTheme.shapes.medium,
+    color=MaterialTheme.colorScheme.surfaceVariant,contentColor=MaterialTheme.colorScheme.onSurfaceVariant){
+    Text(t[4],Modifier.padding(horizontal=12.dp,vertical=10.dp),style=MaterialTheme.typography.bodyMedium)
+   }
+  }
+  for(i in 0 until items.length()){
+   val r=items.getJSONObject(i)
+   key(r.getString("lookup_id")){ReceiptStoryCard(api,s,locale,r,storyVisible)}
+  }
+  if(offset>0)TextButton(enabled=!busy,onClick={load(offset-50)},modifier=Modifier.heightIn(min=48.dp)){Text(t[3])}
+  if(items.length()==50)TextButton(enabled=!busy,onClick={load(offset+50)},modifier=Modifier.heightIn(min=48.dp)){Text(t[2])}
+ }
 }
