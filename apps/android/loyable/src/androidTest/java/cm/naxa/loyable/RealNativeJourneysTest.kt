@@ -559,12 +559,12 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
   if(role=="tenant"){
-   rule.onNodeWithTag("living-nav-2").performClick()
+   firstHomeAction.assertTextEquals("Mes loyers").performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("tenant-rent-documents").assertIsSelected()
    rule.onNodeWithTag("living-nav-0").performClick()
    rule.waitForIdle()
-   firstHomeAction.performClick()
+   rule.onNodeWithTag("living-home-declare-payment").assertIsDisplayed().performClick()
    rule.waitForIdle()
    rule.onNodeWithTag("tenant-rent-declarations").assertIsSelected()
    rule.onNodeWithTag("tenant-rent-declarations-panel").assertExists()
@@ -686,10 +686,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    val viewport=rule.onNodeWithTag("living-content-viewport").fetchSemanticsNode().boundsInRoot
    val create=rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).assertIsDisplayed()
    val actionBounds=create.fetchSemanticsNode().boundsInRoot
-   assertTrue("Creation must start in the upper half and keep its action visible without scrolling",
-    panelTop>=viewport.top&&actionBounds.bottom<=viewport.top+viewport.height/2f+1f&&actionBounds.height>0f)
-   rule.onNodeWithTag("owner-property-create-close").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+   val actionWindow=create.fetchSemanticsNode().boundsInWindow
+   val screenHeight=requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()).let{bitmap->
+    try{bitmap.height}finally{bitmap.recycle()}
+   }
    captureLivingPng("owner-property-shortcut-form.png")
+   assertTrue("Property form starts at $panelTop and action ends at ${actionBounds.bottom} (window ${actionWindow.bottom}); viewport=$viewport, screenHeight=$screenHeight",
+    panelTop>=viewport.top&&actionBounds.bottom<=viewport.top+viewport.height/2f+1f&&actionWindow.bottom<=screenHeight/2f&&actionBounds.height>0f)
+   rule.onNodeWithTag("owner-property-create-close").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
    field.performScrollTo().assertIsDisplayed().performTextReplacement("Brouillon synthétique non enregistré")
    rule.onNodeWithTag("property-create-unit",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertIsEnabled()
    rule.onNodeWithTag("living-nav-2").performClick()

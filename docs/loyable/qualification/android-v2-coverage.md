@@ -83,3 +83,11 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 - Mode clair : fond de page blanc pur, indépendant du fond d’écran du téléphone. Sont colorés les actions et repères utiles, pas le fond général : ambre pour l’action prioritaire ou la tâche, bleu pour orientation et accès, jade pour les éléments liés au bail ou au suivi, corail pour alertes. Le mode nuit demeure séparé.
 - À 320–360 dp, l’action principale doit être visible au premier écran et les informations qui la justifient doivent tenir près d’elle. Densité utile : chiffres issus des données autorisées, statut court et raccourcis ; pas de tuiles de remplissage, d’illustration dans les finances ni de double titre. Zones tactiles d’au moins 48 dp et police agrandie préservées.
 - Candidat préparé : thème clair blanc, marges et espacements du shell et des panneaux réduits, raccourcis colorés, nombre réel de logements côté bailleur et indication de bail actif côté locataire. Le contraste des paires principales est vérifié sur les valeurs du thème ; rendu, agrandissement et couverture des pages à vérifier sur émulateur, puis sur appareil.
+
+### Contrôle de densité du vrai écran Android
+
+- a4afedc : compilation et recette photo/menu réussies, mais formulaire bailleur hors de la moitié haute ; 9 recettes sur 10.
+- Mini-formulaire : titre court, site et nom côte à côte à largeur et police normales, validation et fermeture 48 dp sur la même rangée. Pas d’espace vertical vide au-dessus du titre de la route Logements. En police agrandie, les champs restent empilés.
+- La recette conserve les seuils du viewport et de la moitié physique, avec capture issue de l’émulateur même si le seuil échoue. Le brouillon et le scroll restent testés.
+- Locataire : « Mes loyers » devient l’action principale au-dessus de la barre, ouverte sur les quittances ; « Déclarer un paiement » est une action séparée. Les deux destinations sont vérifiées par la recette native.
+- La validation du nouveau lot, la recette téléphone physique et la signature ne sont pas acquises.

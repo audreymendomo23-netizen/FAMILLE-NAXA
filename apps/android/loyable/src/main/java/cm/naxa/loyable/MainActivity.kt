@@ -373,7 +373,7 @@ class MainActivity:ComponentActivity(){
  if(!roleNav&&!shortLogin)EntryHeader()
  if(s==null&&!shortLogin&&!recovery&&!restoreRetry)LoyableLoginHero(locale,compactLogin)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
- if(s!=null)Spacer(Modifier.height(12.dp))
+ if(s!=null&&!(roleNav&&s.role=="owner"&&selectedNav==1))Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
  LoyableLoginFrame(s==null){
  if(s==null)Text(if(recovery)tr("recovery_title") else when(locale){"en"->"Sign in to LOYABLE";"ar"->"تسجيل الدخول إلى LOYABLE";"ff-CM"->"Naatu e LOYABLE";else->"Connexion à LOYABLE"},style=if(compactLogin)MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,modifier=Modifier.fillMaxWidth(),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
@@ -464,10 +464,13 @@ class MainActivity:ComponentActivity(){
     Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-hero-"+s.role))
     if(owner)OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value,homeStyle=true)
     else LoyableTenantHomeSummary(api,s,locale,tenantState,homeActive)
-    val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.DECLARATION
+    val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.RENT
     LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)
     if(homeShortcuts.size>1)LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)
     if(!owner){
+     FilledTonalButton(enabled=homeActive,onClick={openHomeShortcut(LivingShortcut.DECLARATION)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-home-declare-payment")){
+      Text(LivingShortcut.DECLARATION.title(locale))
+     }
      TenantHomeReceipt(api,s,legacyLocale,homeActive)
      if(session?.role=="tenant")OutlinedButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.fillMaxWidth().testTag("living-tenant-support")){
       Text(LivingDirectDestination.SUPPORT.title(locale))
@@ -478,7 +481,7 @@ class MainActivity:ComponentActivity(){
   LivingRootDestination.PROPERTY->key("living-property:"+localScope(s),lockGeneration){
    Column(Modifier.fillMaxWidth().livingRouteSemantics(1,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Box(if(owner)Modifier else Modifier.testTag("tenant-home-card")){
-     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"))
+     LivingSectionTitle(labels[1],modifier=Modifier.testTag("living-route-heading-1"),compact=owner)
     }
     if(owner){
      LoyableModule{PropertyWorkspace(api,s,locale,propertyState,LivingSections.propertyWorkspace,false,false,selectedNav in 0..2,secondaryRequest.takeIf{selectedNav==1},loadEpoch=selectedNav,draft=propertyDraft)}

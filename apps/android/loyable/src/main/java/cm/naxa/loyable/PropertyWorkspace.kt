@@ -138,11 +138,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    Button(enabled=!busy,onClick={createOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-create-toggle")){Text(copy[0])}
   }else{
    Column(Modifier.fillMaxWidth().testTag("owner-property-create-panel"),verticalArrangement=Arrangement.spacedBy(4.dp)){
-    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-     Text(copy[0],modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
-     IconButton(enabled=!busy,onClick={createOpen=false},
-      modifier=Modifier.size(48.dp).testTag("owner-property-create-close").semantics{contentDescription=copy[1]}){Text("×",style=MaterialTheme.typography.titleLarge)}
-    }
+    Text(copy[0],style=MaterialTheme.typography.titleMedium)
     @Composable fun sitePicker(modifier:Modifier,oneLine:Boolean=false){
      compactChoice(t[6],"owner-property-site",sites,site,{it.getString("name")},modifier=modifier,singleLine=oneLine){site=it}
     }
@@ -163,10 +159,14 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
       }
      }
     }
-    Button(enabled=!busy&&sites.any{it.getString("id")==site}&&label.isNotBlank(),
-     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("property-create-unit"),
-     onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))},
-     colors=ButtonDefaults.buttonColors(containerColor=MaterialTheme.colorScheme.tertiary,contentColor=MaterialTheme.colorScheme.onTertiary)){Text(t[8])}
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
+     Button(enabled=!busy&&sites.any{it.getString("id")==site}&&label.isNotBlank(),
+      modifier=Modifier.weight(1f).heightIn(min=48.dp).testTag("property-create-unit"),
+      onClick={run("create_unit",JSONObject().put("site_id",site).put("label",label.trim()))},
+      colors=ButtonDefaults.buttonColors(containerColor=MaterialTheme.colorScheme.tertiary,contentColor=MaterialTheme.colorScheme.onTertiary)){Text(t[8])}
+     IconButton(enabled=!busy,onClick={createOpen=false},
+      modifier=Modifier.size(48.dp).testTag("owner-property-create-close").semantics{contentDescription=copy[1]}){Text("×",style=MaterialTheme.typography.titleLarge)}
+    }
    }
   }
  }
