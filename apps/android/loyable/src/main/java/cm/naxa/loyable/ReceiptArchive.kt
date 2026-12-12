@@ -7,6 +7,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -79,7 +81,7 @@ internal object ReceiptRender{
   text("Scan : connexion requise",670,1395,19,false,315);rect(55,1421,945,42,Color.rgb(243,243,243));text(if(finance)"Archive hors quittance de loyer — données privées." else if(dep)"Archive du versement de caution — référence stable, données privées." else "Archive du paiement confirmé — référence stable, données privées.",70,1450,22,false,915);return out
  }
 }
-@Composable internal fun ReceiptArchive(api:LoyableAuth,s:NativeSession,locale:String,initialId:String="",quittance:Boolean=false,deposit:Boolean=false,kind:String="",autoOpen:Boolean=false,visualDetail:Boolean=false){
+@Composable internal fun ReceiptArchive(api:LoyableAuth,s:NativeSession,locale:String,initialId:String="",quittance:Boolean=false,deposit:Boolean=false,kind:String="",autoOpen:Boolean=false,visualDetail:Boolean=false,dockedDetail:Boolean=false){
  val context=LocalContext.current;val scope=rememberCoroutineScope()
  val base=when(locale){"en"->listOf("Payment receipt","Receipt ID or link","Retrieve receipt","Download PNG","Download PDF","Share PNG","Share PDF","Receipt unavailable");"ff-CM"->listOf("Ɗerewol joɓdi","Innol walla jokkol","Heɓtu ɗerewol","Aawto PNG","Aawto PDF","Lollin PNG","Lollin PDF","Heɓotaako");else->listOf("Reçu de paiement","Identifiant ou lien du reçu","Retrouver le reçu","Télécharger le reçu (PNG)","Télécharger le reçu (PDF)","Partager le reçu (PNG)","Partager le reçu (PDF)","Reçu indisponible")}
  var id by remember(initialId){mutableStateOf(initialId)};var record by remember{mutableStateOf<JSONObject?>(null)};var image by remember{mutableStateOf<Bitmap?>(null)};var busy by remember{mutableStateOf(false)};var failed by remember{mutableStateOf(false)}
@@ -95,16 +97,12 @@ internal object ReceiptRender{
  val pdf=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){save(it,true)}
  fun share(asPdf:Boolean){val r=record?:return;val bmp=image?:return;scope.launch{try{val file=withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));val dir=File(context.cacheDir,"receipts").apply{mkdirs()};dir.listFiles()?.filter{System.currentTimeMillis()-it.lastModified()>86400000}?.forEach{it.delete()};File(dir,ReceiptRender.filename(r,if(asPdf)"pdf" else "png")).apply{outputStream().use{if(asPdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}};val uri=FileProvider.getUriForFile(context,"cm.naxa.loyable.receiptfiles",file);val send=Intent(Intent.ACTION_SEND).setType(if(asPdf)"application/pdf" else "image/png").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);send.clipData=android.content.ClipData.newRawUri("LOYABLE",uri);context.startActivity(Intent.createChooser(send,t[0]))}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}}}
  LaunchedEffect(s.access,initialId,autoOpen){if(autoOpen&&initialId.isNotBlank())load()}
- if(busy&&visualDetail)LivingListSkeleton()
- LivingSectionTitle(t[0],compact=true);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy);if(!visualDetail||failed)Button(enabled=!busy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
- val r=record;val b=image;if(r!=null&&b!=null){
   val pdfActions=when(locale){
    "en"->listOf("Download PDF","Share PDF","Image options")
    "ff-CM"->listOf("Aawto PDF","Lollin PDF","Cuɓe natal")
    else->listOf("Télécharger PDF","Partager PDF","Options image")
   }
-  if(visualDetail){
-   Text(loyableHomeMoney(r.getLong("paid"),locale),style=MaterialTheme.typography.headlineSmall)
+ @Composable fun primaryPdfActions(r:JSONObject){
    @Composable fun download(modifier:Modifier){
     Button(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-download-pdf"),
      contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),
@@ -126,6 +124,14 @@ internal object ReceiptRender{
      sharePdf(Modifier.fillMaxWidth())
     }
    }
+ }
+ @Composable fun archiveBody(){
+ if(busy&&visualDetail)LivingListSkeleton()
+ LivingSectionTitle(t[0],compact=true);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy);if(!visualDetail||failed)Button(enabled=!busy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
+ val r=record;val b=image;if(r!=null&&b!=null){
+  if(visualDetail){
+   Text(loyableHomeMoney(r.getLong("paid"),locale),style=MaterialTheme.typography.headlineSmall)
+   if(!dockedDetail)primaryPdfActions(r)
    var imageOptions by remember(r.optString("lookup_id")){mutableStateOf(false)}
    TextButton(onClick={imageOptions=!imageOptions},modifier=Modifier.heightIn(min=48.dp).testTag("receipt-detail-image-options")){
     Text(pdfActions[2])
@@ -146,6 +152,19 @@ internal object ReceiptRender{
   }
   if(s.role=="owner"&&r.getString("number").startsWith("LY-RCP-")){Button(enabled=!busy,onClick={mailConfirm=true}){Text(mail[0])};if(mailConfirm){Text(mail[1]);Button(enabled=!busy,onClick={queueMail()}){Text(mail[0])};OutlinedButton(onClick={mailConfirm=false}){Text("×")}};if(mailQueued)Text(mail[2])}}
  if(failed)Text(t[7],color=MaterialTheme.colorScheme.error)
+ }
+ if(dockedDetail&&visualDetail){
+  Column(Modifier.fillMaxSize()){
+   Column(Modifier.weight(1f).fillMaxWidth().testTag("receipt-detail-scroll").verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    archiveBody()
+   }
+   record?.takeIf{image!=null}?.let{doc->
+    Surface(Modifier.fillMaxWidth().testTag("receipt-detail-dock"),color=MaterialTheme.colorScheme.surfaceContainer){
+     Box(Modifier.fillMaxWidth().padding(vertical=6.dp)){primaryPdfActions(doc)}
+    }
+   }
+  }
+ }else archiveBody()
 }
 
 @Composable internal fun ReceiptHistory(api:LoyableAuth,s:NativeSession,locale:String,storyVisible:Boolean=true){

@@ -128,8 +128,32 @@ private val HomeNavy=Color(0xFF102551)
  val label=when(locale){"en"->if(rent)"Rent receipt" else "Supporting document";"ff-CM"->"Ɗerewol joɓdi";else->if(rent)"Quittance" else "Justificatif"}
  val close=when(locale){"en"->"Back to documents";"ff-CM"->"Caggal";else->"Retour aux justificatifs"}
  var expanded by remember(s.org,s.member,s.device,id){mutableStateOf(false)}
- val motion=livingMotionEnabled()
  LaunchedEffect(visible){if(!visible)expanded=false}
+ if(s.role=="tenant"){
+  OutlinedCard(onClick={expanded=true},enabled=visible,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("living-receipt-story-open")){
+   Row(Modifier.fillMaxWidth().padding(12.dp),horizontalArrangement=Arrangement.SpaceBetween){
+    Column(Modifier.weight(1f)){Text(label,style=MaterialTheme.typography.titleSmall);doc.optString("unit").takeIf{it.isNotBlank()}?.let{Text(it,style=MaterialTheme.typography.bodySmall)}}
+    Text(period,style=MaterialTheme.typography.bodyMedium)
+   }
+  }
+  if(expanded&&visible)androidx.compose.ui.window.Dialog(onDismissRequest={expanded=false},
+   properties=androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false,securePolicy=androidx.compose.ui.window.SecureFlagPolicy.SecureOn)){
+   Surface(Modifier.fillMaxSize().testTag("living-receipt-story-detail"),color=MaterialTheme.colorScheme.background){
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+     TextButton(onClick={expanded=false},modifier=Modifier.heightIn(min=48.dp).testTag("living-receipt-story-close")){Text(close)}
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+      Text(label,style=MaterialTheme.typography.titleMedium)
+      Text(period,style=MaterialTheme.typography.bodyMedium)
+     }
+     Box(Modifier.weight(1f).fillMaxWidth()){
+      ReceiptArchive(api,s,locale,id,quittance=rent,deposit=doc.optString("kind")=="deposit",kind=doc.optString("kind"),autoOpen=true,visualDetail=true,dockedDetail=true)
+     }
+    }
+   }
+  }
+  return
+ }
+ val motion=livingMotionEnabled()
  BackHandler(enabled=visible&&expanded){expanded=false}
  SharedTransitionLayout(Modifier.fillMaxWidth()){
   AnimatedContent(targetState=expanded,transitionSpec={

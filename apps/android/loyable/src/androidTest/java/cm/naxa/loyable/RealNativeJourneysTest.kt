@@ -451,7 +451,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("receipt-detail-download-pdf").assertIsDisplayed().assertHasClickAction()
   rule.onNodeWithTag("receipt-detail-share-pdf").assertIsDisplayed().assertHasClickAction()
   rule.onNodeWithText("Télécharger la quittance (PNG)").assertDoesNotExist()
-  captureLivingPng("tenant-receipt-detail.png")
+  // The protected document window is not captured; verify the real layout and actions instead.
+  val receiptDock=rule.onNodeWithTag("receipt-detail-dock").assertIsDisplayed()
+  val receiptScroll=rule.onNodeWithTag("receipt-detail-scroll").assertIsDisplayed()
+  val before=receiptDock.fetchSemanticsNode().boundsInWindow
+  assertTrue(before.top>=receiptScroll.fetchSemanticsNode().boundsInWindow.bottom-1f)
+  receiptScroll.performTouchInput{swipeUp()}
+  assertEquals(before,receiptDock.fetchSemanticsNode().boundsInWindow)
+  rule.onNodeWithTag("receipt-detail-download-pdf").assertIsDisplayed().assertHasClickAction()
+  rule.onNodeWithTag("receipt-detail-share-pdf").assertIsDisplayed().assertHasClickAction()
   rule.onNodeWithTag("receipt-detail-image-options").performScrollTo().performClick()
   rule.onNodeWithText("Télécharger la quittance (PNG)").assertHasClickAction()
   rule.onNodeWithTag("living-receipt-story-close").performScrollTo().performClick()
