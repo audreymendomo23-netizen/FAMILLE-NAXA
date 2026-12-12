@@ -56,12 +56,14 @@ private val HomeNavy=Color(0xFF102551)
  }
  val lease=singleActiveLease(shared.rows.value,LocalDate.now(ZoneId.of("Africa/Douala"))).takeUnless{shared.error.value}
  val amount=lease?.optLong("monthly_rent",-1)?.takeIf{it>=0}
- Surface(Modifier.fillMaxWidth().testTag("living-home-business"),shape=MaterialTheme.shapes.extraLarge,color=HomeNavy,contentColor=Color.White){
-  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+ Surface(Modifier.fillMaxWidth().testTag("living-home-business"),shape=MaterialTheme.shapes.large,color=HomeNavy,contentColor=Color.White){
+  Column(Modifier.padding(11.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    Text(subtitle,style=MaterialTheme.typography.titleMedium)
    if(amount!=null){
     Text(loyableHomeMoney(amount,locale),style=MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings="tnum"))
-    lease?.optString("unit")?.takeIf{it.isNotBlank()}?.let{Text(it,style=MaterialTheme.typography.bodyMedium,color=Color(0xFFDDE9FF))}
+    val activeLabel=when(locale){"en"->"Active lease";"ar"->"عقد نشط";"ff-CM"->"Konngol jooni";else->"Bail actif"}
+    val unit=lease?.optString("unit")?.takeIf{it.isNotBlank()}
+    Text(listOfNotNull(activeLabel,unit).joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=Color(0xFF9FE7D2))
    }else if(shared.loading.value)Text("…",style=MaterialTheme.typography.headlineSmall)
    else Text(fallback,style=MaterialTheme.typography.bodyMedium,color=Color(0xFFDDE9FF))
   }

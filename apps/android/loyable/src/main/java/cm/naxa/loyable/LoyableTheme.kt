@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -21,25 +23,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-// LOYABLE fallback palette; Material You selected by native shell.
+// Brand colors are stable in light mode; wallpaper colors never tint page backgrounds.
 internal val LoyableLight = lightColorScheme(
-    primary = Color(0xFF245D9B), onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCEBFC), onPrimaryContainer = Color(0xFF122B49),
-    secondary = Color(0xFF50657D), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE4ECF6), onSecondaryContainer = Color(0xFF122B49),
-    tertiary = Color(0xFFFFA35C), onTertiary = Color(0xFF122B49),
-    background = Color(0xFFF5F7FA), onBackground = Color(0xFF122B49),
-    surface = Color.White, onSurface = Color(0xFF122B49),
-    surfaceVariant = Color(0xFFE7EEF7), onSurfaceVariant = Color(0xFF50657D),
-    outline = Color(0xFF73849D), outlineVariant = Color(0xFFD7E0ED),
-    error = Color(0xFFA6242E)
+    primary = Color(0xFF16548A), onPrimary = Color.White,
+    primaryContainer = Color(0xFFE7F2FF), onPrimaryContainer = Color(0xFF133658),
+    secondary = Color(0xFF086756), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE2F4EC), onSecondaryContainer = Color(0xFF075346),
+    tertiary = Color(0xFFF78A32), onTertiary = Color(0xFF102551),
+    tertiaryContainer = Color(0xFFFFEAD8), onTertiaryContainer = Color(0xFF723808),
+    background = Color.White, onBackground = Color(0xFF13294D),
+    surface = Color.White, onSurface = Color(0xFF13294D),
+    surfaceVariant = Color(0xFFF1F5F9), onSurfaceVariant = Color(0xFF4F6178),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White, surfaceContainer = Color(0xFFF3F7FB),
+    surfaceContainerHigh = Color(0xFFECF2F8), surfaceContainerHighest = Color(0xFFE8EFF6),
+    outline = Color(0xFF6F8094), outlineVariant = Color(0xFFE0E9F1),
+    error = Color(0xFFAA2734), onError = Color.White, errorContainer = Color(0xFFFFE7E8), onErrorContainer = Color(0xFF731B27)
 )
 internal val LoyableDark = darkColorScheme(
     primary = Color(0xFFB8D8FF), onPrimary = Color(0xFF122B49),
     primaryContainer = Color(0xFF22456C), onPrimaryContainer = Color(0xFFE2EAFF),
-    secondary = Color(0xFFB7C4D9), onSecondary = Color(0xFF19243A),
-    secondaryContainer = Color(0xFF32425E), onSecondaryContainer = Color(0xFFF3F6FC),
+    secondary = Color(0xFF80D8BE), onSecondary = Color(0xFF123D34),
+    secondaryContainer = Color(0xFF21473D), onSecondaryContainer = Color(0xFFCEEEE4),
     tertiary = Color(0xFFFFA35C), onTertiary = Color(0xFF172033),
+    tertiaryContainer = Color(0xFF56321C), onTertiaryContainer = Color(0xFFFFDFC3),
     background = Color(0xFF101B2B), onBackground = Color(0xFFF3F6FC),
     surface = Color(0xFF17283D), onSurface = Color(0xFFF3F6FC),
     surfaceVariant = Color(0xFF23354D), onSurfaceVariant = Color(0xFFB7C4D9),
@@ -53,8 +59,11 @@ internal val LoyableShapes = Shapes(
 
 @Composable
 internal fun LoyableModule(content: @Composable () -> Unit) {
- Surface(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 1.dp) {
-  Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+ val palette=MaterialTheme.colorScheme
+ val regularText=LocalDensity.current.fontScale<=1.25f
+ Surface(modifier=Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.medium,color=palette.surface,
+  border=BorderStroke(1.dp,palette.outlineVariant)) {
+  Column(Modifier.fillMaxWidth().padding(if(regularText)10.dp else 14.dp),verticalArrangement=Arrangement.spacedBy(if(regularText)6.dp else 10.dp)) { content() }
  }
 }
 

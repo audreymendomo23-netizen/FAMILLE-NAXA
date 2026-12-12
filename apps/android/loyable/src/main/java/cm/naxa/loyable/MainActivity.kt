@@ -277,8 +277,9 @@ class MainActivity:ComponentActivity(){
  // Explicit root entry starts at the top; back and direct overlay dismissal keep the origin position.
  LaunchedEffect(roleNav,rootNavigation.scrollResetSerial){if(roleNav&&secondaryRequest==null)entryScroll.scrollTo(0)}
  LaunchedEffect(roleNav,landlordFocus,referralFocus){if(roleNav){if(session?.role=="tenant"&&landlordFocus!=null)navigateLiving(1) else if(session?.role=="owner"&&referralFocus.isNotBlank())openDirect(LivingDirectDestination.SUBSCRIPTION)}}
- // Material You has priority on supported Android versions; brand palette is a compatibility fallback only.
- val colors=if(android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)}else if(dark)LoyableDark else LoyableLight
+ // Keep a true white canvas and brand accents in the light theme.
+ val colors=if(dark)LoyableDark else LoyableLight
+ val compactContent=LocalDensity.current.fontScale<=1.25f
  SideEffect{val window=(context as android.app.Activity).window;val controller=WindowCompat.getInsetsController(window,window.decorView);controller.isAppearanceLightStatusBars=!dark;controller.isAppearanceLightNavigationBars=!dark}
  CompositionLocalProvider(LocalLayoutDirection provides if(locale=="ar") LayoutDirection.Rtl else LayoutDirection.Ltr){MaterialTheme(colorScheme=colors,shapes=LoyableShapes,typography=loyableTypography(locale)){Surface(Modifier.fillMaxSize(),color=colors.background){
  ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=roleNav&&drawerState.isOpen,drawerContent={
@@ -361,14 +362,14 @@ class MainActivity:ComponentActivity(){
  }
  val assistantOwner=session?.takeIf{activeDirect==null&&it.role=="owner"&&!it.mustChange&&unlocked==localScope(it)&&it.expiresAt>System.currentTimeMillis()}
  val assistantLabel=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"}
- Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=16.dp,end=16.dp,top=if(s==null)4.dp else 6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 8.dp)){
+ Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=if(roleNav&&compactContent)12.dp else 16.dp,end=if(roleNav&&compactContent)12.dp else 16.dp,top=if(s==null)4.dp else 6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 8.dp)){
  if(roleNav)EntryHeader()
  BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport")){
  val compactLogin=s==null&&maxHeight<650.dp
  val shortLogin=s==null&&maxHeight<440.dp
  // Keep primary form composition but place only the current destination.
  Layout(content={
- Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else Modifier).padding(bottom=if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 12.dp)){
+ Column(Modifier.fillMaxSize().then(if(activeDirect!=null&&roleNav)Modifier.clearAndSetSemantics{} else Modifier).testTag(if(roleNav)"living-authenticated-scroll" else if(s==null)"living-login-fixed" else "living-entry-scroll").then(if(s!=null)Modifier.verticalScroll(entryScroll) else Modifier).padding(bottom=if(s==null)0.dp else 20.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else if(roleNav&&compactContent)8.dp else 12.dp)){
  if(!roleNav&&!shortLogin)EntryHeader()
  if(s==null&&!shortLogin&&!recovery&&!restoreRetry)LoyableLoginHero(locale,compactLogin)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
@@ -453,7 +454,7 @@ class MainActivity:ComponentActivity(){
   LivingRouteHost(rootNavigation.root,rootNavigation.origin,backProgress,backDirection){destination->
   when(destination){
   LivingRootDestination.HOME->key("living-home:"+localScope(s),lockGeneration){
-   Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxWidth().livingRouteSemantics(0,selectedNav),verticalArrangement=Arrangement.spacedBy(if(compactContent)8.dp else 12.dp)){
     val homeShortcuts=LivingShortcut.available(s.role).filter{it!=LivingShortcut.DECLARATION}
     val homeActive=selectedNav==0&&activeDirect==null&&!drawerState.isOpen&&!assistantOpen
     val openHomeShortcut:(LivingShortcut)->Unit={shortcut->
@@ -775,7 +776,15 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  val scale by animateFloatAsState(if(pressed&&motion).97f else 1f,animationSpec=livingMotionSpec(motion,120),label="quick-action")
  val modifier=layout.heightIn(min=48.dp).testTag("living-quick-"+index).graphicsLayer{scaleX=scale;scaleY=scale}
  if(primary)Button(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier,colors=ButtonDefaults.buttonColors(containerColor=Color(0xFFF78A32),contentColor=Color(0xFF102551))){Text(shortcut.title(locale))}
- else FilledTonalButton(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier){Text(shortcut.title(locale),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
+ else{
+  val colors=MaterialTheme.colorScheme
+  val tone=when(shortcut.id){
+   "unit","maintenance"->ButtonDefaults.filledTonalButtonColors(containerColor=colors.tertiaryContainer,contentColor=colors.onTertiaryContainer)
+   "rent","receipt"->ButtonDefaults.filledTonalButtonColors(containerColor=colors.secondaryContainer,contentColor=colors.onSecondaryContainer)
+   else->ButtonDefaults.filledTonalButtonColors(containerColor=colors.primaryContainer,contentColor=colors.onPrimaryContainer)
+  }
+  FilledTonalButton(enabled=active,onClick={onNavigate(shortcut)},interactionSource=interaction,modifier=modifier,colors=tone){Text(shortcut.title(locale),textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
+ }
 }
 
 /** App-local swipe, limited to the navigation bar content. Never requests system gesture exclusion. */

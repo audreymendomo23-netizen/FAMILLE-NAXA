@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -49,14 +50,18 @@ internal fun allocatedOwnerRent(payments:List<JSONObject>,dueIds:Set<String>,mon
  val status=when(locale){"en"->if(busy)"Loading…" else "Information unavailable";"ar"->if(busy)"جار التحميل…" else "المعلومات غير متاحة";"ff-CM"->if(busy)"Nana loowa…" else "Heɓotaako";else->if(busy)"Chargement…" else "Informations indisponibles"}
  if(busy&&data==null&&!homeStyle){LivingDashboardSkeleton();return}
  val motion=livingMotionEnabled()
+ val regularText=LocalDensity.current.fontScale<=1.25f
+ val unitCount=data?.optJSONArray("units")?.length()
+ val unitLabel=when(locale){"en"->"Properties";"ar"->"المساكن";"ff-CM"->"Suuɗi";else->"Logements"}
  Column(Modifier.fillMaxWidth().then(if(motion)Modifier.animateContentSize(animationSpec=livingMotionSpec(true,240)) else Modifier),verticalArrangement=Arrangement.spacedBy(10.dp)){
- Box(Modifier.fillMaxWidth().heightIn(min=136.dp).clip(RoundedCornerShape(24.dp)).background(heroColor)){
+ Box(Modifier.fillMaxWidth().heightIn(min=if(homeStyle&&regularText)0.dp else 136.dp).clip(RoundedCornerShape(if(homeStyle)18.dp else 24.dp)).background(heroColor)){
   if(!homeStyle){
    Image(painterResource(R.drawable.loyable_owner_facade),contentDescription=null,modifier=Modifier.matchParentSize(),contentScale=ContentScale.Crop)
    Box(Modifier.matchParentSize().background(heroColor.copy(alpha=.94f)))
   }
-  Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   Text("$month · $scope",color=heroText,style=MaterialTheme.typography.labelMedium)
+  Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(if(homeStyle&&regularText)11.dp else 14.dp),verticalArrangement=Arrangement.spacedBy(if(homeStyle&&regularText)4.dp else 6.dp)){
+   val contextLabel=if(homeStyle&&unitCount!=null)"$month · $unitLabel : $unitCount" else "$month · $scope"
+   Text(contextLabel,color=if(homeStyle)Color(0xFFADD9EE) else heroText,style=MaterialTheme.typography.labelMedium)
    Text(label,color=heroText,style=MaterialTheme.typography.titleMedium)
    val text=amount?.let{java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag(if(locale=="ff-CM")"fr-CM" else locale)).format(it)+" FCFA"}?:"—"
    Text(text,color=heroText,style=MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings="tnum"))
