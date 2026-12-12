@@ -101,6 +101,21 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
  @Composable fun choice(title:String,items:List<JSONObject>,selected:String,set:(String)->Unit,name:(JSONObject)->String){Text(title,style=MaterialTheme.typography.titleMedium);items.forEach{r->val id=r.getString("id");LivingChoice(name(r),selected==id,!busy,{set(id)},Modifier.fillMaxWidth().testTag("property-choice-"+id))}}
  @Composable fun field(i:Int,v:String,set:(String)->Unit){OutlinedTextField(v,set,label={Text(t[i])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("property-field-"+i).then(when(i){7->Modifier.livingFocusTarget(setOf("unit"),focusRequest);19->Modifier.livingFocusTarget(setOf("receipt"),focusRequest);else->Modifier}))}
+ @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,onSelect:(String)->Unit){
+  var open by remember{mutableStateOf(false)}
+  Box(Modifier.fillMaxWidth()){
+   OutlinedButton(enabled=!busy&&items.isNotEmpty(),onClick={open=true},
+    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)){
+    Text(items.firstOrNull{it.getString("id")==selected}?.let(display)?:label)
+   }
+   DropdownMenu(expanded=open,onDismissRequest={open=false},modifier=Modifier.heightIn(max=320.dp)){
+    items.forEach{item->
+     val id=item.getString("id")
+     DropdownMenuItem(text={Text(display(item))},enabled=!busy,onClick={onSelect(id);open=false},modifier=Modifier.testTag("property-choice-"+id))
+    }
+   }
+  }
+ }
  @Composable fun workspaceTab0(){
   val copy=when(locale){
    "en"->listOf("New property","Close form","Edit a property name","Properties","No property","No property in this neighborhood")
@@ -178,21 +193,6 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    }
   }
   OutlinedButton(enabled=!busy,onClick={buildingOpen=!buildingOpen}){Text(bp[0])};if(buildingOpen){choice(bp[1],rows("sites"),buildingSite,{buildingSite=it},{it.getString("name")});OutlinedTextField(buildingName,{buildingName=it.take(120)},label={Text(bp[2])},enabled=!busy);OutlinedTextField(buildingAddress,{buildingAddress=it.take(250)},label={Text(bp[3])},enabled=!busy);Button(enabled=!busy&&buildingSite.isNotBlank()&&buildingName.trim().length>=2,onClick={run("create_building",JSONObject().put("site_id",buildingSite).put("name",buildingName.trim()).put("address",buildingAddress.trim()))}){Text(bp[4])};rows("buildings").forEach{Text(it.getString("name")+" — "+it.getString("address"))}};OutlinedButton(enabled=!busy,onClick={profileOpen=!profileOpen}){Text(bp[5])};if(profileOpen){choice(bp[6],rows("units"),profileUnit,{id->profileUnit=id;val p=rows("unit_profiles").find{it.getString("unit_id")==id};profileBuilding=if(p==null||p.isNull("building_id"))"" else p.getString("building_id");profileAddress=p?.optString("address")?:"";profileType=p?.optString("property_type")?:"";profileRooms=if(p==null||p.isNull("room_count"))"" else p.getInt("room_count").toString();profileEquipment=p?.optString("equipment")?:"";neighborhood=p?.optString("neighborhood")?:""},{it.getString("label")});choice(bp[7],rows("buildings").filter{b->b.getString("site_id")==rows("units").find{it.getString("id")==profileUnit}?.getString("site_id")},profileBuilding,{profileBuilding=it},{it.getString("name")});OutlinedButton(enabled=!busy&&profileUnit.isNotBlank(),onClick={profileBuilding=""}){Text("—")};OutlinedTextField(profileAddress,{profileAddress=it.take(250)},label={Text(bp[8])},enabled=!busy);OutlinedTextField(neighborhood,{neighborhood=it.take(120)},label={Text(areaCopy[0])},enabled=!busy&&profileUnit.isNotBlank());OutlinedTextField(profileType,{profileType=it.take(80)},label={Text(bp[9])},enabled=!busy);OutlinedTextField(profileRooms,{profileRooms=it.take(4)},label={Text(bp[10])},enabled=!busy);OutlinedTextField(profileEquipment,{profileEquipment=it.take(1000)},label={Text(bp[11])},enabled=!busy);Button(enabled=!busy&&profileUnit.isNotBlank()&&(profileRooms.isBlank()||(profileRooms.toIntOrNull()?:-1) in 0..1000),onClick={run("save_unit_profile",JSONObject().put("unit_id",profileUnit).put("building_id",if(profileBuilding.isBlank())JSONObject.NULL else profileBuilding).put("address",profileAddress).put("property_type",profileType).put("room_count",profileRooms.toIntOrNull()?:JSONObject.NULL).put("equipment",profileEquipment).put("neighborhood",neighborhood.trim()))}){Text(bp[12])};if(profileUnit.isNotBlank()){Text(mediaCopy[3]);rows("unit_profile_history").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.optString("address")+" — "+r.optString("neighborhood").ifBlank{areaCopy[3]}+" — "+r.optString("property_type")+" — "+(if(r.isNull("room_count"))"—" else r.getInt("room_count").toString())+" — "+r.optString("equipment")+" — "+(rows("buildings").find{it.getString("id")==r.optString("building_id")}?.getString("name")?:"—"))};Text(mediaCopy[0]);Button(enabled=!busy,onClick={photoTarget=profileUnit;pickPhoto.launch(arrayOf("image/jpeg","image/png"))}){Text(mediaCopy[1])};rows("unit_photos").filter{it.getString("unit_id")==profileUnit}.forEach{r->Text(r.getString("created_at")+" — "+r.getInt("byte_count"));Button(enabled=!busy,onClick={openPhoto(profileUnit,r.getString("id"))}){Text(mediaCopy[2])};if(photoViewId==r.getString("id")){photoBitmap?.let{Image(it.asImageBitmap(),contentDescription=mediaCopy[0],modifier=Modifier.fillMaxWidth().heightIn(max=320.dp))};OutlinedButton(onClick={photoBitmap=null;photoViewId=""}){Text(mediaCopy[4])}}}}}
- }
- @Composable fun compactChoice(label:String,tag:String,items:List<JSONObject>,selected:String,display:(JSONObject)->String,onSelect:(String)->Unit){
-  var open by remember{mutableStateOf(false)}
-  Box(Modifier.fillMaxWidth()){
-   OutlinedButton(enabled=!busy&&items.isNotEmpty(),onClick={open=true},
-    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag(tag)){
-    Text(items.firstOrNull{it.getString("id")==selected}?.let(display)?:label)
-   }
-   DropdownMenu(expanded=open,onDismissRequest={open=false},modifier=Modifier.heightIn(max=320.dp)){
-    items.forEach{item->
-     val id=item.getString("id")
-     DropdownMenuItem(text={Text(display(item))},enabled=!busy,onClick={onSelect(id);open=false},modifier=Modifier.testTag("property-choice-"+id))
-    }
-   }
-  }
  }
  @Composable fun workspaceTab1(){
   val copy=when(locale){
