@@ -52,3 +52,6 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 
 ### Calendrier de bail
 - Filtres date et période réunis ; choix mois/jour sur deux colonnes ou empilés suivant la place et la taille des caractères. Chaque événement sépare type, date et détail. La recette conserve le contrôle qu'un préavis enregistré apparaît avec la bonne date puis que clôture et renouvellement suivent la procédure existante. Pas de changement de calcul, dates ou droits. À qualifier sur le nouveau candidat.
+
+### Reprise visuelle après rejet de la capture
+- Sans échéance, carte d’état seule, pas de formulaire ni bouton d’envoi. Avec échéance, carte claire, montant, choix du moyen dans un seul contrôle, action de déclaration distincte ; historique et justificatifs conservés. Le test de l’état vide exige l’absence de champs. Il reste à qualifier en images le cas avec une échéance autorisée, plus grands caractères et défilement sur appareil.

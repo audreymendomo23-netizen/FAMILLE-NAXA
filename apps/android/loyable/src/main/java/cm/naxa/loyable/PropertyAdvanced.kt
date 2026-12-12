@@ -197,26 +197,55 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  }
  1->{
    if(!owner){
-    RentDeclarationSection(t[17],Modifier.testTag("rent-declaration-form")){
-     choices(t[9],dues,due,{due=it},::dueName)
-     if(dues.isEmpty())Text(when(locale){
-      "en"->"No outstanding rent instalments."
-      "ff-CM"->"Alaa njoɓdi heddiiɗi."
-      else->"Aucune échéance à régler."
-     },style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-     OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
-      keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
-      modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
-     Text(t[11],style=MaterialTheme.typography.titleSmall)
-     val labels=when(locale){
-      "en"->listOf("Cash","MTN MoMo","Orange Money")
-      "ff-CM"->listOf("Ceede e junngo","MTN MoMo","Orange Money")
-      else->listOf("Espèces","MTN MoMo","Orange Money")
+    if(dues.isEmpty()){
+     Surface(Modifier.fillMaxWidth().testTag("rent-declaration-empty"),shape=MaterialTheme.shapes.large,
+      color=MaterialTheme.colorScheme.secondaryContainer,contentColor=MaterialTheme.colorScheme.onSecondaryContainer){
+      Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+       Text(when(locale){
+        "en"->"No rent instalment due"
+        "ff-CM"->"Alaa njoɓdi heddiiɗi"
+        else->"Aucune échéance à régler"
+       },style=MaterialTheme.typography.titleLarge)
+       Text(when(locale){
+        "en"->"You can still review your previous declarations below."
+        "ff-CM"->"Aɗa waawi yiytude hollirde njoɓdi les ɗoo."
+        else->"Tes précédentes déclarations restent consultables ci-dessous."
+       },style=MaterialTheme.typography.bodyMedium)
+      }
      }
-     listOf("cash","mtn_momo","orange_money").forEachIndexed{i,value->
-      LivingChoice(labels[i],channel==value,!busy,{channel=value},Modifier.fillMaxWidth())
-     };field(t[12],"advanced-ref",reference){reference=it}
-     Button(modifier=Modifier.fillMaxWidth().testTag("rent-declaration-submit"),enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank(),onClick={run("declare_rent",json("due_id" to due,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))}){Text(t[17])}
+    }else{
+     Surface(Modifier.fillMaxWidth().testTag("rent-declaration-form"),shape=MaterialTheme.shapes.large,
+      color=MaterialTheme.colorScheme.surface, border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
+      Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+       Text(t[17],style=MaterialTheme.typography.titleLarge)
+       choices(t[9],dues,due,{due=it},::dueName)
+       OutlinedTextField(amount,{amount=it},label={Text(t[10])},singleLine=true,
+        keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),enabled=!busy,
+        modifier=Modifier.fillMaxWidth().testTag("advanced-amount"))
+       val labels=when(locale){
+        "en"->listOf("Cash","MTN MoMo","Orange Money")
+        "ff-CM"->listOf("Ceede e junngo","MTN MoMo","Orange Money")
+        else->listOf("Espèces","MTN MoMo","Orange Money")
+       }
+       val channels=listOf("cash","mtn_momo","orange_money")
+       var showChannels by remember{mutableStateOf(false)}
+       Box{
+        OutlinedButton(onClick={showChannels=true},enabled=!busy,
+         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-channel")){
+         Text(t[11]+" : "+labels[channels.indexOf(channel).coerceAtLeast(0)])
+        }
+        DropdownMenu(expanded=showChannels,onDismissRequest={showChannels=false}){
+         channels.forEachIndexed{i,value->
+          DropdownMenuItem(text={Text(labels[i])},onClick={channel=value;showChannels=false},enabled=!busy)
+         }
+        }
+       }
+       field(t[12],"advanced-ref",reference){reference=it}
+       Button(modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("rent-declaration-submit"),
+        enabled=!busy&&due.isNotEmpty()&&money(amount)&&reference.isNotBlank(),
+        onClick={run("declare_rent",json("due_id" to due,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))}){Text(t[17])}
+      }
+     }
     }
    }else{
     RentDeclarationSection(t[3],Modifier.testTag("rent-declaration-review")){field(t[20],"advanced-note",note){note=it};check(t[13])}
