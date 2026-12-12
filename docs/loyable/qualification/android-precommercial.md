@@ -40,3 +40,7 @@ Runs 48973139246 et 48974617389 : 9/11, quittance/gestion et accueil locataire r
 
 ## Reprise après diagnostics du 12 décembre
 Run 48976002386 : 9/11, compte demandé mais Services reste actif. Run 48976128430 : build réussi, 6/11 réussis, 2 échoués, 3 non exécutés. Correctif intégré prix/titre dans hero, accès compte fixe et tiroir stabilisé, isolation des onze recettes sur APK identiques. Voir registre V2. Aucune promotion commerciale ni modification backend/Web/PWA.
+
+
+## Dernier écart B5 — 12 décembre 2026
+Run 48977779711 : 10/11, tous exécutés, accueil bailleur et public verts. Seul B5 connecté reste rouge (identité sémantique du titre). Réutilisation des cartes featured déjà qualifiées et contrôle renforcé de la fiche autoritative et de son titre/loyer affichés, sans modification des autres pages. Nouvelle campagne intégrale exigée. Aucune promotion commerciale.

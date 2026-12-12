@@ -217,7 +217,11 @@ internal class B5RootMemory {
   }
  }
  pages.find{it.id==selected}?.let{p->key(p.id){
-  LivingDetailReveal{B5PageBody(api,s,p,locale,remember(memory,p.id){memory.page(p.id)});if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}
+  val pageMemory=remember(memory,p.id){memory.page(p.id)}
+  // The marketplace uses exactly the same public presentation and detail contract in every authenticated workspace.
+  // Keep the other B5 business screens and their independent state unchanged.
+  if(p.id=="market")B5PageBody(api,s,p,locale,pageMemory,featured=true)
+  else LivingDetailReveal{B5PageBody(api,s,p,locale,pageMemory);if(p.id=="listings"&&s.role=="owner")MarketOwnerPanel(api,s,locale)}
  }}
 }
 @Composable private fun B5Entry(f:B5Field,value:String,locale:String,change:(String)->Unit){

@@ -69,18 +69,27 @@ class RealNativeJourneysTest{
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){B5Pages(api,owner,"fr")}}}
   visible("Services immobiliers")
   for(label in listOf("Marketplace immobilière","Mes annonces immobilières","Recherche de prestataires","Centre de maintenance","Missions prestataires","Messagerie de mission","Vidéosurveillance NAXA SECURITY")){
-   click(label);visible("Rechercher / actualiser");click("Rechercher / actualiser")
+   click(label)
    if(label=="Marketplace immobilière"){
     val market=f.getJSONObject("market")
     val listing=market.getString("listing")
+    val authoritative=api.marketPublicDetail(listing,java.util.UUID.randomUUID().toString())
+    assertEquals(listing,authoritative.getString("id"))
+    assertEquals(95000L,authoritative.getLong("rent"))
+    val expectedTitle=authoritative.getString("title")
+    readyTag("living-explore-search")
+    rule.onNodeWithTag("living-explore-search").performScrollTo().performTextReplacement(expectedTitle)
+    rule.onNodeWithTag("living-explore-submit").performScrollTo().assertIsEnabled().performClick()
     val publicPhotos=api.marketPublicPhoto(listing).getJSONArray("rows")
     assertEquals(1,publicPhotos.length())
     assertEquals(market.getString("photo"),publicPhotos.getJSONObject(0).getString("id"))
     assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
     val previewTag="living-market-preview-"+listing
-    rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag).fetchSemanticsNodes().size==1}
-    rule.onNodeWithTag(previewTag).performScrollTo().assertIsDisplayed()
-    rule.onNodeWithTag("living-market-open-"+listing).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+    rule.waitUntil(20000){rule.onAllNodesWithTag(previewTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
+    val card=rule.onNodeWithTag("living-market-card-"+listing)
+    card.performScrollTo().assertIsDisplayed().assertIsEnabled()
+    rule.onNodeWithTag(previewTag,useUnmergedTree=true).assertIsDisplayed()
+    card.performClick()
     val hero=rule.onNodeWithTag("living-market-hero-edge")
     val back=rule.onNodeWithTag("living-market-hero-back")
     rule.waitUntil(20000){rule.onAllNodesWithTag("living-market-cover").fetchSemanticsNodes().size==1}
@@ -89,8 +98,10 @@ class RealNativeJourneysTest{
     val frame=hero.fetchSemanticsNode().boundsInWindow
     val action=back.fetchSemanticsNode().boundsInWindow
     assertTrue("Real listing photo must enter the status bar region while the back control starts below it",frame.top<=2f&&action.top>frame.top+8f&&action.bottom<frame.bottom)
-    val price=rule.onNodeWithTag("living-market-rent",useUnmergedTree=true)
-    try{rule.onNodeWithTag("living-market-title-"+listing,useUnmergedTree=true).assertExists()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE identity=false");throw e}
+    // Match real visible title scoped to the actual detail window; never accept the list card's title.
+    val title=rule.onNode(hasText(expectedTitle,substring=false) and hasAnyAncestor(hasTestTag("living-market-detail-window")),useUnmergedTree=true)
+    val price=rule.onNodeWithTag("living-market-rent")
+    try{title.assertIsDisplayed()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE titleVisible=false");throw e}
     try{price.assertExists()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE node=false");throw e}
     try{price.assertTextContains("95000 FCFA",substring=true)}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE expectedAmount=false");throw e}
     try{price.assertIsDisplayed()}catch(e:Throwable){android.util.Log.e("LoyableQualification","MARKET_PRICE expectedAmount=true visible=false");throw e}
@@ -103,7 +114,9 @@ class RealNativeJourneysTest{
     rule.onNodeWithText("Voir les informations").assertDoesNotExist()
     back.performClick()
     hero.assertDoesNotExist()
+    card.assertIsDisplayed()
    }else{
+   visible("Rechercher / actualiser");click("Rechercher / actualiser")
    rule.waitUntil(20000){rule.onAllNodesWithText("Rechercher / actualiser").fetchSemanticsNodes().isNotEmpty()&&rule.onAllNodesWithText("Aucun résultat").fetchSemanticsNodes().isNotEmpty()}
    }
    rule.onNodeWithText("Service indisponible ou accès refusé. Aucune opération n’est confirmée.").assertDoesNotExist()
