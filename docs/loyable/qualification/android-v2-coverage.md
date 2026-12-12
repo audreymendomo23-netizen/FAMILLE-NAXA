@@ -49,3 +49,6 @@ Ce registre ne confond pas une page native existante, une page visuellement repr
 
 ### Demandes de bail
 - Locataire : formulation par type, bail éligible, date et motif. Bailleur : cartes distinctes, statut lisible, actions séparées et motif toujours obligatoire. Preuve attendue : les deux actions sont inactives sans motif ; une décision acceptée apparaît pour le locataire sans renouveler réellement le bail. Vérification émulateur spécifique à exécuter.
+
+### Calendrier de bail
+- Filtres date et période réunis ; choix mois/jour sur deux colonnes ou empilés suivant la place et la taille des caractères. Chaque événement sépare type, date et détail. La recette conserve le contrôle qu'un préavis enregistré apparaît avec la bonne date puis que clôture et renouvellement suivent la procédure existante. Pas de changement de calcul, dates ou droits. À qualifier sur le nouveau candidat.

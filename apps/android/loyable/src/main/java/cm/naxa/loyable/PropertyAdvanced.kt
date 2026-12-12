@@ -307,14 +307,37 @@ internal class PropertyAdvancedDraft(initialTab:Int){
    }
   }
  }
- 7->{field(cal[1],"calendar-date",calDate){calDate=it};Row{OutlinedButton(enabled=!busy,onClick={calView="month"}){Text(cal[2])};OutlinedButton(enabled=!busy,onClick={calView="day"}){Text(cal[3])}}
+ 7->{
+  RentDeclarationSection(cal[0],Modifier.testTag("lease-calendar-filters")){
+   field(cal[1],"calendar-date",calDate){calDate=it}
+   BoxWithConstraints(Modifier.fillMaxWidth()){
+    val compact=maxWidth<256.dp||androidx.compose.ui.platform.LocalDensity.current.fontScale>1.3f
+    if(compact){
+     Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+      LivingChoice(cal[2],calView=="month",!busy,{calView="month"},Modifier.fillMaxWidth())
+      LivingChoice(cal[3],calView=="day",!busy,{calView="day"},Modifier.fillMaxWidth())
+     }
+    }else{
+     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      LivingChoice(cal[2],calView=="month",!busy,{calView="month"},Modifier.weight(1f))
+      LivingChoice(cal[3],calView=="day",!busy,{calView="day"},Modifier.weight(1f))
+     }
+    }
+   }
+  }
  val events=mutableListOf<Triple<String,String,String>>()
  rows("renewal_reminders").forEach{r->events.add(Triple(r.getString("remind_on"),rm[11],leases.find{it.getString("id")==r.getString("lease_id")}?.getString("unit")?:""))}
  if(owner){Text(rm[12]);val today=java.time.LocalDate.now(java.time.ZoneId.of("Africa/Douala")).toString();rows("renewal_reminders").filter{it.getString("remind_on")<=today}.forEach{r->Text(r.getString("remind_on")+" — "+(leases.find{it.getString("id")==r.getString("lease_id")}?.getString("unit")?:""))}}
  leases.forEach{r->events.add(Triple(r.getString("starts_on"),cal[14],r.getString("unit")));events.add(Triple(r.getString("ends_on"),cal[15],r.getString("unit")))}
  rows("lease_notices").forEach{r->events.add(Triple(r.getString("notice_on"),cal[16],(leases.find{it.getString("id")==r.getString("lease_id")}?.getString("unit")?:"")+" — "+r.getString("note")+" — "+r.getString("proposed_end")))}
  rows("dues").forEach{r->events.add(Triple(r.getString("due_on"),t[9],(leases.find{it.getString("id")==r.getString("lease_id")}?.getString("unit")?:"")+" — "+r.getLong("balance")+" FCFA"))}
- val shown=events.filter{calDate.length==10&&(if(calView=="day")it.first==calDate else it.first.take(7)==calDate.take(7))}.sortedBy{it.first};if(shown.isEmpty())Text(cal[19]);shown.forEach{Text(it.first+" — "+it.second+" — "+it.third)}
+ val shown=events.filter{calDate.length==10&&(if(calView=="day")it.first==calDate else it.first.take(7)==calDate.take(7))}.sortedBy{it.first};if(shown.isEmpty())Text(cal[19],style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  shown.forEach{event->
+   RentDeclarationSection(event.second,Modifier.testTag("lease-calendar-event")){
+    Text(event.first,style=MaterialTheme.typography.labelLarge)
+    if(event.third.isNotBlank())Text(event.third,style=MaterialTheme.typography.bodyMedium)
+   }
+  }
  if(owner){choices(cal[4],leases,calLease,{calLease=it},::leaseName,"calendar-lease");val selected=leases.find{it.getString("id")==calLease};if(selected!=null&&!selected.isNull("closed_at"))Text(cal[17]);if(selected!=null&&!selected.isNull("renewed_to"))Text(cal[18]);field(rm[9],"calendar-renewal-reminder",renewReminder){renewReminder=it};Button(enabled=!busy&&selected!=null&&selected.isNull("closed_at")&&selected.isNull("renewed_to")&&renewReminder.length==10&&renewReminder>=selected.getString("starts_on")&&renewReminder<selected.getString("ends_on"),onClick={run("save_renewal_reminder",json("lease_id" to calLease,"remind_on" to renewReminder))}){Text(rm[10])};field(cal[5],"calendar-notice",noticeDate){noticeDate=it};field(cal[6],"calendar-proposed-end",proposedEnd){proposedEnd=it};field(cal[7],"calendar-note",calNote){calNote=it}
  Button(enabled=!busy&&selected!=null&&selected.isNull("closed_at")&&noticeDate.length==10&&proposedEnd.length==10&&calNote.trim().length>=10,onClick={run("record_lease_notice",json("lease_id" to calLease,"notice_on" to noticeDate,"proposed_end" to proposedEnd,"note" to calNote.trim()))}){Text(cal[8])}
  Row{Checkbox(closeConfirm,{closeConfirm=it},enabled=!busy,modifier=Modifier.testTag("calendar-close-confirm"));Text(cal[9])};Button(enabled=!busy&&selected!=null&&selected.isNull("closed_at")&&closeConfirm&&calNote.trim().length>=10,onClick={run("close_lease",json("lease_id" to calLease,"note" to calNote.trim(),"confirmed" to true))}){Text(cal[10])}
