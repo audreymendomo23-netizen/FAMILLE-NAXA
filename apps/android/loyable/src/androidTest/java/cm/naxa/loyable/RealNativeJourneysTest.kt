@@ -239,7 +239,22 @@ class RealNativeJourneysTest{
   if(android.os.Build.VERSION.SDK_INT>=35){
    rule.waitUntil(6000){movingPhoto.fetchSemanticsNodes().isEmpty()}
    val inFlight=rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true)
+   val hardwareNonce=args.getString("loyableHardwareGesture")?.also{
+    require(it.matches(Regex("[a-f0-9]{16}")))
+   }
    fun edgeBack(finish:Int){
+    if(hardwareNonce!=null){
+     val round=if(finish==android.view.MotionEvent.ACTION_CANCEL)"cancel" else "commit"
+     rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
+     android.util.Log.e("LoyableQualification","MARKET_BACK_HW nonce=$hardwareNonce round=$round phase=start")
+     try{
+      rule.waitUntil(6500){inFlight.fetchSemanticsNodes().size==1}
+      android.util.Log.e("LoyableQualification","MARKET_BACK_CALLBACK progress=true source=emulator-hardware")
+     }finally{
+      android.util.Log.e("LoyableQualification","MARKET_BACK_HW nonce=$hardwareNonce round=$round phase=finish")
+     }
+     return
+    }
     val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
     val startX=bounds.left+1f
     val touchY=bounds.top+bounds.height()*.43f
@@ -280,6 +295,7 @@ class RealNativeJourneysTest{
    }
    try{edgeBack(android.view.MotionEvent.ACTION_CANCEL)}
    catch(failure:Throwable){
+    if(hardwareNonce!=null)throw failure
     // Alternate input path is diagnostic only. It must not make the test pass.
     val committed=runCatching{
      systemEdgeSwipe()
@@ -716,13 +732,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val triageOperation="n5_maintenance_triage"
   rule.onNodeWithTag("b5-select-record-"+savedReport.getString("id")).performScrollTo().assertHasClickAction().performClick()
   rule.onNodeWithTag("b5-open-action-"+triageOperation).performScrollTo().assertHasClickAction().performClick()
+  rule.waitUntil(5_000){rule.onAllNodes(hasTestTag("b5-action-dialog-"+triageOperation)).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("b5-action-dialog-"+triageOperation).assertIsDisplayed()
   val submitTriage=rule.onNodeWithTag("b5-submit-action-"+triageOperation)
-  submitTriage.assertExists().assertIsNotEnabled()
+  submitTriage.assertIsDisplayed().assertIsNotEnabled()
   rule.onNodeWithTag("b5-choice-priority-normal").performScrollTo().assertHasClickAction().performClick()
   fill("b5-field-note","Triage bailleur dans la fixture Android.")
   submitTriage.assertIsNotEnabled()
-  rule.onNodeWithTag("b5-confirm-action-"+triageOperation).performScrollTo().assertIsOff().performClick().assertIsOn()
-  submitTriage.performScrollTo().assertIsEnabled().performClick()
+  rule.onNodeWithTag("b5-confirm-action-"+triageOperation).assertIsDisplayed().assertIsOff().performClick().assertIsOn()
+  submitTriage.assertIsDisplayed().assertIsEnabled().performClick()
   visible("État: qualified")
   val inbox=api.b5Page(s,"n5_maintenance_inbox",JSONObject()).getJSONArray("rows")
   val triaged=(0 until inbox.length()).map{inbox.getJSONObject(it)}.single{it.getString("id")==savedReport.getString("id")}

@@ -334,8 +334,44 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
   MarketPhotoDialog(api,d,locale,detailPhoto,detailOrigin,externalLauncher){detail=null;detailPhoto=null;detailOrigin=null}
  }}
  if(loaded){page.actions.filter{!it.selected||selected.isNotBlank()}.forEach{a->TextButton(enabled=!busy,onClick={actionOp=a.op;values=emptyMap();confirmed=false},modifier=Modifier.testTag("b5-open-action-"+a.op)){Text(b5Label(locale,a.en,a.fr))}}
- page.actions.firstOrNull{it.op==actionOp&&(!it.selected||rows.any{row->row.optString("id")==selected})}?.let{a->Text(b5Label(locale,a.en,a.fr));a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),locale){values=values+(f.key to it);confirmed=false}};Row{Checkbox(checked=confirmed,onCheckedChange={confirmed=it},modifier=Modifier.testTag("b5-confirm-action-"+a.op));Text(b5Label(locale,"I confirm this action","Je confirme cette action"))}
- Button(modifier=Modifier.testTag("b5-submit-action-"+a.op),enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)},onClick={run{val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected);val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()};val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey="";message=(b5Label(locale,"Action confirmed by server","Action confirmée par le serveur"))+": "+result.optString("state");try{load()}catch(e:CancellationException){throw e}catch(e:Exception){loaded=false;rows=emptyList();selected="";actionOp=null}}}){Text(b5Label(locale,a.en,a.fr))};TextButton(onClick={actionOp=null}){Text(b5Label(locale,"Cancel","Annuler"))}}}
+ page.actions.firstOrNull{it.op==actionOp&&(!it.selected||rows.any{row->row.optString("id")==selected})}?.let{a->
+  val title=b5Label(locale,a.en,a.fr)
+  val enabled=!busy&&confirmed&&a.fields.all{f->val v=values[f.key].orEmpty();v.isNotBlank()&&(f.kind!="number"||(v.toLongOrNull()?:0)>0)}
+  val submit:()->Unit={run{
+   val input=b5Payload(a.fields,values);if(a.selected)input.put("record_id",selected)
+   val k=a.op+input.toString();if(pendingKey!=k||pendingId.isEmpty()){pendingKey=k;pendingId=UUID.randomUUID().toString()}
+   val result=call(a.op,input.put("event_id",pendingId).put("confirmed",true));pendingId="";pendingKey=""
+   message=b5Label(locale,"Action confirmed by server","Action confirmée par le serveur")+": "+result.optString("state")
+   try{load()}catch(e:CancellationException){throw e}catch(_:Exception){loaded=false;rows=emptyList();selected="";actionOp=null}
+  }}
+  val fields:@Composable ()->Unit={a.fields.forEach{f->B5Entry(f,values[f.key].orEmpty(),locale){values=values+(f.key to it);confirmed=false}}}
+  val consent:@Composable ()->Unit={
+   Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+    Checkbox(checked=confirmed,onCheckedChange={confirmed=it},modifier=Modifier.testTag("b5-confirm-action-"+a.op))
+    Text(b5Label(locale,"I confirm this action","Je confirme cette action"))
+   }
+  }
+  val commit:@Composable (Modifier)->Unit={m->Button(modifier=m.testTag("b5-submit-action-"+a.op),enabled=enabled,onClick=submit){Text(title)}}
+  if(a.op=="n5_maintenance_triage"){
+   val dismiss:()->Unit={if(!busy){actionOp=null;confirmed=false}}
+   Dialog(onDismissRequest=dismiss,properties=DialogProperties(securePolicy=SecureFlagPolicy.SecureOn,dismissOnClickOutside=false)){
+    Surface(Modifier.fillMaxWidth().fillMaxHeight(.86f).testTag("b5-action-dialog-"+a.op),shape=MaterialTheme.shapes.large){
+     Column(Modifier.fillMaxSize().padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+      Text(title,style=MaterialTheme.typography.titleLarge)
+      Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){fields()}
+      consent()
+      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       TextButton(onClick=dismiss,enabled=!busy,modifier=Modifier.heightIn(min=48.dp)){Text(b5Label(locale,"Cancel","Annuler"))}
+       commit(Modifier.weight(1f).heightIn(min=48.dp))
+      }
+     }
+    }
+   }
+  }else{
+   Text(title);fields();consent();commit(Modifier)
+   TextButton(onClick={actionOp=null}){Text(b5Label(locale,"Cancel","Annuler"))}
+  }
+ }}
  if(message.isNotEmpty())Text(message)
 }
 

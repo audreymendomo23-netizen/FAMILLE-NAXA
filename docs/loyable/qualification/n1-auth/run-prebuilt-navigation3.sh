@@ -7,16 +7,55 @@ cert=$(base64 -w0 "$RUNNER_TEMP/loyable-native.crt")
 adb install -t "$inputs/app.apk"
 adb install -t "$inputs/instrumentation.apk"
 logs=$(mktemp -d "$RUNNER_TEMP/loyable-instrumentation.XXXXXX")
-trap 'rm -rf "$logs"' EXIT
+gesture_pid=
+cleanup(){
+  if [[ -n "$gesture_pid" ]]; then
+    kill "$gesture_pid" 2>/dev/null || true
+    wait "$gesture_pid" 2>/dev/null || true
+  fi
+  rm -rf "$logs"
+}
+trap cleanup EXIT
 status=0
 tests=(architectureManagerAssociateRealJourneys b5OwnerPagesRealJourneys billingRealOwnerInteractions centralOperatorRealTotpProvisionAndRecovery propertyRealOwnerJourney publicMarketplaceSearchPhotoContactAndReturn tenantUniversalAccountAndMembership photoDetailNativeWindow livingOwnerDashboardCapture livingTenantDashboardCapture supportNativeTicketLifecycle encryptedCopyReadOnlyAndResponsive)
 for test in "${tests[@]}"; do
   cls=RealNativeJourneysTest
   if [[ "$test" == encryptedCopyReadOnlyAndResponsive ]]; then cls=OfflineResponsiveTest; fi
   echo "Executing isolated scenario: $test"
+  gesture_args=()
+  if [[ "$test" == publicMarketplaceSearchPhotoContactAndReturn ]]; then
+    nonce=$(python3 -c 'import secrets; print(secrets.token_hex(8))')
+    ready="$logs/gesture.ready"
+    python3 -u docs/loyable/qualification/n1-auth/emulator-predictive-back.py "$nonce" "$ready" \
+      >"$logs/gesture.log" 2>&1 &
+    gesture_pid=$!
+    for ((i=0;i<80;i++)); do
+      [[ -f "$ready" ]] && break
+      kill -0 "$gesture_pid" 2>/dev/null || break
+      sleep 0.1
+    done
+    if [[ ! -f "$ready" ]]; then
+      echo "LOYABLE_MARKET_BACK_INFRA ready=false"
+      status=1
+    fi
+    gesture_args=(-e loyableHardwareGesture "$nonce")
+  fi
   adb shell am instrument -w -r -e class "cm.naxa.loyable.$cls#$test" \
-    -e loyableFixture "$fixture" -e loyableCert "$cert" \
+    -e loyableFixture "$fixture" -e loyableCert "$cert" "${gesture_args[@]}" \
     cm.naxa.loyable.test/androidx.test.runner.AndroidJUnitRunner > "$logs/$test.log" 2>&1 || status=1
+  if [[ "$test" == publicMarketplaceSearchPhotoContactAndReturn && -n "$gesture_pid" ]]; then
+    for ((i=0;i<30;i++)); do
+      kill -0 "$gesture_pid" 2>/dev/null || break
+      sleep 0.1
+    done
+    kill "$gesture_pid" 2>/dev/null || true
+    if ! wait "$gesture_pid"; then
+      echo "LOYABLE_MARKET_BACK_INFRA helper_completed=false"
+      status=1
+    fi
+    grep -E '^LOYABLE_MARKET_BACK_(INFRA|TOUCH) [a-zA-Z0-9_= ]+$' "$logs/gesture.log" || true
+    gesture_pid=
+  fi
 done
 adb logcat -d -s LoyableQualification:E "*:S" || true
 mkdir -p "$out_dir"
