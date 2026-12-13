@@ -67,4 +67,19 @@ class BootikCashRecoveryInstrumentedTest {
    assertEquals("queued",dao.events("org","member","site").single().state)
   }
  }
+ @Test fun mixedAndCreditNeverEnterTheCashJournal()=runBlocking {
+  Room.inMemoryDatabaseBuilder(context,BootikLocalDatabase::class.java).build().withDb{db->
+   val dao=db.scoped()
+   val mixed=order(first).put("payments",org.json.JSONArray().put(JSONObject().put("method","orange_money")))
+   val credit=order(second).put("credit_due_date","2027-01-01")
+   for(payload in listOf(mixed,credit)){
+    val offline=BootikApi("",offlineDao=dao,networkAvailable={false})
+    val online=BootikApi("",offlineDao=dao,networkAvailable={true})
+    assertEquals("Connexion nécessaire",runCatching{offline.operation(session,"site","cash-action",payload)}.exceptionOrNull()?.message)
+    assertEquals("API BOOTIK non configurée",runCatching{online.operation(session,"site","cash-action",payload)}.exceptionOrNull()?.message)
+    assertTrue(dao.events("org","member","site").isEmpty())
+   }
+  }
+ }
+
 }

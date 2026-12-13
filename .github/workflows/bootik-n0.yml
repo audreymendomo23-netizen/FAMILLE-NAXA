@@ -59,6 +59,17 @@ jobs:
           cp docs/bootik-n0/fixed-rpc-v7/http.test.mjs "$RUNNER_TEMP/bootik-fixed-rpc/http.test.mjs"
           cd "$RUNNER_TEMP/bootik-fixed-rpc"
           node --test http.test.mjs
+      - name: Rehearse B2B schema and grants on the complete disposable database
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/b2b-delivery-documents.candidate.sql
+          ok="$(psql -h localhost -U postgres -Atq -v ON_ERROR_STOP=1 -c "select count(*)=4 and bool_and(c.relrowsecurity and c.relforcerowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='bootik' and c.relname like 'bk_b2b_%' and c.relkind='r'")"
+          test "$ok" = t
+          acl="$(psql -h localhost -U postgres -Atq -v ON_ERROR_STOP=1 -c "select has_function_privilege('service_role',p,'execute') and not has_function_privilege('anon',p,'execute') and not has_function_privilege('authenticated',p,'execute') from (values ('public.bootik_rpc_bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb)'::regprocedure)) f(p)")"
+          test "$acl" = t
+          echo BOOTIK_B2B_COMPLETE_SCHEMA_AND_ACL_PASS
   contracts:
     runs-on: ubuntu-24.04
     services:
@@ -114,10 +125,11 @@ jobs:
           fixture_dir="$RUNNER_TEMP/bootik-merchant-fixture"
           mkdir -p "$fixture_dir"
           npm install --prefix "$fixture_dir" --ignore-scripts --no-audit --no-fund pg@8.16.3
-          cp apps/server/bootik/{merchant-bridge.test.mjs,payment-worker.mjs} "$fixture_dir/"
+          cp apps/server/bootik/{merchant-bridge.test.mjs,merchant-http.test.mjs,payment-index.mjs,payment-worker.mjs} "$fixture_dir/"
           psql -h 127.0.0.1 -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f docs/bootik-n0/merchant-worker-bridge.sql
           psql -h 127.0.0.1 -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c "create role bootik_worker_fixture login inherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls password 'bootik-worker-test-only'; grant bootik_merchant_gateway to bootik_worker_fixture with inherit true, set false;"
           BOOTIK_MERCHANT_FIXTURE_ADMIN_URL=postgresql://postgres:test@127.0.0.1:5432/bootik_release_candidate BOOTIK_MERCHANT_FIXTURE_WORKER_URL=postgresql://bootik_worker_fixture:bootik-worker-test-only@127.0.0.1:5432/bootik_release_candidate node --test "$fixture_dir/merchant-bridge.test.mjs"
+          BOOTIK_MERCHANT_FIXTURE_ADMIN_URL=postgresql://postgres:test@127.0.0.1:5432/bootik_release_candidate BOOTIK_MERCHANT_FIXTURE_WORKER_URL=postgresql://bootik_worker_fixture:bootik-worker-test-only@127.0.0.1:5432/bootik_release_candidate node --test "$fixture_dir/merchant-http.test.mjs"
           dropdb -h localhost -U postgres bootik_release_candidate
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime, bootik_worker_fixture, bootik_merchant_gateway;'
       - name: Rehearse incremental network on isolated pre-network candidate

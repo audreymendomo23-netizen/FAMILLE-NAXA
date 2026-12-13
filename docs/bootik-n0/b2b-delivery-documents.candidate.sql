@@ -59,7 +59,8 @@ declare
  actor_role text; route uuid; driver uuid; ord uuid; seq integer; d date; territory_value text;
  received_name text; net numeric; returns_total numeric; seller boolean; buyer boolean; prev_rec numeric;
 begin
- if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') then
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') or
+    (k='document-issue' and p ? 'fiscal' and p->'fiscal' is distinct from 'false'::jsonb) then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
  end if;
  select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;

@@ -40,6 +40,8 @@ await db.exec('set role bootik_runtime');
 const proof=await fn(pod,drv);assert.equal(proof.proof_registered,true);
 assert.deepEqual(await fn(pod,drv),proof);await assert.rejects(fn({...pod,receiver:'Différent'},drv),status);
 await assert.rejects(fn(invoice,ret),forbidden);
+await assert.rejects(fn({...invoice,fiscal:true}),status);
+await assert.rejects(fn({...invoice,kind:'fiscal-invoice'}),status);
 const bill=await fn(invoice);assert.equal(bill.fiscal,false);assert.equal(bill.net_amount_fcfa,'2280');
 assert.deepEqual(await fn(invoice),bill);
 const lookup=await fn(req,ret);assert.deepEqual(lookup.billing,bill);assert.equal(lookup.proof.receiver,undefined);

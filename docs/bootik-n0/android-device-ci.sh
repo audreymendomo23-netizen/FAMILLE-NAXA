@@ -77,7 +77,7 @@ instrument() {
     [[ "$count" =~ ^[0-9]+$ ]] && (( count >= minimum )) || die "Insufficient or missing test count: $output"
   }
   run_tests "$report/bootik-instrumentation.txt" 18
-  run_tests "$report/bootik-cash-recovery.txt" 2 -e class cm.naxa.bootik.BootikCashRecoveryInstrumentedTest
+  run_tests "$report/bootik-cash-recovery.txt" 3 -e class cm.naxa.bootik.BootikCashRecoveryInstrumentedTest
   for size in 640x1136 1600x1200; do
     adb shell wm size "$size"
     adb shell wm density 320

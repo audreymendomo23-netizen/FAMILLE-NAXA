@@ -6,10 +6,11 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  const paymentDb=new pg.Pool({connectionString:process.env.BOOTIK_TEST_PAYMENT_URL});
  const one=async(q,p=[]) => (await admin.query(q,p)).rows[0];
  const securityDb=new pg.Pool({connectionString:process.env.BOOTIK_SECURITY_DATABASE_URL});const handle=createBootikService(db,{securityDb});
+ let lostCashResponseId=null,cashResponseDrops=0;
  const srv=createServer({key:readFileSync('/tmp/bootik-test-key.pem'),cert:readFileSync('/tmp/bootik-test-cert.pem')},async(req,res)=>{
   const h={'Access-Control-Allow-Origin':'http://127.0.0.1:4173','Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Content-Type':'application/json'};
   if(req.method==='OPTIONS'){res.writeHead(204,h).end();return}
-  try{let raw='';for await(const c of req)raw+=c;const x=await handle(req.url.slice(1),JSON.parse(raw),String(req.headers.authorization||'').replace(/^Bearer /,''));res.writeHead(x.status,h).end(x.status===204?'':JSON.stringify(x.body))}catch{res.writeHead(400,h).end('{}')}
+  try{let raw='';for await(const c of req)raw+=c;const body=JSON.parse(raw);const x=await handle(req.url.slice(1),body,String(req.headers.authorization||'').replace(/^Bearer /,''));if(lostCashResponseId&&req.url==='/operation'&&body.app_id==='BOOTIK'&&body.action==='cash-action'&&body.payload?.kind==='checkout'&&body.payload.request_id===lostCashResponseId&&x.status===200&&x.body.result.checkout_id===lostCashResponseId){cashResponseDrops++;lostCashResponseId=null;res.destroy();return}res.writeHead(x.status,h).end(x.status===204?'':JSON.stringify(x.body))}catch{res.writeHead(400,h).end('{}')}
  });
  let browser;
  try{
@@ -223,7 +224,8 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByLabel('Espèces remises FCFA',{exact:true}).and(page.locator(':visible')).fill('1000');
  await context.setOffline(true);await page.getByRole('button',{name:'Valider le panier espèces',exact:true}).click();await visibleText(/Brouillon caisse enregistré localement/).waitFor();assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[b])).quantity_on_hand),cashBefore);
  await go('stock');await visibleText(/1 en attente ·/).waitFor();await context.setOffline(false);await page.getByRole('button',{name:'Synchroniser',exact:true}).click();await visibleText(/0 en attente ·/).waitFor();assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[b])).quantity_on_hand),cashBefore-1);
- await go('cash');await page.getByRole('button',{name:'Valider le panier espèces',exact:true}).click();
+ await go('cash');const sentCashTemplate=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/operation'&&request.postDataJSON()?.action==='cash-action'&&request.postDataJSON()?.payload?.kind==='checkout');await page.getByRole('button',{name:'Valider le panier espèces',exact:true}).click();
+ const cashTemplate=(await sentCashTemplate).postDataJSON().payload;
  await visibleText(/Vente caisse confirmée. Monnaie à rendre : 250 FCFA/).waitFor();assert.equal(Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[b])).quantity_on_hand),cashBefore-1);
  await page.getByRole('button',{name:'Exporter le reçu PDF',exact:true}).waitFor();
  const receiptDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter le reçu PDF',exact:true}).click();assert.match((await receiptDownload).suggestedFilename(),/^BK-.*\.pdf$/);
@@ -285,6 +287,60 @@ test('Chromium real API, session, trial, persistent offline queue, payment and s
  await page.getByLabel('Transfert à réceptionner',{exact:true}).and(page.locator(':visible')).selectOption(transfer.id);await page.getByLabel('Quantité reçue',{exact:true}).and(page.locator(':visible')).fill('1');await page.getByLabel('Motif transfert',{exact:true}).and(page.locator(':visible')).fill('Réception navigateur');await page.getByRole('button',{name:'Confirmer la réception',exact:true}).click();
  await visibleText('Réception confirmée. Actualisez le catalogue et les transferts.',{exact:true}).waitFor();
  const received=await one('select quantity_on_hand,unit_cost_fcfa from bootik.bk_inventory_balances where item_id=$1 and location_id=$2',[imported.id,other]);assert.equal(Number(received.quantity_on_hand),1);assert.equal(Number(received.unit_cost_fcfa),100);
+ // Android-shaped authenticated HTTPS: commit in SQL, then deliberately lose only the response.
+ const installation=randomUUID();
+ const authRequest=async(route,data)=>{
+  const res=await context.request.post('https://127.0.0.1:8787/'+route,{data:{app_id:'BOOTIK',installation_id:installation,...data}});
+  assert.equal(res.status(),200);const lease=await res.json();
+  assert.equal(lease.organization_id,o);assert.equal(lease.member_id,u);assert.ok(lease.access_token);
+  return lease;
+ };
+ let lease=await authRequest('login',{identifier,password:'browser-test-only',platform:'android',remember_device:true});
+ assert.ok(lease.refresh_token);
+ const sendCash=payload=>context.request.post('https://127.0.0.1:8787/operation',{headers:{Authorization:'Bearer '+lease.access_token},data:{app_id:'BOOTIK',site_id:s,action:'cash-action',payload},maxRetries:0});
+ const cashRequestResult=async(payload,key,id)=>{
+  const res=await sendCash(payload);assert.equal(res.status(),200);
+  const envelope=await res.json();
+  assert.equal(envelope.app_id,'BOOTIK');assert.equal(envelope.organization_id,o);assert.equal(envelope.member_id,u);assert.equal(envelope.site_id,s);
+  assert.equal(envelope.action,'cash-action');assert.equal(envelope.state,'acknowledged');assert.equal(envelope.result[key],id);
+  return envelope.result;
+ };
+ const lostRegister=randomUUID(),lostSession=randomUUID();
+ await cashRequestResult({kind:'register',activity_id:v,request_id:lostRegister,code:'RESPONSE-LOSS',name:'Recette reprise caisse'},'register_id',lostRegister);
+ await cashRequestResult({kind:'open',activity_id:v,request_id:lostSession,register_id:lostRegister,opening_float_fcfa:0},'session_id',lostSession);
+ const cashLines=cashTemplate.lines.filter(line=>line.item_id===i);
+ assert.equal(cashLines.length,1,'checkout must include the expected synthetic item');
+ assert.ok(cashTemplate.payments===undefined||cashTemplate.payments.every(part=>part.method==='cash'));
+ assert.ok(cashTemplate.credit_due_date==null);
+ const lostId=randomUUID(),newId=randomUUID();
+ const subject={...cashTemplate,lines:cashLines,session_id:lostSession,request_id:lostId};
+ const balance=async()=>Number((await one('select quantity_on_hand from bootik.bk_inventory_balances where id=$1',[b])).quantity_on_hand);
+ const countCheckouts=async()=>Number((await one('select count(*) from bootik.bk_cash_checkouts where session_id=$1',[lostSession])).count);
+ const expectedDelta=cashLines.reduce((sum,line)=>sum+line.quantity,0);
+ const start=await balance();
+ assert.ok(start>=2*expectedDelta);assert.equal(await countCheckouts(),0);
+ lostCashResponseId=lostId;
+ await assert.rejects(sendCash(subject),/ECONNRESET|socket hang up/i);
+ assert.equal(cashResponseDrops,1);assert.equal(lostCashResponseId,null);
+ // Independent admin connection sees the write before any retry.
+ const committed=await one('select result from bootik.bk_cash_operation_receipts where id=$1 and organization_id=$2 and location_id=$3 and actor=$4',[lostId,o,s,u]);
+ assert.equal(committed.result.checkout_id,lostId);assert.equal(await balance(),start-expectedDelta);assert.equal(await countCheckouts(),1);
+ const persisted=await one('select receipt_snapshot,payment_parts from bootik.bk_cash_checkouts where id=$1',[lostId]);
+ assert.deepEqual(persisted.payment_parts.map(part=>part.method),['cash']);
+ assert.equal(persisted.receipt_snapshot.number,'BK-'+lostId.toUpperCase());
+ lease=await authRequest('refresh',{refresh_token:lease.refresh_token});
+ const replayed=await cashRequestResult(subject,'checkout_id',lostId);
+ assert.deepEqual(replayed,committed.result);assert.equal(await countCheckouts(),1);assert.equal(await balance(),start-expectedDelta);
+ const altered=await sendCash({...subject,tender_fcfa:subject.tender_fcfa+1});
+ assert.ok(altered.status()>=400,'same UUID with altered payload must refuse');
+ assert.equal(await countCheckouts(),1);assert.equal(await balance(),start-expectedDelta);
+ await cashRequestResult({...subject,request_id:newId},'checkout_id',newId);
+ assert.equal(await countCheckouts(),2);assert.equal(await balance(),start-2*expectedDelta);
+ const separate=await one('select receipt_snapshot,payment_parts from bootik.bk_cash_checkouts where id=$1',[newId]);
+ assert.equal(separate.receipt_snapshot.number,'BK-'+newId.toUpperCase());
+ assert.deepEqual(separate.payment_parts.map(part=>part.method),['cash']);
+ console.log('BOOTIK_CONNECTED_CASH_POST_COMMIT_RECOVERY_PASS');
+
  await go('profile');await page.getByRole('button',{name:'Se déconnecter',exact:true}).click();await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  await page.setViewportSize({width:1280,height:800});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
