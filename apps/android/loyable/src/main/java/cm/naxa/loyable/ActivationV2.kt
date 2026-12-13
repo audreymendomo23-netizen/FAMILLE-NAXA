@@ -8,6 +8,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -38,14 +42,19 @@ internal fun validActivationPassword(value:String):Boolean =
  var message by remember{mutableStateOf("")}
  val scope=rememberCoroutineScope()
  Dialog(onDismissRequest={if(!busy)onClose()}){
-  Surface(shape=MaterialTheme.shapes.large){
+  Surface(Modifier.fillMaxWidth().testTag("activation-panel"),shape=MaterialTheme.shapes.extraLarge){
    Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
-    Text(if(review)"Vérification nécessaire" else if(ticket==null)"Première connexion" else "Personnalisez vos accès",style=MaterialTheme.typography.headlineSmall)
+    if(!review)Surface(shape=MaterialTheme.shapes.small,color=MaterialTheme.colorScheme.primaryContainer,
+     contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+     Text(if(ticket==null)"Étape 1 sur 2 · Code temporaire" else "Étape 2 sur 2 · Nouveaux accès",
+      Modifier.padding(horizontal=10.dp,vertical=5.dp).testTag("activation-step"),style=MaterialTheme.typography.labelLarge)
+    }
+    Text(if(review)"Vérification nécessaire" else if(ticket==null)"Première connexion" else "Personnalisez vos accès",Modifier.semantics{heading()},style=MaterialTheme.typography.headlineSmall)
     if(!review){
-     OutlinedTextField(id,{id=it.take(49)},label={Text(if(ticket==null)"Identifiant initial" else "Nouvel identifiant")},enabled=!busy,singleLine=true,modifier=Modifier.fillMaxWidth().testTag("activation-id"))
+     OutlinedTextField(id,{id=it.take(49)},label={Text(if(ticket==null)"Identifiant initial" else "Nouvel identifiant")},enabled=!busy,supportingText={Text("Commencez par LY-")},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("activation-id"))
      if(ticket==null){
-      OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text("Code temporaire")},enabled=!busy,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword),visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-code"))
-      Button(enabled=!busy&&canonicalActivationLogin(id)!=null&&code.length==6,modifier=Modifier.fillMaxWidth(),onClick={
+      OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text("Code temporaire")},enabled=!busy,supportingText={Text("6 chiffres")},singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword),visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-code"))
+      Button(enabled=!busy&&canonicalActivationLogin(id)!=null&&code.length==6,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("activation-primary"),onClick={
        busy=true;message="";val supplied=code;code=""
        scope.launch{try{
         val r=withContext(Dispatchers.IO){api.beginActivation(id,supplied)}
@@ -55,9 +64,9 @@ internal fun validActivationPassword(value:String):Boolean =
        }catch(e:CancellationException){throw e}catch(_:Exception){message="Activation indisponible. Réessayez."}finally{busy=false}}
       }){Text("Continuer")}
      }else{
-      OutlinedTextField(password,{password=it.take(128)},label={Text("Nouveau mot de passe")},enabled=!busy,singleLine=true,visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-password"))
-      OutlinedTextField(confirmation,{confirmation=it.take(128)},label={Text("Confirmer le mot de passe")},enabled=!busy,singleLine=true,visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-confirm"))
-      Button(enabled=!busy&&canonicalActivationLogin(id)!=null&&validActivationPassword(password)&&password==confirmation,modifier=Modifier.fillMaxWidth(),onClick={
+      OutlinedTextField(password,{password=it.take(128)},label={Text("Nouveau mot de passe")},enabled=!busy,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),supportingText={Text("8 à 64 caractères")},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-password"))
+      OutlinedTextField(confirmation,{confirmation=it.take(128)},label={Text("Confirmer le mot de passe")},enabled=!busy,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Password),visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("activation-confirm"))
+      Button(enabled=!busy&&canonicalActivationLogin(id)!=null&&validActivationPassword(password)&&password==confirmation,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("activation-primary"),onClick={
        if(android.os.SystemClock.elapsedRealtime()>=expiry){ticket=null;password="";confirmation="";message="Autorisation expirée. Demandez un nouveau code."}
        else {
         val proof=ticket!!;val chosen=id;val pw=password;val confirm=confirmation;busy=true;message=""
@@ -74,8 +83,13 @@ internal fun validActivationPassword(value:String):Boolean =
       }){Text("Activer mon compte")}
      }
     }
-    if(message.isNotEmpty())Text(message)
-    TextButton(enabled=!busy,onClick=onClose){Text("Retour à la connexion")}
+    if(busy)LinearProgressIndicator(Modifier.fillMaxWidth().testTag("activation-working"))
+    if(message.isNotEmpty())Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.medium,
+     color=MaterialTheme.colorScheme.errorContainer,contentColor=MaterialTheme.colorScheme.onErrorContainer){
+     Text(message,Modifier.fillMaxWidth().padding(12.dp).testTag("activation-message").semantics{liveRegion=LiveRegionMode.Polite},
+      style=MaterialTheme.typography.bodyMedium)
+    }
+    TextButton(enabled=!busy,onClick=onClose,modifier=Modifier.heightIn(min=48.dp).testTag("activation-back")){Text("Retour à la connexion")}
    }
   }
  }

@@ -14,6 +14,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -131,6 +133,7 @@ internal class TenantMaintenanceDraft {
 @Composable private fun TenantHousingCards(shared:TenantDossierReadState,locale:String,modifier:Modifier=Modifier){
  val rows=shared.rows.value
  var selectedId by remember{mutableStateOf("")}
+ var showArchive by remember{mutableStateOf(false)}
  val today=LocalDate.now(ZoneId.of("Africa/Douala"))
  val labels=when(locale){
   "en"->listOf("No property linked","Your property will appear here once it is linked to your account.","Properties unavailable","We couldn’t load the properties linked to your account.","Landlord","Lease period")
@@ -153,7 +156,8 @@ internal class TenantMaintenanceDraft {
     }
    }
    !shared.loaded.value->LivingListSkeleton()
-   else->rows.sortedWith(compareBy<JSONObject>{tenantLeasePhase(it,today).ordinal}.thenBy{val date=tenantLeaseDate(it,"starts_on")?.toEpochDay();if(tenantLeasePhase(it,today)==TenantLeasePhase.UPCOMING)date?:Long.MAX_VALUE else date?.let{-it}?:Long.MAX_VALUE}).forEach{row->
+   else->{
+    @Composable fun HousingCard(row:JSONObject){
     val id=row.getString("lease_id")
     key(id){OutlinedCard(onClick={selectedId=id},modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("tenant-housing-property")){
      Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
@@ -164,6 +168,32 @@ internal class TenantMaintenanceDraft {
       Text(when(locale){"en"->"View lease details";"ar"->"عرض تفاصيل العقد";"ff-CM"->"Hollu konngol";else->"Voir les détails du bail"},style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.secondary)
      }
     }}
+   }
+    val sorted=rows.sortedWith(compareBy<JSONObject>{tenantLeasePhase(it,today).ordinal}.thenBy{val date=tenantLeaseDate(it,"starts_on")?.toEpochDay();if(tenantLeasePhase(it,today)==TenantLeasePhase.UPCOMING)date?:Long.MAX_VALUE else date?.let{-it}?:Long.MAX_VALUE})
+    val current=sorted.filter{tenantLeasePhase(it,today) in setOf(TenantLeasePhase.ACTIVE,TenantLeasePhase.UPCOMING)}
+    val archive=sorted.filter{tenantLeasePhase(it,today) in setOf(TenantLeasePhase.ENDED,TenantLeasePhase.CLOSED)}
+    val unknown=sorted.filter{tenantLeasePhase(it,today)==TenantLeasePhase.UNKNOWN}
+    val words=when(locale){
+     "en"->listOf("Current and upcoming leases","Show previous leases","Hide previous leases","Leases to review")
+     "ar"->listOf("العقود الحالية والقادمة","عرض العقود السابقة","إخفاء العقود السابقة","عقود تحتاج إلى مراجعة")
+     "ff-CM"->listOf("Konngol jooni e garowol","Hollu konngol ɓennungol","Suuɗu konngol ɓennungol","Konngol ƴeewteteengol")
+     else->listOf("Baux actifs et à venir","Voir les anciens baux","Masquer les anciens baux","Baux à vérifier")
+    }
+    if(current.isNotEmpty()){
+     Text(words[0],Modifier.semantics{heading()},style=MaterialTheme.typography.titleSmall)
+     current.forEach{HousingCard(it)}
+    }
+    if(unknown.isNotEmpty()){
+     Text(words[3],Modifier.semantics{heading()},style=MaterialTheme.typography.titleSmall)
+     unknown.forEach{HousingCard(it)}
+    }
+    if(archive.isNotEmpty()){
+     val onlyArchive=current.isEmpty()&&unknown.isEmpty()
+     if(!onlyArchive)TextButton(onClick={showArchive=!showArchive},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("tenant-housing-archive-toggle")){
+      Text(words[if(showArchive)2 else 1]+" ("+archive.size+")")
+     }
+     if(showArchive||onlyArchive)archive.forEach{HousingCard(it)}
+    }
    }
   }
   }
@@ -215,7 +245,7 @@ private fun leasePeriod(row:JSONObject,locale:String):String?{
    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal=12.dp).verticalScroll(rememberScrollState()),
     verticalArrangement=Arrangement.spacedBy(8.dp)){
     TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).testTag("tenant-property-detail-back")){Text(words[0])}
-    Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title"))
+    Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title").semantics{heading()})
     TenantLeaseBadge(tenantLeasePhase(row,today),locale)
     row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{rent->
      Surface(Modifier.fillMaxWidth().testTag("tenant-property-monthly-rent"),shape=MaterialTheme.shapes.large,

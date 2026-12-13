@@ -14,12 +14,26 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -82,10 +96,25 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
  }
  Dialog(onDismissRequest={dismiss()},properties=DialogProperties(securePolicy=SecureFlagPolicy.SecureOn)){
   Surface(shape=MaterialTheme.shapes.large){
-   Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Text(labels[0],style=MaterialTheme.typography.titleLarge)
-    AndroidView(factory={previewView},modifier=Modifier.fillMaxWidth().aspectRatio(1f).testTag("living-camera-preview"))
-    if(!ready||busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+   val frameMax=(LocalConfiguration.current.screenHeightDp.dp-252.dp).coerceIn(112.dp,340.dp)
+   Column(
+    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(14.dp),
+    horizontalAlignment=Alignment.CenterHorizontally,
+    verticalArrangement=Arrangement.spacedBy(8.dp),
+   ){
+    Text(labels[0],style=MaterialTheme.typography.titleMedium,modifier=Modifier.fillMaxWidth())
+    Text(labels[5],style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.fillMaxWidth())
+    Box(
+     Modifier.widthIn(max=frameMax).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(Color.Black),
+    ){
+     AndroidView(factory={previewView},modifier=Modifier.matchParentSize().testTag("living-camera-preview"))
+     ProfileCameraFrame(Modifier.matchParentSize())
+    }
+    if(!ready||busy){
+     LinearProgressIndicator(Modifier.fillMaxWidth())
+     Text(if(busy)labels[7] else labels[6],style=MaterialTheme.typography.bodySmall,
+      modifier=Modifier.fillMaxWidth().semantics{liveRegion=LiveRegionMode.Polite})
+    }
     Button(enabled=ready&&!busy,onClick={
      if(!allowed())return@Button
      busy=true
@@ -112,8 +141,31 @@ private fun profileCameraOwner(context:Context):LifecycleOwner? =
        override fun onError(exception:ImageCaptureException){main.execute{if(allowed()){busy=false;failure()}}}
       })
      }catch(_:Exception){busy=false;if(allowed())failure()}
-    },modifier=Modifier.fillMaxWidth().testTag("living-camera-capture")){Text(labels[3])}
-    TextButton(onClick={dismiss()},modifier=Modifier.fillMaxWidth().testTag("living-camera-close")){Text(labels[4])}
+    },modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-camera-capture")){Text(labels[3])}
+    TextButton(onClick={dismiss()},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-camera-close")){Text(labels[4])}
+   }
+  }
+ }
+}
+
+// Decorative only. The centred square matches the crop direction without suggesting an exact bitmap crop.
+@Composable
+private fun ProfileCameraFrame(modifier:Modifier){
+ Canvas(modifier){
+  val inset=size.minDimension*.13f
+  val leg=size.minDimension*.11f
+  val left=inset;val right=size.width-inset
+  val top=inset;val bottom=size.height-inset
+  val corners=listOf(
+   Triple(Offset(left,top),Offset(left+leg,top),Offset(left,top+leg)),
+   Triple(Offset(right,top),Offset(right-leg,top),Offset(right,top+leg)),
+   Triple(Offset(left,bottom),Offset(left+leg,bottom),Offset(left,bottom-leg)),
+   Triple(Offset(right,bottom),Offset(right-leg,bottom),Offset(right,bottom-leg)),
+  )
+  for((corner,horizontal,vertical) in corners){
+   for(edge in listOf(horizontal,vertical)){
+    drawLine(Color.Black.copy(alpha=.68f),corner,edge,5.dp.toPx(),StrokeCap.Round)
+    drawLine(Color.White,corner,edge,2.dp.toPx(),StrokeCap.Round)
    }
   }
  }

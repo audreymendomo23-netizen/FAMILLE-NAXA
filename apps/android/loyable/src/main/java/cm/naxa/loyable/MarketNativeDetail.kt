@@ -6,6 +6,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,6 +70,8 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  fun t(fr:String,en:String,ar:String)=when(locale){"en"->en;"ar"->ar;else->fr}
  var photos by remember{mutableStateOf<List<Bitmap>>(emptyList())}
  var photosFinished by remember{mutableStateOf(false)}
+ var photoLoadFailed by remember{mutableStateOf(false)}
+ var photoAttempt by remember{mutableIntStateOf(0)}
  var message by remember{mutableStateOf("")}
  var opened by remember{mutableStateOf(false)}
  var busy by remember{mutableStateOf(false)}
@@ -79,14 +83,19 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
  fun valOf(k:String)=if(d.isNull(k))"" else d.optString(k)
  fun launchIntent(intent:Intent){try{if(externalLauncher!=null)externalLauncher(intent) else context.startActivity(intent)}catch(_:Exception){message=t("Application indisponible.","Application unavailable.","التطبيق غير متاح")}}
  fun wa(number:String,body:String)=Uri.parse("https://wa.me/"+number.filter{it in '0'..'9'}+"?text="+Uri.encode(body))
- LaunchedEffect(id){
-  photos=withContext(Dispatchers.IO){try{
+ LaunchedEffect(id,photoAttempt){
+  photosFinished=false
+  photoLoadFailed=false
+  val (loaded,failed)=withContext(Dispatchers.IO){try{
    val rows=api.marketPublicPhoto(id).getJSONArray("rows")
-   (0 until minOf(rows.length(),6)).mapNotNull{i->
+   val loadedPhotos=(0 until minOf(rows.length(),6)).mapNotNull{i->
     try{decodeMarketPhoto(api.marketPublicPhoto(id,rows.getJSONObject(i).getString("id")),1600)}
     catch(e:CancellationException){throw e}catch(_:Exception){null}
    }
-  }catch(e:CancellationException){throw e}catch(_:Exception){emptyList()}}
+   loadedPhotos to (rows.length()>0&&loadedPhotos.isEmpty())
+  }catch(e:CancellationException){throw e}catch(_:Exception){emptyList<Bitmap>() to true}}
+  photos=loaded
+  photoLoadFailed=failed
   photosFinished=true
  }
  val cover=if(photosFinished)photos.firstOrNull() else preview
@@ -142,7 +151,7 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
     Text(d.optString("title"),style=MaterialTheme.typography.headlineSmall,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.testTag("living-market-title-"+id))
     val rent=d.optLong("rent",-1L)
-    Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-market-rent"))
+    Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.primary,modifier=Modifier.testTag("living-market-rent"))
     if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA",style=MaterialTheme.typography.bodyMedium)
    }
   }
@@ -198,16 +207,26 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
    }
   }
   if(message.isNotBlank())Text(message)
-  val secondary=photos.drop(1)
+  val secondary=photos
   var galleryOpen by remember(id){mutableStateOf(false)}
-  if(secondary.isNotEmpty()){
+  if(secondary.size>1){
    OutlinedButton(onClick={galleryOpen=!galleryOpen},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-gallery")){
-    Text(if(galleryOpen)t("Réduire la galerie","Hide gallery","طي المعرض") else t("Voir les autres photos","See more photos","عرض الصور الأخرى")+" ("+secondary.size+")")
+    Text(if(galleryOpen)t("Réduire la galerie","Hide gallery","طي المعرض") else t("Voir les photos","View photos","عرض الصور")+" ("+secondary.size+")")
    }
-   if(galleryOpen)secondary.forEachIndexed{index,bitmap->key(index){
-    Image(bitmap.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن")+" "+(index+2),
-     modifier=Modifier.fillMaxWidth().heightIn(max=220.dp).clip(MaterialTheme.shapes.medium),contentScale=ContentScale.Fit)
-   }}
+   if(galleryOpen){
+    val pager=rememberPagerState(pageCount={secondary.size})
+    fun goTo(page:Int){
+     if(page in secondary.indices)scope.launch{if(motion)pager.animateScrollToPage(page) else pager.scrollToPage(page)}
+    }
+    HorizontalPager(state=pager,modifier=Modifier.fillMaxWidth().heightIn(max=300.dp).aspectRatio(4f/3f).clip(MaterialTheme.shapes.large).testTag("living-market-photo-pager")){page->
+     Image(secondary[page].asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن")+" "+(page+1),modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
+    }
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+     TextButton(onClick={goTo(pager.currentPage-1)},enabled=pager.currentPage>0,modifier=Modifier.heightIn(min=48.dp).weight(1f)){Text(t("Précédente","Previous","السابقة"))}
+     Text((pager.currentPage+1).toString()+" / "+secondary.size,style=MaterialTheme.typography.labelMedium)
+     TextButton(onClick={goTo(pager.currentPage+1)},enabled=pager.currentPage<secondary.lastIndex,modifier=Modifier.heightIn(min=48.dp).weight(1f)){Text(t("Suivante","Next","التالية"))}
+    }
+   }
   }
   }
  }
