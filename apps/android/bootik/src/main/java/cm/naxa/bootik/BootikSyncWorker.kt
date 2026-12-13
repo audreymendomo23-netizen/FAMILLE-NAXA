@@ -13,6 +13,7 @@ internal object BootikSync {
  @Volatile private var active:BootikSyncScope?=null
  @Volatile private var automaticScope:BootikSyncScope?=null
  private val lock=Mutex()
+ suspend fun <T> exclusiveOutbox(block:suspend ()->T):T=lock.withLock{block()}
  fun activate(scope:BootikSyncScope){active=scope}
  fun deactivate(scope:BootikSyncScope){if(active===scope)active=null;if(automaticScope===scope)automaticScope=null}
  fun setAutomatic(scope:BootikSyncScope,enabled:Boolean){if(enabled&&authorized(scope))automaticScope=scope else if(automaticScope===scope)automaticScope=null}

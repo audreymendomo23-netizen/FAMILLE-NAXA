@@ -74,6 +74,11 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
    if(cacheable)dao.catalog(session.organization,cacheMember,cacheKey)?.let{return JSONObject(it.itemsJson)}
    error("Connexion nécessaire")
   }
+  if(dao!=null&&action=="cash-action"&&BootikBusinessDraft.policy(action,payload)!=null){
+   return BootikCashRecovery.submit(dao,session,site,payload){sale->
+    request("operation",JSONObject().put("site_id",site).put("action",action).put("payload",sale),session.token)
+   }
+  }
   if(dao!=null&&session.scopeStamp.matches(Regex("[0-9a-f]{32}"))){
    val policy=BootikBusinessDraft.policy(action,payload)
    if(policy!=null){val draft=JSONObject().put("_bootik_action",action).put("payload",JSONObject(payload.toString())).put("scopeStamp",session.scopeStamp)

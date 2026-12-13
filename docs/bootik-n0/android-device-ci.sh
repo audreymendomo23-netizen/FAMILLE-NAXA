@@ -77,6 +77,7 @@ instrument() {
     [[ "$count" =~ ^[0-9]+$ ]] && (( count >= minimum )) || die "Insufficient or missing test count: $output"
   }
   run_tests "$report/bootik-instrumentation.txt" 18
+  run_tests "$report/bootik-cash-recovery.txt" 2 -e class cm.naxa.bootik.BootikCashRecoveryInstrumentedTest
   for size in 640x1136 1600x1200; do
     adb shell wm size "$size"
     adb shell wm density 320
@@ -85,7 +86,7 @@ instrument() {
     run_tests "$report/bootik-responsive-$size.txt" 1 -e class 'cm.naxa.bootik.AppShellInstrumentedTest#compactAndWideLoginControlsRemainReachable'
   done
   printf 'source_sha=%s\nrun_id=%s\nrun_attempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$report/provenance.txt"
-  (cd "$report"; sha256sum bootik-instrumentation.txt bootik-responsive-640x1136.txt bootik-responsive-1600x1200.txt provenance.txt > SHA256SUMS; sha256sum --check SHA256SUMS)
+  (cd "$report"; sha256sum bootik-instrumentation.txt bootik-cash-recovery.txt bootik-responsive-640x1136.txt bootik-responsive-1600x1200.txt provenance.txt > SHA256SUMS; sha256sum --check SHA256SUMS)
   echo BOOTIK_ANDROID_INSTRUMENTATION_PASS
 }
 case "$1" in prepare) prepare;; instrument) instrument;; *) die 'Unknown phase';; esac

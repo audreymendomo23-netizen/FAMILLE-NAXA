@@ -110,8 +110,16 @@ jobs:
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c 'grant execute on function bootik.bk_consignment_return(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;'
           psql -h localhost -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -Atq -F '|' -f docs/bootik-n0/hosted-preflight.sql > "$RUNNER_TEMP/bootik-candidate-restored.txt"
           awk -F '|' 'NF != 2 || $2 != "t" || seen[$1]++ {bad=1} END {exit (bad || NR != 13)}' "$RUNNER_TEMP/bootik-candidate-restored.txt"
+          # Sandbox only: the existing payment role stays NOLOGIN. Test a separate TCP principal.
+          fixture_dir="$RUNNER_TEMP/bootik-merchant-fixture"
+          mkdir -p "$fixture_dir"
+          npm install --prefix "$fixture_dir" --ignore-scripts --no-audit --no-fund pg@8.16.3
+          cp apps/server/bootik/{merchant-bridge.test.mjs,payment-worker.mjs} "$fixture_dir/"
+          psql -h 127.0.0.1 -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -f docs/bootik-n0/merchant-worker-bridge.sql
+          psql -h 127.0.0.1 -U postgres -d bootik_release_candidate -v ON_ERROR_STOP=1 -c "create role bootik_worker_fixture login inherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls password 'bootik-worker-test-only'; grant bootik_merchant_gateway to bootik_worker_fixture with inherit true, set false;"
+          BOOTIK_MERCHANT_FIXTURE_ADMIN_URL=postgresql://postgres:test@127.0.0.1:5432/bootik_release_candidate BOOTIK_MERCHANT_FIXTURE_WORKER_URL=postgresql://bootik_worker_fixture:bootik-worker-test-only@127.0.0.1:5432/bootik_release_candidate node --test "$fixture_dir/merchant-bridge.test.mjs"
           dropdb -h localhost -U postgres bootik_release_candidate
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime;'
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'drop role bootik_runtime, bootik_security_runtime, bootik_provision_runtime, bootik_payment_runtime, bootik_refund_runtime, bootik_worker_fixture, bootik_merchant_gateway;'
       - name: Rehearse incremental network on isolated pre-network candidate
         env:
           PGPASSWORD: test
@@ -256,6 +264,14 @@ jobs:
           path: ${{ runner.temp }}/bootik-visual/
           if-no-files-found: error
           retention-days: 2
+      - name: Rehearse B2B delivery and internal documents on synthetic PostgreSQL
+        run: |
+          set -euo pipefail
+          fixture_dir="$RUNNER_TEMP/bootik-b2b-fixture"
+          mkdir -p "$fixture_dir"
+          npm install --prefix "$fixture_dir" --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.3.14
+          cp docs/bootik-n0/b2b-delivery-documents.{candidate.sql,fixture.sql,test.mjs} "$fixture_dir/"
+          node --test "$fixture_dir/b2b-delivery-documents.test.mjs"
       # Deno must run after npm/Playwright: its npm resolver must not mutate the monorepo workspace before the Node recipes.
       - uses: denoland/setup-deno@v2
         with:

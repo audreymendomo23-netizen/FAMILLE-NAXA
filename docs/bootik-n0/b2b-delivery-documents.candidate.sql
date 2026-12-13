@@ -1,0 +1,159 @@
+-- Signed-off fiscal integration is intentionally not part of this candidate.
+-- Applies only after the existing BOOTIK B2B fulfillment migration.
+begin;
+create table bootik.bk_b2b_delivery_routes (
+ id uuid primary key, app_id uuid not null, seller_org uuid not null, seller_site uuid not null,
+ seller_activity uuid not null, driver uuid not null references auth.users(id),
+ delivery_date date not null, territory text not null check(length(territory) between 1 and 100)
+);
+create table bootik.bk_b2b_delivery_stops (
+ route_id uuid not null references bootik.bk_b2b_delivery_routes(id),
+ position integer not null check(position between 1 and 250),
+ order_id uuid not null unique references bootik.bk_trade_fulfillment(order_id),
+ primary key(route_id,position), unique(route_id,order_id)
+);
+create table bootik.bk_b2b_delivery_proofs (
+ order_id uuid primary key, route_id uuid not null, driver uuid not null references auth.users(id),
+ receiver text not null check(length(receiver) between 2 and 100),
+ received_quantity numeric(20,6) not null check(received_quantity>0),
+ registered_at timestamptz not null default clock_timestamp(),
+ foreign key(route_id,order_id) references bootik.bk_b2b_delivery_stops(route_id,order_id)
+);
+create table bootik.bk_b2b_billing_documents (
+ order_id uuid primary key references bootik.bk_trade_fulfillment(order_id),
+ document_no uuid not null default gen_random_uuid() unique,
+ app_id uuid not null, seller_org uuid not null, actor uuid not null references auth.users(id),
+ issued_at timestamptz not null default clock_timestamp(), snapshot jsonb not null
+);
+do $guard$ declare t text; begin
+ foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents'] loop
+  execute format('alter table bootik.%I enable row level security',t);
+  execute format('alter table bootik.%I force row level security',t);
+  execute format('revoke all on table bootik.%I from public,anon,authenticated,service_role,bootik_runtime',t);
+ end loop;
+end $guard$;
+
+create function bootik.bk_b2b_assert_driver(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
+returns void language plpgsql security invoker set search_path=pg_catalog,bootik as $driver$
+begin
+ perform bootik.bk_assert_scope(p_org,p_app,p_actor,p_site,true);
+ if not bootik.bk_can_access_activity(p_org,p_app,p_actor,p_site,p_activity) or
+    not bootik.bk_resource_activity_access(p_org,p_app,p_actor,p_site,p_activity) or
+    not bootik.bk_permits_operation(p_org,p_app,p_actor,'activities','{}'::jsonb) or
+    not exists(select 1 from bootik.bk_members m join bootik.bk_member_functions f using(organization_id,app_id,user_id)
+      where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active and f.function_code='delivery') or
+    not exists(select 1 from bootik.bk_activities a join bootik.bk_activity_locations al
+      on (al.activity_id,al.organization_id,al.app_id)=(a.id,a.organization_id,a.app_id)
+      where (a.id,a.organization_id,a.app_id,al.location_id)=(p_activity,p_org,p_app,p_site) and a.status='active' and a.universe_code='distributor')
+ then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501'; end if;
+end $driver$;
+revoke all on function bootik.bk_b2b_assert_driver(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role,bootik_runtime;
+
+-- Existing session, authorization and resource-scoping contracts are reused. No direct client execution.
+create function bootik.bk_b2b_delivery_document(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p jsonb)
+returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $fn$
+declare
+ k text:=p->>'kind'; u text; r bootik.bk_b2b_delivery_routes%rowtype;
+ proof bootik.bk_b2b_delivery_proofs%rowtype; doc bootik.bk_b2b_billing_documents%rowtype;
+ o bootik.bk_trade_orders%rowtype; f bootik.bk_trade_fulfillment%rowtype;
+ actor_role text; route uuid; driver uuid; ord uuid; seq integer; d date; territory_value text;
+ received_name text; net numeric; returns_total numeric; seller boolean; buyer boolean; prev_rec numeric;
+begin
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') then
+   raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
+ end if;
+ select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;
+ if actor_role is distinct from 'promoteur' and k not in ('route-view','proof-register') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if actor_role='promoteur' then
+  u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
+ else
+  perform bootik.bk_b2b_assert_driver(p_org,p_app,p_actor,p_site,p_activity);
+  u:='distributor';
+ end if;
+ if k<>'order-documents' and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k in ('route-create','route-add','route-view','proof-register') then
+  route:=(p->>'route_id')::uuid;
+  if route is null then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
+  if k='route-create' then
+   driver:=(p->>'driver_id')::uuid; d:=(p->>'delivery_date')::date; territory_value:=btrim(p->>'territory');
+   perform bootik.bk_b2b_assert_driver(p_org,p_app,driver,p_site,p_activity);
+   insert into bootik.bk_b2b_delivery_routes values(route,p_app,p_org,p_site,p_activity,driver,d,territory_value) on conflict(id) do nothing;
+  end if;
+  select * into r from bootik.bk_b2b_delivery_routes where (id,app_id,seller_org,seller_site,seller_activity)=(route,p_app,p_org,p_site,p_activity) for update;
+  if not found or (actor_role is distinct from 'promoteur' and r.driver<>p_actor) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  if k='route-create' then
+   if (r.driver,r.delivery_date,r.territory) is distinct from (driver,d,territory_value) then raise exception 'BOOTIK_B2B_REQUEST_CONFLICT' using errcode='22023';end if;
+   return jsonb_build_object('route_id',route);
+  elsif k='route-view' then
+   return jsonb_build_object('route_id',r.id,'driver_id',r.driver,'delivery_date',r.delivery_date,'territory',r.territory,'stops',
+      (select coalesce(jsonb_agg(jsonb_build_object('position',s.position,'order_id',s.order_id,'proof_registered',pr.order_id is not null) order by s.position),'[]'::jsonb)
+       from bootik.bk_b2b_delivery_stops s left join bootik.bk_b2b_delivery_proofs pr on (s.route_id,s.order_id)=(pr.route_id,pr.order_id) where s.route_id=r.id));
+  end if;
+ end if;
+
+ ord:=(p->>'order_id')::uuid;
+ select * into o from bootik.bk_trade_orders where id=ord and app_id=p_app for update;
+ if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ select * into f from bootik.bk_trade_fulfillment where order_id=ord for update;
+ if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ seller:=u='distributor' and (o.seller_organization_id,o.seller_activity_id,f.seller_site)=(p_org,p_activity,p_site);
+ buyer:=u='retailer' and (o.buyer_organization_id,o.buyer_activity_id,f.buyer_site)=(p_org,p_activity,p_site);
+ if not seller and (k<>'order-documents' or not buyer) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k='route-add' then
+  seq:=(p->>'position')::integer;
+  if o.status not in ('confirmed','preparing','partially_shipped','shipped','partially_delivered') then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+  insert into bootik.bk_b2b_delivery_stops values(route,seq,ord) on conflict do nothing;
+  if not exists(select 1 from bootik.bk_b2b_delivery_stops where (route_id,position,order_id)=(route,seq,ord)) then raise exception 'BOOTIK_B2B_REQUEST_CONFLICT' using errcode='22023';end if;
+  return jsonb_build_object('route_id',route,'order_id',ord,'position',seq);
+ elsif k='proof-register' then
+  if r.driver<>p_actor or not exists(select 1 from bootik.bk_b2b_delivery_stops where (route_id,order_id)=(route,ord)) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  received_name:=btrim(p->>'receiver');
+  prev_rec:=(p->>'received_quantity')::numeric;
+  select * into proof from bootik.bk_b2b_delivery_proofs where order_id=ord;
+  if found then
+   if (proof.route_id,proof.driver,proof.receiver,proof.received_quantity) is distinct from (route,p_actor,received_name,prev_rec) then raise exception 'BOOTIK_B2B_REQUEST_CONFLICT' using errcode='22023';end if;
+  else
+   if (o.status is distinct from 'delivered') or f.received<=0 or f.received<>f.shipped
+       or prev_rec is distinct from f.received then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+   insert into bootik.bk_b2b_delivery_proofs(order_id,route_id,driver,receiver,received_quantity) values(ord,route,p_actor,received_name,f.received) returning * into proof;
+  end if;
+  return jsonb_build_object('order_id',ord,'proof_registered',true,'registered_at',proof.registered_at,'received_quantity',proof.received_quantity::text);
+ elsif k='document-issue' then
+  select * into doc from bootik.bk_b2b_billing_documents where order_id=ord;
+  if not found then
+   if o.status is distinct from 'delivered' or f.received<=0 or f.received<>f.shipped or f.received+f.cancelled_quantity<>f.quantity then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+   select coalesce(sum(quantity),0) into returns_total from bootik.bk_trade_returns where order_id=ord and status='received';
+   net:=(f.received-returns_total)*f.unit_price_fcfa;
+   if net<0 or net<>trunc(net) then raise exception 'BOOTIK_B2B_AMOUNT' using errcode='22023';end if;
+   insert into bootik.bk_b2b_billing_documents(order_id,app_id,seller_org,actor,snapshot) values (ord,p_app,p_org,p_actor,
+     jsonb_build_object('order_id',ord,'currency','XAF','item',f.item_name,'unit_price_fcfa',f.unit_price_fcfa::text,
+     'fulfilled_quantity',f.received::text,'returned_quantity',returns_total::text,'net_amount_fcfa',trunc(net)::text,
+     'buyer_org',o.buyer_organization_id,'seller_org',o.seller_organization_id,'fiscal',false)) returning * into doc;
+  end if;
+  return doc.snapshot||jsonb_build_object('document_no',doc.document_no::text,'issued_at',doc.issued_at);
+ else
+  select * into doc from bootik.bk_b2b_billing_documents where order_id=ord;
+  select * into proof from bootik.bk_b2b_delivery_proofs where order_id=ord;
+  return jsonb_build_object('order_id',ord, 'billing',case when doc.order_id is not null then doc.snapshot||jsonb_build_object('document_no',doc.document_no::text,'issued_at',doc.issued_at) end,
+     'proof',case when proof.order_id is not null then jsonb_build_object('registered_at',proof.registered_at,'received_quantity',proof.received_quantity::text) end);
+ end if;
+end $fn$;
+revoke all on function bootik.bk_b2b_delivery_document(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated,service_role;
+grant execute on function bootik.bk_b2b_delivery_document(uuid,uuid,uuid,uuid,uuid,jsonb) to bootik_runtime;
+-- Required fixed PostgREST entry. Migration operator must be authorized to
+-- assign bootik_runtime (the same guarded transaction as gateway v7).
+create function bootik_rpc_private.bk_r130(p1 uuid,p2 uuid,p3 uuid,p4 uuid,p5 uuid,p6 jsonb)
+returns jsonb language sql security definer set search_path to pg_catalog as $fixed$
+ select jsonb_build_array(jsonb_build_object('data',bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6)))
+$fixed$;
+revoke all on function bootik_rpc_private.bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function bootik_rpc_private.bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb) to service_role;
+alter function bootik_rpc_private.bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb) owner to bootik_runtime;
+create function public.bootik_rpc_bk_r130(p1 uuid,p2 uuid,p3 uuid,p4 uuid,p5 uuid,p6 jsonb)
+returns jsonb language sql security invoker set search_path to pg_catalog as $fixed$
+ select bootik_rpc_private.bk_r130($1,$2,$3,$4,$5,$6)
+$fixed$;
+revoke all on function public.bootik_rpc_bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function public.bootik_rpc_bk_r130(uuid,uuid,uuid,uuid,uuid,jsonb) to service_role;
+commit;
