@@ -9,7 +9,7 @@ adb install -t "$inputs/instrumentation.apk"
 logs=$(mktemp -d "$RUNNER_TEMP/loyable-instrumentation.XXXXXX")
 trap 'rm -rf "$logs"' EXIT
 status=0
-tests=(architectureManagerAssociateRealJourneys b5OwnerPagesRealJourneys billingRealOwnerInteractions centralOperatorRealTotpProvisionAndRecovery propertyRealOwnerJourney publicMarketplaceSearchPhotoContactAndReturn tenantUniversalAccountAndMembership photoDetailNativeWindow livingOwnerDashboardCapture livingTenantDashboardCapture encryptedCopyReadOnlyAndResponsive)
+tests=(architectureManagerAssociateRealJourneys b5OwnerPagesRealJourneys billingRealOwnerInteractions centralOperatorRealTotpProvisionAndRecovery propertyRealOwnerJourney publicMarketplaceSearchPhotoContactAndReturn tenantUniversalAccountAndMembership photoDetailNativeWindow livingOwnerDashboardCapture livingTenantDashboardCapture supportNativeTicketLifecycle encryptedCopyReadOnlyAndResponsive)
 for test in "${tests[@]}"; do
   cls=RealNativeJourneysTest
   if [[ "$test" == encryptedCopyReadOnlyAndResponsive ]]; then cls=OfflineResponsiveTest; fi
@@ -25,7 +25,7 @@ python3 - "$logs" "${tests[@]}" <<'PY' || status=1
 import pathlib,re,sys
 root=pathlib.Path(sys.argv[1])
 expected=sys.argv[2:]
-assert len(expected)==11 and len(set(expected))==11
+assert len(expected)==12 and len(set(expected))==12
 passed=[]
 failed=[]
 for test in expected:
@@ -58,6 +58,6 @@ for test in expected:
 print("Passed:",len(passed),"/",len(expected))
 print("Failed or interrupted:",failed)
 if failed: sys.exit(1)
-print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all eleven scenarios ran, none skipped")
+print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all twelve scenarios ran, none skipped")
 PY
 exit "$status"

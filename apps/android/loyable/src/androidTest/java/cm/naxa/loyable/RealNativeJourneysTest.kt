@@ -241,6 +241,16 @@ class RealNativeJourneysTest{
     }catch(e:Throwable){
      android.util.Log.e("LoyableQualification","MARKET_BACK_ENV nav="+shell("settings get secure navigation_mode")+
       " animation="+shell("settings get global enable_back_animation")+" size="+bounds.width()+"x"+bounds.height())
+     runCatching {
+      val sysUi=shell("dumpsys activity service com.android.systemui/.SystemUIService EdgeBackGestureHandler")
+      fun state(key:String)=Regex("\\b"+key+"=(true|false)\\b").find(sysUi)?.groupValues?.get(1)?:"unknown"
+      val edge=sysUi.lineSequence().lastOrNull{it.contains("Gesture [")}
+      val allowed=edge?.let{Regex("\\balw=(true|false)\\b",RegexOption.IGNORE_CASE).find(it)?.groupValues?.get(1)}?:"unknown"
+      val focus=shell("dumpsys window windows | grep mCurrentFocus")
+      android.util.Log.e("LoyableQualification","MARKET_BACK_INPUT attached="+state("mIsAttached")+
+       " enabled="+state("mIsEnabled")+" systemAllowed="+state("mIsBackGestureAllowed")+
+       " edgeAllowed="+allowed+" loyableFocused="+focus.contains("cm.naxa.loyable"))
+     }.onFailure{android.util.Log.e("LoyableQualification","MARKET_BACK_INPUT diagnostic=unavailable")}
      throw e
     }finally{inject(finish,1f)}
    }
@@ -346,17 +356,19 @@ class RealNativeJourneysTest{
   val receiptPreview=mutableStateOf<JSONObject?>(null)
   val tenantOverview=mutableStateOf(false)
   val tenantHousing=mutableStateOf(false)
+  val tenantMaintenance=mutableStateOf(false)
   val ownerHomeCard=mutableStateOf(false)
   val ownerBilan=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,ownerHomeCard.value,ownerBilan.value){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,tenantMaintenance.value,ownerHomeCard.value,ownerBilan.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
       if(ownerBilan.value)OwnerInsightPanel(api,s,"fr")
       else if(ownerHomeCard.value)OwnerHomeHoldings(api,s,"fr",remember{PropertyWorkspaceState()},true,{},{})
       else if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
+      else if(tenantMaintenance.value)TenantDossiers(api,renter,"fr",showSummary=false)
       else if(tenantHousing.value)TenantDossiers(api,renter,"fr",showMaintenance=false)
       else if(tenantOverview.value)LoyableTenantHomeSummary(api,renter,"fr",remember{TenantDossierReadState()},true,java.time.LocalDate.parse("2027-01-12"))
       else if(preview!=null)ReceiptStoryCard(api,renter,"fr",preview)
@@ -602,6 +614,37 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("tenant-property-detail").assertDoesNotExist()
   rule.onNode(currentHome).assertIsDisplayed()
 
+  // Services uses this same tenant component against the isolated HTTPS fixture.
+  rule.runOnIdle{tenantMaintenance.value=true}
+  readyTag("n5-lease-"+lease)
+  rule.onNodeWithTag("n5-lease-"+lease).performScrollTo().assertHasClickAction().performClick()
+  visible("Aucun signalement pour le moment")
+  rule.onNodeWithTag("n5-send").assertIsNotEnabled()
+  val reportTitle="Fuite test native"
+  val reportDescription="Fuite observée sous l’évier du logement test."
+  fill("n5-title",reportTitle)
+  fill("n5-description","Court")
+  rule.onNodeWithTag("n5-send").assertIsNotEnabled()
+  fill("n5-description",reportDescription)
+  rule.onNodeWithTag("n5-send").performScrollTo()
+   .assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).assertIsEnabled().performClick()
+  visible("Signalement envoyé")
+  visible(reportTitle)
+  rule.onNodeWithText("Aucun signalement pour le moment").assertDoesNotExist()
+  val reportRows=api.property(ts,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows")
+  val savedReport=(0 until reportRows.length()).map{reportRows.getJSONObject(it)}.single{it.getString("title")==reportTitle}
+  assertEquals(reportDescription,savedReport.getString("description"))
+  when(val serverState=savedReport.getString("state")){
+   "received"->{
+    rule.onNodeWithText("Reçu",substring=false).assertExists()
+    rule.onNode(hasText("Étape 1 sur 6") and hasAnyAncestor(hasTestTag("living-maintenance-progress")),useUnmergedTree=true).assertExists()
+   }
+   "awaiting_landlord_reactivation"->{
+    rule.onNodeWithText("En attente de réactivation du bailleur").assertExists()
+    rule.onNodeWithTag("living-maintenance-progress").assertDoesNotExist()
+   }
+   else->throw AssertionError("Unexpected initial status: "+serverState)
+  }
   rule.runOnIdle{ownerHomeCard.value=true}
   readyTag("owner-home-property-card")
   rule.onNodeWithTag("owner-home-property-card").assertIsDisplayed().performClick()
@@ -621,6 +664,57 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithText("Occupation aujourd’hui").assertDoesNotExist()
   rule.onNodeWithText("Loyers imputés sur la période").assertDoesNotExist()
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
+ }
+ @Test fun supportNativeTicketLifecycle(){
+  val f=fixture();val p=f.getJSONObject("property")
+  val offline=java.util.concurrent.atomic.AtomicBoolean(false)
+  val api=api(f){offline.get()}
+  val tenant=api.login(p.getString("tenantLogin"),p.getString("tenantPassword"),false)
+  assertEquals("tenant",tenant.role)
+  val subject="Assistance Android "+java.util.UUID.randomUUID().toString().take(8)
+  val first="Message initial synthétique de qualification."
+  val reply="Complément synthétique depuis Android."
+  offline.set(true)
+  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState())){
+   LoyableTransverse(api,tenant,"fr",setOf("support"),showLocaleSetting=false,directTab="support")
+  }}}
+  visible("Impossible de charger les demandes")
+  rule.onNodeWithTag("living-support-empty").assertDoesNotExist()
+  offline.set(false)
+  readyTag("living-support-refresh")
+  rule.onNodeWithTag("living-support-refresh").performScrollTo().performClick()
+  visible("Aucune demande pour le moment")
+  rule.onNodeWithText("Créer une demande").assertIsNotEnabled()
+  rule.onNodeWithTag("living-support-category").performScrollTo().performClick()
+  rule.onNodeWithText("Technique").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-support-category").assertTextContains("Catégorie : Technique")
+  fill("living-support-subject",subject)
+  fill("living-support-message",first)
+  offline.set(true)
+  click("Créer une demande")
+  visible("Opération indisponible ou refusée")
+  rule.onNodeWithTag("living-support-created").assertDoesNotExist()
+  assertEquals(subject,rule.onNodeWithTag("living-support-subject").fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+  assertEquals(first,rule.onNodeWithTag("living-support-message").fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+  offline.set(false)
+  click("Créer une demande")
+  visible("Demande créée");visible(first)
+  visible("En attente de confirmation NAXA")
+  rule.onNodeWithText("Reçu par NAXA").assertDoesNotExist()
+  val rows=api.transverse(tenant,"n6_support_list").getJSONArray("rows")
+  val matches=(0 until rows.length()).map{rows.getJSONObject(it)}.filter{it.getString("subject")==subject}
+  assertEquals(1,matches.size)
+  val ticket=matches.single();assertEquals("technical",ticket.getString("category"))
+  assertEquals("open",ticket.getString("state"));assertTrue(ticket.isNull("central_ref"))
+  fill("living-support-reply",reply);click("Envoyer");visible(reply)
+  click("Retour aux demandes")
+  rule.onNodeWithTag("living-support-reply").assertDoesNotExist()
+  click(subject+" · open")
+  visible(first);visible(reply)
+  val messages=api.transverse(tenant,"n6_support_messages",JSONObject().put("ticket_id",ticket.getString("id"))).getJSONArray("rows")
+  val body=(0 until messages.length()).map{messages.getJSONObject(it)}
+  assertEquals(listOf(first,reply),body.map{it.getString("body")})
+  assertTrue(body.none{it.getBoolean("internal")})
  }
  @Test fun tenantUniversalAccountAndMembership(){
   val f=fixture();val api=api(f);val landlord=f.getJSONObject("landlord")

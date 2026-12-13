@@ -16,3 +16,21 @@
 2. Captures clair/sombre, FR/EN/Fulfulde/arabe, retour prédictif, lecteur d’écran, texte agrandi et capture vidéo des gestes sur terminal.
 3. Revue des parcours restants de l’atlas (108 planches de conception, non 108 écrans qualifiés). Compléter Shared Element carte–fiche–galerie, diagrammes historiques sur séries disponibles, mouvements des formulaires et états de chargement/erreur.
 4. Réexécuter les tests métier par rôle et vérifier le comportement hors connexion, les permissions et la performance avant d’envisager la mise au vert.
+
+## Registre de qualification — 13 décembre 2026
+
+Dernière exécution terminée à l'ouverture de cette passe :
+[`bdc31bab` / 49052736739](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49052736739).
+Compilation et tâche Android réussies, 10 scénarios natifs sur 11 réussis (émulateur). Les preuves ne s'étendent pas aux écrans non parcourus ni à un téléphone physique.
+
+| Parcours | Preuve dans cette exécution | Fermeture attendue |
+| --- | --- | --- |
+| Bailleur, patrimoine et quittances | Parcours bailleur, période du bail, numéro comparé à la quittance serveur, bilan sans données inventées | Qualifier aussi les erreurs d'accès et d'export, le partage et les variantes de documents |
+| Abonnement | Interactions du bailleur sur le serveur de recette | Distinguer déclaration, rapprochement et activation réelle ; jamais d'activation supposée |
+| Locataire | Compte, rattachement et tableau de bord | Qualifier chaque parcours, les droits et la reprise du contexte |
+| Assistance | Entrée et éléments d'interface couverts, sans preuve complète de traitement central | Recette ajoutée : panne/reprise, création sans doublon, réponse et lecture serveur. Réception centrale exclue de cette preuve. |
+| Signalements | Accès à Services ; preuve complète de la création et du statut à produire | Vérifier validation, création et affichage de l'état serveur, y compris réactivation du bailleur |
+| Marketplace | Mouvement de la photo observé ; retour prédictif système non validé | Observer progression, annulation et retour au contexte de recherche via geste natif ; ne pas remplacer le test par un bouton Retour |
+| Refonte globale | Couverture partielle, pas de preuve écran par écran | Registre des 108 planches, captures et gestes sur téléphone, accessibilité, performance et non-régression |
+
+Ne pas présenter l'ancien APK signé comme la refonte actuelle. La signature protégée et la distribution sont des étapes distinctes, après qualification de la même révision. Aucun secret n'est nécessaire pour les tests ci-dessus.
