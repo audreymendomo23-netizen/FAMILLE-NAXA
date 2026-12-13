@@ -128,6 +128,20 @@ class RealNativeJourneysTest{
   val listing=market.getString("listing")
   val extra=market.getJSONArray("extra").getString(2)
   val captured=mutableListOf<android.content.Intent>()
+  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
+   .bufferedReader().use{it.readText().trim()}
+  val oldScale=shell("settings get global animator_duration_scale")
+  val oldOverlay=shell("cmd overlay list").lineSequence().firstOrNull{
+   it.trim().startsWith("[x]")&&it.contains("com.android.internal.systemui.navbar.")
+  }?.substringAfter("]")?.trim()?.takeIf{it.matches(Regex("[A-Za-z0-9._]+"))}
+  try{
+  shell("settings put global animator_duration_scale 1")
+  rule.waitUntil(10000){android.animation.ValueAnimator.areAnimatorsEnabled()}
+  if(android.os.Build.VERSION.SDK_INT>=35){
+   shell("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural")
+   rule.waitUntil(10000){shell("settings get secure navigation_mode")=="2"}
+  }
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
   readyTag("living-explore-search")
   rule.onNodeWithTag("living-explore-search").performTextReplacement("zz_no_public_listing_zz")
@@ -150,10 +164,33 @@ class RealNativeJourneysTest{
   rule.waitUntil(30000){rule.onAllNodesWithTag(preview,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
   val card=rule.onNodeWithTag("living-market-card-"+extra)
   card.performScrollTo().assertIsDisplayed()
+  val origin=rule.onNodeWithTag(preview,useUnmergedTree=true).performScrollTo().assertIsDisplayed().fetchSemanticsNode().boundsInWindow
   val scroll=rule.onNodeWithTag("public-market-scroll")
   val before=scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
-  card.performClick()
+  val frames=mutableListOf<androidx.compose.ui.geometry.Rect>()
+  val movingPhoto=rule.onAllNodesWithTag("living-market-photo-transition",useUnmergedTree=true)
+  try{
+   rule.mainClock.autoAdvance=false
+   card.performClick()
+   rule.waitUntil(20000){
+    rule.mainClock.advanceTimeByFrame()
+    movingPhoto.fetchSemanticsNodes().size==1
+   }
+   repeat(24){
+    movingPhoto.fetchSemanticsNodes().singleOrNull()?.boundsInWindow?.let{frames.add(it)}
+    rule.mainClock.advanceTimeByFrame()
+   }
+  }finally{rule.mainClock.autoAdvance=true}
   readyTag("living-market-hero-back")
+  val heroSize=rule.onNodeWithTag("living-market-hero-edge").fetchSemanticsNode().boundsInWindow
+  assertTrue("Cover motion must be observed across at least six distinct bounds",frames.distinct().size>=6)
+  assertTrue("Cover must start near the dimensions of the original listing photo",
+   kotlin.math.abs(frames.first().width-origin.width)<=12f&&kotlin.math.abs(frames.first().height-origin.height)<=12f)
+  assertTrue("Cover must expand in area during the actual Compose transition",
+   frames.last().width*frames.last().height>frames.first().width*frames.first().height)
+  assertTrue("Cover must reach the hero dimensions",
+   kotlin.math.abs(frames.last().width-heroSize.width)<=12f&&kotlin.math.abs(frames.last().height-heroSize.height)<=12f)
+  frames.forEachIndexed{i,b->android.util.Log.e("LoyableQualification","MARKET_MOTION frame=$i width=${b.width.toInt()} height=${b.height.toInt()}")}
   rule.onNodeWithTag("living-market-cover").assertIsDisplayed()
   rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
   rule.onNodeWithTag("living-market-call").performScrollTo().performClick()
@@ -172,10 +209,41 @@ class RealNativeJourneysTest{
   assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
   card.performClick()
   readyTag("living-market-hero-back")
-  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+  if(android.os.Build.VERSION.SDK_INT>=35){
+   rule.waitUntil(6000){movingPhoto.fetchSemanticsNodes().isEmpty()}
+   fun edgeBack(finish:Int){
+    val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
+    val x=bounds.left+2f
+    val y=bounds.top+bounds.height()*.43f
+    val d=bounds.width()*.52f
+    val start=android.os.SystemClock.uptimeMillis()
+    fun inject(action:Int,fraction:Float){
+     val event=android.view.MotionEvent.obtain(start,android.os.SystemClock.uptimeMillis(),action,x+d*fraction,y,0)
+     event.source=android.view.InputDevice.SOURCE_TOUCHSCREEN
+     try{assertTrue("System edge touch must be injected",automation.injectInputEvent(event,true))}
+     finally{event.recycle()}
+    }
+    inject(android.view.MotionEvent.ACTION_DOWN,0f)
+    try{
+     for(k in 1..12){android.os.SystemClock.sleep(20);inject(android.view.MotionEvent.ACTION_MOVE,k/12f)}
+     rule.waitUntil(3000){movingPhoto.fetchSemanticsNodes().size==1}
+    }finally{inject(finish,1f)}
+   }
+   edgeBack(android.view.MotionEvent.ACTION_CANCEL)
+   rule.waitUntil(5000){movingPhoto.fetchSemanticsNodes().isEmpty()}
+   rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
+   rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
+   edgeBack(android.view.MotionEvent.ACTION_UP)
+   rule.waitUntil(5000){rule.onAllNodesWithTag("living-market-hero-back").fetchSemanticsNodes().isEmpty()}
+   android.util.Log.e("LoyableQualification","MARKET_PREDICTIVE_BACK progress=true cancel=retained commit=closed")
+  }else shell("input keyevent 4")
   card.assertIsDisplayed()
   assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
   assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
+  }finally{
+   if(oldScale=="null")shell("settings delete global animator_duration_scale") else shell("settings put global animator_duration_scale "+oldScale)
+   if(android.os.Build.VERSION.SDK_INT>=35&&oldOverlay!=null)shell("cmd overlay enable-exclusive --category "+oldOverlay)
+  }
  }
  @Test fun architectureManagerAssociateRealJourneys(){
   val f=fixture();val a=f.getJSONObject("architecture");val api=api(f)
