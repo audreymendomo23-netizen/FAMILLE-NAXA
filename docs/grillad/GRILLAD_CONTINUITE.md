@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+## 13/12/2026 — Réception des cibles graphiques Liquid Access
+14 SVG individuels (7 états nominaux en clair/sombre) dans [mockups/liquid-access](mockups/liquid-access/README.md), photo et tracés de marque issus du dépôt. Maquettes de référence à examiner, ni captures ni validation acquise. États erreurs, attente, autres parcours et comparaison au rendu restent ouverts. Réserve d'inventaire exhaustif inchangée.
+
 ## 13/12/2026 — Liquid Access : extension plein écran et preuves de mouvement
 Surface native à onde Bézier sur la hauteur complète des parcours d'accès standards et V2, derrière les champs (contraste, aucun masquage des secrets ni blocage de saisie). Accent haut contrasté et direction réversible conservés ; repli sans mouvement. Nouvelle recette instrumentée pré-auth indépendante avec animations activées et screenrecord borné à 25 s, sans lecture/saisie de comptes, contrôle des étapes et unicité des formulaires ; restauration des animations avant recette métier. Capture des deux écrans et archivage MP4 Nav3. Les contrôles de retour système et de métier précédents restent exigés. Maquettes de référence individuelles à examiner, preuve vidéo à inspecter après CI, appareil physique, TalkBack et qualification complète non acquis. V03 compilation Firebase réussie ; V03/V04 Replay toujours en échec, autres recettes non terminales au contrôle. Aucun changement serveur, auth, habilitation ou autre application. Pas de vert sans preuve.
 
