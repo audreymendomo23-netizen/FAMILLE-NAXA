@@ -48,6 +48,8 @@ class NativeConnectedRecipeTest {
  /** Independent pre-auth visual evidence: no fixture credentials are read or entered. */
  @Test fun liquidAccessVisualEvidence(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)
+  // Write to the tested application's private directory, matching run-as collection.
+  val context=InstrumentationRegistry.getInstrumentation().targetContext
   ui.onNodeWithText("Français",substring=false).performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   android.os.SystemClock.sleep(1200)
