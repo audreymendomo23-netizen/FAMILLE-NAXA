@@ -24,7 +24,7 @@ internal fun grilladRelativeBar(value:Long?,maximum:Long):Float?=
  value?.takeIf{it>=0&&maximum>0}?.let{(it.toDouble()/maximum).coerceIn(0.0,1.0).toFloat()}
 
 /** Independent comparable measures, not shares or a percentage of a fabricated total. */
-@Composable internal fun GrilladComparableBars(title:String,values:List<GrilladBarDatum>,suffix:String="",tr:(String)->String={it}){
+@Composable internal fun GrilladComparableBars(title:String,values:List<GrilladBarDatum>,suffix:String="",tr:(String)->String={it},emptyLabel:String="Pas de données confirmées."){
  val maximum=values.mapNotNull{it.value}.maxOrNull()?:0L
  val motion=grilladDecorativeMotion()
  val progress=remember(values){Animatable(if(motion)0f else 1f)}
@@ -44,7 +44,7 @@ internal fun grilladRelativeBar(value:Long?,maximum:Long):Float?=
     drawRoundRect(colors.primary,size=Size(size.width*ratio*(if(motion)progress.value else 1f),size.height),cornerRadius=radius)
    }
   }
-  if(values.all{it.value==null})Text(tr("Pas de données confirmées."),style=MaterialTheme.typography.bodySmall)
+  if(values.all{it.value==null})Text(tr(emptyLabel),style=MaterialTheme.typography.bodySmall)
  }
 }
 
