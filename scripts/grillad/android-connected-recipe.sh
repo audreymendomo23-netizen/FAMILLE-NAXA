@@ -141,11 +141,21 @@ has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS
 # The connected recipe runs only against the isolated disposable stack.
-for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png; do
+for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png; do
  destination="$RUNNER_TEMP/grillad-visual-reception/$name"
  adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination"
  test -s "$destination"
 done
+# Product evidence is mandatory when an authorized fixture product was actually inspected.
+# An empty fixture is explicitly recorded, never counted as visual qualification.
+if has_stage COMMERCE_DETAIL_RETURN_PASS; then
+ destination="$RUNNER_TEMP/grillad-visual-reception/grillad-workspace-product-detail.png"
+ adb exec-out run-as cm.naxa.grillad cat "files/grillad-workspace-product-detail.png" > "$destination"
+ test -s "$destination"
+else
+ has_stage COMMERCE_DETAIL_FIXTURE_EMPTY
+ echo 'OPEN: product detail fixture empty; no visual qualification'
+fi
 has_stage REGISTERED_DEVICE_REUSE_PASS
 for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
  test -s "$RUNNER_TEMP/grillad-visual-reception/$name"

@@ -133,12 +133,14 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  BoxWithConstraints(Modifier.fillMaxSize()){
  val fontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
  val rail=grilladUsesRail(maxWidth.value,fontScale)
+ // Capture the BoxWithConstraints width before entering nested DSL-marked scopes.
+ val largeFontColumns=if(maxWidth>=640.dp)4 else 2
  val constrainedHeader=maxHeight<520.dp||fontScale>1.3f
  val headerMaxHeight=maxHeight*0.52f
  Scaffold(bottomBar={
   if(!rail&&fontScale>1.3f)Surface(color=MaterialTheme.colorScheme.surface,tonalElevation=3.dp){
    Column(Modifier.fillMaxWidth().navigationBarsPadding().testTag("grillad.navigation.large-font").padding(horizontal=8.dp,vertical=2.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
-    groups.entries.chunked(if(maxWidth>=640.dp)4 else 2).forEach{line->
+    groups.entries.chunked(largeFontColumns).forEach{line->
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
       line.forEach{(g,p)->FilterChip(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.weight(1f).heightIn(min=48.dp).testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},leadingIcon={GrilladBetaTabIcon(g)},label={Text(tr(g),maxLines=2)})}
      }

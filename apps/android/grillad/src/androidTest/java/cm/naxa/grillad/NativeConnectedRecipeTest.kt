@@ -198,6 +198,8 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsSelected()
   stage("WORKSPACE_SEMANTICS_PASS")
   stage("COMMERCE_SEARCH_PASS")
+  ui.onNodeWithTag("grillad.commerce.search").performScrollTo().assertIsDisplayed()
+  captureAuth("grillad-workspace-sales-search.png")
   val detailCards=ui.onAllNodes(SemanticsMatcher("product detail action"){node->
    val tag=androidx.compose.ui.semantics.SemanticsProperties.TestTag
    node.config.contains(tag)&&node.config[tag].startsWith("grillad.commerce.card.detail.")
@@ -205,6 +207,8 @@ class NativeConnectedRecipeTest {
   if(detailCards.fetchSemanticsNodes().isNotEmpty()){
    detailCards[0].performScrollTo().performClick()
    ui.onNodeWithTag("grillad.commerce.detail.sheet").assertExists()
+   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().assertIsDisplayed()
+   captureAuth("grillad-workspace-product-detail.png")
    ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().performClick()
    ui.onNodeWithTag("grillad.commerce.search").assertExists()
    stage("COMMERCE_DETAIL_RETURN_PASS")
@@ -267,8 +271,11 @@ class NativeConnectedRecipeTest {
    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"));clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Catalogue"));destination("Catalogue")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Préparations"));destination("Préparations")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Caisse"));destination("Caisse")
+   captureAuth("grillad-workspace-cash-landscape.png")
    for(name in listOf("Dépenses","Achats","Rapports","Prévisions","Point journalier")){
     clickReachable(ui.onNodeWithTag("grillad.navigation.menu"));clickReachable(ui.onNodeWithTag("grillad.navigation.drawer."+name));destination(name)
+    val evidenceName=when(name){"Dépenses"->"expenses";"Achats"->"purchases";"Rapports"->"reports";"Prévisions"->"forecast";else->"daily"}
+    captureAuth("grillad-workspace-"+evidenceName+"-landscape.png")
    }
    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
    clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
