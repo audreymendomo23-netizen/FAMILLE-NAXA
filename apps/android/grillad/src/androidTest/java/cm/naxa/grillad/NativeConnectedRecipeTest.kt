@@ -195,6 +195,17 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsSelected()
   stage("WORKSPACE_SEMANTICS_PASS")
   stage("COMMERCE_SEARCH_PASS")
+  val detailCards=ui.onAllNodes(SemanticsMatcher("product detail action"){node->
+   val tag=androidx.compose.ui.semantics.SemanticsProperties.TestTag
+   node.config.contains(tag)&&node.config[tag].startsWith("grillad.commerce.card.detail.")
+  })
+  if(detailCards.fetchSemanticsNodes().isNotEmpty()){
+   detailCards[0].performScrollTo().performClick()
+   ui.onNodeWithTag("grillad.commerce.detail.sheet").assertExists()
+   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().performClick()
+   ui.onNodeWithTag("grillad.commerce.search").assertExists()
+   stage("COMMERCE_DETAIL_RETURN_PASS")
+  }else stage("COMMERCE_DETAIL_FIXTURE_EMPTY")
   ui.onNodeWithTag("grillad.navigation.context").performClick()
   ui.onNodeWithText("Retour",substring=false).performClick()
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()

@@ -36,3 +36,11 @@
 - Transposition : images de grillades détourées seulement si source réelle et fidèle, plans distincts, parallax/reveal au scroll, détail de portion et produit, composition éditoriale d'établissement, sans inventer un produit vendu ni altérer la photo commerciale.
 ## Contrat d'intégration
 Les 5 sources remplacent la réserve « vidéos originales non retrouvées ». Cadrage visuel confirmé, pas de preuve d'implémentation. Les techniques Canvas/Path, AnimatedContent, SharedTransitionLayout, graphicsLayer, Spring, haptique et navigation restent à qualifier par écran sur le SDK réel. Pas d'affirmation sur les courbes d'interpolation, les bibliothèques ou les durées exactes des clips. Le cinquième référentiel (Liquid Login) enrichit le mandat sans régression des 22 sections ; ne pas ajouter d'auth publique. Registre individuel, maquettes HD, captures Android, vidéos et contre-audit toujours ouverts.
+
+## Transmission inter-conversations — manifeste des originaux privés
+Archive remise au fondateur : GrillaD_references_video_continuite.zip. À rattacher au prochain chat si nécessaire. Les cinq originaux ne sont pas publiés dans GitHub ; les observations ci-dessus restent la référence textuelle. Empreintes SHA256 vérifiées localement :
+- V01-Liquid-Login.mp4 — 35ea669fda522c78f405ea00d5cdf281b187997c35b0284904eb826f71bdcd40
+- V02-Booking-App.mp4 — 9c4bea52281b873a650fc89d5a379ea4be771fcde9370cb1fe15aaf06f4adc0e
+- V03-Doctor-App.mp4 — 524ee596c3664ba36109e9ee243befe5f4849f0c39292de0f2f9c666b5ea542a
+- V04-Live-Tracking.mp4 — bc4a220f3790aeb8da00fb19561a67e92787dea27c0f27cabe7f023ae99f811d
+- V05-Beauty-Cream.mp4 — 36ca79d273a40a64d0bbd9a03402dfcbb04b11f9534200aa7d9690c0ae6d7673

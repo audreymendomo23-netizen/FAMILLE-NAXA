@@ -1,6 +1,12 @@
 package cm.naxa.grillad
 
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -53,54 +59,75 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
   }
  }
 }
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun GrilladItemPicker(items:List<JSONObject>,selected:String,enabled:Boolean,tr:(String)->String,onSelect:(String)->Unit){
+@OptIn(ExperimentalSharedTransitionApi::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable internal fun GrilladItemPicker(items:List<JSONObject>,selected:String,enabled:Boolean,tr:(String)->String,pageScroll:ScrollState?=null,onSelect:(String)->Unit){
  val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
  val focus=androidx.compose.ui.platform.LocalFocusManager.current
+ val scope=rememberCoroutineScope()
+ val motion=grilladDecorativeMotion()
  var query by remember{mutableStateOf("")}
  var filter by remember{mutableStateOf<String?>(null)}
- var detail by remember{mutableStateOf(false)}
+ var detailId by remember{mutableStateOf<String?>(null)}
+ var returnScroll by remember{mutableIntStateOf(0)}
+ val detailAnchor=remember{BringIntoViewRequester()}
  val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}
  val chosen=items.firstOrNull{it.optString("id")==selected}
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  GrilladSectionTitle(tr("Choisir un article"),compact=true)
-  OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus();keyboard?.hide()}){Text(tr("Effacer"))}})
-  Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-   FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
-   families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
-  }
-  if(chosen!=null)Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
-   Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-    Column(Modifier.weight(1f)){Text(tr("Article sélectionné"),style=MaterialTheme.typography.labelMedium);Text(chosen.optString("name"),style=MaterialTheme.typography.titleMedium)}
-    Column(horizontalAlignment=Alignment.End){
-     Text(chosen.optString("price")+" F",style=MaterialTheme.typography.titleLarge)
-     TextButton({detail=true},modifier=Modifier.testTag("grillad.commerce.detail")){Text(tr("Voir la fiche"))}
+ val currentDetail=items.firstOrNull{it.optString("id")==detailId}
+ fun open(id:String){if(items.any{it.optString("id")==id}){returnScroll=pageScroll?.value?:0;focus.clearFocus();keyboard?.hide();detailId=id}}
+ fun close(){detailId=null;scope.launch{withFrameNanos{};pageScroll?.scrollTo(returnScroll)}}
+ LaunchedEffect(detailId){if(detailId!=null){withFrameNanos{};detailAnchor.bringIntoView()}}
+ LaunchedEffect(detailId,currentDetail){if(detailId!=null&&currentDetail==null)close()}
+ androidx.activity.compose.BackHandler(enabled=detailId!=null){close()}
+ val grid:@Composable (@Composable (String)->Modifier)->Unit={photoModifier->
+  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+   GrilladSectionTitle(tr("Choisir un article"),compact=true)
+   OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus();keyboard?.hide()}){Text(tr("Effacer"))}})
+   Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+    FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
+    families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
+   }
+   if(chosen!=null)Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+    Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+     Column(Modifier.weight(1f)){Text(tr("Article sélectionné"),style=MaterialTheme.typography.labelMedium);Text(chosen.optString("name"),style=MaterialTheme.typography.titleMedium)}
+     Column(horizontalAlignment=Alignment.End){
+      Text(chosen.optString("price")+" F",style=MaterialTheme.typography.titleLarge)
+      TextButton({open(chosen.optString("id"))},modifier=Modifier.testTag("grillad.commerce.detail")){Text(tr("Voir la fiche"))}
+     }
+    }
+   }
+   if(shown.isEmpty())Text(tr(if(items.isEmpty())"Aucun article disponible."else"Aucun résultat."),style=MaterialTheme.typography.bodyMedium)
+   BoxWithConstraints(Modifier.fillMaxWidth()){
+    val columns=grilladItemColumns(maxWidth.value,LocalDensity.current.fontScale)
+    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+     shown.chunked(columns).forEach{group->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      group.forEach{item->val id=item.optString("id");key(id){
+       GrilladProductCard(item,selected==id,enabled&&detailId==null,tr,{onSelect(id)},Modifier.weight(1f),photoModifier(id),onDetail={open(id)})
+      }}
+      repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+     }}
     }
    }
   }
-  if(detail&&chosen!=null){
-   ModalBottomSheet(onDismissRequest={detail=false},sheetState=rememberModalBottomSheetState(skipPartiallyExpanded=true)){
-    GrilladProductDetail(chosen,tr,onClose={detail=false})
-   }
-  }
-  if(shown.isEmpty())Text(tr(if(items.isEmpty())"Aucun article disponible."else"Aucun résultat."),style=MaterialTheme.typography.bodyMedium)
-  BoxWithConstraints(Modifier.fillMaxWidth()){
-   val columns=grilladItemColumns(maxWidth.value,LocalDensity.current.fontScale)
-   Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-    shown.chunked(columns).forEach{group->Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-     group.forEach{item->key(item.optString("id")){GrilladProductCard(item,selected==item.optString("id"),enabled,tr,{onSelect(item.optString("id"))},Modifier.weight(1f))}}
-     repeat(columns-group.size){Spacer(Modifier.weight(1f))}
-    }}
+ }
+ if(!motion){
+  if(currentDetail==null)grid{Modifier}else Box(Modifier.bringIntoViewRequester(detailAnchor)){GrilladProductDetail(currentDetail,tr,::close)}
+ }else SharedTransitionLayout(Modifier.fillMaxWidth()){
+  AnimatedContent(targetState=detailId,transitionSpec={fadeIn(tween(280)) togetherWith fadeOut(tween(180))},label="grillad-catalogue-detail"){id->
+   val detail=items.firstOrNull{it.optString("id")==id}
+   if(detail==null){
+    grid{itemId->Modifier.sharedElement(rememberSharedContentState("grillad-product-"+itemId),animatedVisibilityScope=this@AnimatedContent)}
+   }else Box(Modifier.bringIntoViewRequester(detailAnchor)){
+    GrilladProductDetail(detail,tr,::close,photoModifier=Modifier.sharedElement(rememberSharedContentState("grillad-product-"+id),animatedVisibilityScope=this@AnimatedContent))
    }
   }
  }
 }
-@Composable private fun GrilladProductCard(item:JSONObject,selected:Boolean,enabled:Boolean,tr:(String)->String,onSelect:()->Unit,modifier:Modifier=Modifier){
+@Composable private fun GrilladProductCard(item:JSONObject,selected:Boolean,enabled:Boolean,tr:(String)->String,onSelect:()->Unit,modifier:Modifier=Modifier,photoModifier:Modifier=Modifier,onDetail:()->Unit={}){
  val c=MaterialTheme.colorScheme
  val interaction=remember{MutableInteractionSource()}
  Surface(modifier.grilladScrollReveal().grilladPressMotion(interaction).selectable(selected=selected,enabled=enabled,role=Role.RadioButton,interactionSource=interaction,indication=androidx.compose.foundation.LocalIndication.current,onClick=onSelect).testTag("grillad.commerce.item."+item.optString("id")),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surface,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
   Column(Modifier.fillMaxWidth().padding(10.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-   GrilladMenuPhoto(item.optString("name"),tr,Modifier.fillMaxWidth())
+   GrilladMenuPhoto(item.optString("name"),tr,Modifier.fillMaxWidth(),photoModifier=photoModifier)
    Text(tr(item.optString("family")),style=MaterialTheme.typography.labelMedium,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
    Text(item.optString("name"),style=MaterialTheme.typography.titleMedium,color=if(selected)c.onPrimaryContainer else c.onSurface)
    Text(item.optString("price")+" F",style=MaterialTheme.typography.titleLarge,color=if(selected)c.onPrimaryContainer else c.onSurface)
@@ -108,6 +135,7 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
     Text(item.optString("remaining")+" "+tr("disponibles"),Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
     RadioButton(selected=selected,onClick=null,enabled=enabled)
    }
+   TextButton(onDetail,modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.card.detail."+item.optString("id"))){Text(tr("Voir la fiche"))}
   }
  }
 }

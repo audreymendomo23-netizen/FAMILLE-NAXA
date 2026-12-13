@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+## 13/12/2026 — Vague 05 : continuité portable et continuité photographique
+Le fondateur exige accélération sans perte des cinq vidéos. Dossier privé GrillaD_references_video_continuite.zip remis dans la conversation : 5 originaux, planches, empreintes SHA256, liens de reprise. Ne pas republier les MP4 tiers ; référentiel d'observation GitHub et manifeste ci-dessous sont autonomes. Reprendre HEAD, prompt maître et dernières CI, jamais recommencer. V03/V04 : 5 succès chacune dont Nav3, deux échecs dont Replay différé ; legacy natif V03 job 151104248580 exception performMeasureAndLayout après PIN owner ; V04 job 151105453037 timeout PIN après AUTH_LIQUID_STAGES_PASS. Causes non isolées, ne pas relâcher les contrôles. V05 : catalogue → fiche dans la même hiérarchie SharedTransitionLayout/AnimatedContent, sharedElement par ID produit, action de consultation distincte de la sélection, retour et tentative de restauration du défilement, agrandissement de la seule photo existante et crédit, repli statique. Pas de galerie fictive, pas d'ajout de produit, pas de mutation métier. Recette de détail sur fixture disponible (absence explicitement journalisée, pas de preuve si vide). Maquettes, vidéo de transition, vérification sur appareil et recette finale restent ouvertes. Aucune autre app modifiée.
+
 ## 13/12/2026 — Réception des cibles graphiques Liquid Access
 14 SVG individuels (7 états nominaux en clair/sombre) dans [mockups/liquid-access](mockups/liquid-access/README.md), photo et tracés de marque issus du dépôt. Maquettes de référence à examiner, ni captures ni validation acquise. États erreurs, attente, autres parcours et comparaison au rendu restent ouverts. Réserve d'inventaire exhaustif inchangée.
 
