@@ -45,8 +45,8 @@ internal interface GrilladActivationTransport {
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement=Arrangement.spacedBy(12.dp)){
         GrilladBrandMark()
+        GrilladLiquidAccessHeading("v2-"+phase,when(phase){"proof"->"Première connexion";"setup"->"Personnalisez vos accès";else->"Vérification nécessaire"})
         if(phase=="proof"){
-            Text("Première connexion",style=MaterialTheme.typography.headlineMedium)
             OutlinedTextField(identifier,{identifier=it},label={Text("Identifiant initial")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
             OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text("Code temporaire")},singleLine=true,
                 enabled=!busy,visualTransformation=PasswordVisualTransformation(),keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.NumberPassword),modifier=Modifier.fillMaxWidth())
@@ -66,7 +66,7 @@ internal interface GrilladActivationTransport {
                 }}
             },enabled=!busy,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Continuer")}
         }else if(phase=="setup"){
-            Text("Personnalisez vos accès",style=MaterialTheme.typography.headlineMedium)
+            
             OutlinedTextField(identifier,{identifier=it},label={Text("Nouvel identifiant")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
             OutlinedTextField(password,{password=it},label={Text("Nouveau mot de passe")},singleLine=true,enabled=!busy,visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())
             OutlinedTextField(confirmation,{confirmation=it},label={Text("Confirmer le mot de passe")},singleLine=true,enabled=!busy,visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth())
@@ -87,7 +87,7 @@ internal interface GrilladActivationTransport {
                     finally{password="";confirmation="";busy=false}
                 }}
             },enabled=!busy,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text("Activer mon compte")}
-        }else Text("Vérification nécessaire",style=MaterialTheme.typography.headlineMedium)
+        }
         if(message.isNotBlank())Text(message)
         TextButton({cancel()},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text("Retour à la connexion")}
     }
