@@ -210,6 +210,30 @@ class RealNativeJourneysTest{
   rule.onNodeWithTag("living-market-hero-back").performScrollTo().performClick()
   card.assertIsDisplayed()
   assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
+  fun systemEdgeSwipe(){
+   val b=rule.activity.windowManager.currentWindowMetrics.bounds
+   val y=b.top+(b.height()*.43f).toInt()
+   val end=b.left+(b.width()*.58f).toInt()
+   shell("input touchscreen swipe ${b.left+1} $y $end $y 240")
+  }
+  if(android.os.Build.VERSION.SDK_INT>=35){
+   // Control the OS pipeline on the same activity without the listing dialog.
+   val controlProgress=java.util.concurrent.atomic.AtomicBoolean(false)
+   val controlInvoke=java.util.concurrent.atomic.AtomicBoolean(false)
+   val controlWindow=rule.activity.window
+   val control=object:android.window.OnBackAnimationCallback{
+    override fun onBackProgressed(event:android.window.BackEvent){if(event.progress>0.01f)controlProgress.set(true)}
+    override fun onBackInvoked(){controlInvoke.set(true)}
+   }
+   rule.runOnIdle{controlWindow.onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY,control)}
+   try{
+    systemEdgeSwipe()
+    val deadline=android.os.SystemClock.uptimeMillis()+3000
+    while(!controlInvoke.get()&&android.os.SystemClock.uptimeMillis()<deadline)android.os.SystemClock.sleep(30)
+    android.util.Log.e("LoyableQualification","MARKET_BACK_CONTROL shellSwipe=true progress="+controlProgress.get()+" commit="+controlInvoke.get())
+   }finally{rule.runOnIdle{controlWindow.onBackInvokedDispatcher.unregisterOnBackInvokedCallback(control)}}
+   card.assertIsDisplayed()
+  }
   card.performClick()
   readyTag("living-market-hero-back")
   if(android.os.Build.VERSION.SDK_INT>=35){
@@ -254,7 +278,17 @@ class RealNativeJourneysTest{
      throw e
     }finally{inject(finish,1f)}
    }
-   edgeBack(android.view.MotionEvent.ACTION_CANCEL)
+   try{edgeBack(android.view.MotionEvent.ACTION_CANCEL)}
+   catch(failure:Throwable){
+    // Alternate input path is diagnostic only. It must not make the test pass.
+    val committed=runCatching{
+     systemEdgeSwipe()
+     rule.waitUntil(3000){rule.onAllNodesWithTag("living-market-hero-back").fetchSemanticsNodes().isEmpty()}
+     card.assertIsDisplayed()
+    }.isSuccess
+    android.util.Log.e("LoyableQualification","MARKET_BACK_DETAIL_CONTROL shellCommit="+committed)
+    throw failure
+   }
    rule.waitUntil(5000){movingPhoto.fetchSemanticsNodes().isEmpty()&&rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
    rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
    rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
@@ -679,16 +713,15 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-service-maintenance").assertHasClickAction().performClick()
   click("Rechercher / actualiser")
   visible("Signalement: "+reportTitle)
-  click("Sélectionner")
-  click("Qualifier")
-  val qualifyActions=rule.onAllNodes(hasText("Qualifier",substring=false) and hasClickAction())
-  assertEquals(2,qualifyActions.fetchSemanticsNodes().size)
-  val submitTriage=qualifyActions[1]
-  submitTriage.assertIsNotEnabled()
-  click("Normale")
+  val triageOperation="n5_maintenance_triage"
+  rule.onNodeWithTag("b5-select-record-"+savedReport.getString("id")).performScrollTo().assertHasClickAction().performClick()
+  rule.onNodeWithTag("b5-open-action-"+triageOperation).performScrollTo().assertHasClickAction().performClick()
+  val submitTriage=rule.onNodeWithTag("b5-submit-action-"+triageOperation)
+  submitTriage.assertExists().assertIsNotEnabled()
+  rule.onNodeWithTag("b5-choice-priority-normal").performScrollTo().assertHasClickAction().performClick()
   fill("b5-field-note","Triage bailleur dans la fixture Android.")
   submitTriage.assertIsNotEnabled()
-  rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role,androidx.compose.ui.semantics.Role.Checkbox)).performScrollTo().performClick()
+  rule.onNodeWithTag("b5-confirm-action-"+triageOperation).performScrollTo().assertIsOff().performClick().assertIsOn()
   submitTriage.performScrollTo().assertIsEnabled().performClick()
   visible("État: qualified")
   val inbox=api.b5Page(s,"n5_maintenance_inbox",JSONObject()).getJSONArray("rows")
