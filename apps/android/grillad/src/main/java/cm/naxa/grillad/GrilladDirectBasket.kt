@@ -31,36 +31,67 @@ internal fun grilladBasketSummary(draft:List<GrilladBasketDraftLine>):GrilladBas
  return GrilladBasketSummary(total,count,valid&&count in 1..20)
 }
 
+/** Screen-independent in-memory draft scoped by the parent to user, organisation and point.
+ * Submitted requests remain durable in the existing encrypted journal, not in plaintext preferences.
+ * Only the exact confirmed event clears the draft. A definitive rejection unlocks without clearing.
+ */
+internal class GrilladBasketDraftState{
+ var open by mutableStateOf(false)
+ var received by mutableStateOf("")
+ var method by mutableStateOf("cash")
+ var query by mutableStateOf("")
+ var family by mutableStateOf<String?>(null)
+ val qty=mutableStateMapOf<String,String>()
+ var event by mutableStateOf<String?>(null)
+  private set
+ fun reserved(id:String){
+  check(id.isNotBlank()&&(event==null||event==id)){"Un autre panier attend confirmation"}
+  event=id
+  open=false
+ }
+ fun confirmed(id:String):Boolean{
+  if(event!=id)return false
+  qty.clear();received="";query="";family=null;method="cash";open=false;event=null
+  return true
+ }
+ fun rejected(id:String):Boolean{
+  if(event!=id)return false
+  event=null;open=qty.isNotEmpty()
+  return true
+ }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun GrilladDirectBasket(items:List<JSONObject>,enabled:Boolean,submit:(JSONArray,Long,String)->Unit){
- var open by remember{mutableStateOf(false)}
- var received by remember{mutableStateOf("")}
- var method by remember{mutableStateOf("cash")}
- var query by remember{mutableStateOf("")}
- var family by remember{mutableStateOf<String?>(null)}
- val qty=remember{mutableStateMapOf<String,String>()}
+@Composable internal fun GrilladDirectBasket(items:List<JSONObject>,enabled:Boolean,state:GrilladBasketDraftState,submit:(JSONArray,Long,String)->Unit){
+ val available=enabled&&state.event==null
+ val qty=state.qty
+ val received=state.received
+ val method=state.method
+ val query=state.query
+ val family=state.family
  val draft=items.map{x->GrilladBasketDraftLine(x.optString("id"),x.optLong("price",-1),x.optLong("remaining",-1),qty[x.optString("id")].orEmpty())}
  val summary=grilladBasketSummary(draft)
  val stale=qty.any{(id,value)->value.isNotBlank()&&value.toLongOrNull()!=0L&&items.none{it.optString("id")==id}}
- OutlinedButton({open=true},enabled=enabled,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.basket.open")){
+ OutlinedButton({state.open=true},enabled=available,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.basket.open")){
   GrilladBetaTabIcon("Ventes");Spacer(Modifier.width(8.dp))
   Text("Vente de plusieurs articles"+if(summary.count>0)" · "+summary.count else "")
  }
- if(!open)return
+ if(state.event!=null)GrilladStatusBanner("Panier en attente de confirmation. Vérifiez la même requête avant toute nouvelle vente.",warning=true)
+ if(!state.open)return
  val sheet=rememberModalBottomSheetState(skipPartiallyExpanded=true)
- ModalBottomSheet(onDismissRequest={open=false},sheetState=sheet){
+ ModalBottomSheet(onDismissRequest={state.open=false},sheetState=sheet){
   Column(Modifier.fillMaxWidth().fillMaxHeight(.88f).padding(horizontal=20.dp).imePadding().testTag("grillad.basket.sheet"),verticalArrangement=Arrangement.spacedBy(10.dp)){
    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
     Text("Panier de vente",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.weight(1f))
-    TextButton({open=false}){Text("Fermer le panier")}
+    TextButton({state.open=false}){Text("Fermer le panier")}
    }
    GrilladOperationAmount("Total indicatif",summary.total?.let{"$it F"}?:"—")
    Text("Articles sélectionnés : "+summary.count,style=MaterialTheme.typography.labelLarge)
    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    OutlinedTextField(query,{query=it},label={Text("Rechercher un article")},singleLine=true,modifier=Modifier.fillMaxWidth(),enabled=enabled)
+    OutlinedTextField(query,{state.query=it},label={Text("Rechercher un article")},singleLine=true,modifier=Modifier.fillMaxWidth(),enabled=available)
     Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-     FilterChip(family==null,{family=null},label={Text("Tous")})
-     families.forEach{f->FilterChip(family==f,{family=f},label={Text(f)})}
+     FilterChip(family==null,{state.family=null},label={Text("Tous")})
+     families.forEach{f->FilterChip(family==f,{state.family=f},label={Text(f)})}
     }
     val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,family)}
     if(shown.isEmpty())Text("Aucun résultat.")
@@ -72,26 +103,26 @@ internal fun grilladBasketSummary(draft:List<GrilladBasketDraftLine>):GrilladBas
       Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
        Text(x.optString("name"),style=MaterialTheme.typography.titleMedium)
        Text(x.optString("price")+" F · "+grilladQuantityLabel(x,"remaining")+" disponibles",style=MaterialTheme.typography.bodyMedium)
-       OutlinedTextField(value,{qty[id]=it},label={Text("Quantité")},modifier=Modifier.fillMaxWidth().testTag("grillad.basket.qty."+id),enabled=enabled,singleLine=true,isError=value.isNotBlank()&&(value.toLongOrNull()?.let{it<0||it>remaining||it>1_000_000L}?:true),keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
+       OutlinedTextField(value,{qty[id]=it},label={Text("Quantité")},modifier=Modifier.fillMaxWidth().testTag("grillad.basket.qty."+id),enabled=available,singleLine=true,isError=value.isNotBlank()&&(value.toLongOrNull()?.let{it<0||it>remaining||it>1_000_000L}?:true),keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
       }
      }
      HorizontalDivider()
     }}
     if(stale)GrilladStatusBanner("Un article sélectionné n’est plus disponible. Réinitialisez le panier.",warning=true)
-    if(stale||qty.isNotEmpty())TextButton({qty.clear();received=""},enabled=enabled){Text("Réinitialiser le panier")}
-    GrilladTenderChoice(method,enabled=enabled){method=it}
-    OutlinedTextField(received,{received=it},label={Text("Montant net déclaré du panier")},modifier=Modifier.fillMaxWidth(),enabled=enabled,singleLine=true,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
+    if(stale||qty.isNotEmpty())TextButton({qty.clear();state.received=""},enabled=available){Text("Réinitialiser le panier")}
+    GrilladTenderChoice(method,enabled=available){state.method=it}
+    OutlinedTextField(received,{state.received=it},label={Text("Montant net déclaré du panier")},modifier=Modifier.fillMaxWidth(),enabled=available,singleLine=true,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
     Text("Déclarer le règlement reçu hors application.",style=MaterialTheme.typography.bodySmall)
    }
    Button({
     val total=summary.total
-    if(enabled&&summary.valid&&!stale&&total!=null&&received.toLongOrNull()==total){
+    if(available&&summary.valid&&!stale&&total!=null&&received.toLongOrNull()==total){
      val lines=JSONArray()
      draft.filter{(it.quantity.toLongOrNull()?:0)>0}.forEach{line->lines.put(obj("item" to line.id,"qty" to line.quantity.toLong(),"price" to line.price))}
+     // submit reserves the encrypted event before closing. No optimistic clear.
      submit(lines,total,method)
-     qty.clear();received="";query="";family=null;open=false
     }
-   },enabled=enabled&&summary.valid&&!stale&&summary.total!=null&&received.toLongOrNull()==summary.total,modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("grillad.basket.submit"),colors=ButtonDefaults.buttonColors(containerColor=GrilladAtelier.ember,contentColor=GrilladAtelier.onEmber)){Text("Valider le panier")}
+   },enabled=available&&summary.valid&&!stale&&summary.total!=null&&received.toLongOrNull()==summary.total,modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("grillad.basket.submit"),colors=ButtonDefaults.buttonColors(containerColor=GrilladAtelier.ember,contentColor=GrilladAtelier.onEmber)){Text("Valider le panier")}
    Spacer(Modifier.height(8.dp))
   }
  }
