@@ -35,12 +35,9 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
 
 @Composable internal fun GrilladHomePhoto(tr:(String)->String){
  val c=MaterialTheme.colorScheme
- OutlinedCard(Modifier.fillMaxWidth().grilladScrollReveal(),border=BorderStroke(1.dp,c.outlineVariant),colors=CardDefaults.outlinedCardColors(containerColor=c.surface)){
-  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().aspectRatio(2.8f),contentScale=ContentScale.Crop)
-  Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-   Text(tr("Votre activité, en un coup d’œil"),style=MaterialTheme.typography.titleLarge)
-   Text(tr("Vendez, préparez et suivez votre service."),style=MaterialTheme.typography.bodyMedium,color=c.onSurfaceVariant)
-  }
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().heightIn(max=260.dp).aspectRatio(1.65f).clip(MaterialTheme.shapes.extraLarge),contentScale=ContentScale.Crop)
+  Text(tr("Votre activité, en un coup d’œil"),style=MaterialTheme.typography.headlineSmall,color=c.onSurface)
  }
 }
 @Composable internal fun GrilladQuickActions(manager:Boolean,enabled:Boolean,tr:(String)->String,onNavigate:(String)->Unit){

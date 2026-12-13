@@ -1,82 +1,58 @@
 package cm.naxa.grillad
 
-import android.content.Context
-import android.content.SharedPreferences
-import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 
-private const val PALETTE_KEY="dynamic_palette"
-private fun palettePrefs(context:Context)=context.getSharedPreferences("grillad-appearance-v1",Context.MODE_PRIVATE)
-
-/** System palette remains default; the vivid GRILLAD palette is available on every Android version. */
-@Composable internal fun grilladDynamicPalette():Boolean{
- val context=LocalContext.current
- val prefs=remember(context){palettePrefs(context)}
- var dynamic by remember(prefs){mutableStateOf(prefs.getBoolean(PALETTE_KEY,true))}
- DisposableEffect(prefs){
-  val listener=SharedPreferences.OnSharedPreferenceChangeListener{_,key->if(key==PALETTE_KEY)dynamic=prefs.getBoolean(PALETTE_KEY,true)}
-  prefs.registerOnSharedPreferenceChangeListener(listener)
-  onDispose{prefs.unregisterOnSharedPreferenceChangeListener(listener)}
- }
- return dynamic
-}
-@Composable internal fun GrilladPaletteChoices(tr:(String)->String={it}){
- val context=LocalContext.current
- if(android.os.Build.VERSION.SDK_INT<31)return
- val prefs=remember(context){palettePrefs(context)}
- val dynamic=grilladDynamicPalette()
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  GrilladSectionTitle(tr("Couleurs"),compact=true)
-  GrilladChoice(tr("Couleurs du téléphone"),dynamic,true,{prefs.edit().putBoolean(PALETTE_KEY,true).apply()},Modifier.fillMaxWidth())
-  GrilladChoice(tr("Couleurs GRILLAD"),!dynamic,true,{prefs.edit().putBoolean(PALETTE_KEY,false).apply()},Modifier.fillMaxWidth())
- }
+/** L’Atelier — institutional colors are invariant under wallpaper changes. */
+internal object GrilladAtelier {
+ val white=Color(0xFFFFFFFF)
+ val burgundy=Color(0xFF701C2F)
+ val ember=Color(0xFFF47B20)
+ val vanilla=Color(0xFFF7EBDD)
+ val smoked=Color(0xFF754B35)
+ val basil=Color(0xFF25834E)
+ val gold=Color(0xFFEFB83D)
+ val chili=Color(0xFFD83B3F)
+ val charcoal=Color(0xFF353535)
+ val darkBurgundy=Color(0xFFFFB1BD)
+ val darkEmber=Color(0xFFFFB77A)
+ // Semantic contrast variants, not new brand colors.
+ val successInk=Color(0xFF175D36)
+ val warningInk=Color(0xFF654700)
+ val dangerInk=Color(0xFFAD2328)
+ val ink=Color(0xFF20191B)
+ val onEmber=Color(0xFF23160D)
 }
 
 internal val GrilladEmberLight=lightColorScheme(
- primary=Color(0xFFFF6A00),onPrimary=Color(0xFF291200),
- primaryContainer=Color(0xFFFFE0C2),onPrimaryContainer=Color(0xFF451B00),
- secondary=Color(0xFFFFC400),onSecondary=Color(0xFF2D2100),
- secondaryContainer=Color(0xFFFFF0AA),onSecondaryContainer=Color(0xFF302300),
- tertiary=Color(0xFFC92C19),onTertiary=Color.White,
- tertiaryContainer=Color(0xFFFFDAD5),onTertiaryContainer=Color(0xFF410900),
- background=Color(0xFFFFFFFF),onBackground=Color(0xFF251A12),
- surface=Color.White,onSurface=Color(0xFF251A12),surfaceTint=Color(0xFFFF6A00),
- surfaceContainerLowest=Color.White,surfaceContainerLow=Color(0xFFFFFFFF),
- surfaceContainer=Color(0xFFF8F8F8),surfaceContainerHigh=Color(0xFFF3F3F3),surfaceContainerHighest=Color(0xFFECECEC),
- surfaceBright=Color(0xFFFFFFFF),surfaceDim=Color(0xFFE5E5E5),
- surfaceVariant=Color(0xFFF5F5F5),onSurfaceVariant=Color(0xFF4C4540),
- outline=Color(0xFF817870),outlineVariant=Color(0xFFE0DDDA),
- error=Color(0xFFBA1A1A),onError=Color.White,errorContainer=Color(0xFFFFDAD6),onErrorContainer=Color(0xFF410002)
+ primary=GrilladAtelier.burgundy,onPrimary=GrilladAtelier.white,
+ primaryContainer=Color(0xFFF9E4E8),onPrimaryContainer=Color(0xFF501323),
+ secondary=GrilladAtelier.ember,onSecondary=GrilladAtelier.onEmber,
+ secondaryContainer=GrilladAtelier.vanilla,onSecondaryContainer=Color(0xFF422719),
+ tertiary=GrilladAtelier.smoked,onTertiary=Color.White,
+ tertiaryContainer=Color(0xFFF3E1D5),onTertiaryContainer=Color(0xFF482A1B),
+ background=Color.White,onBackground=GrilladAtelier.ink,
+ surface=Color.White,onSurface=GrilladAtelier.ink,surfaceTint=GrilladAtelier.burgundy,
+ surfaceContainerLowest=Color.White,surfaceContainerLow=Color(0xFFFCFAFA),
+ surfaceContainer=Color(0xFFF8F5F5),surfaceContainerHigh=Color(0xFFF3EEEE),surfaceContainerHighest=Color(0xFFEDE6E7),
+ surfaceBright=Color.White,surfaceDim=Color(0xFFE8E0E1),
+ surfaceVariant=Color(0xFFF3EEEE),onSurfaceVariant=GrilladAtelier.charcoal,
+ outline=Color(0xFF827477),outlineVariant=Color(0xFFE0D6D8),
+ error=GrilladAtelier.dangerInk,onError=Color.White,errorContainer=Color(0xFFFFDAD9),onErrorContainer=Color(0xFF570B12)
 )
 internal val GrilladEmberDark=darkColorScheme(
- primary=Color(0xFFFF9A36),onPrimary=Color(0xFF291200),
- primaryContainer=Color(0xFF783000),onPrimaryContainer=Color(0xFFFFE0C2),
- secondary=Color(0xFFFFC400),onSecondary=Color(0xFF2D2100),
- secondaryContainer=Color(0xFF5C4500),onSecondaryContainer=Color(0xFFFFF0AA),
- tertiary=Color(0xFFFF7566),onTertiary=Color(0xFF360900),
- tertiaryContainer=Color(0xFF8A2016),onTertiaryContainer=Color(0xFFFFDAD5),
- background=Color(0xFF17110D),onBackground=Color(0xFFFFF3E8),
- surface=Color(0xFF21150F),onSurface=Color(0xFFFFF3E8),surfaceTint=Color(0xFFFF9A36),
- surfaceContainerLowest=Color(0xFF110C08),surfaceContainerLow=Color(0xFF2C1B12),
- surfaceContainer=Color(0xFF352218),surfaceContainerHigh=Color(0xFF40281A),surfaceContainerHighest=Color(0xFF503322),
- surfaceBright=Color(0xFF503322),surfaceDim=Color(0xFF17110D),
- surfaceVariant=Color(0xFF4B3020),onSurfaceVariant=Color(0xFFFFD9B9),
- outline=Color(0xFFD1A989),outlineVariant=Color(0xFF6B4A34),
+ primary=GrilladAtelier.darkBurgundy,onPrimary=Color(0xFF4F1020),
+ primaryContainer=GrilladAtelier.burgundy,onPrimaryContainer=Color(0xFFFFE1E6),
+ secondary=GrilladAtelier.darkEmber,onSecondary=GrilladAtelier.onEmber,
+ secondaryContainer=Color(0xFF603014),onSecondaryContainer=Color(0xFFFFDCC3),
+ tertiary=Color(0xFFE8BBA2),onTertiary=Color(0xFF402515),
+ tertiaryContainer=Color(0xFF5C3A28),onTertiaryContainer=Color(0xFFF9DECF),
+ background=Color(0xFF191416),onBackground=Color(0xFFF8EFF0),
+ surface=Color(0xFF211B1D),onSurface=Color(0xFFF8EFF0),surfaceTint=GrilladAtelier.darkBurgundy,
+ surfaceContainerLowest=Color(0xFF141012),surfaceContainerLow=Color(0xFF251E20),
+ surfaceContainer=Color(0xFF2B2426),surfaceContainerHigh=Color(0xFF352C2F),surfaceContainerHighest=Color(0xFF413639),
+ surfaceBright=Color(0xFF413639),surfaceDim=Color(0xFF191416),
+ surfaceVariant=Color(0xFF45383C),onSurfaceVariant=Color(0xFFE2D3D6),
+ outline=Color(0xFFB5A3A7),outlineVariant=Color(0xFF5F5054),
  error=Color(0xFFFFB4AB),onError=Color(0xFF410002),errorContainer=Color(0xFF93000A),onErrorContainer=Color(0xFFFFDAD6)
-)
-
-/** White-first light surfaces in both phone-color and GRILLAD modes. Keep dynamic accents. */
-internal fun grilladWhiteSurfaces(scheme:ColorScheme):ColorScheme=scheme.copy(
- background=Color.White,surface=Color.White,surfaceBright=Color.White,
- surfaceContainerLowest=Color.White,surfaceContainerLow=Color.White,
- surfaceContainer=Color(0xFFF8F8F8),surfaceContainerHigh=Color(0xFFF3F3F3),
- surfaceContainerHighest=Color(0xFFECECEC),surfaceDim=Color(0xFFE5E5E5),
- surfaceVariant=Color(0xFFF5F5F5),onBackground=Color(0xFF251A12),
- onSurface=Color(0xFF251A12),onSurfaceVariant=Color(0xFF4C4540),
- outline=Color(0xFF817870),outlineVariant=Color(0xFFE0DDDA)
 )

@@ -12,6 +12,17 @@ class GrilladNavigationTest {
    assertTrue(destinations.all{GrilladDestination.from(it)!=null})
   }
  }
+ @Test fun cashIsDirectAndSecondaryDestinationsStayReachableWithoutNewRights(){
+  listOf("owner","manager").forEach{role->
+   val p=GrilladNavigationPolicy(role)
+   assertEquals(listOf("Accueil","Vente","Préparations","Caisse"),p.groups.keys.toList())
+   assertEquals(listOf("Caisse"),p.groups["Caisse"])
+   assertTrue(listOf("Catalogue","Dépenses","Achats","Rapports","Prévisions","Point journalier").all{it in p.drawer})
+  }
+  val seller=GrilladNavigationPolicy("seller")
+  assertFalse(seller.permits("Caisse"))
+  assertEquals(listOf("Accueil","Vente","Préparations","Équipe"),seller.groups.keys.toList())
+ }
  @Test fun roleScopeNeverShowsOwnerSettingsToSellerOrManager(){
   val seller=GrilladNavigationPolicy("seller")
   val manager=GrilladNavigationPolicy("manager")

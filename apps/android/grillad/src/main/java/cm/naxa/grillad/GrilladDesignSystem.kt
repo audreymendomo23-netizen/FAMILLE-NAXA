@@ -18,11 +18,9 @@ import androidx.compose.ui.unit.dp
 
 @Composable internal fun GrilladSectionTitle(title:String,modifier:Modifier=Modifier,compact:Boolean=false){
  val c=MaterialTheme.colorScheme
- Surface(modifier.fillMaxWidth().grilladScrollReveal(),shape=MaterialTheme.shapes.large,color=c.surfaceContainerHigh){
-  Row(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-   Surface(Modifier.width(4.dp).height(26.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
-   Text(title,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,color=c.onSurface,modifier=Modifier.weight(1f).semantics{heading()})
-  }
+ Row(modifier.fillMaxWidth().padding(top=12.dp,bottom=4.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
+  Text(title,style=if(compact)MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,color=c.onSurface,modifier=Modifier.weight(1f).semantics{heading()})
+  Surface(Modifier.width(24.dp).height(3.dp),shape=MaterialTheme.shapes.small,color=c.primary){}
  }
 }
 @Composable internal fun GrilladInfoCard(title:String,description:String,modifier:Modifier=Modifier,emphasized:Boolean=false){

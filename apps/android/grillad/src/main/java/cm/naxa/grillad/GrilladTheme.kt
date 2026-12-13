@@ -23,33 +23,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-// Android Beta: system Material You takes precedence; original palette is the pre-31 fallback.
+// Material 3 components retain the approved institutional palette on every supported Android.
 @Composable internal fun GrilladTheme(dark:Boolean,content:@Composable ()->Unit){
- val fallback=if(dark)GrilladEmberDark else GrilladEmberLight
- val context=LocalContext.current
- val dynamic=grilladDynamicPalette()
- val baseScheme=if(dynamic&&android.os.Build.VERSION.SDK_INT>=31){if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)}else fallback
- val scheme=if(dark)baseScheme else grilladWhiteSurfaces(baseScheme)
+ val scheme=if(dark)GrilladEmberDark else GrilladEmberLight
  val typography=androidx.compose.runtime.remember{grilladTypography()}
  MaterialTheme(colorScheme=scheme,typography=typography,shapes=Shapes(extraSmall=RoundedCornerShape(8.dp),small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(16.dp),large=RoundedCornerShape(22.dp),extraLarge=RoundedCornerShape(28.dp))){
   Surface(Modifier.fillMaxSize(),color=scheme.background,contentColor=scheme.onBackground,content=content)
  }
 }
 @Composable internal fun GrilladHero(ca:Long,target:Long,tr:(String)->String={it}){
- val context=LocalContext.current
  val motion=grilladDecorativeMotion()
  val ratio=if(target>0)(ca.toDouble()/target).coerceIn(0.0,1.0).toFloat()else 0f
  val animated by animateFloatAsState(targetValue=ratio,animationSpec=if(motion)spring(dampingRatio=Spring.DampingRatioNoBouncy,stiffness=Spring.StiffnessLow)else snap(),label="grillad-target")
  val c=MaterialTheme.colorScheme
- val dark=c.surface.luminance()<0.5f
- val progressColor=if(dark)Color(0xFFFF9A36)else Color(0xFFC2410C)
- OutlinedCard(Modifier.fillMaxWidth().grilladScrollReveal(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(24.dp)){
-  Box(Modifier.fillMaxWidth().height(5.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFF6A00),Color(0xFFFFCC36)))))
+ val progressColor=GrilladAtelier.ember
+ Surface(Modifier.fillMaxWidth(),color=GrilladAtelier.burgundy,contentColor=Color.White,shape=RoundedCornerShape(24.dp)){
   Column(Modifier.fillMaxWidth().padding(20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Chiffre d’affaires"),style=MaterialTheme.typography.labelLarge)
    Text("${ca} F",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
-   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=progressColor,trackColor=c.surfaceVariant)}
-   else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall)
+   if(target>0){Text(tr("Objectif")+" : $target F");LinearProgressIndicator(progress={animated.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth(),color=progressColor,trackColor=Color.White.copy(alpha=.24f))}
+   else Text(tr("Objectif non défini"),style=MaterialTheme.typography.bodySmall,color=Color.White)
   }
  }
 }
@@ -57,11 +50,11 @@ import androidx.compose.ui.unit.dp
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises",tr:(String)->String={it}){
  val c=MaterialTheme.colorScheme
- OutlinedCard(Modifier.fillMaxWidth(),colors=CardDefaults.outlinedCardColors(containerColor=c.surface,contentColor=c.onSurface),border=BorderStroke(1.dp,c.outlineVariant),shape=RoundedCornerShape(26.dp)){
-  Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  GrilladAuthPhoto(photoDescription,tr)
+  Column(Modifier.fillMaxWidth().padding(horizontal=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    GrilladBrandMark(light=c.surface.luminance()<0.5f)
-   Text(subtitle,style=MaterialTheme.typography.titleMedium)
-   GrilladAuthPhoto(photoDescription,tr)
+   Text(subtitle,style=MaterialTheme.typography.titleLarge)
   }
  }
 }

@@ -208,11 +208,11 @@ class NativeConnectedRecipeTest {
    destination("Accueil")
    captureAuth("grillad-workspace-manager-landscape.png")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Vente"));destination("Ventes")
-   clickReachable(ui.onNodeWithTag("grillad.navigation.sub.Catalogue"));destination("Catalogue")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.menu"));clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Catalogue"));destination("Catalogue")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Préparations"));destination("Préparations")
-   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Activité"));destination("Caisse")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Caisse"));destination("Caisse")
    for(name in listOf("Dépenses","Achats","Rapports","Prévisions","Point journalier")){
-    clickReachable(ui.onNodeWithTag("grillad.navigation.sub."+name));destination(name)
+    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"));clickReachable(ui.onNodeWithTag("grillad.navigation.drawer."+name));destination(name)
    }
    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
    clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
@@ -227,7 +227,7 @@ class NativeConnectedRecipeTest {
    destination("Accueil")
    captureAuth("grillad-workspace-owner-large-font.png")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Vente"));destination("Ventes")
-   clickReachable(ui.onNodeWithTag("grillad.navigation.sub.Catalogue"));destination("Catalogue")
+   clickReachable(ui.onNodeWithTag("grillad.navigation.menu"));clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Catalogue"));destination("Catalogue")
    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
    clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
    ui.onNodeWithText("Sauvegarde",substring=false).assertExists()

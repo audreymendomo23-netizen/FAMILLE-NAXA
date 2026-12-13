@@ -6,16 +6,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.unit.sp
-// Bundled, licensed typefaces; no remote font fetch on Android.
+// Manrope (SIL OFL 1.1) bundled locally. Android system font fallback handles unsupported glyphs.
 @OptIn(ExperimentalTextApi::class)
 internal fun grilladTypography(): Typography {
  val family=FontFamily(
-  Font(R.font.grillad_jakarta,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
-  Font(R.font.grillad_jakarta,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
-  Font(R.font.grillad_jakarta,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700))))
+  Font(R.font.grillad_manrope,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
+  Font(R.font.grillad_manrope,weight=FontWeight.SemiBold,variationSettings=FontVariation.Settings(FontVariation.weight(600))),
+  Font(R.font.grillad_manrope,weight=FontWeight.Bold,variationSettings=FontVariation.Settings(FontVariation.weight(700))))
  val body=FontFamily(
-  Font(R.font.grillad_inter,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
-  Font(R.font.grillad_inter,weight=FontWeight.Medium,variationSettings=FontVariation.Settings(FontVariation.weight(500))))
+  Font(R.font.grillad_manrope,weight=FontWeight.Normal,variationSettings=FontVariation.Settings(FontVariation.weight(400))),
+  Font(R.font.grillad_manrope,weight=FontWeight.Medium,variationSettings=FontVariation.Settings(FontVariation.weight(500))))
  val t = Typography()
  return Typography(
   displayLarge=t.displayLarge.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum",letterSpacing=(-0.2).sp), displayMedium=t.displayMedium.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum",letterSpacing=(-0.2).sp), displaySmall=t.displaySmall.copy(fontFamily=family,fontWeight=FontWeight.Bold,fontFeatureSettings="tnum",letterSpacing=(-0.2).sp),

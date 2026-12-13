@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+## 13/12/2026 — Refonte immersive Android : exécution vague 01
+Candidat code Compose sur branche GrillaD existante : palette institutionnelle M3 (9 couleurs), Manrope licenciée intégrée, accès photo et accueil éditorial, CA bordeaux, nouvelle vente orange, titres allégés, caisse directe pour owner/manager et destinations secondaires au tiroir sans augmentation des droits. Tests navigation et instrumentés ajustés ; CI par push attendue. Voir [registre de vague](GRILLAD_ANDROID_IMMERSIVE_WAVE01.md). Aucun écran déclaré vert, pas de livraison ni déploiement. R03 différé et A1 non vert, preuves réelles et maquettes à qualifier. Aucun autre produit ni moteur métier modifié.
+
 ## Mandat fondateur du 13/12/2026 — Reconstruction immersive Android (prompt maître 22 sections)
 
 Périmètre strict GrillaD Android natif. Repenser la présentation par intentions sans reprendre l'ancienne organisation visuelle ; conserver le patrimoine fonctionnel, les contrats, les permissions, les tarifs, la sécurité et les preuves existantes. Le nouveau mandat graphique prévaut sur l'ancienne préférence de palette dynamique et de typographie : L’Atelier, blanc #FFFFFF / bordeaux #701C2F / orange #F47B20, six couleurs secondaires prescrites, Manrope, quatre destinations opérationnelles adaptées aux droits, motion contextualisé et modes clair/sombre. Ne pas élargir le périmètre V1.5 (livraison, marketplace, sixième famille, vente d'accompagnements et production avancée exclus). Aucun changement Web/PWA, ZIPPLE, autre application, backend ou déploiement.
