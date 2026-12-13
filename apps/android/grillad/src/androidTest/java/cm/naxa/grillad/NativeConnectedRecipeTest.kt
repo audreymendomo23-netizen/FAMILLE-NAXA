@@ -250,6 +250,24 @@ class NativeConnectedRecipeTest {
     }
     suspend fun call(role:String,b:JSONObject)=api.call(b,sessions.getValue(role).getString("access"))
     suspend fun mutate(role:String,op:String,p:JSONObject,event:String=id())=call(role,obj("action" to "mutate","org" to org,"site" to site,"event" to event,"operation" to op,"payload" to p))
+    // A1: real isolated PostgREST persistence via Android transport, not UI simulation.
+    suspend fun preference(role:String,point:String)=call(role,obj("action" to "organization_preference_get","org" to org,"site" to point)) as JSONObject
+    suspend fun choose(mode:String,revision:Int)=call("owner",obj("action" to "organization_preference_set","org" to org,"site" to site,"mode" to mode,"revision" to revision)) as JSONObject
+    var pref=preference("owner",site)
+    for(mode in listOf("solo","team","multisite","solo")){
+     val prior=pref.getInt("revision")
+     val expected=prior+if(pref.optString("mode")==mode)0 else 1
+     pref=choose(mode,prior)
+     assertEquals(mode,pref.getString("mode"));assertEquals(expected,pref.getInt("revision"))
+     val across=preference("owner",other)
+     assertEquals(mode,across.getString("mode"));assertEquals(expected,across.getInt("revision"))
+     assertEquals(expected,choose(mode,prior).getInt("revision"))
+    }
+    assertTrue(runCatching{choose("team",pref.getInt("revision")-1)}.isFailure)
+    assertTrue(runCatching{preference("seller",site)}.isFailure)
+    assertTrue(runCatching{call("seller",obj("action" to "organization_preference_set","org" to org,"site" to site,"mode" to "team","revision" to pref.getInt("revision")))}.isFailure)
+    assertEquals("solo",preference("owner",site).getString("mode"))
+    stage("A1_ORGANIZATION_PERSISTENCE_PASS")
     val item=id();mutate("owner","add_item",obj("name" to "Native CI","family" to "Poulet","price" to 1000,"cost" to 400),item);mutate("manager","prepare",obj("item" to item,"qty" to 3));mutate("manager","open_cash",obj("opening" to 0))
     val user=sessions.getValue("seller").getString("user_id");val journal=GrilladUncertainJournal(context)
     val day=dayKey();val snapshot=call("owner",obj("action" to "snapshot","org" to org,"site" to site,"from" to day,"to" to day)) as JSONObject
