@@ -20,12 +20,16 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun GrilladAuthPhoto(description:String,tr:(String)->String={it}){
  var expanded by remember{mutableStateOf(false)}
  val motion=grilladDecorativeMotion()
+ val configuration=androidx.compose.ui.platform.LocalConfiguration.current
+ val fontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
+ val compactHeight=grilladAccessPhotoHeight(configuration.screenHeightDp,fontScale,configuration.screenWidthDp>configuration.screenHeightDp).dp
+ val expandedHeight=grilladEditorialHeroHeight(detail=true)
  androidx.activity.compose.BackHandler(enabled=expanded){expanded=false}
  // Reduced motion and low-RAM devices need no transition tree or steam canvas.
  // Keep exactly the same semantics, dimensions and expand/collapse behavior.
  if(!motion){
   val detail=expanded
-  Box(Modifier.fillMaxWidth().aspectRatio(if(detail)1f else 4f/3f).clip(MaterialTheme.shapes.medium)){
+  Box(Modifier.fillMaxWidth().height(if(detail)maxOf(compactHeight,expandedHeight)else compactHeight).clip(MaterialTheme.shapes.medium)){
    Image(painterResource(R.drawable.grillad_auth_braise),description,
     Modifier.matchParentSize().clickable(onClickLabel=tr(if(detail)"Fermer la photo"else"Agrandir la photo")){expanded=!detail}
      .testTag(if(detail)"grillad.auth.photo.expanded"else"grillad.auth.photo.compact"),
@@ -38,10 +42,11 @@ import androidx.compose.ui.unit.dp
    if(motion)fadeIn(tween(180)) togetherWith fadeOut(tween(120))
    else EnterTransition.None togetherWith ExitTransition.None
   },label="grillad-auth-photo"){detail->
-   Box(Modifier.fillMaxWidth().aspectRatio(if(detail)1f else 4f/3f).clip(MaterialTheme.shapes.medium)){
+   Box(Modifier.fillMaxWidth().height(if(detail)maxOf(compactHeight,expandedHeight)else compactHeight).clip(MaterialTheme.shapes.medium)){
     val photoModifier=Modifier.matchParentSize().then(if(motion)Modifier.sharedElement(rememberSharedContentState("grillad-braise"),animatedVisibilityScope=this@AnimatedContent)else Modifier)
     Image(painterResource(R.drawable.grillad_auth_braise),description,photoModifier.clickable(onClickLabel=tr(if(detail)"Fermer la photo"else"Agrandir la photo")){expanded=!detail}.testTag(if(detail)"grillad.auth.photo.expanded"else"grillad.auth.photo.compact"),contentScale=ContentScale.Fit)
-    if(motion&&!detail)GrilladAuthSteam(Modifier.matchParentSize())
+    // Steam uses the original photograph geometry; omit on compact adaptive crops.
+    if(motion&&!detail&&fontScale<=1.2f&&configuration.screenWidthDp<configuration.screenHeightDp)GrilladAuthSteam(Modifier.matchParentSize())
    }
   }
  }

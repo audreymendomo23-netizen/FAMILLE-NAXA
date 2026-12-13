@@ -72,3 +72,13 @@ internal fun grilladCashDifference(expected:Long?,counted:String):Long?{
   }
  }
 }
+
+/** Present server time in the service's real timezone, without leaking an ISO implementation string. */
+internal fun grilladDisplayTimestamp(raw:String):String=runCatching{
+ java.time.OffsetDateTime.parse(raw).atZoneSameInstant(java.time.ZoneId.of("Africa/Douala")).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/uuuu · HH:mm",java.util.Locale.ROOT))
+}.getOrDefault("—")
+/** Compact auth imagery preserves access to the form in landscape and at large font scales. */
+internal fun grilladAccessPhotoHeight(screenHeight:Int,fontScale:Float,landscape:Boolean):Int{
+ val fraction=when{landscape->.23; fontScale>1.3f->.19;else->.30}
+ return (screenHeight.coerceAtLeast(1)*fraction).toInt().coerceIn(72,if(landscape)120 else if(fontScale>1.3f)156 else 280)
+}

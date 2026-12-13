@@ -92,7 +92,7 @@ for setting in window_animation_scale transition_animation_scale animator_durati
  adb shell settings put global "$setting" 1
 done
 adb logcat -c
-adb shell screenrecord --time-limit 25 "$device_video" >"$RUNNER_TEMP/grillad-liquid-record.log" 2>&1 &
+adb shell screenrecord --time-limit 35 "$device_video" >"$RUNNER_TEMP/grillad-liquid-record.log" 2>&1 &
 record_pid=$!
 set +e
 adb shell am instrument -w -e class 'cm.naxa.grillad.NativeConnectedRecipeTest#liquidAccessVisualEvidence' cm.naxa.grillad.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/grillad-liquid-instrumentation.log"

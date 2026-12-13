@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+## 13/12/2026 — BULK 10 : contre-audit réel et corrections de réception
+Artifact Nav3 16680072036 (run 49122447068, cc59d636) téléchargé, 8 captures et MP4 24,66 s examinés. Écarts : accès photo trop haut à grande police, barre de navigation tronquée propriétaire 1,5, timestamp ISO technique, preuve vidéo insuffisante de la fluidité et transitions ; R10-01 à R10-09 détaillées dans GRILLAD_ANDROID_BULK10_COUNTERAUDIT.md. Correctifs : hauteur adaptative photo accès, quatre onglets visibles sans défilement horizontal en grande police, affichage date/heure Douala, nouvelle recette visibilité et temps de lecture vidéo uniquement dans test. Pas de verdict vert avant nouvelle CI. V07 7/8 ; V08 5/7 réussies, natif en cours, Replay différé ; V09 en cours. Les preuves inspectées sont d'une révision antérieure, pas preuve de V09 ; 227 entrées candidates et 32 maquettes, couverture individuelle, vidéo complexe, TalkBack, physique, contre-audit tiers encore ouverts. Aucun déploiement, autre produit ou moteur métier modifié.
+
 ## 13/12/2026 — BULK 09 : cibles graphiques des états critiques
 18 SVG individuels (9 compositions × clair/sombre) dans [mockups/critical-states](mockups/critical-states/README.md) : caisse fermée/ouverte/confirmation, brouillons hors ligne, catalogue expiré, journal incertain, abonnement expiré, chargement, absence de données. Pas de montants ou photos fictives. Maquettes candidates, non captures, à contre-auditer et confronter à l'APK. V07 désormais 7/8 CI réussies (seul Replay différé), V08 Firebase/socle/smoke verts, V09 8 campagnes déclenchées sur 518ad669. Aucun changement code dans ce complément documentaire.
 

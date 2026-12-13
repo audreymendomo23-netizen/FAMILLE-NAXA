@@ -52,15 +52,18 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   ui.onNodeWithText("Mot de passe oublié",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.recovery").performScrollTo().assertIsDisplayed()
+  android.os.SystemClock.sleep(900) // capture readable dwell on test video only
   assertEquals(1,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
   ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   ui.onNodeWithText("Première connexion avec invitation",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.invite").performScrollTo().assertIsDisplayed()
+  android.os.SystemClock.sleep(900) // capture readable dwell on test video only
   assertEquals(5,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
   ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   assertEquals(2,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  android.os.SystemClock.sleep(900) // final state visible in recording; never an app delay
   stage("AUTH_LIQUID_VIDEO_PASS")
  }
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
@@ -277,6 +280,7 @@ class NativeConnectedRecipeTest {
    loginRole("owner")
    ui.onNodeWithTag("grillad.navigation.large-font").assertExists()
    ui.onNodeWithTag("grillad.navigation.rail").assertDoesNotExist()
+   listOf("Accueil","Vente","Préparations","Caisse").forEach{g->ui.onNodeWithTag("grillad.navigation.tab."+g).assertIsDisplayed().assertHasClickAction()}
    destination("Accueil")
    captureAuth("grillad-workspace-owner-large-font.png")
    clickReachable(ui.onNodeWithTag("grillad.navigation.tab.Vente"));destination("Ventes")

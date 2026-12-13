@@ -50,9 +50,9 @@ import androidx.compose.ui.unit.dp
 
 @Composable internal fun GrilladAuthHero(subtitle:String,photoDescription:String="Grillade sur braises",tr:(String)->String={it}){
  val c=MaterialTheme.colorScheme
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp)){
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
   GrilladAuthPhoto(photoDescription,tr)
-  Column(Modifier.fillMaxWidth().padding(horizontal=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  Column(Modifier.fillMaxWidth().padding(horizontal=4.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
    GrilladBrandMark(light=c.surface.luminance()<0.5f)
    Text(subtitle,style=MaterialTheme.typography.titleLarge)
   }
