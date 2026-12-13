@@ -197,8 +197,16 @@ test('owner organization preference persists on server fixture after navigation 
  await expect(card.getByRole('button',{name:'Modifier le mode'})).toBeEnabled();
  await expect(card.getByText('Je travaille avec une équipe',{exact:true})).toBeVisible();
  await card.getByRole('button',{name:'Modifier le mode'}).click();
+ await card.getByRole('button',{name:'Je gère plusieurs points de vente',exact:true}).click();
+ await expect(card.getByRole('status')).toHaveText('Préférence synchronisée.');
+ expect(fixtureState.organizationPreference()).toEqual({mode:'multisite',revision:2});
+ await expect(card.getByText('1 point(s) autorisé(s)',{exact:true})).toBeVisible();
+ await go(page,'Plus','Profil');
+ await page.getByRole('navigation').getByRole('button',{name:'Accueil',exact:true}).click();
+ await expect(card.getByText(/Je gère plusieurs points de vente ·/)).toBeVisible();
+ await card.getByRole('button',{name:'Modifier le mode'}).click();
  await card.getByRole('button',{name:'Je travaille seul',exact:true}).click();
  await expect(card.getByRole('status')).toHaveText('Préférence synchronisée.');
- expect(fixtureState.organizationPreference()).toEqual({mode:'solo',revision:2});
+ expect(fixtureState.organizationPreference()).toEqual({mode:'solo',revision:3});
  expect(fixtureState.operations).toHaveLength(0);
 });
