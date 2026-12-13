@@ -109,6 +109,7 @@ has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
 has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
+has_stage A1_ORGANIZATION_PERSISTENCE_PASS
 # The connected recipe runs only against the isolated disposable stack.
 for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png; do
  destination="$RUNNER_TEMP/grillad-visual-reception/$name"
