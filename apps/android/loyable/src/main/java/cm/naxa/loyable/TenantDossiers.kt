@@ -140,6 +140,8 @@ internal class TenantMaintenanceDraft {
  }
  Column(Modifier.fillMaxWidth().testTag("tenant-housing-content"),verticalArrangement=Arrangement.spacedBy(8.dp)){
   Column(modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
+  if(shared.loading.value&&shared.loaded.value&&!shared.error.value)
+   LinearProgressIndicator(Modifier.fillMaxWidth().testTag("tenant-housing-refreshing"))
   when{
    shared.error.value || (shared.loaded.value && rows.isEmpty())->{
     val failed=shared.error.value
@@ -151,16 +153,15 @@ internal class TenantMaintenanceDraft {
     }
    }
    !shared.loaded.value->LivingListSkeleton()
-   else->rows.sortedWith(compareByDescending<JSONObject>{tenantLeaseInForce(it,today)}.thenByDescending{it.optString("starts_on")}).forEach{row->
+   else->rows.sortedWith(compareBy<JSONObject>{tenantLeasePhase(it,today).ordinal}.thenBy{val date=tenantLeaseDate(it,"starts_on")?.toEpochDay();if(tenantLeasePhase(it,today)==TenantLeasePhase.UPCOMING)date?:Long.MAX_VALUE else date?.let{-it}?:Long.MAX_VALUE}).forEach{row->
     val id=row.getString("lease_id")
     key(id){OutlinedCard(onClick={selectedId=id},modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("tenant-housing-property")){
      Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
       Text(row.getString("unit"),style=MaterialTheme.typography.titleMedium)
       Text(row.getString("landlord"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-      if(tenantLeaseInForce(row,today)){
-       val activeLabel=when(locale){"en"->"Active lease";"ar"->"عقد نشط";"ff-CM"->"Konngol jooni";else->"Bail actif"}
-       Text(activeLabel,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
-      }
+      TenantLeaseBadge(tenantLeasePhase(row,today),locale)
+      leasePeriod(row,locale)?.let{Text(it,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+      Text(when(locale){"en"->"View lease details";"ar"->"عرض تفاصيل العقد";"ff-CM"->"Hollu konngol";else->"Voir les détails du bail"},style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.secondary)
      }
     }}
    }
@@ -168,39 +169,69 @@ internal class TenantMaintenanceDraft {
   }
  }
  if(!shared.error.value)rows.firstOrNull{selectedId.isNotBlank()&&it.optString("lease_id")==selectedId}?.let{row->
-  TenantHomeDetail(row,locale,labels){selectedId=""}
+  TenantHomeDetail(row,locale,labels,today){selectedId=""}
  }
 }
-private fun tenantLeaseInForce(row:JSONObject,today:LocalDate):Boolean =
- !row.optBoolean("closed",true)&&runCatching{
-  val start=LocalDate.parse(row.getString("starts_on"))
-  val end=LocalDate.parse(row.getString("ends_on"))
-  today in start..end
- }.getOrDefault(false)
-
-@Composable private fun TenantHomeDetail(row:JSONObject,locale:String,labels:List<String>,onClose:()->Unit){
+private enum class TenantLeasePhase { ACTIVE, UPCOMING, ENDED, CLOSED, UNKNOWN }
+private fun tenantLeaseDate(row:JSONObject,key:String):LocalDate?=runCatching{LocalDate.parse(row.getString(key))}.getOrNull()
+private fun tenantLeasePhase(row:JSONObject,today:LocalDate):TenantLeasePhase{
+ val closed=row.opt("closed") as? Boolean ?:return TenantLeasePhase.UNKNOWN
+ if(closed)return TenantLeasePhase.CLOSED
+ val start=tenantLeaseDate(row,"starts_on")?:return TenantLeasePhase.UNKNOWN
+ val end=tenantLeaseDate(row,"ends_on")?:return TenantLeasePhase.UNKNOWN
+ if(end.isBefore(start))return TenantLeasePhase.UNKNOWN
+ return when{today.isBefore(start)->TenantLeasePhase.UPCOMING;today.isAfter(end)->TenantLeasePhase.ENDED;else->TenantLeasePhase.ACTIVE}
+}
+private fun leasePeriod(row:JSONObject,locale:String):String?{
+ val start=tenantLeaseDate(row,"starts_on")?:return null
+ val end=tenantLeaseDate(row,"ends_on")?:return null
+ if(end.isBefore(start))return null
+ val formatter=DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(locale))
+ return start.format(formatter)+" – "+end.format(formatter)
+}
+@Composable private fun TenantLeaseBadge(phase:TenantLeasePhase,locale:String){
+ val names=when(locale){
+  "en"->listOf("Active lease","Upcoming lease","Lease ended","Lease closed","Lease status unavailable")
+  "ar"->listOf("عقد نشط","عقد قادم","انتهت مدة العقد","عقد مغلق","حالة العقد غير متاحة")
+  "ff-CM"->listOf("Konngol jooni","Konngol garowol","Konngol gasii","Konngol udditaama","Ngonka konngol heɓotaako")
+  else->listOf("Bail actif","Bail à venir","Bail arrivé à terme","Bail clôturé","Statut du bail indisponible")
+ }
+ val colors=MaterialTheme.colorScheme
+ val background=when(phase){TenantLeasePhase.ACTIVE->colors.primaryContainer;TenantLeasePhase.UPCOMING->colors.secondaryContainer;else->colors.surfaceVariant}
+ val foreground=when(phase){TenantLeasePhase.ACTIVE->colors.onPrimaryContainer;TenantLeasePhase.UPCOMING->colors.onSecondaryContainer;else->colors.onSurfaceVariant}
+ Surface(shape=MaterialTheme.shapes.small,color=background,contentColor=foreground){
+  Text(names[phase.ordinal],Modifier.padding(horizontal=8.dp,vertical=4.dp),style=MaterialTheme.typography.labelMedium)
+ }
+}
+@Composable private fun TenantHomeDetail(row:JSONObject,locale:String,labels:List<String>,today:LocalDate,onClose:()->Unit){
  val words=when(locale){
   "en"->listOf("Back to my home","Monthly rent")
   "ar"->listOf("العودة إلى مسكني","الإيجار الشهري")
   "ff-CM"->listOf("Rutto e suudu am","Njoɓdi lewru")
   else->listOf("Retour à mon logement","Loyer mensuel")
  }
- val localizedDate=DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.forLanguageTag(locale))
- fun format(value:String)=runCatching{LocalDate.parse(value).format(localizedDate)}.getOrDefault(value)
  Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false,securePolicy=SecureFlagPolicy.SecureOn)){
   Surface(Modifier.fillMaxSize().testTag("tenant-property-detail"),color=MaterialTheme.colorScheme.background){
    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal=12.dp).verticalScroll(rememberScrollState()),
     verticalArrangement=Arrangement.spacedBy(8.dp)){
     TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).testTag("tenant-property-detail-back")){Text(words[0])}
     Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title"))
+    TenantLeaseBadge(tenantLeasePhase(row,today),locale)
+    row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{rent->
+     Surface(Modifier.fillMaxWidth().testTag("tenant-property-monthly-rent"),shape=MaterialTheme.shapes.large,
+      color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+      Column(Modifier.padding(horizontal=14.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+       Text(words[1],style=MaterialTheme.typography.labelMedium)
+       Text(loyableHomeMoney(rent,locale),style=MaterialTheme.typography.headlineSmall)
+      }
+     }
+    }
     LivingRecord{
-     Text(labels[4],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+     Text(labels[4],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
      Text(row.getString("landlord"),style=MaterialTheme.typography.bodyLarge)
-     Text(labels[5],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
-     Text(format(row.getString("starts_on"))+" → "+format(row.getString("ends_on")),style=MaterialTheme.typography.bodyMedium)
-     row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{
-      Text(words[1],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
-      Text(loyableHomeMoney(it,locale),style=MaterialTheme.typography.titleLarge)
+     leasePeriod(row,locale)?.let{period->
+      Text(labels[5],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text(period,style=MaterialTheme.typography.bodyMedium)
      }
     }
    }

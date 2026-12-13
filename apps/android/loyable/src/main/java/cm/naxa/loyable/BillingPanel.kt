@@ -90,22 +90,34 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
    }catch(e:CancellationException){throw e}catch(e:Exception){error=true}finally{busy=false}
   }
  }
+ LaunchedEffect(s.org,s.member,s.device){if(data==null)action("billing_status")}
  val subscriptionTitle=when(locale){"en"->"My subscription";"ff-CM"->t[0];"ar"->"اشتراكي";else->"Mon abonnement"}
  val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
  if(showTitle) LivingSectionTitle(subscriptionTitle)
  val d=data
  if(d?.optBoolean("configured")==true){
-  Surface(Modifier.fillMaxWidth().testTag("billing-current-summary"),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.secondaryContainer){
-   Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-    Text(if(d.optBoolean("active")||d.optBoolean("free_active"))t[5]else t[6],style=MaterialTheme.typography.titleMedium)
-    Text(t[2]+" : "+d.getInt("rooms"))
-    Text(t[3]+" : "+money(if(d.optBoolean("free_active"))0L else d.getLong("monthly_amount")))
-    Text(t[4]+" : "+billingExpiryLabel(d.optString("valid_until"),locale))
+  val active=d.optBoolean("active")||d.optBoolean("free_active")
+  val currentPlan=if(d.optBoolean("free_active"))"FREE" else d.optString("paid_plan").takeIf{it in setOf("access","premium")}?.uppercase(Locale.ROOT)
+  Surface(Modifier.fillMaxWidth().testTag("billing-current-summary"),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainerLow){
+   Column(Modifier.padding(horizontal=16.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text(listOfNotNull(currentPlan,if(active)t[5] else t[6]).joinToString(" · "),
+     style=MaterialTheme.typography.titleMedium,color=if(active)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+    Text(t[3],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(money(if(d.optBoolean("free_active"))0L else d.getLong("monthly_amount")),style=MaterialTheme.typography.headlineSmall)
+    Text(t[2]+" : "+d.getInt("rooms"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(t[4]+" : "+billingExpiryLabel(d.optString("valid_until"),locale),style=MaterialTheme.typography.bodyMedium)
    }
   }
  }
- Button(modifier=Modifier.fillMaxWidth(),enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
- if(busy&&data==null)LivingListSkeleton()
+ if(data==null){
+  if(busy)LivingListSkeleton()
+  if(error)Surface(Modifier.fillMaxWidth().testTag("billing-status-error"),shape=MaterialTheme.shapes.medium,
+   color=MaterialTheme.colorScheme.errorContainer,contentColor=MaterialTheme.colorScheme.onErrorContainer){
+   Text(t[17],Modifier.padding(horizontal=12.dp,vertical=10.dp),style=MaterialTheme.typography.bodyMedium)
+  }
+ }
+ TextButton(modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("billing-status-refresh"),
+  enabled=!busy,onClick={action("billing_status")}){Text(t[1])}
  val catalogue=when(locale){
   "en"->listOf("1 unit and up to 2 tenants. Essential management. No maintenance or NAXA SERVICES access.","Marketplace: 2,000 FCFA / 6 listings; 500 FCFA extra; 2 months.","Single site, advanced management, maintenance, marketplace and NAXA SERVICES.","All Access features, multiple sites, owners and associates.","Monthly rates by number of properties. Eligible annual plans offer a year for the price of ten months.")
   "ff-CM"->listOf("Suudu 1, hoɗɓe 2. NAXA SERVICES e maintenance alaa.","Marketplace: 2 000 FCFA / 6; 500 FCFA ɓeydaangal; lebbi ɗiɗi.","Nokku gooto, maintenance e NAXA SERVICES.","Nokkuuji keewɗi e renndiiɓe.","Njoddi lewru; hitaande ×10.")
@@ -165,7 +177,23 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
     val iso=runCatching{java.time.LocalDateTime.parse(occurred.replace(" ","T")).atOffset(java.time.ZoneOffset.ofHours(1)).toInstant().toString()}.getOrNull()
     Button(enabled=!busy&&reference.filter{it in 'A'..'Z'||it in '0'..'9'}.length>=6&&payer.matches(Regex("6[0-9]{8}"))&&iso!=null,onClick={action("billing_declare_credit",JSONObject().put("intent_id",i.getString("id")).put("reference",reference).put("payer",payer).put("occurred_at",iso))}){Text(declaration[3])}
    }}
-   Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])};if(mine.isNotBlank()&&d.optBoolean("active")){Text(mine);val qr=remember(mine){ReferralEntry.bitmap(mine).asImageBitmap()};Image(qr,share[1],Modifier.size(180.dp));Button(enabled=!busy,onClick={shareReferral()}){Text(share[0])}}
+   LivingSectionTitle(when(locale){"en"->"Referrals";"ff-CM"->t[13];"ar"->"الإحالات";else->"Parrainage"},compact=true)
+   val canShare=mine.isNotBlank()&&d.optBoolean("active")
+   if(!canShare)Button(enabled=!busy&&d.optBoolean("active"),onClick={action("billing_referral_code")}){Text(t[13])}
+   if(canShare){
+    Surface(Modifier.fillMaxWidth().testTag("billing-referral-qr"),shape=MaterialTheme.shapes.large,
+     color=MaterialTheme.colorScheme.surfaceContainerLow){
+     Column(Modifier.fillMaxWidth().padding(vertical=12.dp,horizontal=16.dp),
+      horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
+      Text(mine,style=MaterialTheme.typography.titleMedium)
+      val qr=remember(mine){ReferralEntry.bitmap(mine).asImageBitmap()}
+      Surface(color=androidx.compose.ui.graphics.Color.White,shape=MaterialTheme.shapes.medium){
+       Image(qr,share[1],Modifier.padding(8.dp).size(164.dp))
+      }
+      Button(enabled=!busy,onClick={shareReferral()},modifier=Modifier.heightIn(min=48.dp)){Text(share[0])}
+     }
+    }
+   }
    val refs=d.getJSONObject("referrals");Text(t[14]+" : "+refs.getInt("qualified")+" — "+refs.getInt("progress")+"/3")
    OutlinedTextField(code,{code=it.uppercase().take(28)},label={Text(t[16])},enabled=!busy,modifier=Modifier.fillMaxWidth())
    Button(enabled=!busy&&code.matches(Regex("LYR-[A-F0-9]{24}")),onClick={action("billing_attach_referral",JSONObject().put("code",code))}){Text(t[15])}
@@ -177,6 +205,6 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
  }
  if(queued>0){Text(syncCopy[0]+" ("+queued+")");Button(enabled=!busy,onClick={syncRead()}){Text(syncCopy[1])}}
  if(refused)Text(syncCopy[2],color=MaterialTheme.colorScheme.error)
- if(error)Text(t[18],color=MaterialTheme.colorScheme.error)
+ if(error&&data!=null)Text(t[18],color=MaterialTheme.colorScheme.error)
  Spacer(Modifier.height(12.dp))
 }

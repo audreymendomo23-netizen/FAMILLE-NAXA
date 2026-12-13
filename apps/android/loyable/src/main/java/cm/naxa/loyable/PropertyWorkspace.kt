@@ -35,6 +35,7 @@ internal class PropertyWorkspaceState {
 internal class PropertyWorkspaceDraft(initialTab:Int){
  val tab=mutableIntStateOf(initialTab)
  val leaseInspectionUnit=mutableStateOf("")
+ val leaseEditorOpen=mutableStateOf(false)
  val createOpen=mutableStateOf(false)
  val retry=mutableStateOf<Pair<String,String>?>(null)
  val photoRetry=mutableStateOf<Pair<String,String>?>(null)
@@ -226,7 +227,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    val photo=rows("unit_photos").firstOrNull{it.optString("unit_id")==unitId}?.optString("id").orEmpty()
    OwnerPropertyStory(api,s,locale,unitId,unit.optString("label"),profile,photo,
     onDismiss={inspectedId=""},
-    onLease={leaseInspectionUnit=unitId;inspectedId="";tab=1;message=""})
+    onLease={if(leaseInspectionUnit!=unitId)draft.leaseEditorOpen.value=false;leaseInspectionUnit=unitId;inspectedId="";tab=1;message=""})
   }
   TextButton(enabled=!busy&&units.isNotEmpty(),onClick={renameOpen=!renameOpen},
    modifier=Modifier.heightIn(min=48.dp).testTag("owner-property-rename-toggle")){Text(copy[2])}
@@ -355,45 +356,71 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    "ff-CM"->listOf("Konngol kesol","Suɓo suudu","Suɓo hodɗo","Konngi jooni")
    else->listOf("Nouveau bail","Choisir un logement","Choisir un locataire","Baux enregistrés")
   }
+  val leasesUi=when(locale){
+   "en"->listOf("Add a property before creating a lease.","No tenant is linked to this site.","Back to properties","Leases for")
+   "ar"->listOf("أضف مسكنًا قبل إنشاء العقد.","لا يوجد مستأجر مرتبط بهذا الموقع.","العودة إلى المساكن","عقود")
+   "ff-CM"->listOf("Ɓeydu suudu hade sosde konngol.","Alaa hodɗo e nokku oo.","Rutto e cuuɗi","Konngi")
+   else->listOf("Ajoute un logement avant de créer un bail.","Aucun locataire n’est rattaché à ce site.","Retour aux logements","Baux du logement")
+  }
   val units=rows("units")
   val unitRow=units.firstOrNull{it.getString("id")==unit}
   val tenants=rows("memberships").filter{it.getString("site_id")==unitRow?.getString("site_id")}
+  fun validLeaseDates():Boolean{
+   val from=runCatching{java.time.LocalDate.parse(start)}.getOrNull()?:return false
+   val until=runCatching{java.time.LocalDate.parse(end)}.getOrNull()?:return false
+   return !until.isBefore(from)
+  }
   @Composable fun leaseEditor(){LivingRecord(Modifier.testTag("owner-lease-form")){
    Text(copy[0],style=MaterialTheme.typography.titleMedium)
    compactChoice(copy[1],"owner-lease-unit",units,unit,{it.getString("label")}){if(it!=unit){unit=it;member=""}}
    compactChoice(copy[2],"owner-lease-tenant",tenants,member,{it.getString("name")}){member=it}
+   if(unitRow!=null&&tenants.isEmpty())Text(leasesUi[1],style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    field(11,start){start=it}
    field(12,end){end=it}
    OutlinedTextField(rent,{rent=it},label={Text(t[13])},enabled=!busy,singleLine=true,
     keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),modifier=Modifier.fillMaxWidth().testTag("property-field-13"))
-   Button(enabled=!busy&&unitRow!=null&&tenants.any{it.getString("id")==member}&&start.isNotEmpty()&&end>=start&&money(rent),
+   Button(enabled=!busy&&unitRow!=null&&tenants.any{it.getString("id")==member}&&validLeaseDates()&&money(rent),
     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-lease-submit"),
     onClick={run("create_lease",JSONObject().put("unit_id",unit).put("membership_id",member).put("starts_on",start).put("ends_on",end).put("monthly_rent",rent.toLong()))}){Text(t[14])}
   }}
   val focusedInventory=!showOverview&&0 in availableTabs
-  var formOpen by remember{mutableStateOf(!focusedInventory)}
-  if(!focusedInventory)leaseEditor()
+  var formOpen by draft.leaseEditorOpen
+  val inspected=units.firstOrNull{it.getString("id")==leaseInspectionUnit}
   val leases=rows("leases").filter{leaseInspectionUnit.isBlank()||it.optString("unit_id")==leaseInspectionUnit}
-  if(focusedInventory&&leaseInspectionUnit.isNotBlank()){
-   val clear=when(locale){"en"->"See all leases";"ar"->"عرض كل العقود";"ff-CM"->"Hollu konngi fof";else->"Voir tous les baux"}
-   TextButton(onClick={leaseInspectionUnit=""},modifier=Modifier.heightIn(min=48.dp)){Text(clear)}
-  }
+  if(focusedInventory){
+   if(inspected!=null)Text(leasesUi[3]+" · "+inspected.getString("label"),style=MaterialTheme.typography.titleMedium)
+   if(leaseInspectionUnit.isNotBlank()){
+    val clear=when(locale){"en"->"See all leases";"ar"->"عرض كل العقود";"ff-CM"->"Hollu konngi fof";else->"Voir tous les baux"}
+    TextButton(onClick={leaseInspectionUnit=""},modifier=Modifier.heightIn(min=48.dp)){Text(clear)}
+   }
+   if(units.isEmpty()){
+    LivingRecord(Modifier.testTag("owner-lease-no-property")){
+     Text(leasesUi[0],style=MaterialTheme.typography.bodyMedium)
+     TextButton(enabled=!busy,onClick={tab=0},modifier=Modifier.heightIn(min=48.dp)){Text(leasesUi[2])}
+    }
+   }else{
+    val toggle={
+     if(!formOpen&&inspected!=null&&unit!=leaseInspectionUnit){unit=leaseInspectionUnit;member=""}
+     formOpen=!formOpen
+    }
+    val action=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-lease-form-toggle")
+    if(formOpen)OutlinedButton(onClick=toggle,enabled=!busy,modifier=action){Text(propertyCopy[1])}
+    else Button(onClick=toggle,enabled=!busy,modifier=action){Text(copy[0])}
+    if(livingMotionEnabled())androidx.compose.animation.AnimatedVisibility(formOpen){leaseEditor()}
+    else if(formOpen)leaseEditor()
+   }
+  }else leaseEditor()
   if(leases.isNotEmpty())LivingSectionTitle(copy[3],compact=true)
   leases.forEach{leaseRow->key(leaseRow.getString("id")){LivingRecord{
    units.firstOrNull{it.getString("id")==leaseRow.optString("unit_id")}?.optString("label")?.let{Text(it,style=MaterialTheme.typography.titleMedium)}
    Text(loyableHomeMoney(leaseRow.getLong("monthly_rent"),locale),style=MaterialTheme.typography.titleLarge)
    Text(leaseRow.getString("starts_on")+" → "+leaseRow.getString("ends_on"),style=MaterialTheme.typography.bodyMedium)
   }}}
-  if(focusedInventory){
-   if(leases.isEmpty()){
-    val empty=when(locale){"en"->"No lease recorded";"ar"->"لا توجد عقود";"ff-CM"->"Alaa konngi";else->"Aucun bail enregistré"}
-    Text(empty,style=MaterialTheme.typography.bodyMedium)
+  if(focusedInventory&&leases.isEmpty()&&units.isNotEmpty()){
+   val empty=when(locale){"en"->"No lease recorded";"ar"->"لا توجد عقود";"ff-CM"->"Alaa konngi";else->"Aucun bail enregistré"}
+   LivingRecord(Modifier.testTag("owner-lease-empty")){
+    Text(empty,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
    }
-   OutlinedButton(onClick={
-    if(!formOpen&&leaseInspectionUnit.isNotBlank()&&unit!=leaseInspectionUnit){unit=leaseInspectionUnit;member=""}
-    formOpen=!formOpen
-   },modifier=Modifier.heightIn(min=48.dp).testTag("owner-lease-form-toggle")){Text(if(formOpen)propertyCopy[1] else copy[0])}
-   if(formOpen)leaseEditor()
   }
  }
  @Composable fun workspaceTab2(){
@@ -572,5 +599,13 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   }
  }
  if(showFinance)data?.let{PropertyFinance(api,s,it,locale,busy,focusRequest=focusRequest){op,payload->run(op,payload)}}
- if(message.isNotEmpty())Text(message);Spacer(Modifier.height(12.dp))
+ if(message.isNotEmpty()){
+  val failed=message==t[24]
+  Surface(Modifier.fillMaxWidth().testTag(if(failed)"owner-property-request-error" else "owner-property-request-result"),
+   shape=MaterialTheme.shapes.medium,color=if(failed)MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+   contentColor=if(failed)MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface){
+   Text(message,Modifier.padding(horizontal=12.dp,vertical=8.dp),style=MaterialTheme.typography.bodyMedium)
+  }
+ }
+ Spacer(Modifier.height(12.dp))
 }
