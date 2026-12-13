@@ -347,13 +347,15 @@ class RealNativeJourneysTest{
   val tenantOverview=mutableStateOf(false)
   val tenantHousing=mutableStateOf(false)
   val ownerHomeCard=mutableStateOf(false)
+  val ownerBilan=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,ownerHomeCard.value){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,ownerHomeCard.value,ownerBilan.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
-      if(ownerHomeCard.value)OwnerHomeHoldings(api,s,"fr",remember{PropertyWorkspaceState()},true,{},{})
+      if(ownerBilan.value)OwnerInsightPanel(api,s,"fr")
+      else if(ownerHomeCard.value)OwnerHomeHoldings(api,s,"fr",remember{PropertyWorkspaceState()},true,{},{})
       else if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
       else if(tenantHousing.value)TenantDossiers(api,renter,"fr",showMaintenance=false)
       else if(tenantOverview.value)LoyableTenantHomeSummary(api,renter,"fr",remember{TenantDossierReadState()},true,java.time.LocalDate.parse("2027-01-12"))
@@ -561,6 +563,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // The protected document window is not captured; verify the real layout and actions instead.
   val receiptDock=rule.onNodeWithTag("receipt-detail-dock").assertIsDisplayed()
   val receiptScroll=rule.onNodeWithTag("receipt-detail-scroll").assertIsDisplayed()
+  rule.onNodeWithTag("receipt-detail-number",useUnmergedTree=true).assertIsDisplayed().assertTextEquals(q.getString("number"))
+  rule.onNodeWithTag("receipt-export-status").assertDoesNotExist()
   val before=receiptDock.fetchSemanticsNode().boundsInWindow
   assertTrue(before.top>=receiptScroll.fetchSemanticsNode().boundsInWindow.bottom-1f)
   receiptScroll.performTouchInput{swipeUp()}
@@ -585,10 +589,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.runOnIdle{tenantHousing.value=true}
   val currentHome=hasTestTag("tenant-housing-property") and hasText("Studio Android rénové") and hasText("Bail actif")
   rule.waitUntil(20000){rule.onAllNodes(currentHome).fetchSemanticsNodes().size==1}
-  rule.onNode(currentHome).assertIsDisplayed().performClick()
+  val leaseDateFormat=java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(java.util.Locale.FRENCH)
+  val leasePeriod=java.time.LocalDate.parse("2026-12-01").format(leaseDateFormat)+" – "+java.time.LocalDate.parse("2027-11-30").format(leaseDateFormat)
+  rule.onNode(currentHome and hasText(leasePeriod) and hasText("Voir les détails du bail"))
+   .assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).assertHasClickAction().performClick()
   rule.onNodeWithTag("tenant-property-detail-title").assertIsDisplayed().assertTextEquals("Studio Android rénové")
   rule.onNodeWithText(loyableHomeMoney(50000,"fr")).assertIsDisplayed()
-  rule.onNodeWithTag("tenant-property-detail-back").assertIsDisplayed().performClick()
+  val inHousing=hasAnyAncestor(hasTestTag("tenant-property-detail"))
+  rule.onNode(hasText(leasePeriod) and inHousing,useUnmergedTree=true).assertIsDisplayed()
+  rule.onNode(hasText("Bail actif") and inHousing,useUnmergedTree=true).assertIsDisplayed()
+  rule.onNodeWithTag("tenant-property-detail-back").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).performClick()
   rule.onNodeWithTag("tenant-property-detail").assertDoesNotExist()
   rule.onNode(currentHome).assertIsDisplayed()
 
@@ -599,6 +609,17 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("owner-property-story-back").performClick()
   rule.onNodeWithTag("owner-home-property-card").assertIsDisplayed()
 
+  rule.runOnIdle{ownerBilan.value=true}
+  readyTag("owner-insights-site-picker")
+  rule.onNodeWithTag("owner-insights-site-picker").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).performClick()
+  rule.onNodeWithText("Native empty site").assertIsDisplayed().performClick()
+  rule.onNode(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.SetText)).performTextReplacement("2026-12")
+  click("Analyser")
+  visible("Aucun logement dans ce périmètre.")
+  rule.onNodeWithTag("owner-insights-summary").assertExists()
+  rule.onNodeWithText("Aucune échéance enregistrée.").assertExists()
+  rule.onNodeWithText("Occupation aujourd’hui").assertDoesNotExist()
+  rule.onNodeWithText("Loyers imputés sur la période").assertDoesNotExist()
   val qt=ReceiptRender.compose(rule.activity,discharge);try{val qPixels=IntArray(255*255);qt.getPixels(qPixels,0,255,705,1120,255,255);assertEquals(ReceiptRender.link(discharge),MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(255,255,qPixels)))).text)}finally{qt.recycle()}
  }
  @Test fun tenantUniversalAccountAndMembership(){

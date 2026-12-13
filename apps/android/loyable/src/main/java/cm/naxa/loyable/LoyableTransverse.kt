@@ -61,12 +61,49 @@ private fun eventId()=UUID.randomUUID().toString()
  Button(enabled=!busy&&start.isBlank()==end.isBlank(),onClick={run{call("n6_notification_preferences",data("push_enabled" to push,"quiet_start" to start.ifBlank{null},"quiet_end" to end.ifBlank{null}))}}){Text(t[5])}
  }
  "support"->key(tab){
- var rows by remember{mutableStateOf(emptyList<JSONObject>())};var selected by remember{mutableStateOf("")};var messages by remember{mutableStateOf(emptyList<JSONObject>())};var category by remember{mutableStateOf("account")};var subject by remember{mutableStateOf("")};var message by remember{mutableStateOf("")};var internal by remember{mutableStateOf(false)};var activeCall by remember{mutableStateOf<JSONObject?>(null)}
- suspend fun load(){rows=call("n6_support_list").rows()}
- suspend fun thread(id:String){selected=id;messages=call("n6_support_messages",data("ticket_id" to id)).rows();activeCall=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull()}
+ var rows by remember{mutableStateOf(emptyList<JSONObject>())}
+ var selected by remember{mutableStateOf("")}
+ var messages by remember{mutableStateOf(emptyList<JSONObject>())}
+ var category by remember{mutableStateOf("account")}
+ var subject by remember{mutableStateOf("")}
+ var draftMessage by remember{mutableStateOf("")}
+ var reply by remember{mutableStateOf("")}
+ var internal by remember{mutableStateOf(false)}
+ var activeCall by remember{mutableStateOf<JSONObject?>(null)}
+ var loaded by remember{mutableStateOf(false)}
+ var listError by remember{mutableStateOf(false)}
+ var threadError by remember{mutableStateOf(false)}
+ var created by remember{mutableStateOf(false)}
+ var createAttempt by remember{mutableStateOf<Pair<String,String>?>(null)}
+ var replyAttempt by remember{mutableStateOf<Pair<String,String>?>(null)}
+ val supportCopy=when(locale){
+  "en"->listOf("Your requests","No requests yet","Couldn’t load requests","Couldn’t load this discussion","Request created","Back to requests")
+  "ar"->listOf("طلباتك","لا توجد طلبات بعد","تعذر تحميل الطلبات","تعذر تحميل المحادثة","تم إنشاء الطلب","العودة إلى الطلبات")
+  "ff-CM"->listOf("Ɗaɓɓitanɗe maa","Alaa ɗaɓɓitannde","Ɗaɓɓitanɗe keɓaaka","Haaldude heɓotaako","Ɗaɓɓitannde sosaama","Rutto e ɗaɓɓitanɗe")
+  else->listOf("Mes demandes","Aucune demande pour le moment","Impossible de charger les demandes","Impossible de charger cet échange","Demande créée","Retour aux demandes")
+ }
+ suspend fun load(){
+  listError=false
+  try{rows=call("n6_support_list").rows();loaded=true}
+  catch(e:CancellationException){throw e}
+  catch(_:Exception){listError=true}
+ }
+ suspend fun thread(id:String){
+  if(selected!=id){messages=emptyList();activeCall=null;reply="";internal=false;replyAttempt=null}
+  selected=id;threadError=false
+  try{messages=call("n6_support_messages",data("ticket_id" to id)).rows()}
+  catch(e:CancellationException){throw e}
+  catch(_:Exception){threadError=true;return}
+  try{activeCall=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull()}
+  catch(e:CancellationException){throw e}
+  catch(_:Exception){activeCall=null}
+ }
  LaunchedEffect(Unit){run{load()}}
  LaunchedEffect(selected){if(selected.isNotBlank()){while(true){kotlinx.coroutines.delay(6000);try{val id=selected;val d=call("n6_call_list",data("ticket_id" to id)).rows().firstOrNull();if(selected==id)activeCall=d}catch(e:CancellationException){throw e}catch(_:Exception){activeCall=null}}}}
- Button(enabled=!busy,onClick={run{load();if(selected.isNotBlank())thread(selected)}}){Text(t[4])}
+ if(busy&&!loaded)LivingListSkeleton()
+ if(listError)Text(supportCopy[2],Modifier.testTag("living-support-list-error"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.error)
+ TextButton(enabled=!busy,onClick={run{load();if(selected.isNotBlank())thread(selected)}},modifier=Modifier.heightIn(min=48.dp).testTag("living-support-refresh")){Text(t[4])}
+ if(created)Text(supportCopy[4],Modifier.testTag("living-support-created"),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
  if(s.role!="support"){
  val categoryIds=listOf("account","rent","subscription","documents","maintenance","camera","technical")
  val categoryLabels=when(locale){
@@ -82,12 +119,30 @@ private fun eventId()=UUID.randomUUID().toString()
    categoryIds.forEachIndexed{i,id->DropdownMenuItem(text={Text(categoryLabels[i])},onClick={category=id;categoryOpen=false})}
   }
  }
- OutlinedTextField(subject,{subject=it.take(160)},label={Text(t[8])},modifier=Modifier.fillMaxWidth().testTag("living-support-subject"));OutlinedTextField(message,{message=it.take(4000)},label={Text(t[9])})
- Button(enabled=!busy&&subject.trim().length>=3&&message.isNotBlank(),onClick={run{val d=call("n6_support_create",data("event_id" to eventId(),"category" to category,"subject" to subject,"message" to message));subject="";message="";load();thread(d.getString("id"))}}){Text(t[11])}
+ OutlinedTextField(subject,{subject=it.take(160)},label={Text(t[8])},modifier=Modifier.fillMaxWidth().testTag("living-support-subject"));OutlinedTextField(draftMessage,{draftMessage=it.take(4000)},label={Text(t[9])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-support-message"))
+ Button(enabled=!busy&&subject.trim().length>=3&&draftMessage.isNotBlank(),onClick={run{
+  created=false
+  val key=org.json.JSONArray(listOf(category,subject,draftMessage)).toString()
+  val id=createAttempt?.takeIf{it.first==key}?.second?:eventId().also{createAttempt=key to it}
+  val d=call("n6_support_create",data("event_id" to id,"category" to category,"subject" to subject,"message" to draftMessage))
+  val ticket=d.getString("id")
+  createAttempt=null;subject="";draftMessage="";created=true
+  load();thread(ticket)
+ }},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text(t[11])}
  }
- rows.forEach{x->TextButton(enabled=!busy,onClick={run{activeCall=null;thread(x.getString("id"))}}){Text(x.optString("subject")+" · "+x.optString("state"))};Text(if(locale=="ar"){if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"بانتظار تأكيد NAXA" else "تم الاستلام لدى NAXA"}else if(locale=="en"){if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"Awaiting NAXA acknowledgement" else "Received by NAXA"}else{if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"En attente de confirmation NAXA" else "Reçu par NAXA"});if(s.role=="support"&&x.optString("state")=="open")TextButton(enabled=!busy,onClick={run{call("n6_support_claim",data("ticket_id" to x.getString("id")));load();thread(x.getString("id"))}}){Text(t[31])}}
- if(selected.isNotBlank()){LoyableAttachments(api,s,locale,"support_attachment",selected);messages.forEach{m->LivingRecord{Text(m.optString("body"));Text(m.optString("created_at")+(if(m.optBoolean("internal"))" 🔒" else ""),style=MaterialTheme.typography.labelSmall)}};OutlinedTextField(message,{message=it.take(4000)},label={Text(t[9])});if(s.role=="support")Row{Checkbox(checked=internal,onCheckedChange={internal=it});Text("🔒")}
- Button(enabled=!busy&&message.isNotBlank(),onClick={run{call("n6_support_reply",data("event_id" to eventId(),"ticket_id" to selected,"message" to message,"internal" to internal));message="";thread(selected);load()}}){Text(t[10])}
+ LivingSectionTitle(if(s.role=="support")when(locale){"en"->"Requests";"ar"->"الطلبات";"ff-CM"->"Ɗaɓɓitanɗe";else->"Demandes"} else supportCopy[0],compact=true)
+ if(loaded&&!listError&&rows.isEmpty())Text(supportCopy[1],Modifier.testTag("living-support-empty"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ rows.forEach{x->TextButton(enabled=!busy,onClick={run{thread(x.getString("id"))}}){Text(x.optString("subject")+" · "+x.optString("state"))};Text(if(locale=="ar"){if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"بانتظار تأكيد NAXA" else "تم الاستلام لدى NAXA"}else if(locale=="en"){if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"Awaiting NAXA acknowledgement" else "Received by NAXA"}else{if(x.isNull("central_ref")||x.optString("central_ref").isBlank())"En attente de confirmation NAXA" else "Reçu par NAXA"});if(s.role=="support"&&x.optString("state")=="open")TextButton(enabled=!busy,onClick={run{call("n6_support_claim",data("ticket_id" to x.getString("id")));load();thread(x.getString("id"))}}){Text(t[31])}}
+ if(selected.isNotBlank())key(selected){
+ TextButton(enabled=!busy,onClick={selected="";messages=emptyList();activeCall=null;reply="";internal=false;replyAttempt=null},modifier=Modifier.heightIn(min=48.dp)){Text(supportCopy[5])}
+ if(threadError)Text(supportCopy[3],Modifier.testTag("living-support-thread-error"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.error)
+ LoyableAttachments(api,s,locale,"support_attachment",selected);messages.forEach{m->LivingRecord{Text(m.optString("body"));Text(m.optString("created_at")+(if(m.optBoolean("internal"))" 🔒" else ""),style=MaterialTheme.typography.labelSmall)}};OutlinedTextField(reply,{reply=it.take(4000)},label={Text(t[9])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("living-support-reply"));if(s.role=="support")Row{Checkbox(checked=internal,onCheckedChange={internal=it},enabled=!busy);Text("🔒")}
+ Button(enabled=!busy&&reply.isNotBlank(),onClick={run{
+  val key=org.json.JSONArray(listOf(selected,reply,internal)).toString()
+  val id=replyAttempt?.takeIf{it.first==key}?.second?:eventId().also{replyAttempt=key to it}
+  call("n6_support_reply",data("event_id" to id,"ticket_id" to selected,"message" to reply,"internal" to internal))
+  replyAttempt=null;reply="";thread(selected);load()
+ }}){Text(t[10])}
  if(s.role!="support")TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_request",data("event_id" to eventId(),"ticket_id" to selected))}}){Text(t[18])}
  activeCall?.let{c->if(c.optString("state") in setOf("accepted","connected"))key(c.getString("id")){LoyableSupportMedia(api,s,c.getString("id"),locale)};Text(c.optString("state"));TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_get",data("call_id" to c.getString("id")))}}){Text(t[4])};if(s.role=="support"&&c.optString("state")=="requested"){TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to "accept"))}}){Text(t[31])};TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to "decline"))}}){Text(t[17])}};if(s.role!="support"&&c.optString("state") in setOf("requested","accepted","connected"))TextButton(enabled=!busy,onClick={run{activeCall=call("n6_call_transition",data("call_id" to c.getString("id"),"action" to if(c.optString("state")=="connected")"end" else "cancel"))}}){Text(t[17])}}
  }

@@ -16,6 +16,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.google.zxing.BarcodeFormat
@@ -85,32 +88,65 @@ internal object ReceiptRender{
  val context=LocalContext.current;val scope=rememberCoroutineScope()
  val base=when(locale){"en"->listOf("Payment receipt","Receipt ID or link","Retrieve receipt","Download PNG","Download PDF","Share PNG","Share PDF","Receipt unavailable");"ff-CM"->listOf("Ɗerewol joɓdi","Innol walla jokkol","Heɓtu ɗerewol","Aawto PNG","Aawto PDF","Lollin PNG","Lollin PDF","Heɓotaako");else->listOf("Reçu de paiement","Identifiant ou lien du reçu","Retrouver le reçu","Télécharger le reçu (PNG)","Télécharger le reçu (PDF)","Partager le reçu (PNG)","Partager le reçu (PDF)","Reçu indisponible")}
  var id by remember(initialId){mutableStateOf(initialId)};var record by remember{mutableStateOf<JSONObject?>(null)};var image by remember{mutableStateOf<Bitmap?>(null)};var busy by remember{mutableStateOf(false)};var failed by remember{mutableStateOf(false)}
+ var exportBusy by remember(s.access,initialId){mutableStateOf(false)}
+ var exportResult by remember(s.access,initialId){mutableIntStateOf(0)}
+ val exportText=when(locale){
+  "en"->listOf("Preparing document…","Document saved","Couldn’t export the document. Try again.")
+  "ar"->listOf("جارٍ إعداد المستند…","تم حفظ المستند","تعذّر تصدير المستند. حاول مرة أخرى.")
+  "ff-CM"->listOf("Heblira ɗerewol…","Ɗerewol danndaama","Ɗerewol aawtaaka. Eto kadi.")
+  else->listOf("Préparation du document…","Document enregistré","Impossible d’exporter le document. Réessayer.")
+ }
  val financeLabel=when(record?.optString("document_kind")?:kind){"advance"->when(locale){"en"->"Advance receipt";"ff-CM"->"Ɗerewol njoɓdi yeeso";else->"Reçu d’avance"};"advance_refund"->when(locale){"en"->"Advance refund receipt";"ff-CM"->"Ɗerewol ruttagol";else->"Reçu de remboursement"};"rebill"->when(locale){"en"->"Charge receipt";"ff-CM"->"Ɗerewol ceede";else->"Reçu de charge"};else->null}
  val t=if(financeLabel!=null)base.mapIndexed{i,v->if(i==0)financeLabel else v}else if(deposit||record?.optString("document_kind")=="deposit")base.map{it.replace("Reçu de paiement","Reçu de caution").replace("Payment receipt","Deposit receipt")}else if(quittance||record?.optString("document_kind")=="quittance")base.map{it.replace("Reçu de paiement","Quittance de loyer").replace("le reçu","la quittance").replace("du reçu","de la quittance").replace("reçu","quittance").replace("Payment receipt","Rent discharge").replace("receipt","discharge")}else base
  val mail=when(locale){"en"->listOf("Request PDF receipt by email","Confirm email request?","Email request queued — not sent yet");"ff-CM"->listOf("Ɗaɓɓu ɗerewol PDF e iimeel","Tabbitin ɗaɓɓitannde?","Ɗaɓɓitannde ina sabbii — neldaaka tawo");else->listOf("Demander l’envoi du reçu PDF par email","Confirmer la demande d’envoi email ?","Demande en attente — email pas encore envoyé")}
  var mailConfirm by remember{mutableStateOf(false)};var mailQueued by remember{mutableStateOf(false)};var mailEvent by remember{mutableStateOf<Pair<String,String>?>(null)}
  fun queueMail(){val r=record?:return;if(busy)return;busy=true;failed=false;mailConfirm=false;scope.launch{try{val lookup=r.getString("lookup_id");val e=mailEvent?.takeIf{it.first==lookup}?: (lookup to UUID.randomUUID().toString());mailEvent=e;withContext(Dispatchers.IO){api.property(s,"queue_manual_receipt_email",JSONObject().put("lookup_id",lookup).put("event_id",e.second).put("confirmed",true))};mailQueued=true;mailEvent=null}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
  fun key()=id.trim().removePrefix("https://loyable.naxa.cm/?receipt=")
- fun load(){if(busy)return;busy=true;failed=false;record=null;image=null;mailQueued=false;mailConfirm=false;scope.launch{try{val r=withContext(Dispatchers.IO){api.receipt(s,key())};val bmp=withContext(Dispatchers.IO){ReceiptRender.compose(context,r)};record=r;image=bmp}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
- fun save(uri:android.net.Uri?,pdf:Boolean){val r=record?:return;val bmp=image?:return;if(uri!=null)scope.launch{try{withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));requireNotNull(context.contentResolver.openOutputStream(uri)).use{if(pdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}}}
+ fun load(){if(busy||exportBusy)return;busy=true;failed=false;exportResult=0;record=null;image=null;mailQueued=false;mailConfirm=false;scope.launch{try{val r=withContext(Dispatchers.IO){api.receipt(s,key())};val bmp=withContext(Dispatchers.IO){ReceiptRender.compose(context,r)};record=r;image=bmp}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}}
+ fun save(uri:android.net.Uri?,pdf:Boolean){
+  if(uri==null||busy||exportBusy)return
+  val r=record?:return
+  val bmp=image?:return
+  exportBusy=true;exportResult=0
+  scope.launch{
+   try{
+    withContext(Dispatchers.IO){
+     api.receipt(s,r.getString("lookup_id"))
+     requireNotNull(context.contentResolver.openOutputStream(uri)).use{if(pdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}
+    }
+    exportResult=1
+   }catch(e:CancellationException){throw e}catch(_:Exception){exportResult=2}finally{exportBusy=false}
+  }
+ }
  val png=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")){save(it,false)}
  val pdf=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){save(it,true)}
- fun share(asPdf:Boolean){val r=record?:return;val bmp=image?:return;scope.launch{try{val file=withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));val dir=File(context.cacheDir,"receipts").apply{mkdirs()};dir.listFiles()?.filter{System.currentTimeMillis()-it.lastModified()>86400000}?.forEach{it.delete()};File(dir,ReceiptRender.filename(r,if(asPdf)"pdf" else "png")).apply{outputStream().use{if(asPdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}};val uri=FileProvider.getUriForFile(context,"cm.naxa.loyable.receiptfiles",file);val send=Intent(Intent.ACTION_SEND).setType(if(asPdf)"application/pdf" else "image/png").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);send.clipData=android.content.ClipData.newRawUri("LOYABLE",uri);context.startActivity(Intent.createChooser(send,t[0]))}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}}}
+ fun share(asPdf:Boolean){if(busy||exportBusy)return;val r=record?:return;val bmp=image?:return;exportBusy=true;exportResult=0;scope.launch{try{val file=withContext(Dispatchers.IO){api.receipt(s,r.getString("lookup_id"));val dir=File(context.cacheDir,"receipts").apply{mkdirs()};dir.listFiles()?.filter{System.currentTimeMillis()-it.lastModified()>86400000}?.forEach{it.delete()};File(dir,ReceiptRender.filename(r,if(asPdf)"pdf" else "png")).apply{outputStream().use{if(asPdf)LandlordSticker.pdf(bmp,it) else LandlordSticker.png(bmp,it)}}};val uri=FileProvider.getUriForFile(context,"cm.naxa.loyable.receiptfiles",file);val send=Intent(Intent.ACTION_SEND).setType(if(asPdf)"application/pdf" else "image/png").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);send.clipData=android.content.ClipData.newRawUri("LOYABLE",uri);context.startActivity(Intent.createChooser(send,t[0]))}catch(e:CancellationException){throw e}catch(_:Exception){exportResult=2}finally{exportBusy=false}}}
  LaunchedEffect(s.access,initialId,autoOpen){if(autoOpen&&initialId.isNotBlank())load()}
   val pdfActions=when(locale){
    "en"->listOf("Download PDF","Share PDF","Image options")
    "ff-CM"->listOf("Aawto PDF","Lollin PDF","Cuɓe natal")
    else->listOf("Télécharger PDF","Partager PDF","Options image")
   }
+ fun chooseExport(r:JSONObject,asPdf:Boolean){
+  if(busy||exportBusy)return
+  exportResult=0
+  try{
+   if(asPdf)pdf.launch(ReceiptRender.filename(r,"pdf")) else png.launch(ReceiptRender.filename(r,"png"))
+  }catch(_:Exception){exportResult=2}
+ }
+ @Composable fun exportFeedback(){
+  val text=when{exportBusy->exportText[0];exportResult==1->exportText[1];exportResult==2->exportText[2];else->return}
+  Text(text,Modifier.fillMaxWidth().testTag("receipt-export-status").semantics{liveRegion=LiveRegionMode.Polite},style=MaterialTheme.typography.bodyMedium,color=if(exportResult==2)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+ }
  @Composable fun primaryPdfActions(r:JSONObject){
    @Composable fun download(modifier:Modifier){
-    Button(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-download-pdf"),
+    Button(enabled=!busy&&!exportBusy,modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-download-pdf"),
      contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),
      colors=ButtonDefaults.buttonColors(containerColor=androidx.compose.ui.graphics.Color(0xFFF78A32),contentColor=androidx.compose.ui.graphics.Color(0xFF102551)),
-     onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(pdfActions[0])}
+     onClick={chooseExport(r,true)}){Text(pdfActions[0])}
    }
    @Composable fun sharePdf(modifier:Modifier){
-    OutlinedButton(modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-share-pdf"),
+    OutlinedButton(enabled=!busy&&!exportBusy,modifier=modifier.heightIn(min=48.dp).testTag("receipt-detail-share-pdf"),
      contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp),onClick={share(true)}){Text(pdfActions[1])}
    }
    BoxWithConstraints(Modifier.fillMaxWidth().testTag("receipt-detail-actions")){
@@ -126,11 +162,12 @@ internal object ReceiptRender{
    }
  }
  @Composable fun archiveBody(){
- if(busy&&visualDetail)LivingListSkeleton()
- LivingSectionTitle(t[0],compact=true);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy);if(!visualDetail||failed)Button(enabled=!busy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
+ if(busy&&visualDetail&&record==null)LivingListSkeleton()
+ LivingSectionTitle(t[0],compact=true);if(initialId.isBlank())OutlinedTextField(id,{id=it},label={Text(t[1])},enabled=!busy&&!exportBusy);if(!visualDetail||failed)Button(enabled=!busy&&!exportBusy&&id.isNotBlank(),onClick={load()}){Text(t[2])}
  val r=record;val b=image;if(r!=null&&b!=null){
   if(visualDetail){
    Text(loyableHomeMoney(r.getLong("paid"),locale),style=MaterialTheme.typography.headlineSmall)
+   Text(r.getString("number"),Modifier.testTag("receipt-detail-number"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
    if(!dockedDetail)primaryPdfActions(r)
    var imageOptions by remember(r.optString("lookup_id")){mutableStateOf(false)}
    TextButton(onClick={imageOptions=!imageOptions},modifier=Modifier.heightIn(min=48.dp).testTag("receipt-detail-image-options")){
@@ -138,19 +175,20 @@ internal object ReceiptRender{
    }
    androidx.compose.animation.AnimatedVisibility(imageOptions){
     Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-     OutlinedButton(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])}
-     OutlinedButton(onClick={share(false)}){Text(t[5])}
+     OutlinedButton(enabled=!busy&&!exportBusy,onClick={chooseExport(r,false)}){Text(t[3])}
+     OutlinedButton(enabled=!busy&&!exportBusy,onClick={share(false)}){Text(t[5])}
     }
    }
   }
   Image(b.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f))
   if(!visualDetail){
-   Button(onClick={png.launch(ReceiptRender.filename(r,"png"))}){Text(t[3])}
-   Button(onClick={pdf.launch(ReceiptRender.filename(r,"pdf"))}){Text(t[4])}
-   Button(onClick={share(false)}){Text(t[5])}
-   Button(onClick={share(true)}){Text(t[6])}
+   Button(enabled=!busy&&!exportBusy,onClick={chooseExport(r,false)}){Text(t[3])}
+   Button(enabled=!busy&&!exportBusy,onClick={chooseExport(r,true)}){Text(t[4])}
+   Button(enabled=!busy&&!exportBusy,onClick={share(false)}){Text(t[5])}
+   Button(enabled=!busy&&!exportBusy,onClick={share(true)}){Text(t[6])}
   }
   if(s.role=="owner"&&r.getString("number").startsWith("LY-RCP-")){Button(enabled=!busy,onClick={mailConfirm=true}){Text(mail[0])};if(mailConfirm){Text(mail[1]);Button(enabled=!busy,onClick={queueMail()}){Text(mail[0])};OutlinedButton(onClick={mailConfirm=false}){Text("×")}};if(mailQueued)Text(mail[2])}}
+ if(!dockedDetail||!visualDetail)exportFeedback()
  if(failed)Text(t[7],color=MaterialTheme.colorScheme.error)
  }
  if(dockedDetail&&visualDetail){
@@ -160,7 +198,7 @@ internal object ReceiptRender{
    }
    record?.takeIf{image!=null}?.let{doc->
     Surface(Modifier.fillMaxWidth().testTag("receipt-detail-dock"),color=MaterialTheme.colorScheme.surfaceContainer){
-     Box(Modifier.fillMaxWidth().padding(vertical=6.dp)){primaryPdfActions(doc)}
+     Column(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){exportFeedback();primaryPdfActions(doc)}
     }
    }
   }
