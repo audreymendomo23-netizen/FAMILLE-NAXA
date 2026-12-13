@@ -28,7 +28,7 @@ internal fun grilladQuantityLabel(item:JSONObject,key:String):String =
  Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=colors.surfaceContainerLow){
   Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(item.optString("name"),style=MaterialTheme.typography.titleLarge)
-   GrilladAdaptiveMetrics(listOf(tr("Préparé") to grilladQuantityLabel(item,"prepared"),tr("Vendu") to grilladQuantityLabel(item,"sold"),tr("Restant") to grilladQuantityLabel(item,"remaining")))
+   GrilladComparableBars(tr("Quantités"),listOf(GrilladBarDatum(tr("Préparé"),grilladReadNonnegative(item,"prepared")),GrilladBarDatum(tr("Vendu"),grilladReadNonnegative(item,"sold")),GrilladBarDatum(tr("Restant"),grilladReadNonnegative(item,"remaining"))),tr=tr)
   }
  }
 }

@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable internal fun GrilladSkeletonBlock(modifier:Modifier=Modifier){
  val base=MaterialTheme.colorScheme.surfaceVariant
- if(!android.animation.ValueAnimator.areAnimatorsEnabled()||!androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused){Box(modifier.clip(MaterialTheme.shapes.large).background(base));return}
+ if(!grilladDecorativeMotion()){Box(modifier.clip(MaterialTheme.shapes.large).background(base));return}
  val transition=rememberInfiniteTransition(label="grillad-skeleton")
  val phase by transition.animateFloat(initialValue=-1f,targetValue=2f,animationSpec=infiniteRepeatable(tween(1250,easing=LinearEasing)),label="shimmer")
  val highlight=MaterialTheme.colorScheme.surface
@@ -31,5 +31,13 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun GrilladListSkeleton(){
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)){
   repeat(3){GrilladSkeletonBlock(Modifier.fillMaxWidth().height(52.dp))}
+ }
+}
+
+@Composable internal fun GrilladCommerceSkeleton(){
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  GrilladSkeletonBlock(Modifier.fillMaxWidth().height(52.dp))
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){repeat(3){GrilladSkeletonBlock(Modifier.weight(1f).height(32.dp))}}
+  repeat(2){Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){repeat(2){Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)){GrilladSkeletonBlock(Modifier.fillMaxWidth().aspectRatio(1.25f));GrilladSkeletonBlock(Modifier.fillMaxWidth().height(24.dp))}}}}
  }
 }

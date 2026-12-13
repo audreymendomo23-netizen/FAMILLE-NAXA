@@ -27,7 +27,7 @@ internal fun grilladActivitySeries(daily:List<JSONObject>):List<Pair<String,Doub
   val context=LocalContext.current
   val motion=grilladDecorativeMotion()
   val progress=remember{Animatable(1f)}
-  LaunchedEffect(points,motion){if(motion){progress.snapTo(0f);progress.animateTo(1f,tween(650))}else progress.snapTo(1f)}
+  LaunchedEffect(points,motion){if(motion){progress.snapTo(0f);progress.animateTo(1f,tween(440))}else progress.snapTo(1f)}
   val line=MaterialTheme.colorScheme.primary
   val grid=MaterialTheme.colorScheme.outlineVariant
   Canvas(Modifier.fillMaxWidth().height(112.dp)){
