@@ -21,12 +21,14 @@ private val grilladReferencePhotos=mapOf(
  "Omelette" to GrilladReference(R.drawable.grillad_menu_omelette,"Gaurav Dhwaj Khadka · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Omelette_1.jpg","https://creativecommons.org/licenses/by-sa/4.0/")
 )
 internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstOrNull{grilladSearchKey(it.key)==grilladSearchKey(name)}?.value
-@Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String){
+@Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String,modifier:Modifier=Modifier.width(88.dp)){
  val ref=grilladReference(name)
- Column(Modifier.width(88.dp),horizontalAlignment=Alignment.CenterHorizontally){
+ Column(modifier,horizontalAlignment=Alignment.CenterHorizontally){
   if(ref!=null){
    Image(painterResource(ref.res),contentDescription=name+" · Photo illustrative",modifier=Modifier.fillMaxWidth().aspectRatio(1.25f),contentScale=ContentScale.Fit)
    Text(ref.credit+" · Référence illustrative",style=MaterialTheme.typography.labelSmall)
-  }else Text("Photo indisponible",style=MaterialTheme.typography.labelSmall)
+  }else Surface(Modifier.fillMaxWidth().aspectRatio(1.25f),shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surfaceContainerHigh){
+   Box(Modifier.fillMaxSize().padding(8.dp),contentAlignment=Alignment.Center){Text(tr("Photo indisponible"),style=MaterialTheme.typography.labelSmall)}
+  }
  }
 }

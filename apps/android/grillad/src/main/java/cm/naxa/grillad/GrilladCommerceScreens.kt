@@ -29,7 +29,7 @@ internal fun grilladMatchesItem(name:String,family:String,query:String,filter:St
 internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  fontScale>1.2f->1
  width>=800f->3
- width>=480f->2
+ width>=360f->2
  else->1
 }
 
@@ -67,7 +67,12 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
    FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
    families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
   }
-  if(chosen!=null)GrilladInfoCard(tr("Article sélectionné"),chosen.optString("name")+" · "+chosen.optString("price")+" F",Modifier.fillMaxWidth(),emphasized=true)
+  if(chosen!=null)Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+   Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
+    Column(Modifier.weight(1f)){Text(tr("Article sélectionné"),style=MaterialTheme.typography.labelMedium);Text(chosen.optString("name"),style=MaterialTheme.typography.titleMedium)}
+    Text(chosen.optString("price")+" F",style=MaterialTheme.typography.titleLarge)
+   }
+  }
   if(shown.isEmpty())Text(tr(if(items.isEmpty())"Aucun article disponible."else"Aucun résultat."),style=MaterialTheme.typography.bodyMedium)
   BoxWithConstraints(Modifier.fillMaxWidth()){
    val columns=grilladItemColumns(maxWidth.value,LocalDensity.current.fontScale)
@@ -84,25 +89,27 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  val c=MaterialTheme.colorScheme
  val interaction=remember{MutableInteractionSource()}
  Surface(modifier.grilladScrollReveal().grilladPressMotion(interaction).selectable(selected=selected,enabled=enabled,role=Role.RadioButton,interactionSource=interaction,indication=androidx.compose.foundation.LocalIndication.current,onClick=onSelect).testTag("grillad.commerce.item."+item.optString("id")),shape=MaterialTheme.shapes.large,color=if(selected)c.primaryContainer else c.surface,border=BorderStroke(1.dp,if(selected)c.primary else c.outlineVariant)){
-  Row(Modifier.fillMaxWidth().heightIn(min=72.dp).padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-   GrilladMenuPhoto(item.optString("name"),tr)
-   Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
-    Text(item.optString("name"),style=MaterialTheme.typography.titleMedium,color=if(selected)c.onPrimaryContainer else c.onSurface)
-    Text(tr(item.optString("family")),style=MaterialTheme.typography.bodySmall,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
-    Text(item.optString("price")+" F · "+item.optString("remaining")+" "+tr("disponibles"),style=MaterialTheme.typography.labelLarge,color=if(selected)c.onPrimaryContainer else c.onSurface)
+  Column(Modifier.fillMaxWidth().padding(10.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   GrilladMenuPhoto(item.optString("name"),tr,Modifier.fillMaxWidth())
+   Text(tr(item.optString("family")),style=MaterialTheme.typography.labelMedium,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
+   Text(item.optString("name"),style=MaterialTheme.typography.titleMedium,color=if(selected)c.onPrimaryContainer else c.onSurface)
+   Text(item.optString("price")+" F",style=MaterialTheme.typography.titleLarge,color=if(selected)c.onPrimaryContainer else c.onSurface)
+   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+    Text(item.optString("remaining")+" "+tr("disponibles"),Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=if(selected)c.onPrimaryContainer else c.onSurfaceVariant)
+    RadioButton(selected=selected,onClick=null,enabled=enabled)
    }
-   RadioButton(selected=selected,onClick=null,enabled=enabled)
   }
  }
 }
 @Composable internal fun GrilladQuantityInput(value:String,onChange:(String)->Unit,enabled:Boolean,tr:(String)->String,allowSigned:Boolean=false){
  val quantity=value.toLongOrNull()
+ val haptic=androidx.compose.ui.platform.LocalHapticFeedback.current
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
   Text(tr("Quantité"),style=MaterialTheme.typography.titleMedium)
   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-   OutlinedButton({onChange(((quantity?:0L)-1L).coerceAtLeast(0L).toString())},enabled=enabled&&quantity!=null&&quantity>0,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("−")}
+   OutlinedButton({onChange(((quantity?:0L)-1L).coerceAtLeast(0L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&quantity!=null&&quantity>0,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("−")}
    OutlinedTextField(value,onChange,modifier=Modifier.weight(1f),singleLine=true,label={Text(tr("Quantité"))},enabled=enabled,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(allowSigned)androidx.compose.ui.text.input.KeyboardType.Text else androidx.compose.ui.text.input.KeyboardType.Number))
-   OutlinedButton({onChange(((quantity?:0L)+1L).toString())},enabled=enabled&&(quantity?:0L)<1000000,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("+")}
+   OutlinedButton({onChange(((quantity?:0L)+1L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&(quantity?:0L)<1000000,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("+")}
   }
  }
 }
