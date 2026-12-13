@@ -83,10 +83,39 @@ watch_transport() {
  adb reverse tcp:4182 tcp:4182 || return 1
  echo GRILLAD_TEST_TRANSPORT_RESTORED
 }
+# Dedicated video gate: animations enabled, pre-auth only, no credentials.
+# Keep the actual business recipe separate and restore animation settings.
+motion_video="$RUNNER_TEMP/grillad-visual-reception/grillad-auth-liquid.mp4"
+device_video="/sdcard/grillad-auth-liquid.mp4"
+adb shell rm -f "$device_video"
+for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+ adb shell settings put global "$setting" 1
+done
+adb logcat -c
+adb shell screenrecord --time-limit 25 "$device_video" >"$RUNNER_TEMP/grillad-liquid-record.log" 2>&1 &
+record_pid=$!
+set +e
+adb shell am instrument -w -e class 'cm.naxa.grillad.NativeConnectedRecipeTest#liquidAccessVisualEvidence' cm.naxa.grillad.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/grillad-liquid-instrumentation.log"
+motion_result=$?
+wait "$record_pid"
+record_result=$?
+set -e
+for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+ adb shell settings put global "$setting" 0
+done
+adb pull "$device_video" "$motion_video" >/dev/null
+adb shell rm -f "$device_video"
+test "$motion_result" = 0
+test "$record_result" = 0
+grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-liquid-instrumentation.log"
+has_stage AUTH_LIQUID_VIDEO_PASS
+test -s "$motion_video"
+adb shell am force-stop cm.naxa.grillad
+adb logcat -c
 watch_transport &
 watcher=$!
 set +e
-adb shell am instrument -w -e class cm.naxa.grillad.NativeConnectedRecipeTest cm.naxa.grillad.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/grillad-native-instrumentation.log"
+adb shell am instrument -w -e class 'cm.naxa.grillad.NativeConnectedRecipeTest#realNativeLoginPinRolesAndDurableFifo' cm.naxa.grillad.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/grillad-native-instrumentation.log"
 result=$?
 set -e
 adb logcat -d -s GRILLAD_RECIPE_STAGE:I || true
@@ -94,7 +123,7 @@ grep -E '^GRILLAD_LOCAL_HTTP [a-z_]+ [1-5][0-9]{2}$' "$RUNNER_TEMP/grillad-andro
 # Preserve only the pre-auth, known-name visual evidence even if a later business gate fails.
 if has_stage AUTH_ROTATION_PASS && has_stage AUTH_LARGE_FONT_PASS; then
  mkdir -p "$RUNNER_TEMP/grillad-visual-reception"
- for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
+ for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png grillad-auth-liquid-recovery.png grillad-auth-liquid-invite.png; do
   destination="$RUNNER_TEMP/grillad-visual-reception/$name"
   if ! adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination" || ! test -s "$destination"; then
    rm -f "$destination"
@@ -107,6 +136,7 @@ has_stage MENU_MEDIA_ENCODING_PASS
 has_stage MENU_PDF_QR_PASS
 has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
+has_stage AUTH_LIQUID_STAGES_PASS
 has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS

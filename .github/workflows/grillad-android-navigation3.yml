@@ -75,6 +75,7 @@ jobs:
           name: grillad-b4-auth-visual-reception
           path: |
             ${{ runner.temp }}/grillad-visual-reception/grillad-auth-*.png
+            ${{ runner.temp }}/grillad-visual-reception/grillad-auth-liquid.mp4
             ${{ runner.temp }}/grillad-visual-reception/grillad-workspace-*.png
             ${{ runner.temp }}/grillad-visual-reception/grillad-emulator-startup.txt
           if-no-files-found: warn

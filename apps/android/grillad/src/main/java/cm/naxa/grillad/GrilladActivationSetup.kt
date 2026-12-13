@@ -42,6 +42,7 @@ internal interface GrilladActivationTransport {
     fun clear(){code="";password="";confirmation="";ticket=null;deadline=0L}
     fun cancel(){if(!busy){clear();onCancel()}}
     BackHandler(true){cancel()}
+    GrilladLiquidAccessSurface("v2-"+phase,Modifier.fillMaxSize()){
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement=Arrangement.spacedBy(12.dp)){
         GrilladBrandMark()
@@ -90,5 +91,6 @@ internal interface GrilladActivationTransport {
         }
         if(message.isNotBlank())Text(message)
         TextButton({cancel()},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text("Retour à la connexion")}
+    }
     }
 }

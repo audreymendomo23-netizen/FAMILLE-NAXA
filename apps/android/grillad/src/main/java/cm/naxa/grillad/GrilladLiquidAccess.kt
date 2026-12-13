@@ -9,6 +9,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -36,9 +38,8 @@ internal fun grilladLiquidTarget(stage:String):Float=when(stage){
 internal fun grilladLiquidBulge(progress:Float):Float =
  .09f+.14f*sin(progress.coerceIn(0f,1f)*kotlin.math.PI).toFloat()
 
-/** A reversible curved boundary; the active form appears immediately and exactly once.
- * No captured credentials, tap interception, network calls or artificial delays. */
-@Composable internal fun GrilladLiquidAccessHeading(stage:String,title:String){
+/** A reversible full-height background; one live form remains above the decorative wave. */
+@Composable internal fun GrilladLiquidAccessSurface(stage:String,modifier:Modifier=Modifier,content:@Composable BoxScope.()->Unit){
  val motion=grilladDecorativeMotion()
  val target=grilladLiquidTarget(stage)
  val boundary=remember{Animatable(target)}
@@ -57,9 +58,9 @@ internal fun grilladLiquidBulge(progress:Float):Float =
    }
   }
  }
- val background=MaterialTheme.colorScheme.surfaceContainerHigh
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)){
-  Canvas(Modifier.fillMaxWidth().height(if(stage=="login")44.dp else 76.dp).clip(MaterialTheme.shapes.extraLarge).testTag("grillad.auth.liquid."+stage)){
+ val background=MaterialTheme.colorScheme.background
+ Box(modifier,contentAlignment=Alignment.TopCenter){
+  Canvas(Modifier.matchParentSize()){
    val w=size.width;val h=size.height
    if(w<=0f||h<=0f)return@Canvas
    val x=w*(if(motion)boundary.value else target)
@@ -71,6 +72,30 @@ internal fun grilladLiquidBulge(progress:Float):Float =
     cubicTo(x+bulge,h*.74f,x-bulge,h*.87f,x,h)
     lineTo(0f,h);close()
    }
+   // Maintain readable foreground on both palettes; the wave never overlays controls.
+   drawPath(path,Brush.verticalGradient(listOf(GrilladAtelier.burgundy.copy(alpha=.09f),GrilladAtelier.smoked.copy(alpha=.045f),Color.Transparent),startY=0f,endY=h))
+   val radius=minOf(h*.035f,w*.045f)
+   drawCircle(GrilladAtelier.ember.copy(alpha=.10f),radius=radius,center=Offset((x+w*.12f).coerceIn(radius,w-radius),h*.20f))
+  }
+  content()
+ }
+}
+
+/** Compact high contrast accent, separate from the single interactive form. */
+@Composable internal fun GrilladLiquidAccessHeading(stage:String,title:String){
+ val target=grilladLiquidTarget(stage)
+ val motion=grilladDecorativeMotion()
+ val boundary=remember{Animatable(target)}
+ LaunchedEffect(stage,motion){if(motion)boundary.animateTo(target,tween(460,easing=FastOutSlowInEasing))else boundary.snapTo(target)}
+ val background=MaterialTheme.colorScheme.surfaceContainerHigh
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+  Canvas(Modifier.fillMaxWidth().height(if(stage=="login")44.dp else 76.dp).clip(MaterialTheme.shapes.extraLarge).testTag("grillad.auth.liquid."+stage)){
+   val w=size.width;val h=size.height
+   if(w<=0f||h<=0f)return@Canvas
+   val x=w*(if(motion)boundary.value else target)
+   val b=w*.12f
+   drawRect(background)
+   val path=Path().apply{moveTo(0f,0f);lineTo(x,0f);cubicTo(x+b,h*.2f,x-b,h*.35f,x,h*.52f);cubicTo(x+b,h*.74f,x-b,h*.87f,x,h);lineTo(0f,h);close()}
    drawPath(path,Brush.horizontalGradient(listOf(GrilladAtelier.burgundy,GrilladAtelier.smoked),startX=0f,endX=w))
    val radius=minOf(h*.14f,w*.20f)
    drawCircle(GrilladAtelier.ember,radius=radius,center=Offset((x+h*.27f).coerceIn(radius,w-radius),h*.33f))

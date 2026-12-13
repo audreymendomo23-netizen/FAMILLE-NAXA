@@ -45,6 +45,24 @@ class NativeConnectedRecipeTest {
   stage("PIN_GATE_CONFIRMED")
  }
  private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
+ /** Independent pre-auth visual evidence: no fixture credentials are read or entered. */
+ @Test fun liquidAccessVisualEvidence(){
+  check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)
+  ui.onNodeWithText("Français",substring=false).performClick()
+  ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
+  ui.onNodeWithText("Mot de passe oublié",substring=false).performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.auth.liquid.recovery").performScrollTo().assertIsDisplayed()
+  assertEquals(1,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
+  ui.onNodeWithText("Première connexion avec invitation",substring=false).performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.auth.liquid.invite").performScrollTo().assertIsDisplayed()
+  assertEquals(5,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
+  assertEquals(2,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  stage("AUTH_LIQUID_VIDEO_PASS")
+ }
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE&&BuildConfig.GRILLAD_API_URL=="http://127.0.0.1:4182/functions/v1/grillad")
   // B3 media contract: real Android bitmap encoding, bounds, white alpha background, invalid input.
@@ -126,6 +144,7 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.auth.liquid.login").assertDoesNotExist()
   ui.onNodeWithText("Envoyer la demande",substring=false).performScrollTo().assertIsDisplayed()
   assertEquals(1,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  ui.onNodeWithTag("grillad.auth.liquid.recovery").performScrollTo()
   captureAuth("grillad-auth-liquid-recovery.png")
   ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
@@ -133,6 +152,7 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.auth.liquid.invite").assertExists()
   ui.onNodeWithText("Activer mon compte",substring=false).performScrollTo().assertIsDisplayed()
   assertEquals(5,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+  ui.onNodeWithTag("grillad.auth.liquid.invite").performScrollTo()
   captureAuth("grillad-auth-liquid-invite.png")
   ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
