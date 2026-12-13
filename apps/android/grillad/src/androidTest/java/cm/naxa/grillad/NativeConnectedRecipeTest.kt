@@ -50,6 +50,7 @@ class NativeConnectedRecipeTest {
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)
   ui.onNodeWithText("Français",substring=false).performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
+  android.os.SystemClock.sleep(1200)
   ui.onNodeWithText("Mot de passe oublié",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.recovery").performScrollTo().assertIsDisplayed()
   android.os.SystemClock.sleep(900) // capture readable dwell on test video only
@@ -63,7 +64,9 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithText("← Retour à la connexion",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   assertEquals(2,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
-  android.os.SystemClock.sleep(900) // final state visible in recording; never an app delay
+  android.os.SystemClock.sleep(2200) // test-only dwell; no delay in production
+  val frameStats=InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("dumpsys gfxinfo cm.naxa.grillad framestats")
+  android.os.ParcelFileDescriptor.AutoCloseInputStream(frameStats).use{input->File(context.filesDir,"grillad-emulator-framestats.txt").outputStream().use{output->input.copyTo(output)}}
   stage("AUTH_LIQUID_VIDEO_PASS")
  }
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
@@ -187,6 +190,7 @@ class NativeConnectedRecipeTest {
   // Accessibility semantics on a real authenticated isolated fixture, not a TalkBack certification.
   ui.onNodeWithTag("grillad.navigation.tab.Accueil").assertIsSelected().assertHasClickAction()
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsNotSelected().assertHasClickAction()
+  readyText("Nouvelle vente")
   captureAuth("grillad-workspace-seller-portrait.png")
   stage("NAVIGATION_BEGIN")
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsEnabled().performClick()
@@ -280,6 +284,9 @@ class NativeConnectedRecipeTest {
    clickReachable(ui.onNodeWithTag("grillad.navigation.menu"))
    clickReachable(ui.onNodeWithTag("grillad.navigation.drawer.Paramètres"));destination("Paramètres")
    ui.onNodeWithText("Sauvegarde",substring=false).assertDoesNotExist()
+   clickReachable(ui.onNodeWithText("Sombre",substring=false))
+   captureAuth("grillad-workspace-settings-dark.png")
+   clickReachable(ui.onNodeWithText("Système",substring=false))
    signOut()
    ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
    ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_PORTRAIT}
@@ -333,7 +340,7 @@ class NativeConnectedRecipeTest {
     assertTrue(runCatching{call("seller",obj("action" to "organization_preference_set","org" to org,"site" to site,"mode" to "team","revision" to pref.getInt("revision")))}.isFailure)
     assertEquals("solo",preference("owner",site).getString("mode"))
     stage("A1_ORGANIZATION_PERSISTENCE_PASS")
-    val item=id();mutate("owner","add_item",obj("name" to "Native CI","family" to "Poulet","price" to 1000,"cost" to 400),item);mutate("manager","prepare",obj("item" to item,"qty" to 3));mutate("manager","open_cash",obj("opening" to 0))
+    val item=id();mutate("owner","add_item",obj("name" to "Poulet braisé","family" to "Poulet","price" to 1000,"cost" to 400),item);mutate("manager","prepare",obj("item" to item,"qty" to 3));mutate("manager","open_cash",obj("opening" to 0))
     val user=sessions.getValue("seller").getString("user_id");val journal=GrilladUncertainJournal(context)
     val day=dayKey();val snapshot=call("owner",obj("action" to "snapshot","org" to org,"site" to site,"from" to day,"to" to day)) as JSONObject
     val cash=snapshot.getJSONObject("cash").getString("id")
@@ -354,6 +361,23 @@ class NativeConnectedRecipeTest {
   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
   enterPin();pinSubmit()
   readyText("Nouvelle vente")
+  ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsEnabled().performClick()
+  ui.onNodeWithTag("grillad.commerce.search").performScrollTo().performTextInput("Poulet braisé")
+  val seededDetail=ui.onAllNodes(SemanticsMatcher("seeded product detail"){node->
+   val tag=androidx.compose.ui.semantics.SemanticsProperties.TestTag
+   node.config.contains(tag)&&node.config[tag].startsWith("grillad.commerce.card.detail.")
+  })
+  ui.waitUntil(15000){seededDetail.fetchSemanticsNodes().size==1}
+  captureAuth("grillad-workspace-product-search-seeded.png")
+  seededDetail[0].performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().assertIsDisplayed()
+  ui.onNodeWithTag("grillad.commerce.detail.photo").performScrollTo().assertIsDisplayed()
+  captureAuth("grillad-workspace-product-detail.png")
+  ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().performClick()
+  ui.onNodeWithTag("grillad.commerce.search").assertExists().assert(hasText("Poulet braisé",substring=true))
+  stage("COMMERCE_SEEDED_DETAIL_PASS")
+  ui.onNodeWithTag("grillad.navigation.tab.Accueil").performClick()
+  readyText("Nouvelle vente")
   stage("OFFLINE_BEGIN")
   runBlocking {
    var offline=false
@@ -369,7 +393,7 @@ class NativeConnectedRecipeTest {
   enterPin();pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
   ui.onNodeWithText("Ventes",substring=false).performScrollTo().performClick()
-  ui.onNodeWithText("Native CI",substring=false).performScrollTo().performClick()
+  ui.onNodeWithText("Poulet braisé",substring=false).performScrollTo().performClick()
   ui.onNode(hasSetTextAction() and hasText("Quantité du lot")).performScrollTo().performTextInput("1")
   ui.onNode(hasSetTextAction() and hasText("Montant net déclaré du lot")).performScrollTo().performTextInput("1000")
   ui.onNodeWithText("Ajouter au lot",substring=false).performScrollTo().performClick()

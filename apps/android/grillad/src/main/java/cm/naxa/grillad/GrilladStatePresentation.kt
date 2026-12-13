@@ -79,6 +79,6 @@ internal fun grilladDisplayTimestamp(raw:String):String=runCatching{
 }.getOrDefault("—")
 /** Compact auth imagery preserves access to the form in landscape and at large font scales. */
 internal fun grilladAccessPhotoHeight(screenHeight:Int,fontScale:Float,landscape:Boolean):Int{
- val fraction=when{landscape->.23; fontScale>1.3f->.19;else->.30}
- return (screenHeight.coerceAtLeast(1)*fraction).toInt().coerceIn(72,if(landscape)120 else if(fontScale>1.3f)156 else 280)
+ val fraction=when{landscape->.18; fontScale>1.3f||screenHeight<600->.14;else->.30}
+ return (screenHeight.coerceAtLeast(1)*fraction).toInt().coerceIn(60,if(landscape)96 else if(fontScale>1.3f||screenHeight<600)104 else 280)
 }

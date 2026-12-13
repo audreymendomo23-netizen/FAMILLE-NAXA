@@ -53,8 +53,8 @@ internal fun grilladLiquidBulge(progress:Float):Float =
   }else{
    phase.snapTo(0f)
    coroutineScope{
-    launch{boundary.animateTo(target,tween(460,easing=FastOutSlowInEasing))}
-    launch{phase.animateTo(1f,tween(460,easing=FastOutSlowInEasing))}
+    launch{boundary.animateTo(target,tween(560,easing=FastOutSlowInEasing))}
+    launch{phase.animateTo(1f,tween(560,easing=FastOutSlowInEasing))}
    }
   }
  }
@@ -73,7 +73,7 @@ internal fun grilladLiquidBulge(progress:Float):Float =
     lineTo(0f,h);close()
    }
    // Maintain readable foreground on both palettes; the wave never overlays controls.
-   drawPath(path,Brush.verticalGradient(listOf(GrilladAtelier.burgundy.copy(alpha=.09f),GrilladAtelier.smoked.copy(alpha=.045f),Color.Transparent),startY=0f,endY=h))
+   drawPath(path,Brush.verticalGradient(listOf(GrilladAtelier.burgundy.copy(alpha=.16f),GrilladAtelier.smoked.copy(alpha=.08f),Color.Transparent),startY=0f,endY=h))
    val radius=minOf(h*.035f,w*.045f)
    drawCircle(GrilladAtelier.ember.copy(alpha=.10f),radius=radius,center=Offset((x+w*.12f).coerceIn(radius,w-radius),h*.20f))
   }
@@ -86,10 +86,11 @@ internal fun grilladLiquidBulge(progress:Float):Float =
  val target=grilladLiquidTarget(stage)
  val motion=grilladDecorativeMotion()
  val boundary=remember{Animatable(target)}
- LaunchedEffect(stage,motion){if(motion)boundary.animateTo(target,tween(460,easing=FastOutSlowInEasing))else boundary.snapTo(target)}
+ LaunchedEffect(stage,motion){if(motion)boundary.animateTo(target,tween(560,easing=FastOutSlowInEasing))else boundary.snapTo(target)}
  val background=MaterialTheme.colorScheme.surfaceContainerHigh
- Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(10.dp)){
-  Canvas(Modifier.fillMaxWidth().height(if(stage=="login")44.dp else 76.dp).clip(MaterialTheme.shapes.extraLarge).testTag("grillad.auth.liquid."+stage)){
+ val compact=androidx.compose.ui.platform.LocalDensity.current.fontScale>1.3f||androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp<600
+ Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+  Canvas(Modifier.fillMaxWidth().height(if(compact)24.dp else if(stage=="login")36.dp else 64.dp).clip(MaterialTheme.shapes.extraLarge).testTag("grillad.auth.liquid."+stage)){
    val w=size.width;val h=size.height
    if(w<=0f||h<=0f)return@Canvas
    val x=w*(if(motion)boundary.value else target)

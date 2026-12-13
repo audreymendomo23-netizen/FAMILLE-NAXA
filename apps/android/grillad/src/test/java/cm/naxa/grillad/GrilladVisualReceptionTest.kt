@@ -10,8 +10,9 @@ class GrilladVisualReceptionTest{
  }
  @Test fun photoHeightProtectsAccessToForm(){
   assertEquals(240,grilladAccessPhotoHeight(800,1f,false))
-  assertEquals(152,grilladAccessPhotoHeight(800,1.5f,false))
-  assertEquals(92,grilladAccessPhotoHeight(400,1f,true))
+  assertEquals(104,grilladAccessPhotoHeight(800,1.5f,false))
+  assertEquals(72,grilladAccessPhotoHeight(400,1f,true))
+  assertEquals(77,grilladAccessPhotoHeight(550,1f,false))
   assertEquals(280,grilladAccessPhotoHeight(1200,1f,false))
  }
 }
