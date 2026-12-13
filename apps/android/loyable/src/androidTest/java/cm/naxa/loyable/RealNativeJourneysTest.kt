@@ -132,6 +132,7 @@ class RealNativeJourneysTest{
   fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
    .bufferedReader().use{it.readText().trim()}
   val oldScale=shell("settings get global animator_duration_scale")
+  val oldBackAnimation=shell("settings get global enable_back_animation")
   val oldOverlay=shell("cmd overlay list").lineSequence().firstOrNull{
    it.trim().startsWith("[x]")&&it.contains("com.android.internal.systemui.navbar.")
   }?.substringAfter("]")?.trim()?.takeIf{it.matches(Regex("[A-Za-z0-9._]+"))}
@@ -141,6 +142,8 @@ class RealNativeJourneysTest{
   if(android.os.Build.VERSION.SDK_INT>=35){
    shell("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural")
    rule.waitUntil(10000){shell("settings get secure navigation_mode")=="2"}
+   shell("settings put global enable_back_animation 1")
+   assertEquals("The emulator must enable back animation","1",shell("settings get global enable_back_animation"))
   }
   rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
   readyTag("living-explore-search")
@@ -211,11 +214,13 @@ class RealNativeJourneysTest{
   readyTag("living-market-hero-back")
   if(android.os.Build.VERSION.SDK_INT>=35){
    rule.waitUntil(6000){movingPhoto.fetchSemanticsNodes().isEmpty()}
+   val inFlight=rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true)
    fun edgeBack(finish:Int){
     val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
-    val startX=bounds.left+6f
+    val startX=bounds.left+1f
     val touchY=bounds.top+bounds.height()*.43f
-    val d=bounds.width()*.52f
+    val d=bounds.width()*.58f
+    rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
     val start=android.os.SystemClock.uptimeMillis()
     fun inject(action:Int,fraction:Float){
      val pointer=android.view.MotionEvent.PointerProperties().apply{id=0;toolType=android.view.MotionEvent.TOOL_TYPE_FINGER}
@@ -227,9 +232,16 @@ class RealNativeJourneysTest{
     }
     inject(android.view.MotionEvent.ACTION_DOWN,0f)
     try{
-     for(k in 1..12){android.os.SystemClock.sleep(20);inject(android.view.MotionEvent.ACTION_MOVE,k/12f)}
-     rule.waitUntil(3000){rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+     for(k in 1..16){
+      android.os.SystemClock.sleep(20)
+      inject(android.view.MotionEvent.ACTION_MOVE,k/16f)
+     }
+     rule.waitUntil(3000){inFlight.fetchSemanticsNodes().size==1}
      android.util.Log.e("LoyableQualification","MARKET_BACK_CALLBACK progress=true")
+    }catch(e:Throwable){
+     android.util.Log.e("LoyableQualification","MARKET_BACK_ENV nav="+shell("settings get secure navigation_mode")+
+      " animation="+shell("settings get global enable_back_animation")+" size="+bounds.width()+"x"+bounds.height())
+     throw e
     }finally{inject(finish,1f)}
    }
    edgeBack(android.view.MotionEvent.ACTION_CANCEL)
@@ -245,7 +257,10 @@ class RealNativeJourneysTest{
   assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
   }finally{
    if(oldScale=="null")shell("settings delete global animator_duration_scale") else shell("settings put global animator_duration_scale "+oldScale)
-   if(android.os.Build.VERSION.SDK_INT>=35&&oldOverlay!=null)shell("cmd overlay enable-exclusive --category "+oldOverlay)
+   if(android.os.Build.VERSION.SDK_INT>=35){
+    if(oldBackAnimation=="null")shell("settings delete global enable_back_animation") else shell("settings put global enable_back_animation "+oldBackAnimation)
+    if(oldOverlay!=null)shell("cmd overlay enable-exclusive --category "+oldOverlay)
+   }
   }
  }
  @Test fun architectureManagerAssociateRealJourneys(){
