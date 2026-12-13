@@ -9,3 +9,8 @@ Référence : commit 816f1c14244a8bc4dc27d502ea0a6e1e94e55515, CI 49102040045 (6
 | Facturation fiscale | La pièce interne déclare explicitement `fiscal=false` | Hors périmètre d’émission tant qu’un référentiel métier/fiscal applicable et une recette d’acceptation ne sont pas validés. Base documentaire : [CGI 2026 publié par la DGI du Cameroun](https://impots.cm/fr/document/code-general-des-impots-mis-jour-au-1er-janvier-2026). Ne pas supposer un régime, une TVA, une autorisation ou un statut. |
 
 Candidat uniquement : aucune écriture de production, aucun paiement réel, aucune publication ni modification de l’UI/UX. Le dernier essai physique se prépare après qualification.
+
+## Passe connectée isolée
+- Caisse : réponse HTTPS coupée après validation du serveur, renouvellement de session et rejeu testés localement contre le véritable moteur PostgreSQL (PGlite 17.5). Le même identifiant n’ajoute ni reçu ni décrément ; un second identifiant entraîne une seconde vente. Les preuves Android et Chromium/serveur restent distinctes.
+- B2B : nouveau contrat 130 testé sur PostgreSQL 17 et PostgREST 16.7 jetables avec les dépendances réelles : expédition, réception, tournée affectée, preuve nominative et document interne. Le rôle livreur est vérifié comme fonction du site et de l’activité, non comme gestionnaire ; le transport est fermé par défaut. Aucun effet sur le bundle hébergé v7.
+- My NAXA : l’entrée HTTP du worker marchand est qualifiée indépendamment du provisionnement central. La passerelle v7 renvoie toujours ROUTE_CLOSED pour les routes familiales de provisionnement ; le test marchand ne rend pas cette liaison verte.

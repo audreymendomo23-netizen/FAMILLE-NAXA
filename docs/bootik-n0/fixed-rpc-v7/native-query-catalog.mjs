@@ -2467,6 +2467,24 @@ export default {
         "blocked_balances": "integer"
       },
       "error": null
+    },
+    {
+      "id": "bk_r130",
+      "role": "runtime",
+      "q": "select bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6::jsonb) as data",
+      "line": 184,
+      "types": [
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "uuid",
+        "jsonb"
+      ],
+      "columns": {
+        "data": "jsonb"
+      },
+      "error": null
     }
   ]
 };

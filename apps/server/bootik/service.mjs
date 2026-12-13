@@ -39,7 +39,7 @@ function normalizeMaster(kind,p){
 }
 // Pure Import 360 staging reuses the exact existing ERP partner normalization.
 export function previewPartnerFile(kind,source){return previewPartnerCsv(kind,source,normalizeMaster)}
-export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|{query:(q:string,p?:any[])=>Promise<{rows:any[]}>}} */(null),provisionDb=null,provisionToken=null,activationKey=/** @type {string|null} */(null),legalDocuments=/** @type {ReadonlyArray<{kind:string,locale:string,version:string,text:string}>} */([]),requireLegalDocuments=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
+export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|{query:(q:string,p?:any[])=>Promise<{rows:any[]}>}} */(null),provisionDb=null,provisionToken=null,activationKey=/** @type {string|null} */(null),legalDocuments=/** @type {ReadonlyArray<{kind:string,locale:string,version:string,text:string}>} */([]),requireLegalDocuments=false,enableB2BDeliveryDocs=false,authThrottle=/** @type {null|((identifier:string)=>Promise<boolean>)} */(null)}={}){
  const attempts=new Map();
  // Legal content must be provided by the authorized BOOTIK owner, never borrowed from another brand.
  const invalidLegalDocument=d=>!d||!['terms','privacy'].includes(d.kind)||typeof d.version!=='string'||!d.version.trim()||d.version.length>80
@@ -178,6 +178,14 @@ export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|
   const scope=[s.organization_id,s.app_id,s.user_id,site];
   await query('select bootik.bk_assert_scope($1,$2,$3,$4)',scope);
   if(!['security-state','admin-action','security-audit','recovery-list','recovery-complete','member-request','member-requests','notification-list','notification-read','notification-preference'].includes(action))await query('select bootik.bk_bind_device_site($1,$2,$3,$4,$5)',[...scope,s.device_session_id]);
+  // Assigned delivery function or promoter rights are rechecked in SQL.
+  if(action==='network-delivery-document'){
+   if(!enableB2BDeliveryDocs)return reject(503);
+   if((p.kind==='document-issue'&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-create','route-add','route-view','proof-register','document-issue','order-documents'].includes(p.kind))return reject();
+   const result=(await first('select bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6::jsonb) as data',[...scope,p.activity_id,JSON.stringify(p)]))?.data;
+   if(!result||typeof result!=='object'||Array.isArray(result))return reject(503);
+   return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,state:'acknowledged',result}};
+  }
   const permissionAction=['attendance-record','attendance-state'].includes(action)?'activities':['crm-profile-save','crm-profiles','crm-purchases','loyalty-state','loyalty-action','wheel-state','wheel-draft'].includes(action)?'partners':['support-state','support-message'].includes(action)?'support':action==='cash-receipts'?'cash-state':['business-overview','site-summary','stock-forecast','finance-state','finance-account-create','finance-post','objective-state','objective-create','charge-state','charge-action','credit-state','credit-action','return-state','return-action','staff-state','staff-action'].includes(action)?'dashboard':['followup-list','followup-action','network-links','network-invitation','network-trade'].includes(action)?'partners':action==='purchase-group-create'?'purchase-create':action==='purchase-group-list'?'purchases':action;
   const permission=await first('select bootik.bk_permits_operation($1,$2,$3,$4,$5::jsonb) as allowed',[s.organization_id,s.app_id,s.user_id,permissionAction,JSON.stringify(p)]);if(!permission?.allowed)return reject(403);
   const resource=await first('select bootik.bk_resource_gate($1,$2,$3,$4,$5,$6::jsonb) as allowed',[...scope,permissionAction,JSON.stringify(p)]);if(!resource?.allowed){if(['sync-sale','sync-item-sale','sync-stock'].includes(action)&&validId(p.idempotency_key))return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,event_id:p.idempotency_key,state:'rejected',result:{reason:'BOOTIK_SCOPE_DENIED'}}};return reject(403)}

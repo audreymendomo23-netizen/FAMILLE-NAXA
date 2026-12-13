@@ -36,7 +36,7 @@ end $guard$;
 create function bootik.bk_b2b_assert_driver(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
 returns void language plpgsql security invoker set search_path=pg_catalog,bootik as $driver$
 begin
- perform bootik.bk_assert_scope(p_org,p_app,p_actor,p_site,true);
+ perform bootik.bk_assert_scope(p_org,p_app,p_actor,p_site,false); -- Delivery is a scoped staff function, not a manager role.
  if not bootik.bk_can_access_activity(p_org,p_app,p_actor,p_site,p_activity) or
     not bootik.bk_resource_activity_access(p_org,p_app,p_actor,p_site,p_activity) or
     not bootik.bk_permits_operation(p_org,p_app,p_actor,'activities','{}'::jsonb) or
@@ -59,8 +59,10 @@ declare
  actor_role text; route uuid; driver uuid; ord uuid; seq integer; d date; territory_value text;
  received_name text; net numeric; returns_total numeric; seller boolean; buyer boolean; prev_rec numeric;
 begin
- if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') or
-    (k='document-issue' and p ? 'fiscal' and p->'fiscal' is distinct from 'false'::jsonb) then
+ if k='document-issue' and p?'fiscal' and p->'fiscal' is distinct from 'false'::jsonb then
+  raise exception 'BOOTIK_B2B_FISCAL_ISSUE_UNSUPPORTED' using errcode='22023';
+ end if;
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
  end if;
  select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;

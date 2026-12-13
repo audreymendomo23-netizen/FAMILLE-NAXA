@@ -23,7 +23,7 @@ const activationKey=randomBytes(32).toString('hex'), code='123456', password='no
 const org=randomUUID(),u=randomUUID(),site=randomUUID(),other=randomUUID(),activity=randomUUID();
 const salt=randomBytes(16).toString('hex');const hash=await verifier(createHmac('sha256',Buffer.from(activationKey,'hex')).update('bootik-activation-v2:'+salt+':'+code).digest('hex'),salt);
 psql("begin; insert into auth.users(id) values('"+u+"'); insert into bootik.bk_organizations(organization_id,app_id,display_name) values('"+org+"','"+a+"','F01 fixture'); insert into bootik.bk_locations(id,organization_id,app_id,display_name) values('"+site+"','"+org+"','"+a+"','Site'),('"+other+"','"+org+"','"+a+"','Foreign site'); insert into bootik.bk_members values('"+org+"','"+a+"','"+u+"','promoteur',true); insert into bootik.bk_member_sites values('"+org+"','"+a+"','"+u+"','"+site+"'); insert into bootik.bk_credentials values('"+org+"','"+a+"','"+u+"','"+alias+"','"+salt+"','"+hash+"'); insert into bootik.bk_password_controls(organization_id,app_id,user_id,version,requires_change,activation_expires_at) values('"+org+"','"+a+"','"+u+"',1,true,clock_timestamp()+interval '10 minutes'); insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values('"+activity+"','"+a+"','"+org+"','retailer','boutique','Fixture','active'); insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values('"+a+"','"+org+"','"+activity+"','"+site+"'); commit;");
-const handler=createBootikService(runtime,{securityDb:security,activationKey,legalDocuments:bootikLegalDocuments,requireLegalDocuments:true,authThrottle:async identifier=>(await runtime.query('select bootik.bk_edge_auth_attempt($1) as allowed',[parseInt(createHash('sha256').update(identifier).digest('hex').slice(0,4),16)%4096])).rows[0]?.allowed===true});
+const handler=createBootikService(runtime,{enableB2BDeliveryDocs:true,securityDb:security,activationKey,legalDocuments:bootikLegalDocuments,requireLegalDocuments:true,authThrottle:async identifier=>(await runtime.query('select bootik.bk_edge_auth_attempt($1) as allowed',[parseInt(createHash('sha256').update(identifier).digest('hex').slice(0,4),16)%4096])).rows[0]?.allowed===true});
 const edge=createEdgeHandler({enabled:true,origin,getService:async()=>handler});
 const server=createServer(async(req,res)=>{try{const chunks=[];for await(const chunk of req)chunks.push(chunk);const response=await edge(new Request('http://127.0.0.1'+req.url,{method:req.method,headers:req.headers,body:['GET','HEAD'].includes(req.method)?undefined:Buffer.concat(chunks)}));res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch{res.writeHead(500);res.end();}});
 server.listen(0,'127.0.0.1');await once(server,'listening');const address='http://127.0.0.1:'+server.address().port+'/functions/v1/bootik-gateway/';
@@ -31,4 +31,95 @@ async function call(route,body,token,requestOrigin=origin){const res=await fetch
 const login=(identifier,password)=>call('login',{identifier,password,installation_id:randomUUID(),platform:'test',remember_device:true});
 test('PostgREST real JWT ACL, private schema denied, RPC response shape',async()=>{const path=endpoint+'/rpc/bootik_rpc_bk_r122';for(const token of [null,jwt('authenticated')]){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify({p1:'absent'})});assert.ok([401,403,404].includes(r.status),'negative ACL '+r.status);}const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+service},body:JSON.stringify({p1:'absent'})});assert.equal(r.status,200);assert.deepEqual(await r.json(),[]);const priv=await fetch(endpoint+'/rpc/bk_r122',{method:'POST',headers:{'content-type':'application/json','content-profile':'bootik_rpc_private',authorization:'Bearer '+service},body:JSON.stringify({p1:'absent'})});assert.ok(!priv.ok);});
 test('HTTP Identity V2 temporary login, setup, old alias revoked and site isolation',async()=>{assert.equal((await call('login',{identifier:alias,password:code,installation_id:randomUUID(),platform:'test'},null,'https://invalid.example')).status,403);assert.equal((await login(alias,'000000')).status,401);const first=await login(alias,code);assert.equal(first.status,200,JSON.stringify(first.body));assert.equal(first.body.require_password_change,true);assert.equal(first.body.refresh_token,undefined);assert.equal(first.body.offline_until,first.body.server_now);const token=first.body.access_token;assert.equal((await call('operation',{site_id:site,action:'catalog',payload:{}},token)).status,403);assert.equal((await login(alias,code)).status,401);assert.equal((await call('change-password',{identifier:newAlias,password,confirmation:password},token)).status,204);assert.equal((await login(alias,password)).status,401);assert.equal((await call('onboarding-state',{},token)).status,401);const personal=await login(newAlias,password);assert.equal(personal.status,200,JSON.stringify(personal.body));assert.ok(personal.body.refresh_token);const t=personal.body.access_token;const state=await call('onboarding-state',{},t);assert.equal(state.status,200);for(const doc of state.body.documents){assert.equal((await call('onboarding-step',{step:'legal',kind:doc.kind,version:doc.version,sha256:doc.sha256,locale:doc.locale,accepted:true},t)).status,200);}assert.equal((await call('onboarding-step',{step:'discovery'},t)).status,200);assert.equal((await call('onboarding-step',{step:'tour'},t)).status,200);assert.equal((await call('operation',{site_id:other,action:'catalog',payload:{}},t)).status,403);assert.equal((await call('operation',{site_id:site,action:'trial',payload:{universe:'retailer',plan:'access'}},t)).status,200);assert.equal((await call('operation',{site_id:site,action:'catalog',payload:{}},t)).status,200);assert.equal((await call('operation',{site_id:site,action:'stock-health',payload:{}},t)).status,200);assert.equal((await call('logout',{},t)).status,204);assert.equal((await call('operation',{site_id:site,action:'catalog',payload:{}},t)).status,401);for(const id of ['114','115','121','122','129'])assert.ok(calls.includes('bootik_rpc_bk_r'+id),'RPC not traversed '+id);});
+test('HTTP B2B: real order, assigned route, proof and immutable internal document via RPC 130',async()=>{
+ const fixturePassword='Finance12Safe';
+ async function makeOrg(universe,profile){
+  const organization=randomUUID(),location=randomUUID(),activity=randomUUID();
+  psql(`begin;
+   insert into bootik.bk_organizations(organization_id,app_id,display_name) values('${organization}','${a}','B2B Test');
+   insert into bootik.bk_locations(id,organization_id,app_id,display_name) values('${location}','${organization}','${a}','Test location');
+   insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values('${activity}','${a}','${organization}','${universe}','${profile}','Test activity','active');
+   insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values('${a}','${organization}','${activity}','${location}');
+   commit;`);
+  return {organization,location,activity,universe};
+ }
+ async function makeActor(ctx,{role='promoteur',functionCode=null}={}){
+  const member=randomUUID(),identifier='bk-b2b-'+randomBytes(6).toString('hex'),salt=randomBytes(16).toString('hex');
+  const hash=await verifier(fixturePassword,salt);
+  psql(`begin;
+   insert into auth.users(id) values('${member}');
+   insert into bootik.bk_members(organization_id,app_id,user_id,role,active) values('${ctx.organization}','${a}','${member}','${role}',true);
+   insert into bootik.bk_member_sites(organization_id,app_id,user_id,location_id) values('${ctx.organization}','${a}','${member}','${ctx.location}');
+   insert into bootik.bk_credentials values('${ctx.organization}','${a}','${member}','${identifier}','${salt}','${hash}');
+   ${functionCode?`insert into bootik.bk_member_functions(organization_id,app_id,user_id,function_code) values('${ctx.organization}','${a}','${member}','${functionCode}');`:''}
+   commit;`);
+  const conn=await login(identifier,fixturePassword);
+  assert.equal(conn.status,200,'login '+JSON.stringify(conn.body)); const token=conn.body.access_token;
+  const state=await call('onboarding-state',{},token);
+  assert.equal(state.status,200,'onboarding '+JSON.stringify(state.body));
+  for(const doc of state.body.documents) assert.equal((await call('onboarding-step',{step:'legal',kind:doc.kind,version:doc.version,sha256:doc.sha256,locale:doc.locale,accepted:true},token)).status,200,'legal');
+  for(const step of ['discovery','tour'])assert.equal((await call('onboarding-step',{step},token)).status,200,step);
+  const op=async(action,args,site=ctx.location)=>call('operation',{site_id:site,action,payload:{activity_id:ctx.activity,...args}},token);
+  return {member,op};
+ }
+ const buyerCtx=await makeOrg('retailer','boutique');
+ const sellerCtx=await makeOrg('distributor','alimentaire_fmcg');
+ // The fixture exercises three distinct installations without weakening the product's device limits.
+ psql(`insert into bootik.bk_site_device_policy(organization_id,app_id,location_id,max_devices) values('${sellerCtx.organization}','${a}','${sellerCtx.location}',3);`);
+ const buyer=await makeActor(buyerCtx), seller=await makeActor(sellerCtx);
+ async function ok(r,msg){const x=await r;assert.equal(x.status,200,msg+' '+JSON.stringify(x.body));assert.equal(x.body.state,'acknowledged');return x.body.result;}
+ for(const [actor,ctx] of [[buyer,buyerCtx],[seller,sellerCtx]])await ok(actor.op('trial',{universe:ctx.universe,plan:'access'}),'test trial');
+ const driver=await makeActor(sellerCtx,{role:'staff',functionCode:'delivery'});
+ const other=await makeActor(sellerCtx,{role:'staff',functionCode:'delivery'});
+ const invitation=await ok(buyer.op('network-invitation',{kind:'issue',family:'dry_food',request_id:randomUUID()}),'issue');
+ await ok(seller.op('network-invitation',{kind:'claim',code:invitation.code}),'claim');
+ const {link_id}=await ok(buyer.op('network-invitation',{kind:'approve',invitation_id:invitation.id}),'approve link');
+ const barcode='LOCAL-'+randomUUID();
+ function newBalance(ctx,qty){const item=randomUUID(),balance=randomUUID();
+  psql(`begin;
+   insert into bootik.bk_catalog_items(id,app_id,organization_id,activity_id,sku,barcode,display_name,base_unit_code) values('${item}','${a}','${ctx.organization}','${ctx.activity}','TEST','${barcode}','Test carton','unit');
+   insert into bootik.bk_item_units(app_id,organization_id,activity_id,item_id,unit_code,unit_role,to_base_factor) values('${a}','${ctx.organization}','${ctx.activity}','${item}','unit','base',1);
+   insert into bootik.bk_inventory_balances(id,app_id,organization_id,activity_id,location_id,item_id,quantity_on_hand) values('${balance}','${a}','${ctx.organization}','${ctx.activity}','${ctx.location}','${item}',${qty});
+   commit;`);return balance;
+ }
+ const sellerBalance=newBalance(sellerCtx,8),buyerBalance=newBalance(buyerCtx,0);
+ const offer=await ok(seller.op('network-trade',{kind:'publish',link_id,balance_id:sellerBalance,price_fcfa:'285',request_id:randomUUID()}),'publish');
+ const submitted=await ok(buyer.op('network-trade',{kind:'submit',link_id,exposure_id:offer.id,balance_id:buyerBalance,price_fcfa:'285',quantity:'2',request_id:randomUUID()}),'submit');
+ const order_id=submitted.id, route_id=randomUUID();
+ const trade=(actor,kind,more={})=>actor.op('network-trade',{kind,order_id,request_id:randomUUID(),...more});
+ const doc=(actor,kind,more={})=>actor.op('network-delivery-document',{kind,order_id,route_id,...more});
+ await ok(trade(seller,'approve'),'approve order');
+ await ok(doc(seller,'route-create',{driver_id:driver.member,delivery_date:'2026-12-20',territory:'Zone essai'}),'route');
+ await ok(doc(seller,'route-add',{position:1}),'route stop');
+ assert.equal((await doc(other,'route-view')).status,403);
+ assert.equal((await ok(doc(driver,'route-view'),'driver route')).stops[0].order_id,order_id);
+ assert.equal((await doc(driver,'proof-register',{receiver:'Personne fiction',received_quantity:'2'})).status,400);
+ assert.equal((await doc(seller,'document-issue')).status,400);
+ await ok(trade(seller,'ship',{quantity:'2'}),'expedition');
+ await ok(trade(buyer,'receive',{quantity:'1'}),'partial');
+ assert.equal((await doc(driver,'proof-register',{receiver:'Personne fiction',received_quantity:'1'})).status,400);
+ await ok(trade(buyer,'receive',{quantity:'1'}),'final');
+ assert.equal((await doc(seller,'document-issue',{fiscal:true})).status,400);
+ assert.equal((await doc(seller,'document-issue-fiscal')).status,400);
+ assert.equal(psql(`select count(*) from bootik.bk_b2b_billing_documents where order_id='${order_id}';`),'0');
+ assert.equal((await doc(buyer,'document-issue')).status,403);
+ const proof={receiver:'Personne fiction',received_quantity:'2'};
+ const evidence=await ok(doc(driver,'proof-register',proof),'proof');
+ assert.deepEqual(await ok(doc(driver,'proof-register',proof),'proof replay'),evidence);
+ const document=await ok(doc(seller,'document-issue'),'internal document');
+ assert.equal(document.net_amount_fcfa,'570');assert.equal(document.fiscal,false);
+ assert.deepEqual(await ok(doc(seller,'document-issue'),'internal document replay'),document);
+ const view=await ok(doc(buyer,'order-documents'),'buyer documents');
+ assert.deepEqual(view.billing,document);assert.equal(view.proof.receiver,undefined);
+ assert.equal((await doc(other,'order-documents')).status,403);
+ assert.equal((await call('operation',{site_id:sellerCtx.location,action:'network-delivery-document',payload:{kind:'order-documents',activity_id:sellerCtx.activity,order_id}},null)).status,401);
+ const rpcBody=JSON.stringify({p1:sellerCtx.organization,p2:a,p3:seller.member,p4:sellerCtx.location,p5:sellerCtx.activity,p6:{kind:'order-documents',order_id}});
+ for(const credential of [null,jwt('authenticated')]){
+  const r=await fetch(endpoint+'/rpc/bootik_rpc_bk_r130',{method:'POST',headers:{'content-type':'application/json',...(credential?{authorization:'Bearer '+credential}:{})},body:rpcBody});
+  assert.ok([401,403,404].includes(r.status),'negative RPC ACL '+r.status);
+ }
+ assert.ok(calls.includes('bootik_rpc_bk_r130'),'PostgREST RPC 130 not reached');
+ assert.equal(psql(`select count(*) from bootik.bk_trade_settlements where order_id='${order_id}';`),'0');
+ assert.equal(psql(`select status from bootik.bk_trade_orders where id='${order_id}';`),'delivered');
+});
 test.after(()=>new Promise(resolve=>server.close(resolve)));

@@ -18,7 +18,7 @@ async function init(){
  const nil='00000000-0000-0000-0000-000000000000';
  await security.query("select activity_id,kind,threshold_fcfa from bootik.bk_approval_policies where organization_id=$1 and app_id=$2 and location_id=$3 order by activity_id,kind",[nil,nil,nil]);
  await verifier('bootik-runtime-probe','00000000000000000000000000000000');
- return createBootikService(runtime,{securityDb:security,activationKey:Deno.env.get('BOOTIK_ACTIVATION_KEY')??null,legalDocuments:bootikLegalDocuments,requireLegalDocuments:true,authThrottle:async(identifier:string)=>{
+ return createBootikService(runtime,{enableB2BDeliveryDocs:Deno.env.get('BOOTIK_B2B_DELIVERY_DOCS_ENABLED')==='true',securityDb:security,activationKey:Deno.env.get('BOOTIK_ACTIVATION_KEY')??null,legalDocuments:bootikLegalDocuments,requireLegalDocuments:true,authThrottle:async(identifier:string)=>{
   const bucket=parseInt(createHash('sha256').update(identifier).digest('hex').slice(0,4),16)%4096;
   return (await runtime.query('select bootik.bk_edge_auth_attempt($1) as allowed',[bucket])).rows[0]?.allowed===true;
  }});
