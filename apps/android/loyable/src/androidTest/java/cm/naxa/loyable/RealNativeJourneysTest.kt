@@ -213,24 +213,27 @@ class RealNativeJourneysTest{
    rule.waitUntil(6000){movingPhoto.fetchSemanticsNodes().isEmpty()}
    fun edgeBack(finish:Int){
     val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
-    val x=bounds.left+2f
-    val y=bounds.top+bounds.height()*.43f
+    val startX=bounds.left+6f
+    val touchY=bounds.top+bounds.height()*.43f
     val d=bounds.width()*.52f
     val start=android.os.SystemClock.uptimeMillis()
     fun inject(action:Int,fraction:Float){
-     val event=android.view.MotionEvent.obtain(start,android.os.SystemClock.uptimeMillis(),action,x+d*fraction,y,0)
-     event.source=android.view.InputDevice.SOURCE_TOUCHSCREEN
+     val pointer=android.view.MotionEvent.PointerProperties().apply{id=0;toolType=android.view.MotionEvent.TOOL_TYPE_FINGER}
+     val coordinates=android.view.MotionEvent.PointerCoords().apply{x=startX+d*fraction;y=touchY;pressure=1f;size=1f}
+     val event=android.view.MotionEvent.obtain(start,android.os.SystemClock.uptimeMillis(),action,1,
+      arrayOf(pointer),arrayOf(coordinates),0,0,1f,1f,0,0,android.view.InputDevice.SOURCE_TOUCHSCREEN,0)
      try{assertTrue("System edge touch must be injected",automation.injectInputEvent(event,true))}
      finally{event.recycle()}
     }
     inject(android.view.MotionEvent.ACTION_DOWN,0f)
     try{
      for(k in 1..12){android.os.SystemClock.sleep(20);inject(android.view.MotionEvent.ACTION_MOVE,k/12f)}
-     rule.waitUntil(3000){movingPhoto.fetchSemanticsNodes().size==1}
+     rule.waitUntil(3000){rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+     android.util.Log.e("LoyableQualification","MARKET_BACK_CALLBACK progress=true")
     }finally{inject(finish,1f)}
    }
    edgeBack(android.view.MotionEvent.ACTION_CANCEL)
-   rule.waitUntil(5000){movingPhoto.fetchSemanticsNodes().isEmpty()}
+   rule.waitUntil(5000){movingPhoto.fetchSemanticsNodes().isEmpty()&&rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true).fetchSemanticsNodes().isEmpty()}
    rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
    rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
    edgeBack(android.view.MotionEvent.ACTION_UP)

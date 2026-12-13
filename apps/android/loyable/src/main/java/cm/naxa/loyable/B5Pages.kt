@@ -382,33 +382,51 @@ private fun marketPhotoMix(a:Float,b:Float,f:Float)=a+(b-a)*f
     }
    }
   }
+  var gesturePosition by remember{mutableStateOf<Float?>(null)}
   val close:()->Unit={
    if(!closing){
     closing=true
     returning=true
+    val at=gesturePosition
     if(!enabled)onClose()
-    else scope.launch{progress.animateTo(0f,tween(230,easing=FastOutSlowInEasing));onClose()}
+    else scope.launch{
+     if(at!=null)progress.snapTo(at)
+     gesturePosition=null
+     progress.animateTo(0f,tween(230,easing=FastOutSlowInEasing))
+     onClose()
+    }
+   }
+  }
+  fun returnProgress(value:Float){
+   if(!closing){
+    returning=true
+    if(enabled)gesturePosition=1f-value.coerceIn(0f,1f)
+   }
+  }
+  fun cancelReturn(){
+   if(closing)return
+   val at=gesturePosition
+   scope.launch{
+    if(at!=null)progress.snapTo(at)
+    gesturePosition=null
+    if(enabled)progress.animateTo(1f,tween(180,easing=FastOutSlowInEasing))
+    returning=false
    }
   }
   LaunchedEffect(host!=null,enabled){
    if(host!=null&&!closing&&!returning)progress.animateTo(1f,tween(if(enabled)320 else 0,easing=FastOutSlowInEasing))
   }
-  PredictiveBackHandler(enabled=!closing){events->
-   returning=true
-   try{
-    events.collect{event->if(enabled)progress.snapTo(1f-event.progress.coerceIn(0f,1f))}
-    close()
-   }catch(e:CancellationException){
-    if(!closing)scope.launch{
-     if(enabled)progress.animateTo(1f,tween(180,easing=FastOutSlowInEasing))
-     returning=false
-    }
-    throw e
-   }
+  if(android.os.Build.VERSION.SDK_INT>=34&&dialogWindow!=null){
+   MarketPlatformBack(dialogWindow,{returnProgress(it)},{cancelReturn()},close)
+  }else PredictiveBackHandler(enabled=!closing){events->
+   try{events.collect{event->returnProgress(event.progress)};close()}
+   catch(e:CancellationException){cancelReturn();throw e}
   }
-  Box(Modifier.fillMaxSize().onGloballyPositioned{host=it.marketPhotoOnScreen(dialogView)}){
+  Box(Modifier.fillMaxSize()
+   .testTag(if((gesturePosition?:1f)<.995f)"living-market-back-in-flight" else "living-market-photo-scene")
+   .onGloballyPositioned{host=it.marketPhotoOnScreen(dialogView)}){
    val frame=host
-   val f=progress.value.coerceIn(0f,1f)
+   val f=(gesturePosition?:progress.value).coerceIn(0f,1f)
    val crosses=enabled&&preview!=null&&origin!=null&&frame!=null&&
     origin.top>=frame.top&&origin.bottom<=frame.bottom&&origin.left>=frame.left-1f&&origin.right<=frame.right+1f&&(!returning||!moved)
    val sceneAlpha=if(!enabled)1f else if(crosses)((f-.34f)/.66f).coerceIn(0f,1f) else f
@@ -427,6 +445,28 @@ private fun marketPhotoMix(a:Float,b:Float,f:Float)=a+(b-a)*f
       .testTag("living-market-photo-transition"))
    }
   }
+ }
+}
+
+// Register with this secure window itself so Android dispatches gesture progress
+// to the focused dialog, not to the activity underneath it.
+@androidx.annotation.RequiresApi(34)
+@Composable private fun MarketPlatformBack(
+ window:android.view.Window,progress:(Float)->Unit,cancel:()->Unit,complete:()->Unit
+){
+ val onProgress by rememberUpdatedState(progress)
+ val onCancel by rememberUpdatedState(cancel)
+ val onComplete by rememberUpdatedState(complete)
+ DisposableEffect(window){
+  val dispatcher=window.onBackInvokedDispatcher
+  val callback=object:android.window.OnBackAnimationCallback{
+   override fun onBackStarted(backEvent:android.window.BackEvent){onProgress(backEvent.progress)}
+   override fun onBackProgressed(backEvent:android.window.BackEvent){onProgress(backEvent.progress)}
+   override fun onBackCancelled(){onCancel()}
+   override fun onBackInvoked(){onComplete()}
+  }
+  dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,callback)
+  onDispose{dispatcher.unregisterOnBackInvokedCallback(callback)}
  }
 }
 
