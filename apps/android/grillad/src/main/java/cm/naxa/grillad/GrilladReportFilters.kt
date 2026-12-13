@@ -33,7 +33,10 @@ import org.json.JSONObject
  Text("Coût "+amount("cost")+" · Dépenses "+amount("expenses"))
  Text("Achats documentaires "+amount("purchase_amount")+" — non imputés automatiquement aux charges.")
  rows(r.optJSONArray("purchases_by_supplier")).forEach{x->Text(x.optString("supplier")+" · "+x.optString("amount")+" F · "+x.optString("count")+" achat(s)") }
- val reportSites=rows(r.optJSONArray("sites"));if(reportSites.isNotEmpty())GrilladComparableBars("Chiffre d’affaires par établissement",reportSites.map{x->GrilladBarDatum(x.optString("name")+(if(x.has("enabled")&&!x.optBoolean("enabled"))" (suspendu, historique)" else ""),grilladReadNonnegative(x,"ca"))}," F")
+ val reportSites=rows(r.optJSONArray("sites"));if(reportSites.isNotEmpty()){
+  GrilladComparableBars("Chiffre d’affaires par établissement",reportSites.map{x->GrilladBarDatum(x.optString("name")+(if(x.has("enabled")&&!x.optBoolean("enabled"))" (suspendu, historique)" else ""),grilladReadNonnegative(x,"ca"))}," F")
+  reportSites.filter{it.opt("ca")?.toString()?.toLongOrNull()?.let{v->v<0}==true}.forEach{x->Text(x.optString("name")+" · "+x.optString("ca")+" F")}
+ }
  rows(r.optJSONArray("expenses_by_category")).forEach{x->Text(x.optString("category")+" · "+x.optString("amount")+" F · "+x.optString("count")+" dépense(s)")}
  Text(r.optString("from")+" → "+r.optString("to")+" · Confirmé serveur uniquement")
  OutlinedButton({val content=buildString{append("GRILLAD — rapport ");append(r.optString("from"));append(" / ");append(r.optString("to"));append("\nCA ");append(amount("ca"));append("\n");rows(r.optJSONArray("sites")).forEach{x->append(x.optString("name")+" : "+x.optString("ca")+" F\n")}};context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type="text/plain";putExtra(Intent.EXTRA_TEXT,content)},"Partager le rapport"))},enabled=enabled){Text("Partager le rapport")}

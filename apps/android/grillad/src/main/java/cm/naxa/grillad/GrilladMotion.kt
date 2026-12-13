@@ -49,7 +49,9 @@ internal fun Modifier.grilladScrollReveal():Modifier=composed{
   if(coordinates.isAttached){
    val bounds=coordinates.boundsInWindow()
    val h=coordinates.size.height
-   visibleFraction=if(h>0)(bounds.height/h).coerceIn(0f,1f)else 1f
+   val fraction=if(h>0)(bounds.height/h).coerceIn(0f,1f)else 1f
+   val bucket=(fraction*4).toInt()/4f
+   if(visibleFraction!=bucket)visibleFraction=bucket
   }
  }.graphicsLayer{alpha=if(motion)opacity else 1f}
 }

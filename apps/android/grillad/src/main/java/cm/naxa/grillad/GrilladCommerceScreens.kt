@@ -70,7 +70,7 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  var detailId by remember{mutableStateOf<String?>(null)}
  var returnScroll by remember{mutableIntStateOf(0)}
  val detailAnchor=remember{BringIntoViewRequester()}
- val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}
+ val shown=remember(items,query,filter){items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}}
  val chosen=items.firstOrNull{it.optString("id")==selected}
  val currentDetail=items.firstOrNull{it.optString("id")==detailId}
  fun open(id:String){if(items.any{it.optString("id")==id}){returnScroll=pageScroll?.value?:0;focus.clearFocus();keyboard?.hide();detailId=id}}

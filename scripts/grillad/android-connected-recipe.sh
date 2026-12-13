@@ -110,6 +110,17 @@ test "$record_result" = 0
 grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-liquid-instrumentation.log"
 has_stage AUTH_LIQUID_VIDEO_PASS
 test -s "$motion_video"
+# Separate warm interaction trace from screen recording; same animation scales.
+adb shell am force-stop cm.naxa.grillad
+for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+ adb shell settings put global "$setting" 1
+done
+adb shell am instrument -w -e class 'cm.naxa.grillad.NativeConnectedRecipeTest#liquidAccessPerformanceEvidence' cm.naxa.grillad.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/grillad-liquid-performance.log"
+grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-liquid-performance.log"
+has_stage AUTH_LIQUID_PERFORMANCE_PASS
+for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+ adb shell settings put global "$setting" 0
+done
 adb exec-out run-as cm.naxa.grillad cat files/grillad-emulator-framestats.txt > "$RUNNER_TEMP/grillad-visual-reception/grillad-emulator-framestats.txt"
 test -s "$RUNNER_TEMP/grillad-visual-reception/grillad-emulator-framestats.txt"
 adb shell am force-stop cm.naxa.grillad
@@ -143,7 +154,7 @@ has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS
 # The connected recipe runs only against the isolated disposable stack.
-for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png grillad-workspace-settings-dark.png grillad-workspace-product-search-seeded.png grillad-workspace-product-detail.png; do
+for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png grillad-workspace-settings-dark.png grillad-workspace-product-search-seeded.png grillad-workspace-product-detail.png grillad-workspace-product-photo.png; do
  destination="$RUNNER_TEMP/grillad-visual-reception/$name"
  adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination"
  test -s "$destination"

@@ -46,13 +46,19 @@ class NativeConnectedRecipeTest {
  }
  private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
  /** Independent pre-auth visual evidence: no fixture credentials are read or entered. */
- @Test fun liquidAccessVisualEvidence(){
+ @Test fun liquidAccessVisualEvidence(){liquidAccessExercise(false)}
+ @Test fun liquidAccessPerformanceEvidence(){liquidAccessExercise(true)}
+ private fun liquidAccessExercise(measure:Boolean){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)
   // Write to the tested application's private directory, matching run-as collection.
   val context=InstrumentationRegistry.getInstrumentation().targetContext
   ui.onNodeWithText("Français",substring=false).performClick()
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   android.os.SystemClock.sleep(1200)
+  if(measure){
+   val reset=InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("dumpsys gfxinfo cm.naxa.grillad reset")
+   android.os.ParcelFileDescriptor.AutoCloseInputStream(reset).use{it.readBytes()}
+  }
   ui.onNodeWithText("Mot de passe oublié",substring=false).performScrollTo().performClick()
   ui.onNodeWithTag("grillad.auth.liquid.recovery").performScrollTo().assertIsDisplayed()
   android.os.SystemClock.sleep(900) // capture readable dwell on test video only
@@ -67,9 +73,11 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.auth.liquid.login").assertExists()
   assertEquals(2,ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
   android.os.SystemClock.sleep(2200) // test-only dwell; no delay in production
-  val frameStats=InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("dumpsys gfxinfo cm.naxa.grillad framestats")
-  android.os.ParcelFileDescriptor.AutoCloseInputStream(frameStats).use{input->File(context.filesDir,"grillad-emulator-framestats.txt").outputStream().use{output->input.copyTo(output)}}
-  stage("AUTH_LIQUID_VIDEO_PASS")
+  if(measure){
+   val frameStats=InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("dumpsys gfxinfo cm.naxa.grillad framestats")
+   android.os.ParcelFileDescriptor.AutoCloseInputStream(frameStats).use{input->File(context.filesDir,"grillad-emulator-framestats.txt").outputStream().use{output->input.copyTo(output)}}
+   stage("AUTH_LIQUID_PERFORMANCE_PASS")
+  }else stage("AUTH_LIQUID_VIDEO_PASS")
  }
  @Test fun realNativeLoginPinRolesAndDurableFifo(){
   check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE&&BuildConfig.GRILLAD_API_URL=="http://127.0.0.1:4182/functions/v1/grillad")
@@ -374,6 +382,9 @@ class NativeConnectedRecipeTest {
   seededDetail[0].performScrollTo().performClick()
   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().assertIsDisplayed()
   ui.onNodeWithTag("grillad.commerce.detail.photo").performScrollTo().assertIsDisplayed()
+  captureAuth("grillad-workspace-product-photo.png")
+  ui.onNodeWithTag("grillad.commerce.detail.title").performScrollTo().assertIsDisplayed()
+  ui.onNodeWithTag("grillad.commerce.detail.price").assertIsDisplayed()
   captureAuth("grillad-workspace-product-detail.png")
   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().performClick()
   ui.onNodeWithTag("grillad.commerce.search").assertExists().assert(hasText("Poulet braisé",substring=true))
