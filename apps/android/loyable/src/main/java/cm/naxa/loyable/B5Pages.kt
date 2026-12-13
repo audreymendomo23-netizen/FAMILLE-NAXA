@@ -1,5 +1,7 @@
 package cm.naxa.loyable
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -416,12 +418,18 @@ private fun marketPhotoMix(a:Float,b:Float,f:Float)=a+(b-a)*f
   LaunchedEffect(host!=null,enabled){
    if(host!=null&&!closing&&!returning)progress.animateTo(1f,tween(if(enabled)320 else 0,easing=FastOutSlowInEasing))
   }
-  if(android.os.Build.VERSION.SDK_INT>=34&&dialogWindow!=null){
-   MarketPlatformBack(dialogWindow,{returnProgress(it)},{cancelReturn()},close)
-  }else PredictiveBackHandler(enabled=!closing){events->
-   try{events.collect{event->returnProgress(event.progress)};close()}
-   catch(e:CancellationException){cancelReturn();throw e}
+  // ComponentDialog already bridges its AndroidX dispatcher to the window.
+  // Use that same owner instead of registering a competing platform callback.
+  val dialogOwner=dialogWindow?.decorView?.findViewTreeOnBackPressedDispatcherOwner()
+  val handleBack:@Composable ()->Unit={
+   PredictiveBackHandler(enabled=!closing){events->
+    try{events.collect{event->returnProgress(event.progress)};close()}
+    catch(e:CancellationException){cancelReturn();throw e}
+   }
   }
+  if(dialogOwner!=null){
+   CompositionLocalProvider(LocalOnBackPressedDispatcherOwner provides dialogOwner,content=handleBack)
+  }else handleBack()
   Box(Modifier.fillMaxSize()
    .testTag(if((gesturePosition?:1f)<.995f)"living-market-back-in-flight" else "living-market-photo-scene")
    .onGloballyPositioned{host=it.marketPhotoOnScreen(dialogView)}){
@@ -445,28 +453,6 @@ private fun marketPhotoMix(a:Float,b:Float,f:Float)=a+(b-a)*f
       .testTag("living-market-photo-transition"))
    }
   }
- }
-}
-
-// Register with this secure window itself so Android dispatches gesture progress
-// to the focused dialog, not to the activity underneath it.
-@androidx.annotation.RequiresApi(34)
-@Composable private fun MarketPlatformBack(
- window:android.view.Window,progress:(Float)->Unit,cancel:()->Unit,complete:()->Unit
-){
- val onProgress by rememberUpdatedState(progress)
- val onCancel by rememberUpdatedState(cancel)
- val onComplete by rememberUpdatedState(complete)
- DisposableEffect(window){
-  val dispatcher=window.onBackInvokedDispatcher
-  val callback=object:android.window.OnBackAnimationCallback{
-   override fun onBackStarted(backEvent:android.window.BackEvent){onProgress(backEvent.progress)}
-   override fun onBackProgressed(backEvent:android.window.BackEvent){onProgress(backEvent.progress)}
-   override fun onBackCancelled(){onCancel()}
-   override fun onBackInvoked(){onComplete()}
-  }
-  dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,callback)
-  onDispose{dispatcher.unregisterOnBackInvokedCallback(callback)}
  }
 }
 
