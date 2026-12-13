@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+## 13/12/2026 — BULK 09 : cibles graphiques des états critiques
+18 SVG individuels (9 compositions × clair/sombre) dans [mockups/critical-states](mockups/critical-states/README.md) : caisse fermée/ouverte/confirmation, brouillons hors ligne, catalogue expiré, journal incertain, abonnement expiré, chargement, absence de données. Pas de montants ou photos fictives. Maquettes candidates, non captures, à contre-auditer et confronter à l'APK. V07 désormais 7/8 CI réussies (seul Replay différé), V08 Firebase/socle/smoke verts, V09 8 campagnes déclenchées sur 518ad669. Aucun changement code dans ce complément documentaire.
+
 ## 13/12/2026 — BULK 09 : états critiques et inventaire atomique candidat
 Cinq originaux rouverts et contrôlés sur 25 frames (8/25/48/68/90 %). Référentiel inchangé. 227 entrées d'intention/état dans GRILLAD_ANDROID_ATOMIC_REGISTRY.md (23 destinations, 15 groupes transversaux), à vérifier contre V1.5 et preuves individuelles, pas d'exhaustivité certifiée. V07 six campagnes réussies, Auth en cours, Replay différé ; V08 qualification en cours. Code : panneaux d'état distincts chargement/hors ligne/catalogue expiré/journal incertain/renouvellement seul/données indisponibles, garde mouvement existante ; caisse montant et écart indicatif exact, confirmation explicite de clôture avant même mutation, aucun état de caisse simulé ; cibles de hauteur photo 36 % (accueil/prévisions) et 44 % (fiche avec photo), adaptation paysage et limites, ressources existantes et crédits préservés. Tests de calcul et dimensions ajoutés. Proportions réelles, maquettes HD, tous états et profils, preuves vidéo et performances restent à qualifier. Aucun changement serveur, tarifs, droits, autres produits ou déploiement.
 
