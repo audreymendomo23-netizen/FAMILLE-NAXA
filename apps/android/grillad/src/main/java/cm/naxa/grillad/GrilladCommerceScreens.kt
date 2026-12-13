@@ -42,7 +42,7 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
 @Composable internal fun GrilladHomePhoto(tr:(String)->String){
  val c=MaterialTheme.colorScheme
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().heightIn(max=260.dp).aspectRatio(1.65f).clip(MaterialTheme.shapes.extraLarge),contentScale=ContentScale.Crop)
+  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().height(grilladEditorialHeroHeight()).clip(MaterialTheme.shapes.extraLarge),contentScale=ContentScale.Crop)
   Text(tr("Votre activité, en un coup d’œil"),style=MaterialTheme.typography.headlineSmall,color=c.onSurface)
  }
 }

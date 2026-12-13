@@ -22,7 +22,7 @@ import org.json.JSONObject
   Text(item.optString("name"),style=MaterialTheme.typography.headlineMedium)
   val resize=if(motion)Modifier.animateContentSize(tween(280))else Modifier
   Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){
-   GrilladMenuPhoto(item.optString("name"),tr,resize.fillMaxWidth(if(expanded)1f else .86f),photoModifier=photoModifier)
+   GrilladMenuPhoto(item.optString("name"),tr,resize.fillMaxWidth(if(expanded)1f else .86f),photoModifier=photoModifier,heroHeight=if(grilladReference(item.optString("name"))!=null)grilladEditorialHeroHeight(detail=true)else null)
   }
   if(grilladReference(item.optString("name"))!=null)TextButton({expanded=!expanded},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.detail.photo")){Text(tr(if(expanded)"Réduire la photo" else "Agrandir la photo"))}
   GrilladOperationAmount(tr("Prix"),grilladQuantityLabel(item,"price").let{if(it=="—")it else "$it F"})

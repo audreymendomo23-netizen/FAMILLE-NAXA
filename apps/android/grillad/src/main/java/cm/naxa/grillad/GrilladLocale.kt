@@ -11,6 +11,18 @@ internal fun grilladInboxNotification(locale: String): String = when (locale) {
 
 // Shared presentation keys; candidate ff-CM translations require native linguistic review.
 internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&locale!="ff-CM")key else when(key){
+ "Brouillons hors ligne" -> if(locale=="en")"Offline drafts" else key
+ "Aucun encaissement confirmé." -> if(locale=="en")"No confirmed payment." else key
+ "Synchronisation en attente" -> if(locale=="en")"Synchronization pending" else key
+ "Confirmation incertaine" -> if(locale=="en")"Confirmation uncertain" else key
+ "Actualisation des données" -> if(locale=="en")"Refreshing data" else key
+ "Actualisez lorsque la connexion est disponible." -> if(locale=="en")"Refresh when connected." else key
+ "Écart indicatif avant clôture" -> if(locale=="en")"Indicative difference before closing" else key
+ "Comptage concordant" -> if(locale=="en")"Cash count matches" else key
+ "Écart à justifier" -> if(locale=="en")"Difference to explain" else key
+ "Confirmer la clôture ?" -> if(locale=="en")"Confirm closing?" else key
+ "Confirmer la clôture" -> if(locale=="en")"Confirm closing" else key
+ "Aucune clôture confirmée." -> if(locale=="en")"No confirmed closures." else key
  "Aucune dépense enregistrée." -> if(locale=="en")"No recorded expenses." else key
  "Aucun collaborateur disponible." -> if(locale=="en")"No team members available." else key
  "Point actif" -> if(locale=="en")"Active location" else key
