@@ -563,7 +563,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   // The protected document window is not captured; verify the real layout and actions instead.
   val receiptDock=rule.onNodeWithTag("receipt-detail-dock").assertIsDisplayed()
   val receiptScroll=rule.onNodeWithTag("receipt-detail-scroll").assertIsDisplayed()
-  rule.onNodeWithTag("receipt-detail-number",useUnmergedTree=true).assertIsDisplayed().assertTextEquals(q.getString("number"))
+  rule.onNodeWithTag("receipt-detail-number",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertTextEquals(discharge.getString("number"))
   rule.onNodeWithTag("receipt-export-status").assertDoesNotExist()
   val before=receiptDock.fetchSemanticsNode().boundsInWindow
   assertTrue(before.top>=receiptScroll.fetchSemanticsNode().boundsInWindow.bottom-1f)
