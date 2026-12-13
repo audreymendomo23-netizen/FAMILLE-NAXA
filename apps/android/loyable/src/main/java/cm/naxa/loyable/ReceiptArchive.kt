@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -178,6 +179,36 @@ internal object ReceiptRender{
      OutlinedButton(enabled=!busy&&!exportBusy,onClick={chooseExport(r,false)}){Text(t[3])}
      OutlinedButton(enabled=!busy&&!exportBusy,onClick={share(false)}){Text(t[5])}
     }
+   }
+  }
+  val readableLabels=when(locale){
+   "en"->listOf("Read document details","Hide document details","Document details","Number","Landlord","Tenant","Property","Period","Amount recorded","Remaining due","Balance before","Balance after","Payment reference")
+   "ar"->listOf("قراءة تفاصيل المستند","إخفاء تفاصيل المستند","تفاصيل المستند","الرقم","المؤجر","المستأجر","المسكن","الفترة","المبلغ المسجل","المبلغ المتبقي","الرصيد قبل العملية","الرصيد بعد العملية","مرجع الدفع")
+   else->listOf("Lire les détails du document","Masquer les détails du document","Détails du document","Numéro","Bailleur","Locataire","Logement","Période","Montant enregistré","Reste à payer","Solde avant","Solde après","Référence du paiement")
+  }
+  var readable by remember(r.getString("lookup_id")){mutableStateOf(false)}
+  TextButton(onClick={readable=!readable},modifier=Modifier.heightIn(min=48.dp).testTag("receipt-readable-toggle")){
+   Text(readableLabels[if(readable)1 else 0])
+  }
+  if(readable){
+   val kind=r.optString("document_kind")
+   fun field(k:String)=r.optString(k).takeUnless{r.isNull(k)||it.isBlank()}
+   fun amount(k:String)=r.optLong(k,-1L).takeIf{it>=0}?.let{loyableHomeMoney(it,locale)}
+   val rows=listOf(3 to field("number"),4 to field("landlord"),5 to field("tenant"),
+    6 to listOfNotNull(field("site"),field("unit")).joinToString(" · "),7 to field("period"),8 to amount("paid"))+
+    when(kind){
+     "deposit"->listOf(10 to amount("deposit_before"),11 to amount("deposit_after"))
+     "advance","advance_refund","rebill"->listOf(10 to amount("balance_before"),11 to amount("balance_after"))
+     else->listOf(9 to amount("remaining"))
+    }+listOf(12 to field(if(r.optString("payment_source")=="advance_allocation")"advance_reference" else "reference"))
+   Column(Modifier.fillMaxWidth().testTag("receipt-readable-text"),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text(readableLabels[2],Modifier.semantics{heading()},style=MaterialTheme.typography.titleMedium)
+    rows.forEach{(label,value)->if(!value.isNullOrBlank()){
+     Column(Modifier.fillMaxWidth().semantics(mergeDescendants=true){}){
+      Text(readableLabels[label],style=MaterialTheme.typography.labelLarge)
+      Text(value,style=MaterialTheme.typography.bodyLarge)
+     }
+    }}
    }
   }
   Image(b.asImageBitmap(),t[0],Modifier.fillMaxWidth().aspectRatio(1055f/1491f))

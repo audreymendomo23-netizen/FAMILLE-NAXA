@@ -351,22 +351,27 @@ class RealNativeJourneysTest{
   assertTrue("Receipt must clear only acknowledged event",remaining.isEmpty())
  }
  @Test fun propertyRealOwnerJourney(){
-  val f=fixture();val api=api(f);val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
+  val f=fixture();val declarationOffline=java.util.concurrent.atomic.AtomicBoolean(false)
+  val failSecond=java.util.concurrent.atomic.AtomicInteger(0)
+  val api=api(f){declarationOffline.get()||(failSecond.get()>0&&failSecond.decrementAndGet()==0)}
+  val p=f.getJSONObject("property");val s=api.login(p.getString("login"),p.getString("password"),true)
   val declarationTenant=mutableStateOf<NativeSession?>(null)
   val receiptPreview=mutableStateOf<JSONObject?>(null)
   val tenantOverview=mutableStateOf(false)
   val tenantHousing=mutableStateOf(false)
   val tenantMaintenance=mutableStateOf(false)
+  val landlordMaintenance=mutableStateOf(false)
   val ownerHomeCard=mutableStateOf(false)
   val ownerBilan=mutableStateOf(false)
   rule.setContent{
    MaterialTheme{
     val renter=declarationTenant.value
     val preview=receiptPreview.value
-    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,tenantMaintenance.value,ownerHomeCard.value,ownerBilan.value){
+    key(renter!=null,preview?.optString("lookup_id"),tenantOverview.value,tenantHousing.value,tenantMaintenance.value,landlordMaintenance.value,ownerHomeCard.value,ownerBilan.value){
      Column(Modifier.verticalScroll(rememberScrollState())){
       if(ownerBilan.value)OwnerInsightPanel(api,s,"fr")
       else if(ownerHomeCard.value)OwnerHomeHoldings(api,s,"fr",remember{PropertyWorkspaceState()},true,{},{})
+      else if(landlordMaintenance.value)B5Pages(api,s,"fr",setOf("maintenance"))
       else if(renter==null){PropertyWorkspace(api,s,"fr");PropertyAdvanced(api,s,"fr")}
       else if(tenantMaintenance.value)TenantDossiers(api,renter,"fr",showSummary=false)
       else if(tenantHousing.value)TenantDossiers(api,renter,"fr",showMaintenance=false)
@@ -557,12 +562,28 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   }
   rule.onNodeWithTag("rent-declaration-form").performScrollTo()
   captureLivingPng("tenant-declaration-due.png")
+  fun submittedDeclarations():List<JSONObject>{
+   val items=api.property(ts,"bulk_list").getJSONArray("declarations")
+   return (0 until items.length()).map{items.getJSONObject(it)}.filter{it.getString("reference")=="NATIVE-DECL-FILLED"}
+  }
+  declarationOffline.set(true)
   rule.onNodeWithTag("rent-declaration-submit").performScrollTo().performClick()
+  visible("Envoi non vérifié. Réessaie avec les mêmes informations.")
+  assertEquals("NATIVE-DECL-FILLED",rule.onNodeWithTag("advanced-ref").fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+  assertEquals("1000",rule.onNodeWithTag("advanced-amount").fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+  declarationOffline.set(false)
+  assertTrue(submittedDeclarations().isEmpty())
+  // Let the write reach the server, then fail only the immediately following list refresh.
+  failSecond.set(2)
+  rule.onNodeWithTag("rent-declaration-submit").assertIsEnabled().performScrollTo().performClick()
+  visible("Déclaration enregistrée. Paiement non confirmé. Actualise pour la voir dans la liste.")
+  rule.onNodeWithTag("rent-declaration-submit").assertIsNotEnabled()
+  val submitted=submittedDeclarations().single()
+  assertEquals("pending",submitted.getString("state"));assertEquals(1000L,submitted.getLong("amount"))
+  rule.onNodeWithTag("rent-declaration-refresh-after-send").performScrollTo().assertIsEnabled().performClick()
+  visible("Déclaration enregistrée. Paiement non confirmé.")
   visible("NATIVE-DECL-FILLED")
-  val declarations=api.property(ts,"bulk_list").getJSONArray("declarations")
-  assertTrue((0 until declarations.length()).any{i->declarations.getJSONObject(i).let{
-   it.getString("reference")=="NATIVE-DECL-FILLED"&&it.getString("state")=="pending"&&it.getLong("amount")==1000L
-  }})
+  assertEquals(submitted.getString("id"),submittedDeclarations().single().getString("id"))
 
   val tenantReceipt=tenantHistory.let{items->(0 until items.length()).map{items.getJSONObject(it)}
    .first{it.getString("lookup_id")==q.getString("lookup_id")}}
@@ -576,6 +597,14 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val receiptDock=rule.onNodeWithTag("receipt-detail-dock").assertIsDisplayed()
   val receiptScroll=rule.onNodeWithTag("receipt-detail-scroll").assertIsDisplayed()
   rule.onNodeWithTag("receipt-detail-number",useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertTextEquals(discharge.getString("number"))
+  val readReceipt=rule.onNodeWithTag("receipt-readable-toggle")
+  readReceipt.performScrollTo().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).assertHasClickAction().performClick()
+  val insideReceiptText=hasAnyAncestor(hasTestTag("receipt-readable-text"))
+  rule.onNode(hasText(discharge.getString("number")) and insideReceiptText,useUnmergedTree=true).assertExists()
+  rule.onNode(hasText(discharge.getString("period")) and insideReceiptText,useUnmergedTree=true).assertExists()
+  rule.onNode(hasText(loyableHomeMoney(discharge.getLong("remaining"),"fr")) and insideReceiptText,useUnmergedTree=true).assertExists()
+  readReceipt.performScrollTo().performClick()
+  rule.onNodeWithTag("receipt-readable-text").assertDoesNotExist()
   rule.onNodeWithTag("receipt-export-status").assertDoesNotExist()
   val before=receiptDock.fetchSemanticsNode().boundsInWindow
   assertTrue(before.top>=receiptScroll.fetchSemanticsNode().boundsInWindow.bottom-1f)
@@ -645,6 +674,34 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    }
    else->throw AssertionError("Unexpected initial status: "+serverState)
   }
+  // Owner triages the exact report sent by the tenant in the isolated HTTPS fixture.
+  rule.runOnIdle{landlordMaintenance.value=true}
+  rule.onNodeWithTag("living-service-maintenance").assertHasClickAction().performClick()
+  click("Rechercher / actualiser")
+  visible("Signalement: "+reportTitle)
+  click("Sélectionner")
+  click("Qualifier")
+  val qualifyActions=rule.onAllNodes(hasText("Qualifier",substring=false) and hasClickAction())
+  assertEquals(2,qualifyActions.fetchSemanticsNodes().size)
+  val submitTriage=qualifyActions[1]
+  submitTriage.assertIsNotEnabled()
+  click("Normale")
+  fill("b5-field-note","Triage bailleur dans la fixture Android.")
+  submitTriage.assertIsNotEnabled()
+  rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role,androidx.compose.ui.semantics.Role.Checkbox)).performScrollTo().performClick()
+  submitTriage.performScrollTo().assertIsEnabled().performClick()
+  visible("État: qualified")
+  val inbox=api.b5Page(s,"n5_maintenance_inbox",JSONObject()).getJSONArray("rows")
+  val triaged=(0 until inbox.length()).map{inbox.getJSONObject(it)}.single{it.getString("id")==savedReport.getString("id")}
+  assertEquals("qualified",triaged.getString("state"))
+  assertEquals("normal",triaged.getString("priority"))
+  // Reload the tenant timeline from the same server record.
+  rule.runOnIdle{landlordMaintenance.value=false}
+  readyTag("n5-lease-"+lease)
+  rule.onNodeWithTag("n5-lease-"+lease).performScrollTo().performClick()
+  visible("Qualifié")
+  rule.onNode(hasText("Étape 2 sur 6") and hasAnyAncestor(hasTestTag("living-maintenance-progress")),useUnmergedTree=true).assertExists()
+  rule.onNodeWithText("Étape 1 sur 6").assertDoesNotExist()
   rule.runOnIdle{ownerHomeCard.value=true}
   readyTag("owner-home-property-card")
   rule.onNodeWithTag("owner-home-property-card").assertIsDisplayed().performClick()

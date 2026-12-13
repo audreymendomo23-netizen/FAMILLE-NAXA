@@ -11,6 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
@@ -70,6 +73,8 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  val data=mutableStateOf<JSONObject?>(null)
  val journal=mutableStateOf<JSONObject?>(null)
  val retry=mutableStateOf<Pair<String,String>?>(null)
+ val declarationRetry=mutableStateOf<Pair<String,String>?>(null)
+ val declarationStatus=mutableIntStateOf(0)
  val shareRetry=mutableStateOf<Triple<String,String,String>?>(null)
 }
 @Composable internal fun PropertyAdvanced(api:LoyableAuth,s:NativeSession,locale:String,tabIds:Set<Int>?=null,draft:PropertyAdvancedDraft=remember(s.role,tabIds){PropertyAdvancedDraft(livingAdvancedTabs(s.role=="owner",tabIds).firstOrNull()?:0)},autoLoad:Boolean=false){
@@ -112,10 +117,31 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  fun rows(key:String):List<JSONObject>{val arr=data?.optJSONArray(key)?:return emptyList();return (0 until arr.length()).map{arr.getJSONObject(it)}}
  fun money(v:String)=v.toLongOrNull()?.let{it in 1L..1000000000L}==true
  fun json(vararg pairs:Pair<String,Any>)=JSONObject().apply{pairs.forEach{put(it.first,it.second)}}
+ var declarationRetry by draft.declarationRetry
+ var declarationStatus by draft.declarationStatus
+ fun submitRentDeclaration(input:JSONObject){
+  if(busy||owner)return
+  val key=input.toString()
+  val id=declarationRetry?.takeIf{it.first==key}?.second?:UUID.randomUUID().toString()
+  declarationRetry=key to id;declarationStatus=0;busy=true;msg=""
+  scope.launch(Dispatchers.Main.immediate){
+   try{
+    val ack=withContext(Dispatchers.IO){api.property(s,"declare_rent",JSONObject(key).put("event_id",id))}
+    require(ack.getString("id")==id)
+    declarationRetry=null;amount="";reference="";declarationStatus=1
+    try{data=withContext(Dispatchers.IO){api.property(s,"bulk_list")}}
+    catch(e:CancellationException){throw e}
+    catch(_:Exception){declarationStatus=2}
+   }catch(e:CancellationException){throw e}
+   catch(e:AuthFailure){declarationStatus=if(e.status in 400..499&&e.status !in setOf(408,429))4 else 3}
+   catch(_:Exception){declarationStatus=3}
+   finally{busy=false}
+  }
+ }
  fun run(op:String,input:JSONObject=JSONObject(),mutate:Boolean=true){if(busy)return;busy=true;msg="";preparedReminder=null;scope.launch(Dispatchers.Main.immediate){try{
  if(op=="create_journal_share"){val key=input.getString("month")+":"+input.getInt("hours");val pending=shareRetry?.takeIf{it.first==key}?:Triple(key,UUID.randomUUID().toString(),ByteArray(32).also{java.security.SecureRandom().nextBytes(it)}.joinToString(""){ "%02x".format(it.toInt() and 255) });shareRetry=pending;withContext(Dispatchers.IO){api.property(s,op,JSONObject(input.toString()).put("event_id",pending.second).put("token",pending.third))};shareLink="https://loyable.naxa.cm/#journal="+pending.third;shareRetry=null;shareConfirm=false;data=withContext(Dispatchers.IO){api.property(s,"bulk_list")}}
  else if(op=="prepare_reminder_share")preparedReminder=withContext(Dispatchers.IO){api.property(s,op,input)}
- else if(op=="bulk_list")data=withContext(Dispatchers.IO){api.property(s,op,input)}
+ else if(op=="bulk_list"){data=withContext(Dispatchers.IO){api.property(s,op,input)};if(declarationStatus==2)declarationStatus=1}
  else if(op=="accounting_journal")journal=withContext(Dispatchers.IO){api.property(s,op,input)}
  else if(op=="expense_proof_get")pendingExpense=withContext(Dispatchers.IO){api.property(s,op,input)}
  else if(op=="proof_get")pendingProof=withContext(Dispatchers.IO){api.property(s,op,input)}
@@ -287,7 +313,7 @@ internal class PropertyAdvancedDraft(initialTab:Int){
         enabled=!busy&&selectedDue!=null&&money(amount)&&reference.isNotBlank(),
         onClick={
          selectedDue?.getString("id")?.let{dueId->
-          run("declare_rent",json("due_id" to dueId,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))
+          submitRentDeclaration(json("due_id" to dueId,"amount" to amount.toLong(),"channel" to channel,"reference" to reference.trim()))
          }
         }){Text(t[17])}
        if(locale=="fr"||locale=="en")Text(
@@ -306,6 +332,22 @@ internal class PropertyAdvancedDraft(initialTab:Int){
     }
     androidx.compose.animation.AnimatedVisibility(moreActions){
      Column{destinations();refreshAction()}
+    }
+   }
+   if(!owner&&declarationStatus!=0){
+    val labels=when(locale){
+     "en"->listOf("Declaration recorded; payment not confirmed.","Declaration recorded; payment not confirmed. Refresh to see it in the list.","Could not verify submission. Retry using the same details.","The declaration was refused. Check your details and access.")
+     "ar"->listOf("تم تسجيل التصريح دون تأكيد الدفع.","تم تسجيل التصريح دون تأكيد الدفع. حدّث القائمة لعرضه.","تعذّر التحقق من الإرسال. حاول مجددًا بالبيانات نفسها.","رُفض التصريح. تحقّق من بياناتك وصلاحياتك.")
+     else->listOf("Déclaration enregistrée. Paiement non confirmé.","Déclaration enregistrée. Paiement non confirmé. Actualise pour la voir dans la liste.","Envoi non vérifié. Réessaie avec les mêmes informations.","Déclaration refusée. Vérifie les informations et ton accès.")
+    }
+    val failure=declarationStatus>=3
+    Surface(Modifier.fillMaxWidth().testTag("rent-declaration-send-status").semantics{liveRegion=LiveRegionMode.Polite},
+     shape=MaterialTheme.shapes.medium,color=if(failure)MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+     contentColor=if(failure)MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer){
+     Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
+      Text(labels[declarationStatus-1],style=MaterialTheme.typography.bodyMedium)
+      if(declarationStatus==2)TextButton(enabled=!busy,onClick={run("bulk_list",mutate=false)},modifier=Modifier.heightIn(min=48.dp).testTag("rent-declaration-refresh-after-send")){Text(t[1])}
+     }
     }
    }
    val declarations=rows("declarations")
