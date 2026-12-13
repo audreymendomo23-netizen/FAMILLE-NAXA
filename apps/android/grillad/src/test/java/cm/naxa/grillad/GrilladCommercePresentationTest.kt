@@ -21,6 +21,16 @@ class GrilladCommercePresentationTest{
   assertNull(grilladIndicativeTotal("1",null))
   assertNull(grilladIndicativeTotal("2",Long.MAX_VALUE))
  }
+ @Test fun basketDraftChecksStockCountAndOverflow(){
+  fun line(n:String,price:Long=500,remaining:Long=10,id:String="a")=GrilladBasketDraftLine(id,price,remaining,n)
+  assertEquals(GrilladBasketSummary(1500L,2,true),grilladBasketSummary(listOf(line("1"),line("2",id="b"))))
+  assertFalse(grilladBasketSummary(listOf(line("11"))).valid)
+  assertFalse(grilladBasketSummary(listOf(line("-1"))).valid)
+  assertFalse(grilladBasketSummary(List(21){line("1",id=it.toString())}).valid)
+  assertNull(grilladBasketSummary(listOf(line("2",Long.MAX_VALUE))).total)
+  assertNull(grilladBasketSummary(listOf(line("1",Long.MAX_VALUE),line("1",1,id="b"))).total)
+  assertFalse(grilladBasketSummary(emptyList()).valid)
+ }
  @Test fun columnsUseAvailableSpaceAndLargeText(){
   assertEquals(1,grilladItemColumns(320f,1f))
   assertEquals(1,grilladItemColumns(359f,1f))

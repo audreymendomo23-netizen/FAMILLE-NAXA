@@ -7,7 +7,7 @@ Le prompt maître fondateur du 13/12/2026 (22 sections) prévaut pour la présen
 - Android natif apps/android/grillad/src/main/java/cm/naxa/grillad ; registre GrilladNavigation.kt (23 destinations), ConnectedGrillad.kt (auth, espace connecté et mutations), GrilladCommerceScreens.kt, GrilladDesignSystem.kt, GrilladMotion.kt, GrilladPalette.kt, GrilladTheme.kt, GrilladTypography.kt.
 - Nav3 isolé : src/nav3/.../GrilladPageHost.kt ; NavDisplay présent, entrées inactives remplacées par libellé, continuité réelle à qualifier. Build SDK 36 isolé / 35 historique, min 26 ; Navigation 3 1.2.2 et runtime 1.11.4 isolé, sans mise à niveau opportuniste.
 - Arbre Android main 108 entrées, Web GrillaD 155 entrées (lecture de référence uniquement). Ces nombres sont des entrées d'arbre, pas des écrans.
-- Les quatre vidéos originales n'ont pas été retrouvées : leurs descriptions du prompt guident provisoirement les intentions, pas une analyse vidéo image par image. Aucun média produit réel remplacé.
+- Les quatre vidéos originales et la cinquième référence Liquid Login ont été reçues ; observations et transpositions dans GRILLAD_ANDROID_IMMERSIVE_VIDEO_REFERENCES.md. Aucun média produit réel remplacé.
 ## Contre-audit
 | Écart démontré | Cible | Etat |
 |---|---|---|

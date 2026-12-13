@@ -160,7 +160,9 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
   ui.onNodeWithTag("grillad.navigation.tab.Préparations").performClick()
   ui.onNodeWithTag("grillad.navigation.destination.Préparations").assertExists()
-  ui.activityRule.scenario.onActivity{it.onBackPressedDispatcher.onBackPressed()}
+  ui.waitForIdle()
+  InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+  ui.waitUntil(10000){ui.onAllNodesWithTag("grillad.navigation.destination.Accueil").fetchSemanticsNodes().size==1}
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
   ui.onNodeWithTag("grillad.navigation.menu").performClick()
   ui.onNodeWithTag("grillad.navigation.drawer.Profil").assertExists()

@@ -53,11 +53,13 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
   }
  }
 }
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable internal fun GrilladItemPicker(items:List<JSONObject>,selected:String,enabled:Boolean,tr:(String)->String,onSelect:(String)->Unit){
  val keyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
  val focus=androidx.compose.ui.platform.LocalFocusManager.current
  var query by remember{mutableStateOf("")}
  var filter by remember{mutableStateOf<String?>(null)}
+ var detail by remember{mutableStateOf(false)}
  val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}
  val chosen=items.firstOrNull{it.optString("id")==selected}
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -70,7 +72,15 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
   if(chosen!=null)Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
    Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
     Column(Modifier.weight(1f)){Text(tr("Article sélectionné"),style=MaterialTheme.typography.labelMedium);Text(chosen.optString("name"),style=MaterialTheme.typography.titleMedium)}
-    Text(chosen.optString("price")+" F",style=MaterialTheme.typography.titleLarge)
+    Column(horizontalAlignment=Alignment.End){
+     Text(chosen.optString("price")+" F",style=MaterialTheme.typography.titleLarge)
+     TextButton({detail=true},modifier=Modifier.testTag("grillad.commerce.detail")){Text(tr("Voir la fiche"))}
+    }
+   }
+  }
+  if(detail&&chosen!=null){
+   ModalBottomSheet(onDismissRequest={detail=false},sheetState=rememberModalBottomSheetState(skipPartiallyExpanded=true)){
+    GrilladProductDetail(chosen,tr,onClose={detail=false})
    }
   }
   if(shown.isEmpty())Text(tr(if(items.isEmpty())"Aucun article disponible."else"Aucun résultat."),style=MaterialTheme.typography.bodyMedium)
