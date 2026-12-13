@@ -178,6 +178,7 @@ class NativeConnectedRecipeTest {
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   readyText("Déconnexion");stage("UNLOCK_WORKSPACE_READY");ui.onNodeWithText("Déconnexion",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}
+  ui.waitForIdle();stage("SELLER_SIGNED_OUT_COMPOSITION_IDLE")
   // B4 P2: manager at wide landscape and owner at large font, real isolated auth and PIN.
   fun clickReachable(node:SemanticsNodeInteraction){if(!node.isDisplayed())node.performScrollTo();node.assertIsDisplayed().assertIsEnabled().performClick()}
   fun loginRole(role:String){
@@ -197,7 +198,7 @@ class NativeConnectedRecipeTest {
    val bounds=ui.onNodeWithTag("grillad.workspace.content").fetchSemanticsNode().boundsInRoot
    assertTrue("Content area must remain usable: "+name,bounds.height>0f&&bounds.width>0f)
   }
-  fun signOut(){readyText("Déconnexion");clickReachable(ui.onNodeWithText("Déconnexion",substring=false));ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}}
+  fun signOut(){readyText("Déconnexion");clickReachable(ui.onNodeWithText("Déconnexion",substring=false));ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()};ui.waitForIdle();stage("SIGNED_OUT_COMPOSITION_IDLE")}
   try{
    ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
    ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE}

@@ -22,6 +22,9 @@ dependencies { implementation("com.google.zxing:core:3.5.3"); implementation("io
 tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }.configureEach { doFirst { error("GRILLAD_RELEASE_NOT_QUALIFIED") } }
 
 if(isolatedNavigation3) dependencies {
+ // R02: stable runtime patch, isolated from legacy and other apps; keep SDK and Nav3 unchanged.
+ implementation("androidx.compose.runtime:runtime:1.11.4")
+ androidTestImplementation("androidx.compose.runtime:runtime:1.11.4")
  implementation("androidx.navigation3:navigation3-runtime:1.2.2")
  implementation("androidx.navigation3:navigation3-ui:1.2.2")
 }

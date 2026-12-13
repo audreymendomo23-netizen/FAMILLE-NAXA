@@ -43,10 +43,9 @@ internal fun grilladDecorativeMotionAllowed(animators:Boolean,focused:Boolean,lo
 internal fun grilladScrollOpacity(visibleFraction:Float):Float=.86f+.14f*visibleFraction.coerceIn(0f,1f)
 internal fun Modifier.grilladScrollReveal():Modifier=composed{
  val motion=grilladDecorativeMotion()
- if(!motion)return@composed this
  var visibleFraction by remember{mutableFloatStateOf(1f)}
  val opacity by animateFloatAsState(if(motion)grilladScrollOpacity(visibleFraction)else 1f,animationSpec=tween(140),label="grillad-scroll")
- this.onGloballyPositioned{coordinates->
+ if(!motion) this else this.onGloballyPositioned{coordinates->
   if(coordinates.isAttached){
    val bounds=coordinates.boundsInWindow()
    val h=coordinates.size.height

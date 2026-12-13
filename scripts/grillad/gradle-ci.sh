@@ -10,6 +10,11 @@ trap 'rm -rf "$tmp"' EXIT
 # No shared Gradle settings, repository trust changes, or version substitution.
 cat > "$tmp/grillad-plugin.init.gradle" <<'GRADLE'
 beforeSettings { s ->
+ // KSP is published on Maven Central; avoid a failed Google/Portal marker lookup.
+ s.pluginManagement.repositories.exclusiveContent {
+  forRepository { maven { name = 'GrilladKspCentral'; url = uri('https://repo.maven.apache.org/maven2') } }
+  filter { includeGroup('com.google.devtools.ksp') }
+ }
  s.pluginManagement.resolutionStrategy.eachPlugin {
   if (requested.id.id == 'com.google.devtools.ksp' && requested.version == '2.0.20-1.0.25') {
    useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.0.20-1.0.25")
@@ -17,7 +22,8 @@ beforeSettings { s ->
  }
 }
 GRADLE
-fallback=0
+fallback=1
+ksp_retries=0
 throttle_retries=0
 attempt=0
 while :; do
@@ -35,9 +41,13 @@ while :; do
   sleep "$delay"
   continue
  fi
- if [[ "$fallback" == 0 ]] && grep -Eq 'Plugin .* was not found|could not resolve plugin artifact' "$log"; then
-  fallback=1
-  echo 'GRILLAD_PLUGIN_MARKER_FALLBACK'
+ # Retry the exact pinned KSP artifact only; do not hide compiler/test failures.
+ if grep -Eq "could not resolve plugin artifact 'com.google.devtools.ksp:(symbol-processing-gradle-plugin|com.google.devtools.ksp.gradle.plugin):2.0.20-1.0.25'" "$log"; then
+  if [[ "$ksp_retries" -ge 2 ]]; then echo 'GRILLAD_KSP_RESOLUTION_EXHAUSTED'; exit 1; fi
+  ksp_retries=$((ksp_retries+1))
+  delay=$((20*3**(ksp_retries-1)))
+  echo "GRILLAD_KSP_RESOLUTION_RETRY $ksp_retries/2 delay=${delay}s"
+  sleep "$delay"
   continue
  fi
  # Compilation, test, authentication and unrelated infrastructure errors remain failures.
