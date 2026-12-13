@@ -36,6 +36,7 @@ try{
   }
   const owner=process.env.GRILLAD_HOSTED_REPLAY_OWNER_IDENTIFIER,seller=process.env.GRILLAD_HOSTED_REPLAY_SELLER_IDENTIFIER;
   if(owner&&seller&&(!/^gr-[0-9a-f]{20}$/i.test(owner)||!/^gr-[0-9a-f]{20}$/i.test(seller)||owner.toLowerCase()===seller.toLowerCase())){blockers.push('ACCOUNT_SCOPE_INVALID');console.log('HOSTED_BLOCKER: ACCOUNT_SCOPE_INVALID');}
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(process.env.GRILLAD_HOSTED_REPLAY_ANDROID_INSTALLATION??'')){blockers.push('ANDROID_FIXTURE_INSTALLATION_MISSING');console.log('HOSTED_BLOCKER: ANDROID_FIXTURE_INSTALLATION_MISSING');}
   // Check Edge independently even if the CI fixture secrets are absent.
   const response=await request('POST',{Origin:origin,'Content-Type':'application/json',...(publicKey?{apikey:key}:{})},{action:'mutate'});
   const readiness=await response.json();

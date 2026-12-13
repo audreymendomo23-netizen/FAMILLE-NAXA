@@ -1,5 +1,6 @@
-// Dedicated hosted acceptance gateway. No signup, recovery, payment, mutation or provisioning.
+// Dedicated acceptance gateway. No signup, recovery, payment, business mutation or provisioning.
 import {handle} from '../grillad/handler.mjs';
+import {replayA1Allowed,replayPlatformAllowed} from './a1-policy.mjs';
 const project='https://idupfjbkwjcavyisxteo.supabase.co';
 const browserOrigin='http://127.0.0.1:4181';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -15,6 +16,7 @@ Deno.serve(async(req)=>{
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
  if(req.method!=='POST')return reply(405,'METHOD');
  const val=(name:string)=>Deno.env.get(name)??'';
+ const a1=val('GRILLAD_REPLAY_A1_ENABLED')==='true';
  const url=val('SUPABASE_URL').replace(/\/$/,'');
  const key=val('SUPABASE_ANON_KEY'),service=val('SUPABASE_SERVICE_ROLE_KEY');
  const org=val('GRILLAD_REPLAY_ORG_ID'),siteA=val('GRILLAD_REPLAY_SITE_A_ID'),siteB=val('GRILLAD_REPLAY_SITE_B_ID');
@@ -35,7 +37,7 @@ Deno.serve(async(req)=>{
  };
  try{
   if(action==='login'){
-   if(body.request!=null||body.invite!=null||body.platform!=='web')return reply(403,'REPLAY_SCOPE');
+   if(body.request!=null||body.invite!=null||!replayPlatformAllowed(body.platform,a1))return reply(403,'REPLAY_SCOPE');
    const expected=[owner,seller].find(x=>x.identifier===canonicalIdentifier(body.phone));
    if(!expected)return reply(403,'REPLAY_SCOPE');
    const u=await fetchJson('/auth/v1/admin/users/'+expected.id,service,service);
@@ -51,13 +53,15 @@ Deno.serve(async(req)=>{
    }
    return result;
   }
-  if(action!=='logout'&&!readActions.has(action))return reply(403,'REPLAY_ACTION_DENIED');
+  const preference=action==='organization_preference_get'||action==='organization_preference_set';
+  if(action!=='logout'&&!readActions.has(action)&&!(preference&&a1))return reply(403,'REPLAY_ACTION_DENIED');
   const bearer=req.headers.get('authorization')??'';
   if(!/^Bearer \S+$/.test(bearer))return reply(401,'SESSION');
   const u=await fetchJson('/auth/v1/user',bearer.slice(7),key);
   if(!((await Promise.all([owner,seller].map(x=>marked(u,x.id,x.identifier)))).some(Boolean)))return reply(403,'REPLAY_SCOPE');
   if(action!=='logout'&&(body.org!==org||![siteA,siteB].includes(String(body.site??''))))return reply(403,'REPLAY_SCOPE');
-  // Business RPC still independently enforces seller cross-site denial.
+  if(preference&&!replayA1Allowed({enabled:a1,body,userId:u?.id,ownerId:owner.id,org,siteA,siteB}))return reply(403,'REPLAY_SCOPE');
+  // Business RPC independently enforces current owner authorization, revision and Premium eligibility.
   return await handle(req,env);
  }catch{return reply(503,'REPLAY_UNAVAILABLE');}
 });

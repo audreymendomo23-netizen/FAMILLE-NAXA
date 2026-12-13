@@ -29,6 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test supabase/functions/grillad-replay/a1-policy.test.mjs
       - run: node scripts/grillad/replay-preflight.mjs guards
   replay:
     name: Hosted Replay — real accounts / Chromium
@@ -41,6 +42,7 @@ jobs:
       GRILLAD_HOSTED_REPLAY_OWNER_PASSWORD: ${{ secrets.GRILLAD_HOSTED_REPLAY_OWNER_PASSWORD }}
       GRILLAD_HOSTED_REPLAY_SELLER_IDENTIFIER: ${{ secrets.GRILLAD_HOSTED_REPLAY_SELLER_IDENTIFIER }}
       GRILLAD_HOSTED_REPLAY_SELLER_PASSWORD: ${{ secrets.GRILLAD_HOSTED_REPLAY_SELLER_PASSWORD }}
+      GRILLAD_HOSTED_REPLAY_ANDROID_INSTALLATION: ${{ vars.GRILLAD_HOSTED_REPLAY_ANDROID_INSTALLATION }}
     steps:
       - uses: actions/checkout@v4
         with:
