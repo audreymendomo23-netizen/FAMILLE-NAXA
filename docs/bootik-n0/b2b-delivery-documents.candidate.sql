@@ -23,7 +23,8 @@ create table bootik.bk_b2b_billing_documents (
  order_id uuid primary key references bootik.bk_trade_fulfillment(order_id),
  document_no uuid not null default gen_random_uuid() unique,
  app_id uuid not null, seller_org uuid not null, actor uuid not null references auth.users(id),
- issued_at timestamptz not null default clock_timestamp(), snapshot jsonb not null
+ issued_at timestamptz not null default clock_timestamp(), snapshot jsonb not null,
+ constraint bk_b2b_internal_only check (jsonb_typeof(snapshot)='object' and (snapshot->'fiscal') is not distinct from 'false'::jsonb)
 );
 do $guard$ declare t text; begin
  foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents'] loop
@@ -93,12 +94,12 @@ begin
       order by pr.display_name,m.user_id limit 100) x) else '[]'::jsonb end,
    'orders', case when actor_role='promoteur' then
     (select coalesce(jsonb_agg(to_jsonb(x) order by item,id),'[]'::jsonb) from
-     (select o.id,f.item_name as item from bootik.bk_trade_orders o
-      join bootik.bk_trade_fulfillment f on f.order_id=o.id
-      where (o.app_id,o.seller_organization_id,o.seller_activity_id,f.seller_site)=(p_app,p_org,p_activity,p_site)
-        and o.status in ('confirmed','preparing','partially_shipped','shipped','partially_delivered')
-        and not exists(select 1 from bootik.bk_b2b_delivery_stops st where st.order_id=o.id)
-      order by f.item_name,o.id limit 100) x) else '[]'::jsonb end);
+     (select ordrow.id,ful.item_name as item from bootik.bk_trade_orders ordrow
+      join bootik.bk_trade_fulfillment ful on ful.order_id=ordrow.id
+      where (ordrow.app_id,ordrow.seller_organization_id,ordrow.seller_activity_id,ful.seller_site)=(p_app,p_org,p_activity,p_site)
+        and ordrow.status in ('confirmed','preparing','partially_shipped','shipped','partially_delivered')
+        and not exists(select 1 from bootik.bk_b2b_delivery_stops st where st.order_id=ordrow.id)
+      order by ful.item_name,ordrow.id limit 100) x) else '[]'::jsonb end);
  end if;
  if k in ('route-create','route-add','route-view','proof-register') then
   route:=(p->>'route_id')::uuid;
@@ -115,8 +116,8 @@ begin
    return jsonb_build_object('route_id',route);
   elsif k='route-view' then
    return jsonb_build_object('route_id',r.id,'driver_id',r.driver,'delivery_date',r.delivery_date,'territory',r.territory,'stops',
-      (select coalesce(jsonb_agg(jsonb_build_object('position',s.position,'order_id',s.order_id,'proof_registered',pr.order_id is not null,'item',f.item_name,'received_quantity',f.received::text,'proof_eligible',o.status='delivered' and f.received>0 and f.received=f.shipped) order by s.position),'[]'::jsonb)
-       from bootik.bk_b2b_delivery_stops s join bootik.bk_trade_fulfillment f on f.order_id=s.order_id join bootik.bk_trade_orders o on o.id=s.order_id left join bootik.bk_b2b_delivery_proofs pr on (s.route_id,s.order_id)=(pr.route_id,pr.order_id) where s.route_id=r.id));
+      (select coalesce(jsonb_agg(jsonb_build_object('position',s.position,'order_id',s.order_id,'proof_registered',pr.order_id is not null,'item',ful.item_name,'received_quantity',ful.received::text,'proof_eligible',ordrow.status='delivered' and ful.received>0 and ful.received=ful.shipped) order by s.position),'[]'::jsonb)
+       from bootik.bk_b2b_delivery_stops s join bootik.bk_trade_fulfillment ful on ful.order_id=s.order_id join bootik.bk_trade_orders ordrow on ordrow.id=s.order_id left join bootik.bk_b2b_delivery_proofs pr on (s.route_id,s.order_id)=(pr.route_id,pr.order_id) where s.route_id=r.id));
   end if;
  end if;
 

@@ -30,7 +30,7 @@ await assert.rejects(fn(add,drv),forbidden);
 assert.equal((await fn(add)).position,1);assert.equal((await fn(add)).position,1);
 await assert.rejects(fn({...add,position:2}),status);
 await assert.rejects(fn({kind:'route-view',route_id:rou},bad),forbidden);
-assert.deepEqual((await fn({kind:'route-view',route_id:rou},drv)).stops,[{position:1,order_id:order,proof_registered:false}]);
+assert.deepEqual((await fn({kind:'route-view',route_id:rou},drv)).stops,[{position:1,order_id:order,proof_registered:false,item:'Produit témoin',received_quantity:'0.000000',proof_eligible:false}]);
 await assert.rejects(fn(pod,drv),status);await assert.rejects(fn(pod),forbidden);
 await db.exec('reset role');
 await db.query("update bootik.bk_trade_orders set status='delivered' where id=$1",[order]);
@@ -41,6 +41,7 @@ const proof=await fn(pod,drv);assert.equal(proof.proof_registered,true);
 assert.deepEqual(await fn(pod,drv),proof);await assert.rejects(fn({...pod,receiver:'Différent'},drv),status);
 await assert.rejects(fn(invoice,ret),forbidden);
 await assert.rejects(fn({...invoice,fiscal:true}),status);await assert.rejects(fn({...invoice,kind:'document-issue-fiscal'}),status);
+for(const badFiscal of [null,"false",0,[],{}])await assert.rejects(fn({...invoice,fiscal:badFiscal}),status);
 const bill=await fn(invoice);assert.equal(bill.fiscal,false);assert.equal(bill.net_amount_fcfa,'2280');
 assert.deepEqual(await fn(invoice),bill);
 const lookup=await fn(req,ret);assert.deepEqual(lookup.billing,bill);assert.equal(lookup.proof.receiver,undefined);
@@ -52,4 +53,8 @@ assert.deepEqual(await rpc(),[{data:lookup}]);
 await assert.rejects(fn(req,ret),forbidden);
 await db.exec('reset role;set role anon');await assert.rejects(rpc(),forbidden);
 await assert.rejects(fn(req,ret),forbidden);
+await db.exec('reset role');
+for(const snapshot of [{fiscal:true},{fiscal:"false"},{fiscal:null},{},[]]){
+ await assert.rejects(db.query("update bootik.bk_b2b_billing_documents set snapshot=$1::jsonb where order_id=$2",[JSON.stringify(snapshot),order]),{code:"23514"});
+}
 await db.close();console.log('PASS: SQL B2B route, invoice snapshot, proof, replay, scope, RLS/grants; no production');
