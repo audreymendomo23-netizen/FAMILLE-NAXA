@@ -80,19 +80,27 @@ def main(nonce, ready):
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
     )
     active = None
-    stages = iter([("cancel", "start"), ("cancel", "finish"), ("commit", "start"), ("commit", "finish")])
+    stages = iter([("probe", "start"), ("cancel", "start"), ("cancel", "finish"), ("commit", "start"), ("commit", "finish")])
     expected = next(stages)
     try:
         pathlib.Path(ready).touch()
         print(f"{DIAG} ready=true axis_source={source}", flush=True)
         for line in log.stdout:
-            mark = re.fullmatch(r"MARKET_BACK_HW nonce=" + nonce + r" round=(cancel|commit) phase=(start|finish)", line.strip())
+            mark = re.fullmatch(r"MARKET_BACK_HW nonce=" + nonce + r" round=(probe|cancel|commit) phase=(start|finish)", line.strip())
             if not mark:
                 continue
             round_, phase = mark.groups()
             if (round_,phase) != expected:
                 raise RuntimeError("out of order rendezvous")
-            if phase == "start":
+            if round_ == "probe":
+                active = round_
+                centre_x = round((xmin + xmax) / 2)
+                centre_y = round((ymin + ymax) / 2)
+                ev("3:47:0", "3:57:1", f"3:53:{centre_x}", f"3:54:{centre_y}", "1:330:1")
+                time.sleep(0.08)
+                release()
+                active = None
+            elif phase == "start":
                 active = round_
                 ev("3:47:0", "3:57:1", f"3:53:{x0}", f"3:54:{y}", "1:330:1")
                 drag(x0, end, 8)

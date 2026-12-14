@@ -6,6 +6,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -147,7 +149,18 @@ class RealNativeJourneysTest{
    shell("settings put global enable_back_animation 1")
    assertEquals("The emulator must enable back animation","1",shell("settings get global enable_back_animation"))
   }
-  rule.setContent{MaterialTheme{Column(Modifier.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
+  val hardwareNonce=args.getString("loyableHardwareGesture")?.also{require(it.matches(Regex("[a-f0-9]{16}")))}
+  val touchProbeArmed=java.util.concurrent.atomic.AtomicBoolean(false)
+  val touchProbeDelivered=java.util.concurrent.atomic.AtomicBoolean(false)
+  rule.setContent{MaterialTheme{Column(Modifier.pointerInput(Unit){
+   awaitPointerEventScope{while(true){
+    val event=awaitPointerEvent(PointerEventPass.Initial)
+    if(touchProbeArmed.get()){
+     if(event.changes.any{it.pressed})touchProbeDelivered.set(true)
+     event.changes.forEach{it.consume()}
+    }
+   }}
+  }.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
   readyTag("living-explore-search")
   rule.onNodeWithTag("living-explore-search").performTextReplacement("zz_no_public_listing_zz")
   rule.onNodeWithTag("living-explore-submit").performClick()
@@ -219,6 +232,15 @@ class RealNativeJourneysTest{
    shell("input touchscreen swipe ${b.left+1} $y $end $y 240")
   }
   if(android.os.Build.VERSION.SDK_INT>=35){
+   if(hardwareNonce!=null){
+    touchProbeArmed.set(true)
+    try{
+     android.util.Log.e("LoyableQualification","MARKET_BACK_HW nonce=$hardwareNonce round=probe phase=start")
+     // Keep the probe armed through both down and up, then require the unchanged real edge gesture separately.
+     android.os.SystemClock.sleep(2000)
+     android.util.Log.e("LoyableQualification","MARKET_BACK_KERNEL centre_delivered="+touchProbeDelivered.get())
+    }finally{touchProbeArmed.set(false)}
+   }
    // Control the OS pipeline on the same activity without the listing dialog.
    val controlProgress=java.util.concurrent.atomic.AtomicBoolean(false)
    val controlInvoke=java.util.concurrent.atomic.AtomicBoolean(false)
@@ -241,9 +263,6 @@ class RealNativeJourneysTest{
   if(android.os.Build.VERSION.SDK_INT>=35){
    rule.waitUntil(6000){movingPhoto.fetchSemanticsNodes().isEmpty()}
    val inFlight=rule.onAllNodesWithTag("living-market-back-in-flight",useUnmergedTree=true)
-   val hardwareNonce=args.getString("loyableHardwareGesture")?.also{
-    require(it.matches(Regex("[a-f0-9]{16}")))
-   }
    fun edgeBack(finish:Int){
     if(hardwareNonce!=null){
      val round=if(finish==android.view.MotionEvent.ACTION_CANCEL)"cancel" else "commit"
@@ -744,9 +763,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   click("Rechercher / actualiser")
   visible("Signalement: "+reportTitle)
   val triageOperation="n5_maintenance_triage"
-  rule.onNodeWithTag("b5-select-record-"+savedReport.getString("id")).performScrollTo().assertHasClickAction().performClick()
-  android.util.Log.e("LoyableQualification","OWNER_TRIAGE_PHASE record-tapped")
-  rule.onNodeWithTag("b5-open-action-"+triageOperation).performScrollTo().assertHasClickAction().performClick()
+  rule.onNodeWithTag("b5-open-action-"+triageOperation+"-"+savedReport.getString("id"))
+   .performScrollTo().assertIsDisplayed().assertHasClickAction().performTouchInput{click()}
   android.util.Log.e("LoyableQualification","OWNER_TRIAGE_PHASE opener-tapped")
   val triageDialogTag="b5-action-dialog-"+triageOperation
   rule.waitUntil(5_000){rule.onAllNodesWithTag(triageDialogTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
