@@ -30,6 +30,7 @@ import com.google.zxing.common.HybridBinarizer
 @RunWith(AndroidJUnit4::class)
 class RealNativeJourneysTest{
  @get:Rule val rule=createAndroidComposeRule<ComponentActivity>()
+ private fun pressSystemBack(){InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)}
  private val args get()=InstrumentationRegistry.getArguments()
  private fun fixture():JSONObject{
   val data=args.getString("loyableFixture");Assume.assumeTrue("Dedicated real-native fixture required",!data.isNullOrBlank());return JSONObject(String(Base64.getDecoder().decode(data),Charsets.UTF_8))
@@ -111,7 +112,8 @@ class RealNativeJourneysTest{
     rule.onNodeWithText("Voir les informations").assertIsDisplayed()
     if(marketCanonicalLink(listing)!=null)rule.onNodeWithText("Partager sur WhatsApp").assertIsDisplayed()
     else rule.onNodeWithText("Partager sur WhatsApp").assertDoesNotExist()
-    android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+    pressSystemBack()
+    rule.waitUntil(5_000){rule.onAllNodesWithText("Voir les informations").fetchSemanticsNodes().isEmpty()}
     rule.onNodeWithText("Voir les informations").assertDoesNotExist()
     back.performClick()
     hero.assertDoesNotExist()
@@ -358,21 +360,33 @@ class RealNativeJourneysTest{
  }
 
  @Test fun centralOperatorRealTotpProvisionAndRecovery(){
+  fun phase(value:String){android.util.Log.e("LoyableQualification","CENTRAL_TOTP_PHASE "+value)}
+  phase("fixture")
   val f=fixture();val api=api(f);val op=f.getJSONObject("operator");val landlord=f.getJSONObject("recovery")
+  phase("operator-login")
   val initial=api.login(op.getString("login"),op.getString("password"),true)
   rule.setContent{MaterialTheme{var s by remember{mutableStateOf(initial)};Column(Modifier.verticalScroll(rememberScrollState())){SupportAccounts(api,s,"fr"){s=it}}}}
+  phase("gate")
   rule.onNodeWithText("Créer le compte bailleur").assertDoesNotExist()
+  phase("setup")
   click("Configurer ou vérifier");val seed=text("central-totp-seed");fill("central-totp-code",totp(seed));click("Vérifier")
+  phase("provision")
   visible("Créer le compte bailleur");fill("central-org","Android fixture organization");fill("central-name","Android fixture owner");fill("central-note","Identity checked by fixture only");click("Créer le compte bailleur")
+  phase("issued-account")
   rule.waitUntil(20000){rule.onAllNodesWithTag("central-login").fetchSemanticsNodes().isNotEmpty()||rule.onAllNodesWithText("Impossible de traiter la demande.").fetchSemanticsNodes().isNotEmpty()};rule.onNodeWithText("Impossible de traiter la demande.").assertDoesNotExist();val id=text("central-login");val pw=text("central-password");val newOwner=api.login(id,pw,false);assertTrue(newOwner.role=="owner"&&newOwner.mustChange&&newOwner.org!=initial.org)
   click("Masquer définitivement")
+  phase("referral")
   fill("central-referral-review-id",id);click("Consulter le bailleur")
   assertTrue(text("central-referral-review-result").contains("none"))
   try{api.referralReview(newOwner,id);fail("Owner must not inspect referral review")}catch(_:IllegalArgumentException){}
+  phase("open-recovery")
   api.recovery(landlord.getString("login"),"Native recovery fixture")
+  phase("reset")
   click("Afficher les demandes");click("Native recovery fixture — "+landlord.getString("login"));fill("central-recovery-note","Native identity checked fixture");click("Réinitialiser le compte")
+  phase("reset-login")
   val resetId=text("central-login");val resetPw=text("central-password");assertTrue(resetId==landlord.getString("login"));assertTrue(api.login(resetId,resetPw,false).mustChange)
   click("Masquer définitivement")
+  phase("complete")
  }
  @Test fun billingRealOwnerInteractions(){
   val f=fixture();val offline=java.util.concurrent.atomic.AtomicBoolean(false);val api=api(f){offline.get()};val landlord=f.getJSONObject("billing");val s=try{api.login(landlord.getString("login"),landlord.getString("password"),true)}catch(e:AuthFailure){throw AssertionError("Billing fixture login HTTP "+e.status,e)}
@@ -731,9 +745,13 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   visible("Signalement: "+reportTitle)
   val triageOperation="n5_maintenance_triage"
   rule.onNodeWithTag("b5-select-record-"+savedReport.getString("id")).performScrollTo().assertHasClickAction().performClick()
+  android.util.Log.e("LoyableQualification","OWNER_TRIAGE_PHASE record-tapped")
   rule.onNodeWithTag("b5-open-action-"+triageOperation).performScrollTo().assertHasClickAction().performClick()
-  rule.waitUntil(5_000){rule.onAllNodes(hasTestTag("b5-action-dialog-"+triageOperation)).fetchSemanticsNodes().size==1}
-  rule.onNodeWithTag("b5-action-dialog-"+triageOperation).assertIsDisplayed()
+  android.util.Log.e("LoyableQualification","OWNER_TRIAGE_PHASE opener-tapped")
+  val triageDialogTag="b5-action-dialog-"+triageOperation
+  rule.waitUntil(5_000){rule.onAllNodesWithTag(triageDialogTag,useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag(triageDialogTag,useUnmergedTree=true).assertIsDisplayed()
+  android.util.Log.e("LoyableQualification","OWNER_TRIAGE_PHASE dialog-displayed")
   val submitTriage=rule.onNodeWithTag("b5-submit-action-"+triageOperation)
   submitTriage.assertIsDisplayed().assertIsNotEnabled()
   rule.onNodeWithTag("b5-choice-priority-normal").performScrollTo().assertHasClickAction().performClick()
@@ -1408,7 +1426,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("living-photo-detail").assertDoesNotExist()
   preview.performClick()
   rule.onNodeWithTag("living-photo-detail").assertIsDisplayed()
-  android.os.ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 4")).use{it.readBytes()}
+  pressSystemBack()
   rule.waitUntil(15000){rule.onAllNodesWithTag("living-photo-detail").fetchSemanticsNodes().isEmpty()}
   preview.assertIsDisplayed()
  }
