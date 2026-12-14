@@ -78,6 +78,7 @@ instrument() {
   }
   run_tests "$report/bootik-instrumentation.txt" 18
   run_tests "$report/bootik-cash-recovery.txt" 3 -e class cm.naxa.bootik.BootikCashRecoveryInstrumentedTest
+  run_tests "$report/bootik-b2b-native-contract.txt" 1 -e class cm.naxa.bootik.BootikB2bNativeContractTest
   for size in 640x1136 1600x1200; do
     adb shell wm size "$size"
     adb shell wm density 320

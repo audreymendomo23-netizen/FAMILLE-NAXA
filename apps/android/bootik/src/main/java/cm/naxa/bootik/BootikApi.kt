@@ -20,17 +20,19 @@ object BootikAccess {
  fun valid(app:String,member:String,org:String,role:String,sites:List<String>,expiry:Long,now:Long)=
  app=="BOOTIK" && member.isNotBlank() && org.isNotBlank() && role in setOf("promoteur","manager","staff") && sites.isNotEmpty() && sites.all{it.isNotBlank()} && sites.distinct().size==sites.size && expiry>now
 }
-class BootikApi(private val endpoint:String,private val installationId:String=java.util.UUID.randomUUID().toString(),private val offlineDao:BootikScopedDao?=null,private val networkAvailable:()->Boolean={true}) {
+class BootikApi internal constructor(private val endpoint:String,private val installationId:String=java.util.UUID.randomUUID().toString(),private val offlineDao:BootikScopedDao?=null,private val networkAvailable:()->Boolean={true},private val fixtureRequest:(suspend (String,JSONObject,String?)->JSONObject)?) {
+ constructor(endpoint:String,installationId:String=java.util.UUID.randomUUID().toString(),offlineDao:BootikScopedDao?=null,networkAvailable:()->Boolean={true}):this(endpoint,installationId,offlineDao,networkAvailable,null)
  private suspend fun request(action:String,body:JSONObject,token:String?=null):JSONObject=withContext(Dispatchers.IO){
   require(endpoint.startsWith("https://")){"API BOOTIK non configurée"}
   val url=URL(endpoint.trimEnd('/')+"/"+action)
   require(url.protocol=="https" && url.userInfo==null && url.query==null && url.ref==null)
+  body.put("app_id","BOOTIK")
+  fixtureRequest?.let{return@withContext it(action,body,token)}
   val conn=url.openConnection() as HttpsURLConnection
   try {
    conn.instanceFollowRedirects=false;conn.requestMethod="POST";conn.connectTimeout=10000;conn.readTimeout=10000;conn.doOutput=true
    conn.setRequestProperty("Content-Type","application/json");conn.setRequestProperty("Cache-Control","no-store")
    token?.let{conn.setRequestProperty("Authorization","Bearer "+it)}
-   body.put("app_id","BOOTIK")
    conn.outputStream.use{it.write(body.toString().toByteArray(Charsets.UTF_8))}
    if(action=="change-password"&&conn.responseCode==409)error("Identifiant indisponible")
    check(conn.responseCode in 200..299){"Requête refusée"}
@@ -95,6 +97,7 @@ class BootikApi(private val endpoint:String,private val installationId:String=ja
  // No offline replay: the server owns delivered quantities and retry semantics.
  suspend fun networkDeliveryDocument(session:BootikSession,site:String,activity:String,action:String,fields:JSONObject=JSONObject()):JSONObject{
   require(action in setOf("route-create","route-add","route-view","proof-register","document-issue","order-documents"))
+  require(action!="document-issue"||!fields.has("fiscal")||fields.opt("fiscal")==false){"Émission fiscale indisponible"}
   return operation(session,site,"network-delivery-document",JSONObject(fields.toString()).put("activity_id",activity).put("kind",action))
  }
 

@@ -16,6 +16,7 @@ android {
         val apiUrl = providers.gradleProperty("bootikApiUrl").orElse("https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway").get()
         require(apiUrl.isEmpty() || (apiUrl.startsWith("https://") && apiUrl.none { it == '\"' || it == '\\' || it.isWhitespace() }))
         buildConfigField("String", "BOOTIK_API_URL", "\"$apiUrl\"")
+        buildConfigField("boolean", "BOOTIK_B2B_DOCUMENT_PREVIEW", (providers.gradleProperty("bootikB2bDocumentPreview").orNull == "true").toString())
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
