@@ -1,5 +1,14 @@
 # LOYABLE Android — Living Experience (07/12/2026)
 
+## Relève Android précommerciale — 14/12/2026, 23 h 59 (Douala)
+
+**Candidat évalué :** `ac43f7025cbc10e80792df8fb255cff8a935b828`, branche `work/loyable-android-precommercial`. [Campagne GitHub 49411695343](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49411695343) : compilation réussie, **10/12 scénarios instrumentés**. La version n’est pas qualifiée pour livraison commerciale.
+
+- **Triage bailleur validé** : le bouton « Qualifier » ouvre la fenêtre sécurisée depuis le signalement exact ; le scénario propriétaire passe. Les deux retours Android classiques et la recette TOTP opérateur passent aussi sur ce candidat.
+- **Retour prédictif Marketplace non validé** : l’émulateur n’a pas livré le toucher de contrôle au centre, donc le test ne permet pas d’attribuer l’échec au dialogue de l’application. Prouver d’abord l’arrivée du toucher, puis la progression, l’annulation et la validation du geste, en conservant la fenêtre sécurisée et les assertions.
+- **Capture du tableau de bord locataire non validée** : échec de `livingTenantDashboardCapture` dans `captureLivingDashboard`, ligne 1040 du candidat ; cause non établie. Isoler le problème de capture ou d’affichage sans modifier les critères. La capture bailleur passe.
+- **Clôture** : rejouer les deux cas distinctement, puis garder le seuil complet de 12/12 sur la même révision. La qualification visuelle et comportementale écran par écran, le téléphone physique, la signature commerciale et le déploiement ne sont pas validés. Aucun nouvel APK final signé ni déploiement dans cette passe. Ne pas demander d’essai intermédiaire à l’utilisateur.
+
 ## PRIORITÉ BLOQUANTE DU FONDATEUR — BULK 1 / PASSE 1 — 09/12/2026
 
 **Instruction applicable à toute reprise humaine ou IA de LOYABLE Android : clôturer intégralement la passe 1 AVANT d'engager la passe 2.** Cette priorité prévaut sur les anciennes feuilles de route concernant l'ordre d'exécution, sans supprimer les exigences métier, graphiques ou de sécurité déjà validées.
