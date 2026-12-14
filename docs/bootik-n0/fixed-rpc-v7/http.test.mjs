@@ -90,6 +90,15 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  const doc=(actor,kind,more={})=>actor.op('network-delivery-document',{kind,order_id,route_id,...more});
  await ok(trade(seller,'approve'),'approve order');
  await ok(doc(seller,'route-create',{driver_id:driver.member,delivery_date:'2026-12-20',territory:'Zone essai'}),'route');
+ const discover=await ok(doc(seller,'route-options'),'authorized route discovery');
+ assert.ok(discover.routes.some(x=>x.id===route_id));
+ assert.ok(discover.orders.some(x=>x.id===order_id));
+ const sameDriver=await ok(doc(driver,'route-options'),'assigned driver discovery');
+ assert.deepEqual(sameDriver.routes.map(x=>x.id),[route_id]);
+ assert.deepEqual(sameDriver.drivers,[]);assert.deepEqual(sameDriver.orders,[]);
+ const otherDriver=await ok(doc(other,'route-options'),'other driver discovery');
+ assert.deepEqual(otherDriver.routes,[]);
+ assert.equal((await doc(buyer,'route-options')).status,403);
  await ok(doc(seller,'route-add',{position:1}),'route stop');
  assert.equal((await doc(other,'route-view')).status,403);
  assert.equal((await ok(doc(driver,'route-view'),'driver route')).stops[0].order_id,order_id);

@@ -62,11 +62,11 @@ begin
  if k='document-issue' and p?'fiscal' and p->'fiscal' is distinct from 'false'::jsonb then
   raise exception 'BOOTIK_B2B_FISCAL_ISSUE_UNSUPPORTED' using errcode='22023';
  end if;
- if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-create','route-add','route-view','proof-register','document-issue','order-documents') then
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents') then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
  end if;
  select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;
- if actor_role is distinct from 'promoteur' and k not in ('route-view','proof-register') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if actor_role is distinct from 'promoteur' and k not in ('route-options','route-view','proof-register') then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if actor_role='promoteur' then
   u:=bootik.bk_assert_business_scope(p_org,p_app,p_actor,p_site,p_activity,'partners');
  else
@@ -75,6 +75,31 @@ begin
  end if;
  if k<>'order-documents' and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k='route-options' then
+  return jsonb_build_object('routes', (select coalesce(jsonb_agg(to_jsonb(x) order by delivery_date desc,id),'[]'::jsonb)
+   from (select id,delivery_date,territory from bootik.bk_b2b_delivery_routes dr
+    where (app_id,seller_org,seller_site,seller_activity)=(p_app,p_org,p_site,p_activity)
+      and (actor_role='promoteur' or dr.driver=p_actor)
+    order by delivery_date desc,id limit 100) x),
+   'drivers', case when actor_role='promoteur' then
+    (select coalesce(jsonb_agg(to_jsonb(x) order by name,id),'[]'::jsonb) from
+     (select m.user_id as id,pr.display_name as name from bootik.bk_members m
+      join bootik.bk_member_functions fn using(organization_id,app_id,user_id)
+      join bootik.bk_member_profiles pr using(organization_id,app_id,user_id)
+      where (m.organization_id,m.app_id)=(p_org,p_app) and m.active and fn.function_code='delivery'
+        and bootik.bk_can_access_activity(p_org,p_app,m.user_id,p_site,p_activity)
+        and bootik.bk_resource_activity_access(p_org,p_app,m.user_id,p_site,p_activity)
+        and bootik.bk_permits_operation(p_org,p_app,m.user_id,'activities','{}'::jsonb)
+      order by pr.display_name,m.user_id limit 100) x) else '[]'::jsonb end,
+   'orders', case when actor_role='promoteur' then
+    (select coalesce(jsonb_agg(to_jsonb(x) order by item,id),'[]'::jsonb) from
+     (select o.id,f.item_name as item from bootik.bk_trade_orders o
+      join bootik.bk_trade_fulfillment f on f.order_id=o.id
+      where (o.app_id,o.seller_organization_id,o.seller_activity_id,f.seller_site)=(p_app,p_org,p_activity,p_site)
+        and o.status in ('confirmed','preparing','partially_shipped','shipped','partially_delivered')
+        and not exists(select 1 from bootik.bk_b2b_delivery_stops st where st.order_id=o.id)
+      order by f.item_name,o.id limit 100) x) else '[]'::jsonb end);
+ end if;
  if k in ('route-create','route-add','route-view','proof-register') then
   route:=(p->>'route_id')::uuid;
   if route is null then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
@@ -90,8 +115,8 @@ begin
    return jsonb_build_object('route_id',route);
   elsif k='route-view' then
    return jsonb_build_object('route_id',r.id,'driver_id',r.driver,'delivery_date',r.delivery_date,'territory',r.territory,'stops',
-      (select coalesce(jsonb_agg(jsonb_build_object('position',s.position,'order_id',s.order_id,'proof_registered',pr.order_id is not null) order by s.position),'[]'::jsonb)
-       from bootik.bk_b2b_delivery_stops s left join bootik.bk_b2b_delivery_proofs pr on (s.route_id,s.order_id)=(pr.route_id,pr.order_id) where s.route_id=r.id));
+      (select coalesce(jsonb_agg(jsonb_build_object('position',s.position,'order_id',s.order_id,'proof_registered',pr.order_id is not null,'item',f.item_name,'received_quantity',f.received::text,'proof_eligible',o.status='delivered' and f.received>0 and f.received=f.shipped) order by s.position),'[]'::jsonb)
+       from bootik.bk_b2b_delivery_stops s join bootik.bk_trade_fulfillment f on f.order_id=s.order_id join bootik.bk_trade_orders o on o.id=s.order_id left join bootik.bk_b2b_delivery_proofs pr on (s.route_id,s.order_id)=(pr.route_id,pr.order_id) where s.route_id=r.id));
   end if;
  end if;
 

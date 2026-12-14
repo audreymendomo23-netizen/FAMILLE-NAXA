@@ -181,7 +181,7 @@ export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|
   // Assigned delivery function or promoter rights are rechecked in SQL.
   if(action==='network-delivery-document'){
    if(!enableB2BDeliveryDocs)return reject(503);
-   if((p.kind==='document-issue'&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-create','route-add','route-view','proof-register','document-issue','order-documents'].includes(p.kind))return reject();
+   if((p.kind==='document-issue'&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents'].includes(p.kind))return reject();
    const result=(await first('select bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6::jsonb) as data',[...scope,p.activity_id,JSON.stringify(p)]))?.data;
    if(!result||typeof result!=='object'||Array.isArray(result))return reject(503);
    return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,state:'acknowledged',result}};

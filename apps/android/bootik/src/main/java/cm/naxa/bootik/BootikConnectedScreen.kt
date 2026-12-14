@@ -139,6 +139,18 @@ import org.json.JSONObject
  var activityRows by remember(current.organization,current.member,site){mutableStateOf<List<JSONObject>?>(null)}
  Button(enabled=!busy,onClick={task{val rows=api.operation(current,site,"activities",JSONObject()).getJSONArray("activities");activityRows=(0 until rows.length()).map{rows.getJSONObject(it)}}}){Text("Afficher mes activités")}
  activityRows?.let{rows->for((u,label) in listOf("retailer" to "Détaillants","distributor" to "Distributeurs")){val scoped=rows.filter{it.optString("universe_code")==u};if(scoped.isNotEmpty()){Text(label,style=MaterialTheme.typography.titleMedium);scoped.filter{BootikProfilePresentation.recognized(it.optString("profile_code"),u)}.forEach{row->BootikActivityCard(row.optString("display_name"),row.optString("profile_code"))}}}}
+ if(BuildConfig.BOOTIK_B2B_DOCUMENT_PREVIEW&&current.functionCode=="delivery"){
+  var deliveryActivity by remember(current.organization,current.member,site){mutableStateOf("")}
+  val choices=activityRows.orEmpty().filter{it.optString("universe_code")=="distributor"}
+  if(choices.isNotEmpty()){
+   Text("Mes tournées",style=MaterialTheme.typography.titleMedium)
+   choices.forEach{a->FilterChip(selected=deliveryActivity==a.getString("id"),
+    onClick={deliveryActivity=a.getString("id")},label={Text(a.getString("display_name"))})}
+   choices.firstOrNull{it.getString("id")==deliveryActivity}?.let{
+    key(current.organization,current.member,site,deliveryActivity){BootikB2bTours(api,current,site,deliveryActivity)}
+   }
+  }
+ }
  Text("Site actif")
  current.sites.forEach{s->Row{RadioButton(selected=site==s.id,onClick={site=s.id;message=""},enabled=!busy&&requestId.isBlank());Text(s.name)}}
  }
