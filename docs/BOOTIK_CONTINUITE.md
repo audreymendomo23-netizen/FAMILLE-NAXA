@@ -1,5 +1,15 @@
 # BOOTIK — Document de continuité V1.1
 
+## Relève de qualification — 14/12/2026, 23 h 59 (Douala)
+
+**Candidat évalué :** `521c83e302a3ef7adce120e9cc79506e74ce6a55`, branche `work/bootik-n0-20261126`. [Campagne GitHub 49412967589](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49412967589) : **6/6 jobs**, **24 tests Android** sur émulateur. Il s’agit d’une qualification de candidat, pas d’un feu vert commercial.
+
+- **Caisse** : reprise de vente espèces après coupure sans second reçu ni double décrément de stock ; crédit et paiements mixtes exclus du rejeu automatique.
+- **Tournées B2B** : l’ambiguïté SQL de la découverte a été corrigée. Le scénario HTTP sur PostgreSQL/PostgREST jetables valide la tournée, l’accès côté promoteur et livreur affecté, l’exclusion des autres profils, la preuve après réception intégrale et la consultation de la pièce interne. L’écran Android de tournées est compilé, derrière une option inactive par défaut : le scénario Android complet, depuis l’écran jusqu’au serveur isolé, reste à qualifier.
+- **Facture fiscale** : la recette isolée valide le refus fiscal et protège la pièce interne non fiscale à la persistance. Une facture fiscale ne peut pas être déclarée qualifiée : contrat réglementaire applicable, canal d’intégration autorisé et essai d’acceptation restent à confirmer. Voir [les critères fiscaux](bootik-n0/residual-release-gates.md#verrou-fiscal-de-la-pièce-interne).
+- **My NAXA hébergé** : la passerelle BOOTIK v7 répond prête, mais le contrôleur My NAXA v8 attend un identifiant de transport antérieur. Le correctif de compatibilité candidat a passé 10 assertions isolées, sans changer les autorisations. Voir [le contrôle de disponibilité hébergé](bootik-n0/my-naxa-hosted-readiness.md). La création d’un compte de bout en bout nécessite un environnement isolé et des comptes synthétiques autorisés ; le rapprochement marchand isolé ne constitue pas cette preuve.
+- **Production et suite** : la passerelle v7 est inchangée ; aucun déploiement, compte réel, paiement, facture fiscale ni essai physique. Priorités : recette Android connectée du parcours B2B, environnement hébergé My NAXA, validation fiscale avant toute émission. La refonte UI/UX n’est pas engagée dans cette passe de qualification.
+
 ## POLITIQUE ANDROID — CANAL RC — Préversion finale — BOOTIK
 
 **Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
