@@ -27,12 +27,19 @@ try{
  const c=client.getByRole('region',{name:'Conversation d’assistance'});await c.getByRole('textbox',{name:'Message',exact:true}).fill('Diagnostic client');
  await c.getByLabel('Pièce jointe texte (.txt, 4 Ko maximum)').setInputFiles({name:'trace.txt',mimeType:'text/plain',buffer:Buffer.from('Trace synthétique')});
  await c.getByText('trace.txt',{exact:false}).waitFor();await c.getByRole('button',{name:'Envoyer le message',exact:true}).click();await c.getByText('Message enregistré.',{exact:true}).waitFor();
- await agent.getByLabel('Ticket',{exact:true}).selectOption({label:'Ticket synthétique · Ouvert'});
+ const ticketSelect=agent.getByRole('combobox',{name:'Ticket',exact:true});
+ try{
+  await agent.getByRole('heading',{name:'Console d’assistance',exact:true}).waitFor();
+  await ticketSelect.getByRole('option',{name:'Ticket synthétique · Ouvert',exact:true}).waitFor({state:'attached'});
+  await ticketSelect.and(page.locator(':enabled')).waitFor();
+  await ticketSelect.selectOption({label:'Ticket synthétique · Ouvert'});
+  assert.equal(await ticketSelect.inputValue(),'11111111-1111-4111-8111-000000000006');
+ }catch(e){console.error('SUPPORT_AGENT_DIAGNOSTICS',await agent.innerText(),await agent.locator('select').evaluateAll(xs=>xs.map(x=>({name:x.getAttribute('aria-label'),disabled:x.disabled,options:[...x.options].map(o=>o.text)}))),errors);throw e}
  const a=agent.getByRole('region',{name:'Conversation d’assistance'});await a.getByRole('button',{name:'Actualiser la conversation'}).click();await a.getByText('Diagnostic client',{exact:true}).waitFor();await a.getByRole('button',{name:'Lire trace.txt'}).click();await a.getByText('Trace synthétique',{exact:true}).waitFor();
  await a.getByRole('textbox',{name:'Message',exact:true}).fill('Réponse agent');await a.getByRole('button',{name:'Envoyer le message',exact:true}).click();await a.getByText('Message enregistré.',{exact:true}).waitFor();
  await c.getByRole('button',{name:'Actualiser la conversation'}).click();await c.getByText('Réponse agent',{exact:true}).waitFor();
- await agent.getByLabel('Nouvel état').selectOption('in_progress');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic en cours');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
- await agent.getByLabel('Nouvel état').selectOption('resolved');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic résolu');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
+ await agent.getByRole('combobox',{name:'Nouvel état',exact:true}).selectOption('in_progress');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic en cours');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
+ await agent.getByRole('combobox',{name:'Nouvel état',exact:true}).selectOption('resolved');await agent.getByLabel('Motif visible par le demandeur').fill('Diagnostic résolu');await agent.getByRole('button',{name:'Enregistrer la décision'}).click();await agent.getByText('Décision enregistrée.',{exact:true}).waitFor();
  await client.getByRole('button',{name:'Actualiser côté client'}).click();await client.getByRole('button',{name:'Fermer ce ticket résolu'}).click();await client.getByText('Ticket fermé.',{exact:true}).waitFor();assert.equal(await c.getByRole('button',{name:'Envoyer le message',exact:true}).count(),0);
  assert.deepEqual(errors,[]);console.log('PASS Chromium support conversation, inert file, agent transition and customer closure on synthetic fixture');
 
