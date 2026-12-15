@@ -1,6 +1,8 @@
 package cm.naxa.loyable
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -135,6 +137,9 @@ class RealNativeJourneysTest{
   val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
   fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
    .bufferedReader().use{it.readText().trim()}
+  val decisive=args.getString("loyableDecisiveGesture")=="true"
+  val windowScale=if(decisive)shell("settings get global window_animation_scale") else null
+  val transitionScale=if(decisive)shell("settings get global transition_animation_scale") else null
   val oldScale=shell("settings get global animator_duration_scale")
   val oldBackAnimation=shell("settings get global enable_back_animation")
   val oldOverlay=shell("cmd overlay list").lineSequence().firstOrNull{
@@ -142,6 +147,11 @@ class RealNativeJourneysTest{
   }?.substringAfter("]")?.trim()?.takeIf{it.matches(Regex("[A-Za-z0-9._]+"))}
   try{
   shell("settings put global animator_duration_scale 1")
+  if(decisive){
+   check(android.os.Build.VERSION.SDK_INT>=35){"Decisive gesture requires API 35+"}
+   shell("settings put global window_animation_scale 1")
+   shell("settings put global transition_animation_scale 1")
+  }
   rule.waitUntil(10000){android.animation.ValueAnimator.areAnimatorsEnabled()}
   if(android.os.Build.VERSION.SDK_INT>=35){
    shell("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural")
@@ -152,7 +162,8 @@ class RealNativeJourneysTest{
   val hardwareNonce=args.getString("loyableHardwareGesture")?.also{require(it.matches(Regex("[a-f0-9]{16}")))}
   val touchProbeArmed=java.util.concurrent.atomic.AtomicBoolean(false)
   val touchProbeDelivered=java.util.concurrent.atomic.AtomicBoolean(false)
-  rule.setContent{MaterialTheme{Column(Modifier.pointerInput(Unit){
+  val witnessOnly=mutableStateOf(decisive)
+  rule.setContent{MaterialTheme{Column(Modifier.fillMaxSize().pointerInput(Unit){
    awaitPointerEventScope{while(true){
     val event=awaitPointerEvent(PointerEventPass.Initial)
     if(touchProbeArmed.get()){
@@ -160,7 +171,44 @@ class RealNativeJourneysTest{
      event.changes.forEach{it.consume()}
     }
    }}
-  }.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){B5PublicMarketplace(api,"fr"){captured.add(it)}}}}
+  }.verticalScroll(rememberScrollState()).testTag("public-market-scroll")){
+    if(witnessOnly.value)Text("Touch transport witness",Modifier.testTag("loyable-gesture-witness"))
+    else B5PublicMarketplace(api,"fr"){captured.add(it)}
+   }}}
+  if(decisive){
+   rule.onNodeWithTag("loyable-gesture-witness").assertIsDisplayed()
+   val decor=rule.activity.window.decorView
+   val focusUntil=android.os.SystemClock.uptimeMillis()+5000
+   while(!rule.runOnIdle{decor.hasWindowFocus()}&&android.os.SystemClock.uptimeMillis()<focusUntil)
+    android.os.SystemClock.sleep(30)
+   assertTrue("Gesture witness activity must have window focus",rule.runOnIdle{decor.hasWindowFocus()})
+   val display=rule.activity.windowManager.currentWindowMetrics.bounds
+   touchProbeArmed.set(true)
+   val centre=try{
+    shell("input touchscreen tap ${display.centerX()} ${display.centerY()}")
+    val until=android.os.SystemClock.uptimeMillis()+3000
+    while(!touchProbeDelivered.get()&&android.os.SystemClock.uptimeMillis()<until)android.os.SystemClock.sleep(30)
+    touchProbeDelivered.get()
+   }finally{touchProbeArmed.set(false)}
+   android.util.Log.e("LoyableQualification","MARKET_BACK_DECISIVE centre_delivered="+centre)
+   assertTrue("Emulator input must reach the plain Compose witness before testing the Marketplace",centre)
+   val progressed=java.util.concurrent.atomic.AtomicBoolean(false)
+   val invoked=java.util.concurrent.atomic.AtomicBoolean(false)
+   val dispatcher=rule.activity.window.onBackInvokedDispatcher
+   val callback=object:android.window.OnBackAnimationCallback{
+    override fun onBackProgressed(event:android.window.BackEvent){if(event.progress>0.01f)progressed.set(true)}
+    override fun onBackInvoked(){invoked.set(true)}
+   }
+   rule.runOnIdle{dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY,callback)}
+   try{
+    shell("input touchscreen swipe ${display.left+4} ${display.centerY()} ${display.left+(display.width()*.58f).toInt()} ${display.centerY()} 480")
+    val until=android.os.SystemClock.uptimeMillis()+3500
+    while(!invoked.get()&&android.os.SystemClock.uptimeMillis()<until)android.os.SystemClock.sleep(30)
+    android.util.Log.e("LoyableQualification","MARKET_BACK_DECISIVE system_progress="+progressed.get()+" system_commit="+invoked.get())
+    assertTrue("Android system edge gesture must progress and commit on the plain witness",progressed.get()&&invoked.get())
+   }finally{rule.runOnIdle{dispatcher.unregisterOnBackInvokedCallback(callback)}}
+   rule.runOnIdle{witnessOnly.value=false}
+  }
   readyTag("living-explore-search")
   rule.onNodeWithTag("living-explore-search").performTextReplacement("zz_no_public_listing_zz")
   rule.onNodeWithTag("living-explore-submit").performClick()
@@ -233,7 +281,7 @@ class RealNativeJourneysTest{
    val end=b.left+(b.width()*.58f).toInt()
    shell("input touchscreen swipe ${b.left+1} $y $end $y 240")
   }
-  if(android.os.Build.VERSION.SDK_INT>=35){
+  if(android.os.Build.VERSION.SDK_INT>=35&&!decisive){
    if(hardwareNonce!=null){
     touchProbeArmed.set(true)
     try{
@@ -279,7 +327,7 @@ class RealNativeJourneysTest{
      return
     }
     val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
-    val startX=bounds.left+1f
+    val startX=bounds.left+(if(decisive)4f else 1f)
     val touchY=bounds.top+bounds.height()*.43f
     val d=bounds.width()*.58f
     rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
@@ -294,6 +342,7 @@ class RealNativeJourneysTest{
     }
     inject(android.view.MotionEvent.ACTION_DOWN,0f)
     try{
+      if(decisive)android.os.SystemClock.sleep(35)
      for(k in 1..16){
       android.os.SystemClock.sleep(20)
       inject(android.view.MotionEvent.ACTION_MOVE,k/16f)
@@ -340,6 +389,8 @@ class RealNativeJourneysTest{
   assertTrue(runCatching{api.marketPublicPhoto(listing,market.getString("unpublished"))}.isFailure)
   }finally{
    if(oldScale=="null")shell("settings delete global animator_duration_scale") else shell("settings put global animator_duration_scale "+oldScale)
+   windowScale?.let{if(it=="null")shell("settings delete global window_animation_scale") else shell("settings put global window_animation_scale "+it)}
+   transitionScale?.let{if(it=="null")shell("settings delete global transition_animation_scale") else shell("settings put global transition_animation_scale "+it)}
    if(android.os.Build.VERSION.SDK_INT>=35){
     if(oldBackAnimation=="null")shell("settings delete global enable_back_animation") else shell("settings put global enable_back_animation "+oldBackAnimation)
     if(oldOverlay!=null)shell("cmd overlay enable-exclusive --category "+oldOverlay)

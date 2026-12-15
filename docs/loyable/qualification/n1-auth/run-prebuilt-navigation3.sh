@@ -23,7 +23,9 @@ for test in "${tests[@]}"; do
   if [[ "$test" == encryptedCopyReadOnlyAndResponsive ]]; then cls=OfflineResponsiveTest; fi
   echo "Executing isolated scenario: $test"
   gesture_args=()
-  if [[ "$test" == publicMarketplaceSearchPhotoContactAndReturn ]]; then
+  if [[ "$test" == publicMarketplaceSearchPhotoContactAndReturn && "${LOYABLE_MARKET_LEGACY_PROBE:-0}" != 1 ]]; then
+    gesture_args=(-e loyableDecisiveGesture true)
+  elif [[ "$test" == publicMarketplaceSearchPhotoContactAndReturn ]]; then
     nonce=$(python3 -c 'import secrets; print(secrets.token_hex(8))')
     ready="$logs/gesture.ready"
     python3 -u docs/loyable/qualification/n1-auth/emulator-predictive-back.py "$nonce" "$ready" \

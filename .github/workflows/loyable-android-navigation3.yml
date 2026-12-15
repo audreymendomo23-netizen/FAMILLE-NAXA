@@ -124,10 +124,12 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          # The console EV_* touch injector feeds the legacy input device.
-          # Limit the device selection experiment to this disposable API 35 emulator.
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -feature -VirtioInput
-          script: bash docs/loyable/qualification/n1-auth/run-navigation3-evidence.sh
+          # Use the emulator's standard touchscreen with a plain-window input witness.
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard || true
+            bash docs/loyable/qualification/n1-auth/run-navigation3-evidence.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
