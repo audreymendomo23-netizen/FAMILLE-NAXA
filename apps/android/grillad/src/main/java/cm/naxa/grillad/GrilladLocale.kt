@@ -591,5 +591,17 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Configuration synchronisée." -> if(locale=="en")"Configuration synchronized." else key
  "Total des pourcentages" -> if(locale=="en")"Total percentages" else key
  "Enregistrer la configuration" -> if(locale=="en")"Save configuration" else key
+ "Compatibilités des garnitures" -> if(locale=="en")"Side dish compatibility" else key
+ "Configuration uniquement : les règles ne sont pas encore imposées à la vente." -> if(locale=="en")"Configuration only: rules are not yet enforced at checkout." else key
+ "Configuration indisponible. Actualisez avant de modifier." -> if(locale=="en")"Configuration unavailable. Refresh before editing." else key
+ "Aucun accompagnement actif." -> if(locale=="en")"No active side dish." else key
+ "Quantité minimale" -> if(locale=="en")"Minimum quantity" else key
+ "Quantité maximale" -> if(locale=="en")"Maximum quantity" else key
+ "Garniture inactive ou indisponible dans le catalogue." -> if(locale=="en")"Inactive side dish or unavailable in the catalogue." else key
+ "Retirer cette règle" -> if(locale=="en")"Remove this rule" else key
+ "Garnitures configurées" -> if(locale=="en")"Configured side dishes" else key
+ "Aucune règle de garniture configurée." -> if(locale=="en")"No side dish rule configured." else key
+ "Consulter les garnitures configurées" -> if(locale=="en")"View configured side dishes" else key
+ "Les quantités sont indicatives : le panier actuel reste indépendant." -> if(locale=="en")"Quantities are indicative: the current basket remains independent." else key
  else -> key
 }
