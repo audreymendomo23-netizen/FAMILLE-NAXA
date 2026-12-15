@@ -430,6 +430,12 @@ class NativeConnectedRecipeTest {
    ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_PORTRAIT}
    setFont("1.5");waitFont(1.5f)
    loginRole("owner")
+   // First-use organization assistant is optional; validate that it can be deferred without losing access.
+   ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.organization.ready").fetchSemanticsNodes().isNotEmpty()||ui.onAllNodesWithTag("grillad.organization.setup").fetchSemanticsNodes().isNotEmpty()}
+   if(ui.onAllNodesWithTag("grillad.organization.defer").fetchSemanticsNodes().isNotEmpty()){
+    clickReachable(ui.onNodeWithTag("grillad.organization.defer"))
+    ui.waitUntil(10000){ui.onAllNodesWithTag("grillad.organization.setup").fetchSemanticsNodes().isEmpty()}
+   }
    ui.onNodeWithTag("grillad.navigation.large-font").assertExists()
    ui.onNodeWithTag("grillad.navigation.rail").assertDoesNotExist()
    listOf("Accueil","Vente","Préparations","Caisse").forEach{g->ui.onNodeWithTag("grillad.navigation.tab."+g).assertIsDisplayed().assertHasClickAction()}
