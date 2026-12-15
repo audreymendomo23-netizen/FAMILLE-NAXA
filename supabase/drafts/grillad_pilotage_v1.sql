@@ -8,7 +8,7 @@ declare r text;site_ids uuid[];v jsonb;detail jsonb;lo timestamptz;hi timestampt
 begin
  r:=grillad_private.scope(p_org,p_site);
  if r='seller' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
- if p_from is null or p_to is null or p_to<p_from or p_to-p_from>366 or p_network is null or (p_family is not null and p_family not in ('Porc','Poulet','Poisson','Brochettes','Omelettes')) then raise exception 'GRILLAD_REPORT_FILTER' using errcode='22023';end if;
+ if p_from is null or p_to is null or p_to<p_from or p_to-p_from>366 or p_network is null or (p_family is not null and p_family not in ('Porc','Poulet','Poisson','Brochettes','Omelettes','Accompagnements')) then raise exception 'GRILLAD_REPORT_FILTER' using errcode='22023';end if;
  if p_network then
   if r<>'owner' or not exists(select 1 from grillad_private.pilotage_policy where org=p_org and centralized) then raise exception 'GRILLAD_NETWORK_DENIED' using errcode='42501';end if;
   select array_agg(q.site) into site_ids from (select (x->>'site')::uuid site from jsonb_array_elements(grillad_private.workspace()) x where (x->>'org')::uuid=p_org and x->>'role'='owner'
