@@ -551,6 +551,9 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Réalisé du mois" -> if(locale=="en")"Month-to-date actual" else key
  "Reste du mois" -> if(locale=="en")"Monthly remaining target" else key
  "Cible indicative du jour" -> if(locale=="en")"Indicative daily target" else key
+ "Cible figée du jour" -> if(locale=="en")"Frozen daily target" else key
+ "Jour non travaillé : aucune cible." -> if(locale=="en")"Non-working day: no target." else key
+ "Cible d’ouverture non confirmée." -> if(locale=="en")"Opening target not confirmed." else key
  "Réalisé du jour" -> if(locale=="en")"Today's actual" else key
  "Reste du jour" -> if(locale=="en")"Today's remaining target" else key
  "Prochaine cible indicative" -> if(locale=="en")"Next indicative target" else key
