@@ -104,7 +104,8 @@ create function bootik.bk_b2b_logistics_response(d bootik.bk_b2b_logistics_docum
 returns jsonb language sql stable security invoker set search_path=pg_catalog,bootik as $view$
  select d.snapshot || jsonb_build_object('document_no',d.document_no,'issued_at',d.issued_at,
    'can_sign',d.issuer=p_issuer and s.document_no is null and exists(select 1 from bootik.bk_member_profiles pr
-      where pr.organization_id=p_issuer and pr.user_id=p_member and nullif(btrim(pr.display_name),'') is not null),'can_upload_paper',d.issuer=p_issuer and pc.document_no is null) ||
+      where pr.organization_id=p_issuer and pr.user_id=p_member and nullif(btrim(pr.display_name),'') is not null
+      and pr.app_id=(select app_id from bootik.bk_trade_orders where id=d.order_id)),'can_upload_paper',d.issuer=p_issuer and pc.document_no is null) ||
   case when pc.document_no is null then '{}'::jsonb else jsonb_build_object('paper_copy',jsonb_strip_nulls(jsonb_build_object(
     'deposited_at',pc.deposited_at,'depositor_name',pc.depositor_name,'sha256',pc.sha256_hex))) end ||
   case when s.document_no is null then '{}'::jsonb else jsonb_build_object('verification_uri','bootik://verification/bon/'||d.order_id::text||'/'||d.document_no::text,'signature',
@@ -300,6 +301,7 @@ begin
    select header into hdr from bootik.bk_b2b_logistics_headers where (app_id,organization_id)=(p_app,p_org);
    select nullif(btrim(display_name),'') into issuer_name from bootik.bk_member_profiles
     where (app_id,organization_id,user_id)=(p_app,p_org,p_actor);
+   if issuer_name is null then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023'; end if;
    insert into bootik.bk_b2b_logistics_signatures(document_no,signer,signer_name,stamp_base64)
     values(logdoc.document_no,p_actor,issuer_name,case when (p->'use_stamp')='true'::jsonb then hdr->>'stamp_base64' end) on conflict(document_no) do nothing;
   end if;
