@@ -13,11 +13,62 @@ create table grillad_private.monthly_goal_versions(
 alter table grillad_private.monthly_goal_versions enable row level security;
 revoke all on grillad_private.monthly_goal_versions from public,anon,authenticated;
 
+-- Opening snapshots are immutable, derived only from information that existed at the service boundary.
+create table grillad_private.goal_openings(
+ org uuid not null,site uuid not null,subject text not null,month_start date not null,service_day date not null,
+ revision integer not null,opens_at timestamptz not null,target bigint,prior_actual bigint,
+ remaining_work_days integer not null check(remaining_work_days between 0 and 31),
+ state text not null check(state in ('frozen','rest_day','unconfirmed_prior')),
+ recorded_at timestamptz not null default now(),
+ primary key(org,site,subject,service_day),
+ foreign key(org,site,subject,month_start,revision) references grillad_private.monthly_goal_versions(org,site,subject,month_start,revision),
+ check((state='frozen')=(target is not null)),check(target is null or target>=0)
+);
+alter table grillad_private.goal_openings enable row level security;
+revoke all on grillad_private.goal_openings from public,anon,authenticated;
+
+create function grillad_private.freeze_goal_opening(p_org uuid,p_site uuid,p_subject text,p_day date)
+returns jsonb language plpgsql security invoker set search_path=pg_catalog as $fn$
+declare v grillad_private.monthly_goal_versions%rowtype;g grillad_private.goal_openings%rowtype;
+ lo timestamptz;month_lo timestamptz;m date;d date;actor_id uuid;n integer;prior bigint;t bigint;status text;
+begin
+ select * into g from grillad_private.goal_openings where org=p_org and site=p_site and subject=p_subject and service_day=p_day;
+ if found then return to_jsonb(g)-'org'-'site'-'subject'-'month_start'-'recorded_at';end if;
+ lo:=grillad_private.service_boundary(p_org,p_site,p_day);
+ if lo is null or lo>now() or grillad_private.service_boundary(p_org,p_site,p_day+1) is null or grillad_private.service_boundary(p_org,p_site,p_day+1)<=now() then return null;end if;
+ m:=date_trunc('month',p_day::timestamp)::date;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-monthly-goal:'||p_org||':'||p_site||':'||p_subject||':'||m,0));
+ select * into g from grillad_private.goal_openings where org=p_org and site=p_site and subject=p_subject and service_day=p_day;
+ if found then return to_jsonb(g)-'org'-'site'-'subject'-'month_start'-'recorded_at';end if;
+ select * into v from grillad_private.monthly_goal_versions where org=p_org and site=p_site and subject=p_subject and month_start=m and changed_at<=lo order by revision desc limit 1;
+ if not found then return null;end if;
+ n:=(select count(*) from unnest(v.work_days) x where x>=p_day);
+ if not p_day=any(v.work_days) then status:='rest_day';
+ else
+  month_lo:=grillad_private.service_boundary(p_org,p_site,m);
+  status:='frozen';
+  if month_lo is null or exists(
+   select 1 from unnest(v.work_days) x where x<p_day and not exists(
+    select 1 from grillad_private.daily_summary z where z.org=p_org and z.site=p_site and z.service_day=x and z.generated_at<=lo and z.version=(select max(k.version) from grillad_private.daily_summary k where k.org=p_org and k.site=p_site and k.service_day=x and k.generated_at<=lo) and z.data->>'provisional'='false'
+   )
+  ) then status:='unconfirmed_prior';
+  else
+   if p_subject<>'site' then actor_id:=p_subject::uuid;end if;
+   select coalesce(sum(s.total),0)::bigint into prior from grillad_private.sales s where s.org=p_org and s.site=p_site and (actor_id is null or s.actor=actor_id) and s.created_at>=month_lo and s.created_at<lo and (s.cancelled_at is null or s.cancelled_at>lo);
+   t:=ceil(greatest(0,v.amount-prior)::numeric/n)::bigint;
+  end if;
+ end if;
+ insert into grillad_private.goal_openings(org,site,subject,month_start,service_day,revision,opens_at,target,prior_actual,remaining_work_days,state)
+ values(p_org,p_site,p_subject,m,p_day,v.revision,lo,t,prior,n,status) returning * into g;
+ return to_jsonb(g)-'org'-'site'-'subject'-'month_start'-'recorded_at';
+end $fn$;
+revoke all on function grillad_private.freeze_goal_opening(uuid,uuid,text,date) from public,anon,authenticated;
+
 -- Owner-only writes; seller reads strictly own goal and aggregate confirmed sales, never the site total.
 -- Manager can read only within the existing active site scope. Explicit site target is not additive to seller targets.
 create function grillad_private.monthly_goal(p_org uuid,p_site uuid,p_subject text,p_month date,p_revision integer default null,p_amount bigint default null,p_work_days date[] default null,p_reason text default null)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
-declare r text;actor_id uuid;v grillad_private.monthly_goal_versions%rowtype;last_day date;today date;d date;lo timestamptz;hi timestamptz;actual bigint;series jsonb:='[]'::jsonb;total bigint:=0;known boolean:=true;remaining_days integer;remaining bigint;future_target bigint;summary jsonb;complete boolean;past_complete boolean:=true;days date[];prior_total bigint:=0;prior_known boolean:=true;today_days integer;today_target bigint;weekly jsonb;
+declare r text;actor_id uuid;v grillad_private.monthly_goal_versions%rowtype;last_day date;today date;d date;lo timestamptz;hi timestamptz;actual bigint;series jsonb:='[]'::jsonb;total bigint:=0;known boolean:=true;remaining_days integer;remaining bigint;future_target bigint;summary jsonb;complete boolean;past_complete boolean:=true;days date[];prior_total bigint:=0;prior_known boolean:=true;today_days integer;today_target bigint;weekly jsonb;opening jsonb;
 begin
  r:=grillad_private.scope(p_org,p_site);
  if p_month is null or p_month<>date_trunc('month',p_month::timestamp)::date or p_month<date '2020-01-01' or p_month>date '2100-01-01' or p_subject is null then raise exception 'GRILLAD_GOAL_INPUT' using errcode='22023';end if;
@@ -51,6 +102,7 @@ begin
   if p_amount is not null or p_work_days is not null or p_reason is not null then raise exception 'GRILLAD_GOAL_INPUT' using errcode='22023';end if;
   select * into v from grillad_private.monthly_goal_versions where org=p_org and site=p_site and subject=p_subject and month_start=p_month order by revision desc limit 1;
  end if;
+ if today between p_month and last_day then opening:=grillad_private.freeze_goal_opening(p_org,p_site,p_subject,today);end if;
  for d in select p_month+i from generate_series(0,last_day-p_month) i loop
   lo:=grillad_private.service_boundary(p_org,p_site,d);hi:=grillad_private.service_boundary(p_org,p_site,d+1);
   actual:=null;complete:=false;
@@ -63,7 +115,7 @@ begin
   elsif d<=today then known:=false;if d<today then prior_known:=false;end if;
   end if;
   if d<today and not complete then past_complete:=false;end if;
-  series:=series||jsonb_build_array(jsonb_build_object('day',d,'working',coalesce(d=any(v.work_days),false),'actual',actual,'closed',complete));
+  series:=series||jsonb_build_array(jsonb_build_object('day',d,'working',coalesce(d=any(v.work_days),false),'actual',actual,'closed',complete,'opening',(select to_jsonb(g)-'org'-'site'-'subject'-'month_start'-'recorded_at' from grillad_private.goal_openings g where g.org=p_org and g.site=p_site and g.subject=p_subject and g.service_day=d)));
  end loop;
  today_days:=coalesce((select count(*) from unnest(v.work_days) x where x>=today),0);
  today_target:=case when prior_known and v.revision is not null and today=any(v.work_days) and today_days>0 then ceil(greatest(0,v.amount-prior_total)::numeric/today_days)::bigint else null end;
@@ -79,7 +131,7 @@ begin
    else sum((x->>'actual')::bigint) end confirmed_actual
   from jsonb_array_elements(series) x group by 1
  ) w;
- return jsonb_build_object('weeks',weekly,'subject',p_subject,'month',p_month,'revision',coalesce(v.revision,0),'amount',v.amount,'work_days',v.work_days,'service_day',today,'confirmed_actual',case when known then total else null end,'remaining',remaining,'today_target_indicative',today_target,'next_working_days',remaining_days,'next_target_indicative',future_target,'past_services_confirmed',past_complete,'days',series,'basis','server_confirmed_sales_only','projection_only',true);
+ return jsonb_build_object('opening',opening,'today_target_frozen',opening->'target','weeks',weekly,'subject',p_subject,'month',p_month,'revision',coalesce(v.revision,0),'amount',v.amount,'work_days',v.work_days,'service_day',today,'confirmed_actual',case when known then total else null end,'remaining',remaining,'today_target_indicative',today_target,'next_working_days',remaining_days,'next_target_indicative',future_target,'past_services_confirmed',past_complete,'days',series,'basis','server_confirmed_sales_only','projection_only',true);
 end $fn$;
 create function public.grillad_monthly_goal(p_org uuid,p_site uuid,p_subject text,p_month date,p_revision integer default null,p_amount bigint default null,p_work_days date[] default null,p_reason text default null)
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.monthly_goal(p_org,p_site,p_subject,p_month,p_revision,p_amount,p_work_days,p_reason)$fn$;
