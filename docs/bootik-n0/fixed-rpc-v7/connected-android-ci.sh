@@ -18,5 +18,6 @@ docker run --rm -d --name bootik-f01-postgrest --network host -e PGRST_DB_URI=po
 trap 'docker rm -f bootik-f01-postgrest >/dev/null 2>&1 || true; adb reverse --remove tcp:18443 >/dev/null 2>&1 || true; rm -f "$BOOTIK_B2B_KEY" "$BOOTIK_B2B_CERT"' EXIT
 for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi; sleep 1; done
 cp docs/bootik-n0/fixed-rpc-v7/http.test.mjs "$RUNNER_TEMP/bootik-fixed-rpc/http.test.mjs"
+cp docs/bootik-n0/fixed-rpc-v7/my-naxa-android-rehearsal.mjs "$RUNNER_TEMP/bootik-fixed-rpc/my-naxa-android-rehearsal.mjs"
 cd "$RUNNER_TEMP/bootik-fixed-rpc"
 node --test http.test.mjs

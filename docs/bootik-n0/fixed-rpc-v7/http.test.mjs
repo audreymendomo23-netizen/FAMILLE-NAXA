@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {registerMyNaxaAndroidRehearsal} from './my-naxa-android-rehearsal.mjs';
 import {createServer} from 'node:http';
 import {createServer as createHttpsServer} from 'node:https';
 import {readFileSync} from 'node:fs';
@@ -269,4 +270,5 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  }
 
 });
+registerMyNaxaAndroidRehearsal({test,psql,call,verifier,android});
 test.after(()=>new Promise(resolve=>server.close(resolve)));
