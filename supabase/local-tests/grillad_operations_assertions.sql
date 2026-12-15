@@ -326,6 +326,63 @@ end $test$;
 reset role;
 select 'GRILLAD_CONNECT_C01_ASSERTIONS_PASS';
 
+-- C01 end-to-end lifecycle, shared inventory and exact receipts. All changes are isolated.
+savepoint c01_lifecycle;
+do $test$ declare i uuid:='c6000000-0000-0000-0000-000000000001';begin
+ perform set_config('grillad.test.c01_sold',(select sold::text from grillad_private.items where id=i),true);
+ perform set_config('grillad.test.c01_reserved',(select connect_reserved::text from grillad_private.items where id=i),true);
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q uuid;ev uuid;amount bigint;v jsonb;
+begin
+ foreach q in array array[current_setting('grillad.test.composed_order')::uuid,current_setting('grillad.test.second_zipple_order')::uuid] loop
+  perform public.grillad_connect_transition(o,s,q,gen_random_uuid(),'accepted',null,null);
+  perform public.grillad_connect_transition(o,s,q,gen_random_uuid(),'preparing',null,null);
+  perform public.grillad_connect_transition(o,s,q,gen_random_uuid(),'ready',null,null);
+ end loop;
+end $test$;
+reset role;
+do $test$ begin
+ if (select connect_reserved from grillad_private.items where id='c6000000-0000-0000-0000-000000000001')<>current_setting('grillad.test.c01_reserved')::bigint+3 then raise exception 'shared reserve mismatch';end if;
+end $test$;
+set role authenticated;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q uuid;ev uuid;amount bigint;v jsonb;
+begin
+ foreach q in array array[current_setting('grillad.test.composed_order')::uuid,current_setting('grillad.test.second_zipple_order')::uuid] loop
+  amount:=case when q=current_setting('grillad.test.composed_order')::uuid then 2000 else 500 end;
+  begin perform public.grillad_connect_transition(o,s,q,gen_random_uuid(),'handed',amount-1,null);raise exception 'wrong receipt accepted';exception when invalid_parameter_value then null;end;
+  ev:=gen_random_uuid();v:=public.grillad_connect_transition(o,s,q,ev,'handed',amount,null);
+  if v->>'status' is distinct from 'handed' or public.grillad_connect_transition(o,s,q,ev,'handed',amount,null)<>v then raise exception 'handoff replay';end if;
+ end loop;
+end $test$;
+reset role;
+do $test$ declare q uuid[]:=array[current_setting('grillad.test.composed_order')::uuid,current_setting('grillad.test.second_zipple_order')::uuid];begin
+ if (select count(*) from grillad_private.cash_receipts where id=any(q) and source='connect' and reversed_at is null)<>2 or (select sum(amount) from grillad_private.cash_receipts where id=any(q) and source='connect')<>2500 then raise exception 'two partner receipt mismatch';end if;
+ if (select coalesce(sum(total),0) from grillad_private.sales where connect_order=any(q) and cancelled_at is null)<>2500 then raise exception 'double or missing Connect revenue';end if;
+ if not exists(select 1 from grillad_private.items where id='c6000000-0000-0000-0000-000000000001' and sold=current_setting('grillad.test.c01_sold')::bigint+3 and connect_reserved=current_setting('grillad.test.c01_reserved')::bigint) then raise exception 'shared inventory after handoff';end if;
+end $test$;
+rollback to savepoint c01_lifecycle;
+release savepoint c01_lifecycle;
+select 'GRILLAD_CONNECT_C01_LIFECYCLE_PASS';
+
+-- >100 rows: deterministic filtered paging, no truncation of counters. Synthetic queue only.
+savepoint c01_pagination;
+insert into grillad_private.connect_orders(id,link,org,site,request,total,created_at,updated_at)
+select gen_random_uuid(),current_setting('grillad.test.second_zipple')::uuid,current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'[]'::jsonb,1,now()+g*interval '1 second',now()+g*interval '1 second' from generate_series(1,101) g;
+set role authenticated;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;l uuid:=current_setting('grillad.test.second_zipple')::uuid;a jsonb;b jsonb;begin
+ a:=public.grillad_connect_page(o,s,0,'active',l);b:=public.grillad_connect_page(o,s,100,'active',l);
+ if a->>'total_rows' is distinct from '102' or a->>'has_more' is distinct from 'true' or b->>'has_more' is distinct from 'false' or jsonb_array_length(a->'orders')<>100 or jsonb_array_length(b->'orders')<>2 or a->'summary' is distinct from b->'summary' then raise exception 'pagination count mismatch';end if;
+ if exists(select 1 from jsonb_array_elements(a->'orders') x join jsonb_array_elements(b->'orders') y on x->>'id'=y->>'id') then raise exception 'duplicate paginated order';end if;
+end $test$;
+reset role;
+rollback to savepoint c01_pagination;
+release savepoint c01_pagination;
+select 'GRILLAD_CONNECT_C01_PAGINATION_PASS';
+
+
 
 -- A second renewal request with an expired intent is a fixture, not a real debit.
 insert into grillad_private.central_requests(id,org,site,actor,kind,details) values('c2000000-0000-0000-0000-000000000009',current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c1000000-0000-0000-0000-000000000001','renewal','{"plan":"grillad_premium_month","amount":6000,"currency":"FCFA"}');
