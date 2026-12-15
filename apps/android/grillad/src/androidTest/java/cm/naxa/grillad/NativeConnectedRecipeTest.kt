@@ -18,31 +18,41 @@ class NativeConnectedRecipeTest {
  @get:Rule val ui=createAndroidComposeRule<MainActivity>()
  private fun id()=UUID.randomUUID().toString()
  private fun readyText(label:String){ui.waitUntil(60000){ui.onAllNodes(hasText(label,substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}}
- private fun enterPin(){
-  fun fill(tag:String){
-   ui.waitUntil(30000){ui.onAllNodes(hasTestTag(tag) and isEnabled()).fetchSemanticsNodes().size==1}
-   val field=ui.onNodeWithTag(tag)
-   field.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement("1357")
-   ui.waitForIdle()
-   // Record no entered code, password or semantics tree in CI diagnostics.
-   check(field.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].length==4){"PIN field did not retain four characters: "+tag}
+ /** Real Android credential screen, exclusively on the disposable CI emulator.
+  * The fixture credential belongs to the emulator, never a GrillaD account. */
+ private fun confirmDevice(cancelFirst:Boolean=false){
+  check(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)
+  val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
+  fun systemCredentialVisible():Boolean{
+   val root=automation.rootInActiveWindow?:return false
+   val pkg=root.packageName?.toString().orEmpty()
+   return pkg=="com.android.settings"||pkg=="com.android.systemui"
   }
-  fill("grillad.pin.input")
-  val confirm=ui.onAllNodesWithTag("grillad.pin.confirm").fetchSemanticsNodes().isNotEmpty()
-  if(confirm)fill("grillad.pin.confirm")
-  ui.onNodeWithTag(if(confirm)"grillad.pin.confirm" else "grillad.pin.input").performImeAction()
-  ui.waitForIdle()
-  stage("PIN_FIELDS_READY")
- }
- private fun pinSubmit(){
-  ui.waitUntil(30000){ui.onAllNodes(hasTestTag("grillad.pin.submit") and isEnabled()).fetchSemanticsNodes().size==1}
-  stage("PIN_SUBMIT_READY")
-  ui.onNodeWithTag("grillad.pin.submit").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
-  stage("PIN_SUBMITTED")
-  ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.pin.submit").fetchSemanticsNodes().isEmpty()||ui.onAllNodesWithTag("grillad.pin.error").fetchSemanticsNodes().isNotEmpty()}
-  ui.onNodeWithTag("grillad.pin.error").assertDoesNotExist()
-  ui.onNodeWithTag("grillad.pin.submit").assertDoesNotExist()
-  stage("PIN_GATE_CONFIRMED")
+  fun open(){
+   ui.waitUntil(30000){ui.onAllNodes(hasTestTag("grillad.device.authenticate") and isEnabled()).fetchSemanticsNodes().size==1}
+   ui.onNodeWithTag("grillad.device.authenticate").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+   val until=android.os.SystemClock.elapsedRealtime()+20000
+   while(!systemCredentialVisible()&&android.os.SystemClock.elapsedRealtime()<until)android.os.SystemClock.sleep(200)
+   assertTrue("Android system credential window required",systemCredentialVisible())
+  }
+  fun shell(command:String){android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).use{it.readBytes()}}
+  open()
+  if(cancelFirst){
+   shell("input keyevent KEYCODE_BACK")
+   ui.waitUntil(20000){ui.onAllNodesWithTag("grillad.device.error").fetchSemanticsNodes().size==1}
+   ui.onNodeWithTag("grillad.device.gate").assertExists()
+   ui.onNodeWithTag("grillad.workspace.content").assertDoesNotExist()
+   ui.onNodeWithText("GRILLAD — Hors ligne").assertDoesNotExist()
+   stage("NATIVE_DEVICE_CANCEL_BLOCKS_ACCESS")
+   open()
+  }
+  // Enter the CI fixture's credential through the real Android system UI.
+  // Do not use an injected app callback or fake a successful activity result.
+  shell("input text 482619")
+  shell("input keyevent KEYCODE_ENTER")
+  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().isEmpty()}
+  ui.onNodeWithTag("grillad.device.error").assertDoesNotExist()
+  stage("NATIVE_DEVICE_CONFIRMED")
  }
  private fun stage(name:String){android.util.Log.i("GRILLAD_RECIPE_STAGE",name)}
  /** Independent pre-auth visual evidence: no fixture credentials are read or entered. */
@@ -239,17 +249,18 @@ class NativeConnectedRecipeTest {
    if(dockPresent)stage("AUTH_LANDSCAPE_DOCK_REACHABLE")
    stage("ROLE_LOGIN_SUBMITTED_"+phase)
    try{
-    ui.waitUntil(60000){ui.onAllNodes(hasTestTag("grillad.pin.input") and isEnabled()).fetchSemanticsNodes().size==1}
+    ui.waitUntil(60000){ui.onAllNodes(hasText("Nouvelle vente",substring=false) and isEnabled()).fetchSemanticsNodes().isNotEmpty()}
    }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
-    stage("ROLE_LOGIN_PIN_TIMEOUT_"+phase+"_form="+ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size+"_pin="+ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().size+"_pending="+ui.onAllNodesWithTag("grillad.auth.pending").fetchSemanticsNodes().size+"_status="+ui.onAllNodesWithTag("grillad.auth.status").fetchSemanticsNodes().size)
+    stage("ROLE_LOGIN_WORKSPACE_TIMEOUT_"+phase+"_form="+ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size+"_device_gate="+ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().size+"_pending="+ui.onAllNodesWithTag("grillad.auth.pending").fetchSemanticsNodes().size+"_status="+ui.onAllNodesWithTag("grillad.auth.status").fetchSemanticsNodes().size)
     throw e
    }
-   stage("ROLE_LOGIN_PIN_READY_"+phase)
+   ui.onNodeWithTag("grillad.pin.input").assertDoesNotExist()
+   ui.onNodeWithTag("grillad.device.gate").assertDoesNotExist()
+   stage("ROLE_LOGIN_DIRECT_WORKSPACE_"+phase)
   }
   submitLogin("seller","seller_initial")
-  ui.onNodeWithText("Créer votre code local",substring=false).assertExists()
-  ui.onNodeWithTag("grillad.pin.confirm").assertExists()
-  stage("PIN_ENROLL");enterPin();pinSubmit()
+  ui.onNodeWithText("Créer votre code local",substring=false).assertDoesNotExist()
+  stage("AUTH_DIRECT_WITHOUT_APP_PIN_PASS")
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   // Accessibility semantics on a real authenticated isolated fixture, not a TalkBack certification.
   ui.onNodeWithTag("grillad.navigation.tab.Accueil").assertIsSelected().assertHasClickAction()
@@ -301,18 +312,19 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
   stage("NAVIGATION_PASS")
   readyText("Verrouiller");stage("LOCK");ui.onNodeWithText("Verrouiller",substring=false).assertIsEnabled().performClick()
-  ui.waitUntil(10000){ui.onAllNodesWithText("Déverrouiller GRILLAD").fetchSemanticsNodes().isNotEmpty()}
-  stage("PIN_UNLOCK");enterPin();pinSubmit();stage("PIN_GATE_EXITED")
+  ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1}
+  ui.onNodeWithTag("grillad.workspace.content").assertDoesNotExist()
+  stage("NON_REMEMBERED_LOCK_REAUTH_PASS")
+  submitLogin("seller","seller_after_lock")
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   readyText("Déconnexion");stage("UNLOCK_WORKSPACE_READY");ui.onNodeWithText("Déconnexion",substring=false).assertIsEnabled().performClick()
   ui.waitUntil(30000){ui.onAllNodesWithText("Accès professionnel GRILLAD").fetchSemanticsNodes().isNotEmpty()}
   ui.waitForIdle();stage("SELLER_SIGNED_OUT_COMPOSITION_IDLE")
-  // B4 P2: manager at wide landscape and owner at large font, real isolated auth and PIN.
+  // B4 P2: manager at wide landscape and owner at large font, real isolated auth without a redundant app PIN.
   fun clickReachable(node:SemanticsNodeInteraction){if(!node.isDisplayed())node.performScrollTo();node.assertIsDisplayed().assertIsEnabled().performClick()}
   fun loginRole(role:String){
    submitLogin(role,role)
-   enterPin()
-   pinSubmit();readyText("Nouvelle vente")
+   readyText("Nouvelle vente")
   }
   fun destination(name:String){
    val node=ui.onNodeWithTag("grillad.navigation.destination."+name)
@@ -414,7 +426,6 @@ class NativeConnectedRecipeTest {
   }
   // Cold restart with actual loss of the isolated gateway transport.
   submitLogin("seller","seller_post_fifo",rememberForOffline=true)
-  enterPin();pinSubmit()
   readyText("Nouvelle vente")
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsEnabled().performClick()
   ui.onNodeWithTag("grillad.commerce.search").performScrollTo().performTextInput("Poulet braisé")
@@ -476,8 +487,7 @@ class NativeConnectedRecipeTest {
    assertTrue("Isolated transport must really fail",offline)
   }
   ui.activityRule.scenario.recreate()
-  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-  enterPin();pinSubmit()
+  confirmDevice(cancelFirst=true)
   ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
   ui.onNodeWithText("Ventes",substring=false).performScrollTo().performClick()
   ui.onNodeWithText("Poulet braisé",substring=false).performScrollTo().performClick()
@@ -490,8 +500,7 @@ class NativeConnectedRecipeTest {
   val stored=GrilladUncertainJournal(context);assertEquals(1,stored.count(user))
   val savedEvent=checkNotNull(stored.read(user)).getString("event")
   ui.activityRule.scenario.recreate()
-  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-  enterPin();pinSubmit()
+  confirmDevice()
   ui.waitUntil(60000){ui.onAllNodesWithText("GRILLAD — Hors ligne").fetchSemanticsNodes().isNotEmpty()}
   assertEquals(savedEvent,checkNotNull(GrilladUncertainJournal(context).read(user)).getString("event"))
   stage("OFFLINE_RESTORE")
