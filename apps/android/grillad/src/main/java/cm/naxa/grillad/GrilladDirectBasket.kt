@@ -15,6 +15,13 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Only an existing grillade and a bounded, positive quantity may seed a garnish basket. */
+internal fun grilladGarnishStarterQuantity(family:String,quantity:String,remaining:Long,price:Long):Long?{
+ if(family !in families||family=="Accompagnements"||price<=0L)return null
+ val n=quantity.toLongOrNull()?:return null
+ return n.takeIf{it in 1L..minOf(remaining,1_000_000L)&&grilladIndicativeTotal(it.toString(),price)!=null}
+}
+
 /** A local basket draft never constitutes a confirmed sale. */
 internal data class GrilladBasketDraftLine(val id:String,val price:Long,val remaining:Long,val quantity:String)
 internal data class GrilladBasketSummary(val total:Long?,val count:Int,val valid:Boolean)
@@ -46,6 +53,12 @@ internal class GrilladBasketDraftState{
  val qty=mutableStateMapOf<String,String>()
  var event by mutableStateOf<String?>(null)
   private set
+ fun startGarnish(primaryId:String,quantity:Long){
+  check(event==null&&primaryId.isNotBlank()&&quantity in 1L..1_000_000L)
+  // Do not overwrite a quantity already entered in the basket.
+  if(qty[primaryId].isNullOrBlank()||qty[primaryId]?.toLongOrNull()==0L)qty[primaryId]=quantity.toString()
+  family="Accompagnements";query="";open=true
+ }
  fun reserved(id:String){
   check(id.isNotBlank()&&(event==null||event==id)){"Un autre panier attend confirmation"}
   event=id
@@ -64,7 +77,7 @@ internal class GrilladBasketDraftState{
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun GrilladDirectBasket(items:List<JSONObject>,enabled:Boolean,state:GrilladBasketDraftState,submit:(JSONArray,Long,String)->Unit){
+@Composable internal fun GrilladDirectBasket(items:List<JSONObject>,enabled:Boolean,state:GrilladBasketDraftState,primaryItem:String?=null,primaryQty:String="1",submit:(JSONArray,Long,String)->Unit){
  val available=enabled&&state.event==null
  val qty=state.qty
  val received=state.received
@@ -77,6 +90,15 @@ internal class GrilladBasketDraftState{
  OutlinedButton({state.open=true},enabled=available,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.basket.open")){
   GrilladBetaTabIcon("Ventes");Spacer(Modifier.width(8.dp))
   Text("Vente de plusieurs articles"+if(summary.count>0)" · "+summary.count else "")
+ }
+ val primary=items.firstOrNull{it.optString("id")==primaryItem}
+ val starter=primary?.let{grilladGarnishStarterQuantity(it.optString("family"),primaryQty,it.optLong("remaining",-1),it.optLong("price",-1))}
+ val sidesAvailable=items.any{it.optString("family")=="Accompagnements"&&it.optString("id").isNotBlank()&&it.optLong("price",-1)>0L&&it.optLong("remaining",-1)>0L}
+ if(primary!=null&&starter!=null&&sidesAvailable){
+  OutlinedButton({state.startGarnish(primary.optString("id"),starter)},enabled=available,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.basket.garnish.open")){
+   Text("Composer avec des garnitures")
+  }
+  Text("Articles et prix du point actif · quantités indépendantes",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
  }
  if(state.event!=null)GrilladStatusBanner("Panier en attente de confirmation. Vérifiez la même requête avant toute nouvelle vente.",warning=true)
  if(!state.open)return
@@ -94,6 +116,12 @@ internal class GrilladBasketDraftState{
     Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
      FilterChip(family==null,{state.family=null},enabled=available,label={Text("Tous")})
      families.forEach{f->FilterChip(family==f,{state.family=f},enabled=available,label={Text(f)})}
+    }
+    if(family=="Accompagnements"){
+     Text("Garnitures et accompagnements",style=MaterialTheme.typography.titleMedium)
+     Text("Facultatifs · chaque portion est facturée selon son prix catalogue.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+     val selectedMain=items.filter{it.optString("family")!="Accompagnements"&&(qty[it.optString("id")]?.toLongOrNull()?:0L)>0L}
+     if(selectedMain.isNotEmpty())Text("Grillades au panier : "+selectedMain.joinToString(" · "){it.optString("name")+" × "+qty[it.optString("id")]},style=MaterialTheme.typography.bodyMedium)
     }
     val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,family)}
     if(shown.isEmpty())Text("Aucun résultat.")
