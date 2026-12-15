@@ -638,5 +638,14 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Commande Connect en retard" -> if(locale=="en")"Overdue Connect order" else key
  "Commandes Connect en retard" -> if(locale=="en")"Overdue Connect orders" else key
  "En retard" -> if(locale=="en")"Overdue" else key
+ "Précédent" -> if(locale=="en")"Previous" else key
+ "Suivant" -> if(locale=="en")"Next" else key
+ "Responsable préparation" -> if(locale=="en")"Preparation lead" else key
+ "Moi" -> if(locale=="en")"Me" else key
+ "Responsable non autorisé actuellement" -> if(locale=="en")"Preparation lead no longer authorized" else key
+ "Affecter la préparation" -> if(locale=="en")"Assign preparation" else key
+ "Retirer l’affectation" -> if(locale=="en")"Remove assignment" else key
+ "Commande Connect attribuée" -> if(locale=="en")"Connect order assigned" else key
+ "Stock ou prix à vérifier pour la commande Connect" -> if(locale=="en")"Check stock or price for Connect order" else key
  else -> key
 }
