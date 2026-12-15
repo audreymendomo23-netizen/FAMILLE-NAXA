@@ -142,7 +142,11 @@ class NativeConnectedRecipeTest {
    ui.activityRule.scenario.onActivity{it.requestedOrientation=android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE}
    ui.waitUntil(20000){context.resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE}
    ui.onNodeWithText("Accès professionnel GRILLAD",substring=false).assertExists()
-   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().assertIsDisplayed()
+   ui.onNodeWithTag("grillad.auth.landscape.form").assertExists()
+   val landscapeSubmit=ui.onNodeWithTag("grillad.auth.submit")
+   if(ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isEmpty()&&!landscapeSubmit.isDisplayed())landscapeSubmit.performScrollTo()
+   landscapeSubmit.assertIsDisplayed()
+   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
    assertTrue(ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size>=2)
    captureAuth("grillad-auth-landscape.png")
   }finally{
@@ -270,8 +274,13 @@ class NativeConnectedRecipeTest {
    check(fields[0].fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Role identifier did not survive configuration: "+role}
    check(fields[1].fetchSemanticsNode().config[editable].length==account.getString("password").length){"Role password did not survive configuration: "+role}
    stage("ROLE_LOGIN_INPUTS_READY_"+role)
-   val login=ui.onNodeWithText("Se connecter",substring=false)
-   login.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+   val login=ui.onNodeWithTag("grillad.auth.submit")
+   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
+   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
+   if(!dockPresent&&!login.isDisplayed())login.performScrollTo()
+   ui.waitForIdle()
+   login.assertIsDisplayed().assertIsEnabled().performClick()
+   if(dockPresent)stage("AUTH_LANDSCAPE_DOCK_REACHABLE")
    stage("ROLE_LOGIN_SUBMITTED_"+role)
    try{
     ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
