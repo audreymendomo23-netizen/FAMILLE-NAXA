@@ -1,5 +1,9 @@
 # LOYABLE Android — Living Experience (07/12/2026)
 
+## 16/12/2026 (Douala) — Test décisif du retour Android Marketplace
+
+[Campagne 49675432834](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834) sur `86b4fabbd43c7e82ac10e410589451a5bfd9a91b`. Audit du dernier 11/12 : le toucher central n'était pas livré ; le balayage témoin hors fiche ne donnait ni progression ni validation ; le scénario n'a pas atteint l'annulation/validation native de la fiche. Hypothèse prioritaire : injection ou routage du banc d'émulation, défaut applicatif non démontré. Le nouveau scénario exige un toucher reçu dans une fenêtre témoin au focus, puis un retour système avec progression et validation. Ensuite seulement, il vérifie le vrai geste, l'annulation, le retour à la liste et la conservation de son défilement sur la fiche protégée. Aucun changement du code produit ni de la protection des captures. Compilation [en cours au relevé](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834/job/153010440704) ; exécution sur émulateur non attestée encore. L'ancien 11/12 reste le dernier verdict terminé.
+
 ## Relève Android précommerciale — 15/12/2026 (Douala)
 
 **Candidat qualifié partiellement :** `ad323c564cdfd9e35a810b0a96af1b2a05cc1355` sur `work/loyable-android-precommercial`. [Campagne 49532497294](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49532497294) : compilation réussie et **11/12 scénarios sur émulateur API 35**. Cette relève prime sur les relevés historiques 9/12 et 10/12.
