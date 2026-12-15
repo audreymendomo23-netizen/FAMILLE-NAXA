@@ -154,13 +154,14 @@ has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS
 # The connected recipe runs only against the isolated disposable stack.
-for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png grillad-workspace-settings-dark.png grillad-workspace-product-search-seeded.png grillad-workspace-product-detail.png grillad-workspace-product-photo.png; do
+for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png grillad-workspace-settings-dark.png grillad-workspace-product-search-seeded.png grillad-workspace-product-detail.png grillad-workspace-product-photo.png grillad-workspace-basket-express.png; do
  destination="$RUNNER_TEMP/grillad-visual-reception/$name"
  adb exec-out run-as cm.naxa.grillad cat "files/$name" > "$destination"
  test -s "$destination"
 done
 # The fixture is now created by the existing real API mutation before the final visual gate.
 has_stage COMMERCE_SEEDED_DETAIL_PASS
+has_stage BASKET_EXPRESS_BOUNDS_AND_DRAFT_PASS
 has_stage REGISTERED_DEVICE_REUSE_PASS
 for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-large-font.png; do
  test -s "$RUNNER_TEMP/grillad-visual-reception/$name"
