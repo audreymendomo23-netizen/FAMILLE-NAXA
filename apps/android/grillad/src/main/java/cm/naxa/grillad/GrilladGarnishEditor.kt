@@ -53,7 +53,7 @@ internal data class GrilladGarnishBounds(val min:String,val max:String){
  GrilladRecord{
   Text(tr("Compatibilités des garnitures"),style=MaterialTheme.typography.titleMedium)
   Text(primary.optString("name"))
-  Text(tr("Configuration uniquement : les règles ne sont pas encore imposées à la vente."),style=MaterialTheme.typography.bodySmall)
+  Text("Les règles sont appliquées au panier de compositions associées lorsque le serveur prend en charge ce parcours. La vente indépendante reste distincte.",style=MaterialTheme.typography.bodySmall)
   OutlinedButton({
    busy=true;revision=null;message="";warning=false
    scope.launch{
@@ -133,7 +133,7 @@ internal data class GrilladGarnishBounds(val min:String,val max:String){
     if(active)Text(grilladQuantityLabel(x,"price")+" F · "+grilladQuantityLabel(x,"remaining")+" · "+tr("Quantité minimale")+" "+x.optInt("min")+" / "+tr("Quantité maximale")+" "+x.optInt("max"),style=MaterialTheme.typography.bodySmall)
     else Text(tr("Garniture inactive ou indisponible dans le catalogue."),style=MaterialTheme.typography.bodySmall)
    }
-   Text(tr("Les quantités sont indicatives : le panier actuel reste indépendant."),style=MaterialTheme.typography.bodySmall)
+   Text("Pour appliquer ces règles, utilisez le panier de compositions associées.",style=MaterialTheme.typography.bodySmall)
   }
  }
 }
