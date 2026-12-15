@@ -14,7 +14,7 @@ Les informations propres à l’organisation ou à ses partenaires ne sont pas d
 - **À construire et qualifier :** distinguer le constat du livreur de la validation faite par le réceptionnaire habilité. Prévoir une note d’écart et, en option, une photo de la marchandise ou du bon ; aucune photo de personne ni pièce d’identité exigée par défaut. Les justificatifs sont liés à la commande, horodatés et consultables seulement par les profils autorisés. Absence de photo facultative non bloquante. Une correction ajoute une trace sans effacer l’original. Le bon indique ce qui a réellement été constaté (complet, partiel ou refusé), sans transformer une déclaration unilatérale en réception confirmée.
 - **Recette cible :** réception complète et partielle, refus/écart, confirmation acheteur distincte, accès refusé hors périmètre, rejeu sans doublon, consultation et export autorisés. Aucun appel fiscal.
 
-## Construction des bons B2B et de leur en-tête — 15/12/2026 à 22 h 14 (Douala)
+## Commandes et livraisons : documents et en-tête — 15/12/2026 à 22 h 14 (Douala)
 
 **Mandat de construction, pas encore une qualification.** BC au nom de l’acheteur pour commander ; BA au nom de l’acheteur pour autoriser un achat interne (ou libellé d’usage du BC, sans second engagement) ; BL par le fournisseur à partir de la remise/expédition réelle ; BR par le destinataire à partir de sa réception réelle, avec quantités acceptées, réserves ou refus. Plusieurs BL ou BR peuvent être liés à la même commande, selon les opérations réelles. Le BA interne n’est pas communiqué au fournisseur.
 
