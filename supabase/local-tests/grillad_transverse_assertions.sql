@@ -276,4 +276,44 @@ select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-0
 do $$declare v jsonb;begin v:=public.grillad_support_thread('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','b7000000-0000-0000-0000-000000000001');if jsonb_array_length(v->'messages')<>1 or v->'messages'->0->>'body'<>'Agent test response' then raise exception 'revocation lost conversation';end if;end $$;
 reset role;
 
+-- G01: versioned garnish compatibility, synthetic catalogues, no financial mutation.
+insert into grillad_private.items(id,org,site,name,family,price,cost,prepared) values
+ ('ba000000-0000-0000-0000-000000000001','b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','Fixture poisson','Poisson',3500,2000,5),
+ ('ba000000-0000-0000-0000-000000000002','b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','Fixture plantain','Accompagnements',500,200,4),
+ ('ba000000-0000-0000-0000-000000000003','b2000000-0000-0000-0000-000000000005','b3000000-0000-0000-0000-000000000005','Fixture tierce','Accompagnements',700,300,3);
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';p uuid:='ba000000-0000-0000-0000-000000000001';g uuid:='ba000000-0000-0000-0000-000000000002';f uuid:='ba000000-0000-0000-0000-000000000003';rules jsonb;v jsonb;
+begin
+ rules:=jsonb_build_array(jsonb_build_object('item',g,'min',0,'max',3));
+ if public.grillad_garnish_rules(o,s,p)->>'configured' is distinct from 'false' then raise exception 'unexpected implicit configuration';end if;
+ v:=public.grillad_garnish_rules(o,s,p,0,rules);
+ if v->>'revision' is distinct from '1' or v->'options'->0->>'price' is distinct from '500' or v->'options'->0->>'remaining' is distinct from '4' then raise exception 'garnish revision/read';end if;
+ begin perform public.grillad_garnish_rules(o,s,p,0,rules);raise exception 'stale revision accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_garnish_rules(o,s,p,1,rules||rules);raise exception 'duplicate accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_garnish_rules(o,s,p,1,jsonb_build_array(jsonb_build_object('item',f,'min',0,'max',2)));raise exception 'foreign item accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_garnish_rules(o,s,p,1,jsonb_build_array(jsonb_build_object('item',p,'min',0,'max',2)));raise exception 'grillade as garnish accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_garnish_rules(o,s,p,1,jsonb_build_array(jsonb_build_object('item',g,'min',4,'max',2)));raise exception 'invalid bounds accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_garnish_rules(o,s,p,1,rules||'[{"item":"ba000000-0000-0000-0000-000000000002","min":0,"max":2,"price":0}]'::jsonb);raise exception 'price override accepted';exception when invalid_parameter_value then null;end;
+end $test$;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';p uuid:='ba000000-0000-0000-0000-000000000001';
+begin
+ if public.grillad_garnish_rules(o,s,p)->>'revision' is distinct from '1' then raise exception 'seller read missing';end if;
+ begin perform public.grillad_garnish_rules(o,s,p,1,'[]');raise exception 'seller write accepted';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_garnish_rules('b2000000-0000-0000-0000-000000000005','b3000000-0000-0000-0000-000000000005','ba000000-0000-0000-0000-000000000003');raise exception 'foreign site leaked';exception when insufficient_privilege then null;end;
+ begin perform count(*) from grillad_private.garnish_rule_versions;raise exception 'direct access granted';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+update grillad_private.items set active=false where id='ba000000-0000-0000-0000-000000000002';
+set role authenticated;
+do $test$ declare v jsonb;
+begin
+ v:=public.grillad_garnish_rules('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','ba000000-0000-0000-0000-000000000001');
+ if v->'options'->0->>'active' is distinct from 'false' or v->'options'->0->>'price' is not null then raise exception 'inactive garnish offered';end if;
+end $test$;
+reset role;
+select 'GARNISH_CONFIGURATION_ASSERTIONS_PASS';
 rollback;
