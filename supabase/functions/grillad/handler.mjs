@@ -272,6 +272,13 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(!Number.isFinite(expires)||expires<=now+10000||expires>now+900000||whep.protocol!=='https:'||whep.origin!==config.origin||whep.username||whep.password||whep.search||whep.hash||!whep.pathname.endsWith('/whep'))return reply(503,{error:'VIDEO_TICKET_INVALID'});
    return reply(200,{result:{ok:true,session:ticket.session,whepUrl:whep.href,authorization:ticket.authorization,expiresAt:ticket.expiresAt,refreshAfterSeconds:Math.max(1,Math.min(780,Math.floor((expires-now)/1000)-5))}});
   }
+  // Configuration-only compatibility; the existing sale contract is unchanged.
+  if(body.action==='garnish_rules'){
+   const write=body.revision!=null;
+   if(typeof body.primary_item!=='string'||!uuid.test(body.primary_item))return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
+   if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Array.isArray(body.rules)||body.rules.length>20||!body.rules.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===3&&typeof r.item==='string'&&uuid.test(r.item)&&Number.isSafeInteger(r.min)&&Number.isSafeInteger(r.max)&&r.min>=0&&r.max>=1&&r.max<=100&&r.min<=r.max)):body.rules!=null)return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_garnish_rules',{...scope,p_primary_item:body.primary_item,p_revision:write?body.revision:null,p_rules:write?body.rules:null},token));
+  }
   // Configuration is distinct from payouts; the RPC itself enforces owner/self permissions.
   if(body.action==='financial_policy'||body.action==='compensation_rule'){
    const write=body.revision!=null, employee=body.action==='compensation_rule';
