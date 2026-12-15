@@ -272,6 +272,13 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(!Number.isFinite(expires)||expires<=now+10000||expires>now+900000||whep.protocol!=='https:'||whep.origin!==config.origin||whep.username||whep.password||whep.search||whep.hash||!whep.pathname.endsWith('/whep'))return reply(503,{error:'VIDEO_TICKET_INVALID'});
    return reply(200,{result:{ok:true,session:ticket.session,whepUrl:whep.href,authorization:ticket.authorization,expiresAt:ticket.expiresAt,refreshAfterSeconds:Math.max(1,Math.min(780,Math.floor((expires-now)/1000)-5))}});
   }
+  // Configuration is distinct from payouts; the RPC itself enforces owner/self permissions.
+  if(body.action==='financial_policy'||body.action==='compensation_rule'){
+   const write=body.revision!=null, employee=body.action==='compensation_rule';
+   if(employee&&!uuid.test(body.employee))return reply(400,{error:'GRILLAD_COMPENSATION_INPUT'});
+   if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>2147483647||!body.rule||typeof body.rule!=='object'||Array.isArray(body.rule)||JSON.stringify(body.rule).length>2048):body.rule!=null)return reply(400,{error:'GRILLAD_POLICY_INPUT'});
+   return upstream(await post(employee?'/rest/v1/rpc/grillad_compensation_rule':'/rest/v1/rpc/grillad_financial_policy',{...scope,...(employee?{p_employee:body.employee}:{}),p_revision:write?body.revision:null,p_rule:write?body.rule:null},token));
+  }
   // Candidate monthly goal: same caller token and server-side scope. No automatic mutation of existing daily targets.
   if(body.action==='monthly_goal'&&(body.subject==='site'||uuid.test(body.subject))&&date.test(body.month)){
    const write=body.revision!=null;
