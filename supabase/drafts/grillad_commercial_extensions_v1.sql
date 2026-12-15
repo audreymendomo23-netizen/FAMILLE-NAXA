@@ -263,7 +263,7 @@ begin
  else
   select * into g from grillad_private.monthly_goal_versions where org=p_org and site=p_site and subject=case when p_kind='collective_bonus' then 'site' else p_employee::text end and month_start=p_start and changed_at<hi order by revision desc limit 1;
   if not found or g.amount<=0 then return jsonb_build_object('state','goal_missing','amount',null,'paid',null);end if;
-  if exists(select 1 from unnest(g.work_days) d where not exists(select 1 from grillad_private.daily_summary y where y.org=p_org and y.site=p_site and y.service_day=d and y.version=(select max(z.version) from grillad_private.daily_summary z where z.org=p_org and z.site=p_site and z.service_day=d) and y.data->>'provisional'='false')) then return jsonb_build_object('state','services_unconfirmed','amount',null,'paid',null);end if;
+  if exists(select 1 from unnest(g.work_days) as wd(work_day) where not exists(select 1 from grillad_private.daily_summary y where y.org=p_org and y.site=p_site and y.service_day=wd.work_day and y.version=(select max(z.version) from grillad_private.daily_summary z where z.org=p_org and z.site=p_site and z.service_day=wd.work_day) and y.data->>'provisional'='false')) then return jsonb_build_object('state','services_unconfirmed','amount',null,'paid',null);end if;
   lo:=grillad_private.service_boundary(p_org,p_site,p_start);
   if lo is null then return jsonb_build_object('state','services_unconfirmed','amount',null,'paid',null);end if;
   select coalesce(sum(s.total),0) into actual from grillad_private.sales s where s.org=p_org and s.site=p_site and s.cancelled_at is null and s.created_at>=lo and s.created_at<hi and (p_kind='collective_bonus' or s.actor=p_employee);
@@ -309,4 +309,76 @@ grant execute on function grillad_private.team_bonus(uuid,uuid,date,integer,bigi
 create function public.grillad_payroll_award(p_org uuid,p_site uuid,p_employee uuid,p_kind text,p_start date,p_end date,p_event uuid default null,p_expected bigint default null) returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.payroll_award(p_org,p_site,p_employee,p_kind,p_start,p_end,p_event,p_expected)$fn$;
 revoke all on function grillad_private.payroll_award(uuid,uuid,uuid,text,date,date,uuid,bigint),public.grillad_payroll_award(uuid,uuid,uuid,text,date,date,uuid,bigint) from public,anon,authenticated;
 grant execute on function grillad_private.payroll_award(uuid,uuid,uuid,text,date,date,uuid,bigint),public.grillad_payroll_award(uuid,uuid,uuid,text,date,date,uuid,bigint) to authenticated;
+
+-- Treat paid promotional baskets as sales notifications; free lines earn no per-unit commission.
+create or replace function grillad_private.commission_sale(p_org uuid,p_site uuid,p_sale uuid,p_confirm boolean default false)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare r text;s grillad_private.sales%rowtype;v grillad_private.compensation_rule_versions%rowtype;a grillad_private.commission_journal%rowtype;
+ rev grillad_private.commission_journal%rowtype;estimate bigint;basis_value numeric;state text;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if p_confirm is null or p_sale is null then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+ if p_confirm and r is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_confirm then
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_site::text,0));
+  if grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ end if;
+ select * into s from grillad_private.sales where org=p_org and site=p_site and id=p_sale;
+ if not found or (r is distinct from 'owner' and s.actor is distinct from auth.uid()) then raise exception 'GRILLAD_ACTOR_DENIED' using errcode='42501';end if;
+ select * into a from grillad_private.commission_journal where org=p_org and site=p_site and sale=p_sale and kind='accrual';
+ select * into rev from grillad_private.commission_journal where org=p_org and site=p_site and sale=p_sale and kind='reversal';
+ select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=s.actor and effective_from<=(s.created_at at time zone 'Africa/Douala')::date and changed_at<=s.created_at order by effective_from desc,revision desc limit 1;
+ if v.revision is not null then
+  basis_value:=case v.commission_basis when 'confirmed_revenue' then s.total::numeric when 'known_margin' then case when s.cost is not null then greatest(0,s.total::numeric-s.qty::numeric*s.cost) end when 'per_item' then case when s.total>0 then s.qty::numeric else 0 end end;
+  if basis_value is not null then estimate:=case when v.commission_basis='per_item' then basis_value*v.per_item_amount else floor(basis_value*v.commission_bp/10000) end;end if;
+ end if;
+ if p_confirm then
+  if s.cancelled_at is not null then
+   if a.sale is not null and rev.sale is null then
+    insert into grillad_private.commission_journal(org,site,sale,employee,rule_revision,kind,amount,recorded_by)
+    values(p_org,p_site,p_sale,a.employee,a.rule_revision,'reversal',-a.amount,auth.uid()) returning * into rev;
+   end if;
+  elsif a.sale is null then
+   if estimate is null then raise exception 'GRILLAD_COMMISSION_BASIS_UNKNOWN' using errcode='22023';end if;
+   insert into grillad_private.commission_journal(org,site,sale,employee,rule_revision,kind,amount,recorded_by)
+   values(p_org,p_site,p_sale,s.actor,v.revision,'accrual',estimate,auth.uid()) returning * into a;
+  end if;
+ end if;
+ state:=case when rev.sale is not null then 'reversed' when s.cancelled_at is not null and a.sale is not null then 'reversal_required' when s.cancelled_at is not null then 'cancelled' when a.sale is not null then 'accrued' when estimate is null then 'unknown' else 'estimated' end;
+ return jsonb_build_object('sale',p_sale,'employee',s.actor,'rule_revision',coalesce(a.rule_revision,v.revision),'state',state,
+ 'estimated',case when s.cancelled_at is null then estimate else null end,'accrued',a.amount,'reversed',rev.amount,
+ 'net_journal',case when a.sale is not null then a.amount+coalesce(rev.amount,0) end,'paid',null,'payment_recorded',false);
+end $fn$;
+create or replace function grillad_private.notice_feed(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
+declare r text;u uuid:=auth.uid();out jsonb;preferences jsonb;security_events jsonb:='[]'::jsonb;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if r in ('owner','manager') then security_events:=coalesce(grillad_private.security_list(p_org,p_site)->'incidents','[]'::jsonb);end if;
+ with all_events as (
+ select 'event:'||e.id as id,case when action in ('sell','sell_basket','sell_offer') then 'sales' when action in ('prepare','adjust_stock') then 'stock' else 'cash' end as category,
+ case when action in ('sell','sell_basket','sell_offer') then 'Vente confirmée' when action='prepare' then 'Préparation enregistrée' when action='adjust_stock' then 'Ajustement de stock enregistré' when action='cancel_expense' then 'Dépense annulée' when action='cash_recount_request' then 'Demande de recomptage enregistrée' when action='cash_recount_decide' then 'Décision de recomptage enregistrée' when action='close_cash' then 'Clôture de caisse enregistrée' else 'Dépense enregistrée' end as text,e.created_at at
+ from grillad_private.events e where org=p_org and site=p_site and action in ('sell','sell_basket','sell_offer','prepare','adjust_stock','close_cash','expense','cancel_expense','cash_recount_request','cash_recount_decide') and (r<>'seller' or (e.actor=u and action in ('sell','sell_basket','sell_offer','prepare')))
+ union all select 'zero-stock:'||i.id||':'||(now() at time zone 'Africa/Douala')::date,'stock','Article sans quantité disponible',((now() at time zone 'Africa/Douala')::date::timestamp at time zone 'Africa/Douala') from grillad_private.items i where i.org=p_org and i.site=p_site and i.active and i.prepared>0 and i.prepared-i.sold-i.connect_reserved=0 and r<>'seller'
+ union all select 'cash-gap:'||c.id,'cash','Écart de caisse à examiner',c.closed_at from grillad_private.cash c where c.org=p_org and c.site=p_site and c.closed_at is not null and c.counted<>c.expected and r<>'seller'
+ union all select 'target:'||t.day,'target','Objectif de chiffre d’affaires atteint',t.day::timestamp at time zone 'Africa/Douala' from grillad_private.targets t where t.org=p_org and t.site=p_site and t.amount>0 and t.day=(now() at time zone 'Africa/Douala')::date and r<>'seller' and (select coalesce(sum(s.total),0) from grillad_private.sales s where s.org=p_org and s.site=p_site and s.cancelled_at is null and (s.created_at at time zone 'Africa/Douala')::date=t.day)>=t.amount
+ union all select 'subscription:'||s.id||':'||s.ends_at::date,'subscription','Abonnement proche de son échéance',s.ends_at-interval '3 days' from famille_core.subscriptions s join famille_core.applications a on a.id=s.app_id where s.organization_id=p_org and a.code='grillad' and s.status='active' and s.ends_at between now() and now()+interval '3 days' and r='owner'
+ union all select 'daily:'||service_day,'daily','Point journalier disponible',max(generated_at) from grillad_private.daily_summary where org=p_org and site=p_site and r<>'seller' group by service_day
+ union all select 'attendance:'||a.id,'attendance','Pointage confirmé',a.received_at from grillad_private.attendance a where org=p_org and site=p_site and (r<>'seller' or a.actor=u)
+ union all select 'correction:'||c.id,'attendance','Régularisation de pointage demandée',c.requested_at from grillad_private.attendance_corrections c where c.org=p_org and c.site=p_site and (r<>'seller' or c.requester=u)
+ union all select 'decision:'||c.id,'attendance',case when c.status='approved' then 'Régularisation approuvée' else 'Régularisation refusée' end,c.decided_at from grillad_private.attendance_corrections c where c.org=p_org and c.site=p_site and c.status<>'pending' and (r<>'seller' or c.requester=u)
+ union all select 'missing-arrival:'||m.id,'attendance','Arrivée manquante déclarée',m.requested_at from grillad_private.missing_arrivals m where m.org=p_org and m.site=p_site and (r<>'seller' or m.requester=u)
+ union all select 'missing-arrival-decision:'||m.id,'attendance','Décision arrivée manquante',m.decided_at from grillad_private.missing_arrivals m where m.org=p_org and m.site=p_site and m.status<>'pending' and (r<>'seller' or m.requester=u)
+ union all select 'missing:'||m.id,'attendance','Départ manquant déclaré',m.requested_at from grillad_private.missing_departures m where m.org=p_org and m.site=p_site and (r<>'seller' or m.requester=u)
+ union all select 'missing-decision:'||m.id,'attendance',case when m.status='approved' then 'Départ manuel approuvé' else 'Départ manuel refusé' end,m.decided_at from grillad_private.missing_departures m where m.org=p_org and m.site=p_site and m.status<>'pending' and (r<>'seller' or m.requester=u)
+ union all select 'connect:'||o.id,'connect','Commande GRILLAD Connect reçue',o.created_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller'
+ union all select 'connect:'||h.order_id||':'||h.event,'connect',case h.status when 'accepted' then 'Commande Connect acceptée' when 'preparing' then 'Commande Connect en préparation' when 'ready' then 'Commande Connect prête' when 'handed' then 'Commande Connect remise' when 'refused' then 'Commande Connect refusée' when 'cancelled' then 'Commande Connect annulée' else 'Statut GRILLAD Connect actualisé' end,h.created_at from grillad_private.connect_history h join grillad_private.connect_orders o on o.id=h.order_id where o.org=p_org and o.site=p_site and r<>'seller'
+ union all select 'connect:'||o.id||':overdue','connect','Commande Connect en retard',o.deadline_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller' and o.status in ('submitted','accepted','preparing') and o.deadline_at<=now()
+ union all select 'connect:'||a.order_id||':assignment:'||a.event,'connect','Commande Connect attribuée',a.created_at from grillad_private.connect_assignments a join grillad_private.connect_orders o on o.id=a.order_id and o.org=a.org and o.site=a.site where a.org=p_org and a.site=p_site and a.assignee=u and r in ('owner','manager') and grillad_private.connect_eligible(p_org,p_site,u) and o.status in ('submitted','accepted','preparing','ready') and a.revision=(select max(a2.revision) from grillad_private.connect_assignments a2 where a2.order_id=a.order_id)
+ union all select 'connect:'||o.id||':stock','connect','Stock ou prix à vérifier pour la commande Connect',o.created_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller' and o.status='submitted' and exists(select 1 from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item and i.org=c.org and i.site=c.site where c.order_id=o.id and (not i.active or i.price<>c.price or c.qty>i.prepared-i.sold-i.connect_reserved))
+ union all select 'security:'||(i->>'id'),'security','Incident de sécurité signalé',(i->>'observed_at')::timestamptz from jsonb_array_elements(security_events) i where r<>'seller'
+ ),recent as(select e.* from all_events e left join grillad_private.notice_preference p on p.org=p_org and p.site=p_site and p.actor=u and p.category=e.category where coalesce(p.enabled,true) order by e.at desc,e.id limit 100)
+ select coalesce(jsonb_agg((jsonb_build_object('id',e.id,'category',e.category,'text',e.text,'at',e.at,'read',rr.read_at is not null)||case when e.category='connect' then coalesce((select jsonb_build_object('order_id',o.id,'partner_name',z.name,'destination','ZIPPLE Connect') from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site and o.id::text=split_part(e.id,':',2) limit 1),'{}'::jsonb) else '{}'::jsonb end) order by e.at desc,e.id),'[]'::jsonb) into out from recent e left join grillad_private.notice_read rr on rr.org=p_org and rr.site=p_site and rr.actor=u and rr.notice_id=e.id;
+ select coalesce(jsonb_object_agg(category,enabled),'{}'::jsonb) into preferences from grillad_private.notice_preference where org=p_org and site=p_site and actor=u;
+ return jsonb_build_object('items',out,'preferences',preferences);
+end $$;
 commit;
