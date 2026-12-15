@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,23 +37,27 @@ private fun grilladDeviceCopy(locale:String,fr:String,en:String)=if(locale=="en"
  val keyguard=context.getSystemService(KeyguardManager::class.java)
  val secure=grilladDeviceSecure(context)
  val success by rememberUpdatedState(onUnlocked)
- var active by remember{mutableStateOf(false)}
+ // Persist only an in-flight system activity request across Activity recreation; never persist successful authentication.
+ var systemRequestPending by rememberSaveable{mutableStateOf(false)}
+ var biometricPending by remember{mutableStateOf(false)}
+ val active=systemRequestPending||biometricPending
  var alive by remember{mutableStateOf(true)}
  var failure by remember{mutableStateOf<GrilladDeviceFailure?>(null)}
  val cancellation=remember{CancellationSignal()}
  DisposableEffect(Unit){onDispose{alive=false;cancellation.cancel()}}
  val launcher=rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()){result->
-  val requested=active
-  active=false
+  val requested=systemRequestPending
+  systemRequestPending=false
+  if(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)android.util.Log.i("GRILLAD_RECIPE_STAGE","DEVICE_SYSTEM_RESULT_"+(if(requested&&result.resultCode==Activity.RESULT_OK)"OK" else "REFUSED"))
   if(alive&&requested&&result.resultCode==Activity.RESULT_OK&&grilladDeviceSecure(context))success()
   else if(alive)failure=GrilladDeviceFailure.REFUSED
  }
  fun authenticate(){
   if(!enabled||active||!grilladDeviceSecure(context))return
   failure=null
-  active=true
   try{
    if(Build.VERSION.SDK_INT>=30&&context.getSystemService(android.hardware.biometrics.BiometricManager::class.java)?.canAuthenticate(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG)==android.hardware.biometrics.BiometricManager.BIOMETRIC_SUCCESS){
+    biometricPending=true
     val signal=CancellationSignal()
     val prompt=android.hardware.biometrics.BiometricPrompt.Builder(context)
      .setTitle("GrillaD").setSubtitle(grilladDeviceCopy(locale,"Déverrouiller votre session","Unlock your session"))
@@ -61,19 +66,19 @@ private fun grilladDeviceCopy(locale:String,fr:String,en:String)=if(locale=="en"
     cancellation.setOnCancelListener{signal.cancel()}
     prompt.authenticate(signal,context.mainExecutor,object:android.hardware.biometrics.BiometricPrompt.AuthenticationCallback(){
      override fun onAuthenticationSucceeded(result:android.hardware.biometrics.BiometricPrompt.AuthenticationResult){
-      val requested=active;active=false
+      val requested=biometricPending;biometricPending=false
       if(alive&&requested&&grilladDeviceSecure(context))success()
      }
      override fun onAuthenticationError(code:Int,error:CharSequence){
-      active=false;if(alive)failure=GrilladDeviceFailure.REFUSED
+      biometricPending=false;if(alive)failure=GrilladDeviceFailure.REFUSED
      }
     })
    }else{
     @Suppress("DEPRECATION")
     val intent=keyguard?.createConfirmDeviceCredentialIntent("GrillaD",grilladDeviceCopy(locale,"Déverrouiller votre session","Unlock your session"))
-    if(intent==null){active=false;failure=GrilladDeviceFailure.UNAVAILABLE}else launcher.launch(intent)
+    if(intent==null){failure=GrilladDeviceFailure.UNAVAILABLE}else {systemRequestPending=true;launcher.launch(intent)}
    }
-  }catch(e:Exception){active=false;failure=GrilladDeviceFailure.UNAVAILABLE}
+  }catch(e:Exception){systemRequestPending=false;biometricPending=false;failure=GrilladDeviceFailure.UNAVAILABLE}
  }
  BackHandler(true){}
  Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding().testTag("grillad.device.gate"),contentAlignment=Alignment.TopCenter){
