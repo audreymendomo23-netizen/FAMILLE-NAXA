@@ -225,5 +225,59 @@ create function public.grillad_compensation_rule(p_org uuid,p_site uuid,p_employ
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.compensation_rule(p_org,p_site,p_employee,p_revision,p_rule)$fn$;
 revoke all on function grillad_private.compensation_rule(uuid,uuid,uuid,integer,jsonb),public.grillad_compensation_rule(uuid,uuid,uuid,integer,jsonb) from public,anon,authenticated;
 grant execute on function grillad_private.compensation_rule(uuid,uuid,uuid,integer,jsonb),public.grillad_compensation_rule(uuid,uuid,uuid,integer,jsonb) to authenticated;
--- No payable journal, payroll, cash movement or automatic distribution here.
+-- Explicit owner-confirmed commission accruals. This is not a payment or a certified payroll.
+create table grillad_private.commission_journal(
+ org uuid not null,site uuid not null,sale uuid not null references grillad_private.sales(id),
+ employee uuid not null,rule_revision integer not null,
+ kind text not null check(kind in ('accrual','reversal')),amount bigint not null,
+ recorded_by uuid not null,recorded_at timestamptz not null default now(),
+ primary key(org,site,sale,kind),
+ foreign key(org,site,employee,rule_revision) references grillad_private.compensation_rule_versions(org,site,employee,revision),
+ check((kind='accrual' and amount>=0) or (kind='reversal' and amount<=0))
+);
+alter table grillad_private.commission_journal enable row level security;
+revoke all on grillad_private.commission_journal from public,anon,authenticated;
+create function grillad_private.commission_sale(p_org uuid,p_site uuid,p_sale uuid,p_confirm boolean default false)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare r text;s grillad_private.sales%rowtype;v grillad_private.compensation_rule_versions%rowtype;a grillad_private.commission_journal%rowtype;
+ rev grillad_private.commission_journal%rowtype;estimate bigint;basis_value numeric;state text;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if p_confirm is null or p_sale is null then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+ if p_confirm and r is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_confirm then
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_site::text,0));
+  if grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ end if;
+ select * into s from grillad_private.sales where org=p_org and site=p_site and id=p_sale;
+ if not found or (r is distinct from 'owner' and s.actor is distinct from auth.uid()) then raise exception 'GRILLAD_ACTOR_DENIED' using errcode='42501';end if;
+ select * into a from grillad_private.commission_journal where org=p_org and site=p_site and sale=p_sale and kind='accrual';
+ select * into rev from grillad_private.commission_journal where org=p_org and site=p_site and sale=p_sale and kind='reversal';
+ select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=s.actor and effective_from<=(s.created_at at time zone 'Africa/Douala')::date and changed_at<=s.created_at order by effective_from desc,revision desc limit 1;
+ if v.revision is not null then
+  basis_value:=case v.commission_basis when 'confirmed_revenue' then s.total::numeric when 'known_margin' then case when s.cost is not null then greatest(0,s.total::numeric-s.qty::numeric*s.cost) end when 'per_item' then s.qty::numeric end;
+  if basis_value is not null then estimate:=case when v.commission_basis='per_item' then basis_value*v.per_item_amount else floor(basis_value*v.commission_bp/10000) end;end if;
+ end if;
+ if p_confirm then
+  if s.cancelled_at is not null then
+   if a.sale is not null and rev.sale is null then
+    insert into grillad_private.commission_journal(org,site,sale,employee,rule_revision,kind,amount,recorded_by)
+    values(p_org,p_site,p_sale,a.employee,a.rule_revision,'reversal',-a.amount,auth.uid()) returning * into rev;
+   end if;
+  elsif a.sale is null then
+   if estimate is null then raise exception 'GRILLAD_COMMISSION_BASIS_UNKNOWN' using errcode='22023';end if;
+   insert into grillad_private.commission_journal(org,site,sale,employee,rule_revision,kind,amount,recorded_by)
+   values(p_org,p_site,p_sale,s.actor,v.revision,'accrual',estimate,auth.uid()) returning * into a;
+  end if;
+ end if;
+ state:=case when rev.sale is not null then 'reversed' when s.cancelled_at is not null and a.sale is not null then 'reversal_required' when s.cancelled_at is not null then 'cancelled' when a.sale is not null then 'accrued' when estimate is null then 'unknown' else 'estimated' end;
+ return jsonb_build_object('sale',p_sale,'employee',s.actor,'rule_revision',coalesce(a.rule_revision,v.revision),'state',state,
+ 'estimated',case when s.cancelled_at is null then estimate else null end,'accrued',a.amount,'reversed',rev.amount,
+ 'net_journal',case when a.sale is not null then a.amount+coalesce(rev.amount,0) end,'paid',null,'payment_recorded',false);
+end $fn$;
+create function public.grillad_commission_sale(p_org uuid,p_site uuid,p_sale uuid,p_confirm boolean default false)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.commission_sale(p_org,p_site,p_sale,p_confirm)$fn$;
+revoke all on function grillad_private.commission_sale(uuid,uuid,uuid,boolean),public.grillad_commission_sale(uuid,uuid,uuid,boolean) from public,anon,authenticated;
+grant execute on function grillad_private.commission_sale(uuid,uuid,uuid,boolean),public.grillad_commission_sale(uuid,uuid,uuid,boolean) to authenticated;
+-- No automatic payment, payroll or distribution.
 commit;
