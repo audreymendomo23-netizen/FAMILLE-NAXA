@@ -454,5 +454,12 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Votre réseau de parrainage" -> if(locale=="en")"Referral network" else key
  "Règles de présence" -> if(locale=="en")"Attendance rules" else key
  "Configuration du service" -> if(locale=="en")"Service configuration" else key
+ "Photo indisponible" -> if(locale=="en")"Photo unavailable" else key
+ "Photo illustrative" -> if(locale=="en")"Illustrative photo" else key
+ "Référence illustrative" -> if(locale=="en")"Illustrative reference" else key
+ "Appareil personnel uniquement. Protection Android pour la réouverture hors ligne." -> if(locale=="en")"Personal device only. Android security protects offline reopening." else key
+ "Configurez le verrouillage Android pour mémoriser cette session." -> if(locale=="en")"Set up Android screen lock to remember this session." else key
+ "Protection de l’appareil Android active. Aucun PIN GrillaD." -> if(locale=="en")"Android device security is active. No GrillaD PIN." else key
+ "Configurez un verrouillage Android pour déverrouiller les sessions locales." -> if(locale=="en")"Set up Android screen lock to unlock local sessions." else key
  else -> key
 }
