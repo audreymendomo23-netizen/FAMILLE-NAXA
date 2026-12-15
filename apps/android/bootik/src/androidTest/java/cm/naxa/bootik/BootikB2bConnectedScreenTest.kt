@@ -56,7 +56,7 @@ class BootikB2bConnectedScreenTest {
   rule.setContent{
    BootikTheme{Column(Modifier.verticalScroll(rememberScrollState())){
     if(proof)BootikB2bTours(api,session,site.id,info.getString("activity"))
-    else BootikB2bDocuments(api,session,site.id,info.getString("activity"),info.getString("order"))
+    else BootikB2bDocuments(api,session,site.id,info.getString("activity"),info.getString("order"),orderState="partially_delivered")
    }}
   }
  }
@@ -78,4 +78,33 @@ class BootikB2bConnectedScreenTest {
   rule.waitUntil(15000){rule.onAllNodes(result).fetchSemanticsNodes().size==1}
   rule.onNode(result).performScrollTo().assertIsDisplayed()
  }
+ private fun tagged(tag:String){
+  rule.waitUntil(15000){rule.onAllNodesWithTag(tag).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag(tag).performScrollTo().assertIsEnabled().performClick()
+ }
+ @Test fun retailerRefusesOneUnitAndIssuesTypedReceiptFromAcceptedEvent(){
+  open(false)
+  tagged("bootik-logistics-load")
+  tagged("bootik-discrepancy-open")
+  rule.onNodeWithTag("bootik-discrepancy-amount").performTextInput("1")
+  rule.onNodeWithTag("bootik-discrepancy-reason").performTextInput("Carton endommagé")
+  rule.onNodeWithTag("bootik-discrepancy-submit").assertIsEnabled().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithText("Refus de réception enregistré.").fetchSemanticsNodes().size==1}
+  rule.onNodeWithText("Quantité refusée : 1.000000").performScrollTo().assertIsDisplayed()
+  tagged("bootik-logistics-issue-br")
+  rule.onNodeWithText("Confirmer l’émission").assertIsEnabled().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-logistics-export").fetchSemanticsNodes().size==1}
+  rule.onNodeWithText("Bon de réception").assertIsDisplayed()
+  rule.onNodeWithText("Document non fiscal").assertExists()
+ }
+ @Test fun retailerReadsUploadedPaperFromAuthorizedDocument(){
+  open(false)
+  tagged("bootik-logistics-load")
+  tagged("bootik-logistics-open-bc")
+  rule.onNodeWithTag("bootik-paper-received").assertExists()
+  tagged("bootik-paper-read")
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-image").fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
+ }
+
 }

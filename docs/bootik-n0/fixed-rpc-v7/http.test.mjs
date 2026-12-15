@@ -178,8 +178,8 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.equal(psql(`select count(*) from bootik.bk_b2b_billing_documents where order_id='${order_id}';`),'0');
  assert.equal((await doc(buyer,'document-issue')).status,403);
  const proof={receiver:'Personne fiction',received_quantity:'2'};
- async function screen(actor,method){
-  const session=Buffer.from(JSON.stringify({member:actor.member,token:actor.token,site:actor.ctx.location,activity:actor.ctx.activity,organization:actor.ctx.organization,order:order_id})).toString('base64url');
+ async function screen(actor,method,screenOrder=order_id){
+  const session=Buffer.from(JSON.stringify({member:actor.member,token:actor.token,site:actor.ctx.location,activity:actor.ctx.activity,organization:actor.ctx.organization,order:screenOrder})).toString('base64url');
   const cert=readFileSync(process.env.BOOTIK_B2B_CERT).toString('base64');
   let result;
   try{
@@ -198,7 +198,10 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  const document=await ok(doc(seller,'document-issue'),'internal document');
  assert.equal(document.net_amount_fcfa,'570');assert.equal(document.fiscal,false);
  assert.deepEqual(await ok(doc(seller,'document-issue'),'internal document replay'),document);
- if(android)await screen(buyer,'retailerReadsNonFiscalDocument');
+ if(android){
+  await screen(buyer,'retailerReadsNonFiscalDocument');
+  await screen(buyer,'retailerReadsUploadedPaperFromAuthorizedDocument');
+ }
  const view=await ok(doc(buyer,'order-documents'),'buyer documents');
  assert.deepEqual(view.billing,document);assert.equal(view.proof.receiver,undefined);
  assert.equal((await doc(other,'order-documents')).status,403);
@@ -214,10 +217,21 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  const second=(await ok(buyer.op('network-trade',{kind:'submit',link_id,exposure_id:offer.id,balance_id:buyerBalance,price_fcfa:'285',quantity:'3',request_id:randomUUID()}),'second order')).id;
  await ok(trade(seller,'approve',{order_id:second}),'second approve');
  await ok(trade(seller,'ship',{order_id:second,quantity:'3'}),'second ship');
- await ok(trade(buyer,'receive',{order_id:second,quantity:'1'}),'one accepted');
+ const secondReceipt=randomUUID();
+ await ok(trade(buyer,'receive',{order_id:second,quantity:'1',request_id:secondReceipt}),'one accepted');
  const refuses={kind:'logistics-discrepancy-report',order_id:second,request_id:randomUUID(),refused_quantity:'1',reason:'Carton endommagé'};
  assert.equal((await seller.op('network-delivery-document',refuses)).status,403);
- const refused=await ok(buyer.op('network-delivery-document',refuses),'buyer reports genuine refused quantity');
+ if(android){
+  await screen(buyer,'retailerRefusesOneUnitAndIssuesTypedReceiptFromAcceptedEvent',second);
+  const id=psql(`select discrepancy_id from bootik.bk_b2b_logistics_discrepancies where order_id='${second}';`);
+  assert.match(id,/^[0-9a-f-]{36}$/);
+  refuses.request_id=id;
+  const issued=(await ok(doc(buyer,'order-documents',{order_id:second}),'Android-issued typed BR')).logistics_documents;
+  assert.equal(issued.length,1);assert.equal(issued[0].document_type,'br');
+  assert.equal(issued[0].event_id,secondReceipt);assert.equal(Number(issued[0].lines[0].quantity),1);
+  assert.equal(issued[0].fiscal,false);
+ }
+ const refused=await ok(buyer.op('network-delivery-document',refuses),'buyer reports or replays genuine refused quantity');
  assert.equal(Number(refused.accepted_to_date),1);assert.equal(Number(refused.shipped_to_date),3);assert.equal(Number(refused.refused_quantity),1);
  assert.equal(refused.status,'refused');
  assert.deepEqual(await ok(buyer.op('network-delivery-document',refuses),'identical refusal replay'),refused);
