@@ -315,10 +315,21 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
   ui.onNodeWithTag("grillad.navigation.tab.Préparations").performClick()
   ui.onNodeWithTag("grillad.navigation.destination.Préparations").assertExists()
+  // One system Back must pop a route, not an obsolete search keyboard.
+  ui.waitUntil(10000){
+   var hidden=false
+   ui.activityRule.scenario.onActivity{activity->
+    val insets=androidx.core.view.ViewCompat.getRootWindowInsets(activity.window.decorView)
+    hidden=insets!=null&&!insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+   }
+   hidden
+  }
   ui.waitForIdle()
+  stage("NAVIGATION_PREPARATION_IME_CLOSED")
   InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
   ui.waitUntil(10000){ui.onAllNodesWithTag("grillad.navigation.destination.Accueil").fetchSemanticsNodes().size==1}
   ui.onNodeWithTag("grillad.navigation.destination.Accueil").assertExists()
+  stage("NAVIGATION_SYSTEM_BACK_PASS")
   ui.onNodeWithTag("grillad.navigation.menu").performClick()
   ui.onNodeWithTag("grillad.navigation.drawer.Profil").assertExists()
   ui.onNodeWithTag("grillad.navigation.drawer.Paramètres").assertExists()
