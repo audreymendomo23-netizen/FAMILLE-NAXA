@@ -22,7 +22,7 @@ dependencies { implementation("com.google.zxing:core:3.5.3"); implementation("io
 val commercialRelease=providers.environmentVariable("GRILLAD_COMMERCIAL_RELEASE").orElse("").get()=="1"
 if(commercialRelease){
  require(System.getenv("GITHUB_ACTIONS")=="true"&&System.getenv("GITHUB_REPOSITORY")=="audreymendomo23-netizen/FAMILLE-NAXA"&&System.getenv("GITHUB_REF")=="refs/heads/work/grillad-foundation-20261127"){"GRILLAD_RELEASE_CI_ONLY"}
- val sha=System.getenv("GITHUB_SHA").orEmpty()
+ val sha=providers.exec{commandLine("git","rev-parse","HEAD")}.standardOutput.asText.get().trim()
  require(Regex("[a-f0-9]{40}").matches(sha)&&System.getenv("GRILLAD_QUALIFIED_SHA")==sha){"GRILLAD_RELEASE_SHA_NOT_QUALIFIED"}
  require(grilladDistribution&&!grilladLocalRecipe&&grilladUrl.isNotBlank()&&grilladKey.isNotBlank()&&listOf(fcmProject,fcmSender,fcmApp,fcmKey).all{it.isNotBlank()}){"GRILLAD_RELEASE_CONNECTED_CONFIG_REQUIRED"}
  val code=System.getenv("GRILLAD_RELEASE_VERSION_CODE")?.toIntOrNull()
