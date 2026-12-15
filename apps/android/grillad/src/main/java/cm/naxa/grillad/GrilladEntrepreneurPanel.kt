@@ -29,11 +29,14 @@ private fun entrepreneurAmount(value:JSONObject?,key:String):String =
  }
  if(role=="owner")GrilladActionPanel(tr("Politique financière"),financeOpen,{financeOpen=!financeOpen},enabled=enabled){
   GrilladFinancialPolicyEditor(enabled,tr,request)
+  GrilladEnvelopesPanel(enabled,request)
  }
  if(role in listOf("owner","manager","seller"))GrilladActionPanel(tr(if(role=="owner")"Rémunérations et commissions" else "Mes conditions de rémunération"),compensationOpen,{compensationOpen=!compensationOpen},enabled=enabled){
   GrilladCompensationEditor(role,user,data,enabled,tr,request)
   GrilladCommissionStatementPanel(enabled,request)
  }
+ GrilladRosterPanel(role,user,data,enabled,request)
+ GrilladPayrollPanel(role,user,data,enabled,request)
  if(role=="owner"&&data.optJSONObject("pilotage")?.optBoolean("network_allowed")==true){
   GrilladNetworkGoalsPanel(enabled,request)
  }
