@@ -34,6 +34,19 @@ class NativeConnectedRecipeTest {
    val until=android.os.SystemClock.elapsedRealtime()+20000
    while(!systemCredentialVisible()&&android.os.SystemClock.elapsedRealtime()<until)android.os.SystemClock.sleep(200)
    assertTrue("Android system credential window required",systemCredentialVisible())
+   // The system window can appear before its PIN field is ready. Confirm stable input focus, not only its package.
+   val readyUntil=android.os.SystemClock.elapsedRealtime()+10000
+   var inputReady=false
+   while(android.os.SystemClock.elapsedRealtime()<readyUntil){
+    val root=automation.rootInActiveWindow
+    val focused=root?.findFocus(android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT)
+    if(systemCredentialVisible()&&focused!=null&&(focused.isEditable||focused.isPassword)){inputReady=true;break}
+    android.os.SystemClock.sleep(100)
+   }
+   // Some Keyguard PIN layouts expose keypad buttons rather than an editable accessibility node.
+   // Preserve the real system authentication and report which layout was observed; never inject a success.
+   stage(if(inputReady)"NATIVE_DEVICE_INPUT_FOCUSED" else "NATIVE_DEVICE_SYSTEM_KEYPAD_LAYOUT")
+   assertTrue("Android credential window must remain foreground",systemCredentialVisible())
   }
   fun shell(command:String){android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).use{it.readBytes()}}
   open()
@@ -50,6 +63,7 @@ class NativeConnectedRecipeTest {
   // Do not use an injected app callback or fake a successful activity result.
   shell("input text 482619")
   shell("input keyevent KEYCODE_ENTER")
+  stage("NATIVE_DEVICE_CREDENTIAL_SUBMITTED")
   // The Android credential activity owns the foreground until the real result returns.
   // A missing Compose hierarchy during that handoff is NOT a successful unlock.
   val appPackage=InstrumentationRegistry.getInstrumentation().targetContext.packageName
@@ -333,7 +347,10 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsSelected()
   stage("WORKSPACE_SEMANTICS_PASS")
   stage("COMMERCE_SEARCH_PASS")
-  ui.onNodeWithTag("grillad.commerce.search").performScrollTo().assertIsDisplayed()
+  ui.onNodeWithTag("grillad.commerce.search").performScrollTo()
+  // Require visibility after the actual IME/layout transition; the assertion remains mandatory.
+  ui.waitUntil(10000){runCatching{ui.onNodeWithTag("grillad.commerce.search").assertIsDisplayed()}.isSuccess}
+  ui.onNodeWithTag("grillad.commerce.search").assertIsDisplayed()
   captureAuth("grillad-workspace-sales-search.png")
   val detailCards=ui.onAllNodes(SemanticsMatcher("product detail action"){node->
    val tag=androidx.compose.ui.semantics.SemanticsProperties.TestTag
