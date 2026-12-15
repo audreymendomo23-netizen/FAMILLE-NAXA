@@ -289,6 +289,10 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Array.isArray(body.rules)||body.rules.length>20||!body.rules.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&Object.keys(r).length===3&&typeof r.item==='string'&&uuid.test(r.item)&&Number.isSafeInteger(r.min)&&Number.isSafeInteger(r.max)&&r.min>=0&&r.max>=1&&r.max<=100&&r.min<=r.max)):body.rules!=null)return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
    return upstream(await post('/rest/v1/rpc/grillad_garnish_rules',{...scope,p_primary_item:body.primary_item,p_revision:write?body.revision:null,p_rules:write?body.rules:null},token));
   }
+  if(body.action==='commission_sale'){
+   if(typeof body.sale!=='string'||!uuid.test(body.sale)||(Object.hasOwn(body,'confirm')&&typeof body.confirm!=='boolean'))return reply(400,{error:'GRILLAD_COMPENSATION_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_commission_sale',{...scope,p_sale:body.sale,p_confirm:body.confirm===true},token));
+  }
   // Configuration is distinct from payouts; the RPC itself enforces owner/self permissions.
   if(body.action==='financial_policy'||body.action==='compensation_rule'){
    const write=body.revision!=null, employee=body.action==='compensation_rule';
