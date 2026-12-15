@@ -62,10 +62,21 @@ create table grillad_private.garnish_baskets(
 alter table grillad_private.garnish_baskets enable row level security;
 revoke all on grillad_private.garnish_baskets from public,anon,authenticated;
 
+-- One immutable allocation per composition; no second stock or receipt ledger.
+create table grillad_private.garnish_basket_allocations(
+ org uuid not null,site uuid not null,event uuid not null,position integer not null check(position between 1 and 10),
+ primary_item uuid not null,revision integer not null,allocation jsonb not null,
+ primary key(org,site,event,position),
+ foreign key(org,site,event) references grillad_private.garnish_baskets(org,site,event),
+ foreign key(org,site,primary_item,revision) references grillad_private.garnish_rule_versions(org,site,primary_item,revision)
+);
+alter table grillad_private.garnish_basket_allocations enable row level security;
+revoke all on grillad_private.garnish_basket_allocations from public,anon,authenticated;
+
 create function grillad_private.sell_garnish_basket(p_org uuid,p_site uuid,p_event uuid,p_payload jsonb)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
 declare r text;u uuid:=auth.uid();old grillad_private.garnish_baskets%rowtype;v grillad_private.garnish_rule_versions%rowtype;
- main jsonb;side jsonb;rule jsonb;primary_id uuid;side_id uuid;main_qty bigint;side_qty bigint;actual_qty bigint;rev integer;lines jsonb;result jsonb;seen uuid[]:='{}';
+ main jsonb;side jsonb;rule jsonb;primary_id uuid;side_id uuid;main_qty bigint;side_qty bigint;actual_qty bigint;rev integer;lines jsonb;result jsonb;seen uuid[]:='{}';original_payload jsonb:=p_payload;compositions jsonb;composition jsonb;all_lines jsonb:='[]';allocations jsonb:='[]';first_primary uuid;first_revision integer;
 begin
  r:=grillad_private.scope(p_org,p_site);
  if coalesce(r,'') not in ('owner','manager','seller') then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
@@ -79,6 +90,17 @@ begin
   return old.result;
  end if;
  if exists(select 1 from grillad_private.events where org=p_org and site=p_site and id=p_event) then raise exception 'GRILLAD_REPLAY_CONFLICT' using errcode='22023';end if;
+ if original_payload?'compositions' then
+  if not(original_payload ?& array['compositions','received']) or exists(select 1 from jsonb_object_keys(original_payload) k where k not in ('compositions','received','method')) or jsonb_typeof(original_payload->'compositions') is distinct from 'array' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+  compositions:=original_payload->'compositions';
+  if jsonb_array_length(compositions) not between 1 and 10 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ else
+  compositions:=jsonb_build_array(original_payload-'received'-'method');
+ end if;
+ for composition in select value from jsonb_array_elements(compositions) loop
+  if jsonb_typeof(composition) is distinct from 'object' or exists(select 1 from jsonb_object_keys(composition) k where k not in ('primary','sides','revision')) then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+  p_payload:=composition||jsonb_build_object('received',original_payload->'received','method',coalesce(original_payload->'method','"cash"'::jsonb));
+  seen:='{}';
  if not(p_payload ?& array['primary','sides','revision','received']) or exists(select 1 from jsonb_object_keys(p_payload) k where k not in ('primary','sides','revision','received','method')) or jsonb_typeof(p_payload->'primary') is distinct from 'object' or jsonb_typeof(p_payload->'sides') is distinct from 'array' or jsonb_typeof(p_payload->'revision') is distinct from 'number' or (p_payload->>'revision') !~ '^[0-9]{1,10}$' or jsonb_typeof(p_payload->'received') is distinct from 'number' or (p_payload->>'received') !~ '^[0-9]{1,17}$' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
  if jsonb_array_length(p_payload->'sides')>19 or (p_payload->>'revision')::bigint not between 1 and 2147483647 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
  if p_payload?'method' and (jsonb_typeof(p_payload->'method') is distinct from 'string' or p_payload->>'method' not in ('cash','mtn_momo','orange_money')) then raise exception 'GRILLAD_PAYMENT_METHOD' using errcode='22023';end if;
@@ -105,10 +127,20 @@ begin
   select coalesce(sum((e->>'qty')::bigint),0) into actual_qty from jsonb_array_elements(p_payload->'sides') e where (e->>'item')::uuid=(rule->>'item')::uuid;
   if actual_qty<main_qty*(rule->>'min')::bigint or actual_qty>main_qty*(rule->>'max')::bigint then raise exception 'GRILLAD_GARNISH_QUANTITY' using errcode='22023';end if;
  end loop;
- lines:=jsonb_build_array(main)||(p_payload->'sides');
- result:=public.grillad_action(p_org,p_site,p_event,'sell_basket',jsonb_build_object('lines',lines,'received',p_payload->'received','method',coalesce(p_payload->>'method','cash')));
- result:=result||jsonb_build_object('primary_item',primary_id,'garnish_revision',rev,'association_confirmed',true);
- insert into grillad_private.garnish_baskets(org,site,event,actor,primary_item,revision,request,result) values(p_org,p_site,p_event,u,primary_id,rev,p_payload,result);
+  if first_primary is null then first_primary:=primary_id;first_revision:=rev;end if;
+  allocations:=allocations||jsonb_build_array(composition);
+  all_lines:=all_lines||jsonb_build_array(main)||(p_payload->'sides');
+  if jsonb_array_length(all_lines)>20 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ end loop;
+ -- A single sale and receipt. Shared garnishes are allocated in the original composition and summed only for stock/cash.
+ if exists(select 1 from jsonb_array_elements(all_lines) z group by (z->>'item')::uuid having count(distinct (z->>'price')::bigint)>1) then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ select jsonb_agg(jsonb_build_object('item',q.item,'qty',q.qty,'price',q.price) order by q.item) into lines from
+ (select (z->>'item')::uuid item,sum((z->>'qty')::bigint) qty,min((z->>'price')::bigint) price from jsonb_array_elements(all_lines) z group by (z->>'item')::uuid) q;
+ result:=public.grillad_action(p_org,p_site,p_event,'sell_basket',jsonb_build_object('lines',lines,'received',original_payload->'received','method',coalesce(original_payload->>'method','cash')));
+ result:=result||jsonb_build_object('primary_item',first_primary,'garnish_revision',first_revision,'association_confirmed',true,'compositions',allocations);
+ insert into grillad_private.garnish_baskets(org,site,event,actor,primary_item,revision,request,result) values(p_org,p_site,p_event,u,first_primary,first_revision,original_payload,result);
+ insert into grillad_private.garnish_basket_allocations(org,site,event,position,primary_item,revision,allocation)
+ select p_org,p_site,p_event,n::integer,(c->'primary'->>'item')::uuid,(c->>'revision')::integer,c from jsonb_array_elements(allocations) with ordinality as a(c,n);
  return result;
 end $fn$;
 create function public.grillad_sell_garnish_basket(p_org uuid,p_site uuid,p_event uuid,p_payload jsonb)
