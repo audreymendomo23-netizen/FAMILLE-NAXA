@@ -81,19 +81,23 @@ private fun entrepreneurAmount(value:JSONObject?,key:String):String =
    val today=r.optString("service_day")
    val entries=rows(r.optJSONArray("days"))
    val current=entries.firstOrNull{it.optString("day")==today}
-   val target=r.optString("today_target_indicative").toLongOrNull()
+   val opening=r.optJSONObject("opening")
+   val hasOpeningContract=r.has("today_target_frozen")
+   val targetKey=if(hasOpeningContract)"today_target_frozen" else "today_target_indicative"
+   val target=r.optString(targetKey).toLongOrNull()
    val actual=current?.optString("actual")?.toLongOrNull()
    val goal=r.optString("amount").toLongOrNull()
    val cumulative=r.optString("confirmed_actual").toLongOrNull()
    GrilladOperationAmount(tr("Objectif mensuel"),entrepreneurAmount(r,"amount"))
    if(goal!=null&&cumulative!=null)GrilladObjectiveRing(cumulative,goal,tr)
-   GrilladAdaptiveMetrics(listOf(tr("Réalisé du mois") to entrepreneurAmount(r,"confirmed_actual"),tr("Reste du mois") to entrepreneurAmount(r,"remaining"),tr("Cible indicative du jour") to entrepreneurAmount(r,"today_target_indicative"),tr("Réalisé du jour") to entrepreneurAmount(current,"actual"),tr("Reste du jour") to (if(target==null||actual==null)"—" else "${(target-actual).coerceAtLeast(0)} F"),tr("Prochaine cible indicative") to entrepreneurAmount(r,"next_target_indicative")))
+   GrilladAdaptiveMetrics(listOf(tr("Réalisé du mois") to entrepreneurAmount(r,"confirmed_actual"),tr("Reste du mois") to entrepreneurAmount(r,"remaining"),tr(if(hasOpeningContract)"Cible figée du jour" else "Cible indicative du jour") to entrepreneurAmount(r,targetKey),tr("Réalisé du jour") to entrepreneurAmount(current,"actual"),tr("Reste du jour") to (if(target==null||actual==null)"—" else "${(target-actual).coerceAtLeast(0)} F"),tr("Prochaine cible indicative") to entrepreneurAmount(r,"next_target_indicative")))
    Text(tr("Jours de travail restants")+" : "+r.optInt("next_working_days"))
    if(!r.optBoolean("past_services_confirmed"))GrilladStatusBanner(tr("Données provisoires : services non clôturés ou incomplets."),warning=true)
+   if(hasOpeningContract&&opening?.optString("state")!="frozen")GrilladStatusBanner(tr(if(opening?.optString("state")=="rest_day")"Jour non travaillé : aucune cible." else "Cible d’ouverture non confirmée."),warning=opening?.optString("state")!="rest_day")
    Text(tr("Projection uniquement : les objectifs historiques ne sont pas réécrits."),style=MaterialTheme.typography.bodySmall)
    GrilladSectionTitle(tr("Évolution quotidienne"),compact=true)
    entries.filter{it.optString("day")<=today}.forEach{e->
-    GrilladSecondaryRow("Rapports",e.optString("day"),entrepreneurAmount(e,"actual")+" · "+tr(if(e.optBoolean("closed"))"Service clôturé" else "Provisoire"))
+    GrilladSecondaryRow("Rapports",e.optString("day"),entrepreneurAmount(e,"actual")+" · "+tr(if(e.optBoolean("closed"))"Service clôturé" else "Provisoire")+(e.optJSONObject("opening")?.let{g->" · "+tr("Cible figée du jour")+" : "+entrepreneurAmount(g,"target")} ?: ""))
    }
    val completed=entries.filter{it.optBoolean("closed")&&it.optString("actual").toLongOrNull()!=null}
    if(completed.size>=7){
