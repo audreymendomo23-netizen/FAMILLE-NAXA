@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import java.util.UUID
 import java.time.LocalDate
@@ -114,13 +115,21 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
   LaunchedEffect(authStage){accessScroll.scrollTo(0)}
   // Only the ordinary landscape login uses the adaptive container; portrait and other stages retain their existing composition.
   val landscapeLogin=authStage=="login"&&accessConfiguration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE
-  // Reuse the already qualified PIN-screen keyboard/viewport synchronization.
+  // Reveal the existing portrait CTA only for an explicit IME Done action.
+  // Typing, opt-in changes and unrelated recompositions must not compete for the scroll position.
   val loginActionViewport=remember{BringIntoViewRequester()}
-  var loginActionPlaced by remember(authStage){mutableStateOf(false)}
+  var loginActionPlaced by remember(authStage,landscapeLogin){mutableStateOf(false)}
+  var loginRevealRequested by remember(authStage,landscapeLogin){mutableStateOf(false)}
   val keyboardBottom=WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)
   val loginReady=authStage=="login"&&!busy&&phone.isNotBlank()&&password.isNotBlank()
-  LaunchedEffect(loginReady,keyboardBottom,loginActionPlaced,landscapeLogin){
-   if(loginReady&&loginActionPlaced&&!landscapeLogin&&keyboardBottom==0){withFrameNanos{};loginActionViewport.bringIntoView()}
+  LaunchedEffect(loginRevealRequested,loginReady,keyboardBottom,loginActionPlaced,landscapeLogin){
+   if(loginRevealRequested&&loginReady&&loginActionPlaced&&!landscapeLogin&&keyboardBottom==0){
+    // Let the IME resize settle and any active scroll finish before making one relocation.
+    withFrameNanos{}
+    withFrameNanos{}
+    snapshotFlow{!accessScroll.isScrollInProgress}.first{it}
+    try{loginActionViewport.bringIntoView()}finally{loginRevealRequested=false}
+   }
   }
   fun loginTrace(phase:String){if(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)android.util.Log.i("GRILLAD_RECIPE_STAGE",phase)}
   val primaryAction: @Composable ()->Unit = {
@@ -142,7 +151,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
     if(authStage=="invite"){OutlinedTextField(inviteRequest,{inviteRequest=it},label={Text(tr("Référence invitation"))},modifier=Modifier.fillMaxWidth(),singleLine=true);OutlinedTextField(inviteToken,{inviteToken=it},label={Text(tr("Code invitation"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true)}
     OutlinedTextField(phone,{phone=it},label={Text(tr(if(authStage=="invite")"Téléphone (+237…)" else if(authStage=="recovery")"Identifiant ou téléphone de récupération" else "Identifiant ou téléphone"))},modifier=Modifier.fillMaxWidth().testTag("grillad.auth.identifier"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(authStage=="invite")androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text))
     if(authStage!="recovery"){
-     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password,imeAction=if(authStage=="login")ImeAction.Done else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onDone={authFocus.clearFocus();authKeyboard?.hide()})else KeyboardActions.Default,trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
+     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password,imeAction=if(authStage=="login")ImeAction.Done else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onDone={if(loginReady&&!landscapeLogin)loginRevealRequested=true;authFocus.clearFocus();authKeyboard?.hide()})else KeyboardActions.Default,trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
      if(authStage=="first_use"){
       OutlinedTextField(firstUsePassword,{firstUsePassword=it},label={Text(tr("Créer un nouveau mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
       OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
