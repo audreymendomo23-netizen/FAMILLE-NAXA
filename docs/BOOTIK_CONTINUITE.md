@@ -1,5 +1,12 @@
 # BOOTIK — Document de continuité V1.1
 
+## Relève de clôture — 15/12/2026 (Douala)
+
+**Facture fiscale : émission non qualifiée, maintenue fermée.** Le [CGI 2026 officiel, art. 143](https://impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf#page=88) prévoit le passage par le système de suivi électronique de l’administration dans le cas visé pour la déduction de TVA. L’[art. 150](https://impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf#page=93) précise les mentions obligatoires des factures des assujettis. Le [portail officiel OTP/E-BILLING](https://otp.dgi.cm/) indique gérer les retenues à la source ; il ne constitue pas une preuve d’un canal d’émission de factures clients. Ne pas réutiliser un connecteur DSF ou assimiler la pièce B2B interne à une facture fiscale.
+
+- **Garde-fou vérifié, pas une qualification fiscale :** le [scénario HTTP BOOTIK B2B via RPC 130](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49412967589/job/152092953120) passe en environnement isolé. Les demandes fiscales sont refusées et la pièce interne reste inscrite avec le booléen `fiscal:false` à la persistance. Aucune émission réelle ni modification de la production.
+- **Pièces requises pour clôturer :** confirmer le régime de l’émetteur, obtenir la documentation et un environnement de qualification du canal autorisé par l’administration, puis vérifier l’acceptation des mentions applicables, le refus des cas invalides, l’idempotence et la rectification/avoir. Le test négatif existant ne remplace pas cette acceptation.
+
 ## Relève de qualification — 14/12/2026, 23 h 59 (Douala)
 
 **Candidat évalué :** `521c83e302a3ef7adce120e9cc79506e74ce6a55`, branche `work/bootik-n0-20261126`. [Campagne GitHub 49412967589](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49412967589) : **6/6 jobs**, **24 tests Android** sur émulateur. Il s’agit d’une qualification de candidat, pas d’un feu vert commercial.
