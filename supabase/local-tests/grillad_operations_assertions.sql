@@ -385,6 +385,69 @@ rollback to savepoint c01_pagination;
 release savepoint c01_pagination;
 select 'GRILLAD_CONNECT_C01_PAGINATION_PASS';
 
+-- C01 R2: exact contract of the inspected ZIPPLE registry, synthetic only in this rolled-back test.
+savepoint c01_zipple_registry;
+create table public.zp_tables(id uuid primary key,org_id uuid not null,site_id uuid not null,label text not null,qr_hash text not null unique);
+create table public.zp_table_sessions(id uuid primary key,table_id uuid not null,org_id uuid not null,site_id uuid not null,closed_at timestamptz);
+create table public.zp_guest_sessions(id uuid primary key,table_session_id uuid not null,org_id uuid not null,site_id uuid not null,token_hash text not null unique,expires_at timestamptz not null);
+create table public.zp_sites(id uuid primary key,org_id uuid not null,active boolean not null);
+create table public.zp_organizations(id uuid primary key,active boolean not null);
+create function public.zp_operational_plan(p_org uuid) returns text language sql stable as $fixture$select 'synthetic'::text where exists(select 1 from public.zp_organizations where id=p_org and active)$fixture$;
+insert into public.zp_organizations values('c3000000-0000-0000-0000-000000000001',true);
+insert into public.zp_sites values('c4000000-0000-0000-0000-000000000004','c3000000-0000-0000-0000-000000000001',true);
+insert into public.zp_tables values('c7000000-0000-0000-0000-000000000001','c3000000-0000-0000-0000-000000000001','c4000000-0000-0000-0000-000000000004','Table registre 12',repeat('f',64));
+insert into public.zp_table_sessions values('c7000000-0000-0000-0000-000000000002','c7000000-0000-0000-0000-000000000001','c3000000-0000-0000-0000-000000000001','c4000000-0000-0000-0000-000000000004',null);
+insert into public.zp_guest_sessions values
+ ('c7000000-0000-0000-0000-000000000003','c7000000-0000-0000-0000-000000000002','c3000000-0000-0000-0000-000000000001','c4000000-0000-0000-0000-000000000004',repeat('b',64),now()+interval '1 hour'),
+ ('c7000000-0000-0000-0000-000000000004','c7000000-0000-0000-0000-000000000002','c3000000-0000-0000-0000-000000000001','c4000000-0000-0000-0000-000000000004',repeat('c',64),now()+interval '1 hour');
+set role service_role;
+do $test$ declare l uuid:=current_setting('grillad.test.second_zipple')::uuid;q uuid:=gen_random_uuid();ticket jsonb;h text;h2 text;foreign_h text;scope text;lines jsonb:=jsonb_build_array(jsonb_build_object('item','c6000000-0000-0000-0000-000000000001','qty',1));begin
+ begin perform public.grillad_zipple_issue_ticket(repeat('0',64));raise exception 'unverified guest issued ticket';exception when insufficient_privilege then null;end;
+ ticket:=public.grillad_zipple_issue_ticket(repeat('b',64));
+ if ticket->>'partner_count' is distinct from '1' or (ticket->>'expires_at')::timestamptz>now()+interval '15 minutes' or ticket->>'ticket'!~'^[a-f0-9]{64}$' then raise exception 'invalid registry ticket';end if;
+ h:=encode(sha256(convert_to(ticket->>'ticket','UTF8')),'hex');
+ if h=repeat('f',64) or h=repeat('b',64) or jsonb_array_length(public.grillad_market_list(h)->'partners')<>1 or jsonb_array_length(public.grillad_market_list(repeat('f',64))->'partners')<>0 then raise exception 'raw QR or guest credential crossed boundary';end if;
+ scope:=public.grillad_market_request(h,l,'catalog',null,null)->>'resume_scope';
+ if scope is null or scope!~'^[a-f0-9]{64}$' then raise exception 'resume scope missing';end if;
+ if public.grillad_market_request(h,l,'submit',q,lines)->>'total' is distinct from '500' then raise exception 'registry order failed';end if;
+ h2:=encode(sha256(convert_to(public.grillad_zipple_issue_ticket(repeat('b',64))->>'ticket','UTF8')),'hex');
+ if h2=h or public.grillad_market_request(h2,l,'catalog',null,null)->>'resume_scope' is distinct from scope or public.grillad_market_request(h2,l,'status',q,null)->>'id' is distinct from q::text or public.grillad_market_request(h2,l,'submit',q,lines)->>'id' is distinct from q::text then raise exception 'ticket renewal lost order or resume';end if;
+ foreign_h:=encode(sha256(convert_to(public.grillad_zipple_issue_ticket(repeat('c',64))->>'ticket','UTF8')),'hex');
+ if public.grillad_market_request(foreign_h,l,'catalog',null,null)->>'resume_scope' is not distinct from scope then raise exception 'guest resume scope collision';end if;
+ begin perform public.grillad_market_request(foreign_h,l,'status',q,null);raise exception 'cross guest status accepted';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_market_request(foreign_h,l,'submit',q,lines);raise exception 'cross guest replay accepted';exception when insufficient_privilege then null;end;
+ perform set_config('grillad.test.registry_order',q::text,true);
+ perform set_config('grillad.test.registry_ticket',h,true);
+ perform set_config('grillad.test.registry_renewed_ticket',h2,true);
+end $test$;
+reset role;
+set role authenticated;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;v jsonb;begin
+ select x into v from jsonb_array_elements(public.grillad_connect_page(o,s,0,'active',current_setting('grillad.test.second_zipple')::uuid)->'orders') x where x->>'id'=current_setting('grillad.test.registry_order');
+ if v->>'table_label' is distinct from 'Table registre 12' or v->>'table_verified' is distinct from 'true' or v?'origin_guest_ref' or v?'zipple_source_hash' then raise exception 'registry provenance not visible or secret exposed';end if;
+ begin perform public.grillad_zipple_issue_ticket(repeat('b',64));raise exception 'authenticated direct ticket issue';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+-- Expiry, QR rotation, and closure revoke authorization without editing existing orders.
+update grillad_private.connect_table_pairs set partner_ticket_expires_at=now()-interval '1 second' where zipple_hash=current_setting('grillad.test.registry_ticket');
+update public.zp_tables set qr_hash=repeat('e',64) where id='c7000000-0000-0000-0000-000000000001';
+set role service_role;
+do $test$ declare l uuid:=current_setting('grillad.test.second_zipple')::uuid;begin
+ if jsonb_array_length(public.grillad_market_list(current_setting('grillad.test.registry_ticket'))->'partners')<>0 or jsonb_array_length(public.grillad_market_list(current_setting('grillad.test.registry_renewed_ticket'))->'partners')<>0 then raise exception 'expired or rotated ticket still available';end if;
+ begin perform public.grillad_market_request(current_setting('grillad.test.registry_renewed_ticket'),l,'status',current_setting('grillad.test.registry_order')::uuid,null);raise exception 'rotated ticket still authorized';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+update public.zp_table_sessions set closed_at=now() where id='c7000000-0000-0000-0000-000000000002';
+set role service_role;
+do $test$ begin
+ begin perform public.grillad_zipple_issue_ticket(repeat('b',64));raise exception 'closed table issued ticket';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+rollback to savepoint c01_zipple_registry;
+release savepoint c01_zipple_registry;
+select 'GRILLAD_CONNECT_C01_ZIPPLE_REGISTRY_PASS';
+
+
 
 
 -- A second renewal request with an expired intent is a fixture, not a real debit.
