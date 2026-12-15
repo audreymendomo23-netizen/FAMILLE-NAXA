@@ -7,6 +7,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -86,6 +88,12 @@ internal fun grilladEditorialParallax(scrollPx:Float,heightPx:Float):Float =
  var detailId by remember{mutableStateOf<String?>(null)}
  var returnScroll by remember{mutableIntStateOf(0)}
  val detailAnchor=remember{BringIntoViewRequester()}
+ val searchAnchor=remember{BringIntoViewRequester()}
+ val ime=WindowInsets.ime
+ val density=LocalDensity.current
+ var clearEpoch by remember{mutableIntStateOf(0)}
+ // Wait for the keyboard's actual inset transition, then keep the cleared search in view.
+ LaunchedEffect(clearEpoch){if(clearEpoch>0){withTimeoutOrNull(1500){snapshotFlow{ime.getBottom(density)}.first{it==0}};withFrameNanos{};searchAnchor.bringIntoView()}}
  val shown=remember(items,query,filter){items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,filter)}}
  val chosen=items.firstOrNull{it.optString("id")==selected}
  val currentDetail=items.firstOrNull{it.optString("id")==detailId}
@@ -97,7 +105,7 @@ internal fun grilladEditorialParallax(scrollPx:Float,heightPx:Float):Float =
  val grid:@Composable (@Composable (String)->Modifier)->Unit={photoModifier->
   Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
    GrilladSectionTitle(tr("Choisir un article"),compact=true)
-   OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus();keyboard?.hide()}){Text(tr("Effacer"))}})
+   OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().bringIntoViewRequester(searchAnchor).testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus(force=true);keyboard?.hide();clearEpoch++}){Text(tr("Effacer"))}})
    Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
     FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
     families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}
