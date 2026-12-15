@@ -52,7 +52,14 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  val navPolicy=remember(site?.optString("role"),soloOwner){GrilladNavigationPolicy(site?.optString("role"),soloOwner)}
  val page=history.lastOrNull()?.takeIf(navPolicy::permits)?:"Accueil"
  LaunchedEffect(site?.optString("role"),site?.optString("site")){history=listOf("Accueil")}
- fun navigate(value:String){history=grilladNavigate(history,value,navPolicy)}
+ // Leave the previous destination's text focus and IME before changing routes.
+ // Otherwise a system Back can be consumed by the keyboard instead of the navigation stack.
+ val navigationFocus=androidx.compose.ui.platform.LocalFocusManager.current
+ val navigationKeyboard=androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+ fun navigate(value:String){
+  val next=grilladNavigate(history,value,navPolicy)
+  if(next!=history){navigationFocus.clearFocus();navigationKeyboard?.hide();history=next}
+ }
  fun resetNavigation(){history=listOf("Accueil")}
  var period by remember{mutableStateOf("jour")}
  var name by remember(page,site){mutableStateOf("")};var amount by remember(page,site){mutableStateOf("")};var cost by remember(page,site){mutableStateOf("")};var selected by remember(page,site){mutableStateOf("")};var family by remember(page){mutableStateOf(families.first())};var reason by remember(page,site){mutableStateOf("")}
