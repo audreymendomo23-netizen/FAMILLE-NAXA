@@ -510,5 +510,10 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Aucune modification planifiée." -> if(locale=="en")"No scheduled changes." else key
  "En attente" -> if(locale=="en")"Pending" else key
  "Remise" -> if(locale=="en")"Handed over" else key
+ "Diminuer la quantité" -> if(locale=="en")"Decrease quantity" else key
+ "Augmenter la quantité" -> if(locale=="en")"Increase quantity" else key
+ "Réduire la photo" -> if(locale=="en")"Reduce photo" else key
+ "Photo agrandie" -> if(locale=="en")"Expanded photo" else key
+ "Photo réduite" -> if(locale=="en")"Reduced photo" else key
  else -> key
 }
