@@ -204,7 +204,10 @@ begin
  select * into pair from grillad_private.connect_table_pairs where link=l.id and zipple_hash=p_table and enabled;
  if not found then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
  case p_action
- when 'catalog' then return grillad_private.connect_public_catalog(l.token_hash);
+ when 'catalog' then
+  result:=grillad_private.connect_public_catalog(l.token_hash);
+  if pair.zipple_guest_id is not null then result:=result||jsonb_build_object('resume_scope',encode(sha256(convert_to('grillad-guest-resume:'||pair.zipple_guest_id::text||':'||l.id::text,'UTF8')),'hex'));end if;
+  return result;
  when 'design' then return grillad_private.menu_design_public(l.token_hash);
  when 'submit' then
   perform pg_advisory_xact_lock(hashtextextended(l.org::text||':'||l.site::text,0));
@@ -339,11 +342,11 @@ language sql stable security definer set search_path=pg_catalog as $fn$
 $fn$;
 create function grillad_private.zipple_issue_ticket(p_guest_hash text) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $fn$
-declare z record;l record;ticket text;ticket_hash text;expiry timestamptz;n integer:=0;
+declare source_row record;l record;ticket text;ticket_hash text;expiry timestamptz;n integer:=0;
 begin
  if p_guest_hash is null or p_guest_hash!~'^[0-9a-f]{64}$' then raise exception 'GRILLAD_PAIR_INPUT' using errcode='22023';end if;
  -- Identical scope constraints to ZIPPLE's existing zp_guest_menu; no client-provided table/label.
- select t.table_id,z.org_id,z.site_id,z.label,z.qr_hash,g.id as guest_id,g.expires_at into z
+ select t.table_id,z.org_id,z.site_id,z.label,z.qr_hash,g.id as guest_id,g.expires_at into source_row
  from public.zp_guest_sessions g
  join public.zp_table_sessions t on t.id=g.table_session_id and t.org_id=g.org_id and t.site_id=g.site_id and t.closed_at is null
  join public.zp_tables z on z.id=t.table_id and z.org_id=t.org_id and z.site_id=t.site_id
@@ -351,18 +354,18 @@ begin
  join public.zp_organizations o on o.id=g.org_id and o.active
  where g.token_hash=p_guest_hash and g.expires_at>now() and public.zp_operational_plan(g.org_id) is not null for update of g;
  if not found then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
- if z.label is null or length(btrim(z.label)) not between 1 and 80 or z.label ~ '[[:cntrl:]]' then raise exception 'GRILLAD_TABLE_LABEL' using errcode='22023';end if;
- if (select count(distinct zipple_hash) from grillad_private.connect_table_pairs where zipple_guest_id=z.guest_id and partner_ticket_expires_at>now())>=10 then raise exception 'GRILLAD_TICKET_LIMIT' using errcode='22023';end if;
- expiry:=least(now()+interval '15 minutes',z.expires_at);
+ if source_row.label is null or length(btrim(source_row.label)) not between 1 and 80 or source_row.label ~ '[[:cntrl:]]' then raise exception 'GRILLAD_TABLE_LABEL' using errcode='22023';end if;
+ if (select count(distinct zipple_hash) from grillad_private.connect_table_pairs where zipple_guest_id=source_row.guest_id and partner_ticket_expires_at>now())>=10 then raise exception 'GRILLAD_TICKET_LIMIT' using errcode='22023';end if;
+ expiry:=least(now()+interval '15 minutes',source_row.expires_at);
  ticket:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');
  ticket_hash:=encode(sha256(convert_to(ticket,'UTF8')),'hex');
  if exists(select 1 from public.zp_tables where qr_hash=ticket_hash) or exists(select 1 from grillad_private.connect_table_pairs where zipple_hash=ticket_hash) then raise exception 'GRILLAD_TICKET_COLLISION' using errcode='40001';end if;
  for l in select x.id,a.operator_id,a.partner_evidence from grillad_private.connect_links x
  join grillad_private.partner_approvals a on a.kind='zipple' and a.org=x.org and a.site=x.site and a.partner_org=x.zipple_org and a.partner_site=x.zipple_site
- where x.zipple_org=z.org_id and x.zipple_site=z.site_id and grillad_private.connect_active(x.id) order by x.id
+ where x.zipple_org=source_row.org_id and x.zipple_site=source_row.site_id and grillad_private.connect_active(x.id) order by x.id
  loop
   if not grillad_private.connect_pair_set(l.id,ticket_hash,l.operator_id,l.partner_evidence,true) then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
-  update grillad_private.connect_table_pairs set table_ref=z.table_id,verified_table_label=btrim(z.label),zipple_table_id=z.table_id,zipple_source_hash=z.qr_hash,zipple_guest_id=z.guest_id,partner_ticket_expires_at=expiry where link=l.id and zipple_hash=ticket_hash;
+  update grillad_private.connect_table_pairs set table_ref=source_row.table_id,verified_table_label=btrim(source_row.label),zipple_table_id=source_row.table_id,zipple_source_hash=source_row.qr_hash,zipple_guest_id=source_row.guest_id,partner_ticket_expires_at=expiry where link=l.id and zipple_hash=ticket_hash;
   n:=n+1;
  end loop;
  if n=0 then raise exception 'GRILLAD_PARTNER_UNAVAILABLE' using errcode='42501';end if;
