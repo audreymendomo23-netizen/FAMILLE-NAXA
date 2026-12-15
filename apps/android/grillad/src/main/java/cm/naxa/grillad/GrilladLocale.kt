@@ -515,5 +515,29 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Réduire la photo" -> if(locale=="en")"Reduce photo" else key
  "Photo agrandie" -> if(locale=="en")"Expanded photo" else key
  "Photo réduite" -> if(locale=="en")"Reduced photo" else key
+ "Achats et intrants reçus" -> if(locale=="en")"Purchases and supplies received" else key
+ "Registre documentaire : aucun mouvement de caisse ni coût de vente automatique." -> if(locale=="en")"Record only: no automatic cash movement or cost of sales." else key
+ "Nouvelle réception" -> if(locale=="en")"New delivery received" else key
+ "Fournisseur" -> if(locale=="en")"Supplier" else key
+ "Intrant reçu" -> if(locale=="en")"Supply received" else key
+ "Unité d’achat" -> if(locale=="en")"Purchase unit" else key
+ "Quantité reçue" -> if(locale=="en")"Quantity received" else key
+ "Montant achat FCFA" -> if(locale=="en")"Purchase amount (FCFA)" else key
+ "Référence achat" -> if(locale=="en")"Purchase reference" else key
+ "Enregistrer la réception" -> if(locale=="en")"Record receipt" else key
+ "Historique des achats" -> if(locale=="en")"Purchase history" else key
+ "Aucun achat enregistré." -> if(locale=="en")"No recorded purchases." else key
+ "Coût indicatif" -> if(locale=="en")"Indicative cost" else key
+ "Annulé" -> if(locale=="en")"Cancelled" else key
+ "Motif d’annulation achat" -> if(locale=="en")"Purchase cancellation reason" else key
+ "Annuler l’achat" -> if(locale=="en")"Cancel purchase" else key
+ "Aucun dossier disponible." -> if(locale=="en")"No tickets available." else key
+ "Référence de paiement" -> if(locale=="en")"Payment reference" else key
+ "Abonnement uniquement : règlement externe, preuve de débit et vérification indépendante du crédit. Aucun débit automatique." -> if(locale=="en")"Subscription only: external payment, debit evidence and independent credit verification. No automatic debit." else key
+ "Aucun débit effectué" -> if(locale=="en")"No debit made" else key
+ "Canal enregistré" -> if(locale=="en")"Recorded payment channel" else key
+ "Référence" -> if(locale=="en")"Reference" else key
+ "Bénéficiaire" -> if(locale=="en")"Beneficiary" else key
+ "Créer la référence de paiement" -> if(locale=="en")"Create payment reference" else key
  else -> key
 }
