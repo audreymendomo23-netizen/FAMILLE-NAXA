@@ -225,7 +225,7 @@ revoke all on grillad_private.payroll_awards from public,anon,authenticated;
 
 create function grillad_private.payroll_award(p_org uuid,p_site uuid,p_employee uuid,p_kind text,p_start date,p_end date,p_event uuid default null,p_expected bigint default null)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
-declare r text;v grillad_private.compensation_rule_versions%rowtype;g grillad_private.monthly_goal_versions%rowtype;t grillad_private.team_bonus_versions%rowtype;a grillad_private.payroll_awards%rowtype;roster jsonb;d date;m date;lo timestamptz;hi timestamptz;actual bigint;amount bigint;planned int:=0;worked int:=0;complete boolean:=true;obs text;idx int;n int;evidence jsonb;state text:='review_required';
+declare r text;v grillad_private.compensation_rule_versions%rowtype;g grillad_private.monthly_goal_versions%rowtype;t grillad_private.team_bonus_versions%rowtype;a grillad_private.payroll_awards%rowtype;roster jsonb;d date;m date;lo timestamptz;hi timestamptz;actual bigint;amount bigint;planned int:=0;worked int:=0;complete boolean:=true;obs text;idx int;n int;award_evidence jsonb;state text:='review_required';
 begin
  r:=grillad_private.scope(p_org,p_site);
  if r not in ('owner','manager','seller') or (r<>'owner' and p_employee is distinct from auth.uid()) or not grillad_private.planned_employee(p_org,p_site,p_employee) then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
@@ -259,7 +259,7 @@ begin
    if obs is null then complete:=false;elsif obs='worked' then planned:=planned+1;worked:=worked+1;elsif obs in ('pending','incomplete','absence_to_review','unplanned','excused') then planned:=planned+1;complete:=false;end if;
   end loop;
   if complete then amount:=case when worked>0 then v.fixed_amount else 0 end;state:='ready';end if;
-  evidence:=jsonb_build_object('rule_revision',v.revision,'period',v.fixed_period,'planned_days',planned,'worked_days',worked,'absence_policy','unresolved_absence_requires_review');
+  award_evidence:=jsonb_build_object('rule_revision',v.revision,'period',v.fixed_period,'planned_days',planned,'worked_days',worked,'absence_policy','unresolved_absence_requires_review');
  else
   select * into g from grillad_private.monthly_goal_versions where org=p_org and site=p_site and subject=case when p_kind='collective_bonus' then 'site' else p_employee::text end and month_start=p_start and changed_at<hi order by revision desc limit 1;
   if not found or g.amount<=0 then return jsonb_build_object('state','goal_missing','amount',null,'paid',null);end if;
@@ -271,23 +271,23 @@ begin
    select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=p_employee and effective_from<=p_start and changed_at<=lo order by effective_from desc,revision desc limit 1;
    if not found then return jsonb_build_object('state','rule_missing','amount',null,'paid',null);end if;
    amount:=case when actual>=g.amount then v.objective_bonus else 0 end;
-   evidence:=jsonb_build_object('goal_revision',g.revision,'rule_revision',v.revision,'target',g.amount,'actual',actual);
+   award_evidence:=jsonb_build_object('goal_revision',g.revision,'rule_revision',v.revision,'target',g.amount,'actual',actual);
   else
    select * into t from grillad_private.team_bonus_versions where org=p_org and site=p_site and month_start=p_start and changed_at<hi order by revision desc limit 1;
    if not found then return jsonb_build_object('state','rule_missing','amount',null,'paid',null);end if;
    idx:=array_position(t.employees,p_employee);n:=cardinality(t.employees);
    if idx is null then return jsonb_build_object('state','not_eligible','amount',null,'paid',null);end if;
    amount:=case when actual>=g.amount then t.pool/n+case when idx<=t.pool%n then 1 else 0 end else 0 end;
-   evidence:=jsonb_build_object('goal_revision',g.revision,'team_revision',t.revision,'target',g.amount,'actual',actual,'pool',t.pool,'participants',n);
+   award_evidence:=jsonb_build_object('goal_revision',g.revision,'team_revision',t.revision,'target',g.amount,'actual',actual,'pool',t.pool,'participants',n);
   end if;
   state:='ready';
  end if;
  if p_event is not null then
-  if p_kind='collective_bonus' and exists(select 1 from grillad_private.payroll_awards z where z.org=p_org and z.site=p_site and z.kind=p_kind and z.period_start=p_start and z.period_end=p_end and z.evidence is distinct from evidence) then raise exception 'GRILLAD_PAYROLL_TEAM_REVIEW' using errcode='22023';end if;
+  if p_kind='collective_bonus' and exists(select 1 from grillad_private.payroll_awards z where z.org=p_org and z.site=p_site and z.kind=p_kind and z.period_start=p_start and z.period_end=p_end and z.evidence is distinct from award_evidence) then raise exception 'GRILLAD_PAYROLL_TEAM_REVIEW' using errcode='22023';end if;
   if state<>'ready' or amount is distinct from p_expected then raise exception 'GRILLAD_PAYROLL_REVIEW' using errcode='22023';end if;
-  insert into grillad_private.payroll_awards values(p_org,p_site,p_employee,p_kind,p_start,p_end,amount,evidence,p_event,auth.uid(),now());state:='approved';
+  insert into grillad_private.payroll_awards values(p_org,p_site,p_employee,p_kind,p_start,p_end,amount,award_evidence,p_event,auth.uid(),now());state:='approved';
  end if;
- return jsonb_build_object('state',state,'amount',amount,'evidence',evidence,'paid',null,'event',p_event);
+ return jsonb_build_object('state',state,'amount',amount,'evidence',award_evidence,'paid',null,'event',p_event);
 end $fn$;
 
 -- Public RPCs are invokers; private functions independently enforce scope.
