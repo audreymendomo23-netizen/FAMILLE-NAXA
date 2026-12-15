@@ -43,6 +43,21 @@ create table bootik.bk_b2b_logistics_documents (
  primary key(order_id,kind,source_id),
  check(jsonb_typeof(snapshot)='object' and snapshot->'fiscal' is not distinct from 'false'::jsonb)
 );
+create function bootik.bk_valid_logistics_logo(encoded text)
+returns boolean language plpgsql immutable strict set search_path=pg_catalog as $$
+declare raw bytea;
+begin
+ if length(encoded)>16384 or encoded !~ '^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$' then return false; end if;
+ raw:=decode(encoded,'base64');
+ if octet_length(raw) not between 33 and 12288 or substring(raw from 1 for 16)<>decode('89504e470d0a1a0a0000000d49484452','hex') then return false; end if;
+ return get_byte(raw,16)=0 and get_byte(raw,17)=0 and (get_byte(raw,18)*256+get_byte(raw,19)) between 1 and 384
+    and get_byte(raw,20)=0 and get_byte(raw,21)=0 and (get_byte(raw,22)*256+get_byte(raw,23)) between 1 and 384;
+exception when invalid_parameter_value then return false;
+end;
+$$;
+revoke all on function bootik.bk_valid_logistics_logo(text) from public,anon,authenticated;
+grant execute on function bootik.bk_valid_logistics_logo(text) to bootik_runtime;
+
 create table bootik.bk_b2b_logistics_signatures (
  document_no uuid primary key references bootik.bk_b2b_logistics_documents(document_no),
  signer uuid not null references auth.users(id),
@@ -84,21 +99,6 @@ end $driver$;
 revoke all on function bootik.bk_b2b_assert_driver(uuid,uuid,uuid,uuid,uuid) from public,anon,authenticated,service_role,bootik_runtime;
 
 -- Existing session, authorization and resource-scoping contracts are reused. No direct client execution.
-create function bootik.bk_valid_logistics_logo(encoded text)
-returns boolean language plpgsql immutable strict set search_path=pg_catalog as $$
-declare raw bytea;
-begin
- if length(encoded)>16384 or encoded !~ '^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$' then return false; end if;
- raw:=decode(encoded,'base64');
- if octet_length(raw) not between 33 and 12288 or substring(raw from 1 for 16)<>decode('89504e470d0a1a0a0000000d49484452','hex') then return false; end if;
- return get_byte(raw,16)=0 and get_byte(raw,17)=0 and (get_byte(raw,18)*256+get_byte(raw,19)) between 1 and 384
-    and get_byte(raw,20)=0 and get_byte(raw,21)=0 and (get_byte(raw,22)*256+get_byte(raw,23)) between 1 and 384;
-exception when invalid_parameter_value then return false;
-end;
-$$;
-revoke all on function bootik.bk_valid_logistics_logo(text) from public,anon,authenticated;
-grant execute on function bootik.bk_valid_logistics_logo(text) to bootik_runtime;
-
 create function bootik.bk_b2b_delivery_document(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p jsonb)
 returns jsonb language plpgsql security definer set search_path=pg_catalog,bootik as $fn$
 declare
