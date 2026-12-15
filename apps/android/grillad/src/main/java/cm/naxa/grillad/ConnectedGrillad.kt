@@ -16,6 +16,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -118,8 +120,10 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
   val accessConfiguration=androidx.compose.ui.platform.LocalConfiguration.current
   val accessFontScale=androidx.compose.ui.platform.LocalDensity.current.fontScale
   val compactAccess=accessFontScale>1.3f||accessConfiguration.screenHeightDp<600
-  val accessScroll=rememberScrollState()
-  LaunchedEffect(authStage){accessScroll.scrollTo(0)}
+  // Give each auth stage its own scroll state instead of issuing an asynchronous
+  // scroll-to-top that may race the first field focus after a lock or sign-out.
+  val accessScroll=key(authStage){rememberScrollState()}
+  val passwordFocus=remember{FocusRequester()}
   // Only the ordinary landscape login uses the adaptive container; portrait and other stages retain their existing composition.
   val landscapeLogin=authStage=="login"&&accessConfiguration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE
   // Reveal the existing portrait CTA only for an explicit IME Done action.
@@ -156,9 +160,9 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
     GrilladLiquidAccessHeading(authStage,tr(when(authStage){"invite"->"Première connexion";"first_use"->"Créer un nouveau mot de passe";"recovery"->"Mot de passe oublié";else->"Connexion"}))
     if(authStage!="login")Text(tr(when(authStage){"invite","first_use"->"Activez votre compte avec les informations reçues de votre administrateur.";"recovery"->"Saisissez votre identifiant ou téléphone. Votre demande sera examinée par l’administrateur.";else->"Accédez à votre espace de gestion."}),color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(authStage=="invite"){OutlinedTextField(inviteRequest,{inviteRequest=it},label={Text(tr("Référence invitation"))},modifier=Modifier.fillMaxWidth(),singleLine=true);OutlinedTextField(inviteToken,{inviteToken=it},label={Text(tr("Code invitation"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true)}
-    OutlinedTextField(phone,{phone=it},label={Text(tr(if(authStage=="invite")"Téléphone (+237…)" else if(authStage=="recovery")"Identifiant ou téléphone de récupération" else "Identifiant ou téléphone"))},modifier=Modifier.fillMaxWidth().testTag("grillad.auth.identifier"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(authStage=="invite")androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text))
+    OutlinedTextField(phone,{phone=it},label={Text(tr(if(authStage=="invite")"Téléphone (+237…)" else if(authStage=="recovery")"Identifiant ou téléphone de récupération" else "Identifiant ou téléphone"))},modifier=Modifier.fillMaxWidth().testTag("grillad.auth.identifier"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(authStage=="invite")androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text,imeAction=if(authStage=="login")ImeAction.Next else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onNext={passwordFocus.requestFocus()})else KeyboardActions.Default)
     if(authStage!="recovery"){
-     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password,imeAction=if(authStage=="login")ImeAction.Done else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onDone={if(loginReady&&!landscapeLogin)loginRevealRequested=true;authFocus.clearFocus();authKeyboard?.hide()})else KeyboardActions.Default,trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
+     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().focusRequester(passwordFocus).testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password,imeAction=if(authStage=="login")ImeAction.Done else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onDone={if(loginReady&&!landscapeLogin)loginRevealRequested=true;authFocus.clearFocus();authKeyboard?.hide()})else KeyboardActions.Default,trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
      if(authStage=="first_use"){
       OutlinedTextField(firstUsePassword,{firstUsePassword=it},label={Text(tr("Créer un nouveau mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
       OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
