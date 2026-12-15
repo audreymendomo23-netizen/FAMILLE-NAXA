@@ -188,11 +188,24 @@ do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;ot
  begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_build_array(jsonb_set(l->0,'{garnish_sides}','[]')));raise exception 'missing mandatory garnish accepted';exception when invalid_parameter_value then null;end;
  q:=gen_random_uuid();v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
  if v->>'total' is distinct from '2000' or public.grillad_market_request(repeat('6',64),e,'submit',q,l)->>'id' is distinct from q::text then raise exception 'QR composition total/replay';end if;
+ perform set_config('grillad.test.composed_order',q::text,true);
  if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),false) then raise exception 'first pair revoke';end if;
  if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>1 then raise exception 'revocation affected other partner';end if;
  if jsonb_array_length(public.grillad_market_request(repeat('6',64),other,'catalog',null,null)->'items')<>0 then raise exception 'cross-partner items leaked';end if;
 end $test$;
 reset role;
+-- Preparation queue retains the order's association even after the QR is revoked.
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q text:=current_setting('grillad.test.composed_order');v jsonb;begin
+ select x into v from jsonb_array_elements(public.grillad_connect_list(o,s)->'orders') x where x->>'id'=q;
+ if v is null or jsonb_array_length(v->'compositions') is distinct from 1 or v->'compositions'->0->>'primary_item' is distinct from current_setting('grillad.test.variant_item') or v->'compositions'->0->'sides'->>0 is distinct from 'c6000000-0000-0000-0000-000000000001' or v->'compositions'->0->>'revision' is distinct from '1' then raise exception 'preparation composition missing';end if;
+ if jsonb_array_length(v->'lines') is distinct from 2 or not exists(select 1 from jsonb_array_elements(v->'lines') x where x->>'item'='c6000000-0000-0000-0000-000000000001' and x->>'qty'='2' and x->>'price'='500') then raise exception 'preparation line missing';end if;
+ begin perform public.grillad_connect_list('c3000000-0000-0000-0000-000000000003','c4000000-0000-0000-0000-000000000003');raise exception 'foreign preparation queue leaked';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+select 'GARNISH_QR_PREPARATION_ASSERTIONS_PASS';
 -- A second renewal request with an expired intent is a fixture, not a real debit.
 insert into grillad_private.central_requests(id,org,site,actor,kind,details) values('c2000000-0000-0000-0000-000000000009',current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c1000000-0000-0000-0000-000000000001','renewal','{"plan":"grillad_premium_month","amount":6000,"currency":"FCFA"}');
 set role service_role;
