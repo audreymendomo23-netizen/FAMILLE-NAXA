@@ -109,7 +109,16 @@ done
 # performance and authenticated business recipes. No retry of a financial action.
 motion_gate=0
 printf 'GRILLAD_VIDEO_STATUS instrument=%s recorder=%s\n' "$motion_result" "$record_result"
-if ! adb pull "$device_video" "$motion_video"; then
+# A transient ADB disconnect must not discard the original recording.
+video_pulled=0
+for attempt in 1 2 3; do
+ rm -f "$motion_video"
+ if timeout 20 adb wait-for-device && timeout 30 adb pull "$device_video" "$motion_video" && test -s "$motion_video"; then
+  video_pulled=1; break
+ fi
+ sleep 1
+done
+if [ "$video_pulled" != 1 ]; then
  echo 'BLOCKED: AUTH_VIDEO_PULL_FAILED'
  motion_gate=1
 fi
@@ -142,6 +151,11 @@ adb logcat -c
 [ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1 ] || [ "$(adb shell getprop ro.boot.qemu | tr -d '\r')" = 1 ] || { echo "BLOCKED: not a disposable emulator"; exit 1; }
 adb shell locksettings set-pin 482619 >/dev/null
 fixture_lock=1
+# Re-establish the existing isolated emulator forwarding before starting login.
+timeout 20 adb wait-for-device
+wait_gateway || { echo "BLOCKED: local gateway not ready before instrumentation"; exit 1; }
+adb reverse tcp:4182 tcp:4182
+adb reverse --list | grep -Eq 'tcp:4182[[:space:]]+tcp:4182$'
 watch_transport &
 watcher=$!
 set +e
@@ -173,6 +187,8 @@ has_stage NATIVE_DEVICE_CANCEL_BLOCKS_ACCESS
 has_stage NATIVE_DEVICE_CONFIRMED
 has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
+has_stage NAVIGATION_PREPARATION_IME_CLOSED
+has_stage NAVIGATION_SYSTEM_BACK_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS
 # The connected recipe runs only against the isolated disposable stack.
 for name in grillad-workspace-seller-portrait.png grillad-workspace-manager-landscape.png grillad-workspace-owner-large-font.png grillad-workspace-sales-search.png grillad-workspace-cash-landscape.png grillad-workspace-expenses-landscape.png grillad-workspace-purchases-landscape.png grillad-workspace-reports-landscape.png grillad-workspace-forecast-landscape.png grillad-workspace-daily-landscape.png grillad-workspace-settings-dark.png grillad-workspace-product-search-seeded.png grillad-workspace-product-detail.png grillad-workspace-product-photo.png grillad-workspace-basket-express.png; do
