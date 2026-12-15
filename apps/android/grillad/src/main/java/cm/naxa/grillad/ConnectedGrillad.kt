@@ -86,11 +86,15 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  LaunchedEffect(restoreRequested,restoreApproved){
   if(!restoreRequested||!restoreApproved||session!=null)return@LaunchedEffect
   busy=true
-  val saved=vault.read(installation)
+  var saved:JSONObject?=null
+  fun restoreTrace(phase:String){if(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)android.util.Log.i("GRILLAD_RECIPE_STAGE",phase)}
   try{
-   check(saved!=null&&grilladDeviceSecure(context)){"Session locale indisponible"}
-   val u=saved.getString("user_id")
-   val next=api.call(obj("action" to "refresh","refresh" to saved.getString("refresh"))) as JSONObject
+   restoreTrace("DEVICE_RESTORE_BEGIN")
+   val local=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){vault.read(installation)}
+   saved=local
+   check(local!=null&&grilladDeviceSecure(context)){"Session locale indisponible"}
+   val u=local.getString("user_id")
+   val next=api.call(obj("action" to "refresh","refresh" to local.getString("refresh"))) as JSONObject
    check(next.getString("user_id")==u){"Identité de session incohérente"}
    val waiting=journal.read(u);val allowed=rows(next.optJSONArray("sites"))
    val first=allowed.firstOrNull{waiting!=null&&it.optString("org")==waiting.optString("org")&&it.optString("site")==waiting.optString("site")}?:allowed.firstOrNull()?:error("Aucun point autorisé")
@@ -98,10 +102,14 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
   }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){
    val u=saved?.optString("user_id").orEmpty()
    val verified=session?.takeIf{it.optString("user_id")==u}
-   val cached=if(e is GrilladApiError&&e.status==0&&u.isNotBlank()&&grilladDeviceSecure(context)&&verified?.optBoolean("renewal_only")!=true)vault.readCatalog(u,installation)?.takeIf{c->verified==null||c.optJSONObject("site")?.let{cs->site?.optString("org")==cs.optString("org")&&site?.optString("site")==cs.optString("site")}==true}else null
-   if(cached!=null&&saved!=null){
-    offlineCatalog=cached;rememberSession=true;session=obj("user_id" to u,"refresh" to (verified?.getString("refresh")?:saved.getString("refresh")));site=cached.getJSONObject("site");pending=journal.read(u);unlockedUser=u;data=null;msg="Mode hors ligne — brouillon uniquement"
+   restoreTrace(if(e is GrilladApiError&&e.status==0)"DEVICE_RESTORE_NETWORK_UNAVAILABLE" else "DEVICE_RESTORE_REJECTED")
+   val cached=if(e is GrilladApiError&&e.status==0&&u.isNotBlank()&&grilladDeviceSecure(context)&&verified?.optBoolean("renewal_only")!=true)kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){vault.readCatalog(u,installation)}?.takeIf{c->verified==null||c.optJSONObject("site")?.let{cs->site?.optString("org")==cs.optString("org")&&site?.optString("site")==cs.optString("site")}==true}else null
+   val persisted=saved
+   if(cached!=null&&persisted!=null){
+    restoreTrace("DEVICE_RESTORE_OFFLINE_CACHE_VALID")
+    offlineCatalog=cached;rememberSession=true;session=obj("user_id" to u,"refresh" to (verified?.getString("refresh")?:persisted.getString("refresh")));site=cached.getJSONObject("site");pending=journal.read(u);unlockedUser=u;data=null;msg="Mode hors ligne — brouillon uniquement"
    }else{
+    restoreTrace("DEVICE_RESTORE_CACHE_UNAVAILABLE")
     if(e !is GrilladApiError||e.status!=0)vault.clear()
     rememberSession=false;session=null;site=null;data=null;pending=null;offlineCatalog=null;unlockedUser=null;msg="Reconnectez-vous en ligne."
    }
