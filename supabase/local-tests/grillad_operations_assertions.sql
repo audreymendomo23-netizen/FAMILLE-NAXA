@@ -206,6 +206,26 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
 end $test$;
 reset role;
 select 'GARNISH_QR_PREPARATION_ASSERTIONS_PASS';
+-- Dashboard and Connect notification policy share the same scoped orders and stable notice IDs.
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q text:=current_setting('grillad.test.composed_order');v jsonb;n jsonb;partner text;link text;
+begin
+ v:=public.grillad_connect_list(o,s);
+ select x->>'partner_name',x->>'link' into partner,link from jsonb_array_elements(v->'orders') x where x->>'id'=q;
+ if coalesce(partner,'')='' or coalesce(link,'')='' or (v->'summary'->>'submitted')::bigint<1 or (v->'summary'->>'pending_value')::bigint<2000 or not exists(select 1 from jsonb_array_elements(v->'partners') p where p->>'link'=link and (p->>'open_orders')::bigint>=1) then raise exception 'Connect dashboard missing partner or queue';end if;
+ perform public.grillad_notice_set(o,s,'connect',true);
+ select x into n from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q;
+ if n is null or n->>'partner_name' is distinct from partner or n->>'order_id' is distinct from q or n->>'destination' is distinct from 'ZIPPLE Connect' then raise exception 'Connect notice partner or destination missing';end if;
+ if not public.grillad_notice_ack(o,s,'connect:'||q) then raise exception 'Connect ack failed';end if;
+ if not exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q and x->>'read'='true') then raise exception 'Connect notice read state lost';end if;
+ perform public.grillad_notice_set(o,s,'connect',false);
+ if exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'category'='connect') then raise exception 'Connect preference ignored';end if;
+ perform public.grillad_notice_set(o,s,'connect',true);
+end $test$;
+reset role;
+select 'GRILLAD_CONNECT_DASHBOARD_NOTICE_ASSERTIONS_PASS';
 -- A second renewal request with an expired intent is a fixture, not a real debit.
 insert into grillad_private.central_requests(id,org,site,actor,kind,details) values('c2000000-0000-0000-0000-000000000009',current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c1000000-0000-0000-0000-000000000001','renewal','{"plan":"grillad_premium_month","amount":6000,"currency":"FCFA"}');
 set role service_role;
