@@ -209,12 +209,12 @@ begin
  when 'submit' then
   perform pg_advisory_xact_lock(hashtextextended(l.org::text||':'||l.site::text,0));
   select * into old from grillad_private.connect_orders where id=p_order;
-  if found and (old.link<>l.id or old.origin_table_ref is distinct from pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+  if found and (old.link<>l.id or old.origin_table_ref is distinct from pair.table_ref or old.origin_guest_ref is distinct from pair.zipple_guest_id) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
   result:=grillad_private.connect_submit(l.token_hash,p_order,p_lines);
-  if old.id is null then update grillad_private.connect_orders set origin_table_ref=pair.table_ref,origin_table_label=pair.verified_table_label where id=p_order and link=l.id;end if;
+  if old.id is null then update grillad_private.connect_orders set origin_table_ref=pair.table_ref,origin_table_label=pair.verified_table_label,origin_guest_ref=pair.zipple_guest_id where id=p_order and link=l.id;end if;
   return result||grillad_private.connect_public_status(l.token_hash,p_order);
  when 'status' then
-  if not exists(select 1 from grillad_private.connect_orders where id=p_order and link=l.id and origin_table_ref=pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+  if not exists(select 1 from grillad_private.connect_orders where id=p_order and link=l.id and origin_table_ref=pair.table_ref and origin_guest_ref is not distinct from pair.zipple_guest_id) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
   return grillad_private.connect_public_status(l.token_hash,p_order);
  else raise exception 'MARKET_ACTION' using errcode='22023';
  end case;
@@ -292,27 +292,34 @@ end $fn$;
 revoke all on function public.grillad_connect_provision_table(uuid,text,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.grillad_connect_provision_table(uuid,text,uuid,text,text) to service_role;
 
--- C01 R2: ZIPPLE's actual table registry is the source of truth.
--- The ZIPPLE service verifies its own guest QR and passes only its digest internally.
--- Never hand the original ZIPPLE QR to the partner client. Issue a separate bounded ticket.
+-- C01 R2: actual ZIPPLE table and guest-session registries are the authority.
+-- A separate short-lived ticket is returned only to the trusted ZIPPLE service.
+-- The source table QR and ZIPPLE guest credential never cross the partner boundary.
 alter table grillad_private.connect_table_pairs
- add column zipple_table_id uuid, add column zipple_source_hash text,
+ add column zipple_table_id uuid, add column zipple_source_hash text, add column zipple_guest_id uuid,
  add column partner_ticket_expires_at timestamptz,
  add constraint connect_registry_ticket_shape check(
- (zipple_table_id is null and zipple_source_hash is null and partner_ticket_expires_at is null) or
- (zipple_table_id is not null and zipple_source_hash ~ '^[0-9a-f]{64}$' and partner_ticket_expires_at is not null and zipple_hash<>zipple_source_hash));
+ (zipple_table_id is null and zipple_source_hash is null and zipple_guest_id is null and partner_ticket_expires_at is null) or
+ (zipple_table_id is not null and zipple_source_hash is not null and zipple_source_hash ~ '^[0-9a-f]{64}$' and zipple_guest_id is not null and partner_ticket_expires_at is not null and zipple_hash<>zipple_source_hash));
+alter table grillad_private.connect_orders add column origin_guest_ref uuid;
+create index grillad_connect_guest_ticket_idx on grillad_private.connect_table_pairs(zipple_guest_id,partner_ticket_expires_at) where zipple_guest_id is not null;
 create function grillad_private.connect_pair_current(p_link uuid,p_ticket_hash text) returns boolean
 language plpgsql stable security definer set search_path=pg_catalog as $fn$
 declare p grillad_private.connect_table_pairs%rowtype;l grillad_private.connect_links%rowtype;
 begin
  select * into p from grillad_private.connect_table_pairs where link=p_link and zipple_hash=p_ticket_hash and enabled;
  if not found then return false;end if;
- -- Historical isolated/direct partner fixtures retain their established contract.
+ -- Legacy direct partner pair contract is retained for isolated historical fixtures.
  if p.zipple_table_id is null then return true;end if;
  if p.partner_ticket_expires_at<=now() then return false;end if;
  select * into l from grillad_private.connect_links where id=p_link;
  if not found then return false;end if;
- return exists(select 1 from public.zp_tables z where z.id=p.zipple_table_id and z.org_id=l.zipple_org and z.site_id=l.zipple_site and z.qr_hash=p.zipple_source_hash);
+ return exists(select 1 from public.zp_guest_sessions g
+  join public.zp_table_sessions t on t.id=g.table_session_id and t.org_id=g.org_id and t.site_id=g.site_id and t.closed_at is null
+  join public.zp_tables z on z.id=t.table_id and z.org_id=t.org_id and z.site_id=t.site_id
+  join public.zp_sites s on s.id=g.site_id and s.org_id=g.org_id and s.active
+  join public.zp_organizations o on o.id=g.org_id and o.active
+  where g.id=p.zipple_guest_id and g.expires_at>now() and z.id=p.zipple_table_id and z.org_id=l.zipple_org and z.site_id=l.zipple_site and z.qr_hash=p.zipple_source_hash and public.zp_operational_plan(g.org_id) is not null);
 end $fn$;
 revoke all on function grillad_private.connect_pair_current(uuid,text) from public,anon,authenticated;
 create or replace function grillad_private.market_link(p_table text,p_link uuid) returns grillad_private.connect_links
@@ -330,33 +337,41 @@ language sql stable security definer set search_path=pg_catalog as $fn$
  from grillad_private.connect_table_pairs p join grillad_private.connect_links l on l.id=p.link join famille_core.locations s on s.id=l.site and s.organization_id=l.org
  where p.zipple_hash=p_table and p.enabled and grillad_private.connect_active(l.id) and grillad_private.connect_pair_current(l.id,p_table)
 $fn$;
-create function grillad_private.zipple_issue_ticket(p_table uuid,p_verified_qr_hash text) returns jsonb
+create function grillad_private.zipple_issue_ticket(p_guest_hash text) returns jsonb
 language plpgsql security definer set search_path=pg_catalog as $fn$
-declare z record;l record;ticket text;ticket_hash text;expiry timestamptz:=now()+interval '15 minutes';n integer:=0;
+declare z record;l record;ticket text;ticket_hash text;expiry timestamptz;n integer:=0;
 begin
- if p_table is null or p_verified_qr_hash is null or p_verified_qr_hash!~'^[0-9a-f]{64}$' then raise exception 'GRILLAD_PAIR_INPUT' using errcode='22023';end if;
- -- PL/pgSQL resolves the real ZIPPLE registry at execution. No local substitute in production.
- select id,org_id,site_id,label,qr_hash into z from public.zp_tables where id=p_table and qr_hash=p_verified_qr_hash for share;
+ if p_guest_hash is null or p_guest_hash!~'^[0-9a-f]{64}$' then raise exception 'GRILLAD_PAIR_INPUT' using errcode='22023';end if;
+ -- Identical scope constraints to ZIPPLE's existing zp_guest_menu; no client-provided table/label.
+ select t.table_id,z.org_id,z.site_id,z.label,z.qr_hash,g.id as guest_id,g.expires_at into z
+ from public.zp_guest_sessions g
+ join public.zp_table_sessions t on t.id=g.table_session_id and t.org_id=g.org_id and t.site_id=g.site_id and t.closed_at is null
+ join public.zp_tables z on z.id=t.table_id and z.org_id=t.org_id and z.site_id=t.site_id
+ join public.zp_sites s on s.id=g.site_id and s.org_id=g.org_id and s.active
+ join public.zp_organizations o on o.id=g.org_id and o.active
+ where g.token_hash=p_guest_hash and g.expires_at>now() and public.zp_operational_plan(g.org_id) is not null for update of g;
  if not found then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
  if z.label is null or length(btrim(z.label)) not between 1 and 80 or z.label ~ '[[:cntrl:]]' then raise exception 'GRILLAD_TABLE_LABEL' using errcode='22023';end if;
+ if (select count(distinct zipple_hash) from grillad_private.connect_table_pairs where zipple_guest_id=z.guest_id and partner_ticket_expires_at>now())>=10 then raise exception 'GRILLAD_TICKET_LIMIT' using errcode='22023';end if;
+ expiry:=least(now()+interval '15 minutes',z.expires_at);
  ticket:=replace(gen_random_uuid()::text,'-','')||replace(gen_random_uuid()::text,'-','');
  ticket_hash:=encode(sha256(convert_to(ticket,'UTF8')),'hex');
- if exists(select 1 from public.zp_tables where qr_hash=ticket_hash) then raise exception 'GRILLAD_TICKET_COLLISION' using errcode='40001';end if;
+ if exists(select 1 from public.zp_tables where qr_hash=ticket_hash) or exists(select 1 from grillad_private.connect_table_pairs where zipple_hash=ticket_hash) then raise exception 'GRILLAD_TICKET_COLLISION' using errcode='40001';end if;
  for l in select x.id,a.operator_id,a.partner_evidence from grillad_private.connect_links x
  join grillad_private.partner_approvals a on a.kind='zipple' and a.org=x.org and a.site=x.site and a.partner_org=x.zipple_org and a.partner_site=x.zipple_site
  where x.zipple_org=z.org_id and x.zipple_site=z.site_id and grillad_private.connect_active(x.id) order by x.id
  loop
   if not grillad_private.connect_pair_set(l.id,ticket_hash,l.operator_id,l.partner_evidence,true) then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
-  update grillad_private.connect_table_pairs set table_ref=z.id,verified_table_label=btrim(z.label),zipple_table_id=z.id,zipple_source_hash=z.qr_hash,partner_ticket_expires_at=expiry where link=l.id and zipple_hash=ticket_hash;
+  update grillad_private.connect_table_pairs set table_ref=z.table_id,verified_table_label=btrim(z.label),zipple_table_id=z.table_id,zipple_source_hash=z.qr_hash,zipple_guest_id=z.guest_id,partner_ticket_expires_at=expiry where link=l.id and zipple_hash=ticket_hash;
   n:=n+1;
  end loop;
  if n=0 then raise exception 'GRILLAD_PARTNER_UNAVAILABLE' using errcode='42501';end if;
  return jsonb_build_object('ticket',ticket,'expires_at',expiry,'partner_count',n);
 end $fn$;
-create function public.grillad_zipple_issue_ticket(p_table uuid,p_verified_qr_hash text) returns jsonb
-language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.zipple_issue_ticket(p_table,p_verified_qr_hash)$fn$;
-revoke all on function grillad_private.zipple_issue_ticket(uuid,text),public.grillad_zipple_issue_ticket(uuid,text) from public,anon,authenticated;
-grant execute on function grillad_private.zipple_issue_ticket(uuid,text),public.grillad_zipple_issue_ticket(uuid,text) to service_role;
+create function public.grillad_zipple_issue_ticket(p_guest_hash text) returns jsonb
+language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.zipple_issue_ticket(p_guest_hash)$fn$;
+revoke all on function grillad_private.zipple_issue_ticket(text),public.grillad_zipple_issue_ticket(text) from public,anon,authenticated;
+grant execute on function grillad_private.zipple_issue_ticket(text),public.grillad_zipple_issue_ticket(text) to service_role;
 
 -- C01: unify the duo QR with market routing and reject table-bound orders on legacy direct routes.
 create or replace function grillad_private.connect_pair_check(p_hash text,p_zipple_hash text) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $fn$
