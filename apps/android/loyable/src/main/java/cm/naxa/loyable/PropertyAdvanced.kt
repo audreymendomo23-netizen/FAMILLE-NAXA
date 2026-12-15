@@ -230,6 +230,22 @@ internal class PropertyAdvancedDraft(initialTab:Int){
  pendingDocument?.let{r->Button(enabled=!busy,onClick={exportBytes=Base64.decode(r.getString("content"),Base64.DEFAULT);val ext=when(r.getString("mime")){"application/pdf"->"pdf";"image/png"->"png";else->"jpg"};save.launch("LOYABLE_Contrat_"+r.getString("id")+"."+ext);pendingDocument=null}){Text(t[15]+" — "+r.getString("mime"))}}
  }
  1->{
+   if(!owner&&declarationStatus!=0){
+    val labels=when(locale){
+     "en"->listOf("Declaration recorded; payment not confirmed.","Declaration recorded; payment not confirmed. Refresh to see it in the list.","Could not verify submission. Retry using the same details.","The declaration was refused. Check your details and access.")
+     "ar"->listOf("تم تسجيل التصريح دون تأكيد الدفع.","تم تسجيل التصريح دون تأكيد الدفع. حدّث القائمة لعرضه.","تعذّر التحقق من الإرسال. حاول مجددًا بالبيانات نفسها.","رُفض التصريح. تحقّق من بياناتك وصلاحياتك.")
+     else->listOf("Déclaration enregistrée. Paiement non confirmé.","Déclaration enregistrée. Paiement non confirmé. Actualise pour la voir dans la liste.","Envoi non vérifié. Réessaie avec les mêmes informations.","Déclaration refusée. Vérifie les informations et ton accès.")
+    }
+    val failure=declarationStatus>=3
+    Surface(Modifier.fillMaxWidth().testTag("rent-declaration-send-status").semantics{liveRegion=LiveRegionMode.Polite},
+     shape=MaterialTheme.shapes.medium,color=if(failure)MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+     contentColor=if(failure)MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer){
+     Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
+      Text(labels[declarationStatus-1],style=MaterialTheme.typography.bodyMedium)
+      if(declarationStatus==2)TextButton(enabled=!busy,onClick={run("bulk_list",mutate=false)},modifier=Modifier.heightIn(min=48.dp).testTag("rent-declaration-refresh-after-send")){Text(t[1])}
+     }
+    }
+   }
    if(!owner){
     if(dues.isEmpty()){
      Surface(Modifier.fillMaxWidth().testTag("rent-declaration-empty"),shape=MaterialTheme.shapes.large,
@@ -252,14 +268,25 @@ internal class PropertyAdvancedDraft(initialTab:Int){
       color=MaterialTheme.colorScheme.surface, border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
       Column(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
        var showDues by remember{mutableStateOf(false)}
-       val selectedDue=dues.firstOrNull{it.getString("id")==due} ?: dues.singleOrNull()
+       val chronologicalDues=dues.sortedBy{it.getString("due_on")}
+       val selectedDue=chronologicalDues.firstOrNull{it.getString("id")==due} ?: chronologicalDues.singleOrNull()
+       selectedDue?.let{instalment->
+        val balanceLabel=when(locale){"en"->"Outstanding";"ar"->"المبلغ المتبقي";"ff-CM"->"Ko heddii";else->"Reste à régler"}
+        Surface(Modifier.fillMaxWidth().testTag("rent-declaration-balance"),shape=MaterialTheme.shapes.medium,
+         color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+         Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
+          Text(balanceLabel,style=MaterialTheme.typography.labelMedium)
+          Text(loyableHomeMoney(instalment.getLong("balance"),locale),style=MaterialTheme.typography.titleLarge.copy(fontFeatureSettings="tnum"))
+         }
+        }
+       }
        Box{
         OutlinedButton(onClick={showDues=true},enabled=!busy,
          modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("rent-declaration-due-picker")){
-         Text(selectedDue?.let(::dueName) ?: t[9])
+         Text(selectedDue?.let{t[9]+" : "+it.getString("due_on")} ?: t[9])
         }
-        DropdownMenu(expanded=showDues,onDismissRequest={showDues=false}){
-         dues.forEach{installment->
+        DropdownMenu(expanded=showDues,onDismissRequest={showDues=false},modifier=Modifier.heightIn(max=320.dp)){
+         chronologicalDues.forEach{installment->
           val id=installment.getString("id")
           DropdownMenuItem(text={Text(dueName(installment))},enabled=!busy,
            onClick={due=id;showDues=false},modifier=Modifier.testTag("advanced-choice-"+t[9]+"-"+id))
@@ -334,23 +361,10 @@ internal class PropertyAdvancedDraft(initialTab:Int){
      Column{destinations();refreshAction()}
     }
    }
-   if(!owner&&declarationStatus!=0){
-    val labels=when(locale){
-     "en"->listOf("Declaration recorded; payment not confirmed.","Declaration recorded; payment not confirmed. Refresh to see it in the list.","Could not verify submission. Retry using the same details.","The declaration was refused. Check your details and access.")
-     "ar"->listOf("تم تسجيل التصريح دون تأكيد الدفع.","تم تسجيل التصريح دون تأكيد الدفع. حدّث القائمة لعرضه.","تعذّر التحقق من الإرسال. حاول مجددًا بالبيانات نفسها.","رُفض التصريح. تحقّق من بياناتك وصلاحياتك.")
-     else->listOf("Déclaration enregistrée. Paiement non confirmé.","Déclaration enregistrée. Paiement non confirmé. Actualise pour la voir dans la liste.","Envoi non vérifié. Réessaie avec les mêmes informations.","Déclaration refusée. Vérifie les informations et ton accès.")
-    }
-    val failure=declarationStatus>=3
-    Surface(Modifier.fillMaxWidth().testTag("rent-declaration-send-status").semantics{liveRegion=LiveRegionMode.Polite},
-     shape=MaterialTheme.shapes.medium,color=if(failure)MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
-     contentColor=if(failure)MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer){
-     Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
-      Text(labels[declarationStatus-1],style=MaterialTheme.typography.bodyMedium)
-      if(declarationStatus==2)TextButton(enabled=!busy,onClick={run("bulk_list",mutate=false)},modifier=Modifier.heightIn(min=48.dp).testTag("rent-declaration-refresh-after-send")){Text(t[1])}
-     }
-    }
-   }
    val declarations=rows("declarations")
+   if(primaryDeclaration&&declarations.isNotEmpty())LivingSectionTitle(when(locale){
+    "en"->"Declaration history";"ar"->"سجل التصريحات";"ff-CM"->"Aslol hollirde njoɓdi";else->"Historique des déclarations"
+   },compact=true)
    if(declarations.isEmpty() && (!primaryDeclaration || dues.isNotEmpty())) Text(when(locale){
     "en"->"No payment declarations."
     "ff-CM"->"Alaa hollirde njoɓdi."

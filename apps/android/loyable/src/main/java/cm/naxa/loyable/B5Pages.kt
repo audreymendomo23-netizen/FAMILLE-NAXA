@@ -263,6 +263,14 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  suspend fun load(pageOffset:Int=0,query:String?=null){val input=if(page.id=="market"){if(query!=null)JSONObject(query) else b5Payload(page.filters,filters).put("limit",20).also{if(direct.isNotBlank())it.put("listing_id",direct.trim())}}else b5Payload(page.filters,filters);applied=input.toString();if(page.id=="market")input.put("offset",pageOffset);val data=call(page.op,input);offset=pageOffset;next=data.optInt("next_offset",-1).takeIf{it>pageOffset};val result=data.getJSONArray("rows");rows=(0 until result.length()).map{result.getJSONObject(it)}.filter{it.optString("id").isNotBlank()};loaded=true;selected="";detail=null;actionOp=null;values=emptyMap();confirmed=false}
  fun run(preserveResults:Boolean=false,block:suspend ()->Unit){if(busy)return;busy=true;message="";scope.launch(Dispatchers.Main.immediate){try{block()}catch(e:CancellationException){throw e}catch(e:Exception){if(!preserveResults){loaded=false;rows=emptyList();selected="";actionOp=null};message=b5Label(locale,"Service unavailable or access denied. No operation is confirmed.","Service indisponible ou accès refusé. Aucune opération n’est confirmée.")}finally{busy=false}}}
  var filterOpen by remember{mutableStateOf(false)}
+ val marketFiltersPresent=page.id=="market"&&(filters.values.any{it.isNotBlank()}||direct.isNotBlank())
+ fun resetMarketplace(){
+  run{
+   filters=emptyMap();direct=""
+   load()
+   filterOpen=false
+  }
+ }
  LaunchedEffect(featured,s?.access){if(featured&&!loaded)run{load()}}
  if(featured){
   val phrase=page.filters.first{it.key=="query"}
@@ -274,8 +282,14 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
     Text(b5Label(locale,"Search","Chercher"))
    }
   }
-  TextButton(onClick={filterOpen=!filterOpen},modifier=Modifier.heightIn(min=48.dp).testTag("living-explore-filters")){
-   Text(if(filterOpen)b5Label(locale,"Hide filters","Masquer les filtres") else b5Label(locale,"Filters","Filtres"))
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+   TextButton(onClick={filterOpen=!filterOpen},enabled=!busy,modifier=Modifier.heightIn(min=48.dp).testTag("living-explore-filters")){
+    Text(if(filterOpen)b5Label(locale,"Hide filters","Masquer les filtres") else b5Label(locale,"Filters","Filtres"))
+   }
+   if(marketFiltersPresent)TextButton(onClick={resetMarketplace()},enabled=!busy,
+    modifier=Modifier.heightIn(min=48.dp).testTag("living-explore-reset")){
+    Text(b5Label(locale,"Reset","Réinitialiser"))
+   }
   }
  }
  if(!featured)LivingSectionTitle(b5Label(locale,page.en,page.fr),compact=true)
@@ -283,11 +297,17 @@ private fun b5Payload(fields:List<B5Field>,values:Map<String,String>):JSONObject
  if(page.id in setOf("market","geo")){ApproximateLocationButton(en){lat,lon->filters=filters+mapOf("latitude" to lat,"longitude" to lon)};if(filters.containsKey("latitude")||filters.containsKey("longitude"))TextButton(onClick={filters=filters- setOf("latitude","longitude","radius_km")}){Text(if(locale=="ar")"إزالة موقعي" else if(en)"Remove my location" else "Retirer ma position")}}
  page.filters.filter{!featured||it.key!="query"}.forEach{f->B5Entry(f,filters[f.key].orEmpty(),locale){filters=filters+(f.key to it)}}
  if(page.id=="market")OutlinedTextField(value=direct,onValueChange={direct=it.take(36)},label={Text(if(locale=="ar")"مرجع الإعلان" else if(en)"Listing reference" else "Référence de l’annonce")})
- Button(enabled=!busy,onClick={run{load()}},modifier=Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch)){Text(if(featured)b5Label(locale,"Apply filters","Appliquer les filtres") else b5Label(locale,"Search / refresh","Rechercher / actualiser"))}
+ Button(enabled=!busy,onClick={run{load();if(featured)filterOpen=false}},modifier=Modifier.fillMaxWidth().heightIn(min=LivingSpace.touch)){Text(if(featured)b5Label(locale,"Apply filters","Appliquer les filtres") else b5Label(locale,"Search / refresh","Rechercher / actualiser"))}
  }
  if(page.id=="market"&&loaded)Row{TextButton(enabled=!busy&&offset>0,onClick={run{load((offset-20).coerceAtLeast(0),applied)}}){Text(if(locale=="ar")"السابق" else if(en)"Previous" else "Précédent")};Text((offset/20+1).toString());TextButton(enabled=!busy&&next!=null,onClick={run{load(requireNotNull(next),applied)}}){Text(if(locale=="ar")"التالي" else if(en)"Next" else "Suivant")}}
  if(busy&&!loaded)LivingListSkeleton()
- if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),"")
+ if(loaded&&rows.isEmpty())LivingStatePanel(LivingPanelState.EMPTY,b5Label(locale,"No results","Aucun résultat"),
+  if(featured&&marketFiltersPresent)b5Label(locale,"Try a broader search, or reset the filters.","Élargis la recherche ou réinitialise les filtres.") else "")
+ if(featured&&loaded&&rows.isNotEmpty()){
+  val caption=if(rows.size==1)b5Label(locale,"1 property on this page","1 bien sur cette page")
+   else b5Label(locale,"${rows.size} properties on this page","${rows.size} biens sur cette page")
+  Text(caption,modifier=Modifier.testTag("living-market-page-count"),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
+ }
  val coverIds=if(page.id=="market")rows.map{it.getString("id")} else emptyList()
  var covers by remember(rows,s?.member){mutableStateOf(emptyMap<String,android.graphics.Bitmap>())}
  var finishedCovers by remember(rows,s?.member){mutableStateOf(emptySet<String>())}

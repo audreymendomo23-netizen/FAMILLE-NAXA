@@ -16,6 +16,13 @@ Patrimoine : filtre local sur les biens déjà autorisés, recherche logement / 
 
 Recette du retour Marketplace : le dernier relevé de l’accueil était à 11/12, avec un toucher témoin non reçu. Le candidat essaie une autre association du périphérique tactile du seul émulateur de CI et envoie une pression explicite. Aucune assertion de sécurité, progression, annulation ou validation n’est retirée. La réussite de la recette et le rendu des deux nouveaux écrans restent à constater sur ce candidat.
 
+## Passe Android : loyers et encaissements
+
+- **B14 — Encaissement bailleur :** l’échéance est identifiée par logement et date si ces données sont disponibles ; le solde est affiché séparément. Montant et moyen de paiement sont côte à côte si la largeur et le réglage de texte le permettent, empilés sinon. Le contrôle de confirmation et la production de reçus et quittances restent inchangés. L’historique vide est explicite.
+- **L07–L09, L13–L14 — Déclaration locataire :** échéances triées, solde de l’échéance sélectionnée distinct du montant à déclarer, retour serveur en tête du parcours, historique identifié. « Rien à régler » reste séparé des états d’attente et d’échec. Une déclaration n’est pas un paiement confirmé.
+- Recettes enrichies dans le parcours existant (solde réel bailleur/locataire, état vide et titre d’historique). Conformité visuelle et recette de l’ensemble des planches non acquises.
+- **M02–M04 — Recherche Marketplace :** nombre de biens sur la page (pas un total estimé), filtres repliés seulement après chargement réussi, retour à la recherche sans filtres et aide en cas de zéro résultat. Retour prédictif Marketplace encore ouvert.
+
 ## Lots et critères communs
 
 - A : accès, sécurité, expiration, langues.

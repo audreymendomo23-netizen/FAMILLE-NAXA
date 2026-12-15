@@ -496,7 +496,12 @@ class RealNativeJourneysTest{
 
   click("Baux");rule.onNodeWithTag("owner-lease-submit").assertIsNotEnabled();chooseFrom("owner-lease-unit",unit);chooseFrom("owner-lease-tenant",p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
   val lease=first("leases");click("Loyers");chooseFrom("owner-due-lease",lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");visible("Enregistré")
-  val due=first("dues");click("Encaissements");selectCollection(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
+  val due=first("dues");click("Encaissements")
+  rule.onNodeWithTag("owner-collection-history-empty").assertExists()
+  selectCollection(due)
+  rule.onNodeWithTag("owner-collection-balance").performScrollTo().assertIsDisplayed()
+  visible(loyableHomeMoney(50000L,"fr"))
+  fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
   rule.onNodeWithText("Confirmer l’encaissement").assertIsNotEnabled()
   rule.onNodeWithTag("property-confirm").performScrollTo().performClick()
   rule.onNodeWithTag("owner-collection-submit").assertIsEnabled()
@@ -648,6 +653,8 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("rent-declaration-submit").assertIsNotEnabled()
   rule.onNodeWithTag("rent-declaration-due-picker").performScrollTo().performClick()
   rule.onNodeWithTag("advanced-choice-Échéance-"+payableId).performClick()
+  rule.onNodeWithTag("rent-declaration-balance").performScrollTo().assertIsDisplayed()
+  visible(loyableHomeMoney(payable.getLong("balance"),"fr"))
   fill("advanced-amount","1000")
   rule.onNodeWithTag("rent-declaration-channel").performScrollTo().performClick()
   click("MTN MoMo")
@@ -680,6 +687,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("rent-declaration-refresh-after-send").performScrollTo().assertIsEnabled().performClick()
   visible("Déclaration enregistrée. Paiement non confirmé.")
   visible("NATIVE-DECL-FILLED")
+  visible("Historique des déclarations")
   assertEquals(submitted.getString("id"),submittedDeclarations().single().getString("id"))
 
   val tenantReceipt=tenantHistory.let{items->(0 until items.length()).map{items.getJSONObject(it)}
@@ -1067,7 +1075,16 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("b5-field-city").assertExists()
   rule.onNodeWithTag("living-explore-filters").performClick()
   rule.onNodeWithTag("b5-field-city").assertDoesNotExist()
-  rule.onNodeWithTag("living-direct-back").performClick()
+  if(role=="tenant"){
+   rule.onNodeWithTag("living-market-page-count").assertExists()
+   fill("living-explore-search","zz_aucune_annonce_fixture_zz")
+   rule.onNodeWithTag("living-explore-submit").performScrollTo().performClick()
+   visible("Aucun résultat")
+   listingCard.assertDoesNotExist()
+   rule.onNodeWithTag("living-explore-reset").performScrollTo().performClick()
+   readyTag("living-market-card-"+listingId)
+  }
+  rule.onNodeWithTag("living-direct-back").performScrollTo().performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
   val firstHomeAction=rule.onNodeWithTag("living-quick-0").assertIsDisplayed().assertIsEnabled()
   val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot

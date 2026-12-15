@@ -492,7 +492,9 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   rows("arrears").forEach{Text((if(locale=="en")"Overdue: " else "Arriérés : ")+it.getLong("outstanding")+" FCFA")}
  }
  @Composable fun workspaceTab3(){
-  val openDues=rows("dues").filter{it.getLong("balance")>0}
+  val openDues=rows("dues").filter{it.getLong("balance")>0}.sortedBy{it.getString("due_on")}
+  val leasesById=rows("leases").associateBy{it.getString("id")}
+  val unitsById=rows("units").associateBy{it.getString("id")}
   val selectedDue=openDues.firstOrNull{it.getString("id")==due}
   val captions=when(locale){
    "en"->listOf("Select an instalment","Payment method","Cash","No instalments to collect","Payments and documents")
@@ -506,12 +508,15 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
    var showDues by remember{mutableStateOf(false)}
    var showMethods by remember{mutableStateOf(false)}
    val methods=listOf("cash" to captions[2],"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money")
-   fun dueLabel(row:JSONObject)=row.getString("due_on")+" · "+loyableHomeMoney(row.getLong("balance"),locale)
+   val balanceTitle=when(locale){"en"->"Outstanding";"ar"->"المبلغ المتبقي";"ff-CM"->"Ko heddii";else->"Reste à encaisser"}
+   fun unitFor(row:JSONObject):String?=leasesById[row.optString("lease_id")]?.optString("unit_id")
+    ?.let{unitsById[it]?.optString("label")}?.takeIf{it.isNotBlank()}
+   fun dueLabel(row:JSONObject)=listOfNotNull(unitFor(row),row.getString("due_on"),loyableHomeMoney(row.getLong("balance"),locale)).joinToString(" · ")
    LivingRecord(Modifier.testTag("owner-collection-form")){
     Text(when(locale){"en"->"New payment";"ar"->"دفعة جديدة";"ff-CM"->"Njoɓdi heseri";else->"Nouvel encaissement"},style=MaterialTheme.typography.titleMedium)
     Box(Modifier.fillMaxWidth()){
      OutlinedButton(enabled=!busy,onClick={showDues=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-due")){
-      Text(selectedDue?.let(::dueLabel)?:captions[0])
+      Text(selectedDue?.let{listOfNotNull(unitFor(it),it.getString("due_on")).joinToString(" · ")}?:captions[0])
      }
      DropdownMenu(expanded=showDues,onDismissRequest={showDues=false},modifier=Modifier.heightIn(max=320.dp)){
       openDues.forEach{row->
@@ -521,16 +526,44 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
       }
      }
     }
-    OutlinedTextField(amount,{amount=it;confirm=false},label={Text(t[19])},enabled=!busy,singleLine=true,
-     keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),
-     modifier=Modifier.fillMaxWidth().testTag("property-field-19").livingFocusTarget(setOf("receipt"),focusRequest))
-    Box(Modifier.fillMaxWidth()){
-     OutlinedButton(enabled=!busy,onClick={showMethods=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-method")){
-      Text(captions[1]+" : "+(methods.firstOrNull{it.first==channel}?.second?:captions[2]))
+    selectedDue?.let{instalment->
+     Surface(Modifier.fillMaxWidth().testTag("owner-collection-balance"),shape=MaterialTheme.shapes.medium,
+      color=MaterialTheme.colorScheme.tertiaryContainer,contentColor=MaterialTheme.colorScheme.onTertiaryContainer){
+      Column(Modifier.padding(horizontal=12.dp,vertical=8.dp)){
+       Text(balanceTitle,style=MaterialTheme.typography.labelMedium)
+       Text(loyableHomeMoney(instalment.getLong("balance"),locale),style=MaterialTheme.typography.titleLarge.copy(fontFeatureSettings="tnum"))
+      }
      }
-     DropdownMenu(expanded=showMethods,onDismissRequest={showMethods=false}){
-      methods.forEach{(id,name)->DropdownMenuItem(text={Text(name)},enabled=!busy,
-       onClick={if(channel!=id)confirm=false;channel=id;showMethods=false})}
+    }
+    @Composable fun collectionAmount(modifier:Modifier){
+     OutlinedTextField(amount,{amount=it;confirm=false},label={Text(t[19])},enabled=!busy,singleLine=true,
+      keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),
+      modifier=modifier.testTag("property-field-19").livingFocusTarget(setOf("receipt"),focusRequest))
+    }
+    @Composable fun collectionMethod(modifier:Modifier,compact:Boolean){
+     Box(modifier){
+      OutlinedButton(enabled=!busy,onClick={showMethods=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-collection-method"),
+       contentPadding=PaddingValues(horizontal=12.dp,vertical=8.dp)){
+       val label=methods.firstOrNull{it.first==channel}?.second?:captions[2]
+       if(compact)Column(horizontalAlignment=Alignment.CenterHorizontally){
+        Text(captions[1],style=MaterialTheme.typography.labelSmall);Text(label)
+       }else Text(captions[1]+" : "+label)
+      }
+      DropdownMenu(expanded=showMethods,onDismissRequest={showMethods=false}){
+       methods.forEach{(id,name)->DropdownMenuItem(text={Text(name)},enabled=!busy,
+        onClick={if(channel!=id)confirm=false;channel=id;showMethods=false})}
+      }
+     }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()){
+     if(maxWidth>=300.dp&&LocalDensity.current.fontScale<=1.15f){
+      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically){
+       collectionAmount(Modifier.weight(1f))
+       collectionMethod(Modifier.weight(1f),true)
+      }
+     }else Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+      collectionAmount(Modifier.fillMaxWidth())
+      collectionMethod(Modifier.fillMaxWidth(),false)
      }
     }
     OutlinedTextField(reference,{reference=it;confirm=false},label={Text(t[20])},enabled=!busy,singleLine=true,
@@ -546,7 +579,11 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   }
   val payments=rows("payments")
   val receipts=rows("quittances")
-  if(payments.isNotEmpty()||receipts.isNotEmpty())LivingSectionTitle(captions[4],compact=true)
+  LivingSectionTitle(captions[4],compact=true)
+  if(payments.isEmpty()&&receipts.isEmpty()){
+   val historyEmpty=when(locale){"en"->"No payments recorded yet";"ar"->"لم تُسجّل أي مدفوعات بعد";"ff-CM"->"Alaa njoɓdi danndaandi";else->"Aucun encaissement enregistré"}
+   Text(historyEmpty,modifier=Modifier.testTag("owner-collection-history-empty"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+  }
   payments.forEach{r->key(r.getString("id")){LivingRecord{
    Text(r.getString("reference")+" — "+r.getLong("amount")+" FCFA",style=MaterialTheme.typography.titleMedium)
    if(!r.isNull("lookup_id"))ReceiptArchive(api,s,locale,r.getString("lookup_id"))
