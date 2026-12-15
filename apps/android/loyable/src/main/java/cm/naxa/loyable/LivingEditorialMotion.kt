@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -34,7 +35,7 @@ internal fun livingHeroHeightDp(viewportDp: Int): Int =
 internal fun livingReportFraction(value: Long, total: Long): Float? =
     if (value < 0 || total <= 0 || value > total) null else (value.toDouble() / total).toFloat()
 
-@Composable internal fun LivingEdgeHero(asset: String, height: Dp) {
+@Composable internal fun LivingEdgeHero(asset: String, height: Dp, scrollProgress: () -> Float = { 0f }) {
     val context = LocalContext.current
     val photo by produceState<ImageBitmap?>(null, context, asset) {
         value = withContext(Dispatchers.IO) {
@@ -51,7 +52,11 @@ internal fun livingReportFraction(value: Long, total: Long): Float? =
         }
     }
     Box(Modifier.fillMaxWidth().height(height + 16.dp).background(Color(0xFF142632)).testTag("living-edge-hero")) {
-        photo?.let { Image(it, contentDescription = null, modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+        photo?.let { Image(it, contentDescription = null, modifier = Modifier.matchParentSize().graphicsLayer {
+            val zoom = 1f + .06f * scrollProgress()
+            scaleX = zoom
+            scaleY = zoom
+        }, contentScale = ContentScale.Crop) }
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(
             0f to Color.Black.copy(alpha = .76f), .42f to Color.Black.copy(alpha = .38f), 1f to Color.Transparent,
         )))

@@ -4,6 +4,12 @@ Source : index de l’Atlas comportemental du 12 décembre 2026. Les 108 entrée
 
 **Candidat de départ :** `c067318f57cbe6caf22abc1fd553ebc531c704f2`. Un écran n'est qualifié qu'après contrôle visuel sur le candidat exact, interaction et états métier autorisés ; aucune case verte n’est déduite de la seule compilation ni des 12 scénarios existants. Pas de qualification sur téléphone, ni de signature, à ce stade.
 
+## Passe Android : accueil bailleur et locataire
+
+Accueil reconstruit autour des décisions immédiates : quittances et ajout de bien côté bailleur ; loyers et déclaration côté locataire. Les raccourcis précèdent les blocs de données sans supprimer ces derniers. Sur grand texte ou largeur réduite, les actions restent pleine largeur. Photo existante derrière la barre système, surface de contenu superposée, zoom lié au défilement si le mouvement est activé. Quatre destinations, tiroir et menu contextuel inchangés. Contrats et droits métier inchangés.
+
+Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les assertions Android demandent les deux actions au-dessus de la barre. Captures, navigation, interaction réelle et conformité aux références restent à constater sur le candidat avant de déclarer ces entrées qualifiées.
+
 ## Lots et critères communs
 
 - A : accès, sécurité, expiration, langues.

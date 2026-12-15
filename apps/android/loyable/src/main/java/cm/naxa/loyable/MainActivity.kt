@@ -5,6 +5,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Brush
@@ -327,7 +328,11 @@ class MainActivity:ComponentActivity(){
   drawLayer(themeContent)
  },contentAlignment=Alignment.TopCenter){
  val s=session
- if(immersiveHero)LivingEdgeHero(heroAsset,heroHeight)
+ val animateHero=heroOnHome&&livingMotionEnabled()
+ val heroScrollRange=with(LocalDensity.current){144.dp.toPx()}
+ if(immersiveHero)LivingEdgeHero(heroAsset,heroHeight){
+  if(animateHero)(entryScroll.value/heroScrollRange).coerceIn(0f,1f) else 0f
+ }
  // Keep the actual brand artwork; use an opaque light backing in dark mode instead of tinting it.
  @Composable fun EntryBrand(modifier:Modifier,compact:Boolean=false){
   Surface(modifier=modifier.height(if(compact)36.dp else 44.dp).semantics(mergeDescendants=true){contentDescription="LOYABLE"},shape=MaterialTheme.shapes.small,color=if(dark||immersiveHero)Color.White else Color.Transparent){
@@ -382,7 +387,7 @@ class MainActivity:ComponentActivity(){
  val assistantLabel=when(locale){"en"->"Open property assistant";"ar"->"افتح المساعد العقاري";"ff-CM"->"Uddit ballal cuudi";else->"Ouvrir l’assistant immobilier"}
  Column(Modifier.widthIn(max=920.dp).fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top+WindowInsetsSides.Horizontal)).navigationBarsPadding().imePadding().padding(start=if(roleNav&&compactContent)12.dp else 16.dp,end=if(roleNav&&compactContent)12.dp else 16.dp,top=if(s==null)4.dp else 6.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(if(s==null)4.dp else 8.dp)){
  if(roleNav||heroOnLogin)EntryHeader()
- if(immersiveHero)Spacer(Modifier.height((heroHeight-topInset-56.dp).coerceAtLeast(0.dp)))
+ if(immersiveHero)Spacer(Modifier.height((heroHeight-topInset-(if(heroOnHome)74.dp else 56.dp)).coerceAtLeast(0.dp)))
  BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("living-content-viewport").then(if(immersiveHero)Modifier.clip(RoundedCornerShape(topStart=24.dp,topEnd=24.dp)).background(colors.background).padding(horizontal=10.dp,vertical=8.dp) else Modifier)){
  val compactLogin=s==null&&maxHeight<650.dp
  val shortLogin=s==null&&maxHeight<440.dp
@@ -392,7 +397,7 @@ class MainActivity:ComponentActivity(){
  if(!roleNav&&!shortLogin&&!heroOnLogin)EntryHeader()
  if(s==null&&!shortLogin&&!recovery&&!restoreRetry&&!heroOnLogin)LoyableLoginHero(locale,compactLogin)
  if(!roleNav&&s!=null)Text(tr(if(s.mustChange)"change_password_title" else if(recovery)"recovery_title" else "login_title"),style=MaterialTheme.typography.headlineMedium)
- if(s!=null&&!(roleNav&&s.role=="owner"&&selectedNav==1))Spacer(Modifier.height(12.dp))
+ if(s!=null&&!(roleNav&&(selectedNav==0||(s.role=="owner"&&selectedNav==1))))Spacer(Modifier.height(12.dp))
  if(s==null||s.mustChange){
  LoyableLoginFrame(s==null){
  if(s==null)Text(if(recovery)tr("recovery_title") else when(locale){"en"->"Sign in to LOYABLE";"ar"->"تسجيل الدخول إلى LOYABLE";"ff-CM"->"Naatu e LOYABLE";else->"Connexion à LOYABLE"},style=if(compactLogin)MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,modifier=Modifier.fillMaxWidth(),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
@@ -480,7 +485,20 @@ class MainActivity:ComponentActivity(){
      if(canNavigate()&&rootNavigation.selected==0&&rootNavigation.directStack.isEmpty()&&!drawerState.isOpen&&!assistantOpen)
       navigateLiving(shortcut.destination.index,shortcut.id)
     }
-    Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("living-hero-"+s.role))
+    Text(f.getValue(s.role),style=MaterialTheme.typography.headlineSmall,color=colors.onBackground,modifier=Modifier.testTag("living-hero-"+s.role))
+    // Put the two common decisions before the data-heavy dashboard.
+    val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.RENT
+    LivingHomeActionPair(
+     first={layout->LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut,layout=layout)},
+     second={layout->
+      if(owner)LivingQuickAction(LivingShortcut.UNIT,1,locale,homeActive,primary=false,onNavigate=openHomeShortcut,layout=layout)
+      else FilledTonalButton(enabled=homeActive,onClick={openHomeShortcut(LivingShortcut.DECLARATION)},
+       modifier=layout.heightIn(min=48.dp).testTag("living-home-declare-payment"),
+       colors=ButtonDefaults.filledTonalButtonColors(containerColor=colors.secondaryContainer,contentColor=colors.onSecondaryContainer)){
+       Text(LivingShortcut.DECLARATION.title(locale),textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+      }
+     }
+    )
     if(owner){
      OwnerHomeHoldings(api,s,locale,propertyState,homeActive,
       onPortfolio={navigateLiving(LivingRootDestination.PROPERTY.index)},
@@ -491,16 +509,12 @@ class MainActivity:ComponentActivity(){
       })
      OwnerRentPhoto(propertyState.data.value,locale,propertyState.busy.value,homeStyle=true)
     }else LoyableTenantHomeSummary(api,s,locale,tenantState,homeActive)
-    val mainShortcut=if(owner)LivingShortcut.RECEIPT else LivingShortcut.RENT
-    LivingQuickAction(mainShortcut,0,locale,homeActive,primary=true,onNavigate=openHomeShortcut)
-    if(homeShortcuts.size>1)LivingQuickActions(homeShortcuts.drop(1),locale,homeActive,openHomeShortcut)
+    val remainingShortcuts=if(owner)homeShortcuts.drop(2) else homeShortcuts.drop(1)
+    if(remainingShortcuts.isNotEmpty())LivingQuickActions(remainingShortcuts,locale,homeActive,openHomeShortcut,startIndex=if(owner)2 else 1)
     OutlinedButton(enabled=homeActive,onClick={openDirect(LivingDirectDestination.EXPLORE)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-home-explore")){
      Text(LivingDirectDestination.EXPLORE.title(locale))
     }
     if(!owner){
-     FilledTonalButton(enabled=homeActive,onClick={openHomeShortcut(LivingShortcut.DECLARATION)},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-home-declare-payment")){
-      Text(LivingShortcut.DECLARATION.title(locale))
-     }
      TenantHomeReceipt(api,s,legacyLocale,homeActive)
      if(session?.role=="tenant")OutlinedButton(onClick={openDirect(LivingDirectDestination.SUPPORT)},modifier=Modifier.fillMaxWidth().testTag("living-tenant-support")){
       Text(LivingDirectDestination.SUPPORT.title(locale))
@@ -638,12 +652,15 @@ class MainActivity:ComponentActivity(){
    }
  val dockIndex=when{activeDirect==LivingDirectDestination.EXPLORE->2;selectedNav==2->3;selectedNav in 0..1->selectedNav;else->-1}
  fun selectDock(i:Int){when(i){0,1->navigateLiving(i);2->openDirect(LivingDirectDestination.EXPLORE);3->navigateLiving(2)}}
- Surface(modifier=Modifier.fillMaxWidth(),tonalElevation=5.dp,shape=MaterialTheme.shapes.large){
+ Surface(modifier=Modifier.fillMaxWidth(),color=colors.surface,shadowElevation=4.dp,
+  border=BorderStroke(1.dp,colors.outlineVariant),shape=RoundedCornerShape(28.dp)){
   NavigationBar(modifier=Modifier.testTag("living-bottom-bar").livingTabSwipe(dockIndex,locale){selectDock(it)},containerColor=colors.surface,windowInsets=WindowInsets(0,0,0,0)){
    val labels=loyableNavLabels(session!!.role,locale)
    val tabs=listOf(labels[0],labels[1],LivingDirectDestination.EXPLORE.title(locale),labels[2])
    tabs.forEachIndexed{i,label->NavigationBarItem(
     modifier=Modifier.testTag(when(i){2->"living-nav-market";3->"living-nav-2";else->"living-nav-"+i}),
+    colors=NavigationBarItemDefaults.colors(selectedIconColor=colors.onPrimaryContainer,
+     selectedTextColor=colors.primary,indicatorColor=colors.primaryContainer),
     selected=dockIndex==i,onClick={selectDock(i)},icon={if(i==2)LivingSearchIcon() else LoyableNavIcon(if(i==3)2 else i,dockIndex==i)},
     label={Text(label,style=MaterialTheme.typography.labelSmall,maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)},alwaysShowLabel=true)}
   }
@@ -803,14 +820,28 @@ private fun loyableNavLabels(role:String,locale:String):List<String> = when(loca
  Icon(painterResource(res),contentDescription=null,modifier=Modifier.size(24.dp))
 }
 
-@Composable private fun LivingQuickActions(shortcuts:List<LivingShortcut>,locale:String,active:Boolean,onNavigate:(LivingShortcut)->Unit){
+@Composable private fun LivingHomeActionPair(first:@Composable (Modifier)->Unit,second:@Composable (Modifier)->Unit){
+ BoxWithConstraints(Modifier.fillMaxWidth().testTag("living-home-primary-actions")){
+  if(maxWidth>=300.dp&&LocalDensity.current.fontScale<=1.1f){
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+    first(Modifier.weight(1f));second(Modifier.weight(1f))
+   }
+  }else{
+   Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    first(Modifier.fillMaxWidth());second(Modifier.fillMaxWidth())
+   }
+  }
+ }
+}
+
+@Composable private fun LivingQuickActions(shortcuts:List<LivingShortcut>,locale:String,active:Boolean,onNavigate:(LivingShortcut)->Unit,startIndex:Int){
  BoxWithConstraints(Modifier.fillMaxWidth()){
   if(maxWidth>=250.dp&&LocalDensity.current.fontScale<=1.3f){
    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-    shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate,layout=Modifier.weight(1f))}
+    shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+startIndex,locale,active,primary=false,onNavigate=onNavigate,layout=Modifier.weight(1f))}
    }
   }else Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-   shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+1,locale,active,primary=false,onNavigate=onNavigate)}
+   shortcuts.forEachIndexed{i,shortcut->LivingQuickAction(shortcut,i+startIndex,locale,active,primary=false,onNavigate=onNavigate)}
   }
  }
 }

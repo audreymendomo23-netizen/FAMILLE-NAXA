@@ -1037,6 +1037,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag(previewTag,useUnmergedTree=true).assertIsDisplayed()
   val listingCard=rule.onNodeWithTag("living-market-card-"+listingId)
   listingCard.assertIsDisplayed().assertIsEnabled().performClick()
+  readyTag("living-market-hero-back")
   rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed().performClick()
   listingCard.assertIsDisplayed()
   rule.onNodeWithTag("b5-field-city").assertDoesNotExist()
@@ -1050,6 +1051,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot
   val fixedDock=rule.onNodeWithTag("living-fixed-dock").fetchSemanticsNode().boundsInRoot
   assertTrue("Primary role action must be visible above the dock",firstBounds.height>0f&&firstBounds.bottom<=fixedDock.top+1f)
+  val secondHomeAction=rule.onNodeWithTag(if(role=="owner")"living-quick-1" else "living-home-declare-payment")
+   .assertIsDisplayed().assertIsEnabled()
+  assertTrue("Both immediate role actions must be above the dock",
+   secondHomeAction.fetchSemanticsNode().boundsInRoot.bottom<=fixedDock.top+1f)
   captureLivingPng("dashboard-"+role+".png")
   if(role=="tenant"){
    rule.onNodeWithText("Vos loyers et quittances").assertIsDisplayed()
