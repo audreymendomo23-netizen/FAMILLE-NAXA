@@ -127,7 +127,7 @@ class BootikB2bConnectedScreenTest {
   val device=UiDevice.getInstance(instrumentation)
   val basename="bootik-synthetic-proof-"+UUID.randomUUID().toString().take(12)
   val fixture=requireNotNull(resolver.insert(
-   MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+   MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
    ContentValues().apply{
     put(MediaStore.MediaColumns.DISPLAY_NAME,"$basename.png")
     put(MediaStore.MediaColumns.MIME_TYPE,"image/png")
