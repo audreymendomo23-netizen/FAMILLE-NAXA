@@ -1,0 +1,31 @@
+name: GrillaD C01 - isolated ZIPPLE guest ticket
+on:
+  push:
+    branches: ['work/grillad-c01-zipple-ticket-20261215']
+    paths:
+      - 'supabase/functions/zipple-business/**'
+      - 'apps/web/zipple/src/business/GrilladPartnerTicket.tsx'
+      - 'apps/web/zipple/src/business/GuestWorkspace.tsx'
+      - '.github/workflows/grillad-zipple-c01-ticket.yml'
+permissions:
+  contents: read
+jobs:
+  ticket-gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test supabase/functions/zipple-business/grillad-ticket.test.mjs
+  zipple-web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+        working-directory: apps/web/zipple
+      - run: npm run build
+        working-directory: apps/web/zipple
