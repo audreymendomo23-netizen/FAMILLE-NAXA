@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
 import android.os.Environment
+import android.os.SystemClock
 import android.provider.MediaStore
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -15,6 +16,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import org.json.JSONObject
@@ -118,6 +121,20 @@ class BootikB2bConnectedScreenTest {
   rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
  }
 
+ private fun clickPickerNode(device:UiDevice,selector:BySelector,timeoutMs:Long):Boolean{
+  val deadline=SystemClock.uptimeMillis()+timeoutMs
+  while(SystemClock.uptimeMillis()<deadline){
+   try{
+    // A new accessibility snapshot for each attempt; no UiObject2 survives a drawer animation.
+    val node=device.findObject(selector)
+    if(node!=null){node.click();return true}
+   }catch(_:StaleObjectException){
+    // The same strictly matched system control is located again, never a different file.
+   }
+   SystemClock.sleep(100)
+  }
+  return false
+ }
  @Test fun retailerDepositsPaperViaSystemDocumentPicker(){
   check(args.getString("bootikB2bConnected")=="1")
   check(Build.VERSION.SDK_INT>=29){"Connected fixture requires MediaStore Downloads (API 29+)"}
@@ -159,19 +176,16 @@ class BootikB2bConnectedScreenTest {
    check(documentsUi.matcher(pkg).matches()){"Expected the system DocumentsUI package"}
    val file=By.pkg(pkg).text(Pattern.compile(Pattern.quote(basename)+"(?:\\.png)?"))
    val downloads=By.pkg(pkg).text("Downloads")
-   var row=device.wait(Until.findObject(file),2500)
-   if(row==null){
-    var root=device.findObject(downloads)
-    if(root==null){
-     requireNotNull(device.wait(Until.findObject(By.pkg(pkg).desc("Show roots")),4000)){
-      "DocumentsUI roots menu unavailable on the CI emulator"
-     }.click()
-     root=device.wait(Until.findObject(downloads),5000)
+   if(!clickPickerNode(device,file,3500)){
+    val openRoots=By.pkg(pkg).desc("Show roots")
+    if(device.hasObject(openRoots)){
+     check(clickPickerNode(device,openRoots,4000)){"DocumentsUI roots menu unavailable on the CI emulator"}
+     device.waitForIdle(1500)
     }
-    requireNotNull(root){"DocumentsUI Downloads root unavailable"}.click()
-    row=device.wait(Until.findObject(file),10000)
+    check(clickPickerNode(device,downloads,8000)){"DocumentsUI Downloads root unavailable"}
+    device.waitForIdle(1500)
+    check(clickPickerNode(device,file,10000)){"Synthetic PNG not selectable in the system document picker"}
    }
-   requireNotNull(row){"Synthetic PNG not visible in the system document picker"}.click()
    check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
     "System picker did not return to BOOTIK"
    }
