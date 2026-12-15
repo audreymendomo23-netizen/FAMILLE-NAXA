@@ -539,5 +539,57 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Référence" -> if(locale=="en")"Reference" else key
  "Bénéficiaire" -> if(locale=="en")"Beneficiary" else key
  "Créer la référence de paiement" -> if(locale=="en")"Create payment reference" else key
+ "Pilotage entrepreneurial" -> if(locale=="en")"Business performance" else key
+ "Mes objectifs mensuels" -> if(locale=="en")"My monthly targets" else key
+ "Objectifs mensuels et performance" -> if(locale=="en")"Monthly targets and performance" else key
+ "Politique financière" -> if(locale=="en")"Financial policy" else key
+ "Rémunérations et commissions" -> if(locale=="en")"Compensation and commissions" else key
+ "Mes conditions de rémunération" -> if(locale=="en")"My compensation terms" else key
+ "Mes performances" -> if(locale=="en")"My performance" else key
+ "Pilotage non disponible ou accès refusé." -> if(locale=="en")"Performance management unavailable or access denied." else key
+ "Objectif mensuel" -> if(locale=="en")"Monthly target" else key
+ "Réalisé du mois" -> if(locale=="en")"Month-to-date actual" else key
+ "Reste du mois" -> if(locale=="en")"Monthly remaining target" else key
+ "Cible indicative du jour" -> if(locale=="en")"Indicative daily target" else key
+ "Réalisé du jour" -> if(locale=="en")"Today's actual" else key
+ "Reste du jour" -> if(locale=="en")"Today's remaining target" else key
+ "Prochaine cible indicative" -> if(locale=="en")"Next indicative target" else key
+ "Jours de travail restants" -> if(locale=="en")"Remaining working days" else key
+ "Données provisoires : services non clôturés ou incomplets." -> if(locale=="en")"Provisional data: open or incomplete services." else key
+ "Projection uniquement : les objectifs historiques ne sont pas réécrits." -> if(locale=="en")"Projection only: historical targets are not rewritten." else key
+ "Évolution quotidienne" -> if(locale=="en")"Daily performance" else key
+ "Service clôturé" -> if(locale=="en")"Closed service" else key
+ "Provisoire" -> if(locale=="en")"Provisional" else key
+ "Meilleur jour observé" -> if(locale=="en")"Best observed day" else key
+ "Comparaison des deux dernières semaines" -> if(locale=="en")"Comparison of the last two weeks" else key
+ "Comparaison mensuelle" -> if(locale=="en")"Monthly comparison" else key
+ "Configurer l’objectif et les jours travaillés" -> if(locale=="en")"Configure target and working days" else key
+ "Objectif mensuel FCFA" -> if(locale=="en")"Monthly target (FCFA)" else key
+ "Sélectionnez les jours réellement travaillés." -> if(locale=="en")"Select actual working days." else key
+ "Jours travaillés" -> if(locale=="en")"Working days" else key
+ "Enregistrer l’objectif mensuel" -> if(locale=="en")"Save monthly target" else key
+ "Modification non confirmée. Actualisez avant de réessayer." -> if(locale=="en")"Change not confirmed. Refresh before retrying." else key
+ "Revenu du promoteur (%)" -> if(locale=="en")"Owner income (%)" else key
+ "Réinvestissement (%)" -> if(locale=="en")"Reinvestment (%)" else key
+ "Réserve de sécurité (%)" -> if(locale=="en")"Safety reserve (%)" else key
+ "Provision fiscale (%)" -> if(locale=="en")"Tax provision (%)" else key
+ "Capital d’exploitation minimal (FCFA)" -> if(locale=="en")"Minimum working capital (FCFA)" else key
+ "Réserve pour factures (FCFA)" -> if(locale=="en")"Bill reserve (FCFA)" else key
+ "Répartition virtuelle du résultat disponible. Aucun prélèvement ni transfert automatique." -> if(locale=="en")"Virtual allocation of available result. No automatic withdrawal or transfer." else key
+ "Conditions configurées uniquement. Les gains acquis et les versements nécessitent un journal qualifié." -> if(locale=="en")"Configured terms only. Earned and paid compensation require a qualified ledger." else key
+ "Fixe (FCFA)" -> if(locale=="en")"Fixed compensation (FCFA)" else key
+ "Commission (%)" -> if(locale=="en")"Commission (%)" else key
+ "Commission par unité (FCFA)" -> if(locale=="en")"Commission per unit (FCFA)" else key
+ "Prime d’objectif (FCFA)" -> if(locale=="en")"Target bonus (FCFA)" else key
+ "Jour" -> if(locale=="en")"Day" else key
+ "Semaine" -> if(locale=="en")"Week" else key
+ "Mois" -> if(locale=="en")"Month" else key
+ "CA confirmé" -> if(locale=="en")"Confirmed revenue" else key
+ "Marge connue" -> if(locale=="en")"Known margin" else key
+ "Par unité vendue" -> if(locale=="en")"Per unit sold" else key
+ "Aucune règle enregistrée." -> if(locale=="en")"No saved rule." else key
+ "Configuration synchronisée." -> if(locale=="en")"Configuration synchronized." else key
+ "Total des pourcentages" -> if(locale=="en")"Total percentages" else key
+ "Enregistrer la configuration" -> if(locale=="en")"Save configuration" else key
  else -> key
 }
