@@ -16,6 +16,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
@@ -26,6 +32,7 @@ import org.json.JSONObject
 import java.util.UUID
 import java.time.LocalDate
 internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(dayKey());val first=when(period){"semaine"->d.minusDays((d.dayOfWeek.value-1).toLong());"mois"->d.withDayOfMonth(1);"annee"->d.withDayOfYear(1);else->d};return first.toString() to d.toString()}
+@OptIn(ExperimentalFoundationApi::class)
 @Composable internal fun ConnectedGrillad(appearance:String,sharedSms:String="",consumeSharedSms:()->Unit={},activationV2:GrilladActivationTransport?=null,onAppearance:(String)->Unit){
  val api=remember{ConnectedApi(BuildConfig.GRILLAD_API_URL,BuildConfig.GRILLAD_PUBLIC_KEY)}
  var identityV2Ready by remember{mutableStateOf(false)}
@@ -81,8 +88,17 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
   LaunchedEffect(authStage){accessScroll.scrollTo(0)}
   // Only the ordinary landscape login uses the adaptive container; portrait and other stages retain their existing composition.
   val landscapeLogin=authStage=="login"&&accessConfiguration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE
+  // Reuse the already qualified PIN-screen keyboard/viewport synchronization.
+  val loginActionViewport=remember{BringIntoViewRequester()}
+  var loginActionPlaced by remember(authStage){mutableStateOf(false)}
+  val keyboardBottom=WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)
+  val loginReady=authStage=="login"&&!busy&&phone.isNotBlank()&&password.isNotBlank()
+  LaunchedEffect(loginReady,keyboardBottom,loginActionPlaced,landscapeLogin){
+   if(loginReady&&loginActionPlaced&&!landscapeLogin&&keyboardBottom==0){withFrameNanos{};loginActionViewport.bringIntoView()}
+  }
+  fun loginTrace(phase:String){if(BuildConfig.DEBUG&&BuildConfig.GRILLAD_LOCAL_RECIPE)android.util.Log.i("GRILLAD_RECIPE_STAGE",phase)}
   val primaryAction: @Composable ()->Unit = {
-     Button({if(authStage=="invite"&&password!=confirmPassword){msg=tr("Les mots de passe ne correspondent pas.")}else {val request=obj("action" to "login","phone" to phone,"password" to password,"installation" to installation,"platform" to "android").apply{if(inviteRequest.isNotBlank()||inviteToken.isNotBlank()){put("request",inviteRequest.trim());put("invite",inviteToken.trim())}};authFocus.clearFocus();authKeyboard?.hide();showPassword=false;run{val s=api.call(request) as JSONObject;password="";inviteRequest="";inviteToken="";val saved=journal.read(s.getString("user_id"));val allowed=rows(s.optJSONArray("sites"));val first=allowed.firstOrNull{saved!=null&&it.optString("org")==saved.optString("org")&&it.optString("site")==saved.optString("site")}?:allowed.firstOrNull()?:error("Aucun point autorisé");if(resetPinOnLogin){check(pinManager.resetAfterValidatedLogin(s.getString("user_id")));resetPinOnLogin=false};vault.clear();session=s;pending=saved;site=first;unlockedUser=null;confirmPassword="";authStage="login";showPassword=false}}},enabled=!busy&&phone.isNotBlank()&&password.isNotBlank()&&(authStage!="invite"||(inviteRequest.isNotBlank()&&inviteToken.isNotBlank()&&confirmPassword.isNotBlank())),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.auth.submit")){Text(tr(if(authStage=="invite")"Activer mon compte" else "Se connecter"))}
+     Button({loginTrace("LOGIN_ACTION_ENTERED");if(authStage=="invite"&&password!=confirmPassword){msg=tr("Les mots de passe ne correspondent pas.")}else {val request=obj("action" to "login","phone" to phone,"password" to password,"installation" to installation,"platform" to "android").apply{if(inviteRequest.isNotBlank()||inviteToken.isNotBlank()){put("request",inviteRequest.trim());put("invite",inviteToken.trim())}};authFocus.clearFocus();authKeyboard?.hide();showPassword=false;run{loginTrace("LOGIN_TRANSPORT_BEGIN");val s=try{api.call(request) as JSONObject}catch(e:GrilladApiError){loginTrace("LOGIN_TRANSPORT_FAILURE_"+e.status);throw e};loginTrace("LOGIN_TRANSPORT_OK");password="";inviteRequest="";inviteToken="";val saved=journal.read(s.getString("user_id"));val allowed=rows(s.optJSONArray("sites"));val first=allowed.firstOrNull{saved!=null&&it.optString("org")==saved.optString("org")&&it.optString("site")==saved.optString("site")}?:allowed.firstOrNull()?:error("Aucun point autorisé");if(resetPinOnLogin){check(pinManager.resetAfterValidatedLogin(s.getString("user_id")));resetPinOnLogin=false};vault.clear();session=s;pending=saved;site=first;unlockedUser=null;confirmPassword="";authStage="login";showPassword=false;loginTrace("LOGIN_SESSION_READY")}}},enabled=!busy&&phone.isNotBlank()&&password.isNotBlank()&&(authStage!="invite"||(inviteRequest.isNotBlank()&&inviteToken.isNotBlank()&&confirmPassword.isNotBlank())),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).then(if(authStage=="login"&&!landscapeLogin)Modifier.bringIntoViewRequester(loginActionViewport).onGloballyPositioned{loginActionPlaced=true}else Modifier).testTag("grillad.auth.submit")){Text(tr(if(authStage=="invite")"Activer mon compte" else "Se connecter"))}
   }
   val formContent: @Composable (Boolean,androidx.compose.ui.unit.Dp)->Unit = {docked,availableHeight->
     if(authStage=="login"){
@@ -100,7 +116,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
     if(authStage=="invite"){OutlinedTextField(inviteRequest,{inviteRequest=it},label={Text(tr("Référence invitation"))},modifier=Modifier.fillMaxWidth(),singleLine=true);OutlinedTextField(inviteToken,{inviteToken=it},label={Text(tr("Code invitation"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true)}
     OutlinedTextField(phone,{phone=it},label={Text(tr(if(authStage=="invite")"Téléphone (+237…)" else if(authStage=="recovery")"Identifiant ou téléphone de récupération" else "Identifiant ou téléphone"))},modifier=Modifier.fillMaxWidth().testTag("grillad.auth.identifier"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(authStage=="invite")androidx.compose.ui.text.input.KeyboardType.Phone else androidx.compose.ui.text.input.KeyboardType.Text))
     if(authStage!="recovery"){
-     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password),trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
+     OutlinedTextField(password,{password=it},label={Text(tr("Mot de passe"))},visualTransformation=if(showPassword)androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth().testTag("grillad.auth.password"),singleLine=true,enabled=!busy,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Password,imeAction=if(authStage=="login")ImeAction.Done else ImeAction.Default),keyboardActions=if(authStage=="login")KeyboardActions(onDone={authFocus.clearFocus();authKeyboard?.hide()})else KeyboardActions.Default,trailingIcon={TextButton({showPassword=!showPassword},enabled=!busy){Text(if(showPassword)"−" else "+",modifier=Modifier.semantics{contentDescription=tr(if(showPassword)"Masquer le mot de passe" else "Afficher le mot de passe")})}})
      if(authStage=="first_use"){
       OutlinedTextField(firstUsePassword,{firstUsePassword=it},label={Text(tr("Créer un nouveau mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
       OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true,enabled=!busy)
