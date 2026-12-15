@@ -290,8 +290,10 @@ set role service_role;
 do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;op uuid:='c1000000-0000-0000-0000-000000000002';z uuid:='c3000000-0000-0000-0000-000000000001';zs uuid:='c4000000-0000-0000-0000-000000000004';e uuid:=gen_random_uuid();first_link uuid:=current_setting('grillad.test.first_partner')::uuid; q uuid:=current_setting('grillad.test.composed_order')::uuid;begin
  perform public.grillad_partner_approval('zipple',o,s,z,zs,op,repeat('1',64),repeat('2',64));
  if not public.grillad_partner_zipple(e,o,s,z,zs,repeat('7',64),now()+interval '1 day') then raise exception 'second ZIPPLE link';end if;
- if not public.grillad_connect_pair_set(e,repeat('a',64),op,repeat('3',64),true) then raise exception 'second ZIPPLE table';end if;
- if not public.grillad_connect_table_label(e,repeat('a',64),repeat('3',64),'Table 02') then raise exception 'second ZIPPLE label';end if;
+ begin perform public.grillad_connect_provision_table(e,repeat('d',64),op,repeat('3',64),' ');raise exception 'invalid label provisioned';exception when invalid_parameter_value then null;end;
+ if jsonb_array_length(public.grillad_market_list(repeat('d',64))->'partners')<>0 then raise exception 'invalid label left an active pair';end if;
+ if not public.grillad_connect_provision_table(e,repeat('a',64),op,repeat('3',64),'Table 02') then raise exception 'atomic table provisioning';end if;
+ if not public.grillad_connect_provision_table(e,repeat('a',64),op,repeat('3',64),'Table 02') then raise exception 'atomic provisioning replay';end if;
  if public.grillad_connect_pair_check(repeat('7',64),repeat('a',64))->>'link' is distinct from e::text then raise exception 'duo link missing';end if;
  begin perform public.grillad_connect_status(repeat('c',64),q);raise exception 'direct route leaked table order';exception when insufficient_privilege then null;end;
  begin perform public.grillad_market_request(repeat('a',64),e,'status',q,null);raise exception 'second ZIPPLE leaked first order';exception when insufficient_privilege then null;end;
@@ -312,6 +314,7 @@ set role authenticated;
 select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
 do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q uuid:=current_setting('grillad.test.composed_order')::uuid;q2 uuid:=current_setting('grillad.test.second_zipple_order')::uuid;u uuid:=auth.uid();e uuid:=gen_random_uuid();v jsonb;begin
+ begin perform public.grillad_connect_provision_table(current_setting('grillad.test.second_zipple')::uuid,repeat('e',64),u,repeat('3',64),'Table interdite');raise exception 'authenticated direct provisioning allowed';exception when insufficient_privilege then null;end;
  v:=public.grillad_connect_page(o,s,0,'active',current_setting('grillad.test.second_zipple')::uuid);
  if jsonb_array_length(v->'orders')<>1 or v->'orders'->0->>'id' is distinct from q2::text or v->'orders'->0->>'table_label' is distinct from 'Table 02' then raise exception 'partner page isolation';end if;
  v:=public.grillad_connect_assign(o,s,q,e,0,u);
