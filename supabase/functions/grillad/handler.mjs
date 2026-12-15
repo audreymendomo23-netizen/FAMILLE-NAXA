@@ -301,6 +301,11 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   }
   if(body.action==='pilotage_status')return upstream(await post('/rest/v1/rpc/grillad_pilotage_status',scope,token));
   if(body.action==='report'&&date.test(body.from)&&date.test(body.to)&&typeof body.network==='boolean'&&(body.family==null||['Porc','Poulet','Poisson','Brochettes','Omelettes'].includes(body.family))&&(body.actor==null||uuid.test(body.actor))&&(body.item==null||uuid.test(body.item)))return upstream(await post('/rest/v1/rpc/grillad_report',{...scope,p_from:body.from,p_to:body.to,p_network:body.network,p_family:body.family??null,p_actor:body.actor??null,p_item:body.item??null},token));
+  if(body.action==='connect_deadline_policy'){
+   const write=Object.hasOwn(body,'revision');
+   if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Object.hasOwn(body,'minutes')||(body.minutes!==null&&(!Number.isSafeInteger(body.minutes)||body.minutes<1||body.minutes>240))):Object.hasOwn(body,'minutes'))return reply(400,{error:'GRILLAD_DEADLINE_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_connect_deadline_policy',{...scope,p_revision:write?body.revision:null,p_minutes:write?body.minutes:null},token));
+  }
   if(body.action==='connect_list')return upstream(await post('/rest/v1/rpc/grillad_connect_list',scope,token));
   if(body.action==='connect_transition'&&uuid.test(body.order)&&uuid.test(body.event)&&['accepted','preparing','ready','handed','refused','cancelled'].includes(body.next))return upstream(await post(body.method&&body.method!=='cash'?'/rest/v1/rpc/grillad_connect_transition_method':'/rest/v1/rpc/grillad_connect_transition',{...scope,p_order:body.order,p_event:body.event,p_next:body.next,p_received:body.received??null,p_reason:body.reason??null,...(body.method&&body.method!=='cash'?{p_method:body.method}:{})},token));
   if(body.action==='daily_list')return upstream(await post('/rest/v1/rpc/grillad_daily_list',scope,token));
