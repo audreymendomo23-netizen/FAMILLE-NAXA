@@ -168,6 +168,17 @@ from unnest(array[current_setting('grillad.test.variant_item')::uuid,'c6000000-0
 -- Synthetic owner configuration; independent orders remain valid.
 insert into grillad_private.garnish_rule_versions(org,site,primary_item,revision,rules,changed_by)
 values(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,current_setting('grillad.test.variant_item')::uuid,1,'[{"item":"c6000000-0000-0000-0000-000000000001","min":1,"max":2}]','c1000000-0000-0000-0000-000000000001');
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;v jsonb;begin
+ if public.grillad_connect_deadline_policy(o,s)->>'enabled' is distinct from 'false' then raise exception 'invented deadline';end if;
+ v:=public.grillad_connect_deadline_policy(o,s,0,20);
+ if v->>'revision' is distinct from '1' or v->>'minutes' is distinct from '20' then raise exception 'deadline policy write';end if;
+ begin perform public.grillad_connect_deadline_policy(o,s,0,30);raise exception 'stale deadline accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_connect_deadline_policy(o,s,1,0);raise exception 'invalid deadline accepted';exception when invalid_parameter_value then null;end;
+end $test$;
+reset role;
 set role service_role;
 do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;other uuid:='c6000000-0000-0000-0000-000000000002';i uuid:=current_setting('grillad.test.variant_item')::uuid;sup uuid:='c6000000-0000-0000-0000-000000000001';q uuid:=gen_random_uuid();l jsonb;v jsonb;op uuid:='c1000000-0000-0000-0000-000000000002';begin
  v:=public.grillad_market_request(repeat('6',64),e,'catalog',null,null);
@@ -235,6 +246,44 @@ begin
 end $test$;
 reset role;
 select 'GRILLAD_CONNECT_DASHBOARD_NOTICE_ASSERTIONS_PASS';
+
+-- Explicit deadline freezes on submission; prospective changes never rewrite an existing order.
+do $test$ declare q uuid:=current_setting('grillad.test.composed_order')::uuid;begin
+ if not exists(select 1 from grillad_private.connect_orders where id=q and deadline_revision=1 and deadline_at=created_at+interval '20 minutes') then raise exception 'deadline not frozen';end if;
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;begin
+ if public.grillad_connect_deadline_policy(o,s,1,35)->>'revision' is distinct from '2' then raise exception 'deadline revision failed';end if;
+end $test$;
+reset role;
+-- Fixture-only clock advance, retaining original target interval.
+update grillad_private.connect_orders set created_at=now()-interval '25 minutes',deadline_at=now()-interval '5 minutes' where id=current_setting('grillad.test.composed_order')::uuid;
+set role authenticated;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q text:=current_setting('grillad.test.composed_order');v jsonb;n jsonb;begin
+ select x into v from jsonb_array_elements(public.grillad_connect_list(o,s)->'orders') x where x->>'id'=q;
+ if v->>'deadline_revision' is distinct from '1' or v->>'overdue' is distinct from 'true' or v->>'overdue_minutes' is distinct from '5' then raise exception 'deadline retroactivity or overdue calculation';end if;
+ if (public.grillad_connect_list(o,s)->'summary'->>'overdue')::bigint<1 then raise exception 'dashboard overdue count missing';end if;
+ select x into n from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q||':overdue';
+ if n->>'text' is distinct from 'Commande Connect en retard' or n->>'order_id' is distinct from q then raise exception 'overdue notice missing';end if;
+ perform public.grillad_notice_set(o,s,'connect',false);
+ if exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q||':overdue') then raise exception 'overdue preference ignored';end if;
+ perform public.grillad_notice_set(o,s,'connect',true);
+ if public.grillad_connect_deadline_policy(o,s,2,null)->>'enabled' is distinct from 'false' then raise exception 'deadline disable failed';end if;
+end $test$;
+reset role;
+-- Terminal readiness removes the active delay alert without altering the original target.
+update grillad_private.connect_orders set status='ready' where id=current_setting('grillad.test.composed_order')::uuid;
+set role authenticated;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q text:=current_setting('grillad.test.composed_order');begin
+ if exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q||':overdue') then raise exception 'resolved delay still active';end if;
+end $test$;
+reset role;
+-- Restore fixture status for subsequent independent assertions.
+update grillad_private.connect_orders set status='submitted' where id=current_setting('grillad.test.composed_order')::uuid;
+select 'GRILLAD_CONNECT_DEADLINE_ASSERTIONS_PASS';
+
 -- A second renewal request with an expired intent is a fixture, not a real debit.
 insert into grillad_private.central_requests(id,org,site,actor,kind,details) values('c2000000-0000-0000-0000-000000000009',current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c1000000-0000-0000-0000-000000000001','renewal','{"plan":"grillad_premium_month","amount":6000,"currency":"FCFA"}');
 set role service_role;
