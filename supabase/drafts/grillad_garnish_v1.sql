@@ -79,14 +79,14 @@ begin
   return old.result;
  end if;
  if exists(select 1 from grillad_private.events where org=p_org and site=p_site and id=p_event) then raise exception 'GRILLAD_REPLAY_CONFLICT' using errcode='22023';end if;
- if not(p_payload ?& array['primary','sides','revision','received']) or exists(select 1 from jsonb_object_keys(p_payload) k where k not in ('primary','sides','revision','received','method')) or jsonb_typeof(p_payload->'primary') is distinct from 'object' or jsonb_typeof(p_payload->'sides') is distinct from 'array' or jsonb_typeof(p_payload->'revision') is distinct from 'number' or (p_payload->>'revision') !~ '^[0-9]{1,10} or jsonb_typeof(p_payload->'received') is distinct from 'number' or (p_payload->>'received') !~ '^[0-9]{1,17} then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ if not(p_payload ?& array['primary','sides','revision','received']) or exists(select 1 from jsonb_object_keys(p_payload) k where k not in ('primary','sides','revision','received','method')) or jsonb_typeof(p_payload->'primary') is distinct from 'object' or jsonb_typeof(p_payload->'sides') is distinct from 'array' or jsonb_typeof(p_payload->'revision') is distinct from 'number' or (p_payload->>'revision') !~ '^[0-9]{1,10}$' or jsonb_typeof(p_payload->'received') is distinct from 'number' or (p_payload->>'received') !~ '^[0-9]{1,17}$' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
  if jsonb_array_length(p_payload->'sides')>19 or (p_payload->>'revision')::bigint not between 1 and 2147483647 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
  if p_payload?'method' and (jsonb_typeof(p_payload->'method') is distinct from 'string' or p_payload->>'method' not in ('cash','mtn_momo','orange_money')) then raise exception 'GRILLAD_PAYMENT_METHOD' using errcode='22023';end if;
  main:=p_payload->'primary';rev:=(p_payload->>'revision')::integer;
  -- Validate both main and sides against the exact existing line contract.
  for side in select main union all select value from jsonb_array_elements(p_payload->'sides') loop
   if jsonb_typeof(side) is distinct from 'object' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
-  if (select count(*) from jsonb_object_keys(side))<>3 or not(side ?& array['item','qty','price']) or jsonb_typeof(side->'item') is distinct from 'string' or jsonb_typeof(side->'qty') is distinct from 'number' or jsonb_typeof(side->'price') is distinct from 'number' or (side->>'qty') !~ '^[0-9]{1,7} or (side->>'price') !~ '^[0-9]{1,10} then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+  if (select count(*) from jsonb_object_keys(side))<>3 or not(side ?& array['item','qty','price']) or jsonb_typeof(side->'item') is distinct from 'string' or jsonb_typeof(side->'qty') is distinct from 'number' or jsonb_typeof(side->'price') is distinct from 'number' or (side->>'qty') !~ '^[0-9]{1,7}$' or (side->>'price') !~ '^[0-9]{1,10}$' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
   side_id:=(side->>'item')::uuid;side_qty:=(side->>'qty')::bigint;
   if side_id=any(seen) or side_qty not between 1 and 1000000 or (side->>'price')::bigint not between 1 and 1000000000 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
   seen:=array_append(seen,side_id);
