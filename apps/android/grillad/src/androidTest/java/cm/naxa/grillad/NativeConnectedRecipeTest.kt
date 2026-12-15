@@ -50,7 +50,20 @@ class NativeConnectedRecipeTest {
   // Do not use an injected app callback or fake a successful activity result.
   shell("input text 482619")
   shell("input keyevent KEYCODE_ENTER")
-  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().isEmpty()}
+  // The Android credential activity owns the foreground until the real result returns.
+  // A missing Compose hierarchy during that handoff is NOT a successful unlock.
+  val appPackage=InstrumentationRegistry.getInstrumentation().targetContext.packageName
+  ui.waitUntil(60000){
+   if(automation.rootInActiveWindow?.packageName?.toString()!=appPackage)false
+   else try{
+    ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().isEmpty()&&
+     (ui.onAllNodesWithTag("grillad.workspace.content").fetchSemanticsNodes().isNotEmpty()||
+      ui.onAllNodesWithText("GRILLAD — Hors ligne",substring=false).fetchSemanticsNodes().isNotEmpty())
+   }catch(e:IllegalStateException){
+    if(e.message?.contains("No compose hierarchies found")==true)false else throw e
+   }
+  }
+  ui.onNodeWithTag("grillad.device.gate").assertDoesNotExist()
   ui.onNodeWithTag("grillad.device.error").assertDoesNotExist()
   stage("NATIVE_DEVICE_CONFIRMED")
  }
@@ -240,9 +253,14 @@ class NativeConnectedRecipeTest {
    check(optIn.fetchSemanticsNode().config[toggle]==desired){"Unexpected remember-session state: "+phase}
    stage("ROLE_LOGIN_INPUTS_READY_"+phase)
    assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
-   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
-   if(!dockPresent&&!login.isDisplayed())login.performScrollTo()
    ui.waitForIdle()
+   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
+   // Do not trust a transient isDisplayed snapshot after the keyboard/opt-in layout changes.
+   // A scrollable form must reveal the real CTA; a docked CTA must work without scrolling.
+   if(!dockPresent)login.performScrollTo()
+   ui.waitUntil(10000){login.isDisplayed()}
+   ui.waitForIdle()
+   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
    login.assertIsDisplayed().assertIsEnabled()
    stage("ROLE_LOGIN_CTA_READY_"+phase)
    login.performClick()
