@@ -1,5 +1,5 @@
-# NAXA RH — Matrice de qualification V1.0
-Date : 15/12/2026. Référence : [cahier maître](NAXA_RH_CAHIER_DES_CHARGES_V1.md), commit 78de85eaf2c5bb140d747d3204d2b43e98b317b6. 
+# NAXA RH — Matrice de qualification V1.1
+Date : 15/12/2026. Référence : [cahier maître](NAXA_RH_CAHIER_DES_CHARGES_V1.md), commit 28469df8e6fd26f86676dfb3591586a3965a8b3a. 
 État initial : NON EXÉCUTÉ. Les critères ci-dessous sont des exigences et non des tests réussis. Chaque scénario doit recevoir route, handler, API/table, rôle, environnement, SHA, identifiant CI, résultat et preuve. Toute preuve doit être reproductible. Ne jamais écrire de données personnelles réelles dans ce dépôt.
 | ID recette | Module | Critère de réception minimal | Statut |
 |---|---|---|---|
@@ -85,4 +85,6 @@ Date : 15/12/2026. Référence : [cahier maître](NAXA_RH_CAHIER_DES_CHARGES_V1.
 | X16 | Billing | mensuel/annuel 12 pour 10, entitlements, renouvellement, export | NON EXÉCUTÉ |
 
 ## Registre des preuves
-Pour chaque recette : date UTC, SHA, environnement, fixture synthétique, préconditions, étapes, assertions, résultat attendu/observé, lien CI/artefact, sévérité, correction, rerun, validateur. Les 24 recommandations complémentaires R01–R24 doivent être tracées vers une recette ou arbitrage explicite avant réception. 
+Pour chaque recette : date UTC, SHA, environnement, fixture synthétique, préconditions, étapes, assertions, résultat attendu/observé, lien CI/artefact, sévérité, correction, rerun, validateur. Les 21 recommandations complémentaires R01–R21 doivent être tracées vers une recette ou arbitrage explicite avant réception. 
+
+Décision propriétaire 15/12/2026 : R22, R23 et R24 retirées des extensions ; aucun test des 60 modules initiaux supprimé. BULK00 : voir [registre technique](NAXA_RH_BULK00_AUDIT_PATRIMOINE.md). Les tests des donneurs identifiés restent à exécuter.
