@@ -608,5 +608,22 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Garnitures associées" -> if(locale=="en")"Associated side dishes" else key
  "Version de composition" -> if(locale=="en")"Composition version" else key
  "Association indisponible : vérifier les lignes de commande." -> if(locale=="en")"Association unavailable: check the order lines." else key
+ "Indicateurs partenaires indisponibles." -> if(locale=="en")"Partner metrics unavailable." else key
+ "Pilotage ZIPPLE Connect" -> if(locale=="en")"ZIPPLE Connect dashboard" else key
+ "Commandes partenaires à traiter" -> if(locale=="en")"Partner orders awaiting action" else key
+ "Montant des commandes ouvertes" -> if(locale=="en")"Open order value" else key
+ "Encaissements Connect du jour" -> if(locale=="en")"Today's Connect receipts" else key
+ "Les commandes ouvertes ne sont pas du chiffre d’affaires confirmé." -> if(locale=="en")"Open orders are not confirmed revenue." else key
+ "Commandes ouvertes" -> if(locale=="en")"Open orders" else key
+ "Encaissements du jour" -> if(locale=="en")"Today's receipts" else key
+ "Ouvrir les commandes partenaires" -> if(locale=="en")"Open partner orders" else key
+ "Tous les partenaires" -> if(locale=="en")"All partners" else key
+ "Partenaire" -> if(locale=="en")"Partner" else key
+ "Commande Connect acceptée" -> if(locale=="en")"Connect order accepted" else key
+ "Commande Connect en préparation" -> if(locale=="en")"Connect order in preparation" else key
+ "Commande Connect prête" -> if(locale=="en")"Connect order ready" else key
+ "Commande Connect remise" -> if(locale=="en")"Connect order handed over" else key
+ "Commande Connect refusée" -> if(locale=="en")"Connect order refused" else key
+ "Commande Connect annulée" -> if(locale=="en")"Connect order cancelled" else key
  else -> key
 }
