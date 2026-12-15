@@ -372,6 +372,16 @@ reset role;
 do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000002';begin
  if (select count(*) from grillad_private.garnish_basket_allocations where event=e)<>2 or (select count(*) from grillad_private.sales where direct_order=e)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and amount=8000)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>2 then raise exception 'multi composition persistence/stock/receipt';end if;
 end $test$;
+select set_config('grillad.test_commission_sale',(select id::text from grillad_private.sales where direct_order='bb000000-0000-0000-0000-000000000002' and item='ba000000-0000-0000-0000-000000000002'),true);
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';e uuid:=current_setting('grillad.test_commission_sale')::uuid;
+begin
+ if public.grillad_commission_sale(o,s,e,false)->>'estimated' is distinct from '50' then raise exception 'own commission estimate';end if;
+ begin perform public.grillad_commission_sale(o,s,e,true);raise exception 'seller accrual accepted';exception when insufficient_privilege then null;end;
+ begin perform count(*) from grillad_private.commission_journal;raise exception 'direct commission journal access';exception when insufficient_privilege then null;end;
+end $test$;
 set role authenticated;
 select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
@@ -379,13 +389,44 @@ do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b30000
 begin
  v:=public.grillad_report(o,s,d,d,false,'Accompagnements',null,g);
  if v->>'ca' is distinct from '1000' or v->>'cost' is distinct from '400' or v->>'quantity' is distinct from '2' then raise exception 'garnish reporting %',v;end if;
+ v:=public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,false);
+ if v->>'state' is distinct from 'estimated' or v->>'estimated' is distinct from '50' or v->>'accrued' is not null then raise exception 'commission estimate %',v;end if;
+ v:=public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,true);
+ if v->>'state' is distinct from 'accrued' or v->>'net_journal' is distinct from '50' or v->>'paid' is not null or v is distinct from public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,true) then raise exception 'commission accrual/replay %',v;end if;
  perform public.grillad_action(o,s,gen_random_uuid(),'cancel_basket','{"sale":"bb000000-0000-0000-0000-000000000002","reason":"Fixture multi cancellation"}');
  v:=public.grillad_report(o,s,d,d,false,'Accompagnements',null,g);
  if v->>'ca' is distinct from '0' then raise exception 'cancelled garnish in report %',v;end if;
+ v:=public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,false);
+ if v->>'state' is distinct from 'reversal_required' then raise exception 'cancellation not flagged %',v;end if;
+ v:=public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,true);
+ if v->>'state' is distinct from 'reversed' or v->>'net_journal' is distinct from '0' or v->>'reversed' is distinct from '-50' or v is distinct from public.grillad_commission_sale(o,s,current_setting('grillad.test_commission_sale')::uuid,true) then raise exception 'commission reversal/replay %',v;end if;
 end $test$;
 reset role;
 do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000002';begin
  if (select count(*) from grillad_private.garnish_basket_allocations where event=e)<>2 or (select count(*) from grillad_private.sales where direct_order=e and cancelled_at is not null)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and reversed_at is not null)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>0 then raise exception 'multi composition cancellation symmetry';end if;
 end $test$;
 select 'GARNISH_MULTI_PAID_REPORT_ASSERTIONS_PASS';
+do $test$ begin
+ if (select count(*) from grillad_private.commission_journal where sale=current_setting('grillad.test_commission_sale')::uuid)<>2 then raise exception 'commission duplicate posting';end if;
+end $test$;
+select 'GRILLAD_COMMISSION_JOURNAL_ASSERTIONS_PASS';
+-- Freeze a goal configured before today's opening; a subsequent revision must not alter that day's target.
+insert into grillad_private.service_policy(org,site,start_minute,effective_from,enabled)
+values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001',0,date_trunc('month',now() at time zone 'Africa/Douala')::date,true)
+on conflict(org,site) do update set start_minute=0,effective_from=excluded.effective_from,enabled=true;
+insert into grillad_private.monthly_goal_versions(org,site,subject,month_start,revision,amount,work_days,reason,changed_by,changed_at)
+values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','site',date_trunc('month',now() at time zone 'Africa/Douala')::date,1,4000,array[(now() at time zone 'Africa/Douala')::date],'Fixture opening','b1000000-0000-0000-0000-000000000001',((now() at time zone 'Africa/Douala')::date::timestamp at time zone 'Africa/Douala')-interval '1 minute');
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';d date:=(now() at time zone 'Africa/Douala')::date;m date:=date_trunc('month',d::timestamp)::date;v jsonb;
+begin
+ v:=public.grillad_monthly_goal(o,s,'site',m);
+ if v->'opening'->>'state' is distinct from 'frozen' or v->>'today_target_frozen' is distinct from '4000' then raise exception 'goal opening freeze %',v;end if;
+ v:=public.grillad_monthly_goal(o,s,'site',m,1,8000,array[d],'Fixture prospective revision');
+ if v->>'revision' is distinct from '2' or v->>'today_target_frozen' is distinct from '4000' or v->'opening'->>'revision' is distinct from '1' then raise exception 'historical goal rewritten %',v;end if;
+ begin perform count(*) from grillad_private.goal_openings;raise exception 'opening table exposed';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+select 'GRILLAD_GOAL_OPENING_ASSERTIONS_PASS';
 rollback;
