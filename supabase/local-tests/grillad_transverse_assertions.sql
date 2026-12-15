@@ -316,4 +316,39 @@ begin
 end $test$;
 reset role;
 select 'GARNISH_CONFIGURATION_ASSERTIONS_PASS';
+-- G02: explicit paid association, same stock/receipt/cancellation engine.
+update grillad_private.items set active=true where id='ba000000-0000-0000-0000-000000000002';
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+select public.grillad_garnish_rules('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','ba000000-0000-0000-0000-000000000001',1,'[{"item":"ba000000-0000-0000-0000-000000000002","min":1,"max":2}]');
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';e uuid:='bb000000-0000-0000-0000-000000000001';p uuid:='ba000000-0000-0000-0000-000000000001';g uuid:='ba000000-0000-0000-0000-000000000002';payload jsonb;v jsonb;
+begin
+ payload:=jsonb_build_object('primary',jsonb_build_object('item',p,'qty',2,'price',3500),'sides',jsonb_build_array(jsonb_build_object('item',g,'qty',2,'price',500)),'revision',2,'received',8000,'method','cash');
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),payload||'{"revision":1}');raise exception 'stale association accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),payload||'{"sides":[],"received":7000}');raise exception 'missing mandatory garnish accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),jsonb_set(payload,'{sides,0,qty}','5'));raise exception 'max exceeded';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),jsonb_set(payload,'{sides,0,price}','0'));raise exception 'free price injected';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),payload||'{"received":7999}');raise exception 'incorrect receipt accepted';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_sell_garnish_basket(o,s,e,payload);
+ if v->>'association_confirmed' is distinct from 'true' or v->>'total' is distinct from '8000' or public.grillad_sell_garnish_basket(o,s,e,payload)<>v then raise exception 'garnish sale/replay';end if;
+ begin perform public.grillad_sell_garnish_basket(o,s,e,payload||'{"received":8001}');raise exception 'changed replay accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_action(o,s,gen_random_uuid(),'cancel_basket',jsonb_build_object('sale',e,'reason','Unauthorized'));raise exception 'seller cancellation';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000001';begin
+ if (select count(*) from grillad_private.sales where direct_order=e)<>2 or (select sum(total) from grillad_private.sales where direct_order=e) is distinct from 8000::numeric or (select count(*) from grillad_private.cash_receipts where id=e and amount=8000)<>1 or (select count(*) from grillad_private.garnish_baskets where event=e)<>1 then raise exception 'duplicate or missing financial records';end if;
+ if (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>2 then raise exception 'garnish stock incorrect';end if;
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+select public.grillad_action('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001',gen_random_uuid(),'cancel_basket','{"sale":"bb000000-0000-0000-0000-000000000001","reason":"Fixture cancellation"}');
+reset role;
+do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000001';begin
+ if (select count(*) from grillad_private.sales where direct_order=e and cancelled_at is not null)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and reversed_at is not null)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>0 or (select count(*) from grillad_private.garnish_baskets where event=e)<>1 then raise exception 'garnish cancellation symmetry';end if;
+end $test$;
+select 'GARNISH_PAID_ASSOCIATION_ASSERTIONS_PASS';
 rollback;
