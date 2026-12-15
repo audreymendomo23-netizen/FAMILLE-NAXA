@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   f01-fixed-rpc:
+    needs: android
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -43,23 +44,33 @@ jobs:
           node docs/bootik-n0/fixed-rpc-v7/assemble.mjs "$RUNNER_TEMP/bootik-fixed-rpc"
           cd "$RUNNER_TEMP/bootik-fixed-rpc"
           deno check index.ts
-      - name: Real PostgREST HTTP qualification (disposable)
-        env:
-          PGPASSWORD: test
+      - uses: actions/download-artifact@v4
+        with:
+          name: bootik-debug-test-apks
+          path: /tmp/bootik-apks
+      - name: Verify Android artifact provenance
         run: |
-          set -euo pipefail
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/edge-throttle.sql
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/fixed-rpc-v7/v6-baseline.fixture.sql
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f docs/bootik-n0/b2b-delivery-documents.candidate.sql
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "create role f01_authenticator login noinherit password 'test-only'; grant anon, authenticated, service_role to f01_authenticator;"
-          export F01_JWT_SECRET="$(openssl rand -hex 32)"
-          echo "::add-mask::$F01_JWT_SECRET"
-          docker run --rm -d --name bootik-f01-postgrest --network host -e PGRST_DB_URI=postgres://f01_authenticator:test-only@127.0.0.1:5432/postgres -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET="$F01_JWT_SECRET" postgrest/postgrest:v16.7
-          trap 'docker logs bootik-f01-postgrest || true; docker rm -f bootik-f01-postgrest || true' EXIT
-          for i in $(seq 1 40); do if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi; sleep 1; done
-          cp docs/bootik-n0/fixed-rpc-v7/http.test.mjs "$RUNNER_TEMP/bootik-fixed-rpc/http.test.mjs"
-          cd "$RUNNER_TEMP/bootik-fixed-rpc"
-          node --test http.test.mjs
+          cd /tmp/bootik-apks
+          test "$(cat source-sha.txt)" = "$GITHUB_SHA"
+          sha256sum --check SHA256SUMS
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Enable KVM for the isolated emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Connected Android B2B and PostgREST qualification
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash docs/bootik-n0/fixed-rpc-v7/connected-android-ci.sh
       - name: Rehearse B2B schema and grants on the complete disposable database
         env:
           PGPASSWORD: test

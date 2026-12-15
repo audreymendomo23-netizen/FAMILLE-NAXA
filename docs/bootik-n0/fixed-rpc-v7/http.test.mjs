@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
+import {createServer as createHttpsServer} from 'node:https';
+import {readFileSync} from 'node:fs';
 import {once} from 'node:events';
+import {promisify} from 'node:util';
 import {randomUUID,randomBytes,createHmac,createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {execFile,execFileSync} from 'node:child_process';
 import {createFixedRpcPool} from './fixed-rpc-pool.mjs';
 import catalog from './native-query-catalog.mjs';
 import {createBootikService,verifier} from './service.mjs';
@@ -25,8 +28,10 @@ const salt=randomBytes(16).toString('hex');const hash=await verifier(createHmac(
 psql("begin; insert into auth.users(id) values('"+u+"'); insert into bootik.bk_organizations(organization_id,app_id,display_name) values('"+org+"','"+a+"','F01 fixture'); insert into bootik.bk_locations(id,organization_id,app_id,display_name) values('"+site+"','"+org+"','"+a+"','Site'),('"+other+"','"+org+"','"+a+"','Foreign site'); insert into bootik.bk_members values('"+org+"','"+a+"','"+u+"','promoteur',true); insert into bootik.bk_member_sites values('"+org+"','"+a+"','"+u+"','"+site+"'); insert into bootik.bk_credentials values('"+org+"','"+a+"','"+u+"','"+alias+"','"+salt+"','"+hash+"'); insert into bootik.bk_password_controls(organization_id,app_id,user_id,version,requires_change,activation_expires_at) values('"+org+"','"+a+"','"+u+"',1,true,clock_timestamp()+interval '10 minutes'); insert into bootik.bk_activities(id,app_id,organization_id,universe_code,profile_code,display_name,status) values('"+activity+"','"+a+"','"+org+"','retailer','boutique','Fixture','active'); insert into bootik.bk_activity_locations(app_id,organization_id,activity_id,location_id) values('"+a+"','"+org+"','"+activity+"','"+site+"'); commit;");
 const handler=createBootikService(runtime,{enableB2BDeliveryDocs:true,securityDb:security,activationKey,legalDocuments:bootikLegalDocuments,requireLegalDocuments:true,authThrottle:async identifier=>(await runtime.query('select bootik.bk_edge_auth_attempt($1) as allowed',[parseInt(createHash('sha256').update(identifier).digest('hex').slice(0,4),16)%4096])).rows[0]?.allowed===true});
 const edge=createEdgeHandler({enabled:true,origin,getService:async()=>handler});
-const server=createServer(async(req,res)=>{try{const chunks=[];for await(const chunk of req)chunks.push(chunk);const response=await edge(new Request('http://127.0.0.1'+req.url,{method:req.method,headers:req.headers,body:['GET','HEAD'].includes(req.method)?undefined:Buffer.concat(chunks)}));res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch{res.writeHead(500);res.end();}});
-server.listen(0,'127.0.0.1');await once(server,'listening');const address='http://127.0.0.1:'+server.address().port+'/functions/v1/bootik-gateway/';
+const android=process.env.BOOTIK_B2B_CONNECTED==='1';
+const serverFactory=android?handler=>createHttpsServer({cert:readFileSync(process.env.BOOTIK_B2B_CERT),key:readFileSync(process.env.BOOTIK_B2B_KEY)},handler):createServer;
+const server=serverFactory(async(req,res)=>{try{const chunks=[];for await(const chunk of req)chunks.push(chunk);const response=await edge(new Request('http://127.0.0.1'+req.url,{method:req.method,headers:req.headers,body:['GET','HEAD'].includes(req.method)?undefined:Buffer.concat(chunks)}));res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch{res.writeHead(500);res.end();}});
+server.listen(android?18443:0,'127.0.0.1');await once(server,'listening');const address=(android?'https://127.0.0.1:':'http://127.0.0.1:')+server.address().port+'/functions/v1/bootik-gateway/';
 async function call(route,body,token,requestOrigin=origin){const res=await fetch(address+route,{method:'POST',headers:{'content-type':'application/json',origin:requestOrigin,...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify({app_id:'BOOTIK',...body})});return {status:res.status,body:res.status===204?null:await res.json()};}
 const login=(identifier,password)=>call('login',{identifier,password,installation_id:randomUUID(),platform:'test',remember_device:true});
 test('PostgREST real JWT ACL, private schema denied, RPC response shape',async()=>{const path=endpoint+'/rpc/bootik_rpc_bk_r122';for(const token of [null,jwt('authenticated')]){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify({p1:'absent'})});assert.ok([401,403,404].includes(r.status),'negative ACL '+r.status);}const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+service},body:JSON.stringify({p1:'absent'})});assert.equal(r.status,200);assert.deepEqual(await r.json(),[]);const priv=await fetch(endpoint+'/rpc/bk_r122',{method:'POST',headers:{'content-type':'application/json','content-profile':'bootik_rpc_private',authorization:'Bearer '+service},body:JSON.stringify({p1:'absent'})});assert.ok(!priv.ok);});
@@ -60,7 +65,7 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
   for(const doc of state.body.documents) assert.equal((await call('onboarding-step',{step:'legal',kind:doc.kind,version:doc.version,sha256:doc.sha256,locale:doc.locale,accepted:true},token)).status,200,'legal');
   for(const step of ['discovery','tour'])assert.equal((await call('onboarding-step',{step},token)).status,200,step);
   const op=async(action,args,site=ctx.location)=>call('operation',{site_id:site,action,payload:{activity_id:ctx.activity,...args}},token);
-  return {member,op};
+  return {member,op,token,ctx};
  }
  const buyerCtx=await makeOrg('retailer','boutique');
  const sellerCtx=await makeOrg('distributor','alimentaire_fmcg');
@@ -113,11 +118,27 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.equal(psql(`select count(*) from bootik.bk_b2b_billing_documents where order_id='${order_id}';`),'0');
  assert.equal((await doc(buyer,'document-issue')).status,403);
  const proof={receiver:'Personne fiction',received_quantity:'2'};
+ async function screen(actor,method){
+  const session=Buffer.from(JSON.stringify({member:actor.member,token:actor.token,site:actor.ctx.location,activity:actor.ctx.activity,organization:actor.ctx.organization,order:order_id})).toString('base64url');
+  const cert=readFileSync(process.env.BOOTIK_B2B_CERT).toString('base64');
+  let result;
+  try{
+   result=(await promisify(execFile)('adb',['shell','am','instrument','-w','-r','-e','class','cm.naxa.bootik.BootikB2bConnectedScreenTest#'+method,'-e','bootikB2bConnected','1','-e','bootikB2bSession',session,'-e','bootikB2bCert',cert,'cm.naxa.bootik.test/androidx.test.runner.AndroidJUnitRunner'],{encoding:'utf8',timeout:90000})).stdout;
+  }catch{throw Error('BOOTIK connected instrumentation failed to execute');}
+  assert.match(result,/^OK \(1 test\)\r?$/m,'Android screen assertion failed: '+method);
+  assert.doesNotMatch(result,/FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=|INSTRUMENTATION_ABORTED|Process crashed/);
+  console.log('BOOTIK_CONNECTED_SCREEN_PASS '+method);
+ }
+ if(android){
+  await screen(driver,'driverRegistersProofFromTour');
+  assert.equal(psql(`select count(*) from bootik.bk_b2b_delivery_proofs where order_id='${order_id}';`),'1');
+ }
  const evidence=await ok(doc(driver,'proof-register',proof),'proof');
  assert.deepEqual(await ok(doc(driver,'proof-register',proof),'proof replay'),evidence);
  const document=await ok(doc(seller,'document-issue'),'internal document');
  assert.equal(document.net_amount_fcfa,'570');assert.equal(document.fiscal,false);
  assert.deepEqual(await ok(doc(seller,'document-issue'),'internal document replay'),document);
+ if(android)await screen(buyer,'retailerReadsNonFiscalDocument');
  const view=await ok(doc(buyer,'order-documents'),'buyer documents');
  assert.deepEqual(view.billing,document);assert.equal(view.proof.receiver,undefined);
  assert.equal((await doc(other,'order-documents')).status,403);
