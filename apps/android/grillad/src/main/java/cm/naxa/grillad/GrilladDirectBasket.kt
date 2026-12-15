@@ -32,6 +32,8 @@ internal fun grilladBasketSummary(draft:List<GrilladBasketDraftLine>):GrilladBas
   val n=line.quantity.toLongOrNull()
   if(n==null||n<0||n>line.remaining||n>1_000_000L){valid=false;continue}
   if(n==0L)continue
+  // The current server SKU contract requires a strictly positive catalogue price.
+  if(line.price<=0L||line.price>1_000_000_000L){valid=false;continue}
   count++
   val subtotal=grilladIndicativeTotal(n.toString(),line.price)
   if(subtotal==null||total>Long.MAX_VALUE-subtotal)return GrilladBasketSummary(null,count,false)
