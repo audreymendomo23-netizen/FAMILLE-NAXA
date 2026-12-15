@@ -9,6 +9,15 @@
     "directory": "apps/web/bootik/dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/bootik-api/*"]
+    "run_worker_first": [
+      "/bootik-api/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
   }
 }

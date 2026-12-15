@@ -4,7 +4,7 @@ const transports=new Set(["fixed-rpc-v1","fixed-rpc-v2-candidate"]);
 const routes=new Set(["login","logout","recovery","refresh","operation","change-password","onboarding-state","onboarding-step"]);
 const headers={"Cache-Control":"no-store","Content-Type":"application/json","X-Content-Type-Options":"nosniff","X-Bootik-Proxy":"fixed-rpc-v1"};
 const deny=(status,error)=>new Response(JSON.stringify({error}),{status,headers});
-export function makeHandler(fetcher=fetch){
+export function makeHandler(fetcher=(input,init)=>fetch(input,init)){
  return async (request,env)=>{
   const u=new URL(request.url);
   if(!u.pathname.startsWith("/bootik-api/"))return env.ASSETS.fetch(request);
@@ -15,8 +15,14 @@ export function makeHandler(fetcher=fetch){
   if(route==="healthz"){
    if(request.method!=="GET")return deny(405,"METHOD");
    try{const r=await fetcher(gateway+"/healthz",{method:"GET",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
-    const v=r.ok?await r.json():null;return v?.status==="ready"&&transports.has(v?.transport)?new Response(JSON.stringify({status:"ready",transport:v.transport}),{headers}):deny(503,"BOOTIK_NOT_READY");
-   }catch{return deny(503,"BOOTIK_NOT_READY")}
+    if(!r.ok){console.warn("BOOTIK_HEALTH_UPSTREAM_HTTP",r.status);return deny(503,"BOOTIK_NOT_READY")}
+    const v=await r.json();
+    if(v?.status!=="ready"||!transports.has(v?.transport)){console.warn("BOOTIK_HEALTH_UPSTREAM_CONTRACT");return deny(503,"BOOTIK_NOT_READY")}
+    return new Response(JSON.stringify({status:"ready",transport:v.transport}),{headers});
+   }catch(error){
+    const category=error?.name==="TimeoutError"||error?.name==="AbortError"?"TIMEOUT":error?.name==="SyntaxError"?"JSON":error?.name==="TypeError"?"FETCH_TYPE":"OTHER";
+    console.warn("BOOTIK_HEALTH_UPSTREAM_EXCEPTION",category);return deny(503,"BOOTIK_NOT_READY");
+   }
   }
   if(!routes.has(route))return deny(404,"ROUTE");
   if(request.method!=="POST")return deny(405,"METHOD");
