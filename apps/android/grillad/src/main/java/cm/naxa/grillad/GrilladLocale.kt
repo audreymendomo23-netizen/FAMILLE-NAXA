@@ -603,5 +603,10 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Aucune règle de garniture configurée." -> if(locale=="en")"No side dish rule configured." else key
  "Consulter les garnitures configurées" -> if(locale=="en")"View configured side dishes" else key
  "Les quantités sont indicatives : le panier actuel reste indépendant." -> if(locale=="en")"Quantities are indicative: the current basket remains independent." else key
+ "Composition client" -> if(locale=="en")"Customer composition" else key
+ "Grillade principale" -> if(locale=="en")"Main grill item" else key
+ "Garnitures associées" -> if(locale=="en")"Associated side dishes" else key
+ "Version de composition" -> if(locale=="en")"Composition version" else key
+ "Association indisponible : vérifier les lignes de commande." -> if(locale=="en")"Association unavailable: check the order lines." else key
  else -> key
 }
