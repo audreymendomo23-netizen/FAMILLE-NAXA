@@ -272,6 +272,12 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(!Number.isFinite(expires)||expires<=now+10000||expires>now+900000||whep.protocol!=='https:'||whep.origin!==config.origin||whep.username||whep.password||whep.search||whep.hash||!whep.pathname.endsWith('/whep'))return reply(503,{error:'VIDEO_TICKET_INVALID'});
    return reply(200,{result:{ok:true,session:ticket.session,whepUrl:whep.href,authorization:ticket.authorization,expiresAt:ticket.expiresAt,refreshAfterSeconds:Math.max(1,Math.min(780,Math.floor((expires-now)/1000)-5))}});
   }
+  // Candidate monthly goal: same caller token and server-side scope. No automatic mutation of existing daily targets.
+  if(body.action==='monthly_goal'&&(body.subject==='site'||uuid.test(body.subject))&&date.test(body.month)){
+   const write=body.revision!=null;
+   if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>2147483647||!Number.isSafeInteger(body.amount)||body.amount<0||body.amount>1000000000||!Array.isArray(body.work_days)||body.work_days.length<1||body.work_days.length>31||!body.work_days.every(d=>typeof d==='string'&&date.test(d))||typeof body.reason!=='string'||body.reason.trim().length<1||body.reason.length>300):['amount','work_days','reason'].some(k=>body[k]!=null))return reply(400,{error:'GRILLAD_GOAL_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_monthly_goal',{...scope,p_subject:body.subject,p_month:body.month,p_revision:write?body.revision:null,p_amount:write?body.amount:null,p_work_days:write?body.work_days:null,p_reason:write?body.reason:null},token));
+  }
   if(body.action==='pilotage_status')return upstream(await post('/rest/v1/rpc/grillad_pilotage_status',scope,token));
   if(body.action==='report'&&date.test(body.from)&&date.test(body.to)&&typeof body.network==='boolean'&&(body.family==null||['Porc','Poulet','Poisson','Brochettes','Omelettes'].includes(body.family))&&(body.actor==null||uuid.test(body.actor))&&(body.item==null||uuid.test(body.item)))return upstream(await post('/rest/v1/rpc/grillad_report',{...scope,p_from:body.from,p_to:body.to,p_network:body.network,p_family:body.family??null,p_actor:body.actor??null,p_item:body.item??null},token));
   if(body.action==='connect_list')return upstream(await post('/rest/v1/rpc/grillad_connect_list',scope,token));
