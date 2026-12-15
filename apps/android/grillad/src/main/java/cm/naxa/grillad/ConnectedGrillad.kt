@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -78,9 +79,21 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
   val compactAccess=accessFontScale>1.3f||accessConfiguration.screenHeightDp<600
   val accessScroll=rememberScrollState()
   LaunchedEffect(authStage){accessScroll.scrollTo(0)}
-  GrilladLiquidAccessSurface(authStage,Modifier.fillMaxSize()){
-   Column(Modifier.widthIn(max=520.dp).fillMaxWidth().imePadding().safeDrawingPadding().verticalScroll(accessScroll).padding(if(compactAccess)12.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(if(compactAccess)4.dp else 8.dp)){
-    if(authStage=="login")GrilladAuthHero(tr("Accès professionnel GRILLAD"),tr("Grillade sur braises"),::tr) else {TextButton({switchAuth("login")},enabled=!busy){Text("← "+tr("Retour à la connexion"))};GrilladBrandMark(compact=compactAccess)}
+  // Only the ordinary landscape login uses the adaptive container; portrait and other stages retain their existing composition.
+  val landscapeLogin=authStage=="login"&&accessConfiguration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE
+  val primaryAction: @Composable ()->Unit = {
+     Button({if(authStage=="invite"&&password!=confirmPassword){msg=tr("Les mots de passe ne correspondent pas.")}else {val request=obj("action" to "login","phone" to phone,"password" to password,"installation" to installation,"platform" to "android").apply{if(inviteRequest.isNotBlank()||inviteToken.isNotBlank()){put("request",inviteRequest.trim());put("invite",inviteToken.trim())}};authFocus.clearFocus();authKeyboard?.hide();showPassword=false;run{val s=api.call(request) as JSONObject;password="";inviteRequest="";inviteToken="";val saved=journal.read(s.getString("user_id"));val allowed=rows(s.optJSONArray("sites"));val first=allowed.firstOrNull{saved!=null&&it.optString("org")==saved.optString("org")&&it.optString("site")==saved.optString("site")}?:allowed.firstOrNull()?:error("Aucun point autorisé");if(resetPinOnLogin){check(pinManager.resetAfterValidatedLogin(s.getString("user_id")));resetPinOnLogin=false};vault.clear();session=s;pending=saved;site=first;unlockedUser=null;confirmPassword="";authStage="login";showPassword=false}}},enabled=!busy&&phone.isNotBlank()&&password.isNotBlank()&&(authStage!="invite"||(inviteRequest.isNotBlank()&&inviteToken.isNotBlank()&&confirmPassword.isNotBlank())),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.auth.submit")){Text(tr(if(authStage=="invite")"Activer mon compte" else "Se connecter"))}
+  }
+  val formContent: @Composable (Boolean,androidx.compose.ui.unit.Dp)->Unit = {docked,availableHeight->
+    if(authStage=="login"){
+     if(landscapeLogin&&availableHeight<260.dp){
+      // When IME reduces the usable window, compact decorative media before controls.
+      // The original photo and transition are restored when the available height grows.
+      if(availableHeight>=140.dp)Box(Modifier.fillMaxWidth().heightIn(max=(availableHeight*.24f).coerceIn(32.dp,72.dp))){GrilladAuthPhoto(tr("Grillade sur braises"),::tr)}
+      GrilladBrandMark(light=MaterialTheme.colorScheme.surface.luminance()<0.5f,compact=true)
+      Text(tr("Accès professionnel GRILLAD"),style=MaterialTheme.typography.bodyMedium)
+     }else GrilladAuthHero(tr("Accès professionnel GRILLAD"),tr("Grillade sur braises"),::tr)
+    }else {TextButton({switchAuth("login")},enabled=!busy){Text("← "+tr("Retour à la connexion"))};GrilladBrandMark(compact=compactAccess)}
     Row(Modifier.horizontalScroll(rememberScrollState())){listOf("fr" to "Français","en" to "English","ff-CM" to "Fulfulde").forEach{(l,n)->FilterChip(selected=grilladLocale==l,onClick={grilladLocale=l;languagePrefs.edit().putString(GRILLAD_LOCALE_KEY,l).apply()},label={Text(n)})}}
     GrilladLiquidAccessHeading(authStage,tr(when(authStage){"invite"->"Première connexion";"first_use"->"Créer un nouveau mot de passe";"recovery"->"Mot de passe oublié";else->"Connexion"}))
     if(authStage!="login")Text(tr(when(authStage){"invite","first_use"->"Activez votre compte avec les informations reçues de votre administrateur.";"recovery"->"Saisissez votre identifiant ou téléphone. Votre demande sera examinée par l’administrateur.";else->"Accédez à votre espace de gestion."}),color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -95,7 +108,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
      }else{
      if(authStage=="invite")OutlinedTextField(confirmPassword,{confirmPassword=it},label={Text(tr("Confirmer le mot de passe"))},visualTransformation=PasswordVisualTransformation(),modifier=Modifier.fillMaxWidth(),singleLine=true)
      Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(rememberSession,{rememberSession=it},enabled=!busy,modifier=Modifier.testTag("grillad.auth.remember"));Text(tr("Rester connecté sur cet appareil"))}
-     Button({if(authStage=="invite"&&password!=confirmPassword){msg=tr("Les mots de passe ne correspondent pas.")}else {val request=obj("action" to "login","phone" to phone,"password" to password,"installation" to installation,"platform" to "android").apply{if(inviteRequest.isNotBlank()||inviteToken.isNotBlank()){put("request",inviteRequest.trim());put("invite",inviteToken.trim())}};authFocus.clearFocus();authKeyboard?.hide();showPassword=false;run{val s=api.call(request) as JSONObject;password="";inviteRequest="";inviteToken="";val saved=journal.read(s.getString("user_id"));val allowed=rows(s.optJSONArray("sites"));val first=allowed.firstOrNull{saved!=null&&it.optString("org")==saved.optString("org")&&it.optString("site")==saved.optString("site")}?:allowed.firstOrNull()?:error("Aucun point autorisé");if(resetPinOnLogin){check(pinManager.resetAfterValidatedLogin(s.getString("user_id")));resetPinOnLogin=false};vault.clear();session=s;pending=saved;site=first;unlockedUser=null;confirmPassword="";authStage="login";showPassword=false}}},enabled=!busy&&phone.isNotBlank()&&password.isNotBlank()&&(authStage!="invite"||(inviteRequest.isNotBlank()&&inviteToken.isNotBlank()&&confirmPassword.isNotBlank())),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("grillad.auth.submit")){Text(tr(if(authStage=="invite")"Activer mon compte" else "Se connecter"))}
+     if(!docked)primaryAction()
      TextButton({securityOptions=!securityOptions}){Text(tr("Options de sécurité"))}
      if(securityOptions)Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Checkbox(resetPinOnLogin,{resetPinOnLogin=it},enabled=!busy);Text(tr("Réinitialiser mon code local après connexion vérifiée"),modifier=Modifier.weight(1f))}
      if(authStage=="login"){if(activeV2!=null)TextButton({switchAuth("identity_v2")},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text("Première connexion — code à six chiffres")};TextButton({switchAuth("recovery")},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(tr("Mot de passe oublié"))};TextButton({switchAuth("invite")},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(tr("Première connexion avec invitation"))};if(BuildConfig.GRILLAD_FIRST_USE)TextButton({switchAuth("first_use")},enabled=!busy,modifier=Modifier.fillMaxWidth()){Text(tr("Créer un nouveau mot de passe"))}}
@@ -103,6 +116,27 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
     }else Button({run{api.call(obj("action" to "recovery","phone" to phone));msg="Si ce numéro est éligible, la demande sera examinée. Aucun envoi confirmé."}},enabled=!busy&&phone.isNotBlank(),modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){Text(tr("Envoyer la demande"))}
     if(busy)LinearProgressIndicator(modifier=Modifier.fillMaxWidth().testTag("grillad.auth.pending"))
     if(msg.isNotBlank())Text(tr(msg),modifier=Modifier.testTag("grillad.auth.status"),color=MaterialTheme.colorScheme.onSurface)
+  }
+  GrilladLiquidAccessSurface(authStage,Modifier.fillMaxSize()){
+   if(landscapeLogin){
+    BoxWithConstraints(Modifier.widthIn(max=520.dp).fillMaxWidth().fillMaxHeight().imePadding().safeDrawingPadding()){
+     val availableHeight=maxHeight
+     // Reserve a usable field viewport; for exceptionally short windows retain scrolling.
+     val docked=availableHeight>=if(accessFontScale>1.3f)180.dp else 144.dp
+     val inset=if(availableHeight<260.dp)8.dp else 12.dp
+     Column(Modifier.fillMaxSize().padding(horizontal=inset).testTag("grillad.auth.landscape.form")){
+      if(docked){
+       Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(accessScroll).padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){formContent(true,availableHeight)}
+       Box(Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("grillad.auth.landscape.dock")){primaryAction()}
+      }else{
+       Column(Modifier.fillMaxSize().verticalScroll(accessScroll).padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){formContent(false,availableHeight)}
+      }
+     }
+    }
+   }else{
+   Column(Modifier.widthIn(max=520.dp).fillMaxWidth().imePadding().safeDrawingPadding().verticalScroll(accessScroll).padding(if(compactAccess)12.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(if(compactAccess)4.dp else 8.dp)){
+     formContent(false,androidx.compose.ui.unit.Dp.Unspecified)
+    }
    }
   };return
  }
