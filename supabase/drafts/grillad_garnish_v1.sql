@@ -192,6 +192,46 @@ begin
  end loop;
  return jsonb_build_object('id',p_order,'status','submitted','total',t,'reserved',false);
 end $$;
+-- Trusted market QR provenance. Store an opaque internal table reference, never expose QR hashes.
+alter table grillad_private.connect_table_pairs add column table_ref uuid not null default gen_random_uuid(), add column verified_table_label text check(verified_table_label is null or (length(btrim(verified_table_label)) between 1 and 80 and verified_table_label !~ '[[:cntrl:]]'));
+alter table grillad_private.connect_orders add column origin_table_ref uuid, add column origin_table_label text;
+create or replace function grillad_private.market_request(p_table text,p_link uuid,p_action text,p_order uuid,p_lines jsonb) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $fn$
+declare l grillad_private.connect_links%rowtype; pair grillad_private.connect_table_pairs%rowtype; old grillad_private.connect_orders%rowtype; result jsonb;
+begin
+ perform pg_advisory_xact_lock(hashtextextended('grillad-pair:'||p_table,0));
+ l:=grillad_private.market_link(p_table,p_link);
+ select * into pair from grillad_private.connect_table_pairs where link=l.id and zipple_hash=p_table and enabled;
+ if not found then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
+ case p_action
+ when 'catalog' then return grillad_private.connect_public_catalog(l.token_hash);
+ when 'design' then return grillad_private.menu_design_public(l.token_hash);
+ when 'submit' then
+  perform pg_advisory_xact_lock(hashtextextended(l.org::text||':'||l.site::text,0));
+  select * into old from grillad_private.connect_orders where id=p_order;
+  if found and (old.link<>l.id or old.origin_table_ref is distinct from pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+  result:=grillad_private.connect_submit(l.token_hash,p_order,p_lines);
+  if old.id is null then update grillad_private.connect_orders set origin_table_ref=pair.table_ref,origin_table_label=pair.verified_table_label where id=p_order and link=l.id;end if;
+  return result;
+ when 'status' then
+  if not exists(select 1 from grillad_private.connect_orders where id=p_order and link=l.id and origin_table_ref=pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+  return grillad_private.connect_public_status(l.token_hash,p_order);
+ else raise exception 'MARKET_ACTION' using errcode='22023';
+ end case;
+end $fn$;
+-- Only trusted bilateral provisioning may set the verified label; never a guest or seller.
+create function grillad_private.connect_table_label(p_link uuid,p_table text,p_proof text,p_label text) returns boolean
+language plpgsql security definer set search_path=pg_catalog as $fn$
+begin
+ if p_label is null or length(btrim(p_label)) not between 1 and 80 or p_label ~ '[[:cntrl:]]' then raise exception 'GRILLAD_TABLE_LABEL' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-pair:'||p_table,0));
+ update grillad_private.connect_table_pairs set verified_table_label=btrim(p_label) where link=p_link and zipple_hash=p_table and proof_hash=p_proof and enabled and grillad_private.connect_active(p_link);
+ if not found then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
+ return true;
+end $fn$;
+create function public.grillad_connect_table_label(p_link uuid,p_table text,p_proof text,p_label text) returns boolean language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.connect_table_label(p_link,p_table,p_proof,p_label)$fn$;
+revoke all on function grillad_private.connect_table_label(uuid,text,text,text),public.grillad_connect_table_label(uuid,text,text,text) from public,anon,authenticated;
+grant execute on function grillad_private.connect_table_label(uuid,text,text,text),public.grillad_connect_table_label(uuid,text,text,text) to service_role;
 -- Manager/owner preparation view uses stored order metadata, not current compatibility rules.
 create or replace function grillad_private.connect_list(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
 declare r text;v jsonb;links jsonb;summary jsonb;partners jsonb;lo timestamptz:=date_trunc('day',now() at time zone 'Africa/Douala') at time zone 'Africa/Douala';hi timestamptz;
@@ -200,7 +240,7 @@ begin
  r:=grillad_private.scope(p_org,p_site);
  if r='seller' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
  select coalesce(jsonb_agg(to_jsonb(x) order by case when x.status in ('submitted','accepted','preparing','ready') then 0 else 1 end,case when x.status in ('submitted','accepted','preparing','ready') then x.created_at end asc,x.created_at desc),'[]'::jsonb) into v from (
- select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,
+ select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,o.origin_table_label as table_label,(o.origin_table_ref is not null) as table_verified,
  (select coalesce(jsonb_agg(jsonb_build_object('primary_item',m->>'item','revision',m->'garnish_revision','sides',m->'garnish_sides') order by m->>'item'),'[]'::jsonb) from jsonb_array_elements(o.request) m where m?'garnish_revision' and jsonb_typeof(m->'garnish_sides')='array') compositions,(select coalesce(jsonb_agg(jsonb_build_object('item',c.item,'name',i.name,'qty',c.qty,'price',c.price,'attributes',coalesce((select x->'attributes' from jsonb_array_elements(o.request) x where x->>'item'=c.item::text limit 1),'{}'::jsonb))),'[]'::jsonb) from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item where c.order_id=o.id) lines
  from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site order by case when o.status in ('submitted','accepted','preparing','ready') then 0 else 1 end, case when o.status in ('submitted','accepted','preparing','ready') then o.created_at end asc,o.created_at desc limit 100) x;
  if r='owner' then select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'partner',z.name,'enabled',l.enabled,'available',grillad_private.connect_active(l.id),'grillad_approved',l.grillad_approved,'zipple_approved',l.zipple_approved,'expires_at',l.expires_at,'items',coalesce((select jsonb_agg(c.item order by c.item) from grillad_private.connect_catalog c where c.link=l.id),'[]'::jsonb)) order by z.name,l.id),'[]'::jsonb) into links from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site;end if;
