@@ -361,5 +361,57 @@ create function public.grillad_commission_settlement(p_org uuid,p_site uuid,p_sa
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.commission_settlement(p_org,p_site,p_sale,p_event,p_kind,p_amount,p_reference,p_reverses)$fn$;
 revoke all on function grillad_private.commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid),public.grillad_commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid) from public,anon,authenticated;
 grant execute on function grillad_private.commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid),public.grillad_commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid) to authenticated;
+-- Network roll-up uses only explicit site targets, not seller axes, and only authorized sites.
+create function grillad_private.network_monthly_goals(p_org uuid,p_site uuid,p_month date)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare sites uuid[];x uuid;v jsonb;details jsonb:='[]';goal bigint:=0;actual bigint:=0;all_goals boolean:=true;all_actual boolean:=true;
+begin
+ if grillad_private.scope(p_org,p_site) is distinct from 'owner' or not exists(select 1 from grillad_private.pilotage_policy where org=p_org and centralized) then raise exception 'GRILLAD_NETWORK_DENIED' using errcode='42501';end if;
+ select array_agg(distinct (w->>'site')::uuid) into sites from jsonb_array_elements(grillad_private.workspace()) w where w->>'org'=p_org::text and w->>'role'='owner';
+ if coalesce(cardinality(sites),0)=0 then raise exception 'GRILLAD_NETWORK_DENIED' using errcode='42501';end if;
+ foreach x in array sites loop
+  v:=grillad_private.monthly_goal(p_org,x,'site',p_month);
+  if v->>'amount' is null then all_goals:=false;else goal:=goal+(v->>'amount')::bigint;end if;
+  if v->>'confirmed_actual' is null then all_actual:=false;else actual:=actual+(v->>'confirmed_actual')::bigint;end if;
+  details:=details||jsonb_build_array(jsonb_build_object('site',x,'amount',v->'amount','actual',v->'confirmed_actual','remaining',v->'remaining','revision',v->'revision'));
+ end loop;
+ return jsonb_build_object('month',p_month,'sites',details,'authorized_sites',cardinality(sites),'site_targets_complete',all_goals,'actuals_complete',all_actual,
+ 'sum_site_targets',case when all_goals then goal end,'sum_site_actuals',case when all_actual then actual end,
+ 'remaining',case when all_goals and all_actual then greatest(0,goal-actual) end,'basis','explicit_authorized_site_targets_only','network_target_independent',true);
+end $fn$;
+create function public.grillad_network_monthly_goals(p_org uuid,p_site uuid,p_month date)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.network_monthly_goals(p_org,p_site,p_month)$fn$;
+revoke all on function grillad_private.network_monthly_goals(uuid,uuid,date),public.grillad_network_monthly_goals(uuid,uuid,date) from public,anon,authenticated;
+grant execute on function grillad_private.network_monthly_goals(uuid,uuid,date),public.grillad_network_monthly_goals(uuid,uuid,date) to authenticated;
+
+-- Consolidate the financial journal against confirmed sale lines, without double-counting a receipt or purchase.
+create function grillad_private.commission_statement(p_org uuid,p_site uuid,p_from date,p_to date,p_employee uuid default null)
+returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $fn$
+declare r text;who uuid;lo timestamptz;hi timestamptz;v jsonb;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if p_from is null or p_to is null or p_to<p_from or p_to-p_from>366 then raise exception 'GRILLAD_REPORT_FILTER' using errcode='22023';end if;
+ who:=p_employee;
+ if r is distinct from 'owner' then if who is not null and who is distinct from auth.uid() then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;who:=auth.uid();end if;
+ lo:=p_from::timestamp at time zone 'Africa/Douala';hi:=(p_to+1)::timestamp at time zone 'Africa/Douala';
+ with selected as (
+ select s.id,s.total,s.qty,s.cost,s.cancelled_at,
+ (select sum(j.amount) from grillad_private.commission_journal j where j.org=s.org and j.site=s.site and j.sale=s.id) net,
+ (select coalesce(sum(z.amount) filter(where z.kind='due'),0) from grillad_private.commission_settlements z where z.org=s.org and z.site=s.site and z.sale=s.id) due,
+ (select coalesce(sum(case when z.kind='payment_declared' then z.amount when z.kind='declaration_reversed' then -z.amount else 0 end),0) from grillad_private.commission_settlements z where z.org=s.org and z.site=s.site and z.sale=s.id) declared
+ from grillad_private.sales s where s.org=p_org and s.site=p_site and s.created_at>=lo and s.created_at<hi and (who is null or s.actor=who)
+ )
+ select jsonb_build_object('confirmed_ca',coalesce(sum(total) filter(where cancelled_at is null),0),'quantity',coalesce(sum(qty) filter(where cancelled_at is null),0),
+ 'cost',case when count(*) filter(where cancelled_at is null and cost is null)>0 then null else coalesce(sum(cost::numeric*qty) filter(where cancelled_at is null),0) end,
+ 'commission_journal_net',coalesce(sum(net),0),'due_approved',coalesce(sum(due),0),'payment_declared',coalesce(sum(declared),0),'payment_verified',null,
+ 'unconfirmed_lines',count(*) filter(where cancelled_at is null and net is null),
+ 'review_required_lines',count(*) filter(where (cancelled_at is not null and (coalesce(net,0)<>0 or due>0 or declared>0)) or declared>coalesce(net,0)))
+ into v from selected;
+ return v||jsonb_build_object('from',p_from,'to',p_to,'employee',who,'basis','sale_date_and_documentary_commissions','payroll_complete',false);
+end $fn$;
+create function public.grillad_commission_statement(p_org uuid,p_site uuid,p_from date,p_to date,p_employee uuid default null)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.commission_statement(p_org,p_site,p_from,p_to,p_employee)$fn$;
+revoke all on function grillad_private.commission_statement(uuid,uuid,date,date,uuid),public.grillad_commission_statement(uuid,uuid,date,date,uuid) from public,anon,authenticated;
+grant execute on function grillad_private.commission_statement(uuid,uuid,date,date,uuid),public.grillad_commission_statement(uuid,uuid,date,date,uuid) to authenticated;
 -- No automatic payment, payroll or distribution.
 commit;
