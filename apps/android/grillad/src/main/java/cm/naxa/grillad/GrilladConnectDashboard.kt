@@ -17,7 +17,7 @@ internal fun grilladConnectMetric(summary:JSONObject?,key:String):String =
   if(connect?.optBoolean("available")==true)GrilladInfoCard(tr("ZIPPLE Connect"),tr("Indicateurs partenaires indisponibles."),Modifier.fillMaxWidth())
   return
  }
- val partners=rows(connect.optJSONArray("partners"))
+ val partners=rows(connect?.optJSONArray("partners"))
  val submitted=summary.optLong("submitted",-1)
  if(partners.isEmpty()&&submitted==0L&&summary.optLong("confirmed_today",-1)==0L)return
  val amount=grilladConnectMetric(summary,"receipts_today")
