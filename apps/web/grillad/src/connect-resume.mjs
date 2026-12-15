@@ -3,12 +3,17 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function resumeKey(qr){if(!/^[A-Za-z0-9_-]{32,128}$/.test(qr))throw Error('QR invalide');const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(qr));return 'grillad-connect-v1:'+Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')}
 function compositionFields(l){
  if(Object.hasOwn(l,'quoted_price')&&(!Number.isSafeInteger(l.quoted_price)||l.quoted_price<1||l.quoted_price>1000000000))return false;
+ if(Object.hasOwn(l,'garnish_groups')){
+  if(Object.hasOwn(l,'garnish_sides')||!Number.isSafeInteger(l.garnish_revision)||l.garnish_revision<1||l.garnish_revision>2147483647||!Object.hasOwn(l,'quoted_price')||!Array.isArray(l.garnish_groups)||l.garnish_groups.length<1||l.garnish_groups.length>10)return false;
+  if(!l.garnish_groups.every(g=>g&&Number.isSafeInteger(g.qty)&&g.qty>=1&&g.qty<=1000&&Array.isArray(g.sides)&&g.sides.length<=19&&new Set(g.sides.map(a=>a?.item)).size===g.sides.length&&g.sides.every(a=>a&&typeof a.item==='string'&&uuid.test(a.item)&&Number.isSafeInteger(a.qty)&&a.qty>=1&&a.qty<=1000)))return false;
+  return l.garnish_groups.reduce((n,g)=>n+g.qty,0)===l.qty;
+ }
  if(Object.hasOwn(l,'garnish_revision')||Object.hasOwn(l,'garnish_sides')){
   if(!Number.isSafeInteger(l.garnish_revision)||l.garnish_revision<1||l.garnish_revision>2147483647||!Array.isArray(l.garnish_sides)||l.garnish_sides.length>19||!l.garnish_sides.every(id=>typeof id==='string'&&uuid.test(id))||new Set(l.garnish_sides).size!==l.garnish_sides.length||!Object.hasOwn(l,'quoted_price'))return false;
  }
  return true;
 }
-function persistedLine(l){return {item:l.item,qty:l.qty,...(l.variant_revision?{variant_revision:l.variant_revision,attributes:l.attributes}:{}),...(Object.hasOwn(l,'quoted_price')?{quoted_price:l.quoted_price}:{}),...(Object.hasOwn(l,'garnish_revision')?{garnish_revision:l.garnish_revision,garnish_sides:l.garnish_sides}:{})}}
+function persistedLine(l){return {item:l.item,qty:l.qty,...(l.variant_revision?{variant_revision:l.variant_revision,attributes:l.attributes}:{}),...(Object.hasOwn(l,'quoted_price')?{quoted_price:l.quoted_price}:{}),...(Object.hasOwn(l,'garnish_revision')?{garnish_revision:l.garnish_revision,...(Object.hasOwn(l,'garnish_groups')?{garnish_groups:l.garnish_groups.map(g=>({qty:g.qty,sides:g.sides.map(a=>({item:a.item,qty:a.qty}))}))}:{garnish_sides:l.garnish_sides})}:{})}}
 export function validResume(v){if(!v||!uuid.test(v.order||'')||!['pending','confirmed'].includes(v.state))throw Error('Commande locale invalide');if(v.state==='pending'&&(!Array.isArray(v.lines)||v.lines.length<1||v.lines.length>20||!v.lines.every(l=>compositionFields(l)&&uuid.test(l.item||'')&&Number.isInteger(l.qty)&&l.qty>=1&&l.qty<=1000&&(!Object.hasOwn(l,'variant_revision')||(Number.isSafeInteger(l.variant_revision)&&l.variant_revision>0&&l.attributes&&typeof l.attributes==='object'&&!Array.isArray(l.attributes)&&Object.keys(l.attributes).length<=4&&Object.entries(l.attributes).every(([k,v])=>['type','portion','cuisson','assaisonnement'].includes(k)&&typeof v==='string'&&v.length>0&&v.length<=60))))))throw Error('Panier local invalide');return v}
 export function getResume(key,storage=sessionStorage){const raw=storage.getItem(key);return raw?validResume(JSON.parse(raw)):null}
 export function saveResume(key,v,storage=sessionStorage){const next=validResume(v);const previous=getResume(key,storage);if(previous&&previous.order!==v.order)throw Error('Une commande existe déjà');storage.setItem(key,JSON.stringify(next.state==='confirmed'?{state:next.state,order:next.order}:{state:next.state,order:next.order,lines:next.lines.map(persistedLine)}))}
