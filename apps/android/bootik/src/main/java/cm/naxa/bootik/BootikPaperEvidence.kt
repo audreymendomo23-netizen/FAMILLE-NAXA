@@ -1,9 +1,12 @@
 package cm.naxa.bootik
 
 import android.content.ContentResolver
+import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -25,6 +28,9 @@ import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
 import kotlin.math.roundToInt
+
+// Optional start folder only. The default keeps the original OpenDocument contract and OS result.
+internal val LocalBootikPaperInitialDirectory=staticCompositionLocalOf<Uri?>{null}
 
 private const val paperLimit=192*1024
 private fun prepareBootikPaper(resolver:ContentResolver,uri:Uri):String{
@@ -91,7 +97,15 @@ internal fun checkedBootikPaperBytes(record:JSONObject,order:String,no:String,ex
   busy=true;message=""
   scope.launch{try{action()}catch(e:CancellationException){throw e}catch(_:Exception){message=failure}finally{busy=false}}
  }
- val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+ val initialDirectory=LocalBootikPaperInitialDirectory.current
+ val pickerContract=remember(initialDirectory){
+  if(initialDirectory==null)ActivityResultContracts.OpenDocument()
+  else object:ActivityResultContracts.OpenDocument(){
+   override fun createIntent(context:Context,input:Array<String>):Intent=
+    super.createIntent(context,input).putExtra(DocumentsContract.EXTRA_INITIAL_URI,initialDirectory)
+  }
+ }
+ val picker=rememberLauncherForActivityResult(pickerContract){uri->
   if(uri!=null&&canUpload)launch("Image trop lourde ou incompatible. Choisissez un scan net sur fond clair."){
    pending=null
    pending=withContext(Dispatchers.IO){prepareBootikPaper(resolver,uri)}

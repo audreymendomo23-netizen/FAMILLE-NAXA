@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract.Document
+import android.provider.DocumentsContract.Path
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import java.io.File
@@ -18,7 +19,7 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
   const val TITLE="BOOTIK Picker Fixture"
   const val FILENAME="bootik-paper-proof-fixture.png"
   const val PROOF="synthetic-proof"
-  private const val ROOT_DIR="fixture-root"
+  const val ROOT_DIR="fixture-root"
  }
  override fun onCreate()=true
 
@@ -34,6 +35,16 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
  override fun queryChildDocuments(parentDocumentId:String,projection:Array<out String>?,sortOrder:String?):MatrixCursor{
   if(parentDocumentId!=ROOT_DIR)throw FileNotFoundException()
   return documentCursor(PROOF,projection)
+ }
+
+ override fun findDocumentPath(parentDocumentId:String?,childDocumentId:String):Path{
+  if(parentDocumentId!=null&&parentDocumentId!=ROOT_DIR)throw FileNotFoundException()
+  val path=when(childDocumentId){
+   ROOT_DIR->listOf(ROOT_DIR)
+   PROOF->listOf(ROOT_DIR,PROOF)
+   else->throw FileNotFoundException()
+  }
+  return Path(if(parentDocumentId==null)ROOT_DIR else null,path)
  }
 
  @Synchronized
