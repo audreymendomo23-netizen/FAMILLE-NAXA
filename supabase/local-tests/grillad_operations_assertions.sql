@@ -180,6 +180,10 @@ do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;ot
  v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
  if v->>'id' is distinct from q::text or (v->>'total')::bigint is distinct from 2000::bigint then raise exception 'order replay';end if;
  begin perform public.grillad_market_request(repeat('6',64),other,'status',q,null);raise exception 'other partner accessed order';exception when insufficient_privilege then null;end;
+ -- Verified table label can only be provisioned against the stored bilateral proof.
+ if not public.grillad_connect_table_label(e,repeat('6',64),repeat('4',64),'Table 08') then raise exception 'table label missing';end if;
+ begin perform public.grillad_connect_table_label(e,repeat('6',64),repeat('9',64),'Table 99');raise exception 'invalid proof accepted';exception when insufficient_privilege then null;end;
+ if not public.grillad_connect_pair_set(e,repeat('8',64),op,repeat('4',64),true) then raise exception 'second table pair';end if;
  -- Explicit QR composition: revision, mandatory portion, exact quoted prices and replay.
  if not exists(select 1 from jsonb_array_elements(public.grillad_market_request(repeat('6',64),e,'catalog',null,null)->'items') x where x->>'id'=i::text and x->>'garnish_revision'='1' and x->'garnish_options'->0->>'item'=sup::text and x->'garnish_options'->0->>'published'='true') then raise exception 'QR garnish catalog missing';end if;
  l:=jsonb_build_array(jsonb_build_object('item',i,'qty',1,'variant_revision',1,'attributes','{"type":"Poulet","cuisson":"Braisé"}'::jsonb,'quoted_price',1000,'garnish_revision',1,'garnish_sides',jsonb_build_array(sup)),jsonb_build_object('item',sup,'qty',2,'quoted_price',500));
@@ -188,6 +192,10 @@ do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;ot
  begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_build_array(jsonb_set(l->0,'{garnish_sides}','[]')));raise exception 'missing mandatory garnish accepted';exception when invalid_parameter_value then null;end;
  q:=gen_random_uuid();v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
  if v->>'total' is distinct from '2000' or public.grillad_market_request(repeat('6',64),e,'submit',q,l)->>'id' is distinct from q::text then raise exception 'QR composition total/replay';end if;
+ begin perform public.grillad_market_request(repeat('8',64),e,'status',q,null);raise exception 'cross table status accepted';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_market_request(repeat('8',64),e,'submit',q,l);raise exception 'cross table replay accepted';exception when insufficient_privilege then null;end;
+ if public.grillad_market_request(repeat('6',64),e,'status',q,null)->>'id' is distinct from q::text then raise exception 'same table status failed';end if;
+ if not public.grillad_connect_table_label(e,repeat('6',64),repeat('4',64),'Table renumérotée') then raise exception 'table relabel failed';end if;
  perform set_config('grillad.test.composed_order',q::text,true);
  if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),false) then raise exception 'first pair revoke';end if;
  if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>1 then raise exception 'revocation affected other partner';end if;
@@ -200,6 +208,7 @@ select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001'
 select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
 do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q text:=current_setting('grillad.test.composed_order');v jsonb;begin
  select x into v from jsonb_array_elements(public.grillad_connect_list(o,s)->'orders') x where x->>'id'=q;
+ if v->>'table_label' is distinct from 'Table 08' or v->>'table_verified' is distinct from 'true' or (v->>'elapsed_minutes')::bigint<0 or v?'origin_table_ref' then raise exception 'table provenance or elapsed time incorrect';end if;
  if v is null or jsonb_array_length(v->'compositions') is distinct from 1 or v->'compositions'->0->>'primary_item' is distinct from current_setting('grillad.test.variant_item') or v->'compositions'->0->'sides'->>0 is distinct from 'c6000000-0000-0000-0000-000000000001' or v->'compositions'->0->>'revision' is distinct from '1' then raise exception 'preparation composition missing';end if;
  if jsonb_array_length(v->'lines') is distinct from 2 or not exists(select 1 from jsonb_array_elements(v->'lines') x where x->>'item'='c6000000-0000-0000-0000-000000000001' and x->>'qty'='2' and x->>'price'='500') then raise exception 'preparation line missing';end if;
  begin perform public.grillad_connect_list('c3000000-0000-0000-0000-000000000003','c4000000-0000-0000-0000-000000000003');raise exception 'foreign preparation queue leaked';exception when insufficient_privilege then null;end;
