@@ -141,7 +141,13 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
     }
     DropdownMenu(expanded=optionsOpen,onDismissRequest={optionsOpen=false}){
      if(link!=null)DropdownMenuItem(text={Text(shareLabel)},onClick={optionsOpen=false;share(link)})
-     DropdownMenuItem(text={Text(infoLabel)},onClick={optionsOpen=false;scope.launch{scroll.animateScrollTo(if(cover!=null)with(density){(heroHeight-32.dp).roundToPx()} else 0)}})
+     DropdownMenuItem(text={Text(infoLabel)},onClick={
+      optionsOpen=false
+      scope.launch{
+       val position=if(cover!=null)with(density){(heroHeight-32.dp).roundToPx()} else 0
+       if(motion)scroll.animateScrollTo(position) else scroll.scrollTo(position)
+      }
+     })
     }
    }
   }
@@ -150,13 +156,19 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   Surface(modifier=modifier.fillMaxWidth(),shape=if(onImage)RoundedCornerShape(topStart=24.dp,topEnd=24.dp) else RoundedCornerShape(0.dp),color=MaterialTheme.colorScheme.surface,contentColor=MaterialTheme.colorScheme.onSurface){
    Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
     Text(d.optString("title"),style=MaterialTheme.typography.headlineSmall,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.testTag("living-market-title-"+id))
+    listOf(valOf("city"),valOf("neighborhood")).filter{it.isNotBlank()}.joinToString(" · ").takeIf{it.isNotEmpty()}?.let{
+     Text(it,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    }
     val rent=d.optLong("rent",-1L)
     Text(if(rent>=0)rent.toString()+" FCFA / "+t("mois","month","شهر") else t("Loyer indisponible","Rent unavailable","الإيجار غير متاح"),style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.primary,modifier=Modifier.testTag("living-market-rent"))
     if(valOf("caution").isNotEmpty())Text(t("Caution","Deposit","التأمين")+" : "+valOf("caution")+" FCFA",style=MaterialTheme.typography.bodyMedium)
    }
   }
  }
- Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().testTag("living-market-detail-window"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+ val phone=valOf("public_phone").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
+ val whatsapp=valOf("public_whatsapp").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
+ Column(Modifier.fillMaxSize().navigationBarsPadding().imePadding()){
+ Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).testTag("living-market-detail-window"),verticalArrangement=Arrangement.spacedBy(8.dp)){
   if(cover!=null){
    Box(Modifier.fillMaxWidth().height(heroHeight).clipToBounds().testTag("living-market-hero-edge")){
     Image(cover.asImageBitmap(),contentDescription=t("Photo du logement","Property photo","صورة المسكن"),
@@ -173,48 +185,20 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
   }
   Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
 
-   Text(d.optString("city")+" · "+d.optString("neighborhood"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-   if(photosFinished&&cover==null)Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-
-  if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
-  Text(d.optString("description"))
-  val lat=valOf("latitude").toDoubleOrNull();val lon=valOf("longitude").toDoubleOrNull()
-  if(lat!=null&&lon!=null&&lat in -90.0..90.0&&lon in -180.0..180.0){
-   Text("$lat, $lon")
-   TextButton(onClick={try{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("geo:$lat,$lon?q=$lat,$lon")))}catch(_:Exception){launchIntent(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode("$lat,$lon"))))}}){Text(t("Ouvrir la carte","Open map","فتح الخريطة"))}
-  }
-  val phone=valOf("public_phone").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
-  val whatsapp=valOf("public_whatsapp").takeIf{it.matches(Regex("\\+?[0-9]{7,15}"))}
-  if(phone!=null||whatsapp!=null){
-   Text(t("Contacter le bailleur","Contact the landlord","الاتصال بالمؤجر"),style=MaterialTheme.typography.titleMedium)
-   if(phone!=null)OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-call")){Text(t("Appeler","Call","اتصال"))}
-   if(whatsapp!=null){
-    OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-whatsapp")){Text("WhatsApp")}
-    Button(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, je souhaite visiter ce bien : ","Hello, I would like to visit this property: ","مرحبًا، أود زيارة هذا العقار: ")+d.optString("title")+" · "+d.optString("city")+" "+d.optString("neighborhood")+(link?.let{"\n"+it}?: ""))))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-visit")){Text(t("Demander une visite","Request a viewing","طلب زيارة"))}
-    Text(t("La demande s’ouvre dans WhatsApp. Le bailleur confirme le rendez-vous.","The request opens in WhatsApp. The landlord confirms the appointment.","يفتح الطلب في واتساب ويؤكد المؤجر الموعد."),style=MaterialTheme.typography.bodySmall)
+   if(photosFinished&&cover==null){
+    Text(t("Photos indisponibles","Photos unavailable","الصور غير متاحة"),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    if(photoLoadFailed)TextButton(onClick={photoAttempt++},modifier=Modifier.heightIn(min=48.dp).testTag("living-market-photo-retry")){
+     Text(t("Réessayer les photos","Retry photos","إعادة تحميل الصور"))
+    }
    }
-  }else Text(t("Coordonnées non publiées","Contact details not published","بيانات الاتصال غير منشورة"),style=MaterialTheme.typography.bodyMedium)
-  if(d.optBoolean("partner")&&valOf("caution").isNotEmpty()&&valOf("advance_months").isNotEmpty()){
-   TextButton(enabled=!busy,onClick={opened=!opened}){Text(t("Faire une proposition","Make an offer","تقديم عرض"))}
-   if(opened){
-    val labels=listOf(Triple("full_name","Nom et prénom","Full name"),Triple("age","Âge","Age"),Triple("profession","Profession","Occupation"),Triple("occupants","Nombre d’occupants","Occupants"),Triple("rent","Loyer proposé (FCFA)","Proposed rent (XAF)"),Triple("advance_months","Mois d’avance proposés","Proposed advance months"),Triple("whatsapp","WhatsApp (+237…)","WhatsApp (+237…)"))
-    val ar=listOf("الاسم الكامل","العمر","المهنة","عدد السكان","الإيجار المقترح","أشهر الدفع المسبق","واتساب")
-    labels.forEachIndexed{i,(k,fr,en)->OutlinedTextField(value=fields[k].orEmpty(),onValueChange={fields=fields+(k to it.take(120));consent=false},enabled=!busy,label={Text(t(fr,en,ar[i]))},modifier=Modifier.fillMaxWidth(),singleLine=true)}
-    Text(t("Délai de réponse","Response deadline","مهلة الرد"));Row{listOf(24,48,72).forEach{h->TextButton(enabled=!busy,onClick={hours=h}){Text("$h h"+if(hours==h)" ✓" else "")}}}
-    Row{Checkbox(checked=consent,onCheckedChange={consent=it},enabled=!busy);Text(t("J’autorise la transmission au bailleur concerné.","I consent to sharing with this landlord.","أوافق على إرسال المعلومات إلى المؤجر المعني"))}
-    val valid=labels.all{fields[it.first].orEmpty().isNotBlank()}&&(fields["age"]?.toIntOrNull()?:0)>=18&&listOf("occupants","rent","advance_months").all{(fields[it]?.toLongOrNull()?:0)>0}&&fields["whatsapp"].orEmpty().trim().matches(Regex("\\+[1-9][0-9]{7,14}"))
-    Button(enabled=!busy&&consent&&valid,onClick={busy=true;message="";scope.launch{try{val input=JSONObject().put("listing_id",id).put("listing_revision",d.getInt("revision")).put("consent",true).put("wait_hours",hours);fields.forEach{(k,v)->input.put(k,if(k in setOf("age","occupants","rent","advance_months"))v.toLong() else v.trim())};val k=input.toString();val token=pending?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();pending=k to token;val r=withContext(Dispatchers.IO){api.marketPublicProposal(input.put("event_id",token))};require(r.optBoolean("received"));pending=null;opened=false;consent=false;fields=emptyMap();message=t("Proposition transmise au bailleur.","Proposal delivered to the landlord.","تم إرسال العرض إلى المؤجر")}catch(e:CancellationException){throw e}catch(_:Exception){message=t("Proposition non confirmée.","Proposal not confirmed.","لم يتم تأكيد العرض")}finally{busy=false}}}){Text(t("Envoyer ma proposition","Send my offer","إرسال العرض"))}
-   }
-  }
-  if(message.isNotBlank())Text(message)
   val secondary=photos
   var galleryOpen by remember(id){mutableStateOf(false)}
+  val pager=rememberPagerState(pageCount={secondary.size.coerceAtLeast(1)})
   if(secondary.size>1){
    OutlinedButton(onClick={galleryOpen=!galleryOpen},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-gallery")){
     Text(if(galleryOpen)t("Réduire la galerie","Hide gallery","طي المعرض") else t("Voir les photos","View photos","عرض الصور")+" ("+secondary.size+")")
    }
    if(galleryOpen){
-    val pager=rememberPagerState(pageCount={secondary.size})
     fun goTo(page:Int){
      if(page in secondary.indices)scope.launch{if(motion)pager.animateScrollToPage(page) else pager.scrollToPage(page)}
     }
@@ -228,6 +212,51 @@ internal suspend fun readMarketCover(api:LoyableAuth,id:String):Bitmap?=withCont
     }
    }
   }
+
+  if(valOf("advance_months").isNotEmpty())Text(t("Mois d’avance","Advance months","أشهر الدفع المسبق")+" : "+valOf("advance_months"))
+  Text(d.optString("description"))
+  val lat=valOf("latitude").toDoubleOrNull();val lon=valOf("longitude").toDoubleOrNull()
+  if(lat!=null&&lon!=null&&lat in -90.0..90.0&&lon in -180.0..180.0){
+   TextButton(onClick={try{context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("geo:$lat,$lon?q=$lat,$lon")))}catch(_:Exception){launchIntent(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode("$lat,$lon"))))}}){Text(t("Ouvrir la carte","Open map","فتح الخريطة"))}
   }
+  if(phone==null&&whatsapp==null)Text(t("Coordonnées non publiées","Contact details not published","بيانات الاتصال غير منشورة"),style=MaterialTheme.typography.bodyMedium)
+  if(d.optBoolean("partner")&&valOf("caution").isNotEmpty()&&valOf("advance_months").isNotEmpty()){
+   TextButton(enabled=!busy,onClick={opened=!opened}){Text(t("Faire une proposition","Make an offer","تقديم عرض"))}
+   if(opened){
+    val labels=listOf(Triple("full_name","Nom et prénom","Full name"),Triple("age","Âge","Age"),Triple("profession","Profession","Occupation"),Triple("occupants","Nombre d’occupants","Occupants"),Triple("rent","Loyer proposé (FCFA)","Proposed rent (XAF)"),Triple("advance_months","Mois d’avance proposés","Proposed advance months"),Triple("whatsapp","WhatsApp (+237…)","WhatsApp (+237…)"))
+    val ar=listOf("الاسم الكامل","العمر","المهنة","عدد السكان","الإيجار المقترح","أشهر الدفع المسبق","واتساب")
+    labels.forEachIndexed{i,(k,fr,en)->OutlinedTextField(value=fields[k].orEmpty(),onValueChange={fields=fields+(k to it.take(120));consent=false},enabled=!busy,label={Text(t(fr,en,ar[i]))},modifier=Modifier.fillMaxWidth(),singleLine=true)}
+    Text(t("Délai de réponse","Response deadline","مهلة الرد"));Row{listOf(24,48,72).forEach{h->TextButton(enabled=!busy,onClick={hours=h}){Text("$h h"+if(hours==h)" ✓" else "")}}}
+    Row{Checkbox(checked=consent,onCheckedChange={consent=it},enabled=!busy);Text(t("J’autorise la transmission au bailleur concerné.","I consent to sharing with this landlord.","أوافق على إرسال المعلومات إلى المؤجر المعني"))}
+    val valid=labels.all{fields[it.first].orEmpty().isNotBlank()}&&(fields["age"]?.toIntOrNull()?:0)>=18&&listOf("occupants","rent","advance_months").all{(fields[it]?.toLongOrNull()?:0)>0}&&fields["whatsapp"].orEmpty().trim().matches(Regex("\\+[1-9][0-9]{7,14}"))
+    Button(enabled=!busy&&consent&&valid,onClick={busy=true;message="";scope.launch{try{val input=JSONObject().put("listing_id",id).put("listing_revision",d.getInt("revision")).put("consent",true).put("wait_hours",hours);fields.forEach{(k,v)->input.put(k,if(k in setOf("age","occupants","rent","advance_months"))v.toLong() else v.trim())};val k=input.toString();val token=pending?.takeIf{it.first==k}?.second?:UUID.randomUUID().toString();pending=k to token;val r=withContext(Dispatchers.IO){api.marketPublicProposal(input.put("event_id",token))};require(r.optBoolean("received"));pending=null;opened=false;consent=false;fields=emptyMap();message=t("Proposition transmise au bailleur.","Proposal delivered to the landlord.","تم إرسال العرض إلى المؤجر")}catch(e:CancellationException){throw e}catch(_:Exception){message=t("Proposition non confirmée.","Proposal not confirmed.","لم يتم تأكيد العرض")}finally{busy=false}}}){Text(t("Envoyer ma proposition","Send my offer","إرسال العرض"))}
+   }
+  }
+  if(message.isNotBlank())Text(message)
+
+  }
+ }
+ if(phone!=null||whatsapp!=null){
+  Surface(modifier=Modifier.fillMaxWidth().testTag("living-market-contact-dock"),shadowElevation=4.dp,color=MaterialTheme.colorScheme.surface){
+   Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal=14.dp,vertical=6.dp),
+    verticalArrangement=Arrangement.spacedBy(4.dp)){
+    @Composable fun CallButton(layout:Modifier){ if(phone!=null)OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",phone,null)))},modifier=layout.heightIn(min=48.dp).testTag("living-market-call")){Text(t("Appeler","Call","اتصال"))} }
+    @Composable fun WhatsAppButton(layout:Modifier){ if(whatsapp!=null) OutlinedButton(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, j’ai découvert votre annonce sur LOYABLE. Est-elle toujours disponible ?","Hello, I found your listing on LOYABLE. Is it still available?","مرحبًا، وجدت إعلانك على LOYABLE. هل لا يزال متاحًا؟")+" "+d.optString("title"))))},modifier=layout.heightIn(min=48.dp).testTag("living-market-whatsapp")){Text("WhatsApp")} }
+    BoxWithConstraints(Modifier.fillMaxWidth()){
+     if(phone!=null&&whatsapp!=null&&maxWidth>=250.dp&&LocalDensity.current.fontScale<=1.25f){
+      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       CallButton(Modifier.weight(1f));WhatsAppButton(Modifier.weight(1f))
+      }
+     }else Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)){
+      CallButton(Modifier.fillMaxWidth());WhatsAppButton(Modifier.fillMaxWidth())
+     }
+    }
+    if(whatsapp!=null){
+     Button(onClick={launchIntent(Intent(Intent.ACTION_VIEW,wa(whatsapp,t("Bonjour, je souhaite visiter ce bien : ","Hello, I would like to visit this property: ","مرحبًا، أود زيارة هذا العقار: ")+d.optString("title")+" · "+d.optString("city")+" "+d.optString("neighborhood")+(link?.let{"\n"+it}?: ""))))},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("living-market-visit")){Text(t("Demander une visite","Request a viewing","طلب زيارة"))}
+     Text(t("Le bailleur confirme le rendez-vous dans WhatsApp.","The landlord confirms the viewing in WhatsApp.","يؤكد المؤجر الموعد في واتساب."),style=MaterialTheme.typography.bodySmall)
+    }
+   }
+  }
+ }
  }
 }

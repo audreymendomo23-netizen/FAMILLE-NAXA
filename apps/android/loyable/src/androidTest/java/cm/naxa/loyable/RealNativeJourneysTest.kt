@@ -211,9 +211,9 @@ class RealNativeJourneysTest{
   frames.forEachIndexed{i,b->android.util.Log.e("LoyableQualification","MARKET_MOTION frame=$i width=${b.width.toInt()} height=${b.height.toInt()}")}
   rule.onNodeWithTag("living-market-cover").assertIsDisplayed()
   rule.onNodeWithTag("living-market-rent").assertTextContains("95003 FCFA",substring=true)
-  rule.onNodeWithTag("living-market-call").performScrollTo().performClick()
-  rule.onNodeWithTag("living-market-whatsapp").performScrollTo().performClick()
-  rule.onNodeWithTag("living-market-visit").performScrollTo().performClick()
+  rule.onNodeWithTag("living-market-call").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-market-whatsapp").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-market-visit").assertIsDisplayed().performClick()
   rule.runOnIdle{
    assertEquals(3,captured.size)
    assertEquals(android.content.Intent.ACTION_DIAL,captured[0].action)
@@ -731,6 +731,10 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   readyTag("n5-lease-"+lease)
   rule.onNodeWithTag("n5-lease-"+lease).performScrollTo().assertHasClickAction().performClick()
   visible("Aucun signalement pour le moment")
+  rule.onNodeWithTag("tenant-report-form").assertDoesNotExist()
+  rule.onNodeWithTag("tenant-report-open").performScrollTo().assertIsDisplayed().performClick()
+  rule.waitUntil(5000){rule.onAllNodesWithTag("tenant-report-form",useUnmergedTree=true).fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("tenant-report-form",useUnmergedTree=true).assertIsDisplayed()
   rule.onNodeWithTag("n5-send").assertIsNotEnabled()
   val reportTitle="Fuite test native"
   val reportDescription="Fuite observée sous l’évier du logement test."
@@ -741,6 +745,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
   rule.onNodeWithTag("n5-send").performScrollTo()
    .assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).assertIsEnabled().performClick()
   visible("Signalement envoyé")
+  rule.onNodeWithTag("tenant-report-form",useUnmergedTree=true).assertDoesNotExist()
   visible(reportTitle)
   rule.onNodeWithText("Aucun signalement pour le moment").assertDoesNotExist()
   val reportRows=api.property(ts,"n5_maintenance_list",JSONObject().put("lease_id",lease)).getJSONArray("rows")

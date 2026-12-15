@@ -82,8 +82,8 @@ Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les
 | M03 | Affiner la recherche | B5Pages | À rapprocher et qualifier individuellement |
 | M04 | Aucun logement trouvé | B5Pages | À rapprocher et qualifier individuellement |
 | M05 | Autour de moi | Famille : B5Pages · MarketNativeDetail · MarketOwnerPanel | À rapprocher et qualifier individuellement |
-| M06 | Studio lumineux | MarketNativeDetail | Fiche annonce : modifié dans cette passe, à qualifier, geste bloqué |
-| M07 | Demander une visite | MarketNativeDetail | À rapprocher et qualifier individuellement |
+| M06 | Studio lumineux | MarketNativeDetail | Fiche : prix et localisation sous la photo, réessai sur erreur, galerie rapprochée et actions épinglées ; à qualifier, geste prédictif encore ouvert |
+| M07 | Demander une visite | MarketNativeDetail | Demande depuis la barre fixe ; WhatsApp distinct d’un rendez-vous confirmé ; à qualifier |
 | M08 | Faire une proposition | MarketNativeDetail | À rapprocher et qualifier individuellement |
 | M09 | Mes annonces | MarketOwnerPanel | À rapprocher et qualifier individuellement |
 | M10 | Préparer une annonce | Famille : B5Pages · MarketNativeDetail · MarketOwnerPanel | À rapprocher et qualifier individuellement |
@@ -92,8 +92,8 @@ Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les
 | M13 | Cette annonce n’est plus visible | Famille : B5Pages · MarketNativeDetail · MarketOwnerPanel | À rapprocher et qualifier individuellement |
 | M14 | Photos du logement | MarketNativeDetail | Galerie : modifié dans cette passe, à qualifier |
 | S01 | Mes services | Famille : TenantDossiers · MaintenanceFollowup · MaintenanceReview · LoyableTransverse · B5Pages | À rapprocher et qualifier individuellement |
-| S02 | Signaler un problème | TenantDossiers | À rapprocher et qualifier individuellement |
-| S03 | Suivre mon signalement | TenantDossiers · MaintenanceFollowup | Raccordement réel du statut en CI (c067318f) |
+| S02 | Signaler un problème | TenantDossiers | Formulaire dédié en fenêtre sécurisée, brouillon préservé ; à qualifier |
+| S03 | Suivre mon signalement | TenantDossiers · MaintenanceFollowup | Suivi visible sans ouvrir la saisie ; état issu du serveur, à requalifier sur ce candidat |
 | S04 | Besoin d’aide ? | LoyableTransverse | À rapprocher et qualifier individuellement |
 | S05 | Questions fréquentes | Famille : TenantDossiers · MaintenanceFollowup · MaintenanceReview · LoyableTransverse · B5Pages | À rapprocher et qualifier individuellement |
 | S06 | Mes missions | B5Pages | À rapprocher et qualifier individuellement |

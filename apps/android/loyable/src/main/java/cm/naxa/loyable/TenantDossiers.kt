@@ -68,6 +68,7 @@ internal class TenantMaintenanceDraft {
   LaunchedEffect(rows){if(rows.none{it.optString("lease_id")==selected}){selected="";reports=emptyList()}}
  for(row in rows){val id=row.getString("lease_id");LivingChoice(row.getString("landlord")+" — "+row.getString("unit")+" — "+row.getString("starts_on")+" / "+row.getString("ends_on"),selected==id,!busy,{if(selected!=id){selected=id;reports=emptyList();title="";description="";pending="";pendingKey=""}},Modifier.fillMaxWidth().testTag("n5-lease-"+id))}
  if(selected.isNotEmpty()){
+   var reportFormOpen by remember(selected){mutableStateOf(false)}
    var detailsOpen by remember(selected){mutableStateOf(false)}
    var reportsAttempted by remember(selected){mutableStateOf(false)}
    var reportsLoaded by remember(selected){mutableStateOf(false)}
@@ -83,15 +84,19 @@ internal class TenantMaintenanceDraft {
    LaunchedEffect(selected,busy){
     if(!busy&&!reportsAttempted)run{readReports(selected)}
    }
-   Surface(Modifier.fillMaxWidth().testTag("tenant-report-form"),shape=MaterialTheme.shapes.large,
+   val composeReportLabel=when(locale){
+    "ar"->"الإبلاغ عن مشكلة"
+    "en"->"Report a problem"
+    "ff-CM"->"Humpito caɗeele"
+    else->"Signaler un problème"
+   }
+   Button(enabled=!busy,onClick={reportFormOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("tenant-report-open")){Text(composeReportLabel)}
+   if(reportFormOpen)Dialog(onDismissRequest={if(!busy)reportFormOpen=false},
+    properties=DialogProperties(usePlatformDefaultWidth=false,securePolicy=SecureFlagPolicy.SecureOn)){
+   Surface(Modifier.fillMaxWidth(.94f).widthIn(max=620.dp).fillMaxHeight(.88f).testTag("tenant-report-form"),shape=MaterialTheme.shapes.large,
     color=MaterialTheme.colorScheme.surface,border=androidx.compose.foundation.BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant)){
-    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-     Text(when(locale){
-      "ar"->"الإبلاغ عن مشكلة"
-      "en"->"Report a problem"
-      "ff-CM"->"Humpito caɗeele"
-      else->"Signaler un problème"
-     },style=MaterialTheme.typography.titleLarge)
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+     Text(composeReportLabel,style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics{heading()})
      OutlinedTextField(value=title,onValueChange={title=it.take(120)},enabled=!busy,label={Text(t[3])},modifier=Modifier.fillMaxWidth().testTag("n5-title"))
      OutlinedTextField(value=description,onValueChange={description=it.take(2000)},enabled=!busy,label={Text(t[4])},modifier=Modifier.fillMaxWidth().testTag("n5-description"))
      val optionalLabel=when(locale){
@@ -108,8 +113,13 @@ internal class TenantMaintenanceDraft {
        OutlinedTextField(value=category,onValueChange={category=it.take(120)},label={Text(if(locale=="en")"Problem category" else "Nature du problème")});Text(if(locale=="en")"Perceived urgency" else "Urgence ressentie");listOf("low","normal","urgent","critical").forEachIndexed{i,u->val label=when(locale){"en"->listOf("Low","Normal","Urgent","Critical")[i];"ar"->listOf("منخفض","عادي","عاجل","حرج")[i];"ff-CM"->u;else->listOf("Faible","Normale","Urgente","Critique")[i]};LivingChoice(label,urgency==u,true,{urgency=u},Modifier.fillMaxWidth())};OutlinedTextField(value=observed,onValueChange={observed=it},label={Text(if(locale=="en")"Observed at (ISO)" else "Constat (ISO)")});OutlinedTextField(value=availability,onValueChange={availability=it.take(500)},label={Text(if(locale=="en")"Access availability" else "Disponibilités d’accès")});TextButton(enabled=!busy&&title.isNotBlank(),onClick={run{similar=unpack(op("n5_maintenance_similar",JSONObject().put("lease_id",selected).put("title",title).put("category",category)))}}){Text(if(locale=="en")"Check similar reports" else "Vérifier les signalements similaires")};similar.forEach{Text(it.optString("title")+" — "+it.optString("state"))}
       }
      }
-     Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{reportSent=false;val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList();reportSent=true;readReports(selected)}},modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("n5-send")){Text(t[5])}
+     Button(enabled=!busy&&title.isNotBlank()&&description.trim().length>=10,onClick={run{reportSent=false;val k=org.json.JSONArray(listOf(selected,title.trim(),description.trim(),category,urgency,observed,availability)).toString();if(pendingKey!=k||pending.isEmpty()){pending=UUID.randomUUID().toString();pendingKey=k};op("n5_maintenance_create",JSONObject().put("event_id",pending).put("lease_id",selected).put("title",title.trim()).put("description",description.trim()).put("category",category).put("perceived_urgency",urgency).put("observed_at",observed).put("access_availability",availability));pending="";pendingKey="";title="";description="";category="";urgency="";observed="";availability="";similar=emptyList();reportSent=true;reportFormOpen=false;readReports(selected)}},modifier=Modifier.fillMaxWidth().heightIn(min=52.dp).testTag("n5-send")){Text(t[5])}
+     TextButton(enabled=!busy,onClick={reportFormOpen=false},modifier=Modifier.heightIn(min=48.dp)){
+      Text(when(locale){"en"->"Close";"ar"->"إغلاق";"ff-CM"->"Uddu";else->"Fermer"})
+     }
+     if(error)Text(t[8],color=MaterialTheme.colorScheme.error)
     }
+   }
    }
    val tracking=when(locale){
     "ar"->listOf("متابعة البلاغات","لا توجد بلاغات","تعذر تحميل البلاغات","إعادة المحاولة","تم إرسال البلاغ")
