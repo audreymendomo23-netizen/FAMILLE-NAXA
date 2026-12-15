@@ -1,5 +1,8 @@
 # GRILLAD — Continuité de construction
 
+### Relevé terminal du candidat ZIPPLE et CI GrillaD (15/12/2026)
+Run 49609011868 sur 68562e0059ab035dbedf5f7348559693b7c06269 SUCCESS 2/2 : ticket-gateway job 152772847427 et zipple-web-build job 152772847781 réussis. La branche isolée du raccordement ZIPPLE est qualifiée pour ces contrôles, sans déploiement. SHA GrillaD 144d44cb : foundation 49609076443 queued, Firebase 49609076429, Nav3 49609076451, Smoke 49609076438, Native 49609076692 in_progress, Replay 49609076441 queued au relevé. R1 et qualification SQL de R2 non encore terminales ; les données commerciales réelles restent absentes. 
+
 ## 15/12/2026 — C01 R1/R2 : correctifs isolés et raccordement sécurisé candidat
 Mandat : boucler les deux seules réserves du registre bb8c2248, ne rouvrir aucun point déjà qualifié, aucun nouveau bulk. 
 R1 : preuve du dernier échec Native 49598161553 job 152733748778 : phases MENU_MEDIA_ENCODING, MENU_PDF_QR, PHOTO_TRANSITION, AUTH_ROTATION, AUTH_LIQUID_STAGES, AUTH_LARGE_FONT réussies ; LOGIN_ACTION_ENTERED thread principal puis LOGIN_TRANSPORT_OK et LOGIN_SESSION_READY sur thread worker, immédiatement avant LifecycleRegistry.addObserver hors thread principal via PredictiveBackHandler. 4e1f86399ad530476b2335ccd94e716bad311204 : portée Compose ConnectedGrillad explicitement Dispatchers.Main.immediate ; ConnectedApi conserve Dispatchers.IO pour transport, aucune suppression de Predictive Back, droits ou contrôles. 144d44cb4740bd822742dbacae26f6fc53596b75 : assertion du thread principal après login transport pour recette locale et marqueur LOGIN_MAIN_DISPATCHER_PASS, dernier SHA technique GrillaD, push CI. À vérifier dans la recette Native originale, pas de vert sur simple commit.
