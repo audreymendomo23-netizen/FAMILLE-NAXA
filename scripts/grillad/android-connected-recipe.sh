@@ -103,13 +103,23 @@ set -e
 for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
  adb shell settings put global "$setting" 0
 done
-adb pull "$device_video" "$motion_video" >/dev/null
-adb shell rm -f "$device_video"
-test "$motion_result" = 0
-test "$record_result" = 0
-grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-liquid-instrumentation.log"
-has_stage AUTH_LIQUID_VIDEO_PASS
-test -s "$motion_video"
+# A recording failure is still a failed gate, but must not hide independent
+# performance and authenticated business recipes. No retry of a financial action.
+motion_gate=0
+printf 'GRILLAD_VIDEO_STATUS instrument=%s recorder=%s\n' "$motion_result" "$record_result"
+if ! adb pull "$device_video" "$motion_video"; then
+ echo 'BLOCKED: AUTH_VIDEO_PULL_FAILED'
+ motion_gate=1
+fi
+adb shell rm -f "$device_video" || true
+if [ "$motion_result" != 0 ] || [ "$record_result" != 0 ] || ! grep -Eq 'OK \(1 test\)' "$RUNNER_TEMP/grillad-liquid-instrumentation.log" || ! has_stage AUTH_LIQUID_VIDEO_PASS || ! test -s "$motion_video"; then
+ echo 'BLOCKED: AUTH_VIDEO_GATE_FAILED'
+ motion_gate=1
+fi
+# Only numeric statuses are reported; the recorder log is pre-auth and contains no inputs.
+if [ "$motion_gate" != 0 ]; then
+ echo 'Continuing independent recipes; final CI remains failed if the video gate failed.'
+fi
 # Separate warm interaction trace from screen recording; same animation scales.
 adb shell am force-stop cm.naxa.grillad
 for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
@@ -168,3 +178,5 @@ for name in grillad-auth-landscape.png grillad-auth-portrait.png grillad-auth-la
 done
 has_stage OFFLINE_UI_SYNC_PASS
 wait "$watcher"
+# Do not turn a missing motion proof into a successful campaign.
+if [ "$motion_gate" != 0 ]; then echo "BLOCKED: mandatory Liquid Login video evidence"; exit 1; fi
