@@ -195,10 +195,60 @@ class NativeConnectedRecipeTest {
   waitFont(originalFont.toFloatOrNull()?:1f)
   stage("AUTH_LARGE_FONT_PASS")
   val seller=accounts.getJSONObject("seller")
-  ui.onAllNodes(hasSetTextAction())[0].performTextInput(seller.getString("phone"))
-  ui.onAllNodes(hasSetTextAction())[1].performTextInput(seller.getString("password"))
-  ui.onNodeWithText("Se connecter").performScrollTo().performClick()
-  ui.waitUntil(60000){ui.onAllNodesWithText("Créer votre code local").fetchSemanticsNodes().isNotEmpty()}
+  // Exercise the same real form for the initial, rotated and post-FIFO logins.
+  // No direct API substitute, automatic retry or sensitive diagnostics.
+  fun submitLogin(role:String,phase:String,rememberForOffline:Boolean=false){
+   val account=accounts.getJSONObject(role)
+   val identifier=ui.onNodeWithTag("grillad.auth.identifier")
+   val secret=ui.onNodeWithTag("grillad.auth.password")
+   val optIn=ui.onNodeWithTag("grillad.auth.remember")
+   val login=ui.onNodeWithTag("grillad.auth.submit")
+   ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.identifier").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.password").fetchSemanticsNodes().size==1}
+   ui.waitForIdle()
+   stage("ROLE_LOGIN_FORM_READY_"+phase)
+   identifier.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("phone"))
+   secret.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("password"))
+   ui.waitForIdle()
+   val editable=androidx.compose.ui.semantics.SemanticsProperties.EditableText
+   check(identifier.fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Identifier input not retained: "+phase}
+   check(secret.fetchSemanticsNode().config[editable].length==account.getString("password").length){"Password input not retained: "+phase}
+   secret.performImeAction()
+   ui.waitUntil(15000){
+    var hidden=false
+    ui.activityRule.scenario.onActivity{activity->
+     val insets=androidx.core.view.ViewCompat.getRootWindowInsets(activity.window.decorView)
+     hidden=insets!=null&&!insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+    }
+    hidden
+   }
+   ui.waitForIdle()
+   stage("ROLE_LOGIN_KEYBOARD_CLOSED_"+phase)
+   optIn.performScrollTo().assertIsDisplayed().assertIsEnabled()
+   val toggle=androidx.compose.ui.semantics.SemanticsProperties.ToggleableState
+   val desired=if(rememberForOffline)androidx.compose.ui.state.ToggleableState.On else androidx.compose.ui.state.ToggleableState.Off
+   if(optIn.fetchSemanticsNode().config[toggle]!=desired)optIn.performClick()
+   check(optIn.fetchSemanticsNode().config[toggle]==desired){"Unexpected remember-session state: "+phase}
+   stage("ROLE_LOGIN_INPUTS_READY_"+phase)
+   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
+   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
+   if(!dockPresent&&!login.isDisplayed())login.performScrollTo()
+   ui.waitForIdle()
+   login.assertIsDisplayed().assertIsEnabled()
+   stage("ROLE_LOGIN_CTA_READY_"+phase)
+   login.performClick()
+   if(dockPresent)stage("AUTH_LANDSCAPE_DOCK_REACHABLE")
+   stage("ROLE_LOGIN_SUBMITTED_"+phase)
+   try{
+    ui.waitUntil(60000){ui.onAllNodes(hasTestTag("grillad.pin.input") and isEnabled()).fetchSemanticsNodes().size==1}
+   }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
+    stage("ROLE_LOGIN_PIN_TIMEOUT_"+phase+"_form="+ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size+"_pin="+ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().size+"_pending="+ui.onAllNodesWithTag("grillad.auth.pending").fetchSemanticsNodes().size+"_status="+ui.onAllNodesWithTag("grillad.auth.status").fetchSemanticsNodes().size)
+    throw e
+   }
+   stage("ROLE_LOGIN_PIN_READY_"+phase)
+  }
+  submitLogin("seller","seller_initial")
+  ui.onNodeWithText("Créer votre code local",substring=false).assertExists()
+  ui.onNodeWithTag("grillad.pin.confirm").assertExists()
   stage("PIN_ENROLL");enterPin();pinSubmit()
   ui.waitUntil(60000){ui.onAllNodesWithText("Nouvelle vente").fetchSemanticsNodes().isNotEmpty()}
   // Accessibility semantics on a real authenticated isolated fixture, not a TalkBack certification.
@@ -260,35 +310,7 @@ class NativeConnectedRecipeTest {
   // B4 P2: manager at wide landscape and owner at large font, real isolated auth and PIN.
   fun clickReachable(node:SemanticsNodeInteraction){if(!node.isDisplayed())node.performScrollTo();node.assertIsDisplayed().assertIsEnabled().performClick()}
   fun loginRole(role:String){
-   val account=accounts.getJSONObject(role)
-   // Wait for the new composition after the real orientation/font configuration change.
-   ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1&&ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size==2}
-   ui.waitForIdle()
-   stage("ROLE_LOGIN_FORM_READY_"+role)
-   val fields=ui.onAllNodes(hasSetTextAction())
-   fields[0].performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("phone"))
-   fields[1].performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("password"))
-   ui.waitForIdle()
-   // Report lengths only as a boolean; no credentials, entered text or pre-PIN screenshots.
-   val editable=androidx.compose.ui.semantics.SemanticsProperties.EditableText
-   check(fields[0].fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Role identifier did not survive configuration: "+role}
-   check(fields[1].fetchSemanticsNode().config[editable].length==account.getString("password").length){"Role password did not survive configuration: "+role}
-   stage("ROLE_LOGIN_INPUTS_READY_"+role)
-   val login=ui.onNodeWithTag("grillad.auth.submit")
-   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
-   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
-   if(!dockPresent&&!login.isDisplayed())login.performScrollTo()
-   ui.waitForIdle()
-   login.assertIsDisplayed().assertIsEnabled().performClick()
-   if(dockPresent)stage("AUTH_LANDSCAPE_DOCK_REACHABLE")
-   stage("ROLE_LOGIN_SUBMITTED_"+role)
-   try{
-    ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
-   }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
-    stage("ROLE_LOGIN_PIN_TIMEOUT_"+role+"_form="+ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size+"_pin="+ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().size)
-    throw e
-   }
-   stage("ROLE_LOGIN_PIN_READY_"+role)
+   submitLogin(role,role)
    enterPin()
    pinSubmit();readyText("Nouvelle vente")
   }
@@ -391,11 +413,7 @@ class NativeConnectedRecipeTest {
    }finally{for(s in sessions.values)runCatching{api.call(obj("action" to "logout"),s.getString("access"))}}
   }
   // Cold restart with actual loss of the isolated gateway transport.
-  ui.onAllNodes(hasSetTextAction())[0].performTextReplacement(seller.getString("phone"))
-  ui.onAllNodes(hasSetTextAction())[1].performTextReplacement(seller.getString("password"))
-  ui.onNode(isToggleable()).performScrollTo().performClick()
-  ui.onNodeWithText("Se connecter").performScrollTo().performClick()
-  ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+  submitLogin("seller","seller_post_fifo",rememberForOffline=true)
   enterPin();pinSubmit()
   readyText("Nouvelle vente")
   ui.onNodeWithTag("grillad.navigation.tab.Vente").assertIsEnabled().performClick()
