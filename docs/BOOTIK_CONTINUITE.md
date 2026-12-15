@@ -7,6 +7,10 @@
 - **Passerelles.** BOOTIK v8 active (7/7 fichiers identiques au candidat, état public prêt, contrôle applicatif d’accès conservé). My NAXA v9 active (4/4 fichiers attendus, contrôle JWT inchangé) : seul le test de compatibilité BOOTIK a changé, vérifié par simulation de création et de rejeu. Aucun compte réel ni paiement n’a été créé pour cette recette ; pas de validation hébergée du parcours avec un compte. Aucun interrupteur fonctionnel existant modifié.
 - **Cloudflare Pages.** La [sonde en lecture seule](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49662517390) reçoit HTTP 403 dès la lecture du projet. Le site public reste servi ; le SHA canonique et le point de restauration restent à vérifier avec un accès Cloudflare valide. Aucune demande de publication Cloudflare envoyée. Suite : vérifier le dernier verdict fonctionnel, puis accéder à la cible Pages correcte, relever la version de retour arrière et vérifier la version réellement publiée pendant la bascule.
 
+### 23 h 30 (Douala) : première campagne étendue, 5/6
+
+La [campagne 49662326479](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49662326479) passe les parcours connectés historiques, mais le scénario de lecture de copie papier attend en vain l’image Android. Le PNG synthétique présente une somme de contrôle IDAT incorrecte ; le correctif `06e5e087` remplace uniquement cette image par un PNG valide, sans modifier le contrôle d’affichage ni la production. Le nouveau scénario refus + BR n’a pas été atteint dans cette campagne. Nouveau verdict requis. Cloudflare non publié : accès au projet toujours requis.
+
 ## 15/12/2026 à 23 h 18 (Douala) — Qualification fonctionnelle et écart GitHub/Supabase
 
 **Référence :** candidat `e7fdf1c6`, [campagne 49659752762](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762) initialement 6/6. Nouveau [rejeu fonctionnel connecté](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762/job/152961130432) déclenché sur le même candidat, verdict en attente. Aucun environnement réel modifié.
