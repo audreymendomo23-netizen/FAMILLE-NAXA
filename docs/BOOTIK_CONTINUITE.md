@@ -1,5 +1,9 @@
 # BOOTIK — Document de continuité V1.1
 
+## Arbitrage produit — 15/12/2026 à 22 h 04 (Douala)
+
+**Le B2B BOOTIK est un parcours logistique.** Le fournisseur ou livreur remet un **bon de livraison** ; le destinataire constate la réception avec un **bon de réception**, selon le cas. Ces pièces documentent la remise ou la réception et restent non fiscales. BOOTIK n’a pas à émettre de facture fiscale pour ce parcours. Les obligations fiscales éventuelles du vendeur restent distinctes et relèvent de son circuit de facturation. Ce choix remplace, pour la clôture B2B, les mentions de validation fiscale des relevés historiques ci-dessous. Maintenir le refus d’émettre une facture fiscale depuis ce parcours ; ne pas assimiler la pièce interne existante à deux types d’édition déjà qualifiés sans preuve.
+
 ## Relève de clôture — 15/12/2026 (Douala)
 
 **B2B depuis l’écran Android : recette connectée intégrée, verdict en attente.** Le candidat `ac0318372bfd1e867d101262b68e5fe29b6e0f92` lance [la campagne 49645486924](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49645486924). Le scénario part de l’écran Compose livreur affecté, enregistre la preuve sur une passerelle HTTPS de test reliée à PostgREST/PostgreSQL, en vérifie l’unicité et ouvre la pièce interne non fiscale côté acheteur. Le certificat et le transport injecté sont propres au test isolé ; même une réussite ne qualifiera pas la pile réseau de production, My NAXA hébergé ou un appareil physique. L’option B2B reste inactive par défaut et aucun déploiement n’a été effectué.
