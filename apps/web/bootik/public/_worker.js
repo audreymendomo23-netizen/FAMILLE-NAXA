@@ -1,5 +1,6 @@
-// BOOTIK Cloudflare Pages only. No privileged credentials or arbitrary proxy targets.
+// BOOTIK same-origin proxy for Cloudflare Pages and Workers. No privileged credentials or arbitrary proxy targets.
 const gateway="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-gateway";
+const transports=new Set(["fixed-rpc-v1","fixed-rpc-v2-candidate"]);
 const routes=new Set(["login","logout","recovery","refresh","operation","change-password","onboarding-state","onboarding-step"]);
 const headers={"Cache-Control":"no-store","Content-Type":"application/json","X-Content-Type-Options":"nosniff","X-Bootik-Proxy":"fixed-rpc-v1"};
 const deny=(status,error)=>new Response(JSON.stringify({error}),{status,headers});
@@ -14,7 +15,7 @@ export function makeHandler(fetcher=fetch){
   if(route==="healthz"){
    if(request.method!=="GET")return deny(405,"METHOD");
    try{const r=await fetcher(gateway+"/healthz",{method:"GET",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(15000)});
-    const v=r.ok?await r.json():null;return v?.status==="ready"&&v?.transport==="fixed-rpc-v1"?new Response(JSON.stringify({status:"ready",transport:"fixed-rpc-v1"}),{headers}):deny(503,"BOOTIK_NOT_READY");
+    const v=r.ok?await r.json():null;return v?.status==="ready"&&transports.has(v?.transport)?new Response(JSON.stringify({status:"ready",transport:v.transport}),{headers}):deny(503,"BOOTIK_NOT_READY");
    }catch{return deny(503,"BOOTIK_NOT_READY")}
   }
   if(!routes.has(route))return deny(404,"ROUTE");

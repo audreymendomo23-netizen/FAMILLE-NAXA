@@ -21,3 +21,12 @@ test('readiness requires exact RPC release marker and static fallback',async()=>
  assert.equal(await (await handler(new Request(base+'/'),env)).text(),'static');
  const closed=makeHandler(async()=>Response.json({status:'configured'}));assert.equal((await closed(new Request(base+'/bootik-api/healthz'),env)).status,503);
 });
+
+test('Workers accepts the exact active gateway transport and rejects unknown versions',async()=>{
+ for(const [transport,status] of [['fixed-rpc-v2-candidate',200],['fixed-rpc-v2-other',503]]){
+  const handler=makeHandler(async()=>Response.json({status:'ready',transport}));
+  const res=await handler(new Request('https://bootik.naxa-home.workers.dev/bootik-api/healthz'),env);
+  assert.equal(res.status,status);
+  if(status===200)assert.equal((await res.json()).transport,transport);
+ }
+});
