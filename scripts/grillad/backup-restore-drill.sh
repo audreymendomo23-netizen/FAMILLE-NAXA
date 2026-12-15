@@ -23,6 +23,15 @@ insert into grillad_private.support_messages(id,ticket,author,author_kind,body)
  values('b7a00000-0000-0000-0000-000000000002','b7a00000-0000-0000-0000-000000000001','b1000000-0000-0000-0000-000000000001','customer','Synthetic conversation');
 insert into grillad_private.backup_preferences(org,site,actor,frequency,local_minute,weekday,monthday)
  values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','b1000000-0000-0000-0000-000000000001','weekly',360,1,1);
+-- Non-empty commercial-domain fixtures, synthetic and confined to isolated CI.
+insert into grillad_private.offer_versions(org,site,offer,revision,label,kind,active,lines,net_total,gross_total,changed_by)
+ values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','bd000000-0000-0000-0000-000000000001',1,'Recovery fixture','discount',true,'[{"qty":1,"catalog_price":2000,"net_price":1500}]',1500,2000,'b1000000-0000-0000-0000-000000000001');
+insert into grillad_private.roster_versions(org,site,employee,month_start,revision,days,changed_by)
+ values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','b1000000-0000-0000-0000-000000000002','2026-12-01',1,'[{"day":"2026-12-01","state":"rest"}]','b1000000-0000-0000-0000-000000000001');
+insert into grillad_private.team_bonus_versions(org,site,month_start,revision,pool,employees,changed_by)
+ values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','2026-12-01',1,30001,array['b1000000-0000-0000-0000-000000000002'::uuid],'b1000000-0000-0000-0000-000000000001');
+insert into grillad_private.payroll_awards(org,site,employee,kind,period_start,period_end,amount,evidence,event,approved_by)
+ values('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001','b1000000-0000-0000-0000-000000000002','fixed','2026-11-01','2026-11-01',2000,'{"fixture":true}','bd100000-0000-0000-0000-000000000001','b1000000-0000-0000-0000-000000000001');
 commit;
 SQL
 docker exec "$container" createdb -U postgres grillad_restore_test
@@ -76,4 +85,8 @@ select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-0
 do $$begin begin perform public.grillad_workspace();raise exception 'revoked session restored';exception when insufficient_privilege then null;end;end $$;
 rollback;
 SQL
+for tbl in offer_versions roster_versions team_bonus_versions payroll_awards; do
+ [[ "$(PGDATABASE=grillad_restore_test psql -XAt -v ON_ERROR_STOP=1 -c "select count(*) from grillad_private.$tbl")" == 1 ]]
+done
+echo "GRILLAD_COMMERCIAL_BACKUP_RESTORE_ASSERTIONS_PASS"
 echo "GRILLAD: encrypted backup, integrity, restored rows, permissions and revoked session passed."
