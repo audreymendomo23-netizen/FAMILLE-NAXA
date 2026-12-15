@@ -19,6 +19,10 @@
 
 [Campagne 49658455622](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49658455622) : **5/6 jobs**. Compilation et émulateur Android (30 tests principaux), scénarios HTTP (3/3) et deux parcours Android connectés réussis. Le dernier contrôle du job RPC échoue sur un inventaire qui attend encore sept tables ; le dépôt de copie papier et les constats de refus portent l’inventaire à neuf. Correctif `e7fdf1c6` : contrôle exact des neuf tables, avec maintien de RLS forcée et des contrôles de droits RPC. Requalification CI requise ; pas de déploiement ni de nouvelle qualification My NAXA hébergée.
 
+### Requalification terminée : 6/6, 15/12/2026 à 23 h 14 (Douala)
+
+[Campagne 49659752762](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762) sur `e7fdf1c6` : **6/6 jobs**. Le [job RPC](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762/job/152956482146) passe les parcours Android connectés, le contrôle des neuf tables avec RLS forcée et les droits RPC sur la base jetable complète. Cela clôt le blocage CI du candidat « Commandes et livraisons ». Le raccordement My NAXA reste qualifié en simulation uniquement. Aucun test physique ni déploiement.
+
 ## Arbitrage produit — 15/12/2026 à 22 h 04 (Douala)
 
 **Le B2B BOOTIK est un parcours logistique.** Le fournisseur ou livreur remet un **bon de livraison** ; le destinataire constate la réception avec un **bon de réception**, selon le cas. Ces pièces documentent la remise ou la réception et restent non fiscales. BOOTIK n’a pas à émettre de facture fiscale pour ce parcours. Les obligations fiscales éventuelles du vendeur restent distinctes et relèvent de son circuit de facturation. Ce choix remplace, pour la clôture B2B, les mentions de validation fiscale des relevés historiques ci-dessous. Maintenir le refus d’émettre une facture fiscale depuis ce parcours ; ne pas assimiler la pièce interne existante à deux types d’édition déjà qualifiés sans preuve.
