@@ -246,5 +246,27 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.equal(Number(psql(`select received from bootik.bk_trade_fulfillment where order_id='${second}';`)),2);
  assert.equal(psql(`select status from bootik.bk_trade_orders where id='${second}';`),'partially_delivered');
 
+ if(android){
+  const pickerOrder=(await ok(buyer.op('network-trade',{kind:'submit',link_id,exposure_id:offer.id,balance_id:buyerBalance,price_fcfa:'285',quantity:'1',request_id:randomUUID()}),'picker fixture order')).id;
+  const pickerBc=await ok(buyer.op('network-delivery-document',{kind:'logistics-issue',order_id:pickerOrder,document_type:'bc',request_id:randomUUID()}),'picker fixture BC');
+  const pickerDoc=(actor,kind)=>actor.op('network-delivery-document',{kind,order_id:pickerOrder,document_no:pickerBc.document_no});
+  assert.equal(pickerBc.can_upload_paper,true);
+  assert.equal(pickerBc.paper_copy,undefined);
+  await screen(buyer,'retailerDepositsPaperViaSystemDocumentPicker',pickerOrder);
+  const read=await ok(pickerDoc(seller,'logistics-paper-read'),'independent authorized read of Android-picked paper');
+  assert.equal(read.order_id,pickerOrder);assert.equal(read.document_no,pickerBc.document_no);
+  assert.equal(read.signature,undefined);
+  const image=Buffer.from(read.image_base64,'base64');
+  assert.deepEqual(image.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));
+  assert.equal(image.toString('ascii',12,16),'IHDR');
+  assert.equal(image.readUInt32BE(16),24);assert.equal(image.readUInt32BE(20),16);
+  assert.equal(read.paper_copy.sha256,createHash('sha256').update(image).digest('hex'));
+  const metadata=await ok(pickerDoc(buyer,'logistics-verify'),'Android upload remains separate from digital signature');
+  assert.equal(metadata.fiscal,false);assert.equal(metadata.can_upload_paper,false);assert.equal(metadata.signature,undefined);
+  assert.equal(metadata.image_base64,undefined);
+  assert.deepEqual(metadata.paper_copy,read.paper_copy);
+  assert.equal((await pickerDoc(other,'logistics-paper-read')).status,403);
+ }
+
 });
 test.after(()=>new Promise(resolve=>server.close(resolve)));
