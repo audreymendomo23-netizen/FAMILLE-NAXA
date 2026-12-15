@@ -74,8 +74,19 @@ jobs:
         run: VITE_GRILLAD_DEMO=1 node scripts/grillad/cloudflare-pages-build.mjs
       - if: matrix.suite == 'unit-build'
         run: test -s apps/web/grillad/dist/index.html && test -s apps/web/grillad/dist/_headers && test -s apps/web/grillad/dist/manifest.webmanifest && ! grep -q '__GRILLAD_ASSETS__' apps/web/grillad/dist/sw.js
-      - if: matrix.suite != 'unit-build'
-        run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
+      - name: Install Chromium and verify actual launch
+        if: matrix.suite != 'unit-build'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --workspace @famille/grillad-web playwright install chromium
+          probe() {
+            (cd apps/web/grillad && node --input-type=module -e 'import { chromium } from "@playwright/test"; const browser = await chromium.launch({headless:true}); try { const page = await browser.newPage(); await page.goto("about:blank"); } finally { await browser.close(); }')
+          }
+          if ! probe; then
+            npx --workspace @famille/grillad-web playwright install --with-deps chromium
+            probe
+          fi
       - if: matrix.suite == 'demo'
         run: npm run test:e2e --workspace @famille/grillad-web
       - name: Connected candidate browser contract (mock HTTP only)
