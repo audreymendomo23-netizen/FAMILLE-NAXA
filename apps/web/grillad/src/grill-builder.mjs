@@ -14,3 +14,23 @@ export function variantOrderLine(item,qty){const base={item:item.id,qty};return 
 
 // Independent supplements are real merchant SKUs, never unpriced client-side add-ons.
 export function publishedSupplements(items){return classicRows(items,true).filter(x=>x.family==='Accompagnements')}
+
+// One explicit paid composition; a normal independent basket uses the legacy contract.
+export function qrGarnishOptions(items,primary){
+ const rules=Array.isArray(primary?.garnish_options)?primary.garnish_options:[];
+ return rules.map(r=>({...r,sku:r.published===true?items.find(x=>x.id===r.item&&x.family==='Accompagnements'):undefined}));
+}
+export function qrGarnishLines(items,primary,quantities){
+ if(!primary||!grillFamilies.includes(primary.family)||primary.available!==true||!Number.isSafeInteger(primary.garnish_revision)||primary.garnish_revision<1||!Number.isSafeInteger(primary.price)||primary.price<1)return null;
+ const options=qrGarnishOptions(items,primary),sides=[];
+ if(options.length>20||new Set(options.filter(o=>o.sku).map(o=>o.sku.id)).size!==options.filter(o=>o.sku).length)return null;
+ if(Object.keys(quantities).some(id=>!options.some(o=>o.sku?.id===id)))return null;
+ for(const o of options){
+  if(!Number.isSafeInteger(o.min)||!Number.isSafeInteger(o.max)||o.min<0||o.max<1||o.max>100||o.min>o.max)return null;
+  const q=o.sku?(quantities[o.sku.id]??0):0;
+  if(!Number.isSafeInteger(q)||q<o.min||q>o.max||q>0&&(!o.sku||o.sku.available!==true||!Number.isSafeInteger(o.sku.price)||o.sku.price<1))return null;
+  if(q>0)sides.push({...variantOrderLine(o.sku,q),quoted_price:o.sku.price});
+ }
+ if(sides.length>19)return null;
+ return [{...variantOrderLine(primary,1),quoted_price:primary.price,garnish_revision:primary.garnish_revision,garnish_sides:sides.map(x=>x.item)},...sides];
+}
