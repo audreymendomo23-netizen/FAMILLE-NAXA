@@ -1,5 +1,10 @@
 # BOOTIK — Document de continuité V1.1
 
+## 16/12/2026 (Douala) — Qualification Android : dépôt photo et My NAXA
+
+- **Dépôt de copie papier depuis Android, en cours de qualification.** [Campagne 49674300044](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49674300044) sur `7b18bbcc91a875dfa4c171476f5a8bd6aca9d0aa`. Nouveau scénario : sélectionner un PNG synthétique via le vrai sélecteur de documents Android, le joindre au bon, le relire et comparer l'empreinte et les permissions côté serveur. Le correctif de fixture utilise le volume MediaStore principal accessible en écriture. La campagne antérieure à 6/6 n'exerçait que la consultation de la copie préchargée ; elle reste valide pour ce périmètre. Ni appareil physique ni imprimante vérifiés.
+- **My NAXA, qualification complète en cours.** Aucune branche Supabase isolée pour FAMILLE-NAXA n'est visible. Une recette isolée avec les couches HTTP réelles des deux versions actives et un stockage/authentification simulés a couvert la création, le passage du mot de passe provisoire, le refus avant changement, la rotation et le rejeu sans doublon. Ce n'est ni une preuve PostgreSQL/Auth hébergée, ni une première connexion via l'écran Android. Préserver le chemin de production et poursuivre sur données synthétiques et pile isolée. Aucun compte réel créé.
+
 ## 16/12/2026 (Douala) — Migration Web/PWA vers Workers, Pages conservé
 
 ### Diagnostic réseau Workers
