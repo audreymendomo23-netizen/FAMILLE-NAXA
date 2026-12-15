@@ -272,6 +272,13 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(!Number.isFinite(expires)||expires<=now+10000||expires>now+900000||whep.protocol!=='https:'||whep.origin!==config.origin||whep.username||whep.password||whep.search||whep.hash||!whep.pathname.endsWith('/whep'))return reply(503,{error:'VIDEO_TICKET_INVALID'});
    return reply(200,{result:{ok:true,session:ticket.session,whepUrl:whep.href,authorization:ticket.authorization,expiresAt:ticket.expiresAt,refreshAfterSeconds:Math.max(1,Math.min(780,Math.floor((expires-now)/1000)-5))}});
   }
+  // Explicit paid association; SQL revalidates revision, prices, scope and stock atomically.
+  if(body.action==='sell_garnish_basket'){
+   const p=body.payload;
+   const line=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===3&&typeof x.item==='string'&&uuid.test(x.item)&&Number.isSafeInteger(x.qty)&&x.qty>=1&&x.qty<=1000000&&Number.isSafeInteger(x.price)&&x.price>=1&&x.price<=1000000000;
+   if(typeof body.event!=='string'||!uuid.test(body.event)||!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).some(k=>!['primary','sides','revision','received','method'].includes(k))||!line(p.primary)||!Array.isArray(p.sides)||p.sides.length>19||!p.sides.every(line)||!Number.isSafeInteger(p.revision)||p.revision<1||p.revision>2147483647||!Number.isSafeInteger(p.received)||p.received<1||(Object.hasOwn(p,'method')&&!['cash','mtn_momo','orange_money'].includes(p.method)))return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_sell_garnish_basket',{...scope,p_event:body.event,p_payload:p},token));
+  }
   // Configuration-only compatibility; the existing sale contract is unchanged.
   if(body.action==='garnish_rules'){
    const write=body.revision!=null;
