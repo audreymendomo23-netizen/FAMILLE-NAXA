@@ -144,6 +144,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
    finally{busy=false}}
  }
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  Text("Commandes et livraisons",style=MaterialTheme.typography.titleMedium)
   OutlinedButton(enabled=!busy,onClick={run{load()}},modifier=Modifier.testTag("bootik-logistics-load")){
    Text(if(busy)"Chargement des pièces…" else "Consulter les pièces de livraison")
   }
@@ -160,6 +161,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
      Text("$title · "+doc.getString("document_no"))
     }
    }
+   BootikReceiptDiscrepancies(api,session,site,activity,order,data,!busy){load()}
    choices(data,docs,!supplier&&session.role=="promoteur",orderState).forEach{choice->
     val title=labels.getValue(choice.kind)
     OutlinedButton(enabled=!busy,onClick={confirmation=choice},modifier=Modifier.testTag("bootik-logistics-issue-"+choice.kind)){
@@ -256,6 +258,15 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
     }
     OutlinedButton(enabled=!busy,onClick={print(outputDocument())},modifier=Modifier.testTag("bootik-logistics-print")){
      Text(if(signature==null)"Imprimer pour signer à la main" else "Imprimer ce bon")
+    }
+    BootikPaperEvidence(api,session,site,activity,doc,!busy){updated->
+     preview=updated
+     loaded=loaded?.let{data->
+      val docs=rows(data,"logistics_documents")
+      val snapshot=org.json.JSONArray()
+      docs.forEach{current->snapshot.put(if(current.getString("document_no")==no)updated else current)}
+      JSONObject(data.toString()).put("logistics_documents",snapshot)
+     }
     }
     if(previewFeedback.isNotBlank())Text(previewFeedback,modifier=Modifier.testTag("bootik-logistics-preview-feedback"))
    }

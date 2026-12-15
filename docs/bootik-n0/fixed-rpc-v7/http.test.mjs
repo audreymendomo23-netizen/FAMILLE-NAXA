@@ -113,14 +113,29 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.equal((await confirmation(seller,'logistics-verify',ba)).status,403);
  const stamp='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWPcAAAAASUVORK5CYII=';
  await ok(buyer.op('network-delivery-document',{kind:'document-profile-save',header:{display_name:'Commerce renommé',stamp_base64:stamp}}),'configure private stamp');
+ assert.equal((await confirmation(buyer,'logistics-sign',bc)).status,400);
+ psql(`insert into bootik.bk_member_profiles(organization_id,app_id,user_id,display_name,central_event_id) values('${buyerCtx.organization}','${a}','${buyer.member}','Acheteur Test','${randomUUID()}');`);
  const signed=await ok(confirmation(buyer,'logistics-sign',bc,{use_stamp:true}),'authenticate exact buyer document signature');
+ assert.equal(signed.signature.signer_name,'Acheteur Test');
  assert.ok(signed.signature.signed_at);assert.equal(signed.signature.stamp_base64,stamp);assert.equal(signed.can_sign,false);
  assert.equal(signed.verification_uri,'bootik://verification/bon/'+order_id+'/'+bc.document_no);
  assert.equal(signed.issuer_header.stamp_base64,undefined);
- assert.deepEqual(await ok(confirmation(seller,'logistics-verify',bc),'authorized seller verifies signed buyer order'),signed);
+ assert.deepEqual(await ok(confirmation(seller,'logistics-verify',bc),'authorized seller verifies signed buyer order'),{...signed,can_upload_paper:false});
  assert.equal((await confirmation(other,'logistics-verify',bc)).status,403);
  await ok(buyer.op('network-delivery-document',{kind:'document-profile-save',header:{display_name:'Commerce renommé'}}),'remove editable stamp');
  assert.deepEqual(await ok(confirmation(buyer,'logistics-sign',bc),'replay preserves original signature and stamp'),signed);
+ assert.equal((await confirmation(seller,'logistics-paper-upload',bc,{image_base64:stamp})).status,403);
+ assert.equal((await confirmation(buyer,'logistics-paper-upload',bc,{image_base64:'https://invalid.example/doc'})).status,400);
+ const withPaper=await ok(confirmation(buyer,'logistics-paper-upload',bc,{image_base64:stamp}),'deposit signed paper copy');
+ assert.equal(withPaper.can_upload_paper,false);assert.deepEqual(withPaper.signature,signed.signature);
+ assert.equal(withPaper.image_base64,undefined);
+ assert.equal(withPaper.paper_copy.sha256,createHash('sha256').update(Buffer.from(stamp,'base64')).digest('hex'));
+ assert.deepEqual(await ok(confirmation(buyer,'logistics-paper-upload',bc,{image_base64:stamp}),'paper replay'),withPaper);
+ assert.equal((await confirmation(other,'logistics-paper-read',bc)).status,403);
+ const scan=await ok(confirmation(seller,'logistics-paper-read',bc),'seller reads scoped paper copy');
+ assert.equal(scan.document_no,bc.document_no);assert.equal(scan.order_id,order_id);assert.equal(scan.image_base64,stamp);
+ assert.equal((await ok(confirmation(seller,'logistics-verify',bc),'verify excludes scan bytes')).image_base64,undefined);
+
  assert.equal((await ok(confirmation(buyer,'logistics-sign',ba),'sign privately without stamp')).signature.stamp_base64,undefined);
 
  assert.equal((await issue(seller,'bc')).status,403);
@@ -196,5 +211,26 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.ok(calls.includes('bootik_rpc_bk_r130'),'PostgREST RPC 130 not reached');
  assert.equal(psql(`select count(*) from bootik.bk_trade_settlements where order_id='${order_id}';`),'0');
  assert.equal(psql(`select status from bootik.bk_trade_orders where id='${order_id}';`),'delivered');
+ const second=(await ok(buyer.op('network-trade',{kind:'submit',link_id,exposure_id:offer.id,balance_id:buyerBalance,price_fcfa:'285',quantity:'3',request_id:randomUUID()}),'second order')).id;
+ await ok(trade(seller,'approve',{order_id:second}),'second approve');
+ await ok(trade(seller,'ship',{order_id:second,quantity:'3'}),'second ship');
+ await ok(trade(buyer,'receive',{order_id:second,quantity:'1'}),'one accepted');
+ const refuses={kind:'logistics-discrepancy-report',order_id:second,request_id:randomUUID(),refused_quantity:'1',reason:'Carton endommagé'};
+ assert.equal((await seller.op('network-delivery-document',refuses)).status,403);
+ const refused=await ok(buyer.op('network-delivery-document',refuses),'buyer reports genuine refused quantity');
+ assert.equal(Number(refused.accepted_to_date),1);assert.equal(Number(refused.shipped_to_date),3);assert.equal(Number(refused.refused_quantity),1);
+ assert.equal(refused.status,'refused');
+ assert.deepEqual(await ok(buyer.op('network-delivery-document',refuses),'identical refusal replay'),refused);
+ assert.equal((await buyer.op('network-delivery-document',{...refuses,reason:'Another reason'})).status,400);
+ assert.equal((await buyer.op('network-delivery-document',{...refuses,request_id:randomUUID(),refused_quantity:'2'})).status,400);
+ assert.equal((await trade(buyer,'receive',{order_id:second,quantity:'2'})).status,400);
+ await ok(trade(buyer,'receive',{order_id:second,quantity:'1'}),'accept one remaining non-refused unit');
+ const refusalView=await ok(doc(seller,'order-documents',{order_id:second}),'seller reads actual refusal evidence');
+ assert.equal(refusalView.can_report_discrepancy,false);assert.deepEqual(refusalView.logistics_discrepancies,[refused]);
+ assert.equal(Number(refusalView.refusable_quantity),0);
+ assert.equal(psql(`select count(*) from bootik.bk_b2b_logistics_discrepancies where order_id='${second}';`),'1');
+ assert.equal(Number(psql(`select received from bootik.bk_trade_fulfillment where order_id='${second}';`)),2);
+ assert.equal(psql(`select status from bootik.bk_trade_orders where id='${second}';`),'partially_delivered');
+
 });
 test.after(()=>new Promise(resolve=>server.close(resolve)));

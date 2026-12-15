@@ -148,4 +148,80 @@ class BootikLogisticsPanelTest {
  }
  private fun JSONObject.removeSignature():JSONObject{remove("signature");return this}
 
+ @Test fun paperReadChecksIdentityAndIntegrityWithoutSigning(){
+  val png=ByteArrayOutputStream()
+  val source=android.graphics.Bitmap.createBitmap(4,4,android.graphics.Bitmap.Config.ARGB_8888)
+  try{source.eraseColor(android.graphics.Color.BLACK);assertTrue(source.compress(android.graphics.Bitmap.CompressFormat.PNG,100,png))}
+  finally{source.recycle()}
+  val bytes=png.toByteArray()
+  val sha=java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it.toInt() and 255)}
+  val evidence=JSONObject().put("deposited_at","2026-12-21T12:00:00Z").put("depositor_name","Déposant témoin").put("sha256",sha)
+  val doc=document("bl").put("paper_copy",evidence).put("can_upload_paper",false)
+  val no=doc.getString("document_no")
+  val response=JSONObject().put("order_id",order).put("document_no",no).put("paper_copy",evidence)
+   .put("image_base64",android.util.Base64.encodeToString(bytes,android.util.Base64.NO_WRAP))
+  assertArrayEquals(bytes,checkedBootikPaperBytes(response,order,no,sha))
+  assertTrue(runCatching{checkedBootikPaperBytes(response,order,UUID.randomUUID().toString(),sha)}.isFailure)
+  assertTrue(runCatching{checkedBootikPaperBytes(JSONObject(response.toString()).put("image_base64","AAAA"),order,no,sha)}.isFailure)
+  var reads=0
+  val client=api{p->
+   when(p.getString("kind")){
+    "order-documents"->JSONObject().put("order_id",order).put("proof",JSONObject.NULL).put("billing",JSONObject.NULL).put("logistics_documents",JSONArray().put(doc))
+    "logistics-paper-read"->{assertEquals(order,p.getString("order_id"));assertEquals(no,p.getString("document_no"));reads++;response}
+    else->error("Unexpected gateway action")
+   }
+  }
+  rule.setContent{BootikTheme{Column(Modifier.verticalScroll(rememberScrollState())){BootikB2bDocuments(client,session,site,activity,order,false,"delivered")}}}
+  rule.onNodeWithText("Commandes et livraisons").assertExists()
+  tap("bootik-logistics-load")
+  tap("bootik-logistics-open-bl")
+  rule.onNodeWithTag("bootik-paper-pick").assertDoesNotExist()
+  rule.onNodeWithTag("bootik-paper-received").assertExists()
+  rule.onNodeWithTag("bootik-logistics-unsigned").assertExists()
+  tap("bootik-paper-read")
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-image").fetchSemanticsNodes().size==1}
+  rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
+  rule.onNodeWithTag("bootik-logistics-signed").assertDoesNotExist()
+  rule.runOnIdle{assertEquals(1,reads)}
+ }
+
+ @Test fun refusalUsesServerRemainingAndDoesNotInventReceipt(){
+  assertEquals("0.25",bootikRefusedQuantity("0,250","1"))
+  assertNull(bootikRefusedQuantity("1.01","1"))
+  assertNull(bootikRefusedQuantity("0","1"))
+  var reports=0
+  var state:JSONObject?=null
+  val client=api{p->
+   assertEquals(order,p.getString("order_id"))
+   when(p.getString("kind")){
+    "order-documents"->JSONObject().put("order_id",order).put("proof",JSONObject.NULL).put("billing",JSONObject.NULL)
+     .put("can_report_discrepancy",state==null).put("refusable_quantity",if(state==null)"1" else "0")
+     .put("logistics_discrepancies",JSONArray().also{a->state?.let{a.put(it)}})
+    "logistics-discrepancy-report"->{
+     assertEquals("1",p.getString("refused_quantity"))
+     assertEquals("Article abîmé",p.getString("reason"))
+     assertNotNull(UUID.fromString(p.getString("request_id")))
+     reports++
+     JSONObject().put("status","refused").put("discrepancy_id",UUID.randomUUID().toString()).put("refused_quantity","1.000000")
+      .put("accepted_to_date","1").put("shipped_to_date","2").put("reason","Article abîmé")
+      .put("reported_at","2026-12-22T12:00:00Z").also{state=it}
+    }
+    else->error("Unexpected gateway action")
+   }
+  }
+  rule.setContent{BootikTheme{Column(Modifier.verticalScroll(rememberScrollState())){BootikB2bDocuments(client,session,site,activity,order,false,"partially_delivered")}}}
+  tap("bootik-logistics-load")
+  tap("bootik-discrepancy-open")
+  rule.onNodeWithTag("bootik-discrepancy-amount").performTextInput("2")
+  rule.onNodeWithTag("bootik-discrepancy-reason").performTextInput("Article abîmé")
+  rule.onNodeWithTag("bootik-discrepancy-submit").assertIsNotEnabled()
+  rule.onNodeWithTag("bootik-discrepancy-amount").performTextReplacement("1")
+  rule.onNodeWithTag("bootik-discrepancy-submit").assertIsEnabled().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-receipt-discrepancy").fetchSemanticsNodes().size==1}
+  rule.onNodeWithText("Quantité refusée : 1.000000").assertExists()
+  rule.onNodeWithText("Expédiée à cette date : 2 · Acceptée à cette date : 1").assertExists()
+  rule.onNodeWithTag("bootik-logistics-open-br").assertDoesNotExist()
+  rule.runOnIdle{assertEquals(1,reports)}
+ }
+
 }

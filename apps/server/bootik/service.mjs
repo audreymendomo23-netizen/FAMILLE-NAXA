@@ -181,7 +181,7 @@ export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|
   // Assigned delivery function or promoter rights are rechecked in SQL.
   if(action==='network-delivery-document'){
    if(!enableB2BDeliveryDocs)return reject(503);
-   if((['document-issue','logistics-issue'].includes(p.kind)&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify'].includes(p.kind))return reject();
+   if((['document-issue','logistics-issue'].includes(p.kind)&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read','logistics-discrepancy-report'].includes(p.kind))return reject();
    if(p.kind==='document-profile-save'&&p.header)for(const field of ['logo_base64','stamp_base64']){
     if(!Object.hasOwn(p.header,field)||p.header[field]==='')continue;
     const encoded=p.header[field];

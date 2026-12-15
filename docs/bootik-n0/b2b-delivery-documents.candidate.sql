@@ -65,22 +65,54 @@ create table bootik.bk_b2b_logistics_signatures (
  signer_name text,
  stamp_base64 text check(stamp_base64 is null or bootik.bk_valid_logistics_logo(stamp_base64))
 );
+create table bootik.bk_b2b_logistics_paper_copies (
+ document_no uuid primary key references bootik.bk_b2b_logistics_documents(document_no),
+ depositor uuid not null references auth.users(id), depositor_name text,
+ deposited_at timestamptz not null default clock_timestamp(),
+ png bytea not null check(octet_length(png) between 45 and 196608),
+ sha256_hex text generated always as (encode(sha256(png),'hex')) stored
+);
+create table bootik.bk_b2b_logistics_discrepancies (
+ discrepancy_id uuid primary key, order_id uuid not null references bootik.bk_trade_fulfillment(order_id),
+ buyer_org uuid not null, actor uuid not null references auth.users(id),
+ refused_quantity numeric(20,6) not null check(refused_quantity>0),
+ accepted_to_date numeric(20,6) not null check(accepted_to_date>=0),
+ shipped_to_date numeric(20,6) not null check(shipped_to_date>=accepted_to_date+refused_quantity),
+ reason text not null check(length(reason) between 3 and 300),
+ reported_at timestamptz not null default clock_timestamp()
+);
+create index bk_b2b_logistics_discrepancy_order_idx on bootik.bk_b2b_logistics_discrepancies(order_id);
 do $guard$ declare t text; begin
- foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents','bk_b2b_logistics_headers','bk_b2b_logistics_documents','bk_b2b_logistics_signatures'] loop
+ foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents','bk_b2b_logistics_headers','bk_b2b_logistics_documents','bk_b2b_logistics_signatures','bk_b2b_logistics_paper_copies','bk_b2b_logistics_discrepancies'] loop
   execute format('alter table bootik.%I enable row level security',t);
   execute format('alter table bootik.%I force row level security',t);
   execute format('revoke all on table bootik.%I from public,anon,authenticated,service_role,bootik_runtime',t);
  end loop;
 end $guard$;
-create function bootik.bk_b2b_logistics_response(d bootik.bk_b2b_logistics_documents,p_issuer uuid)
+create function bootik.bk_b2b_prevent_receiving_refused()
+returns trigger language plpgsql security definer set search_path=pg_catalog,bootik as $guard_receive$
+begin
+ if new.received>old.received and new.received+(
+  select coalesce(sum(refused_quantity),0) from bootik.bk_b2b_logistics_discrepancies where order_id=new.order_id)>new.shipped
+ then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+ return new;
+end $guard_receive$;
+revoke all on function bootik.bk_b2b_prevent_receiving_refused() from public,anon,authenticated,service_role,bootik_runtime;
+create trigger bk_b2b_prevent_receiving_refused before update of received on bootik.bk_trade_fulfillment
+ for each row execute function bootik.bk_b2b_prevent_receiving_refused();
+create function bootik.bk_b2b_logistics_response(d bootik.bk_b2b_logistics_documents,p_issuer uuid,p_member uuid)
 returns jsonb language sql stable security invoker set search_path=pg_catalog,bootik as $view$
  select d.snapshot || jsonb_build_object('document_no',d.document_no,'issued_at',d.issued_at,
-   'can_sign',d.issuer=p_issuer and s.document_no is null) ||
+   'can_sign',d.issuer=p_issuer and s.document_no is null and exists(select 1 from bootik.bk_member_profiles pr
+      where pr.organization_id=p_issuer and pr.user_id=p_member and nullif(btrim(pr.display_name),'') is not null),'can_upload_paper',d.issuer=p_issuer and pc.document_no is null) ||
+  case when pc.document_no is null then '{}'::jsonb else jsonb_build_object('paper_copy',jsonb_strip_nulls(jsonb_build_object(
+    'deposited_at',pc.deposited_at,'depositor_name',pc.depositor_name,'sha256',pc.sha256_hex))) end ||
   case when s.document_no is null then '{}'::jsonb else jsonb_build_object('verification_uri','bootik://verification/bon/'||d.order_id::text||'/'||d.document_no::text,'signature',
     jsonb_strip_nulls(jsonb_build_object('signed_at',s.signed_at,'signer_name',s.signer_name,'stamp_base64',s.stamp_base64))) end
  from (values(1)) v(i) left join bootik.bk_b2b_logistics_signatures s on s.document_no=d.document_no
+ left join bootik.bk_b2b_logistics_paper_copies pc on pc.document_no=d.document_no
 $view$;
-revoke all on function bootik.bk_b2b_logistics_response(bootik.bk_b2b_logistics_documents,uuid) from public,anon,authenticated,service_role,bootik_runtime;
+revoke all on function bootik.bk_b2b_logistics_response(bootik.bk_b2b_logistics_documents,uuid,uuid) from public,anon,authenticated,service_role,bootik_runtime;
 
 create function bootik.bk_b2b_assert_driver(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
 returns void language plpgsql security invoker set search_path=pg_catalog,bootik as $driver$
@@ -106,6 +138,8 @@ declare
  proof bootik.bk_b2b_delivery_proofs%rowtype; doc bootik.bk_b2b_billing_documents%rowtype;
  o bootik.bk_trade_orders%rowtype; f bootik.bk_trade_fulfillment%rowtype;
  actor_role text; route uuid; driver uuid; ord uuid; seq integer; d date; territory_value text;
+ discrepancy bootik.bk_b2b_logistics_discrepancies%rowtype; refused_sum numeric; refused_qty numeric; reason_value text;
+ paper bootik.bk_b2b_logistics_paper_copies%rowtype; encoded text; png_bytes bytea;
  hdr jsonb; issuer_name text; buyer_name text; seller_name text;
  typ text; src uuid; req uuid; event_org uuid; event_site uuid; event_activity uuid;
  event_row bootik.bk_trade_action_receipts%rowtype; logdoc bootik.bk_b2b_logistics_documents%rowtype;
@@ -115,7 +149,7 @@ begin
  if k in ('document-issue','logistics-issue') and p?'fiscal' and p->'fiscal' is distinct from 'false'::jsonb then
   raise exception 'BOOTIK_B2B_FISCAL_ISSUE_UNSUPPORTED' using errcode='22023';
  end if;
- if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') then
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read','logistics-discrepancy-report') then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
  end if;
  select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;
@@ -126,8 +160,8 @@ begin
   perform bootik.bk_b2b_assert_driver(p_org,p_app,p_actor,p_site,p_activity);
   u:='distributor';
  end if;
- if k not in ('order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k not in ('order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read','logistics-discrepancy-report') and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read','logistics-discrepancy-report') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if k in ('document-profile-read','document-profile-save') then
   select display_name into strict issuer_name from bootik.bk_organizations where (organization_id,app_id)=(p_org,p_app);
   if k='document-profile-save' then
@@ -199,23 +233,77 @@ begin
  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  seller:=u='distributor' and (o.seller_organization_id,o.seller_activity_id,f.seller_site)=(p_org,p_activity,p_site);
  buyer:=u='retailer' and (o.buyer_organization_id,o.buyer_activity_id,f.buyer_site)=(p_org,p_activity,p_site);
- if not seller and (k not in ('order-documents','logistics-issue','logistics-sign','logistics-verify') or not buyer) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- if k in ('logistics-sign','logistics-verify') then
-  if (p - array['kind','order_id','document_no','activity_id','use_stamp']) <> '{}'::jsonb
-    or (p?'use_stamp' and (k<>'logistics-sign' or jsonb_typeof(p->'use_stamp')<>'boolean')) then
+ if not seller and (k not in ('order-documents','logistics-issue','logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read','logistics-discrepancy-report') or not buyer) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ select coalesce(sum(refused_quantity),0) into refused_sum from bootik.bk_b2b_logistics_discrepancies where order_id=ord;
+ if k='logistics-discrepancy-report' then
+  if not buyer then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  req:=(p->>'request_id')::uuid; reason_value:=btrim(p->>'reason');
+  if req is null or jsonb_typeof(p->'reason') is distinct from 'string' or reason_value is null or
+    length(reason_value) not between 3 and 300 or reason_value ~ '[[:cntrl:]]' or
+    jsonb_typeof(p->'refused_quantity') is distinct from 'string' or p->>'refused_quantity' !~ '^[0-9]{1,14}(\.[0-9]{1,6})?$' or
+    (p - array['kind','order_id','request_id','refused_quantity','reason','activity_id']) <> '{}'::jsonb
+   then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
+  refused_qty:=(p->>'refused_quantity')::numeric;
+  if refused_qty<=0 then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
+  select * into discrepancy from bootik.bk_b2b_logistics_discrepancies where discrepancy_id=req;
+  if found then
+   if (discrepancy.order_id,discrepancy.buyer_org,discrepancy.actor,discrepancy.refused_quantity,discrepancy.reason)
+      is distinct from (ord,p_org,p_actor,refused_qty,reason_value)
+    then raise exception 'BOOTIK_B2B_REQUEST_CONFLICT' using errcode='22023';end if;
+  else
+   if o.status not in ('partially_shipped','shipped','partially_delivered') or refused_qty>f.shipped-f.received-refused_sum
+    then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+   insert into bootik.bk_b2b_logistics_discrepancies(discrepancy_id,order_id,buyer_org,actor,refused_quantity,accepted_to_date,shipped_to_date,reason)
+    values(req,ord,p_org,p_actor,refused_qty,f.received,f.shipped,reason_value) returning * into discrepancy;
+  end if;
+  return jsonb_build_object('discrepancy_id',discrepancy.discrepancy_id,'refused_quantity',discrepancy.refused_quantity::text,
+    'accepted_to_date',discrepancy.accepted_to_date::text,'shipped_to_date',discrepancy.shipped_to_date::text,
+    'reason',discrepancy.reason,'reported_at',discrepancy.reported_at,'status','refused');
+ elsif k in ('logistics-sign','logistics-verify','logistics-paper-upload','logistics-paper-read') then
+  if (p - array['kind','order_id','document_no','activity_id','use_stamp','image_base64']) <> '{}'::jsonb
+    or (p?'use_stamp' and (k<>'logistics-sign' or jsonb_typeof(p->'use_stamp')<>'boolean'))
+    or (p?'image_base64' and k<>'logistics-paper-upload') then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
   select * into logdoc from bootik.bk_b2b_logistics_documents
    where order_id=ord and document_no=(p->>'document_no')::uuid and (kind<>'ba' or buyer);
-  if not found or (k='logistics-sign' and logdoc.issuer<>p_org) then
+  if not found or (k in ('logistics-sign','logistics-paper-upload') and logdoc.issuer<>p_org) then
    raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
-  if k='logistics-sign' then
+  if k='logistics-paper-read' then
+   select * into paper from bootik.bk_b2b_logistics_paper_copies where document_no=logdoc.document_no;
+   if not found then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
+   return jsonb_build_object('order_id',ord,'document_no',logdoc.document_no,'paper_copy',
+     jsonb_strip_nulls(jsonb_build_object('deposited_at',paper.deposited_at,'depositor_name',paper.depositor_name,'sha256',paper.sha256_hex)),
+     'image_base64',replace(encode(paper.png,'base64'),chr(10),''));
+  elsif k='logistics-paper-upload' then
+   encoded:=p->>'image_base64';
+   if jsonb_typeof(p->'image_base64') is distinct from 'string' or length(encoded)>262144
+    or encoded !~ '^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$' or length(encoded)%4<>0
+    then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023'; end if;
+   png_bytes:=decode(encoded,'base64');
+   if octet_length(png_bytes) not between 45 and 196608
+    or substring(png_bytes from 1 for 16)<>decode('89504e470d0a1a0a0000000d49484452','hex')
+    or substring(png_bytes from octet_length(png_bytes)-11)<>decode('0000000049454e44ae426082','hex')
+    or get_byte(png_bytes,16)<>0 or get_byte(png_bytes,17)<>0 or get_byte(png_bytes,20)<>0 or get_byte(png_bytes,21)<>0
+    or (get_byte(png_bytes,18)*256+get_byte(png_bytes,19)) not between 1 and 1600
+    or (get_byte(png_bytes,22)*256+get_byte(png_bytes,23)) not between 1 and 1600
+    then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
+   select * into paper from bootik.bk_b2b_logistics_paper_copies where document_no=logdoc.document_no;
+   if found then
+    if paper.png<>png_bytes then raise exception 'BOOTIK_B2B_REQUEST_CONFLICT' using errcode='22023';end if;
+   else
+    select nullif(btrim(display_name),'') into issuer_name from bootik.bk_member_profiles
+      where (app_id,organization_id,user_id)=(p_app,p_org,p_actor);
+    insert into bootik.bk_b2b_logistics_paper_copies(document_no,depositor,depositor_name,png)
+      values(logdoc.document_no,p_actor,issuer_name,png_bytes);
+   end if;
+  elsif k='logistics-sign' and not exists(select 1 from bootik.bk_b2b_logistics_signatures where document_no=logdoc.document_no) then
    select header into hdr from bootik.bk_b2b_logistics_headers where (app_id,organization_id)=(p_app,p_org);
    select nullif(btrim(display_name),'') into issuer_name from bootik.bk_member_profiles
     where (app_id,organization_id,user_id)=(p_app,p_org,p_actor);
    insert into bootik.bk_b2b_logistics_signatures(document_no,signer,signer_name,stamp_base64)
     values(logdoc.document_no,p_actor,issuer_name,case when (p->'use_stamp')='true'::jsonb then hdr->>'stamp_base64' end) on conflict(document_no) do nothing;
   end if;
-  return bootik.bk_b2b_logistics_response(logdoc,p_org);
+  return bootik.bk_b2b_logistics_response(logdoc,p_org,p_actor);
  elsif k='logistics-issue' then
   typ:=p->>'document_type'; req:=(p->>'request_id')::uuid;
   if req is null or typ is null or typ not in ('bc','ba','bl','br') or
@@ -252,7 +340,7 @@ begin
       'document_type',typ,'order_id',ord,'issuer_header',hdr-'stamp_base64','buyer_name',buyer_name,'seller_name',seller_name,
       'lines',jsonb_build_array(line_item),'currency','XAF','event_id',event_row.id,'event_at',event_row.created_at,'fiscal',false))) returning * into logdoc;
   end if;
-  return bootik.bk_b2b_logistics_response(logdoc,p_org);
+  return bootik.bk_b2b_logistics_response(logdoc,p_org,p_actor);
  elsif k='route-add' then
   seq:=(p->>'position')::integer;
   if o.status not in ('confirmed','preparing','partially_shipped','shipped','partially_delivered') then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
@@ -289,7 +377,13 @@ begin
   select * into doc from bootik.bk_b2b_billing_documents where order_id=ord;
   select * into proof from bootik.bk_b2b_delivery_proofs where order_id=ord;
   return jsonb_build_object('order_id',ord, 'billing',case when doc.order_id is not null then doc.snapshot||jsonb_build_object('document_no',doc.document_no::text,'issued_at',doc.issued_at) end,
-     'logistics_documents',(select coalesce(jsonb_agg(bootik.bk_b2b_logistics_response(ld,p_org) order by ld.issued_at,ld.document_no),'[]'::jsonb)
+     'can_report_discrepancy',buyer and o.status in ('partially_shipped','shipped','partially_delivered') and f.shipped>f.received+refused_sum,
+     'refusable_quantity',greatest(f.shipped-f.received-refused_sum,0)::text,
+     'logistics_discrepancies',(select coalesce(jsonb_agg(jsonb_build_object('discrepancy_id',d.discrepancy_id,'refused_quantity',d.refused_quantity::text,
+        'accepted_to_date',d.accepted_to_date::text,'shipped_to_date',d.shipped_to_date::text,'reason',d.reason,
+        'reported_at',d.reported_at,'status','refused') order by d.reported_at,d.discrepancy_id),'[]'::jsonb)
+       from bootik.bk_b2b_logistics_discrepancies d where d.order_id=ord),
+     'logistics_documents',(select coalesce(jsonb_agg(bootik.bk_b2b_logistics_response(ld,p_org,p_actor) order by ld.issued_at,ld.document_no),'[]'::jsonb)
        from bootik.bk_b2b_logistics_documents ld where ld.order_id=ord and (ld.kind<>'ba' or buyer)),
      'logistics_events',(select coalesce(jsonb_agg(jsonb_build_object('event_id',e.id,'document_type',case when seller then 'bl' else 'br' end,
        'quantity',e.payload->>'quantity','created_at',e.created_at) order by e.created_at,e.id),'[]'::jsonb)
