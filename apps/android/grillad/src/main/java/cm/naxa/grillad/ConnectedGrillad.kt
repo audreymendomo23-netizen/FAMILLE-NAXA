@@ -185,12 +185,13 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
      val docked=availableHeight>=if(accessFontScale>1.3f)180.dp else 144.dp
      val inset=if(availableHeight<260.dp)8.dp else 12.dp
      Column(Modifier.fillMaxSize().padding(horizontal=inset).testTag("grillad.auth.landscape.form")){
-      if(docked){
-       Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(accessScroll).padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){formContent(true,availableHeight)}
-       Box(Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("grillad.auth.landscape.dock")){primaryAction()}
-      }else{
-       Column(Modifier.fillMaxSize().verticalScroll(accessScroll).padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){formContent(false,availableHeight)}
+      // Keep the same composition slot and scroll container across IME resize.
+      // Like ZIPPLE's entry column and LOYABLE's compact header, resize the
+      // presentation, not the identity of the input fields. Only the CTA moves.
+      Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(accessScroll).padding(vertical=4.dp).testTag("grillad.auth.landscape.scroll"),verticalArrangement=Arrangement.spacedBy(4.dp)){
+       formContent(docked,availableHeight)
       }
+      if(docked)Box(Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("grillad.auth.landscape.dock")){primaryAction()}
      }
     }
    }else{
