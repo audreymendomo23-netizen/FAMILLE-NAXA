@@ -49,7 +49,18 @@ jobs:
       - name: Local Supabase and real isolated test identities
         run: bash scripts/grillad/local-real-setup.sh
       - run: npm install --workspace @famille/grillad-web --include-workspace-root=false --ignore-scripts
-      - run: npx --workspace @famille/grillad-web playwright install --with-deps chromium
+      - name: Install Chromium and verify actual launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --workspace @famille/grillad-web playwright install chromium
+          probe() {
+            (cd apps/web/grillad && node --input-type=module -e 'import { chromium } from "@playwright/test"; const browser = await chromium.launch({headless:true}); try { const page = await browser.newPage(); await page.goto("about:blank"); } finally { await browser.close(); }')
+          }
+          if ! probe; then
+            npx --workspace @famille/grillad-web playwright install --with-deps chromium
+            probe
+          fi
       - name: Build and run local browser E2E
         env:
           VITE_GRILLAD_API_URL: https://grillad-local-ci.supabase.co/functions/v1/grillad
