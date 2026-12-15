@@ -257,11 +257,29 @@ class NativeConnectedRecipeTest {
   fun clickReachable(node:SemanticsNodeInteraction){if(!node.isDisplayed())node.performScrollTo();node.assertIsDisplayed().assertIsEnabled().performClick()}
   fun loginRole(role:String){
    val account=accounts.getJSONObject(role)
+   // Wait for the new composition after the real orientation/font configuration change.
+   ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1&&ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size==2}
+   ui.waitForIdle()
+   stage("ROLE_LOGIN_FORM_READY_"+role)
    val fields=ui.onAllNodes(hasSetTextAction())
-   fields[0].performScrollTo().performTextReplacement(account.getString("phone"))
-   fields[1].performScrollTo().performTextReplacement(account.getString("password"))
-   ui.onNodeWithText("Se connecter",substring=false).performScrollTo().performClick()
-   ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+   fields[0].performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("phone"))
+   fields[1].performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("password"))
+   ui.waitForIdle()
+   // Report lengths only as a boolean; no credentials, entered text or pre-PIN screenshots.
+   val editable=androidx.compose.ui.semantics.SemanticsProperties.EditableText
+   check(fields[0].fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Role identifier did not survive configuration: "+role}
+   check(fields[1].fetchSemanticsNode().config[editable].length==account.getString("password").length){"Role password did not survive configuration: "+role}
+   stage("ROLE_LOGIN_INPUTS_READY_"+role)
+   val login=ui.onNodeWithText("Se connecter",substring=false)
+   login.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+   stage("ROLE_LOGIN_SUBMITTED_"+role)
+   try{
+    ui.waitUntil(60000){ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().isNotEmpty()}
+   }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
+    stage("ROLE_LOGIN_PIN_TIMEOUT_"+role+"_form="+ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size+"_pin="+ui.onAllNodesWithTag("grillad.pin.input").fetchSemanticsNodes().size)
+    throw e
+   }
+   stage("ROLE_LOGIN_PIN_READY_"+role)
    enterPin()
    pinSubmit();readyText("Nouvelle vente")
   }
@@ -389,6 +407,35 @@ class NativeConnectedRecipeTest {
   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().performClick()
   ui.onNodeWithTag("grillad.commerce.search").assertExists().assert(hasText("Poulet braisé",substring=true))
   stage("COMMERCE_SEEDED_DETAIL_PASS")
+  // The fixture has exactly one remaining portion after two FIFO sales. Do not submit
+  // this draft: preserve the subsequent offline replay's existing 3000 FCFA assertion.
+  val basketOpen=ui.onNodeWithTag("grillad.basket.open")
+  basketOpen.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+  ui.onNodeWithTag("grillad.basket.sheet").assertExists()
+  fun basketTag(prefix:String)=ui.onNode(SemanticsMatcher("unique seeded basket control"){node->
+   val tag=androidx.compose.ui.semantics.SemanticsProperties.TestTag
+   node.config.contains(tag)&&node.config[tag].startsWith(prefix)
+  })
+  val plus=basketTag("grillad.basket.plus.")
+  val minus=basketTag("grillad.basket.minus.")
+  val quantity=basketTag("grillad.basket.qty.")
+  minus.performScrollTo().assertIsDisplayed().assertIsNotEnabled()
+  plus.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+  quantity.assert(hasText("1",substring=false))
+  plus.assertIsNotEnabled()
+  ui.onNodeWithTag("grillad.basket.submit").assertIsNotEnabled()
+  captureAuth("grillad-workspace-basket-express.png")
+  ui.onNodeWithText("Fermer le panier",substring=false).performClick()
+  ui.onNodeWithTag("grillad.basket.sheet").assertDoesNotExist()
+  basketOpen.performScrollTo().performClick()
+  quantity.performScrollTo().assert(hasText("1",substring=false))
+  minus.performScrollTo().assertIsEnabled().performClick()
+  quantity.assert(hasText("0",substring=false))
+  minus.assertIsNotEnabled()
+  plus.assertIsEnabled()
+  ui.onNodeWithTag("grillad.basket.submit").assertIsNotEnabled()
+  ui.onNodeWithText("Fermer le panier",substring=false).performClick()
+  stage("BASKET_EXPRESS_BOUNDS_AND_DRAFT_PASS")
   ui.onNodeWithTag("grillad.navigation.tab.Accueil").performClick()
   readyText("Nouvelle vente")
   stage("OFFLINE_BEGIN")
