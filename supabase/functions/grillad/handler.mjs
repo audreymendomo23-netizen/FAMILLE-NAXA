@@ -201,6 +201,36 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='workspace')return upstream(await post('/rest/v1/rpc/grillad_workspace',{},token));
   if(!uuid.test(body.org)||!uuid.test(body.site))return reply(400,{error:'SCOPE'});
   const scope={p_org:body.org,p_site:body.site};
+  // Commercial extensions: use caller token and bounded typed payloads, SQL remains authoritative.
+  if(body.action==='offers'){
+   const write=Object.hasOwn(body,'revision');
+   if((body.offer!=null&&!uuid.test(body.offer))||(write?(!uuid.test(body.offer)||!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!body.rule||typeof body.rule!=='object'||Array.isArray(body.rule)||JSON.stringify(body.rule).length>8192):body.rule!=null))return reply(400,{error:'GRILLAD_OFFER_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_offers',{...scope,p_offer:body.offer??null,p_revision:write?body.revision:null,p_rule:write?body.rule:null},token));
+  }
+  if(body.action==='sell_offer'){
+   const p=body.payload;
+   if(!uuid.test(body.event)||!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).length!==4||!uuid.test(p.offer)||!Number.isSafeInteger(p.revision)||p.revision<1||!Number.isSafeInteger(p.received)||p.received<1||p.received>1000000000||!['cash','mtn_momo','orange_money'].includes(p.method))return reply(400,{error:'GRILLAD_OFFER_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_sell_offer',{...scope,p_event:body.event,p_payload:p},token));
+  }
+  if(body.action==='roster'){
+   const write=Object.hasOwn(body,'revision');
+   if(!uuid.test(body.employee)||!date.test(body.month)||(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Array.isArray(body.days)||body.days.length<28||body.days.length>31||JSON.stringify(body.days).length>8192):body.days!=null))return reply(400,{error:'GRILLAD_ROSTER_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_roster',{...scope,p_employee:body.employee,p_month:body.month,p_revision:write?body.revision:null,p_days:write?body.days:null},token));
+  }
+  if(body.action==='envelopes'){
+   if(![body.available,body.personnel].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000000))return reply(400,{error:'GRILLAD_ENVELOPES_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_envelopes',{...scope,p_available:body.available,p_personnel:body.personnel},token));
+  }
+  if(body.action==='team_bonus'){
+   const write=Object.hasOwn(body,'revision');
+   if(!date.test(body.month)||(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Number.isSafeInteger(body.pool)||body.pool<0||body.pool>1000000000||!Array.isArray(body.employees)||body.employees.length<1||body.employees.length>100||!body.employees.every(x=>typeof x==='string'&&uuid.test(x))):body.pool!=null||body.employees!=null))return reply(400,{error:'GRILLAD_BONUS_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_team_bonus',{...scope,p_month:body.month,p_revision:write?body.revision:null,p_pool:write?body.pool:null,p_employees:write?body.employees:null},token));
+  }
+  if(body.action==='payroll_award'){
+   const write=Object.hasOwn(body,'event');
+   if(!uuid.test(body.employee)||!['fixed','individual_bonus','collective_bonus'].includes(body.kind)||!date.test(body.from)||!date.test(body.to)||(write?(!uuid.test(body.event)||!Number.isSafeInteger(body.expected)||body.expected<0):body.expected!=null))return reply(400,{error:'GRILLAD_PAYROLL_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_payroll_award',{...scope,p_employee:body.employee,p_kind:body.kind,p_start:body.from,p_end:body.to,p_event:write?body.event:null,p_expected:write?body.expected:null},token));
+  }
   if(body.action==='variant_read'&&uuid.test(body.item))return upstream(await post('/rest/v1/rpc/grillad_variant_read',{...scope,p_item:body.item},token));
   if(body.action==='variant_write'&&uuid.test(body.item)&&Number.isSafeInteger(body.revision)&&body.revision>=0&&body.attributes&&typeof body.attributes==='object'&&!Array.isArray(body.attributes)&&JSON.stringify(body.attributes).length<=2048)return upstream(await post('/rest/v1/rpc/grillad_variant_write',{...scope,p_item:body.item,p_revision:body.revision,p_attributes:body.attributes},token));
   if(body.action==='menu_public_toggle'&&typeof body.enabled==='boolean')return upstream(await post('/rest/v1/rpc/grillad_menu_public_toggle',{...scope,p_enabled:body.enabled},token));
