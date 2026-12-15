@@ -39,16 +39,19 @@ begin
  d:=array(select m+i from generate_series(0,24) i);
  v:=public.grillad_monthly_goal(o,s,u::text,m,0,100000,d,'Isolated calendar');
  if v->>'revision'<>'1' or v->>'next_target_indicative'<>'4000' or v->>'remaining'<>'100000' then raise exception 'monthly goal division %',v;end if;
+ if jsonb_typeof(v->'weeks') is distinct from 'array' or (select sum((x->>'working_days')::integer) from jsonb_array_elements(v->'weeks') x) is distinct from 25::bigint or exists(select 1 from jsonb_array_elements(v->'weeks') x where x->>'confirmed_actual' is not null) then raise exception 'weekly goal calendar/future actual %',v;end if;
  if public.grillad_monthly_goal(o,s,u::text,m,0,100000,d,'Isolated calendar')->>'revision'<>'1' then raise exception 'goal replay';end if;
  begin perform public.grillad_monthly_goal(o,s,u::text,m,0,110000,d,'Stale');raise exception 'goal stale write accepted';exception when serialization_failure then null;end;
  begin perform public.grillad_monthly_goal(o,s,u::text,m,1,110000,array[m,m],'Duplicate');raise exception 'duplicate days accepted';exception when invalid_parameter_value then null;end;
  rule:=jsonb_build_object('effective_from',today,'personal_bp',2500,'reinvest_bp',5000,'reserve_bp',1500,'tax_bp',500,'working_capital_min',20000,'bills_reserve',10000,'reason','Isolated finance');
  v:=public.grillad_financial_policy(o,s,0,rule);
- if v->>'revision'<>'1' or v->'rule'->>'personal_bp'<>'2500' then raise exception 'financial rule write';end if;
+ if v->>'revision'<>'1' or v->'rule'->>'personal_bp'<>'2500' or v->>'effective_revision' is distinct from '1' then raise exception 'financial rule write';end if;
  begin perform public.grillad_financial_policy(o,s,1,rule||'{"personal_bp":9500}'::jsonb);raise exception 'excess distribution accepted';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_financial_policy(o,s,1,rule||jsonb_build_object('effective_from',today+1,'personal_bp',2000));
+ if v->>'revision' is distinct from '2' or v->>'effective_revision' is distinct from '1' or v->'effective_rule'->>'personal_bp' is distinct from '2500' then raise exception 'future policy became effective early';end if;
  rule:=jsonb_build_object('effective_from',today,'fixed_amount',2000,'fixed_period','day','commission_basis','confirmed_revenue','commission_bp',500,'per_item_amount',0,'objective_bonus',1000,'reason','Isolated compensation');
  v:=public.grillad_compensation_rule(o,s,u,0,rule);
- if v->>'revision'<>'1' or v->'rule'->>'commission_bp'<>'500' then raise exception 'compensation rule write';end if;
+ if v->>'revision'<>'1' or v->'rule'->>'commission_bp'<>'500' or v->>'effective_revision' is distinct from '1' then raise exception 'compensation rule write';end if;
 end $test$;
 select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
 select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
@@ -351,4 +354,38 @@ do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000001';begin
  if (select count(*) from grillad_private.sales where direct_order=e and cancelled_at is not null)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and reversed_at is not null)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>0 or (select count(*) from grillad_private.garnish_baskets where event=e)<>1 then raise exception 'garnish cancellation symmetry';end if;
 end $test$;
 select 'GARNISH_PAID_ASSOCIATION_ASSERTIONS_PASS';
+-- C02 multiple paid compositions with shared SKU, single stock/receipt and durable allocation.
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';e uuid:='bb000000-0000-0000-0000-000000000002';p uuid:='ba000000-0000-0000-0000-000000000001';g uuid:='ba000000-0000-0000-0000-000000000002';c jsonb;payload jsonb;v jsonb;
+begin
+ c:=jsonb_build_object('primary',jsonb_build_object('item',p,'qty',1,'price',3500),'sides',jsonb_build_array(jsonb_build_object('item',g,'qty',1,'price',500)),'revision',2);
+ payload:=jsonb_build_object('compositions',jsonb_build_array(c,c),'received',8000,'method','cash');
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),jsonb_set(payload,'{compositions,1,revision}','1'));raise exception 'stale second composition accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_sell_garnish_basket(o,s,gen_random_uuid(),jsonb_set(payload,'{compositions,1,sides}','[]'));raise exception 'missing second garnish accepted';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_sell_garnish_basket(o,s,e,payload);
+ if v->>'total' is distinct from '8000' or v->>'lines' is distinct from '2' or jsonb_array_length(v->'compositions') is distinct from 2 or public.grillad_sell_garnish_basket(o,s,e,payload) is distinct from v then raise exception 'multi association replay %',v;end if;
+ begin perform count(*) from grillad_private.garnish_basket_allocations;raise exception 'allocation exposed';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000002';begin
+ if (select count(*) from grillad_private.garnish_basket_allocations where event=e)<>2 or (select count(*) from grillad_private.sales where direct_order=e)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and amount=8000)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>2 then raise exception 'multi composition persistence/stock/receipt';end if;
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';g uuid:='ba000000-0000-0000-0000-000000000002';d date:=(now() at time zone 'Africa/Douala')::date;v jsonb;
+begin
+ v:=public.grillad_report(o,s,d,d,false,'Accompagnements',null,g);
+ if v->>'ca' is distinct from '1000' or v->>'cost' is distinct from '400' or v->>'quantity' is distinct from '2' then raise exception 'garnish reporting %',v;end if;
+ perform public.grillad_action(o,s,gen_random_uuid(),'cancel_basket','{"sale":"bb000000-0000-0000-0000-000000000002","reason":"Fixture multi cancellation"}');
+ v:=public.grillad_report(o,s,d,d,false,'Accompagnements',null,g);
+ if v->>'ca' is distinct from '0' then raise exception 'cancelled garnish in report %',v;end if;
+end $test$;
+reset role;
+do $test$ declare e uuid:='bb000000-0000-0000-0000-000000000002';begin
+ if (select count(*) from grillad_private.garnish_basket_allocations where event=e)<>2 or (select count(*) from grillad_private.sales where direct_order=e and cancelled_at is not null)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and reversed_at is not null)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>0 then raise exception 'multi composition cancellation symmetry';end if;
+end $test$;
+select 'GARNISH_MULTI_PAID_REPORT_ASSERTIONS_PASS';
 rollback;
