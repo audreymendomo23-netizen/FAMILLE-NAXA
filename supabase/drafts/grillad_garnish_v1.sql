@@ -194,15 +194,25 @@ begin
 end $$;
 -- Manager/owner preparation view uses stored order metadata, not current compatibility rules.
 create or replace function grillad_private.connect_list(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
-declare r text;v jsonb;links jsonb;
+declare r text;v jsonb;links jsonb;summary jsonb;partners jsonb;lo timestamptz:=date_trunc('day',now() at time zone 'Africa/Douala') at time zone 'Africa/Douala';hi timestamptz;
 begin
+ hi:=((lo at time zone 'Africa/Douala')+interval '1 day') at time zone 'Africa/Douala';
  r:=grillad_private.scope(p_org,p_site);
  if r='seller' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
- select coalesce(jsonb_agg(to_jsonb(x) order by x.created_at desc),'[]'::jsonb) into v from (
- select o.id,o.status,o.total,o.created_at,o.updated_at,
+ select coalesce(jsonb_agg(to_jsonb(x) order by case when x.status in ('submitted','accepted','preparing','ready') then 0 else 1 end,case when x.status in ('submitted','accepted','preparing','ready') then x.created_at end asc,x.created_at desc),'[]'::jsonb) into v from (
+ select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,
  (select coalesce(jsonb_agg(jsonb_build_object('primary_item',m->>'item','revision',m->'garnish_revision','sides',m->'garnish_sides') order by m->>'item'),'[]'::jsonb) from jsonb_array_elements(o.request) m where m?'garnish_revision' and jsonb_typeof(m->'garnish_sides')='array') compositions,(select coalesce(jsonb_agg(jsonb_build_object('item',c.item,'name',i.name,'qty',c.qty,'price',c.price,'attributes',coalesce((select x->'attributes' from jsonb_array_elements(o.request) x where x->>'item'=c.item::text limit 1),'{}'::jsonb))),'[]'::jsonb) from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item where c.order_id=o.id) lines
- from grillad_private.connect_orders o where o.org=p_org and o.site=p_site order by o.created_at desc limit 100) x;
+ from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site order by case when o.status in ('submitted','accepted','preparing','ready') then 0 else 1 end, case when o.status in ('submitted','accepted','preparing','ready') then o.created_at end asc,o.created_at desc limit 100) x;
  if r='owner' then select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'partner',z.name,'enabled',l.enabled,'available',grillad_private.connect_active(l.id),'grillad_approved',l.grillad_approved,'zipple_approved',l.zipple_approved,'expires_at',l.expires_at,'items',coalesce((select jsonb_agg(c.item order by c.item) from grillad_private.connect_catalog c where c.link=l.id),'[]'::jsonb)) order by z.name,l.id),'[]'::jsonb) into links from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site;end if;
- return jsonb_build_object('available',exists(select 1 from grillad_private.connect_links l where org=p_org and site=p_site and grillad_private.connect_active(l.id)),'orders',v,'links',coalesce(links,'[]'::jsonb));
+ -- Queue counts use the complete point, independent of the 100-row display.
+ select jsonb_build_object('submitted',count(*) filter(where status='submitted'),'accepted',count(*) filter(where status='accepted'),'preparing',count(*) filter(where status='preparing'),'ready',count(*) filter(where status='ready'),'pending_value',coalesce(sum(total) filter(where status in ('submitted','accepted','preparing','ready')),0),'oldest_pending_at',min(created_at) filter(where status='submitted')) into summary from grillad_private.connect_orders where org=p_org and site=p_site;
+ -- Confirmed receipts are counted once by order, never by line and never as ZIPPLE revenue.
+ select summary||jsonb_build_object('confirmed_today',count(*),'receipts_today',coalesce(sum(c.amount),0)) into summary from grillad_private.cash_receipts c join grillad_private.connect_orders o on o.id=c.id and o.org=c.org and o.site=c.site where c.org=p_org and c.site=p_site and c.source='connect' and c.reversed_at is null and c.recorded_at>=lo and c.recorded_at<hi and o.status='handed';
+ select coalesce(jsonb_agg(to_jsonb(p) order by p.receipts_today desc,p.partner_name,p.link),'[]'::jsonb) into partners from (
+ select l.id link,z.name partner_name,grillad_private.connect_active(l.id) active,
+ (select count(*) from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and o.link=l.id and o.status in ('submitted','accepted','preparing','ready')) open_orders,
+ (select coalesce(sum(c.amount),0) from grillad_private.cash_receipts c join grillad_private.connect_orders o on o.id=c.id and o.org=c.org and o.site=c.site where o.link=l.id and c.org=p_org and c.site=p_site and c.source='connect' and c.reversed_at is null and c.recorded_at>=lo and c.recorded_at<hi and o.status='handed') receipts_today
+ from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site) p;
+ return jsonb_build_object('available',exists(select 1 from grillad_private.connect_links l where org=p_org and site=p_site and grillad_private.connect_active(l.id)),'orders',v,'links',coalesce(links,'[]'::jsonb),'summary',summary,'partners',partners);
 end $$;
 commit;
