@@ -1,5 +1,12 @@
 # BOOTIK — Document de continuité V1.1
 
+## Point de reprise — 15/12/2026 à 22 h 59 (Douala)
+
+- **Dernière campagne terminée :** [49652404033](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49652404033), 6/6 jobs sur `7d739d9`. L’échec d’installation du validateur PNG a été corrigé et la campagne a été rejouée. Aucun job de cette campagne ne reste en échec.
+- **Commandes et livraisons :** BC, BA interne, BL et BR non fiscaux ; validation dans BOOTIK distincte de la signature manuscrite, QR et cachet facultatifs. La réception partielle issue d’un événement authentifié n’équivaut pas à un refus. Le dépôt d’une copie manuscrite signée et la gestion des quantités refusées ou en écart doivent être qualifiés sur le nouveau candidat. Une impression ou un téléchargement ne change pas le statut de signature.
+- **My NAXA :** la création d’un compte en conditions hébergées a déjà été constatée historiquement. Ce constat ne valide pas une création aujourd’hui. Le correctif de compatibilité de transport a passé 12/12 assertions isolées ; la qualification du raccordement complet et le déploiement restent distincts. Pas de création de compte de production pour la recette.
+- **Hors périmètre :** émission de facture fiscale et raccordement DSF. Aucun APK commercial, test physique ni déploiement dans ce point de reprise.
+
 ## Arbitrage produit — 15/12/2026 à 22 h 04 (Douala)
 
 **Le B2B BOOTIK est un parcours logistique.** Le fournisseur ou livreur remet un **bon de livraison** ; le destinataire constate la réception avec un **bon de réception**, selon le cas. Ces pièces documentent la remise ou la réception et restent non fiscales. BOOTIK n’a pas à émettre de facture fiscale pour ce parcours. Les obligations fiscales éventuelles du vendeur restent distinctes et relèvent de son circuit de facturation. Ce choix remplace, pour la clôture B2B, les mentions de validation fiscale des relevés historiques ci-dessous. Maintenir le refus d’émettre une facture fiscale depuis ce parcours ; ne pas assimiler la pièce interne existante à deux types d’édition déjà qualifiés sans preuve.
@@ -50,7 +57,7 @@ La clôture hébergée reste conditionnée à un environnement isolé autorisé,
 
 **Validée sur émulateur pour la preuve et la pièce interne existantes**, candidat `33919edcc03f8fd0cb3e64555a97195a7474c167`, [job 152911615681](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49647168541/job/152911615681). Le livreur affecté enregistre la preuve depuis l’écran ; le test vérifie l’accusé serveur, l’indicateur mis à jour sur la tournée et une seule preuve en base avant rejeu. L’acheteur habilité consulte depuis Android la pièce interne non fiscale stockée. Les deux scénarios d’écran passent, ainsi que les contrôles HTTP (3/3) et RPC (5/5), sur la pile HTTPS/PostgREST/PostgreSQL isolée. La campagne est terminée avec 6/6 jobs ; le [lot Android standard](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49647168541/job/152911615724) passe à 24/24, en plus des deux scénarios connectés. Cela ne qualifie pas l’appareil physique ni la pile de production.
 
-**Restent ouverts :** bons de livraison et de réception en tant que documents distincts et configurables, confirmation indépendante de l’acheteur et preuve des écarts/réceptions partielles. Aucun appel fiscal requis, aucun déploiement, option B2B inactive par défaut. Le relevé « verdict en attente » ci-dessous est historique.
+**Réserves de ce candidat historique :** les bons distincts, la confirmation de réception et les cas partiels/écarts ne sont pas tous couverts par cette campagne. Voir le point de reprise et les recettes plus récentes pour le statut courant. Aucun appel fiscal requis, aucun déploiement, option B2B inactive par défaut. Le relevé « verdict en attente » ci-dessous est historique.
 
 ## Relève de clôture — 15/12/2026 (Douala)
 
