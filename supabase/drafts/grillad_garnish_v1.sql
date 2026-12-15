@@ -212,7 +212,7 @@ begin
   if found and (old.link<>l.id or old.origin_table_ref is distinct from pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
   result:=grillad_private.connect_submit(l.token_hash,p_order,p_lines);
   if old.id is null then update grillad_private.connect_orders set origin_table_ref=pair.table_ref,origin_table_label=pair.verified_table_label where id=p_order and link=l.id;end if;
-  return result;
+  return result||grillad_private.connect_public_status(l.token_hash,p_order);
  when 'status' then
   if not exists(select 1 from grillad_private.connect_orders where id=p_order and link=l.id and origin_table_ref=pair.table_ref) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
   return grillad_private.connect_public_status(l.token_hash,p_order);
@@ -279,6 +279,79 @@ begin
 end $fn$;
 revoke all on function grillad_private.connect_freeze_deadline() from public,anon,authenticated;
 create trigger connect_freeze_deadline before insert on grillad_private.connect_orders for each row execute function grillad_private.connect_freeze_deadline();
+
+-- C01: unify the duo QR with market routing and reject table-bound orders on legacy direct routes.
+create or replace function grillad_private.connect_pair_check(p_hash text,p_zipple_hash text) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $fn$
+declare l grillad_private.connect_links%rowtype;
+begin
+ l:=grillad_private.connect_qr(p_hash);
+ perform grillad_private.market_link(p_zipple_hash,l.id);
+ return jsonb_build_object('approved',true,'separate_orders',true,'separate_tenders',true,'link',l.id);
+end $fn$;
+create or replace function grillad_private.connect_public_status(p_hash text,p_order uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $fn$
+declare l grillad_private.connect_links%rowtype;o grillad_private.connect_orders%rowtype;
+begin
+ l:=grillad_private.connect_qr(p_hash);
+ select * into o from grillad_private.connect_orders where id=p_order and link=l.id;
+ if not found then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+ return jsonb_build_object('id',o.id,'status',o.status,'total',o.total,'target_ready_at',o.deadline_at,'target_not_guaranteed',true);
+end $fn$;
+-- Market calls the private functions after validating the table; direct public wrappers never disclose a bound order.
+create or replace function public.grillad_connect_status(p_hash text,p_order uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare v jsonb;
+begin
+ v:=grillad_private.connect_public_status(p_hash,p_order);
+ if exists(select 1 from grillad_private.connect_orders where id=p_order and origin_table_ref is not null) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+ return v;
+end $fn$;
+create or replace function public.grillad_connect_submit(p_hash text,p_order uuid,p_lines jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare v jsonb;
+begin
+ v:=grillad_private.connect_submit(p_hash,p_order,p_lines);
+ if exists(select 1 from grillad_private.connect_orders where id=p_order and origin_table_ref is not null) then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+ return v||grillad_private.connect_public_status(p_hash,p_order);
+end $fn$;
+-- Only existing owner/manager roles with an active site grant may be assigned. No finance rights are extended.
+create table grillad_private.connect_assignments(
+ org uuid not null,site uuid not null,order_id uuid not null,event uuid not null,assignee uuid,actor uuid not null,revision integer not null check(revision>0),created_at timestamptz not null default now(),
+ primary key(order_id,revision),unique(order_id,event),foreign key(order_id,org,site) references grillad_private.connect_orders(id,org,site)
+);
+alter table grillad_private.connect_assignments enable row level security;
+revoke all on grillad_private.connect_assignments from public,anon,authenticated;
+create function grillad_private.connect_eligible(p_org uuid,p_site uuid,p_user uuid) returns boolean language sql stable security definer set search_path=pg_catalog as $fn$
+ select exists(select 1 from famille_core.memberships m join famille_core.role_assignments ra on ra.membership_id=m.id and ra.app_id=m.app_id and ra.organization_id=m.organization_id
+ join famille_core.client_app_access ca on ca.user_id=m.user_id and ca.app_id=m.app_id and ca.status='granted'
+ join famille_core.applications a on a.id=m.app_id and a.code='grillad' and a.status='active'
+ where m.user_id=p_user and m.organization_id=p_org and m.status='active' and ra.status='active' and ra.starts_at<=now() and (ra.expires_at is null or ra.expires_at>now()) and ((ra.role_code='owner' and ra.location_id is null) or (ra.role_code='manager' and ra.location_id=p_site))
+ and exists(select 1 from famille_private.account_app_access g where g.user_id=m.user_id and g.app_code='grillad' and g.organization_id=p_org and (g.location_id is null or g.location_id=p_site) and g.status='active' and g.starts_at<=now() and (g.ends_at is null or g.ends_at>now())))
+$fn$;
+revoke all on function grillad_private.connect_eligible(uuid,uuid,uuid) from public,anon,authenticated;
+create function grillad_private.connect_assign(p_org uuid,p_site uuid,p_order uuid,p_event uuid,p_revision integer,p_assignee uuid) returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare v grillad_private.connect_assignments%rowtype;o grillad_private.connect_orders%rowtype;r text;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager') then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_event is null or p_revision is null or p_revision<0 or p_revision>=2147483647 then raise exception 'GRILLAD_ASSIGNMENT_INPUT' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_site::text,0));
+ r:=grillad_private.scope(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager') then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ select * into o from grillad_private.connect_orders where id=p_order and org=p_org and site=p_site;
+ if not found then raise exception 'GRILLAD_ORDER_DENIED' using errcode='42501';end if;
+ select * into v from grillad_private.connect_assignments where order_id=p_order and event=p_event;
+ if found then
+  if v.actor is distinct from auth.uid() or v.assignee is distinct from p_assignee or v.revision<>p_revision+1 then raise exception 'GRILLAD_REPLAY_CONFLICT' using errcode='22023';end if;
+  return jsonb_build_object('revision',v.revision,'assignee',v.assignee);
+ end if;
+ if o.status not in ('submitted','accepted','preparing','ready') then raise exception 'GRILLAD_STATUS' using errcode='22023';end if;
+ if p_assignee is not null and not grillad_private.connect_eligible(p_org,p_site,p_assignee) then raise exception 'GRILLAD_ASSIGNMENT_DENIED' using errcode='42501';end if;
+ select * into v from grillad_private.connect_assignments where order_id=p_order order by revision desc limit 1;
+ if coalesce(v.revision,0)<>p_revision then raise exception 'GRILLAD_ASSIGNMENT_CONFLICT' using errcode='40001';end if;
+ insert into grillad_private.connect_assignments(org,site,order_id,event,assignee,actor,revision) values(p_org,p_site,p_order,p_event,p_assignee,auth.uid(),p_revision+1) returning * into v;
+ return jsonb_build_object('revision',v.revision,'assignee',v.assignee);
+end $fn$;
+create function public.grillad_connect_assign(p_org uuid,p_site uuid,p_order uuid,p_event uuid,p_revision integer,p_assignee uuid) returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.connect_assign(p_org,p_site,p_order,p_event,p_revision,p_assignee)$fn$;
+revoke all on function grillad_private.connect_assign(uuid,uuid,uuid,uuid,integer,uuid),public.grillad_connect_assign(uuid,uuid,uuid,uuid,integer,uuid) from public,anon,authenticated;
+grant execute on function grillad_private.connect_assign(uuid,uuid,uuid,uuid,integer,uuid),public.grillad_connect_assign(uuid,uuid,uuid,uuid,integer,uuid) to authenticated;
 -- Manager/owner preparation view uses stored order metadata, not current compatibility rules.
 create or replace function grillad_private.connect_list(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
 declare r text;v jsonb;links jsonb;summary jsonb;partners jsonb;lo timestamptz:=date_trunc('day',now() at time zone 'Africa/Douala') at time zone 'Africa/Douala';hi timestamptz;
@@ -288,6 +361,7 @@ begin
  if r='seller' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
  select coalesce(jsonb_agg(to_jsonb(x) order by case when x.status in ('submitted','accepted','preparing','ready') then 0 else 1 end,case when x.status in ('submitted','accepted','preparing','ready') then x.created_at end asc,x.created_at desc),'[]'::jsonb) into v from (
  select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,o.origin_table_label as table_label,(o.origin_table_ref is not null) as table_verified,greatest(0,floor(extract(epoch from (now()-o.created_at))/60))::bigint as elapsed_minutes,case when o.status in ('accepted','preparing','ready') then greatest(0,floor(extract(epoch from (now()-o.updated_at))/60))::bigint else null end as status_minutes,o.deadline_at,o.deadline_revision,(o.status in ('submitted','accepted','preparing') and o.deadline_at is not null and o.deadline_at<=now()) as overdue,case when o.status in ('submitted','accepted','preparing') and o.deadline_at is not null and o.deadline_at<=now() then floor(extract(epoch from (now()-o.deadline_at))/60)::bigint else null end as overdue_minutes,
+ (select jsonb_build_object('revision',a.revision,'assignee',a.assignee,'eligible',a.assignee is not null and grillad_private.connect_eligible(o.org,o.site,a.assignee)) from grillad_private.connect_assignments a where a.order_id=o.id order by a.revision desc limit 1) assignment,
  (select coalesce(jsonb_agg(jsonb_build_object('primary_item',m->>'item','revision',m->'garnish_revision','sides',m->'garnish_sides') order by m->>'item'),'[]'::jsonb) from jsonb_array_elements(o.request) m where m?'garnish_revision' and jsonb_typeof(m->'garnish_sides')='array') compositions,(select coalesce(jsonb_agg(jsonb_build_object('item',c.item,'name',i.name,'qty',c.qty,'price',c.price,'attributes',coalesce((select x->'attributes' from jsonb_array_elements(o.request) x where x->>'item'=c.item::text limit 1),'{}'::jsonb))),'[]'::jsonb) from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item where c.order_id=o.id) lines
  from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site order by case when o.status in ('submitted','accepted','preparing','ready') then 0 else 1 end, case when o.status in ('submitted','accepted','preparing','ready') then o.created_at end asc,o.created_at desc limit 100) x;
  if r='owner' then select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'partner',z.name,'enabled',l.enabled,'available',grillad_private.connect_active(l.id),'grillad_approved',l.grillad_approved,'zipple_approved',l.zipple_approved,'expires_at',l.expires_at,'items',coalesce((select jsonb_agg(c.item order by c.item) from grillad_private.connect_catalog c where c.link=l.id),'[]'::jsonb)) order by z.name,l.id),'[]'::jsonb) into links from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site;end if;
@@ -326,6 +400,8 @@ begin
  union all select 'connect:'||o.id,'connect','Commande GRILLAD Connect reçue',o.created_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller'
  union all select 'connect:'||h.order_id||':'||h.event,'connect',case h.status when 'accepted' then 'Commande Connect acceptée' when 'preparing' then 'Commande Connect en préparation' when 'ready' then 'Commande Connect prête' when 'handed' then 'Commande Connect remise' when 'refused' then 'Commande Connect refusée' when 'cancelled' then 'Commande Connect annulée' else 'Statut GRILLAD Connect actualisé' end,h.created_at from grillad_private.connect_history h join grillad_private.connect_orders o on o.id=h.order_id where o.org=p_org and o.site=p_site and r<>'seller'
  union all select 'connect:'||o.id||':overdue','connect','Commande Connect en retard',o.deadline_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller' and o.status in ('submitted','accepted','preparing') and o.deadline_at<=now()
+ union all select 'connect:'||a.order_id||':assignment:'||a.event,'connect','Commande Connect attribuée',a.created_at from grillad_private.connect_assignments a join grillad_private.connect_orders o on o.id=a.order_id and o.org=a.org and o.site=a.site where a.org=p_org and a.site=p_site and a.assignee=u and r in ('owner','manager') and grillad_private.connect_eligible(p_org,p_site,u) and o.status in ('submitted','accepted','preparing','ready') and a.revision=(select max(a2.revision) from grillad_private.connect_assignments a2 where a2.order_id=a.order_id)
+ union all select 'connect:'||o.id||':stock','connect','Stock ou prix à vérifier pour la commande Connect',o.created_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller' and o.status='submitted' and exists(select 1 from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item and i.org=c.org and i.site=c.site where c.order_id=o.id and (not i.active or i.price<>c.price or c.qty>i.prepared-i.sold-i.connect_reserved))
  union all select 'security:'||(i->>'id'),'security','Incident de sécurité signalé',(i->>'observed_at')::timestamptz from jsonb_array_elements(security_events) i where r<>'seller'
  ),recent as(select e.* from all_events e left join grillad_private.notice_preference p on p.org=p_org and p.site=p_site and p.actor=u and p.category=e.category where coalesce(p.enabled,true) order by e.at desc,e.id limit 100)
  select coalesce(jsonb_agg((jsonb_build_object('id',e.id,'category',e.category,'text',e.text,'at',e.at,'read',rr.read_at is not null)||case when e.category='connect' then coalesce((select jsonb_build_object('order_id',o.id,'partner_name',z.name,'destination','ZIPPLE Connect') from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site and o.id::text=split_part(e.id,':',2) limit 1),'{}'::jsonb) else '{}'::jsonb end) order by e.at desc,e.id),'[]'::jsonb) into out from recent e left join grillad_private.notice_read rr on rr.org=p_org and rr.site=p_site and rr.actor=u and rr.notice_id=e.id;
