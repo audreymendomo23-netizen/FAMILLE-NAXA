@@ -111,7 +111,7 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.equal(unsigned.signature,undefined);assert.equal(unsigned.verification_uri,undefined);assert.equal(unsigned.can_sign,false);
  assert.equal((await confirmation(seller,'logistics-sign',bc)).status,403);
  assert.equal((await confirmation(seller,'logistics-verify',ba)).status,403);
- const stamp='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWPcAAAAASUVORK5CYII=';
+ const stamp='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAEElEQVR4AQEFAPr/AP////8J+wP9o9FJCgAAAABJRU5ErkJggg==';
  await ok(buyer.op('network-delivery-document',{kind:'document-profile-save',header:{display_name:'Commerce renommé',stamp_base64:stamp}}),'configure private stamp');
  assert.equal((await confirmation(buyer,'logistics-sign',bc)).status,400);
  psql(`insert into bootik.bk_member_profiles(organization_id,app_id,user_id,display_name,central_event_id) values('${buyerCtx.organization}','${a}','${buyer.member}','Acheteur Test','${randomUUID()}');`);
