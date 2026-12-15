@@ -137,3 +137,66 @@ internal data class GrilladGarnishBounds(val min:String,val max:String){
   }
  }
 }
+
+/** Explicit paid compositions. A single encrypted event is reserved by the caller before transport. */
+@Composable internal fun GrilladPaidCompositionBasket(items:List<JSONObject>,selected:String,enabled:Boolean,confirmedEvent:String?,request:suspend(JSONObject)->JSONObject,submit:(String,JSONObject)->Unit){
+ val scope=rememberCoroutineScope()
+ val currentRequest by rememberUpdatedState(request)
+ val groups=remember{mutableStateListOf<JSONObject>()}
+ var event by remember{mutableStateOf<String?>(null)}
+ var received by remember{mutableStateOf("")}
+ var method by remember{mutableStateOf("cash")}
+ var open by remember{mutableStateOf(false)}
+ var busy by remember{mutableStateOf(false)}
+ var message by remember{mutableStateOf("")}
+ var config by remember(selected){mutableStateOf<JSONObject?>(null)}
+ var quantity by remember(selected){mutableStateOf("1")}
+ val sides=remember(selected){mutableStateMapOf<String,String>()}
+ LaunchedEffect(confirmedEvent){if(event!=null&&confirmedEvent==event){groups.clear();received="";method="cash";event=null;config=null;sides.clear()}}
+ val current=items.firstOrNull{it.optString("id")==selected&&it.optString("family") in families&&it.optString("family")!="Accompagnements"}
+ val available=enabled&&!busy
+ OutlinedButton({open=!open},enabled=enabled||open,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("Panier de compositions associées ("+groups.size+")")}
+ if(!open)return
+ GrilladRecord{
+  Text("Les compositions payantes utilisent les prix du catalogue. Chaque garniture reste liée à sa grillade.")
+  if(current!=null)OutlinedButton({
+   busy=true;message="";config=null;sides.clear()
+   scope.launch{try{val v=currentRequest(obj("action" to "garnish_rules","primary_item" to selected));check(v.optString("primary_item")==selected&&v.optInt("revision")>0&&v.optJSONArray("options")!=null);config=v}catch(e:CancellationException){throw e}catch(_:Exception){message="Aucune composition configurée ou service indisponible."}finally{busy=false}}
+  },enabled=available&&groups.size<10){Text("Charger les garnitures de "+current.optString("name"))}
+  config?.let{v->
+   val q=quantity.toLongOrNull()
+   val options=rows(v.optJSONArray("options"))
+   OutlinedTextField(quantity,{quantity=it},label={Text("Nombre de portions")},enabled=available,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+   options.forEach{x->val id=x.optString("item");OutlinedTextField(sides[id].orEmpty(),{sides[id]=it},label={Text(x.optString("name")+" · "+x.optInt("min")+"–"+x.optInt("max")+" / portion")},enabled=available&&x.optBoolean("active"),singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))}
+   val valid=q!=null&&q in 1L..1000L&&current!=null&&current.optLong("price") in 1L..1000000000L&&options.all{x->val n=if(sides[x.optString("item")].isNullOrBlank())0L else sides[x.optString("item")]?.toLongOrNull();n!=null&&n in q*x.optLong("min")..q*x.optLong("max")&&(n==0L||x.optBoolean("active")&&x.optLong("price") in 1L..1000000000L)}
+   Button({
+    if(valid&&current!=null&&q!=null){
+     val allocations=JSONArray()
+     options.forEach{x->val n=sides[x.optString("item")]?.toLongOrNull()?:0L;if(n>0L)allocations.put(obj("item" to x.optString("item"),"qty" to n,"price" to x.optLong("price")))}
+     groups.add(obj("primary" to obj("item" to selected,"qty" to q,"price" to current.optLong("price")),"sides" to allocations,"revision" to v.optInt("revision")))
+     config=null;sides.clear();quantity="1";message=""
+    }
+   },enabled=available&&valid&&groups.size<10){Text("Ajouter la composition")}
+  }
+  val totals=linkedMapOf<String,Long>()
+  var total=0L;var count=0;var valid=true
+  groups.forEachIndexed{index,g->
+   val primary=g.getJSONObject("primary")
+   val lines=listOf(primary)+rows(g.optJSONArray("sides"))
+   Text("Composition "+(index+1)+" · "+(items.firstOrNull{it.optString("id")==primary.optString("item")}?.optString("name")?:primary.optString("item")))
+   lines.forEach{l->val id=l.optString("item");val n=l.optLong("qty");val price=l.optLong("price");count++;totals[id]=(totals[id]?:0L)+n;val sku=items.firstOrNull{it.optString("id")==id};if(sku==null||sku.optLong("price")!=price||n !in 1L..1000000L||price !in 1L..1000000000L)valid=false else total+=n*price;Text((sku?.optString("name")?:id)+" × "+n+" · "+price+" F")}
+   TextButton({groups.removeAt(index)},enabled=available){Text("Retirer")}
+  }
+  valid=valid&&count in 1..20&&totals.all{(id,n)->n<=1000000L&&n<=(items.firstOrNull{it.optString("id")==id}?.optLong("remaining")?:-1L)}
+  if(message.isNotBlank())GrilladStatusBanner(message,warning=true)
+  if(groups.isNotEmpty()&&!valid)GrilladStatusBanner("Stock, prix ou limite du panier à vérifier.",warning=true)
+  GrilladOperationAmount("Total indicatif",if(valid)"$total F" else "—")
+  GrilladTenderChoice(method,enabled=available){method=it}
+  OutlinedTextField(received,{received=it},label={Text("Montant reçu FCFA")},enabled=available,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
+  Button({
+   val id=java.util.UUID.randomUUID().toString();event=id
+   val array=JSONArray();groups.forEach{array.put(JSONObject(it.toString()))}
+   submit(id,obj("compositions" to array,"received" to total,"method" to method))
+  },enabled=available&&valid&&received.toLongOrNull()==total){Text("Valider les compositions")}
+ }
+}
