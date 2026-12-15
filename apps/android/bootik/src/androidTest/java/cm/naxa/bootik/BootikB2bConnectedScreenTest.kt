@@ -66,7 +66,10 @@ class BootikB2bConnectedScreenTest {
   rule.onNode(hasText("Nom du réceptionnaire") and hasSetTextAction()).performScrollTo().performTextInput("Personne fiction")
   tap("Enregistrer la preuve")
   rule.waitUntil(15000){rule.onAllNodesWithText("Preuve enregistrée.").fetchSemanticsNodes().size==1}
-  rule.onNodeWithText("Preuve enregistrée").performScrollTo().assertIsDisplayed()
+  // The global acknowledgement is shown before the authenticated route refresh completes.
+  val persisted=hasText("Preuve enregistrée")
+  rule.waitUntil(15000){rule.onAllNodes(persisted).fetchSemanticsNodes().size==1}
+  rule.onNode(persisted).performScrollTo().assertIsDisplayed()
  }
  @Test fun retailerReadsNonFiscalDocument(){
   open(false)
