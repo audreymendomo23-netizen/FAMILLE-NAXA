@@ -27,10 +27,15 @@ internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstO
  val photoSize=if(heroHeight==null)Modifier.fillMaxWidth().aspectRatio(1.25f)else Modifier.fillMaxWidth().height(heroHeight)
  Column(modifier,horizontalAlignment=Alignment.CenterHorizontally){
   if(ref!=null){
-   Image(painterResource(ref.res),contentDescription=name+" · Photo illustrative",modifier=photoSize.then(photoModifier),contentScale=ContentScale.Fit)
-   Text(ref.credit+" · Référence illustrative",style=MaterialTheme.typography.labelSmall)
+   // Preserve the full reference photograph and existing shared-transition modifier.
+   // Frame the photo without substituting a different product or hiding its provenance.
+   Surface(photoSize,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surfaceContainerHigh){
+    Image(painterResource(ref.res),contentDescription=name+" · "+tr("Photo illustrative"),modifier=Modifier.fillMaxSize().then(photoModifier),contentScale=ContentScale.Fit)
+   }
+   Text(tr("Référence illustrative"),modifier=Modifier.fillMaxWidth().padding(top=4.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+   Text(ref.credit,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
   }else Surface(photoSize,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surfaceContainerHigh){
-   Box(Modifier.fillMaxSize().padding(8.dp),contentAlignment=Alignment.Center){Text(tr("Photo indisponible"),style=MaterialTheme.typography.labelSmall)}
+   Box(Modifier.fillMaxSize().padding(8.dp),contentAlignment=Alignment.Center){Text(tr("Photo indisponible"),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
   }
  }
 }
