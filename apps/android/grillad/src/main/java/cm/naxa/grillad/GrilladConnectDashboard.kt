@@ -25,6 +25,8 @@ internal fun grilladConnectMetric(summary:JSONObject?,key:String):String =
  GrilladRecord{
   Column(Modifier.fillMaxWidth().testTag("grillad.connect.dashboard"),verticalArrangement=Arrangement.spacedBy(8.dp)){
    Text(tr("Pilotage ZIPPLE Connect"),style=MaterialTheme.typography.titleMedium)
+   val overdue=summary.optLong("overdue",-1)
+   if(overdue>0)GrilladStatusBanner(tr("Commandes Connect en retard")+" : "+overdue,warning=true)
    if(submitted>0)GrilladStatusBanner(tr("Commandes partenaires à traiter")+" : "+submitted,warning=true)
    GrilladAdaptiveMetrics(listOf(tr("En attente") to grilladConnectMetric(summary,"submitted"),tr("Acceptée") to grilladConnectMetric(summary,"accepted"),tr("En préparation") to grilladConnectMetric(summary,"preparing"),tr("Prête") to grilladConnectMetric(summary,"ready")))
    GrilladAdaptiveMetrics(listOf(tr("Montant des commandes ouvertes") to (if(pending=="—")pending else "$pending F"),tr("Encaissements Connect du jour") to (if(amount=="—")amount else "$amount F")))
