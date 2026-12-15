@@ -137,9 +137,9 @@ begin
   if jsonb_array_length(p_days)<>last_day-p_month+1 then raise exception 'GRILLAD_ROSTER_INPUT' using errcode='22023';end if;
   norm:='[]';
   for l in select value from jsonb_array_elements(p_days) order by value->>'day' loop
-   if jsonb_typeof(l) is distinct from 'object' or not(l ?& array['day','state','start_minute','end_minute']) or (select count(*) from jsonb_object_keys(l))<>4 or coalesce(l->>'state','') not in ('work','rest','excused') then raise exception 'GRILLAD_ROSTER_INPUT' using errcode='22023';end if;
+   if jsonb_typeof(l) is distinct from 'object' or not(l ?& array['day','state','start_minute','end_minute']) or (select count(*) from jsonb_object_keys(l))<>4 or coalesce(l->>'state','') not in ('work','rest','excused','unplanned') then raise exception 'GRILLAD_ROSTER_INPUT' using errcode='22023';end if;
    d:=(l->>'day')::date;start_m:=(l->>'start_minute')::int;end_m:=(l->>'end_minute')::int;
-   if d is null or d<p_month or d>last_day or exists(select 1 from jsonb_array_elements(norm) z where z->>'day'=d::text) or
+   if d is null or d<p_month or d>last_day or (l->>'state'='unplanned' and d>=today) or exists(select 1 from jsonb_array_elements(norm) z where z->>'day'=d::text) or
     (l->>'state'='work' and (start_m is null or end_m is null or start_m not between 0 and 1439 or end_m<=start_m or end_m>start_m+1440)) or (l->>'state'<>'work' and (start_m is not null or end_m is not null)) then raise exception 'GRILLAD_ROSTER_INPUT' using errcode='22023';end if;
    norm:=norm||jsonb_build_array(jsonb_build_object('day',d,'state',l->>'state','start_minute',start_m,'end_minute',end_m));
   end loop;
@@ -147,6 +147,7 @@ begin
   if grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
   select * into v from grillad_private.roster_versions where org=p_org and site=p_site and employee=p_employee and month_start=p_month order by revision desc limit 1;
   if coalesce(v.revision,0)<>p_revision then raise exception 'GRILLAD_ROSTER_CONFLICT' using errcode='40001';end if;
+  if v.revision is null and exists(select 1 from jsonb_array_elements(norm) z where (z->>'day')::date<today and z->>'state'<>'unplanned') then raise exception 'GRILLAD_ROSTER_HISTORY' using errcode='22023';end if;
   if v.revision is not null and exists(select 1 from jsonb_array_elements(norm) z where (z->>'day')::date<today and not exists(select 1 from jsonb_array_elements(v.days) old where old=z)) then raise exception 'GRILLAD_ROSTER_HISTORY' using errcode='22023';end if;
   insert into grillad_private.roster_versions values(p_org,p_site,p_employee,p_month,p_revision+1,norm,auth.uid(),now()) returning * into v;
   select * into g from grillad_private.monthly_goal_versions where org=p_org and site=p_site and subject=p_employee::text and month_start=p_month order by revision desc limit 1;
@@ -238,6 +239,7 @@ begin
   return jsonb_build_object('state','approved','amount',a.amount,'evidence',a.evidence,'paid',null,'event',a.event);
  end if;
  if p_kind='fixed' then
+  if exists(select 1 from grillad_private.payroll_awards z where z.org=p_org and z.site=p_site and z.employee=p_employee and z.kind='fixed' and z.period_start<=p_end and z.period_end>=p_start) then return jsonb_build_object('state','overlap_review','amount',null,'paid',null);end if;
   select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=p_employee and effective_from<=p_start and changed_at<=((p_start+1)::timestamp at time zone 'Africa/Douala') order by effective_from desc,revision desc limit 1;
   if not found then return jsonb_build_object('state','rule_missing','amount',null,'paid',null);end if;
   if not ((v.fixed_period='day' and p_start=p_end) or (v.fixed_period='week' and extract(isodow from p_start)=1 and p_end=p_start+6) or (v.fixed_period='month' and p_start=date_trunc('month',p_start::timestamp)::date and p_end=(p_start+interval '1 month - 1 day')::date)) then raise exception 'GRILLAD_PAYROLL_PERIOD' using errcode='22023';end if;
@@ -254,7 +256,7 @@ begin
     m:=date_trunc('month',d::timestamp)::date;roster:=grillad_private.roster(p_org,p_site,p_employee,m);
    end if;
    select z->>'observed' into obs from jsonb_array_elements(roster->'days') z where z->>'day'=d::text;
-   if obs is null then complete:=false;elsif obs='worked' then planned:=planned+1;worked:=worked+1;elsif obs in ('pending','incomplete','absence_to_review') then planned:=planned+1;complete:=false;end if;
+   if obs is null then complete:=false;elsif obs='worked' then planned:=planned+1;worked:=worked+1;elsif obs in ('pending','incomplete','absence_to_review','unplanned','excused') then planned:=planned+1;complete:=false;end if;
   end loop;
   if complete then amount:=case when worked>0 then v.fixed_amount else 0 end;state:='ready';end if;
   evidence:=jsonb_build_object('rule_revision',v.revision,'period',v.fixed_period,'planned_days',planned,'worked_days',worked,'absence_policy','unresolved_absence_requires_review');
@@ -281,6 +283,7 @@ begin
   state:='ready';
  end if;
  if p_event is not null then
+  if p_kind='collective_bonus' and exists(select 1 from grillad_private.payroll_awards z where z.org=p_org and z.site=p_site and z.kind=p_kind and z.period_start=p_start and z.period_end=p_end and z.evidence is distinct from evidence) then raise exception 'GRILLAD_PAYROLL_TEAM_REVIEW' using errcode='22023';end if;
   if state<>'ready' or amount is distinct from p_expected then raise exception 'GRILLAD_PAYROLL_REVIEW' using errcode='22023';end if;
   insert into grillad_private.payroll_awards values(p_org,p_site,p_employee,p_kind,p_start,p_end,amount,evidence,p_event,auth.uid(),now());state:='approved';
  end if;
