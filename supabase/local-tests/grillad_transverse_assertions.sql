@@ -450,4 +450,93 @@ begin
 end $test$;
 reset role;
 select 'GRILLAD_GOAL_OPENING_ASSERTIONS_PASS';
+-- Commercial extension: real net amounts, owner-approved offers, planning and documentary dues.
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';p uuid:='ba000000-0000-0000-0000-000000000001';g uuid:='ba000000-0000-0000-0000-000000000002';offer uuid:='bd000000-0000-0000-0000-000000000001';l jsonb;v jsonb;m date:=(date_trunc('month',now() at time zone 'Africa/Douala')+interval '1 month')::date;days jsonb;
+begin
+ l:=jsonb_build_array(jsonb_build_object('item',p,'qty',1,'catalog_price',3500,'net_price',3500),jsonb_build_object('item',g,'qty',1,'catalog_price',500,'net_price',0));
+ v:=public.grillad_offers(o,s,offer,0,jsonb_build_object('label','Fixture gift','kind','gift','active',true,'lines',l));
+ if v->'offers'->0->>'net_total' is distinct from '3500' or v->'offers'->0->>'gross_total' is distinct from '4000' then raise exception 'gift pricing %',v;end if;
+ begin perform public.grillad_offers(o,s,offer,1,jsonb_build_object('label','Bad','kind','gift','active',true,'lines',jsonb_set(l,'{0,net_price}','0')));raise exception 'zero receipt accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_offers(o,s,offer,0,jsonb_build_object('label','Stale','kind','gift','active',true,'lines',l));raise exception 'stale offer accepted';exception when serialization_failure then null;end;
+ v:=public.grillad_offers(o,s,'bd000000-0000-0000-0000-000000000002',0,jsonb_build_object('label','Fixture formula','kind','formula','active',true,'lines',jsonb_set(l,'{1,net_price}','250')));
+ if v->'offers'->0->>'net_total' is distinct from '3750' then raise exception 'formula price';end if;
+ v:=public.grillad_offers(o,s,'bd000000-0000-0000-0000-000000000003',0,jsonb_build_object('label','Fixture discount','kind','discount','active',true,'lines',jsonb_set(l,'{1,net_price}','400')));
+ if v->'offers'->0->>'net_total' is distinct from '3900' then raise exception 'discount price';end if;
+ v:=public.grillad_envelopes(o,s,100000,20000);
+ if v->>'configured' is distinct from 'true' or v->>'capital' is distinct from '20000' or v->>'bills' is distinct from '10000' or v->>'personnel' is distinct from '20000' or (select sum((v->>k)::bigint) from unnest(array['capital','bills','personnel','owner_draw','reinvestment','reserve','tax','retained']) k)<>100000 then raise exception 'envelope reconciliation %',v;end if;
+ select jsonb_agg(jsonb_build_object('day',m+i,'state',case when i<20 then 'work' else 'rest' end,'start_minute',case when i<20 then 600 end,'end_minute',case when i<20 then 1320 end) order by i) into days from generate_series(0,(m+interval '1 month - 1 day')::date-m)i;
+ v:=public.grillad_roster(o,s,u,m,0,days);
+ if v->>'goal_synchronized' is distinct from 'true' or v->>'revision' is distinct from '1' then raise exception 'roster synchronization %',v;end if;
+ v:=public.grillad_monthly_goal(o,s,u::text,m);
+ if jsonb_array_length(v->'work_days')<>20 then raise exception 'goal work days not updated %',v;end if;
+ v:=public.grillad_team_bonus(o,s,m,0,30001,array[u,'b1000000-0000-0000-0000-000000000003'::uuid]);
+ if v->>'pool' is distinct from '30001' or jsonb_array_length(v->'employees')<>2 then raise exception 'team bonus rule %',v;end if;
+end $test$;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';e uuid:='bd100000-0000-0000-0000-000000000001';offer uuid:='bd000000-0000-0000-0000-000000000001';payload jsonb;v jsonb;m date:=(date_trunc('month',now() at time zone 'Africa/Douala')+interval '1 month')::date;
+begin
+ payload:=jsonb_build_object('offer',offer,'revision',1,'received',3500,'method','cash');
+ begin perform public.grillad_sell_offer(o,s,gen_random_uuid(),payload||'{"received":3499}');raise exception 'bad net receipt accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_sell_offer(o,s,gen_random_uuid(),payload||'{"revision":2}');raise exception 'stale quote accepted';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_sell_offer(o,s,e,payload);
+ if v->>'total' is distinct from '3500' or v->>'discount' is distinct from '500' or public.grillad_sell_offer(o,s,e,payload) is distinct from v then raise exception 'offer sell/replay %',v;end if;
+ begin perform public.grillad_offers(o,s,offer,1,'{}');raise exception 'seller configured offer';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_envelopes(o,s,100000,0);raise exception 'seller envelope access';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_roster(o,s,'b1000000-0000-0000-0000-000000000003',m);raise exception 'other roster leaked';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_team_bonus(o,s,m);raise exception 'seller team pool access';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_payroll_award(o,s,u,'fixed',m,m,gen_random_uuid(),1);raise exception 'seller approves wages';exception when insufficient_privilege then null;end;
+ begin perform count(*) from grillad_private.payroll_awards;raise exception 'payroll journal leaked';exception when insufficient_privilege then null;end;
+end $test$;
+reset role;
+do $test$ declare e uuid:='bd100000-0000-0000-0000-000000000001';begin
+ if (select sum(total) from grillad_private.sales where direct_order=e) is distinct from 3500::numeric or (select count(*) from grillad_private.sales where direct_order=e and price=0 and qty=1 and cost=200)<>1 or (select count(*) from grillad_private.cash_receipts where id=e and amount=3500)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>1 then raise exception 'gift stock/receipt mismatch';end if;
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+select public.grillad_action('b2000000-0000-0000-0000-000000000001','b3000000-0000-0000-0000-000000000001',gen_random_uuid(),'cancel_basket','{"sale":"bd100000-0000-0000-0000-000000000001","reason":"Fixture commercial cancellation"}');
+reset role;
+do $test$ declare e uuid:='bd100000-0000-0000-0000-000000000001';begin
+ if (select count(*) from grillad_private.sales where direct_order=e and cancelled_at is not null)<>2 or (select count(*) from grillad_private.cash_receipts where id=e and reversed_at is not null)<>1 or (select sold from grillad_private.items where id='ba000000-0000-0000-0000-000000000002')<>0 then raise exception 'offer cancellation mismatch';end if;
+end $test$;
+select 'GRILLAD_COMMERCIAL_OFFER_ROSTER_ENVELOPE_ASSERTIONS_PASS';
+-- Historic synthetic evidence for fixed wages and collective bonus, isolated rollback only.
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';owner_id uuid:='b1000000-0000-0000-0000-000000000001';m date:=(date_trunc('month',now() at time zone 'Africa/Douala')-interval '1 month')::date;last_d date:=(m+interval '1 month - 1 day')::date;lo timestamptz;hi timestamptz;days jsonb;ar uuid:=gen_random_uuid();dp uuid:=gen_random_uuid();
+begin
+ update grillad_private.service_policy set effective_from=m where org=o and site=s;
+ lo:=m::timestamp at time zone 'Africa/Douala';hi:=(m+1)::timestamp at time zone 'Africa/Douala';
+ select jsonb_agg(jsonb_build_object('day',m+i,'state',case when i=0 then 'work' else 'rest' end,'start_minute',case when i=0 then 600 end,'end_minute',case when i=0 then 1320 end) order by i) into days from generate_series(0,last_d-m)i;
+ insert into grillad_private.roster_versions values(o,s,u,m,1,days,owner_id,lo-interval '1 day');
+ insert into grillad_private.compensation_rule_versions values(o,s,u,99,m,2000,'day','confirmed_revenue',500,0,1000,'Fixture payroll',owner_id,lo-interval '1 day');
+ insert into grillad_private.attendance(id,org,site,actor,kind,captured_at,latitude,longitude,accuracy,photo_hash,photo_until,paired_arrival) values(ar,o,s,u,'arrival',lo+interval '10 hours',0,0,1,repeat('a',64),hi,null),(dp,o,s,u,'departure',lo+interval '22 hours',0,0,1,repeat('b',64),hi,ar);
+ insert into grillad_private.monthly_goal_versions values(o,s,'site',m,1,1,array[m],'Fixture bonus',owner_id,lo-interval '1 day');
+ insert into grillad_private.monthly_goal_versions values(o,s,u::text,m,1,1,array[m],'Fixture individual',owner_id,lo-interval '1 day');
+ insert into grillad_private.daily_summary values(o,s,m,1,lo,hi,'{"provisional":false}',hi);
+ insert into grillad_private.team_bonus_versions values(o,s,m,1,30001,array[u,'b1000000-0000-0000-0000-000000000003'::uuid],owner_id,lo-interval '1 day');
+ -- A historical confirmed sale for the synthetic closed period, using existing fixture cash and item.
+ insert into grillad_private.sales(id,org,site,item,cash,actor,qty,price,cost,created_at) select gen_random_uuid(),o,s,'ba000000-0000-0000-0000-000000000001',c.id,u,1,3500,2000,lo+interval '12 hours' from grillad_private.cash c where c.org=o and c.site=s limit 1;
+end $test$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';m date:=(date_trunc('month',now() at time zone 'Africa/Douala')-interval '1 month')::date;last_d date:=(m+interval '1 month - 1 day')::date;e uuid:=gen_random_uuid();v jsonb;
+begin
+ v:=public.grillad_payroll_award(o,s,u,'fixed',m,m);
+ if v->>'state' is distinct from 'ready' or v->>'amount' is distinct from '2000' then raise exception 'fixed due %',v;end if;
+ v:=public.grillad_payroll_award(o,s,u,'fixed',m,m,e,2000);
+ if v->>'state' is distinct from 'approved' or v->>'paid' is not null or public.grillad_payroll_award(o,s,u,'fixed',m,m,e,2000) is distinct from v then raise exception 'fixed approval/replay %',v;end if;
+ begin perform public.grillad_payroll_award(o,s,u,'fixed',m,m,gen_random_uuid(),2000);raise exception 'duplicate wage';exception when invalid_parameter_value then null;end;
+ v:=public.grillad_payroll_award(o,s,u,'individual_bonus',m,last_d);
+ if v->>'amount' is distinct from '1000' then raise exception 'individual bonus %',v;end if;
+ v:=public.grillad_payroll_award(o,s,u,'collective_bonus',m,last_d,gen_random_uuid(),15001);
+ if v->>'amount' is distinct from '15001' or v->>'state' is distinct from 'approved' then raise exception 'collective bonus %',v;end if;
+ v:=public.grillad_payroll_award(o,s,'b1000000-0000-0000-0000-000000000003','collective_bonus',m,last_d,gen_random_uuid(),15000);
+ if v->>'amount' is distinct from '15000' or v->>'paid' is not null then raise exception 'collective remainder %',v;end if;
+end $test$;
+reset role;
+select 'GRILLAD_FIXED_AND_COLLECTIVE_PAYROLL_ASSERTIONS_PASS';
 rollback;
