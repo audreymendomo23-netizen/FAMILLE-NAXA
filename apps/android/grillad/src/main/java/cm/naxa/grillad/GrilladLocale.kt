@@ -631,5 +631,12 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Temps depuis réception" -> if(locale=="en")"Time since receipt" else key
  "Temps dans le statut actuel" -> if(locale=="en")"Time in current status" else key
  "Toutes les commandes" -> if(locale=="en")"All orders" else key
+ "Délais de préparation Connect" -> if(locale=="en")"Connect preparation deadlines" else key
+ "Objectif entre réception et commande prête. Les modifications concernent les nouvelles commandes." -> if(locale=="en")"Target from receipt to ready. Changes apply to new orders." else key
+ "Activer les alertes de retard" -> if(locale=="en")"Enable overdue alerts" else key
+ "Délai cible (minutes)" -> if(locale=="en")"Target time (minutes)" else key
+ "Commande Connect en retard" -> if(locale=="en")"Overdue Connect order" else key
+ "Commandes Connect en retard" -> if(locale=="en")"Overdue Connect orders" else key
+ "En retard" -> if(locale=="en")"Overdue" else key
  else -> key
 }
