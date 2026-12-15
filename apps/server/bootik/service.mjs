@@ -181,7 +181,17 @@ export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|
   // Assigned delivery function or promoter rights are rechecked in SQL.
   if(action==='network-delivery-document'){
    if(!enableB2BDeliveryDocs)return reject(503);
-   if((p.kind==='document-issue'&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents'].includes(p.kind))return reject();
+   if((['document-issue','logistics-issue'].includes(p.kind)&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue'].includes(p.kind))return reject();
+   if(p.kind==='document-profile-save'&&p.header&&Object.hasOwn(p.header,'logo_base64')&&p.header.logo_base64!==''){
+    const encoded=p.header.logo_base64;
+    if(typeof encoded!=='string'||encoded.length>16384||!(/^[A-Za-z0-9+/]+={0,2}$/).test(encoded))return reject();
+    const bytes=Buffer.from(encoded,'base64');
+    if(bytes.length<45||bytes.length>12288||bytes.toString('base64')!==encoded
+      ||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||bytes.readUInt32BE(8)!==13
+      ||bytes.toString('ascii',12,16)!=='IHDR'||bytes.readUInt32BE(16)<1||bytes.readUInt32BE(16)>384
+      ||bytes.readUInt32BE(20)<1||bytes.readUInt32BE(20)>384
+      ||bytes.subarray(-12).toString('hex')!=='0000000049454e44ae426082')return reject();
+   }
    const result=(await first('select bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6::jsonb) as data',[...scope,p.activity_id,JSON.stringify(p)]))?.data;
    if(!result||typeof result!=='object'||Array.isArray(result))return reject(503);
    return {status:200,body:{app_id:'BOOTIK',organization_id:s.organization_id,member_id:s.user_id,site_id:site,action,state:'acknowledged',result}};
