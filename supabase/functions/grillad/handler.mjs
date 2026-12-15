@@ -306,6 +306,14 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Object.hasOwn(body,'minutes')||(body.minutes!==null&&(!Number.isSafeInteger(body.minutes)||body.minutes<1||body.minutes>240))):Object.hasOwn(body,'minutes'))return reply(400,{error:'GRILLAD_DEADLINE_INPUT'});
    return upstream(await post('/rest/v1/rpc/grillad_connect_deadline_policy',{...scope,p_revision:write?body.revision:null,p_minutes:write?body.minutes:null},token));
   }
+  if(body.action==='connect_page'){
+   if(!Number.isSafeInteger(body.offset)||body.offset<0||body.offset>1000000||!['all','active','overdue','submitted','accepted','preparing','ready','handed','refused','cancelled'].includes(body.status)||(body.link!=null&&!uuid.test(body.link)))return reply(400,{error:'GRILLAD_QUEUE_FILTER'});
+   return upstream(await post('/rest/v1/rpc/grillad_connect_page',{...scope,p_offset:body.offset,p_status:body.status,p_link:body.link??null},token));
+  }
+  if(body.action==='connect_assign'){
+   if(!uuid.test(body.order)||!uuid.test(body.event)||!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Object.hasOwn(body,'assignee')||(body.assignee!==null&&!uuid.test(body.assignee)))return reply(400,{error:'GRILLAD_ASSIGNMENT_INPUT'});
+   return upstream(await post('/rest/v1/rpc/grillad_connect_assign',{...scope,p_order:body.order,p_event:body.event,p_revision:body.revision,p_assignee:body.assignee},token));
+  }
   if(body.action==='connect_list')return upstream(await post('/rest/v1/rpc/grillad_connect_list',scope,token));
   if(body.action==='connect_transition'&&uuid.test(body.order)&&uuid.test(body.event)&&['accepted','preparing','ready','handed','refused','cancelled'].includes(body.next))return upstream(await post(body.method&&body.method!=='cash'?'/rest/v1/rpc/grillad_connect_transition_method':'/rest/v1/rpc/grillad_connect_transition',{...scope,p_order:body.order,p_event:body.event,p_next:body.next,p_received:body.received??null,p_reason:body.reason??null,...(body.method&&body.method!=='cash'?{p_method:body.method}:{})},token));
   if(body.action==='daily_list')return upstream(await post('/rest/v1/rpc/grillad_daily_list',scope,token));
