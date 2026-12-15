@@ -22,7 +22,7 @@ internal data class GrilladOrganizationContext(val owner:Boolean,val premium:Boo
   actual=="multisite"->"multisite"
   actual=="team"&&requested=="solo"->"team"
   requested in modes->requested
-  else->actual?:"solo"
+  else->actual
  }
 }
 internal fun grilladOrganizationContext(site:JSONObject?,session:JSONObject?,pilotage:JSONObject?):GrilladOrganizationContext{
@@ -73,20 +73,21 @@ internal fun grilladOrganizationContext(site:JSONObject?,session:JSONObject?,pil
    }catch(e:CancellationException){throw e}catch(_:Exception){uncertain=true;message="Modification non confirmée. Actualisez pour vérifier le mode enregistré."}finally{loading=false}
   }
  }
- val mode=context.preference(choice)?:return
- fun label(m:String)=when(m){"team"->"Je travaille avec une équipe";"multisite"->"Je gère plusieurs points de vente";else->"Je travaille seul"}
+ val mode=context.preference(choice)
+ fun label(m:String?)=when(m){"team"->"Je travaille avec une équipe";"multisite"->"Je gère plusieurs points de vente";"solo"->"Je travaille seul";else->"Organisation à confirmer"}
  fun permitted(m:String)=m in context.modes&&!(context.actual=="multisite"&&m!="multisite")&&!(context.actual=="team"&&m=="solo")
- fun description(m:String)=when(m){
+ fun description(m:String?)=when(m){
   "team"->"Pilotez les ventes, les objectifs et les collaborateurs du point actif."
   "multisite"->"Suivez les établissements, leurs équipes et les résultats autorisés."
-  else->"Concentrez-vous sur vos ventes, votre caisse et votre rentabilité."
+  "solo"->"Concentrez-vous sur vos ventes, votre caisse et votre rentabilité."
+  else->"Configurez votre expérience sans modifier les droits réels."
  }
  fun defer(){editing=false;prefs.edit().putBoolean(key+":deferred",true).apply()}
- GrilladRecord(Modifier.testTag("grillad.organization.status")){
+ GrilladRecord(Modifier.testTag(if(loading)"grillad.organization.loading" else "grillad.organization.ready")){
   GrilladSecondaryHero(when(mode){"team"->"Équipe";"multisite"->"Points de vente";else->"Accueil"},label(mode),description(mode))
   Text(if(context.complete)"${context.sites} point(s) actif(s) · Organisation vérifiée" else "Organisation en cours de vérification · périmètre partiel.")
   if(mode=="multisite")Text(if(context.centralized)"Centralisé" else "Indépendant")
-  TextButton({selectedMode=mode;editing=true},enabled=enabled&&!loading&&!uncertain){Text(if(choice.isBlank())"Configurer mon organisation" else "Modifier le mode")}
+  TextButton({selectedMode=mode.orEmpty();editing=true},enabled=enabled&&!loading&&!uncertain){Text(if(choice.isBlank())"Configurer mon organisation" else "Modifier le mode")}
   when(mode){
    "solo"->{OutlinedButton({navigate("Caisse")},enabled=enabled,modifier=Modifier.fillMaxWidth()){Text("Ma caisse")};TextButton({navigate("Équipe")},enabled=enabled){Text("Ajouter un collaborateur")}}
    "team"->{OutlinedButton({navigate("Équipe")},enabled=enabled,modifier=Modifier.fillMaxWidth()){Text("Gérer les collaborateurs")};TextButton({navigate("Rapports")},enabled=enabled){Text("Consulter les résultats")}}
@@ -102,8 +103,8 @@ internal fun grilladOrganizationContext(site:JSONObject?,session:JSONObject?,pil
     Text("Choisissez votre expérience. Votre organisation évoluera avec les points et les collaborateurs réellement autorisés.")
     context.modes.forEach{m->
      val active=selectedMode==m
-     GrilladInfoCard(label(m),description(m),Modifier.fillMaxWidth(),emphasized=active)
      GrilladChoice(label(m),active,enabled&&!loading&&!uncertain&&permitted(m),{selectedMode=m},Modifier.fillMaxWidth())
+     Text(description(m),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if(!context.complete)Text("Organisation en cours de vérification.")
     if(message.isNotBlank())Text(message)
