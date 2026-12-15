@@ -101,3 +101,39 @@ internal data class GrilladGarnishBounds(val min:String,val max:String){
   }
  }
 }
+
+@Composable internal fun GrilladGarnishPreview(primary:JSONObject,enabled:Boolean,tr:(String)->String,request:suspend(JSONObject)->JSONObject){
+ val id=primary.optString("id")
+ if(id.isBlank()||primary.optString("family") !in families||primary.optString("family")=="Accompagnements")return
+ val scope=rememberCoroutineScope()
+ val currentRequest by rememberUpdatedState(request)
+ var result by remember(id){mutableStateOf<JSONObject?>(null)}
+ var busy by remember(id){mutableStateOf(false)}
+ var failed by remember(id){mutableStateOf(false)}
+ OutlinedButton({
+  busy=true;failed=false;result=null
+  scope.launch{
+   try{
+    val v=currentRequest(obj("action" to "garnish_rules","primary_item" to id))
+    check(v.optString("primary_item")==id&&v.optBoolean("configuration_only")&&v.optInt("revision",-1)>=0&&v.optJSONArray("options")!=null)
+    result=v
+   }catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}
+  }
+ },enabled=enabled&&!busy,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.garnish.preview")){Text(tr(if(busy)"Chargement" else "Consulter les garnitures configurées"))}
+ if(failed)Text(tr("Configuration indisponible. Actualisez avant de modifier."),color=MaterialTheme.colorScheme.error)
+ result?.let{v->
+  GrilladRecord{
+   Text(tr("Garnitures configurées"),style=MaterialTheme.typography.titleMedium)
+   if(!v.optBoolean("configured"))Text(tr("Aucune règle de garniture configurée."))
+   val options=rows(v.optJSONArray("options"))
+   if(v.optBoolean("configured")&&options.isEmpty())Text(tr("Aucun accompagnement actif."))
+   options.forEach{x->
+    val active=x.optBoolean("active")
+    Text(x.optString("name").takeIf{it.isNotBlank()&&it!="null"}?:tr("Garniture inactive ou indisponible dans le catalogue."))
+    if(active)Text(grilladQuantityLabel(x,"price")+" F · "+grilladQuantityLabel(x,"remaining")+" · "+tr("Quantité minimale")+" "+x.optInt("min")+" / "+tr("Quantité maximale")+" "+x.optInt("max"),style=MaterialTheme.typography.bodySmall)
+    else Text(tr("Garniture inactive ou indisponible dans le catalogue."),style=MaterialTheme.typography.bodySmall)
+   }
+   Text(tr("Les quantités sont indicatives : le panier actuel reste indépendant."),style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
