@@ -9,7 +9,9 @@ rm -f "$pid_file"
 node scripts/grillad/local-real-auth.mjs serve >"$RUNNER_TEMP/grillad-android-gateway.log" 2>&1 &
 pid=$!
 watcher=
+fixture_lock=0
 cleanup() {
+ if [ "$fixture_lock" = 1 ]; then adb shell locksettings clear --old 482619 >/dev/null 2>&1 || true; fi
  if [ -n "$watcher" ]; then kill "$watcher" 2>/dev/null || true; fi
  kill "$pid" 2>/dev/null || true
  if [ -f "$pid_file" ]; then
@@ -135,6 +137,11 @@ adb exec-out run-as cm.naxa.grillad cat files/grillad-emulator-framestats.txt > 
 test -s "$RUNNER_TEMP/grillad-visual-reception/grillad-emulator-framestats.txt"
 adb shell am force-stop cm.naxa.grillad
 adb logcat -c
+# Only this disposable CI emulator receives a native device credential for the real unlock recipe.
+# Refuse a physical or non-emulator target; never change an existing user credential.
+[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1 ] || [ "$(adb shell getprop ro.boot.qemu | tr -d '\r')" = 1 ] || { echo "BLOCKED: not a disposable emulator"; exit 1; }
+adb shell locksettings set-pin 482619 >/dev/null
+fixture_lock=1
 watch_transport &
 watcher=$!
 set +e
@@ -160,6 +167,10 @@ has_stage MENU_PDF_QR_PASS
 has_stage AUTH_ROTATION_PASS
 has_stage AUTH_LARGE_FONT_PASS
 has_stage AUTH_LIQUID_STAGES_PASS
+has_stage AUTH_DIRECT_WITHOUT_APP_PIN_PASS
+has_stage NON_REMEMBERED_LOCK_REAUTH_PASS
+has_stage NATIVE_DEVICE_CANCEL_BLOCKS_ACCESS
+has_stage NATIVE_DEVICE_CONFIRMED
 has_stage WORKSPACE_ADAPTIVE_PASS
 has_stage WORKSPACE_SEMANTICS_PASS
 has_stage A1_ORGANIZATION_PERSISTENCE_PASS
