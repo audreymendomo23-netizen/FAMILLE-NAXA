@@ -304,5 +304,62 @@ create function public.grillad_goal_opening_tick(p_limit integer default 100)
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.goal_opening_tick(p_limit)$fn$;
 revoke all on function grillad_private.goal_opening_tick(integer),public.grillad_goal_opening_tick(integer) from public,anon,authenticated;
 grant execute on function grillad_private.goal_opening_tick(integer),public.grillad_goal_opening_tick(integer) to service_role;
+-- A declared settlement is documentary, never a money transfer or automatic cash expense.
+create table grillad_private.commission_settlements(
+ org uuid not null,site uuid not null,event uuid not null,sale uuid not null references grillad_private.sales(id),
+ kind text not null check(kind in ('due','payment_declared','declaration_reversed')),
+ amount bigint not null check(amount>0),reference text not null check(length(reference) between 1 and 160),
+ reverses uuid,recorded_by uuid not null,recorded_at timestamptz not null default now(),
+ primary key(org,site,event),foreign key(org,site,reverses) references grillad_private.commission_settlements(org,site,event),
+ check((kind='declaration_reversed')=(reverses is not null))
+);
+create unique index commission_one_due on grillad_private.commission_settlements(org,site,sale) where kind='due';
+create unique index commission_one_reversal on grillad_private.commission_settlements(org,site,reverses) where reverses is not null;
+create unique index commission_one_reference on grillad_private.commission_settlements(org,site,reference) where kind='payment_declared';
+alter table grillad_private.commission_settlements enable row level security;
+revoke all on grillad_private.commission_settlements from public,anon,authenticated;
+create function grillad_private.commission_settlement(p_org uuid,p_site uuid,p_sale uuid,p_event uuid default null,p_kind text default null,p_amount bigint default null,p_reference text default null,p_reverses uuid default null)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare r text;s grillad_private.sales%rowtype;old grillad_private.commission_settlements%rowtype;original grillad_private.commission_settlements%rowtype;
+ net bigint;due bigint;declared bigint;v jsonb;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if p_sale is null then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+ if p_event is not null then
+  if r is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_site::text,0));
+  if grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  if p_kind is null or p_kind not in ('due','payment_declared','declaration_reversed') or p_amount is null or p_amount<=0 or p_reference is null or length(btrim(p_reference)) not between 1 and 160 or ((p_kind='declaration_reversed')<>(p_reverses is not null)) then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+ elsif p_kind is not null or p_amount is not null or p_reference is not null or p_reverses is not null then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+ select * into s from grillad_private.sales where org=p_org and site=p_site and id=p_sale;
+ if not found or (r is distinct from 'owner' and s.actor is distinct from auth.uid()) then raise exception 'GRILLAD_ACTOR_DENIED' using errcode='42501';end if;
+ select sum(amount) into net from grillad_private.commission_journal where org=p_org and site=p_site and sale=p_sale;
+ select coalesce(sum(amount) filter(where kind='due'),0),coalesce(sum(case when kind='payment_declared' then amount when kind='declaration_reversed' then -amount else 0 end),0) into due,declared from grillad_private.commission_settlements where org=p_org and site=p_site and sale=p_sale;
+ if p_event is not null then
+  select * into old from grillad_private.commission_settlements where org=p_org and site=p_site and event=p_event;
+  if found then
+   if old.sale is distinct from p_sale or old.kind is distinct from p_kind or old.amount is distinct from p_amount or old.reference is distinct from btrim(p_reference) or old.reverses is distinct from p_reverses then raise exception 'GRILLAD_REPLAY_CONFLICT' using errcode='22023';end if;
+  else
+   if p_kind='due' then
+    if s.cancelled_at is not null or net is null or net<>p_amount or due<>0 then raise exception 'GRILLAD_COMMISSION_DUE_DENIED' using errcode='22023';end if;
+   elsif p_kind='payment_declared' then
+    if s.cancelled_at is not null or net is null or p_amount>least(net,due)-declared then raise exception 'GRILLAD_COMMISSION_PAYMENT_DENIED' using errcode='22023';end if;
+   else
+    select * into original from grillad_private.commission_settlements where org=p_org and site=p_site and sale=p_sale and event=p_reverses and kind='payment_declared';
+    if not found or original.amount<>p_amount or exists(select 1 from grillad_private.commission_settlements where org=p_org and site=p_site and reverses=p_reverses) then raise exception 'GRILLAD_COMMISSION_REVERSAL_DENIED' using errcode='22023';end if;
+   end if;
+   insert into grillad_private.commission_settlements(org,site,event,sale,kind,amount,reference,reverses,recorded_by) values(p_org,p_site,p_event,p_sale,p_kind,p_amount,btrim(p_reference),p_reverses,auth.uid());
+  end if;
+  select coalesce(sum(amount) filter(where kind='due'),0),coalesce(sum(case when kind='payment_declared' then amount when kind='declaration_reversed' then -amount else 0 end),0) into due,declared from grillad_private.commission_settlements where org=p_org and site=p_site and sale=p_sale;
+ end if;
+ select coalesce(jsonb_agg(jsonb_build_object('event',event,'kind',kind,'amount',amount,'reference',reference,'reverses',reverses,'recorded_at',recorded_at) order by recorded_at,event),'[]'::jsonb) into v from grillad_private.commission_settlements where org=p_org and site=p_site and sale=p_sale;
+ return jsonb_build_object('sale',p_sale,'accrued_net',net,'due_approved',due,'declared_paid',declared,'paid_verified',null,
+ 'outstanding_declared',case when s.cancelled_at is null and net is not null then greatest(0,least(net,due)-declared) end,
+ 'review_required',(s.cancelled_at is not null and (due>0 or declared>0)) or (net is not null and declared>net),'entries',v,'documentary_only',true);
+end $fn$;
+create function public.grillad_commission_settlement(p_org uuid,p_site uuid,p_sale uuid,p_event uuid default null,p_kind text default null,p_amount bigint default null,p_reference text default null,p_reverses uuid default null)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.commission_settlement(p_org,p_site,p_sale,p_event,p_kind,p_amount,p_reference,p_reverses)$fn$;
+revoke all on function grillad_private.commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid),public.grillad_commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid) from public,anon,authenticated;
+grant execute on function grillad_private.commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid),public.grillad_commission_settlement(uuid,uuid,uuid,uuid,text,bigint,text,uuid) to authenticated;
 -- No automatic payment, payroll or distribution.
 commit;
