@@ -252,26 +252,32 @@ private fun leasePeriod(row:JSONObject,locale:String):String?{
  }
  Dialog(onDismissRequest=onClose,properties=DialogProperties(usePlatformDefaultWidth=false,decorFitsSystemWindows=false,securePolicy=SecureFlagPolicy.SecureOn)){
   Surface(Modifier.fillMaxSize().testTag("tenant-property-detail"),color=MaterialTheme.colorScheme.background){
-   Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal=12.dp).verticalScroll(rememberScrollState()),
-    verticalArrangement=Arrangement.spacedBy(8.dp)){
-    TextButton(onClick=onClose,modifier=Modifier.heightIn(min=48.dp).testTag("tenant-property-detail-back")){Text(words[0])}
-    Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title").semantics{heading()})
-    TenantLeaseBadge(tenantLeasePhase(row,today),locale)
-    row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{rent->
-     Surface(Modifier.fillMaxWidth().testTag("tenant-property-monthly-rent"),shape=MaterialTheme.shapes.large,
-      color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
-      Column(Modifier.padding(horizontal=14.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
-       Text(words[1],style=MaterialTheme.typography.labelMedium)
-       Text(loyableHomeMoney(rent,locale),style=MaterialTheme.typography.headlineSmall)
+   Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)){
+    TextButton(onClick=onClose,modifier=Modifier.padding(horizontal=12.dp).heightIn(min=48.dp).testTag("tenant-property-detail-back")){Text(words[0])}
+    HorizontalDivider()
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=12.dp),
+     verticalArrangement=Arrangement.spacedBy(12.dp)){
+     Column(Modifier.fillMaxWidth().testTag("tenant-property-lease-overview"),verticalArrangement=Arrangement.spacedBy(6.dp)){
+      Text(row.getString("unit"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("tenant-property-detail-title").semantics{heading()})
+      TenantLeaseBadge(tenantLeasePhase(row,today),locale)
+      leasePeriod(row,locale)?.let{period->
+       Text(labels[5],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+       Text(period,style=MaterialTheme.typography.bodyMedium)
+      }
+      row.optLong("monthly_rent",-1).takeIf{it>=0}?.let{rent->
+       Surface(Modifier.fillMaxWidth().testTag("tenant-property-monthly-rent"),shape=MaterialTheme.shapes.medium,
+        color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+        Column(Modifier.padding(horizontal=12.dp,vertical=8.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+         Text(words[1],style=MaterialTheme.typography.labelMedium)
+         Text(loyableHomeMoney(rent,locale),style=MaterialTheme.typography.titleLarge)
+        }
+       }
       }
      }
-    }
-    LivingRecord{
-     Text(labels[4],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-     Text(row.getString("landlord"),style=MaterialTheme.typography.bodyLarge)
-     leasePeriod(row,locale)?.let{period->
-      Text(labels[5],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-      Text(period,style=MaterialTheme.typography.bodyMedium)
+     HorizontalDivider()
+     Column(Modifier.fillMaxWidth().testTag("tenant-property-landlord"),verticalArrangement=Arrangement.spacedBy(2.dp)){
+      Text(labels[4],style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+      Text(row.getString("landlord"),style=MaterialTheme.typography.bodyLarge)
      }
     }
    }

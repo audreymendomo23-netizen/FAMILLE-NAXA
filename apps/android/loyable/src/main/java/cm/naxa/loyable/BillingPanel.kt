@@ -1,5 +1,13 @@
 package cm.naxa.loyable
 import androidx.compose.foundation.layout.*
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -95,6 +103,8 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
  val chooseTitle=when(locale){"en"->"Choose your plan";"ff-CM"->t[7];"ar"->"اختر باقتك";else->"Choisissez votre formule"}
  if(showTitle) LivingSectionTitle(subscriptionTitle)
  val d=data
+ val useMotion=livingMotionEnabled()
+ var showTariffDetails by remember(s.org,s.member,s.device){mutableStateOf(false)}
  if(d?.optBoolean("configured")==true){
   val active=d.optBoolean("active")||d.optBoolean("free_active")
   val currentPlan=if(d.optBoolean("free_active"))"FREE" else d.optString("paid_plan").takeIf{it in setOf("access","premium")}?.uppercase(Locale.ROOT)
@@ -126,7 +136,7 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
  }
  LivingSectionTitle(chooseTitle,compact=true)
  BoxWithConstraints(Modifier.fillMaxWidth().testTag("billing-offers")){
-  if(maxWidth>=320.dp)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+  if(maxWidth>=320.dp&&LocalDensity.current.fontScale<=1.15f)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
    LivingOfferCard("ACCESS — "+money(500L),catalogue[2],Modifier.weight(1f))
    LivingOfferCard("PREMIUM — "+money(1000L),catalogue[3],Modifier.weight(1f),emphasized=true)
   }else Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -134,9 +144,17 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
    LivingOfferCard("PREMIUM — "+money(1000L),catalogue[3],Modifier.fillMaxWidth(),emphasized=true)
   }
  }
- LivingOfferCard("FREE — "+money(0L),catalogue[0]+"\n"+catalogue[1],Modifier.fillMaxWidth())
- Text(catalogue[4])
- listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2))}
+ val tariffLabel=when(locale){"en"->"Free plan and price details";"ar"->"الباقة المجانية وتفاصيل الأسعار";"ff-CM"->"FREE · Njoddi";else->"Offre gratuite et détail des tarifs"}
+ TextButton(onClick={showTariffDetails=!showTariffDetails},modifier=Modifier.heightIn(min=48.dp).testTag("billing-tariff-details")){
+  Text((if(showTariffDetails)"−  " else "+  ")+tariffLabel)
+ }
+ AnimatedVisibility(showTariffDetails,enter=if(useMotion)fadeIn() else EnterTransition.None,exit=if(useMotion)fadeOut() else ExitTransition.None){
+  Column(Modifier.fillMaxWidth().testTag("billing-tariff-details-content"),verticalArrangement=Arrangement.spacedBy(6.dp)){
+   LivingOfferCard("FREE — "+money(0L),catalogue[0]+"\n"+catalogue[1],Modifier.fillMaxWidth())
+   Text(catalogue[4],style=MaterialTheme.typography.bodySmall)
+   listOf("1–5" to 500L,"6–20" to 400L,"21–50" to 300L,"51+" to 250L).forEach{(range,rate)->Text("$range : ACCESS "+money(rate)+" / PREMIUM "+money(rate*2),style=MaterialTheme.typography.bodySmall)}
+  }
+ }
  if(d?.optBoolean("free_available")==true&&!d.optBoolean("free_active"))Button(enabled=!busy,onClick={action("billing_enable_free")}){Text(when(locale){"en"->"Activate FREE";"ar"->"تفعيل FREE";"ff-CM"->"Fuɗɗo FREE";else->"Activer FREE"})}
  if(d?.optBoolean("free_active")==true)Text("FREE — "+money(0L))
  if(d!=null){
@@ -162,16 +180,39 @@ internal fun billingExpiryLabel(value:String?, locale:String):String{
     if(annualAmount!=null||cadence=="annual")LivingChoice(t[9]+" — "+(annualAmount?.let{money(it)}?:t[17]),cadence=="annual",!busy&&annualAmount!=null,{cadence="annual";requestId=null;intent=null},Modifier.weight(1f))
    }
    LivingSectionTitle(when(locale){"en"->"Payment method";"ar"->"طريقة الدفع";"ff-CM"->t[7];else->"Moyen de paiement"},compact=true)
-   LivingChoice("Orange Money",channel=="orange_money",!busy,{channel="orange_money";requestId=null;intent=null},Modifier.fillMaxWidth())
-   LivingChoice("MTN MoMo",channel=="mtn_momo",!busy,{channel="mtn_momo";requestId=null;intent=null},Modifier.fillMaxWidth())
+   @Composable fun PaymentChoice(label:String,value:String,modifier:Modifier){
+    LivingChoice(label,channel==value,!busy,{channel=value;requestId=null;intent=null},modifier)
+   }
+   BoxWithConstraints(Modifier.fillMaxWidth().testTag("billing-payment-options")){
+    if(maxWidth>=280.dp&&LocalDensity.current.fontScale<=1.2f){
+     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      PaymentChoice("Orange Money","orange_money",Modifier.weight(1f))
+      PaymentChoice("MTN MoMo","mtn_momo",Modifier.weight(1f))
+     }
+    }else Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(6.dp)){
+     PaymentChoice("Orange Money","orange_money",Modifier.fillMaxWidth())
+     PaymentChoice("MTN MoMo","mtn_momo",Modifier.fillMaxWidth())
+    }
+   }
    val payable=if(plan.isNotEmpty())amountOrNull(selectedQuote,cadence) else if(cadence=="annual")annualAmount else amountOrNull(d,"monthly_amount")
-   LivingOfferCard(when(locale){"en"->"Amount due";"ar"->"المبلغ المستحق";"ff-CM"->t[3];else->"Montant à payer"},payable?.let{money(it)}?:t[17],Modifier.fillMaxWidth(),emphasized=true)
+   Surface(Modifier.fillMaxWidth().testTag("billing-payable"),shape=MaterialTheme.shapes.large,
+    color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
+    Column(Modifier.padding(horizontal=14.dp,vertical=10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
+     Text(when(locale){"en"->"Amount due";"ar"->"المبلغ المستحق";"ff-CM"->t[3];else->"Montant à payer"},
+      style=MaterialTheme.typography.labelLarge,modifier=Modifier.semantics{heading()})
+     Text(payable?.let{money(it)}?:t[17],style=MaterialTheme.typography.headlineSmall)
+    }
+   }
    Button(modifier=Modifier.fillMaxWidth(),enabled=!busy&&d.getInt("rooms")>0&&!d.optBoolean("suspended")&&quoteAvailable&&(!d.optBoolean("free_active")||plan.isNotEmpty()),onClick={
     val id=requestId?:UUID.randomUUID().toString().also{requestId=it}
     action("billing_create_intent",JSONObject().put("request_id",id).put("cadence",cadence).put("channel",channel).apply{if(plan.isNotEmpty()&&d.optString("catalogue_version")=="marginal-v1")put("plan",plan)})
    }){Text(t[10])}
    intent?.let{i->Text(money(i.getLong("amount"))+" — "+if(i.getString("status")=="pending")t[11] else i.getString("status"));if(i.getString("status")=="pending"){
-    Text(t[12]);OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-reference"))
+    Surface(Modifier.fillMaxWidth().testTag("billing-pending-verification"),shape=MaterialTheme.shapes.medium,
+     color=MaterialTheme.colorScheme.tertiaryContainer,contentColor=MaterialTheme.colorScheme.onTertiaryContainer){
+     Text(t[12],Modifier.padding(horizontal=12.dp,vertical=8.dp),style=MaterialTheme.typography.bodyMedium)
+    }
+    OutlinedTextField(reference,{reference=it.uppercase().take(100)},label={Text(declaration[0])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-reference"))
     OutlinedTextField(payer,{payer=it.filter{c->c in '0'..'9'}.take(9)},label={Text(declaration[1])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-payer"))
     OutlinedTextField(occurred,{occurred=it.take(16)},label={Text(declaration[2])},enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("billing-time"))
     val iso=runCatching{java.time.LocalDateTime.parse(occurred.replace(" ","T")).atOffset(java.time.ZoneOffset.ofHours(1)).toInstant().toString()}.getOrNull()

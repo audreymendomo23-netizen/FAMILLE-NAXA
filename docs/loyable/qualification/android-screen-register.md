@@ -64,7 +64,7 @@ Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les
 | B25 | Ajouter un mouvement | Famille : OwnerHomeHoldings · PropertyWorkspace · PropertyAdvanced · PropertyDraftPanel · PropertyFinance · ReceiptArchive | À rapprocher et qualifier individuellement |
 | B26 | Relancer une échéance | Famille : OwnerHomeHoldings · PropertyWorkspace · PropertyAdvanced · PropertyDraftPanel · PropertyFinance · ReceiptArchive | À rapprocher et qualifier individuellement |
 | L01 | Bonjour, Aïcha | LivingSections | À rapprocher et qualifier individuellement |
-| L02 | Mon logement | TenantDossiers | Mon logement : modifié dans cette passe, à qualifier |
+| L02 | Mon logement | TenantDossiers | Bail actif : période et loyer regroupés, bailleur distinct, retour fixe en fenêtre sécurisée ; à qualifier |
 | L03 | Mes documents | Famille : TenantDossiers · PropertyAdvanced · ReceiptArchive · LivingSections | À rapprocher et qualifier individuellement |
 | L04 | Mes loyers | PropertyAdvanced | À rapprocher et qualifier individuellement |
 | L05 | Mes quittances | ReceiptHistory | À rapprocher et qualifier individuellement |
@@ -99,11 +99,11 @@ Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les
 | S06 | Mes missions | B5Pages | À rapprocher et qualifier individuellement |
 | S07 | Mission de maintenance | MaintenanceFollowup · MaintenanceReview | Détail d’intervention : modifié dans cette passe, à qualifier |
 | S08 | Équipements et caméras | Famille : TenantDossiers · MaintenanceFollowup · MaintenanceReview · LoyableTransverse · B5Pages | À rapprocher et qualifier individuellement |
-| P01 | Mon abonnement | BillingPanel | À rapprocher et qualifier individuellement |
-| P02 | Choisir une offre | BillingPanel | À rapprocher et qualifier individuellement |
-| P03 | Payer l’abonnement | BillingPanel | À rapprocher et qualifier individuellement |
+| P01 | Mon abonnement | BillingPanel | Synthèse de statut distincte des actions ; à qualifier |
+| P02 | Choisir une offre | BillingPanel | Offres comparables, barème et offre gratuite accessibles sans surcharger la page ; à qualifier |
+| P03 | Payer l’abonnement | BillingPanel | Choix adaptatifs et montant autoritatif en premier plan ; à qualifier |
 | P04 | Rapprocher mon paiement | BillingPanel | À rapprocher et qualifier individuellement |
-| P05 | Vérification en cours | BillingPanel | À rapprocher et qualifier individuellement |
+| P05 | Vérification en cours | BillingPanel | État attente explicite, distinct d’un paiement confirmé ; à qualifier |
 | P06 | Mon QR LOYABLE | LandlordQrPanel | QR bailleur : modifié dans cette passe, à qualifier |
 | P07 | Mon QR n’est pas actif | LandlordQrPanel | États QR : modifié dans cette passe, à qualifier |
 | P08 | Échéance d’abonnement | BillingPanel | À rapprocher et qualifier individuellement |
