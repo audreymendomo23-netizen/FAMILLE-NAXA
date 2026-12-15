@@ -32,6 +32,10 @@ private fun entrepreneurAmount(value:JSONObject?,key:String):String =
  }
  if(role in listOf("owner","manager","seller"))GrilladActionPanel(tr(if(role=="owner")"Rémunérations et commissions" else "Mes conditions de rémunération"),compensationOpen,{compensationOpen=!compensationOpen},enabled=enabled){
   GrilladCompensationEditor(role,user,data,enabled,tr,request)
+  GrilladCommissionStatementPanel(enabled,request)
+ }
+ if(role=="owner"&&data.optJSONObject("pilotage")?.optBoolean("network_allowed")==true){
+  GrilladNetworkGoalsPanel(enabled,request)
  }
 }
 
@@ -137,6 +141,45 @@ private fun entrepreneurAmount(value:JSONObject?,key:String):String =
      }
     },enabled=enabled&&!busy&&amount.toLongOrNull()?.let{it in 0L..1000000000L}==true&&days.isNotEmpty()&&reason.trim().length in 1..300,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.performance.save")){Text(tr("Enregistrer l’objectif mensuel"))}
    }
+  }
+ }
+}
+
+@Composable private fun GrilladCommissionStatementPanel(enabled:Boolean,request:suspend(JSONObject)->JSONObject){
+ val scope=rememberCoroutineScope();val latest by rememberUpdatedState(request)
+ val now=LocalDate.now(ZoneId.of("Africa/Douala"))
+ var busy by remember{mutableStateOf(false)}
+ var result by remember{mutableStateOf<JSONObject?>(null)}
+ var failed by remember{mutableStateOf(false)}
+ GrilladRecord{
+  Text("Journal des commissions · mois en cours",style=MaterialTheme.typography.titleMedium)
+  OutlinedButton({busy=true;failed=false;result=null;scope.launch{try{val v=latest(obj("action" to "commission_statement","from" to now.withDayOfMonth(1).toString(),"to" to now.toString()));check(v.optString("basis")=="sale_date_and_documentary_commissions");result=v}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}},enabled=enabled&&!busy){Text("Actualiser le journal")}
+  if(failed)GrilladStatusBanner("Journal indisponible ou accès refusé.",warning=true)
+  result?.let{v->
+   GrilladAdaptiveMetrics(listOf("CA confirmé" to entrepreneurAmount(v,"confirmed_ca"),"Commissions nettes enregistrées" to entrepreneurAmount(v,"commission_journal_net"),"Montants dus approuvés" to entrepreneurAmount(v,"due_approved"),"Règlements déclarés" to entrepreneurAmount(v,"payment_declared"),"Paiements vérifiés" to entrepreneurAmount(v,"payment_verified")))
+   Text("Ventes sans commission confirmée : "+v.optLong("unconfirmed_lines"))
+   if(v.optLong("review_required_lines")>0)GrilladStatusBanner("Écritures à régulariser : "+v.optLong("review_required_lines"),warning=true)
+   Text("Journal documentaire uniquement : un règlement déclaré ne constitue pas un paiement vérifié. Le fixe et les primes ne sont pas inclus.",style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
+
+@Composable private fun GrilladNetworkGoalsPanel(enabled:Boolean,request:suspend(JSONObject)->JSONObject){
+ val scope=rememberCoroutineScope();val latest by rememberUpdatedState(request)
+ val month=YearMonth.now(ZoneId.of("Africa/Douala")).atDay(1).toString()
+ var busy by remember{mutableStateOf(false)}
+ var result by remember{mutableStateOf<JSONObject?>(null)}
+ var failed by remember{mutableStateOf(false)}
+ GrilladRecord{
+  Text("Consolidation des objectifs par point",style=MaterialTheme.typography.titleMedium)
+  OutlinedButton({busy=true;failed=false;result=null;scope.launch{try{val v=latest(obj("action" to "network_monthly_goals","month" to month));check(v.optString("basis")=="explicit_authorized_site_targets_only");result=v}catch(e:CancellationException){throw e}catch(_:Exception){failed=true}finally{busy=false}}},enabled=enabled&&!busy){Text("Actualiser le réseau")}
+  if(failed)GrilladStatusBanner("Consolidation indisponible ou non autorisée.",warning=true)
+  result?.let{v->
+   GrilladAdaptiveMetrics(listOf("Objectifs des points" to entrepreneurAmount(v,"sum_site_targets"),"Réalisé des points" to entrepreneurAmount(v,"sum_site_actuals"),"Reste" to entrepreneurAmount(v,"remaining")))
+   Text("Périmètre autorisé : "+v.optInt("authorized_sites")+" point(s)")
+   if(!v.optBoolean("site_targets_complete")||!v.optBoolean("actuals_complete"))GrilladStatusBanner("Données incomplètes : total non calculable.",warning=true)
+   rows(v.optJSONArray("sites")).forEach{x->Text(x.optString("site").take(8)+" · Objectif "+entrepreneurAmount(x,"amount")+" · Réalisé "+entrepreneurAmount(x,"actual"))}
+   Text("Les objectifs individuels ne s'additionnent pas une seconde fois aux objectifs des points.",style=MaterialTheme.typography.bodySmall)
   }
  }
 }
