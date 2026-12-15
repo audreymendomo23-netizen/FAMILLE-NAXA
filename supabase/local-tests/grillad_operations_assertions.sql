@@ -165,6 +165,9 @@ reset role;
 insert into grillad_private.connect_catalog(link,org,site,item)
 select current_setting('grillad.test.first_partner')::uuid,current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,x
 from unnest(array[current_setting('grillad.test.variant_item')::uuid,'c6000000-0000-0000-0000-000000000001'::uuid]) x;
+-- Synthetic owner configuration; independent orders remain valid.
+insert into grillad_private.garnish_rule_versions(org,site,primary_item,revision,rules,changed_by)
+values(current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,current_setting('grillad.test.variant_item')::uuid,1,'[{"item":"c6000000-0000-0000-0000-000000000001","min":1,"max":2}]','c1000000-0000-0000-0000-000000000001');
 set role service_role;
 do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;other uuid:='c6000000-0000-0000-0000-000000000002';i uuid:=current_setting('grillad.test.variant_item')::uuid;sup uuid:='c6000000-0000-0000-0000-000000000001';q uuid:=gen_random_uuid();l jsonb;v jsonb;op uuid:='c1000000-0000-0000-0000-000000000002';begin
  v:=public.grillad_market_request(repeat('6',64),e,'catalog',null,null);
@@ -177,6 +180,14 @@ do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;ot
  v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
  if v->>'id' is distinct from q::text or (v->>'total')::bigint is distinct from 2000::bigint then raise exception 'order replay';end if;
  begin perform public.grillad_market_request(repeat('6',64),other,'status',q,null);raise exception 'other partner accessed order';exception when insufficient_privilege then null;end;
+ -- Explicit QR composition: revision, mandatory portion, exact quoted prices and replay.
+ if not exists(select 1 from jsonb_array_elements(public.grillad_market_request(repeat('6',64),e,'catalog',null,null)->'items') x where x->>'id'=i::text and x->>'garnish_revision'='1' and x->'garnish_options'->0->>'item'=sup::text and x->'garnish_options'->0->>'published'='true') then raise exception 'QR garnish catalog missing';end if;
+ l:=jsonb_build_array(jsonb_build_object('item',i,'qty',1,'variant_revision',1,'attributes','{"type":"Poulet","cuisson":"Braisé"}'::jsonb,'quoted_price',1000,'garnish_revision',1,'garnish_sides',jsonb_build_array(sup)),jsonb_build_object('item',sup,'qty',2,'quoted_price',500));
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_set(l,'{0,garnish_revision}','2'));raise exception 'stale garnish accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_set(l,'{1,quoted_price}','1'));raise exception 'stale quote accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_build_array(jsonb_set(l->0,'{garnish_sides}','[]')));raise exception 'missing mandatory garnish accepted';exception when invalid_parameter_value then null;end;
+ q:=gen_random_uuid();v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
+ if v->>'total' is distinct from '2000' or public.grillad_market_request(repeat('6',64),e,'submit',q,l)->>'id' is distinct from q::text then raise exception 'QR composition total/replay';end if;
  if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),false) then raise exception 'first pair revoke';end if;
  if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>1 then raise exception 'revocation affected other partner';end if;
  if jsonb_array_length(public.grillad_market_request(repeat('6',64),other,'catalog',null,null)->'items')<>0 then raise exception 'cross-partner items leaked';end if;
