@@ -32,6 +32,41 @@ set role authenticated;
 select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
 
+
+-- Entrepreneur candidate: future-month planning, versioned owner rules and seller privacy.
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';m date:=(date_trunc('month',now() at time zone 'Africa/Douala')+interval '1 month')::date;d date[];v jsonb;rule jsonb;today date:=(now() at time zone 'Africa/Douala')::date;
+begin
+ d:=array(select m+i from generate_series(0,24) i);
+ v:=public.grillad_monthly_goal(o,s,u::text,m,0,100000,d,'Isolated calendar');
+ if v->>'revision'<>'1' or v->>'next_target_indicative'<>'4000' or v->>'remaining'<>'100000' then raise exception 'monthly goal division %',v;end if;
+ if public.grillad_monthly_goal(o,s,u::text,m,0,100000,d,'Isolated calendar')->>'revision'<>'1' then raise exception 'goal replay';end if;
+ begin perform public.grillad_monthly_goal(o,s,u::text,m,0,110000,d,'Stale');raise exception 'goal stale write accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_monthly_goal(o,s,u::text,m,1,110000,array[m,m],'Duplicate');raise exception 'duplicate days accepted';exception when invalid_parameter_value then null;end;
+ rule:=jsonb_build_object('effective_from',today,'personal_bp',2500,'reinvest_bp',5000,'reserve_bp',1500,'tax_bp',500,'working_capital_min',20000,'bills_reserve',10000,'reason','Isolated finance');
+ v:=public.grillad_financial_policy(o,s,0,rule);
+ if v->>'revision'<>'1' or v->'rule'->>'personal_bp'<>'2500' then raise exception 'financial rule write';end if;
+ begin perform public.grillad_financial_policy(o,s,1,rule||'{"personal_bp":9500}'::jsonb);raise exception 'excess distribution accepted';exception when invalid_parameter_value then null;end;
+ rule:=jsonb_build_object('effective_from',today,'fixed_amount',2000,'fixed_period','day','commission_basis','confirmed_revenue','commission_bp',500,'per_item_amount',0,'objective_bonus',1000,'reason','Isolated compensation');
+ v:=public.grillad_compensation_rule(o,s,u,0,rule);
+ if v->>'revision'<>'1' or v->'rule'->>'commission_bp'<>'500' then raise exception 'compensation rule write';end if;
+end $test$;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000002',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000012","app_metadata":{}}',true);
+do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';u uuid:='b1000000-0000-0000-0000-000000000002';other uuid:='b1000000-0000-0000-0000-000000000003';m date:=(date_trunc('month',now() at time zone 'Africa/Douala')+interval '1 month')::date;
+begin
+ if public.grillad_monthly_goal(o,s,u::text,m)->>'amount'<>'100000' then raise exception 'self target missing';end if;
+ if public.grillad_compensation_rule(o,s,u)->'rule'->>'commission_bp'<>'500' then raise exception 'self compensation missing';end if;
+ begin perform public.grillad_monthly_goal(o,s,other::text,m);raise exception 'other seller target leaked';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_monthly_goal(o,s,'site',m);raise exception 'site target leaked';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_monthly_goal(o,s,u::text,m,1,1,array[m],'Unauthorized');raise exception 'seller target write';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_financial_policy(o,s);raise exception 'owner policy leaked';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_compensation_rule(o,s,other);raise exception 'other compensation leaked';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_compensation_rule(o,s,u,1,'{}');raise exception 'seller rule write';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_monthly_goal(gen_random_uuid(),s,u::text,m);raise exception 'foreign organization';exception when insufficient_privilege then null;end;
+end $test$;
+select set_config('request.jwt.claim.sub','b1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"b1000000-0000-0000-0000-000000000011","app_metadata":{}}',true);
+
 -- The positive paths are deliberately synthetic and transactional. No hosted credentials.
 do $test$ declare o uuid:='b2000000-0000-0000-0000-000000000001';s uuid:='b3000000-0000-0000-0000-000000000001';v jsonb;
 begin
