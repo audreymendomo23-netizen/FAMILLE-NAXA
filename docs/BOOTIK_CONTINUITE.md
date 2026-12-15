@@ -1,5 +1,19 @@
 # BOOTIK — Document de continuité V1.1
 
+## 15/12/2026 à 23 h 18 (Douala) — Qualification fonctionnelle et écart GitHub/Supabase
+
+**Référence :** candidat `e7fdf1c6`, [campagne 49659752762](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762) initialement 6/6. Nouveau [rejeu fonctionnel connecté](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762/job/152961130432) déclenché sur le même candidat, verdict en attente. Aucun environnement réel modifié.
+
+| Parcours | Preuve acquise | Contrôle restant |
+| --- | --- | --- |
+| Caisse espèces | Reprise après coupure sans vente, reçu ou retrait de stock dupliqué dans les scénarios de test. | Rejouer sur téléphone physique. |
+| Commandes et livraisons | HTTP/PostgREST/PostgreSQL isolés : BC/BA/BL/BR, refus et plafonds, copie signée, droits et rejeu. Android connecté : preuve du livreur et consultation de la pièce non fiscale côté acheteur. Les nouveaux écrans ont aussi des tests Compose contrôlés. | Rejouer la chaîne de bout en bout pour les nouveaux bons, les écarts et le dépôt photo depuis Android, puis valider appareil physique et impression si retenue. Ne pas assimiler deux parcours connectés à la couverture de tous les écrans. |
+| My NAXA | Contrôleur candidat et adaptateur BOOTIK testés avec services simulés : création, statut final, accès refusé et rejeu sans doublon. | Recette actuelle en préproduction hébergée autorisée, distincte de la création historique et de la simulation. |
+
+**Audit GitHub/Supabase, lecture seule :** le candidat qualifié en CI expose 130 fonctions numérotées de transport sur sa base de test et protège neuf tables logistiques. Le catalogue hébergé en expose 129 et ne contient pas les neuf tables de ce lot ni la fonction de transport additionnelle. La passerelle BOOTIK active reste en v7 ; le contrôleur My NAXA actif reste en v8, avec son ancien contrôle de compatibilité. Les quatre fonctions SQL de création/suivi de compte attendues par My NAXA existent avec les droits serveur attendus, sans exécution publique. Aucun environnement Supabase de préproduction BOOTIK isolé n’a été identifié.
+
+**Ordre de qualification proposé :** sur un environnement autorisé, valider migration et droits, charger la passerelle compatible et garder la fonctionnalité fermée par défaut, puis qualifier le contrôleur My NAXA et le parcours complet avant toute ouverture. La facture fiscale et la DSF restent hors périmètre. Aucun APK commercial, paiement réel, publication ni déploiement.
+
 ## Point de reprise — 15/12/2026 à 22 h 59 (Douala)
 
 - **Dernière campagne terminée :** [49652404033](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49652404033), 6/6 jobs sur `7d739d9`. L’échec d’installation du validateur PNG a été corrigé et la campagne a été rejouée. Aucun job de cette campagne ne reste en échec.
