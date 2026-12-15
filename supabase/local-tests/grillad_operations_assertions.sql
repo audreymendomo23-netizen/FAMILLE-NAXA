@@ -284,6 +284,49 @@ reset role;
 update grillad_private.connect_orders set status='submitted' where id=current_setting('grillad.test.composed_order')::uuid;
 select 'GRILLAD_CONNECT_DEADLINE_ASSERTIONS_PASS';
 
+-- C01: same GrillaD serves two ZIPPLE locations; table and link are independently authorized.
+insert into famille_core.locations(id,organization_id,name) values('c4000000-0000-0000-0000-000000000004','c3000000-0000-0000-0000-000000000001','Snack test B');
+set role service_role;
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;op uuid:='c1000000-0000-0000-0000-000000000002';z uuid:='c3000000-0000-0000-0000-000000000001';zs uuid:='c4000000-0000-0000-0000-000000000004';e uuid:=gen_random_uuid();first_link uuid:=current_setting('grillad.test.first_partner')::uuid; q uuid:=current_setting('grillad.test.composed_order')::uuid;begin
+ perform public.grillad_partner_approval('zipple',o,s,z,zs,op,repeat('1',64),repeat('2',64));
+ if not public.grillad_partner_zipple(e,o,s,z,zs,repeat('7',64),now()+interval '1 day') then raise exception 'second ZIPPLE link';end if;
+ if not public.grillad_connect_pair_set(e,repeat('a',64),op,repeat('3',64),true) then raise exception 'second ZIPPLE table';end if;
+ if not public.grillad_connect_table_label(e,repeat('a',64),repeat('3',64),'Table 02') then raise exception 'second ZIPPLE label';end if;
+ if public.grillad_connect_pair_check(repeat('7',64),repeat('a',64))->>'link' is distinct from e::text then raise exception 'duo link missing';end if;
+ begin perform public.grillad_connect_status(repeat('c',64),q);raise exception 'direct route leaked table order';exception when insufficient_privilege then null;end;
+ begin perform public.grillad_market_request(repeat('a',64),e,'status',q,null);raise exception 'second ZIPPLE leaked first order';exception when insufficient_privilege then null;end;
+ perform set_config('grillad.test.second_zipple',e::text,true);
+end $test$;
+reset role;
+insert into grillad_private.connect_catalog(link,org,site,item)
+select current_setting('grillad.test.second_zipple')::uuid,current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c6000000-0000-0000-0000-000000000001'::uuid;
+set role service_role;
+do $test$ declare e uuid:=current_setting('grillad.test.second_zipple')::uuid;q uuid:=gen_random_uuid();l jsonb:=jsonb_build_array(jsonb_build_object('item','c6000000-0000-0000-0000-000000000001','qty',1));v jsonb;begin
+ v:=public.grillad_market_request(repeat('a',64),e,'submit',q,l);
+ if v->>'status' is distinct from 'submitted' or v->>'total' is distinct from '500' or v->>'target_ready_at' is not null then raise exception 'second ZIPPLE submission';end if;
+ begin perform public.grillad_connect_submit(repeat('7',64),q,l);raise exception 'direct replay leaked table order';exception when insufficient_privilege then null;end;
+ perform set_config('grillad.test.second_zipple_order',q::text,true);
+end $test$;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
+select set_config('request.jwt.claims','{"session_id":"c1000000-0000-0000-0000-000000000011"}',true);
+do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;q uuid:=current_setting('grillad.test.composed_order')::uuid;q2 uuid:=current_setting('grillad.test.second_zipple_order')::uuid;u uuid:=auth.uid();e uuid:=gen_random_uuid();v jsonb;begin
+ v:=public.grillad_connect_page(o,s,0,'active',current_setting('grillad.test.second_zipple')::uuid);
+ if jsonb_array_length(v->'orders')<>1 or v->'orders'->0->>'id' is distinct from q2::text or v->'orders'->0->>'table_label' is distinct from 'Table 02' then raise exception 'partner page isolation';end if;
+ v:=public.grillad_connect_assign(o,s,q,e,0,u);
+ if v->>'revision' is distinct from '1' or public.grillad_connect_assign(o,s,q,e,0,u)<>v then raise exception 'assignment replay';end if;
+ begin perform public.grillad_connect_assign(o,s,q,gen_random_uuid(),0,u);raise exception 'stale assignment accepted';exception when serialization_failure then null;end;
+ begin perform public.grillad_connect_assign(o,s,q,gen_random_uuid(),1,gen_random_uuid());raise exception 'unauthorized assignee accepted';exception when insufficient_privilege then null;end;
+ if not exists(select 1 from jsonb_array_elements(public.grillad_connect_page(o,s,0,'overdue',null)->'orders') x where x->>'id'=q::text and x->'assignment'->>'assignee'=u::text) then raise exception 'overdue assignment projection';end if;
+ if not exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q||':assignment:'||e) then raise exception 'assignment notice missing';end if;
+ if public.grillad_connect_assign(o,s,q,gen_random_uuid(),1,null)->>'revision' is distinct from '2' then raise exception 'unassign failed';end if;
+ if exists(select 1 from jsonb_array_elements(public.grillad_notice_feed(o,s)->'items') x where x->>'id'='connect:'||q||':assignment:'||e) then raise exception 'stale assignment notice';end if;
+end $test$;
+reset role;
+select 'GRILLAD_CONNECT_C01_ASSERTIONS_PASS';
+
+
 -- A second renewal request with an expired intent is a fixture, not a real debit.
 insert into grillad_private.central_requests(id,org,site,actor,kind,details) values('c2000000-0000-0000-0000-000000000009',current_setting('grillad.test.org')::uuid,current_setting('grillad.test.site')::uuid,'c1000000-0000-0000-0000-000000000001','renewal','{"plan":"grillad_premium_month","amount":6000,"currency":"FCFA"}');
 set role service_role;
