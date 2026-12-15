@@ -1,0 +1,36 @@
+name: GrillaD BULK12 design browser recipe
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - 'docs/grillad/mockups/**'
+      - 'scripts/grillad/bulk12-browser-recipe.py'
+      - '.github/workflows/grillad-bulk12-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grillad-bulk12-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Qualify complete source boards (no production calls)
+        run: python scripts/grillad/bulk12-browser-recipe.py
+      - name: Preserve report even on failed assertions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grillad-bulk12-browser-report
+          path: grillad-bulk12-browser-report/
+          if-no-files-found: warn
