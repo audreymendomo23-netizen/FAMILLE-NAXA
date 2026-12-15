@@ -279,5 +279,30 @@ create function public.grillad_commission_sale(p_org uuid,p_site uuid,p_sale uui
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.commission_sale(p_org,p_site,p_sale,p_confirm)$fn$;
 revoke all on function grillad_private.commission_sale(uuid,uuid,uuid,boolean),public.grillad_commission_sale(uuid,uuid,uuid,boolean) from public,anon,authenticated;
 grant execute on function grillad_private.commission_sale(uuid,uuid,uuid,boolean),public.grillad_commission_sale(uuid,uuid,uuid,boolean) to authenticated;
+-- Background service-opening sweep: service-role only, bounded and idempotent.
+create function grillad_private.goal_opening_tick(p_limit integer default 100)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare x record;v jsonb;n integer:=0;
+begin
+ if p_limit is null or p_limit not between 1 and 500 then raise exception 'GRILLAD_LIMIT' using errcode='22023';end if;
+ for x in
+  with current_services as (
+   select e.org,e.site,case when grillad_private.service_boundary(e.org,e.site,(now() at time zone 'Africa/Douala')::date)>now() then (now() at time zone 'Africa/Douala')::date-1 else (now() at time zone 'Africa/Douala')::date end service_day
+   from grillad_private.enabled_sites e join grillad_private.service_policy p on p.org=e.org and p.site=e.site and p.enabled where e.enabled
+  )
+  select distinct c.org,c.site,c.service_day,g.subject from current_services c join grillad_private.monthly_goal_versions g on g.org=c.org and g.site=c.site and g.month_start=date_trunc('month',c.service_day::timestamp)::date
+  where g.changed_at<=grillad_private.service_boundary(c.org,c.site,c.service_day)
+  and not exists(select 1 from grillad_private.goal_openings f where f.org=c.org and f.site=c.site and f.subject=g.subject and f.service_day=c.service_day)
+  order by c.org,c.site,g.subject,c.service_day limit p_limit
+ loop
+  v:=grillad_private.freeze_goal_opening(x.org,x.site,x.subject,x.service_day);
+  if v is not null then n:=n+1;end if;
+ end loop;
+ return jsonb_build_object('recorded',n);
+end $fn$;
+create function public.grillad_goal_opening_tick(p_limit integer default 100)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.goal_opening_tick(p_limit)$fn$;
+revoke all on function grillad_private.goal_opening_tick(integer),public.grillad_goal_opening_tick(integer) from public,anon,authenticated;
+grant execute on function grillad_private.goal_opening_tick(integer),public.grillad_goal_opening_tick(integer) to service_role;
 -- No automatic payment, payroll or distribution.
 commit;
