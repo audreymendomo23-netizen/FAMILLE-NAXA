@@ -13,3 +13,13 @@ test('explicit garnish composition survives resume with exact revision and quote
  assert.throws(()=>validResume({state:'pending',order:id,lines:[{...lines[0],garnish_sides:[other,other]},lines[1]]}));
  assert.throws(()=>validResume({state:'pending',order:id,lines:[lines[0],{...lines[1],quoted_price:0}]}));
 });
+
+test('group allocation persists exact quantities and strips foreign fields',()=>{
+ const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ const main='12345678-1234-1234-1234-123456789abe';
+ const lines=[{item:main,qty:2,quoted_price:3500,garnish_revision:2,garnish_groups:[{qty:1,sides:[{item:other,qty:1}]},{qty:1,sides:[{item:other,qty:2}]}]},{item:other,qty:3,quoted_price:500}];
+ saveResume('qr',{state:'pending',order:id,lines:[{...lines[0],garnish_groups:lines[0].garnish_groups.map(g=>({...g,extra:'discard'}))},lines[1]]},storage);
+ assert.deepEqual(getResume('qr',storage).lines,lines);
+ assert.throws(()=>validResume({state:'pending',order:id,lines:[{...lines[0],qty:1},lines[1]]}));
+ assert.throws(()=>validResume({state:'pending',order:id,lines:[{...lines[0],garnish_sides:[other]},lines[1]]}));
+});
