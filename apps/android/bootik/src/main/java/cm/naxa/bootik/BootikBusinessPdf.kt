@@ -1,6 +1,15 @@
 package cm.naxa.bootik
 
 import android.graphics.BitmapFactory
+import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.ParcelFileDescriptor
+import android.print.PageRange
+import android.print.PrintAttributes
+import android.print.PrintDocumentAdapter
+import android.print.PrintDocumentInfo
+import android.print.PrintManager
+import android.content.Context
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
@@ -60,50 +69,76 @@ private fun bonBlocks(record: JSONObject): List<BonPdfBlock> = buildList {
   add(BonPdfBlock("Quantité : $quantity$unit"))
   if (kind == "bc" || kind == "ba") row.label("unit_price_fcfa")?.let { add(BonPdfBlock("Prix unitaire : $it FCFA")) }
  }
+ val signature = record.optJSONObject("signature")
+ val signedAt = signature?.label("signed_at")
+ if (signedAt != null) {
+  add(BonPdfBlock("Validation dans BOOTIK", 15f, true))
+  signature?.label("signer_name")?.let { add(BonPdfBlock("Nom : $it")) }
+  signature?.label("signer_role")?.let { add(BonPdfBlock("Fonction : $it")) }
+  add(BonPdfBlock("Validé le : $signedAt"))
+ } else {
+  add(BonPdfBlock("Non signé dans BOOTIK", 15f, true))
+  add(BonPdfBlock("Nom et fonction : __________________________________"))
+  add(BonPdfBlock("Date : ______________     Signature : _____________"))
+  add(BonPdfBlock("Cachet (facultatif) : ______________________________"))
+ }
  add(BonPdfBlock("Document non fiscal. Ne tient pas lieu de facture.", 10f, true))
 }
 
 internal fun writeBootikBusinessPdf(record: JSONObject, output: OutputStream) {
+ renderBootikBusinessPdf(record, output) { true }
+}
+private fun renderBootikBusinessPdf(record: JSONObject, output: OutputStream, include: (Int) -> Boolean): List<PageRange> {
  val blocks = bonBlocks(record)
  val pdf = PdfDocument()
  var unfinished: PdfDocument.Page? = null
- var drawnLogo: android.graphics.Bitmap? = null
+ val drawnImages = mutableListOf<android.graphics.Bitmap>()
+ val rendered = mutableListOf<PageRange>()
  try {
   val width = 595
   val height = 842
   val inset = 42
   var number = 1
-  var page = pdf.startPage(PdfDocument.PageInfo.Builder(width, height, number).create())
+  fun startPage(index: Int) = if (include(index - 1)) pdf.startPage(PdfDocument.PageInfo.Builder(width, height, index).create()) else null
+  var page = startPage(number)
   unfinished = page
   var y = inset
   val accent = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(23, 94, 77) }
   val bannerLabel = TextPaint().apply { color = Color.WHITE; textSize = 12f; isAntiAlias = true; typeface = Typeface.DEFAULT_BOLD }
-  page.canvas.drawRoundRect(RectF(inset.toFloat(), y.toFloat(), (width - inset).toFloat(), (y + 40).toFloat()), 6f, 6f, accent)
-  page.canvas.drawText("DOCUMENT LOGISTIQUE", (inset + 12).toFloat(), (y + 25).toFloat(), bannerLabel)
+  page?.canvas?.drawRoundRect(RectF(inset.toFloat(), y.toFloat(), (width - inset).toFloat(), (y + 40).toFloat()), 6f, 6f, accent)
+  page?.canvas?.drawText("DOCUMENT LOGISTIQUE", (inset + 12).toFloat(), (y + 25).toFloat(), bannerLabel)
   y += 52
-  record.getJSONObject("issuer_header").label("logo_base64")?.takeIf { it.length <= 16_384 }?.let { image ->
-   try {
-    val bytes = Base64.decode(image, Base64.DEFAULT)
+  fun png(encoded: String?): android.graphics.Bitmap? {
+   if (encoded.isNullOrBlank() || encoded.length > 16_384) return null
+   return try {
+    val bytes = Base64.decode(encoded, Base64.DEFAULT)
     val info = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, info)
-    if (bytes.size <= 12_288 && info.outWidth in 1..384 && info.outHeight in 1..384 && info.outMimeType == "image/png") {
-     BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { logo ->
-      drawnLogo = logo
-      val scale = minOf(94f / logo.width, 48f / logo.height)
-      val left = inset.toFloat()
-      val top = y.toFloat()
-      page.canvas.drawBitmap(logo, null, RectF(left, top, left + logo.width * scale, top + logo.height * scale), Paint(Paint.FILTER_BITMAP_FLAG))
-      y += (logo.height * scale).toInt() + 10
-     }
-    }
-   } catch (_: IllegalArgumentException) {
-    // An unavailable logo does not make an issued document unusable.
-   }
+    if (bytes.size <= 12_288 && info.outWidth in 1..384 && info.outHeight in 1..384 && info.outMimeType == "image/png")
+     BitmapFactory.decodeByteArray(bytes, 0, bytes.size) else null
+   } catch (_: IllegalArgumentException) { null }
   }
+  val signature = record.optJSONObject("signature")?.takeIf { it.label("signed_at") != null }
+  val imageStrip = listOfNotNull(
+   png(record.getJSONObject("issuer_header").label("logo_base64")),
+   png(signature?.label("stamp_base64")), bootikDocumentQrBitmap(record)
+  )
+  drawnImages += imageStrip
+  imageStrip.forEachIndexed { index, image ->
+   val scale = minOf(94f / image.width, 54f / image.height)
+   val left = (inset + 112 * index).toFloat()
+   val top = y.toFloat()
+   page?.canvas?.drawBitmap(image, null, RectF(left, top, left + image.width * scale, top + image.height * scale),
+    Paint(Paint.FILTER_BITMAP_FLAG))
+  }
+  if (imageStrip.isNotEmpty()) y += 64
   val foot = TextPaint().apply { color = Color.DKGRAY; textSize = 9f; isAntiAlias = true }
   fun finishPage() {
-   page.canvas.drawText("BOOTIK  •  Page $number", inset.toFloat(), (height - 24).toFloat(), foot)
-   pdf.finishPage(page)
+   page?.let {
+    it.canvas.drawText("BOOTIK  •  Page $number", inset.toFloat(), (height - 24).toFloat(), foot)
+    pdf.finishPage(it)
+    rendered += PageRange(number - 1, number - 1)
+   }
    unfinished = null
   }
   for (block in blocks) {
@@ -124,27 +159,29 @@ internal fun writeBootikBusinessPdf(record: JSONObject, output: OutputStream) {
     if (end == line) {
      finishPage()
      number++
-     page = pdf.startPage(PdfDocument.PageInfo.Builder(width, height, number).create())
+     page = startPage(number)
      unfinished = page
      y = inset
      continue
     }
     val used = layout.getLineBottom(end - 1) - top
-    val canvas = page.canvas
-    canvas.save()
-    canvas.clipRect(inset, y, width - inset, y + used)
-    canvas.translate(inset.toFloat(), (y - top).toFloat())
-    layout.draw(canvas)
-    canvas.restore()
+    page?.canvas?.let { canvas ->
+     canvas.save()
+     canvas.clipRect(inset, y, width - inset, y + used)
+     canvas.translate(inset.toFloat(), (y - top).toFloat())
+     layout.draw(canvas)
+     canvas.restore()
+    }
     y += used + 7
     line = end
    }
   }
   finishPage()
-  pdf.writeTo(output)
+  if (rendered.isNotEmpty()) pdf.writeTo(output)
+  return rendered
  } finally {
   try { unfinished?.let { pdf.finishPage(it) } } finally {
-   try { pdf.close() } finally { drawnLogo?.recycle() }
+   try { pdf.close() } finally { drawnImages.forEach { it.recycle() } }
   }
  }
 }
@@ -189,6 +226,54 @@ internal fun rememberBootikBusinessPdfExport(onError: () -> Unit): (JSONObject) 
   } catch (_: Exception) {
    pending = null
    error()
+  }
+ }
+}
+
+@Composable
+internal fun rememberBootikBusinessPrint(onError: () -> Unit): (JSONObject) -> Unit {
+ val context = LocalContext.current
+ val scope = rememberCoroutineScope()
+ val showError by rememberUpdatedState(onError)
+ return { record ->
+  try {
+   val frozen = JSONObject(record.toString())
+   bonBlocks(frozen)
+   val name = "BOOTIK " + requireNotNull(frozen.label("document_no"))
+   val manager = context.getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: error("Print service unavailable")
+   manager.print(name, object : PrintDocumentAdapter() {
+    override fun onLayout(old: PrintAttributes?, now: PrintAttributes?, signal: CancellationSignal,
+      callback: LayoutResultCallback, extras: Bundle?) {
+     if (signal.isCanceled) callback.onLayoutCancelled()
+     else callback.onLayoutFinished(PrintDocumentInfo.Builder(name).setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).build(), old != now)
+    }
+    override fun onWrite(pages: Array<out PageRange>, destination: ParcelFileDescriptor,
+      signal: CancellationSignal, callback: WriteResultCallback) {
+     scope.launch {
+      try {
+       val written = withContext(Dispatchers.IO) {
+        ParcelFileDescriptor.AutoCloseOutputStream(destination).use { out ->
+         renderBootikBusinessPdf(frozen, out) { index ->
+          if (signal.isCanceled) throw CancellationException("Printing cancelled")
+          pages.any { index in it.start..it.end }
+         }
+        }
+       }
+       if (signal.isCanceled) callback.onWriteCancelled()
+       else if (written.isEmpty()) callback.onWriteFailed("Aucune page à imprimer")
+       else callback.onWriteFinished(written.toTypedArray())
+      } catch (_: CancellationException) {
+       runCatching { destination.close() }
+       callback.onWriteCancelled()
+      } catch (_: Exception) {
+       runCatching { destination.close() }
+       callback.onWriteFailed("Impossible de préparer le bon")
+      }
+     }
+    }
+   }, PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
+  } catch (_: Exception) {
+   showError()
   }
  }
 }

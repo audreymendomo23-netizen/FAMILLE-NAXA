@@ -6,6 +6,8 @@ const uuid = (n)=>'00000000-0000-0000-0000-'+String(n).padStart(12,'0');
 const [seller,buyer,app,agent,driver,retail,alien,sv,bv,sa,ba,order,rou,second]=Array.from({length:14},(_,i)=>uuid(i+1));
 const load=async f=>db.exec(await readFile(new URL('./b2b-delivery-documents.'+f+'.sql',import.meta.url),'utf8'));
 await load('fixture');await load('candidate');
+await db.query("insert into bootik.bk_organizations values($1,$3,'Fournisseur témoin'),($2,$3,'Acheteur témoin')",[seller,buyer,app]);
+await db.query("insert into bootik.bk_trade_order_lines values($1,'unit')",[uuid(30)]);
 await db.query('insert into auth.users (id) select unnest($1::uuid[])',[[agent,driver,retail,alien]]);
 for(const [org,actor,role] of [[seller,agent,'promoteur'],[seller,driver,'livreur'],[buyer,retail,'promoteur'],[seller,alien,'livreur']])
  await db.query('insert into bootik.bk_members values($1,$2,$3,$4,true)',[org,app,actor,role]);
@@ -13,7 +15,7 @@ await db.query("insert into bootik.bk_activities values($1,$2,$3,'active','distr
 await db.query("insert into bootik.bk_activity_locations values($1,$2,$3,$4)",[sa,seller,app,sv]);
 for(const user of [driver,alien]) await db.query("insert into bootik.bk_member_functions values($1,$2,$3,'delivery')",[seller,app,user]);
 await db.query("insert into bootik.bk_trade_orders values($1,$2,$3,$4,$5,$6,'shipped')",[order,app,buyer,ba,seller,sa]);
-await db.query("insert into bootik.bk_trade_fulfillment values($1,$2,$3,'Produit témoin',10,285,9,0,1)",[order,bv,sv]);
+await db.query("insert into bootik.bk_trade_fulfillment values($1,$2,$3,'Produit témoin',10,285,9,0,1,$4)",[order,bv,sv,uuid(30)]);
 await db.exec('set role bootik_runtime');
 const fn=async (body,ctx=[seller,app,agent,sv,sa])=>(await db.query('select bootik.bk_b2b_delivery_document($1,$2,$3,$4,$5,$6) result',[...ctx,JSON.stringify(body)])).rows[0].result;
 const status={code:'22023'}, forbidden={code:'42501'};

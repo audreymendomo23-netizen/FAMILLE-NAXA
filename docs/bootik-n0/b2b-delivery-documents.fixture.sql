@@ -1,7 +1,11 @@
 create schema bootik; create schema auth;
 create role anon; create role authenticated; create role service_role; create role bootik_runtime;
 create table auth.users(id uuid primary key);
+create table bootik.bk_organizations(organization_id uuid, app_id uuid, display_name text not null, primary key(organization_id,app_id));
+create table bootik.bk_trade_order_lines(id uuid primary key, unit_code text not null);
+create table bootik.bk_trade_action_receipts(id uuid primary key,app_id uuid,organization_id uuid,site uuid,activity uuid,payload jsonb,result jsonb,created_at timestamptz default now());
 create table bootik.bk_members(organization_id uuid, app_id uuid,user_id uuid,role text,active boolean);
+create table bootik.bk_member_profiles(organization_id uuid,app_id uuid,user_id uuid,display_name text,primary key(organization_id,app_id,user_id));
 create table bootik.bk_member_functions(organization_id uuid,app_id uuid,user_id uuid,function_code text);
 create table bootik.bk_activities(id uuid,organization_id uuid,app_id uuid,status text,universe_code text);
 create table bootik.bk_activity_locations(activity_id uuid,organization_id uuid,app_id uuid,location_id uuid);
@@ -10,7 +14,7 @@ create function bootik.bk_can_access_activity(uuid,uuid,uuid,uuid,uuid) returns 
 create function bootik.bk_resource_activity_access(uuid,uuid,uuid,uuid,uuid) returns boolean language sql as 'select true';
 create function bootik.bk_permits_operation(uuid,uuid,uuid,text,jsonb) returns boolean language sql as $f$select $4='activities'$f$;
 create table bootik.bk_trade_orders(id uuid primary key,app_id uuid,buyer_organization_id uuid,buyer_activity_id uuid,seller_organization_id uuid,seller_activity_id uuid,status text);
-create table bootik.bk_trade_fulfillment(order_id uuid primary key,buyer_site uuid,seller_site uuid,item_name text,quantity numeric(20,6),unit_price_fcfa bigint,shipped numeric(20,6),received numeric(20,6),cancelled_quantity numeric(20,6));
+create table bootik.bk_trade_fulfillment(order_id uuid primary key,buyer_site uuid,seller_site uuid,item_name text,quantity numeric(20,6),unit_price_fcfa bigint,shipped numeric(20,6),received numeric(20,6),cancelled_quantity numeric(20,6),line_id uuid);
 create table bootik.bk_trade_returns(order_id uuid,quantity numeric,status text);
 create function bootik.bk_has_capability(uuid,uuid,text,text) returns boolean language sql as 'select true';
 create function bootik.bk_assert_business_scope(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid,p_operation text) returns text language plpgsql as $$

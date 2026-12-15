@@ -43,13 +43,29 @@ create table bootik.bk_b2b_logistics_documents (
  primary key(order_id,kind,source_id),
  check(jsonb_typeof(snapshot)='object' and snapshot->'fiscal' is not distinct from 'false'::jsonb)
 );
+create table bootik.bk_b2b_logistics_signatures (
+ document_no uuid primary key references bootik.bk_b2b_logistics_documents(document_no),
+ signer uuid not null references auth.users(id),
+ signed_at timestamptz not null default clock_timestamp(),
+ signer_name text,
+ stamp_base64 text check(stamp_base64 is null or bootik.bk_valid_logistics_logo(stamp_base64))
+);
 do $guard$ declare t text; begin
- foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents','bk_b2b_logistics_headers','bk_b2b_logistics_documents'] loop
+ foreach t in array array['bk_b2b_delivery_routes','bk_b2b_delivery_stops','bk_b2b_delivery_proofs','bk_b2b_billing_documents','bk_b2b_logistics_headers','bk_b2b_logistics_documents','bk_b2b_logistics_signatures'] loop
   execute format('alter table bootik.%I enable row level security',t);
   execute format('alter table bootik.%I force row level security',t);
   execute format('revoke all on table bootik.%I from public,anon,authenticated,service_role,bootik_runtime',t);
  end loop;
 end $guard$;
+create function bootik.bk_b2b_logistics_response(d bootik.bk_b2b_logistics_documents,p_issuer uuid)
+returns jsonb language sql stable security invoker set search_path=pg_catalog,bootik as $view$
+ select d.snapshot || jsonb_build_object('document_no',d.document_no,'issued_at',d.issued_at,
+   'can_sign',d.issuer=p_issuer and s.document_no is null) ||
+  case when s.document_no is null then '{}'::jsonb else jsonb_build_object('verification_uri','bootik://verification/bon/'||d.order_id::text||'/'||d.document_no::text,'signature',
+    jsonb_strip_nulls(jsonb_build_object('signed_at',s.signed_at,'signer_name',s.signer_name,'stamp_base64',s.stamp_base64))) end
+ from (values(1)) v(i) left join bootik.bk_b2b_logistics_signatures s on s.document_no=d.document_no
+$view$;
+revoke all on function bootik.bk_b2b_logistics_response(bootik.bk_b2b_logistics_documents,uuid) from public,anon,authenticated,service_role,bootik_runtime;
 
 create function bootik.bk_b2b_assert_driver(p_org uuid,p_app uuid,p_actor uuid,p_site uuid,p_activity uuid)
 returns void language plpgsql security invoker set search_path=pg_catalog,bootik as $driver$
@@ -99,7 +115,7 @@ begin
  if k in ('document-issue','logistics-issue') and p?'fiscal' and p->'fiscal' is distinct from 'false'::jsonb then
   raise exception 'BOOTIK_B2B_FISCAL_ISSUE_UNSUPPORTED' using errcode='22023';
  end if;
- if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue') then
+ if jsonb_typeof(p) is distinct from 'object' or k is null or k not in ('route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') then
    raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';
  end if;
  select m.role into actor_role from bootik.bk_members m where (m.organization_id,m.app_id,m.user_id)=(p_org,p_app,p_actor) and m.active;
@@ -110,16 +126,16 @@ begin
   perform bootik.bk_b2b_assert_driver(p_org,p_app,p_actor,p_site,p_activity);
   u:='distributor';
  end if;
- if k not in ('order-documents','document-profile-read','document-profile-save','logistics-issue') and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k not in ('order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') and u is distinct from 'distributor' then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if not bootik.bk_has_capability(p_org,p_app,u,case when k in ('document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify') then 'stock' else 'delivery' end) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  if k in ('document-profile-read','document-profile-save') then
   select display_name into strict issuer_name from bootik.bk_organizations where (organization_id,app_id)=(p_org,p_app);
   if k='document-profile-save' then
    if (p - array['kind','header','activity_id']) <> '{}'::jsonb or jsonb_typeof(p->'header') is distinct from 'object'
     or exists(select 1 from jsonb_each(p->'header') h where
-       h.key not in ('display_name','legal_form','address','phone','email','niu','rccm','purchase_order_label','logo_base64')
-       or jsonb_typeof(h.value)<>'string' or length(h.value#>>'{}')>case when h.key='logo_base64' then 16384 else 240 end
-       or (h.key='logo_base64' and h.value#>>'{}'<>'' and not bootik.bk_valid_logistics_logo(h.value#>>'{}'))
+       h.key not in ('display_name','legal_form','address','phone','email','niu','rccm','purchase_order_label','logo_base64','stamp_base64')
+       or jsonb_typeof(h.value)<>'string' or length(h.value#>>'{}')>case when h.key in ('logo_base64','stamp_base64') then 16384 else 240 end
+       or (h.key in ('logo_base64','stamp_base64') and h.value#>>'{}'<>'' and not bootik.bk_valid_logistics_logo(h.value#>>'{}'))
        or (h.value#>>'{}') ~ '[[:cntrl:]]')
     or coalesce(nullif(p->'header'->>'purchase_order_label',''),'bon_commande') not in ('bon_commande','bon_achat')
     then raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023'; end if;
@@ -183,8 +199,24 @@ begin
  if not found then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
  seller:=u='distributor' and (o.seller_organization_id,o.seller_activity_id,f.seller_site)=(p_org,p_activity,p_site);
  buyer:=u='retailer' and (o.buyer_organization_id,o.buyer_activity_id,f.buyer_site)=(p_org,p_activity,p_site);
- if not seller and (k not in ('order-documents','logistics-issue') or not buyer) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
- if k='logistics-issue' then
+ if not seller and (k not in ('order-documents','logistics-issue','logistics-sign','logistics-verify') or not buyer) then raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+ if k in ('logistics-sign','logistics-verify') then
+  if (p - array['kind','order_id','document_no','activity_id','use_stamp']) <> '{}'::jsonb
+    or (p?'use_stamp' and (k<>'logistics-sign' or jsonb_typeof(p->'use_stamp')<>'boolean')) then
+   raise exception 'BOOTIK_B2B_ARGUMENT' using errcode='22023';end if;
+  select * into logdoc from bootik.bk_b2b_logistics_documents
+   where order_id=ord and document_no=(p->>'document_no')::uuid and (kind<>'ba' or buyer);
+  if not found or (k='logistics-sign' and logdoc.issuer<>p_org) then
+   raise exception 'BOOTIK_SCOPE_DENIED' using errcode='42501';end if;
+  if k='logistics-sign' then
+   select header into hdr from bootik.bk_b2b_logistics_headers where (app_id,organization_id)=(p_app,p_org);
+   select nullif(btrim(display_name),'') into issuer_name from bootik.bk_member_profiles
+    where (app_id,organization_id,user_id)=(p_app,p_org,p_actor);
+   insert into bootik.bk_b2b_logistics_signatures(document_no,signer,signer_name,stamp_base64)
+    values(logdoc.document_no,p_actor,issuer_name,case when (p->'use_stamp')='true'::jsonb then hdr->>'stamp_base64' end) on conflict(document_no) do nothing;
+  end if;
+  return bootik.bk_b2b_logistics_response(logdoc,p_org);
+ elsif k='logistics-issue' then
   typ:=p->>'document_type'; req:=(p->>'request_id')::uuid;
   if req is null or typ is null or typ not in ('bc','ba','bl','br') or
     (p - array['kind','order_id','request_id','document_type','event_id','fiscal','activity_id']) <> '{}'::jsonb
@@ -217,10 +249,10 @@ begin
       case when typ in ('bc','ba') then f.unit_price_fcfa::text end));
    insert into bootik.bk_b2b_logistics_documents(order_id,kind,source_id,request_id,issuer,author,snapshot)
     values(ord,typ,src,req,p_org,p_actor,line_item||jsonb_strip_nulls(jsonb_build_object(
-      'document_type',typ,'order_id',ord,'issuer_header',hdr,'buyer_name',buyer_name,'seller_name',seller_name,
+      'document_type',typ,'order_id',ord,'issuer_header',hdr-'stamp_base64','buyer_name',buyer_name,'seller_name',seller_name,
       'lines',jsonb_build_array(line_item),'currency','XAF','event_id',event_row.id,'event_at',event_row.created_at,'fiscal',false))) returning * into logdoc;
   end if;
-  return logdoc.snapshot||jsonb_build_object('document_no',logdoc.document_no,'issued_at',logdoc.issued_at);
+  return bootik.bk_b2b_logistics_response(logdoc,p_org);
  elsif k='route-add' then
   seq:=(p->>'position')::integer;
   if o.status not in ('confirmed','preparing','partially_shipped','shipped','partially_delivered') then raise exception 'BOOTIK_B2B_STATUS' using errcode='22023';end if;
@@ -257,7 +289,7 @@ begin
   select * into doc from bootik.bk_b2b_billing_documents where order_id=ord;
   select * into proof from bootik.bk_b2b_delivery_proofs where order_id=ord;
   return jsonb_build_object('order_id',ord, 'billing',case when doc.order_id is not null then doc.snapshot||jsonb_build_object('document_no',doc.document_no::text,'issued_at',doc.issued_at) end,
-     'logistics_documents',(select coalesce(jsonb_agg(ld.snapshot||jsonb_build_object('document_no',ld.document_no,'issued_at',ld.issued_at) order by ld.issued_at,ld.document_no),'[]'::jsonb)
+     'logistics_documents',(select coalesce(jsonb_agg(bootik.bk_b2b_logistics_response(ld,p_org) order by ld.issued_at,ld.document_no),'[]'::jsonb)
        from bootik.bk_b2b_logistics_documents ld where ld.order_id=ord and (ld.kind<>'ba' or buyer)),
      'logistics_events',(select coalesce(jsonb_agg(jsonb_build_object('event_id',e.id,'document_type',case when seller then 'bl' else 'br' end,
        'quantity',e.payload->>'quantity','created_at',e.created_at) order by e.created_at,e.id),'[]'::jsonb)

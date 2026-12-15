@@ -76,7 +76,7 @@ instrument() {
     count="$(sed -nE 's/^OK \(([0-9]+) tests?\)\r?$/\1/p' "$output")"
     [[ "$count" =~ ^[0-9]+$ ]] && (( count >= minimum )) || die "Insufficient or missing test count: $output"
   }
-  run_tests "$report/bootik-instrumentation.txt" 21 -e notClass cm.naxa.bootik.BootikB2bConnectedScreenTest
+  run_tests "$report/bootik-instrumentation.txt" 22 -e notClass cm.naxa.bootik.BootikB2bConnectedScreenTest
   run_tests "$report/bootik-cash-recovery.txt" 3 -e class cm.naxa.bootik.BootikCashRecoveryInstrumentedTest
   run_tests "$report/bootik-b2b-native-contract.txt" 1 -e class cm.naxa.bootik.BootikB2bNativeContractTest
   for size in 640x1136 1600x1200; do

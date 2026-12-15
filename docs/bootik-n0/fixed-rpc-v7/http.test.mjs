@@ -106,6 +106,23 @@ test('HTTP B2B: real order, assigned route, proof and immutable internal documen
  assert.deepEqual(await ok(issue(buyer,'bc'),'frozen order replay'),bc);
  const ba=await ok(issue(buyer,'ba'),'buyer internal authorization');
  assert.notEqual(ba.document_no,bc.document_no);
+ const confirmation=(actor,kind,document,extra={})=>actor.op('network-delivery-document',{kind,order_id,document_no:document.document_no,...extra});
+ const unsigned=await ok(confirmation(seller,'logistics-verify',bc),'verify unsigned buyer order');
+ assert.equal(unsigned.signature,undefined);assert.equal(unsigned.verification_uri,undefined);assert.equal(unsigned.can_sign,false);
+ assert.equal((await confirmation(seller,'logistics-sign',bc)).status,403);
+ assert.equal((await confirmation(seller,'logistics-verify',ba)).status,403);
+ const stamp='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWPcAAAAASUVORK5CYII=';
+ await ok(buyer.op('network-delivery-document',{kind:'document-profile-save',header:{display_name:'Commerce renommé',stamp_base64:stamp}}),'configure private stamp');
+ const signed=await ok(confirmation(buyer,'logistics-sign',bc,{use_stamp:true}),'authenticate exact buyer document signature');
+ assert.ok(signed.signature.signed_at);assert.equal(signed.signature.stamp_base64,stamp);assert.equal(signed.can_sign,false);
+ assert.equal(signed.verification_uri,'bootik://verification/bon/'+order_id+'/'+bc.document_no);
+ assert.equal(signed.issuer_header.stamp_base64,undefined);
+ assert.deepEqual(await ok(confirmation(seller,'logistics-verify',bc),'authorized seller verifies signed buyer order'),signed);
+ assert.equal((await confirmation(other,'logistics-verify',bc)).status,403);
+ await ok(buyer.op('network-delivery-document',{kind:'document-profile-save',header:{display_name:'Commerce renommé'}}),'remove editable stamp');
+ assert.deepEqual(await ok(confirmation(buyer,'logistics-sign',bc),'replay preserves original signature and stamp'),signed);
+ assert.equal((await ok(confirmation(buyer,'logistics-sign',ba),'sign privately without stamp')).signature.stamp_base64,undefined);
+
  assert.equal((await issue(seller,'bc')).status,403);
  assert.equal((await issue(seller,'ba')).status,403);
  assert.equal((await ok(doc(seller,'order-documents'),'seller visible orders')).logistics_documents.some(x=>x.document_type==='ba'),false);

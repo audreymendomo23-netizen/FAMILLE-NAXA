@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -101,7 +103,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  }finally{image.recycle()}
  error("Logo non compatible")
 }
-@Composable private fun BootikLogo(logo:String){
+@Composable private fun BootikLogo(logo:String,description:String="Logo de l’entreprise"){
  val bitmap=remember(logo){
   if(logo.isEmpty()||logo.length>maxLogoBytes*4/3)null else runCatching{
    val bytes=Base64.decode(logo,Base64.DEFAULT);require(bytes.size<=maxLogoBytes)
@@ -111,7 +113,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
    BitmapFactory.decodeByteArray(bytes,0,bytes.size)?.asImageBitmap()
   }.getOrNull()
  }
- bitmap?.let{Image(it,contentDescription="Logo de l’entreprise",modifier=Modifier.sizeIn(maxWidth=112.dp,maxHeight=64.dp))}
+ bitmap?.let{Image(it,contentDescription=description,modifier=Modifier.sizeIn(maxWidth=112.dp,maxHeight=64.dp))}
 }
 
 @Composable internal fun BootikLogisticsPanel(api:BootikApi,session:BootikSession,site:String,activity:String,order:String,supplier:Boolean,orderState:String?){
@@ -120,9 +122,13 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  var busy by remember{mutableStateOf(false)}
  var message by remember{mutableStateOf("")}
  var preview by remember{mutableStateOf<JSONObject?>(null)}
+ var signatureConfirmation by remember{mutableStateOf(false)}
+ var useStamp by remember{mutableStateOf(false)}
+ var previewFeedback by remember{mutableStateOf("")}
  var confirmation by remember{mutableStateOf<IssueChoice?>(null)}
  var retry by remember{mutableStateOf<Pair<IssueChoice,String>?>(null)}
- val export=rememberBootikBusinessPdfExport(onError={message="Impossible d’exporter ce bon."})
+ val export=rememberBootikBusinessPdfExport(onError={previewFeedback="Impossible d’exporter ce bon."})
+ val print=rememberBootikBusinessPrint(onError={previewFeedback="Impossible de lancer l’impression. Le bon reste inchangé."})
  suspend fun load(){
   val fresh=api.networkDeliveryDocument(session,site,activity,"order-documents",JSONObject().put("order_id",order))
   val docs=bootikLogisticsDocuments(order,fresh)
@@ -132,9 +138,9 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  }
  fun run(block:suspend ()->Unit){
   if(busy)return
-  busy=true;message=""
+  busy=true;message="";previewFeedback=""
   scope.launch{try{block()}catch(e:CancellationException){throw e}
-   catch(_:Exception){message="Opération non confirmée. Vérifiez vos droits ou réessayez."}
+   catch(_:Exception){message="Opération non confirmée. Vérifiez vos droits ou réessayez.";previewFeedback="Opération non confirmée. Vérifiez vos droits ou réessayez."}
    finally{busy=false}}
  }
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
@@ -150,7 +156,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
    docs.forEach{doc->
     val kind=doc.getString("document_type")
     val title=if(kind=="bc"&&jsonText(doc.getJSONObject("issuer_header"),"purchase_order_label")=="bon_achat")"Bon d’achat (commande)" else labels.getValue(kind)
-    OutlinedButton(enabled=!busy,onClick={preview=doc},modifier=Modifier.testTag("bootik-logistics-open-"+kind)){
+    OutlinedButton(enabled=!busy,onClick={previewFeedback="";preview=doc},modifier=Modifier.testTag("bootik-logistics-open-"+kind)){
      Text("$title · "+doc.getString("document_no"))
     }
    }
@@ -185,17 +191,76 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  preview?.let{doc->
   val kind=doc.getString("document_type")
   val title=if(kind=="bc"&&jsonText(doc.getJSONObject("issuer_header"),"purchase_order_label")=="bon_achat")"Bon d’achat (commande)" else labels.getValue(kind)
-  AlertDialog(onDismissRequest={preview=null},title={Text(title)},text={
-   Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(4.dp)){
-    Text("N° "+doc.getString("document_no")+" · "+doc.getString("issued_at").take(10))
+  val signature=doc.optJSONObject("signature")?.takeIf{jsonText(it,"signed_at").isNotBlank()}
+  val signable=signature==null&&doc.opt("can_sign")==true
+  val no=doc.getString("document_no")
+  var includeQr by remember(no){mutableStateOf(false)}
+  fun outputDocument()=JSONObject(doc.toString()).apply{if(!includeQr)remove("verification_uri")}
+  suspend fun refreshSignature(action:String,includeStamp:Boolean?=null){
+   val fields=JSONObject().put("order_id",order).put("document_no",no)
+   includeStamp?.let{fields.put("use_stamp",it)}
+   val response=api.networkDeliveryDocument(session,site,activity,action,fields)
+   val checked=bootikLogisticsDocuments(order,JSONObject().put("order_id",order).put("logistics_documents",org.json.JSONArray().put(response))).single()
+   require(checked.getString("document_no")==no&&checked.getString("document_type")==kind)
+   val signed=checked.optJSONObject("signature")?.let{jsonText(it,"signed_at").isNotBlank()}==true
+   if(action=="logistics-sign")require(signed)
+   preview=checked
+   previewFeedback=when{action=="logistics-sign"->"Signature enregistrée.";signed->"Signature vérifiée.";else->"Ce bon n’est pas signé dans BOOTIK."}
+   if(action=="logistics-sign"){
+    try{load()}catch(e:CancellationException){throw e}catch(_:Exception){previewFeedback="Signature enregistrée. Actualisez la liste des bons."}
+   }
+  }
+  if(signatureConfirmation)AlertDialog(
+   onDismissRequest={if(!busy)signatureConfirmation=false},
+   title={Text("Signer ce bon dans BOOTIK")},
+   text={
+    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+     Text("Votre compte et la date seront enregistrés sur ce bon. Cette action ne déclenche aucun paiement.")
+     Row(verticalAlignment=Alignment.CenterVertically){
+      Checkbox(checked=useStamp,onCheckedChange={useStamp=it},enabled=!busy,modifier=Modifier.testTag("bootik-logistics-use-stamp"))
+      Text("Joindre le cachet de l’entreprise, s’il est configuré")
+     }
+    }
+   },
+   confirmButton={TextButton(enabled=!busy,onClick={signatureConfirmation=false;run{refreshSignature("logistics-sign",useStamp)}},modifier=Modifier.testTag("bootik-logistics-sign-confirm")){Text("Confirmer la signature")}},
+   dismissButton={TextButton(enabled=!busy,onClick={signatureConfirmation=false}){Text("Annuler")}}
+  )
+  else AlertDialog(onDismissRequest={if(!busy)preview=null},title={Text(title)},text={
+   Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(6.dp)){
+    Text("N° "+no+" · "+doc.getString("issued_at").take(10))
     val header=doc.getJSONObject("issuer_header")
     BootikLogo(jsonText(header,"logo_base64"))
     headerLabels.forEach{(key,label)->jsonText(header,key).takeIf{it.isNotBlank()}?.let{value->Text("$label : $value")}}
     Text(doc.getString("item")+" · "+doc.getString("quantity")+" "+doc.getString("unit"))
     Text("Document non fiscal")
+    if(signature!=null){
+     Text("Signé dans BOOTIK",style=MaterialTheme.typography.titleSmall,modifier=Modifier.testTag("bootik-logistics-signed"))
+     jsonText(signature,"signer_name").takeIf{it.isNotBlank()}?.let{Text("Signataire : "+it)}
+     Text("Date de signature : "+jsonText(signature,"signed_at"))
+     BootikLogo(jsonText(signature,"stamp_base64"),"Cachet enregistré sur la signature")
+     if(bootikDocumentVerificationUri(doc)!=null){
+      Row(verticalAlignment=Alignment.CenterVertically){
+       Checkbox(includeQr,{includeQr=it},enabled=!busy,modifier=Modifier.testTag("bootik-logistics-include-qr"))
+       Text("Inclure le QR de vérification dans le bon")
+      }
+      if(includeQr)BootikDocumentQr(doc)
+     }
+    }else{
+     Text("Non signé. Vous pouvez l’imprimer pour le signer à la main.",modifier=Modifier.testTag("bootik-logistics-unsigned"))
+    }
+    if(signable)OutlinedButton(enabled=!busy,onClick={useStamp=false;signatureConfirmation=true},modifier=Modifier.testTag("bootik-logistics-sign")){
+     Text("Signer dans BOOTIK")
+    }
+    if(signature!=null)OutlinedButton(enabled=!busy,onClick={run{refreshSignature("logistics-verify")}},modifier=Modifier.testTag("bootik-logistics-verify")){
+     Text("Vérifier la signature")
+    }
+    OutlinedButton(enabled=!busy,onClick={print(outputDocument())},modifier=Modifier.testTag("bootik-logistics-print")){
+     Text(if(signature==null)"Imprimer pour signer à la main" else "Imprimer ce bon")
+    }
+    if(previewFeedback.isNotBlank())Text(previewFeedback,modifier=Modifier.testTag("bootik-logistics-preview-feedback"))
    }
-  },confirmButton={TextButton(onClick={export(doc)},modifier=Modifier.testTag("bootik-logistics-export")){Text("Exporter en PDF")}},
-   dismissButton={TextButton(onClick={preview=null}){Text("Fermer")}})
+  },confirmButton={TextButton(enabled=!busy,onClick={export(outputDocument())},modifier=Modifier.testTag("bootik-logistics-export")){Text("Exporter en PDF")}},
+   dismissButton={TextButton(enabled=!busy,onClick={preview=null}){Text("Fermer")}})
  }
 }
 
@@ -206,6 +271,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  var fields by remember{mutableStateOf(emptyMap<String,String>())}
  var usePurchaseAlias by remember{mutableStateOf(false)}
  var logo by remember{mutableStateOf("")}
+ var stamp by remember{mutableStateOf("")}
  val resolver=LocalContext.current.contentResolver
  var busy by remember{mutableStateOf(false)}
  var message by remember{mutableStateOf("")}
@@ -214,6 +280,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
   fields=headerLabels.keys.associateWith{jsonText(header,it)}
   usePurchaseAlias=jsonText(header,"purchase_order_label")=="bon_achat"
   logo=jsonText(header,"logo_base64")
+  stamp=jsonText(header,"stamp_base64")
   profile=header
  }
  fun run(block:suspend ()->Unit){
@@ -226,6 +293,9 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
  val logoPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
   if(uri!=null)run{logo=withContext(Dispatchers.IO){prepareBootikLogo(resolver,uri)}}
  }
+ val stampPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+  if(uri!=null)run{stamp=withContext(Dispatchers.IO){prepareBootikLogo(resolver,uri)}}
+ }
  Text("En-tête de l’entreprise",style=MaterialTheme.typography.titleMedium)
  Text("Ces renseignements sont facultatifs et ne bloquent pas vos opérations. Les bons déjà émis conservent leur en-tête.")
  OutlinedButton(enabled=!busy,onClick={run{apply(api.networkDeliveryDocument(session,site,activity,"document-profile-read"))}},
@@ -234,6 +304,9 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
   BootikLogo(logo)
   OutlinedButton(enabled=!busy,onClick={logoPicker.launch(arrayOf("image/png","image/jpeg","image/webp"))},modifier=Modifier.testTag("bootik-logistics-logo-pick")){Text("Choisir un logo")}
   if(logo.isNotBlank())TextButton(enabled=!busy,onClick={logo=""}){Text("Retirer le logo")}
+  BootikLogo(stamp,"Cachet de l’entreprise")
+  OutlinedButton(enabled=!busy,onClick={stampPicker.launch(arrayOf("image/png","image/jpeg","image/webp"))},modifier=Modifier.testTag("bootik-logistics-stamp-pick")){Text("Configurer un cachet (facultatif)")}
+  if(stamp.isNotBlank())TextButton(enabled=!busy,onClick={stamp=""}){Text("Retirer le cachet")}
   headerLabels.forEach{(key,label)->
    OutlinedTextField(value=fields[key].orEmpty(),onValueChange={fields=fields+(key to it.take(if(key=="address")240 else 120))},enabled=!busy,
     label={Text(label)},modifier=Modifier.fillMaxWidth().testTag("bootik-logistics-header-"+key))
@@ -245,6 +318,7 @@ private fun prepareBootikLogo(resolver:ContentResolver,uri:Uri):String{
   Button(enabled=!busy,onClick={run{
    val header=JSONObject().put("purchase_order_label",if(usePurchaseAlias)"bon_achat" else "bon_commande")
    if(logo.isNotBlank())header.put("logo_base64",logo)
+   if(stamp.isNotBlank())header.put("stamp_base64",stamp)
    fields.forEach{(key,value)->header.put(key,value.trim())}
    apply(api.networkDeliveryDocument(session,site,activity,"document-profile-save",JSONObject().put("header",header)))
    message="En-tête enregistré."

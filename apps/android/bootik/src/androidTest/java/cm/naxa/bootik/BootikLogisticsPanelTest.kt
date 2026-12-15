@@ -92,4 +92,60 @@ class BootikLogisticsPanelTest {
   assertTrue(runCatching{bootikLogisticsDocuments(order,response(document("bc").put("order_id",UUID.randomUUID().toString())))}.isFailure)
   assertTrue(runCatching{bootikLogisticsDocuments(order,response(document("br").put("fiscal","false")))}.isFailure)
  }
+ @Test fun paperOptionAndServerVerifiedSigningStaySeparate(){
+  val source=document("bc").put("can_sign",true)
+  val no=source.getString("document_no")
+  val uri="bootik://verification/bon/$order/$no"
+  var record=source
+  var signedRequests=0
+  var verifyRequests=0
+  val client=api{p->
+   assertEquals(order,p.getString("order_id"))
+   when(p.getString("kind")){
+    "order-documents"->JSONObject().put("order_id",order).put("proof",JSONObject.NULL).put("billing",JSONObject.NULL)
+     .put("logistics_documents",JSONArray().put(record))
+    "logistics-sign"->{
+     assertEquals(no,p.getString("document_no"))
+     assertFalse(p.getBoolean("use_stamp"))
+     signedRequests++
+     record=JSONObject(record.toString()).put("can_sign",false).put("verification_uri",uri)
+      .put("signature",JSONObject().put("signed_at","2026-12-20T12:01:00Z").put("signer_name","Signataire témoin"))
+     record
+    }
+    "logistics-verify"->{assertEquals(no,p.getString("document_no"));verifyRequests++;record}
+    else->error("Unexpected gateway action")
+   }
+  }
+  rule.setContent{BootikTheme{Column(Modifier.verticalScroll(rememberScrollState())){BootikB2bDocuments(client,session,site,activity,order,false,"confirmed")}}}
+  tap("bootik-logistics-load")
+  tap("bootik-logistics-open-bc")
+  rule.onNodeWithTag("bootik-logistics-print").assertExists()
+  rule.onNodeWithTag("bootik-logistics-unsigned").assertExists()
+  rule.onNodeWithTag("bootik-logistics-qr").assertDoesNotExist()
+  tap("bootik-logistics-sign")
+  rule.runOnIdle{assertEquals(0,signedRequests)}
+  rule.onNodeWithTag("bootik-logistics-sign-confirm").assertIsEnabled().performClick()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-logistics-signed").fetchSemanticsNodes().size==1}
+  rule.onNodeWithText("Signataire : Signataire témoin").assertExists()
+  rule.onNodeWithTag("bootik-logistics-qr").assertDoesNotExist()
+  tap("bootik-logistics-include-qr")
+  rule.onNodeWithTag("bootik-logistics-qr").assertExists()
+  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-logistics-verify").fetchSemanticsNodes().size==1}
+  tap("bootik-logistics-verify")
+  rule.waitUntil(15000){rule.onAllNodesWithText("Signature vérifiée.").fetchSemanticsNodes().size==1}
+  rule.runOnIdle{assertEquals(1,signedRequests);assertEquals(1,verifyRequests)}
+  assertEquals(uri,bootikDocumentVerificationUri(record))
+  val bmp=requireNotNull(bootikDocumentQrBitmap(record))
+  try{
+   val rgb=IntArray(bmp.width*bmp.height)
+   bmp.getPixels(rgb,0,bmp.width,0,0,bmp.width,bmp.height)
+   val sourceImage=com.google.zxing.RGBLuminanceSource(bmp.width,bmp.height,rgb)
+   val decoded=com.google.zxing.qrcode.QRCodeReader().decode(com.google.zxing.BinaryBitmap(com.google.zxing.common.HybridBinarizer(sourceImage)))
+   assertEquals(uri,decoded.text)
+  }finally{bmp.recycle()}
+  assertNull(bootikDocumentVerificationUri(JSONObject(record.toString()).put("verification_uri",uri+"?token=should-not-appear")))
+  assertNull(bootikDocumentVerificationUri(JSONObject(record.toString()).removeSignature()))
+ }
+ private fun JSONObject.removeSignature():JSONObject{remove("signature");return this}
+
 }

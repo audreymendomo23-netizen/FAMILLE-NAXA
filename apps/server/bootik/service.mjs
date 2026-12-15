@@ -181,9 +181,10 @@ export function createBootikService(db,{now=Date.now,securityDb=/** @type {null|
   // Assigned delivery function or promoter rights are rechecked in SQL.
   if(action==='network-delivery-document'){
    if(!enableB2BDeliveryDocs)return reject(503);
-   if((['document-issue','logistics-issue'].includes(p.kind)&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue'].includes(p.kind))return reject();
-   if(p.kind==='document-profile-save'&&p.header&&Object.hasOwn(p.header,'logo_base64')&&p.header.logo_base64!==''){
-    const encoded=p.header.logo_base64;
+   if((['document-issue','logistics-issue'].includes(p.kind)&&Object.hasOwn(p,'fiscal')&&p.fiscal!==false)||!validId(p.activity_id)||!['route-options','route-create','route-add','route-view','proof-register','document-issue','order-documents','document-profile-read','document-profile-save','logistics-issue','logistics-sign','logistics-verify'].includes(p.kind))return reject();
+   if(p.kind==='document-profile-save'&&p.header)for(const field of ['logo_base64','stamp_base64']){
+    if(!Object.hasOwn(p.header,field)||p.header[field]==='')continue;
+    const encoded=p.header[field];
     if(typeof encoded!=='string'||encoded.length>16384||!(/^[A-Za-z0-9+/]+={0,2}$/).test(encoded))return reject();
     const bytes=Buffer.from(encoded,'base64');
     if(bytes.length<45||bytes.length>12288||bytes.toString('base64')!==encoded

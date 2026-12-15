@@ -96,7 +96,7 @@ class BootikApi internal constructor(private val endpoint:String,private val ins
 
  // No offline replay: the server owns delivered quantities and retry semantics.
  suspend fun networkDeliveryDocument(session:BootikSession,site:String,activity:String,action:String,fields:JSONObject=JSONObject()):JSONObject{
-  require(action in setOf("route-options","route-create","route-add","route-view","proof-register","document-issue","order-documents","logistics-issue","document-profile-read","document-profile-save"))
+  require(action in setOf("route-options","route-create","route-add","route-view","proof-register","document-issue","order-documents","logistics-issue","logistics-sign","logistics-verify","document-profile-read","document-profile-save"))
   require(action!="document-issue"||!fields.has("fiscal")||fields.opt("fiscal")==false){"Émission fiscale indisponible"}
   require(!fields.has("fiscal")||fields.opt("fiscal")==false){"Émission fiscale indisponible"}
   return operation(session,site,"network-delivery-document",JSONObject(fields.toString()).put("activity_id",activity).put("kind",action))
