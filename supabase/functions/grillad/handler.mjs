@@ -276,7 +276,10 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
   if(body.action==='sell_garnish_basket'){
    const p=body.payload;
    const line=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===3&&typeof x.item==='string'&&uuid.test(x.item)&&Number.isSafeInteger(x.qty)&&x.qty>=1&&x.qty<=1000000&&Number.isSafeInteger(x.price)&&x.price>=1&&x.price<=1000000000;
-   if(typeof body.event!=='string'||!uuid.test(body.event)||!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).some(k=>!['primary','sides','revision','received','method'].includes(k))||!line(p.primary)||!Array.isArray(p.sides)||p.sides.length>19||!p.sides.every(line)||!Number.isSafeInteger(p.revision)||p.revision<1||p.revision>2147483647||!Number.isSafeInteger(p.received)||p.received<1||(Object.hasOwn(p,'method')&&!['cash','mtn_momo','orange_money'].includes(p.method)))return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
+   const composition=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>['primary','sides','revision'].includes(k))&&line(x.primary)&&Array.isArray(x.sides)&&x.sides.length<=19&&x.sides.every(line)&&Number.isSafeInteger(x.revision)&&x.revision>=1&&x.revision<=2147483647;
+   if(typeof body.event!=='string'||!uuid.test(body.event)||!p||typeof p!=='object'||Array.isArray(p)||!Number.isSafeInteger(p.received)||p.received<1||(Object.hasOwn(p,'method')&&!['cash','mtn_momo','orange_money'].includes(p.method)))return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
+   const valid=Object.hasOwn(p,'compositions')?Object.keys(p).every(k=>['compositions','received','method'].includes(k))&&Array.isArray(p.compositions)&&p.compositions.length>=1&&p.compositions.length<=10&&p.compositions.every(composition)&&p.compositions.reduce((n,c)=>n+1+c.sides.length,0)<=20:Object.keys(p).every(k=>['primary','sides','revision','received','method'].includes(k))&&composition({primary:p.primary,sides:p.sides,revision:p.revision});
+   if(!valid)return reply(400,{error:'GRILLAD_GARNISH_INPUT'});
    return upstream(await post('/rest/v1/rpc/grillad_sell_garnish_basket',{...scope,p_event:body.event,p_payload:p},token));
   }
   // Configuration-only compatibility; the existing sale contract is unchanged.
@@ -300,7 +303,7 @@ const c=ctx.result;const parsed=parsePromoteurPaymentSms(body.sms,c.channel,leve
    return upstream(await post('/rest/v1/rpc/grillad_monthly_goal',{...scope,p_subject:body.subject,p_month:body.month,p_revision:write?body.revision:null,p_amount:write?body.amount:null,p_work_days:write?body.work_days:null,p_reason:write?body.reason:null},token));
   }
   if(body.action==='pilotage_status')return upstream(await post('/rest/v1/rpc/grillad_pilotage_status',scope,token));
-  if(body.action==='report'&&date.test(body.from)&&date.test(body.to)&&typeof body.network==='boolean'&&(body.family==null||['Porc','Poulet','Poisson','Brochettes','Omelettes'].includes(body.family))&&(body.actor==null||uuid.test(body.actor))&&(body.item==null||uuid.test(body.item)))return upstream(await post('/rest/v1/rpc/grillad_report',{...scope,p_from:body.from,p_to:body.to,p_network:body.network,p_family:body.family??null,p_actor:body.actor??null,p_item:body.item??null},token));
+  if(body.action==='report'&&date.test(body.from)&&date.test(body.to)&&typeof body.network==='boolean'&&(body.family==null||['Porc','Poulet','Poisson','Brochettes','Omelettes','Accompagnements'].includes(body.family))&&(body.actor==null||uuid.test(body.actor))&&(body.item==null||uuid.test(body.item)))return upstream(await post('/rest/v1/rpc/grillad_report',{...scope,p_from:body.from,p_to:body.to,p_network:body.network,p_family:body.family??null,p_actor:body.actor??null,p_item:body.item??null},token));
   if(body.action==='connect_deadline_policy'){
    const write=Object.hasOwn(body,'revision');
    if(write?(!Number.isSafeInteger(body.revision)||body.revision<0||body.revision>=2147483647||!Object.hasOwn(body,'minutes')||(body.minutes!==null&&(!Number.isSafeInteger(body.minutes)||body.minutes<1||body.minutes>240))):Object.hasOwn(body,'minutes'))return reply(400,{error:'GRILLAD_DEADLINE_INPUT'});
