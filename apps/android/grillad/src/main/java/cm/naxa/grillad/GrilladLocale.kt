@@ -475,5 +475,29 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Écart de caisse" -> if(locale=="en")"Cash difference" else key
  "Fonds" -> if(locale=="en")"Opening float" else key
  "Valider le panier" -> if(locale=="en")"Confirm basket" else key
+ "CA réalisé" -> if(locale=="en")"Actual revenue" else key
+ "Projection indicative" -> if(locale=="en")"Indicative projection" else key
+ "Données insuffisantes" -> if(locale=="en")"Insufficient data" else key
+ "Historique insuffisant" -> if(locale=="en")"Insufficient history" else key
+ "Services observés" -> if(locale=="en")"Observed services" else key
+ "Ruptures possibles" -> if(locale=="en")"Possible stockouts" else key
+ "Quantité estimée" -> if(locale=="en")"Estimated quantity" else key
+ "Préparation supplémentaire indicative" -> if(locale=="en")"Indicative additional preparation" else key
+ "Restant" -> if(locale=="en")"Remaining" else key
+ "Propriétaire" -> if(locale=="en")"Owner" else key
+ "Aucune notification non lue." -> if(locale=="en")"No unread notifications." else key
+ "Version" -> if(locale=="en")"Version" else key
+ "Provisoire — caisse ou pointage non clôturé" -> if(locale=="en")"Provisional — cash register or attendance not closed" else key
+ "Service clôturé — données confirmées uniquement" -> if(locale=="en")"Closed service — confirmed data only" else key
+ "Marge indicative" -> if(locale=="en")"Indicative margin" else key
+ "Préparé" -> if(locale=="en")"Prepared" else key
+ "Vendu" -> if(locale=="en")"Sold" else key
+ "Ajustements" -> if(locale=="en")"Adjustments" else key
+ "Caisses ouvertes" -> if(locale=="en")"Open cash registers" else key
+ "Arrivées sans départ" -> if(locale=="en")"Check-ins without checkout" else key
+ "Direct" -> if(locale=="en")"Direct" else key
+ "CA" -> if(locale=="en")"Revenue" else key
+ "Réf." -> if(locale=="en")"Ref." else key
+ "Préparations suggérées" -> if(locale=="en")"Suggested preparations" else key
  else -> key
 }
