@@ -39,3 +39,11 @@ test('foreign organization or wrong role receipts cannot be accepted',async()=>{
   await assert.rejects(delegateEmployee(req,auth,{ready:async()=>true,issue:async()=>foreign}),/DELEGATION_REVIEW_REQUIRED/);
  }
 });
+
+test('UUID case aliases cannot bypass self-delegation or duplicate site guards',async()=>{
+ const site='abcdef12-0000-4000-8000-000000000001',actor='abcdef12-0000-4000-8000-000000000002';
+ const authority={...auth,actor,plan:'grillad_premium_month',sites:[site,site.toUpperCase()]};
+ assert.throws(()=>validateDelegation({...req,sites:[site,site.toUpperCase()]},authority),/SITE_DENIED/);
+ const input={...req,sites:[site]};
+ await assert.rejects(delegateEmployee(input,authority,{ready:async()=>true,issue:async c=>({event:c.event,org:c.org,role:c.role,user:actor.toUpperCase(),status:'active',sites:c.sites})}),/DELEGATION_REVIEW_REQUIRED/);
+});
