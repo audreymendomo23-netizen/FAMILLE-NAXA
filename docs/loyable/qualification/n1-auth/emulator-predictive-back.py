@@ -67,7 +67,7 @@ def main(nonce, ready):
         adb("emu", "event", "send", *items, "0:0:0")
 
     def release():
-        ev("3:47:0", "3:57:-1", "1:330:0")
+        ev("3:47:0", "3:58:0", "3:57:-1", "1:330:0")
 
     def drag(a, b, n):
         for i in range(1, n+1):
@@ -96,13 +96,13 @@ def main(nonce, ready):
                 active = round_
                 centre_x = round((xmin + xmax) / 2)
                 centre_y = round((ymin + ymax) / 2)
-                ev("3:47:0", "3:57:1", f"3:53:{centre_x}", f"3:54:{centre_y}", "1:330:1")
+                ev("3:47:0", "3:57:1", "3:58:64", f"3:53:{centre_x}", f"3:54:{centre_y}", "1:330:1")
                 time.sleep(0.08)
                 release()
                 active = None
             elif phase == "start":
                 active = round_
-                ev("3:47:0", "3:57:1", f"3:53:{x0}", f"3:54:{y}", "1:330:1")
+                ev("3:47:0", "3:57:1", "3:58:64", f"3:53:{x0}", f"3:54:{y}", "1:330:1")
                 drag(x0, end, 8)
                 print(f"{TOUCH} round={round_} held=true", flush=True)
             else:

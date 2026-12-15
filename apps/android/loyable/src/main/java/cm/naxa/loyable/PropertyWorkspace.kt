@@ -54,6 +54,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
  val reference=mutableStateOf("")
  val neighborhood=mutableStateOf("")
  val neighborhoodFilter=mutableStateOf("")
+ val inventorySearch=mutableStateOf("")
  val buildingSite=mutableStateOf("")
  val buildingName=mutableStateOf("")
  val buildingAddress=mutableStateOf("")
@@ -181,12 +182,24 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   val copy=propertyCopy
   val units=rows("units")
   val sites=rows("sites")
+  var inventorySearch by draft.inventorySearch
+  val inventoryCopy=when(locale){
+   "en"->listOf("Search properties","No matching properties","Clear filters","Properties shown")
+   "ar"->listOf("البحث عن مسكن","لا توجد مساكن مطابقة","مسح عوامل التصفية","المساكن المعروضة")
+   "ff-CM"->listOf("Yiylo suudu","Alaa suudu yahduɗo","Momtu ceerndirɗe","Suuɗi kolliraaɗi")
+   else->listOf("Rechercher un logement","Aucun logement ne correspond à la recherche","Effacer les filtres","Logements affichés")
+  }
+  val siteNames=sites.associate{it.getString("id") to it.optString("name")}
+  val search=inventorySearch.trim()
+  val filtersActive=search.isNotEmpty()||neighborhoodFilter.isNotBlank()
   val profiles=rows("unit_profiles").associateBy{it.getString("unit_id")}
   val areas=profiles.values.map{it.optString("neighborhood").trim()}.filter{it.isNotBlank()}.distinct().sorted()
   val filters=listOf("" to areaCopy[2],"__none__" to areaCopy[3])+areas.map{"area:"+it to it}
   val filtered=units.filter{unitRow->
    val neighborhood=profiles[unitRow.getString("id")]?.optString("neighborhood")?.trim().orEmpty()
-   neighborhoodFilter.isBlank() || if(neighborhoodFilter=="__none__")neighborhood.isBlank() else neighborhoodFilter=="area:"+neighborhood
+   val matchesNeighborhood=neighborhoodFilter.isBlank() || if(neighborhoodFilter=="__none__")neighborhood.isBlank() else neighborhoodFilter=="area:"+neighborhood
+   val siteName=siteNames[unitRow.optString("site_id")].orEmpty()
+   matchesNeighborhood&&(search.isEmpty()||listOf(unitRow.optString("label"),siteName,neighborhood).any{it.contains(search,ignoreCase=true)})
   }
   var filterOpen by remember{mutableStateOf(false)}
   var renameOpen by remember{mutableStateOf(false)}
@@ -194,6 +207,13 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
   LivingSectionTitle(copy[3],compact=true)
   Column(Modifier.fillMaxWidth().testTag("owner-property-inventory"),verticalArrangement=Arrangement.spacedBy(8.dp)){
    if(units.isNotEmpty()){
+    OutlinedTextField(inventorySearch,{inventorySearch=it.take(120)},singleLine=true,enabled=!busy,label={Text(inventoryCopy[0])},
+     modifier=Modifier.fillMaxWidth().testTag("owner-property-search"))
+    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+     Text(inventoryCopy[3]+" : "+filtered.size+" / "+units.size,Modifier.weight(1f).testTag("owner-property-visible-count"),style=MaterialTheme.typography.bodySmall)
+     if(filtersActive)TextButton(enabled=!busy,onClick={inventorySearch="";neighborhoodFilter=""},
+      modifier=Modifier.heightIn(min=48.dp).testTag("owner-property-clear-filters")){Text(inventoryCopy[2])}
+    }
     Box(Modifier.fillMaxWidth()){
      OutlinedButton(enabled=!busy,onClick={filterOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("owner-property-neighborhood")){
       Text(areaCopy[1]+" : "+(filters.firstOrNull{it.first==neighborhoodFilter}?.second?:areaCopy[2]))
@@ -204,7 +224,7 @@ internal class PropertyWorkspaceDraft(initialTab:Int){
     }
    }
    if(filtered.isEmpty())LivingRecord(Modifier.testTag("owner-property-empty")){
-    Text(copy[if(units.isEmpty())4 else 5],style=MaterialTheme.typography.titleMedium)
+    Text(if(units.isEmpty())copy[4] else if(search.isNotEmpty())inventoryCopy[1] else copy[5],style=MaterialTheme.typography.titleMedium)
    }
    filtered.forEach{unitRow->
     val id=unitRow.getString("id")

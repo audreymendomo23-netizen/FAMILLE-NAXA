@@ -10,6 +10,12 @@ Accueil reconstruit autour des décisions immédiates : quittances et ajout de b
 
 Cette passe traite la composition de B01 et L01, pas l'ensemble du registre. Les assertions Android demandent les deux actions au-dessus de la barre. Captures, navigation, interaction réelle et conformité aux références restent à constater sur le candidat avant de déclarer ces entrées qualifiées.
 
+## Passe Android : patrimoine et justificatifs
+
+Patrimoine : filtre local sur les biens déjà autorisés, recherche logement / site / quartier, compteur réel des résultats, retour à la liste complète en un geste. Justificatifs : période et identifiant officiel plus faciles à repérer, source des données inchangée, aperçu locataire protégé et téléchargement/partage inchangés. Les états vide, échec et accès existants restent distincts. Pas de nouveaux tarifs, données, photos ni droits.
+
+Recette du retour Marketplace : le dernier relevé de l’accueil était à 11/12, avec un toucher témoin non reçu. Le candidat essaie une autre association du périphérique tactile du seul émulateur de CI et envoie une pression explicite. Aucune assertion de sécurité, progression, annulation ou validation n’est retirée. La réussite de la recette et le rendu des deux nouveaux écrans restent à constater sur ce candidat.
+
 ## Lots et critères communs
 
 - A : accès, sécurité, expiration, langues.

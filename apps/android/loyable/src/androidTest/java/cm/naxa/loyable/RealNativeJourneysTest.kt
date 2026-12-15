@@ -488,6 +488,12 @@ class RealNativeJourneysTest{
   visible("Studio Android")
   val unit=first("units")
   rule.onNodeWithTag("owner-property-unit-"+unit).assertExists()
+  fill("owner-property-search","zz_aucun_bien_fixture_zz")
+  rule.onNodeWithTag("owner-property-unit-"+unit).assertDoesNotExist()
+  rule.onNodeWithTag("owner-property-visible-count").assertTextContains("0 / 1",substring=true)
+  rule.onNodeWithTag("owner-property-clear-filters").performScrollTo().assertIsDisplayed().performClick()
+  rule.onNodeWithTag("owner-property-unit-"+unit).assertExists()
+
   click("Baux");rule.onNodeWithTag("owner-lease-submit").assertIsNotEnabled();chooseFrom("owner-lease-unit",unit);chooseFrom("owner-lease-tenant",p.getString("membership"));fill("property-field-11","2026-12-01");fill("property-field-12","2027-11-30");fill("property-field-13","50000");click("Créer le bail");visible("Enregistré")
   val lease=first("leases");click("Loyers");chooseFrom("owner-due-lease",lease);fill("property-field-16","2026-12-05");click("Créer l’échéance");visible("Enregistré")
   val due=first("dues");click("Encaissements");selectCollection(due);fill("property-field-19","20000");fill("property-field-20","ANDROID-RENT-01")
@@ -680,6 +686,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    .first{it.getString("lookup_id")==q.getString("lookup_id")}}
   rule.runOnIdle{receiptPreview.value=tenantReceipt}
   rule.onNodeWithTag("living-receipt-story-open").assertIsDisplayed().performClick()
+  rule.onNodeWithTag("living-receipt-story-identity").assertIsDisplayed()
   readyTag("receipt-detail-download-pdf")
   rule.onNodeWithTag("receipt-detail-download-pdf").assertIsDisplayed().assertHasClickAction()
   rule.onNodeWithTag("receipt-detail-share-pdf").assertIsDisplayed().assertHasClickAction()
