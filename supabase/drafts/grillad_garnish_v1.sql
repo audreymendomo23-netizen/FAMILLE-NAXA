@@ -115,4 +115,77 @@ create function public.grillad_sell_garnish_basket(p_org uuid,p_site uuid,p_even
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.sell_garnish_basket(p_org,p_site,p_event,p_payload)$fn$;
 revoke all on function grillad_private.sell_garnish_basket(uuid,uuid,uuid,jsonb),public.grillad_sell_garnish_basket(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function grillad_private.sell_garnish_basket(uuid,uuid,uuid,jsonb),public.grillad_sell_garnish_basket(uuid,uuid,uuid,jsonb) to authenticated;
+-- QR association validation: one explicitly composed primary per order, no price override.
+create function grillad_private.validate_qr_garnish(p_link uuid,p_org uuid,p_site uuid,p_lines jsonb) returns void
+language plpgsql security definer set search_path=pg_catalog as $fn$
+declare main jsonb;rule jsonb;side jsonb;primary_id uuid;side_id uuid;v grillad_private.garnish_rule_versions%rowtype;q bigint;actual bigint;seen uuid[]:='{}';
+begin
+ if (select count(*) from jsonb_array_elements(p_lines) z where z?'garnish_revision' or z?'garnish_sides')<>1 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ select z into main from jsonb_array_elements(p_lines) z where z?'garnish_revision' or z?'garnish_sides';
+ if jsonb_typeof(main->'garnish_revision') is distinct from 'number' or jsonb_typeof(main->'garnish_sides') is distinct from 'array' or (main->>'garnish_revision') !~ '^[0-9]{1,10}$' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ if jsonb_array_length(main->'garnish_sides')>19 or (main->>'garnish_revision')::bigint not between 1 and 2147483647 then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ primary_id:=(main->>'item')::uuid;q:=(main->>'qty')::bigint;
+ if q is null or q not between 1 and 1000 or not exists(select 1 from grillad_private.items where org=p_org and site=p_site and id=primary_id and active and family in ('Porc','Poulet','Poisson','Brochettes','Omelettes')) then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-garnish:'||p_org||':'||p_site||':'||primary_id,0));
+ select * into v from grillad_private.garnish_rule_versions where org=p_org and site=p_site and primary_item=primary_id order by revision desc limit 1;
+ if v.revision is distinct from (main->>'garnish_revision')::integer then raise exception 'GRILLAD_GARNISH_CONFLICT' using errcode='40001';end if;
+ for side in select value from jsonb_array_elements(main->'garnish_sides') loop
+  if jsonb_typeof(side) is distinct from 'string' then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+  side_id:=(side#>>'{}')::uuid;
+  if side_id=primary_id or side_id=any(seen) or not exists(select 1 from jsonb_array_elements(v.rules) e where (e->>'item')::uuid=side_id) or not exists(select 1 from grillad_private.connect_catalog c join grillad_private.items i on i.id=c.item and i.org=c.org and i.site=c.site where c.link=p_link and i.org=p_org and i.site=p_site and i.id=side_id and i.active and i.family='Accompagnements') or (select count(*) from jsonb_array_elements(p_lines) z where z->>'item'=side_id::text)<>1 then raise exception 'GRILLAD_GARNISH_INCOMPATIBLE' using errcode='22023';end if;
+  seen:=array_append(seen,side_id);
+ end loop;
+ for rule in select value from jsonb_array_elements(v.rules) loop
+  actual:=0;
+  if (rule->>'item')::uuid=any(seen) then select (z->>'qty')::bigint into actual from jsonb_array_elements(p_lines) z where z->>'item'=rule->>'item';end if;
+  if actual is null or actual<q*(rule->>'min')::bigint or actual>q*(rule->>'max')::bigint then raise exception 'GRILLAD_GARNISH_QUANTITY' using errcode='22023';end if;
+ end loop;
+ -- Explicit compositions use only their own lines; no ambiguous allocation of extra quantities.
+ if jsonb_array_length(p_lines)<>1+cardinality(seen) then raise exception 'GRILLAD_GARNISH_INPUT' using errcode='22023';end if;
+end $fn$;
+revoke all on function grillad_private.validate_qr_garnish(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+create or replace function grillad_private.connect_public_catalog(p_hash text) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
+declare l grillad_private.connect_links%rowtype;v jsonb;
+begin
+ l:=grillad_private.connect_qr(p_hash);
+ select coalesce(jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'family',i.family,'price',i.price,'available',i.prepared-i.sold-i.connect_reserved>0,'variant_revision',coalesce(vr.revision,0),'attributes',coalesce(vr.attributes,'{}'::jsonb),'garnish_revision',coalesce(gr.revision,0),'garnish_options',coalesce((select jsonb_agg(jsonb_build_object('item',e->>'item','min',e->'min','max',e->'max','published',exists(select 1 from grillad_private.connect_catalog cc join grillad_private.items si on si.id=cc.item and si.org=cc.org and si.site=cc.site where cc.link=l.id and si.id=(e->>'item')::uuid and si.active and si.family='Accompagnements')) order by e->>'item') from jsonb_array_elements(gr.rules) e),'[]'::jsonb)) order by i.name),'[]'::jsonb) into v from grillad_private.connect_catalog c join grillad_private.items i on i.id=c.item and i.org=c.org and i.site=c.site left join grillad_private.menu_variants vr on vr.item=i.id and vr.org=i.org and vr.site=i.site left join lateral (select revision,rules from grillad_private.garnish_rule_versions g where g.org=i.org and g.site=i.site and g.primary_item=i.id order by revision desc limit 1) gr on true where c.link=l.id and i.active;
+ return jsonb_build_object('merchant','GRILLAD','currency','FCFA','payment','separate_cash_candidate','items',v);
+end $$;
+create or replace function grillad_private.connect_submit(p_hash text,p_order uuid,p_lines jsonb) returns jsonb language plpgsql security definer set search_path=pg_catalog as $$
+declare l grillad_private.connect_links%rowtype;o grillad_private.connect_orders%rowtype;i grillad_private.items%rowtype;line jsonb;item_id uuid;vr grillad_private.menu_variants%rowtype;q bigint;t bigint:=0;
+begin
+ l:=grillad_private.connect_qr(p_hash);
+ if p_order is null or p_lines is null or jsonb_typeof(p_lines)<>'array' or jsonb_array_length(p_lines) not between 1 and 20 or octet_length(p_lines::text)>10000 then raise exception 'GRILLAD_ORDER' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended(l.org::text||':'||l.site::text,0));
+ l:=grillad_private.connect_qr(p_hash);
+ select * into o from grillad_private.connect_orders where id=p_order;
+ if found then
+  if o.link<>l.id or o.request<>p_lines then raise exception 'GRILLAD_REPLAY_CONFLICT' using errcode='22023';end if;
+  return jsonb_build_object('id',o.id,'status',o.status,'total',o.total);
+ end if;
+ -- Explicit composition metadata is attached only to its primary line. Legacy independent orders remain unchanged.
+ if exists(select 1 from jsonb_array_elements(p_lines) z where z?'garnish_revision' or z?'garnish_sides') then
+  perform grillad_private.validate_qr_garnish(l.id,l.org,l.site,p_lines);
+ end if;
+ -- Abuse guard on unconfirmed QR requests, not a commercial point/seller limit.
+ if (select count(*) from grillad_private.connect_orders where link=l.id and status='submitted')>=50 or (select count(*) from grillad_private.connect_orders where link=l.id and created_at>now()-interval '1 minute')>=10 then raise exception 'GRILLAD_QUEUE_BUSY' using errcode='22023';end if;
+ for line in select value from jsonb_array_elements(p_lines) loop
+  item_id:=(line->>'item')::uuid;q:=(line->>'qty')::bigint;
+  if q is null or q not between 1 and 1000 or (select count(*) from jsonb_array_elements(p_lines) z where z->>'item'=item_id::text)<>1 then raise exception 'GRILLAD_ORDER_LINE' using errcode='22023';end if;
+  select x.* into i from grillad_private.items x join grillad_private.connect_catalog c on c.item=x.id and c.org=x.org and c.site=x.site where c.link=l.id and x.id=item_id and x.active;
+  if not found or q>i.prepared-i.sold-i.connect_reserved then raise exception 'GRILLAD_NOT_AVAILABLE' using errcode='22023';end if;
+  select * into vr from grillad_private.menu_variants where item=i.id and org=l.org and site=l.site;
+  if coalesce(vr.revision,0)>0 then
+   if jsonb_typeof(line->'variant_revision') is distinct from 'number' or line->>'variant_revision' is distinct from vr.revision::text or line->'attributes' is distinct from vr.attributes then raise exception 'MENU_VARIANT_STALE' using errcode='22023';end if;
+  elsif (line ? 'variant_revision' and line->>'variant_revision' is distinct from '0') or (line ? 'attributes' and line->'attributes' is distinct from '{}'::jsonb) then raise exception 'MENU_VARIANT_INVALID' using errcode='22023';end if;
+  t:=t+q*i.price;
+ end loop;
+ insert into grillad_private.connect_orders(id,link,org,site,request,total) values(p_order,l.id,l.org,l.site,p_lines,t);
+ for line in select value from jsonb_array_elements(p_lines) loop
+  item_id:=(line->>'item')::uuid;q:=(line->>'qty')::bigint;
+  select * into i from grillad_private.items where id=item_id and org=l.org and site=l.site;
+  insert into grillad_private.connect_lines values(p_order,l.org,l.site,i.id,q,i.price,i.cost);
+ end loop;
+ return jsonb_build_object('id',p_order,'status','submitted','total',t,'reserved',false);
+end $$;
 commit;
