@@ -17,7 +17,7 @@ revoke all on grillad_private.monthly_goal_versions from public,anon,authenticat
 -- Manager can read only within the existing active site scope. Explicit site target is not additive to seller targets.
 create function grillad_private.monthly_goal(p_org uuid,p_site uuid,p_subject text,p_month date,p_revision integer default null,p_amount bigint default null,p_work_days date[] default null,p_reason text default null)
 returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
-declare r text;actor_id uuid;v grillad_private.monthly_goal_versions%rowtype;last_day date;today date;d date;lo timestamptz;hi timestamptz;actual bigint;series jsonb:='[]'::jsonb;total bigint:=0;known boolean:=true;remaining_days integer;remaining bigint;future_target bigint;summary jsonb;complete boolean;past_complete boolean:=true;days date[];
+declare r text;actor_id uuid;v grillad_private.monthly_goal_versions%rowtype;last_day date;today date;d date;lo timestamptz;hi timestamptz;actual bigint;series jsonb:='[]'::jsonb;total bigint:=0;known boolean:=true;remaining_days integer;remaining bigint;future_target bigint;summary jsonb;complete boolean;past_complete boolean:=true;days date[];prior_total bigint:=0;prior_known boolean:=true;today_days integer;today_target bigint;
 begin
  r:=grillad_private.scope(p_org,p_site);
  if p_month is null or p_month<>date_trunc('month',p_month::timestamp)::date or p_month<date '2020-01-01' or p_month>date '2100-01-01' or p_subject is null then raise exception 'GRILLAD_GOAL_INPUT' using errcode='22023';end if;
@@ -59,15 +59,18 @@ begin
    select data into summary from grillad_private.daily_summary where org=p_org and site=p_site and service_day=d order by version desc limit 1;
    complete:=d<today and summary is not null and summary->>'provisional'='false';
    total:=total+actual;
-  elsif d<=today then known:=false;
+   if d<today then prior_total:=prior_total+actual;end if;
+  elsif d<=today then known:=false;if d<today then prior_known:=false;end if;
   end if;
   if d<today and not complete then past_complete:=false;end if;
   series:=series||jsonb_build_array(jsonb_build_object('day',d,'working',coalesce(d=any(v.work_days),false),'actual',actual,'closed',complete));
  end loop;
+ today_days:=coalesce((select count(*) from unnest(v.work_days) x where x>=today),0);
+ today_target:=case when prior_known and v.revision is not null and today=any(v.work_days) and today_days>0 then ceil(greatest(0,v.amount-prior_total)::numeric/today_days)::bigint else null end;
  remaining_days:=coalesce((select count(*) from unnest(v.work_days) x where x>today),0);
  remaining:=case when known and v.revision is not null then greatest(0,v.amount-total) else null end;
  future_target:=case when remaining_days>0 and remaining is not null then ceil(remaining::numeric/remaining_days)::bigint else null end;
- return jsonb_build_object('subject',p_subject,'month',p_month,'revision',coalesce(v.revision,0),'amount',v.amount,'work_days',v.work_days,'service_day',today,'confirmed_actual',case when known then total else null end,'remaining',remaining,'next_working_days',remaining_days,'next_target_indicative',future_target,'past_services_confirmed',past_complete,'days',series,'basis','server_confirmed_sales_only','projection_only',true);
+ return jsonb_build_object('subject',p_subject,'month',p_month,'revision',coalesce(v.revision,0),'amount',v.amount,'work_days',v.work_days,'service_day',today,'confirmed_actual',case when known then total else null end,'remaining',remaining,'today_target_indicative',today_target,'next_working_days',remaining_days,'next_target_indicative',future_target,'past_services_confirmed',past_complete,'days',series,'basis','server_confirmed_sales_only','projection_only',true);
 end $fn$;
 create function public.grillad_monthly_goal(p_org uuid,p_site uuid,p_subject text,p_month date,p_revision integer default null,p_amount bigint default null,p_work_days date[] default null,p_reason text default null)
 returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.monthly_goal(p_org,p_site,p_subject,p_month,p_revision,p_amount,p_work_days,p_reason)$fn$;
@@ -103,6 +106,61 @@ create table grillad_private.compensation_rule_versions(
 alter table grillad_private.financial_policy_versions enable row level security;
 alter table grillad_private.compensation_rule_versions enable row level security;
 revoke all on grillad_private.financial_policy_versions,grillad_private.compensation_rule_versions from public,anon,authenticated;
--- Finance/compensation write/read RPCs and payable journal deliberately withheld until ACL,
--- historical effective dates, double-imputation and independent liquidity reconciliation tests pass.
+-- Configuration RPCs are candidate only; payment and payable ledger remain separate.
+create function grillad_private.financial_policy(p_org uuid,p_site uuid,p_revision integer default null,p_rule jsonb default null)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare v grillad_private.financial_policy_versions%rowtype;d date;personal integer;reinvest integer;reserve integer;tax integer;capital bigint;bills bigint;reason text;
+begin
+ if grillad_private.scope(p_org,p_site)<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_revision is not null then
+  if p_revision<0 or jsonb_typeof(p_rule) is distinct from 'object' or (select count(*) from jsonb_object_keys(p_rule))<>8 or not(p_rule ?& array['effective_from','personal_bp','reinvest_bp','reserve_bp','tax_bp','working_capital_min','bills_reserve','reason']) then raise exception 'GRILLAD_FINANCE_INPUT' using errcode='22023';end if;
+  if exists(select 1 from unnest(array['personal_bp','reinvest_bp','reserve_bp','tax_bp','working_capital_min','bills_reserve']) k where jsonb_typeof(p_rule->k) is distinct from 'number' or (p_rule->>k) !~ '^[0-9]{1,10}$') or jsonb_typeof(p_rule->'reason') is distinct from 'string' or jsonb_typeof(p_rule->'effective_from') is distinct from 'string' then raise exception 'GRILLAD_FINANCE_INPUT' using errcode='22023';end if;
+  d:=(p_rule->>'effective_from')::date;personal:=(p_rule->>'personal_bp')::integer;reinvest:=(p_rule->>'reinvest_bp')::integer;reserve:=(p_rule->>'reserve_bp')::integer;tax:=(p_rule->>'tax_bp')::integer;capital:=(p_rule->>'working_capital_min')::bigint;bills:=(p_rule->>'bills_reserve')::bigint;reason:=btrim(p_rule->>'reason');
+  if d<(now() at time zone 'Africa/Douala')::date or d>date '2100-01-01' or personal not between 0 and 10000 or reinvest not between 0 and 10000 or reserve not between 0 and 10000 or tax not between 0 and 10000 or personal+reinvest+reserve+tax>10000 or capital not between 0 and 1000000000 or bills not between 0 and 1000000000 or length(reason) not between 1 and 300 then raise exception 'GRILLAD_FINANCE_INPUT' using errcode='22023';end if;
+  perform pg_advisory_xact_lock(hashtextextended('grillad-finance:'||p_org||':'||p_site,0));
+  if grillad_private.scope(p_org,p_site)<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  select * into v from grillad_private.financial_policy_versions where org=p_org and site=p_site order by revision desc limit 1;
+  if coalesce(v.revision,0)<>p_revision then raise exception 'GRILLAD_FINANCE_CONFLICT' using errcode='40001';end if;
+  insert into grillad_private.financial_policy_versions values(p_org,p_site,coalesce(v.revision,0)+1,d,personal,reinvest,reserve,tax,capital,bills,reason,auth.uid(),now()) returning * into v;
+ else
+  if p_rule is not null then raise exception 'GRILLAD_FINANCE_INPUT' using errcode='22023';end if;
+  select * into v from grillad_private.financial_policy_versions where org=p_org and site=p_site order by revision desc limit 1;
+ end if;
+ return jsonb_build_object('revision',coalesce(v.revision,0),'rule',case when v.revision is null then null else to_jsonb(v)-'org'-'site'-'revision'-'changed_by'-'changed_at' end,'configuration_only',true);
+end $fn$;
+create function public.grillad_financial_policy(p_org uuid,p_site uuid,p_revision integer default null,p_rule jsonb default null)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.financial_policy(p_org,p_site,p_revision,p_rule)$fn$;
+revoke all on function grillad_private.financial_policy(uuid,uuid,integer,jsonb),public.grillad_financial_policy(uuid,uuid,integer,jsonb) from public,anon,authenticated;
+grant execute on function grillad_private.financial_policy(uuid,uuid,integer,jsonb),public.grillad_financial_policy(uuid,uuid,integer,jsonb) to authenticated;
+
+create function grillad_private.compensation_rule(p_org uuid,p_site uuid,p_employee uuid,p_revision integer default null,p_rule jsonb default null)
+returns jsonb language plpgsql security definer set search_path=pg_catalog as $fn$
+declare r text;v grillad_private.compensation_rule_versions%rowtype;d date;fixed bigint;period text;basis text;bp integer;per_item bigint;bonus bigint;reason text;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if r<>'owner' and p_employee is distinct from auth.uid() then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_employee is null or not exists(select 1 from famille_core.memberships m join famille_core.role_assignments a on a.membership_id=m.id and a.app_id=m.app_id and a.organization_id=m.organization_id
+ where m.user_id=p_employee and m.organization_id=p_org and m.app_id=famille_core.current_app_id() and m.status='active' and a.location_id=p_site and a.role_code in ('seller','manager') and a.status='active' and a.starts_at<=now() and (a.expires_at is null or a.expires_at>now())) then raise exception 'GRILLAD_ACTOR_DENIED' using errcode='42501';end if;
+ if p_revision is not null then
+  if r<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  if p_revision<0 or jsonb_typeof(p_rule) is distinct from 'object' or (select count(*) from jsonb_object_keys(p_rule))<>8 or not(p_rule ?& array['effective_from','fixed_amount','fixed_period','commission_basis','commission_bp','per_item_amount','objective_bonus','reason']) then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+  if exists(select 1 from unnest(array['fixed_amount','commission_bp','per_item_amount','objective_bonus']) k where jsonb_typeof(p_rule->k) is distinct from 'number' or (p_rule->>k) !~ '^[0-9]{1,10}$') or exists(select 1 from unnest(array['effective_from','fixed_period','commission_basis','reason']) k where jsonb_typeof(p_rule->k) is distinct from 'string') then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+  d:=(p_rule->>'effective_from')::date;fixed:=(p_rule->>'fixed_amount')::bigint;period:=p_rule->>'fixed_period';basis:=p_rule->>'commission_basis';bp:=(p_rule->>'commission_bp')::integer;per_item:=(p_rule->>'per_item_amount')::bigint;bonus:=(p_rule->>'objective_bonus')::bigint;reason:=btrim(p_rule->>'reason');
+  if d<(now() at time zone 'Africa/Douala')::date or d>date '2100-01-01' or fixed not between 0 and 1000000000 or period not in ('day','week','month') or basis not in ('confirmed_revenue','known_margin','per_item') or bp not between 0 and 10000 or per_item not between 0 and 1000000000 or bonus not between 0 and 1000000000 or length(reason) not between 1 and 300 or (basis='per_item' and bp<>0) or (basis<>'per_item' and per_item<>0) then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+  perform pg_advisory_xact_lock(hashtextextended('grillad-compensation:'||p_org||':'||p_site||':'||p_employee,0));
+  if grillad_private.scope(p_org,p_site)<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=p_employee order by revision desc limit 1;
+  if coalesce(v.revision,0)<>p_revision then raise exception 'GRILLAD_COMPENSATION_CONFLICT' using errcode='40001';end if;
+  insert into grillad_private.compensation_rule_versions values(p_org,p_site,p_employee,coalesce(v.revision,0)+1,d,fixed,period,basis,bp,per_item,bonus,reason,auth.uid(),now()) returning * into v;
+ else
+  if p_rule is not null then raise exception 'GRILLAD_COMPENSATION_INPUT' using errcode='22023';end if;
+  select * into v from grillad_private.compensation_rule_versions where org=p_org and site=p_site and employee=p_employee order by revision desc limit 1;
+ end if;
+ return jsonb_build_object('revision',coalesce(v.revision,0),'rule',case when v.revision is null then null else to_jsonb(v)-'org'-'site'-'employee'-'revision'-'changed_by'-'changed_at' end,'configuration_only',true);
+end $fn$;
+create function public.grillad_compensation_rule(p_org uuid,p_site uuid,p_employee uuid,p_revision integer default null,p_rule jsonb default null)
+returns jsonb language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.compensation_rule(p_org,p_site,p_employee,p_revision,p_rule)$fn$;
+revoke all on function grillad_private.compensation_rule(uuid,uuid,uuid,integer,jsonb),public.grillad_compensation_rule(uuid,uuid,uuid,integer,jsonb) from public,anon,authenticated;
+grant execute on function grillad_private.compensation_rule(uuid,uuid,uuid,integer,jsonb),public.grillad_compensation_rule(uuid,uuid,uuid,integer,jsonb) to authenticated;
+-- No payable journal, payroll, cash movement or automatic distribution here.
 commit;
