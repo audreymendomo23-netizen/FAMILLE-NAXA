@@ -18,6 +18,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -39,10 +42,23 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  else->1
 }
 
-@Composable internal fun GrilladHomePhoto(tr:(String)->String){
+// Decorative background only: foreground text, controls and scroll geometry never move.
+internal fun grilladEditorialParallax(scrollPx:Float,heightPx:Float):Float =
+ if(heightPx>0f) (scrollPx.coerceAtLeast(0f)*.12f).coerceAtMost(heightPx*.06f) else 0f
+
+@Composable internal fun GrilladHomePhoto(tr:(String)->String,pageScroll:ScrollState?=null){
  val c=MaterialTheme.colorScheme
+ val motion=grilladDecorativeMotion()
  Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.fillMaxWidth().height(grilladEditorialHeroHeight()).clip(MaterialTheme.shapes.extraLarge),contentScale=ContentScale.Crop)
+  Box(Modifier.fillMaxWidth().height(grilladEditorialHeroHeight()).clip(MaterialTheme.shapes.extraLarge).testTag("grillad.home.editorial.hero")){
+   Image(painterResource(R.drawable.grillad_atelier_service),contentDescription=null,modifier=Modifier.matchParentSize().graphicsLayer{
+    // Overscan is restricted to the ambient photo; no product photo is cropped.
+    val active=motion&&pageScroll!=null
+    scaleX=if(active)1.14f else 1f
+    scaleY=scaleX
+    translationY=if(active)grilladEditorialParallax(pageScroll?.value?.toFloat()?:0f,size.height) else 0f
+   },contentScale=ContentScale.Crop)
+  }
   Text(tr("Votre activité, en un coup d’œil"),style=MaterialTheme.typography.headlineSmall,color=c.onSurface)
  }
 }
@@ -145,9 +161,9 @@ internal fun grilladItemColumns(width:Float,fontScale:Float):Int=when{
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
   Text(tr("Quantité"),style=MaterialTheme.typography.titleMedium)
   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
-   OutlinedButton({onChange(((quantity?:0L)-1L).coerceAtLeast(0L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&quantity!=null&&quantity>0,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("−")}
+   OutlinedButton({onChange(((quantity?:0L)-1L).coerceAtLeast(0L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&quantity!=null&&quantity>0,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).semantics{contentDescription=tr("Diminuer la quantité")}){Text("−")}
    OutlinedTextField(value,onChange,modifier=Modifier.weight(1f),singleLine=true,label={Text(tr("Quantité"))},enabled=enabled,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=if(allowSigned)androidx.compose.ui.text.input.KeyboardType.Text else androidx.compose.ui.text.input.KeyboardType.Number))
-   OutlinedButton({onChange(((quantity?:0L)+1L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&(quantity?:0L)<1000000,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp)){Text("+")}
+   OutlinedButton({onChange(((quantity?:0L)+1L).toString());haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)},enabled=enabled&&(quantity?:0L)<1000000,modifier=Modifier.sizeIn(minWidth=48.dp,minHeight=48.dp).semantics{contentDescription=tr("Augmenter la quantité")}){Text("+")}
   }
  }
 }
