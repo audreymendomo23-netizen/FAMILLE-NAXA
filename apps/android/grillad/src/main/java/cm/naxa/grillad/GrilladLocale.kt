@@ -461,5 +461,19 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Configurez le verrouillage Android pour mémoriser cette session." -> if(locale=="en")"Set up Android screen lock to remember this session." else key
  "Protection de l’appareil Android active. Aucun PIN GrillaD." -> if(locale=="en")"Android device security is active. No GrillaD PIN." else key
  "Configurez un verrouillage Android pour déverrouiller les sessions locales." -> if(locale=="en")"Set up Android screen lock to unlock local sessions." else key
+ "Montant compté" -> if(locale=="en")"Counted amount" else key
+ "Fonds initial" -> if(locale=="en")"Opening float" else key
+ "À vérifier" -> if(locale=="en")"To verify" else key
+ "Rapproché" -> if(locale=="en")"Reconciled" else key
+ "MTN déclaré" -> if(locale=="en")"Declared MTN" else key
+ "Orange déclaré" -> if(locale=="en")"Declared Orange" else key
+ "Aucune vente enregistrée." -> if(locale=="en")"No recorded sales." else key
+ "Aucun ajustement enregistré." -> if(locale=="en")"No recorded adjustments." else key
+ "Inactif" -> if(locale=="en")"Inactive" else key
+ "Ajustement" -> if(locale=="en")"Adjustment" else key
+ "Total" -> if(locale=="en")"Total" else key
+ "Écart de caisse" -> if(locale=="en")"Cash difference" else key
+ "Fonds" -> if(locale=="en")"Opening float" else key
+ "Valider le panier" -> if(locale=="en")"Confirm basket" else key
  else -> key
 }
