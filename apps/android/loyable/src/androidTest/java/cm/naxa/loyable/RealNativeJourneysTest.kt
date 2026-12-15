@@ -174,10 +174,12 @@ class RealNativeJourneysTest{
   click("Appliquer les filtres")
   readyTag("living-market-card-"+listing)
   rule.onNodeWithTag("living-market-card-"+extra).assertDoesNotExist()
+  rule.onNodeWithTag("b5-field-max_rent").assertDoesNotExist()
+  rule.onNodeWithTag("living-explore-filters").performScrollTo().assertIsEnabled().performClick()
   fill("b5-field-max_rent","100000")
   click("Appliquer les filtres")
   readyTag("living-market-card-"+extra)
-  rule.onNodeWithTag("living-explore-filters").performScrollTo().performClick()
+  rule.onNodeWithTag("b5-field-max_rent").assertDoesNotExist()
   val preview="living-market-preview-"+extra
   rule.waitUntil(30000){rule.onAllNodesWithTag(preview,useUnmergedTree=true).fetchSemanticsNodes().isNotEmpty()}
   val card=rule.onNodeWithTag("living-market-card-"+extra)
@@ -1084,7 +1086,7 @@ for(i in 0L..7L){val candidate=JSONObject(archived.toString()).put("lookup_id",j
    rule.onNodeWithTag("living-explore-reset").performScrollTo().performClick()
    readyTag("living-market-card-"+listingId)
   }
-  rule.onNodeWithTag("living-direct-back").performScrollTo().performClick()
+  rule.onNodeWithTag("living-direct-back").assertIsDisplayed().assertIsEnabled().performClick()
   rule.onNodeWithTag("living-hero-"+role).assertIsDisplayed()
   val firstHomeAction=rule.onNodeWithTag("living-quick-0").assertIsDisplayed().assertIsEnabled()
   val firstBounds=firstHomeAction.fetchSemanticsNode().boundsInRoot
