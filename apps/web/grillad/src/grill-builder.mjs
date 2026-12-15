@@ -34,3 +34,30 @@ export function qrGarnishLines(items,primary,quantities){
  if(sides.length>19)return null;
  return [{...variantOrderLine(primary,1),quoted_price:primary.price,garnish_revision:primary.garnish_revision,garnish_sides:sides.map(x=>x.item)},...sides];
 }
+
+// Combine complete paid compositions without allowing loose/unallocated quantities or price changes.
+export function mergeQrGarnishComposition(current,next){
+ if(!Array.isArray(next)||!next.length)return null;
+ if(!current?.length)return next;
+ const result=new Map(),groups=new Map();let refs=0,groupCount=0;
+ for(const lines of [current,next]){
+  const primaries=lines.filter(l=>Number.isSafeInteger(l.garnish_revision));
+  if(!primaries.length)return null;
+  for(const l of lines){
+   const {garnish_sides,garnish_revision,garnish_groups,...plain}=l;
+   if(!Number.isSafeInteger(plain.qty)||plain.qty<1||!Number.isSafeInteger(plain.quoted_price)||plain.quoted_price<1)return null;
+   const old=result.get(l.item);
+   if(old&&(old.quoted_price!==plain.quoted_price||old.variant_revision!==plain.variant_revision||JSON.stringify(old.attributes)!==JSON.stringify(plain.attributes)))return null;
+   const qty=(old?.qty??0)+plain.qty;if(qty>1000)return null;result.set(l.item,{...plain,qty});
+   if(garnish_revision!=null){
+    const allocations=Array.isArray(garnish_groups)?garnish_groups:[{qty:l.qty,sides:(garnish_sides??[]).map(item=>({item,qty:lines.find(x=>x.item===item)?.qty}))}];
+    if(allocations.some(g=>!Number.isSafeInteger(g.qty)||g.qty<1||!Array.isArray(g.sides)||g.sides.some(a=>!Number.isSafeInteger(a.qty)||a.qty<1)))return null;
+    const prior=groups.get(l.item);if(prior&&prior.revision!==garnish_revision)return null;
+    groups.set(l.item,{revision:garnish_revision,groups:[...(prior?.groups??[]),...allocations]});
+    groupCount+=allocations.length;refs+=allocations.reduce((n,g)=>n+1+g.sides.length,0);
+   }
+  }
+ }
+ if(groupCount>10||refs>20||result.size>20)return null;
+ return [...result.values()].map(l=>groups.has(l.item)?{...l,garnish_revision:groups.get(l.item).revision,garnish_groups:groups.get(l.item).groups}:l);
+}
