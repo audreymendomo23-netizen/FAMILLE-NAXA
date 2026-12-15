@@ -9,6 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
@@ -90,8 +92,8 @@ internal class GrilladBasketDraftState{
    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
     OutlinedTextField(query,{state.query=it},label={Text("Rechercher un article")},singleLine=true,modifier=Modifier.fillMaxWidth(),enabled=available)
     Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-     FilterChip(family==null,{state.family=null},label={Text("Tous")})
-     families.forEach{f->FilterChip(family==f,{state.family=f},label={Text(f)})}
+     FilterChip(family==null,{state.family=null},enabled=available,label={Text("Tous")})
+     families.forEach{f->FilterChip(family==f,{state.family=f},enabled=available,label={Text(f)})}
     }
     val shown=items.filter{grilladMatchesItem(it.optString("name"),it.optString("family"),query,family)}
     if(shown.isEmpty())Text("Aucun résultat.")
@@ -103,8 +105,16 @@ internal class GrilladBasketDraftState{
       Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
        Text(x.optString("name"),style=MaterialTheme.typography.titleMedium)
        Text(x.optString("price")+" F · "+grilladQuantityLabel(x,"remaining")+" disponibles",style=MaterialTheme.typography.bodyMedium)
-       OutlinedTextField(value,{qty[id]=it},label={Text("Quantité")},modifier=Modifier.fillMaxWidth().testTag("grillad.basket.qty."+id),enabled=available,singleLine=true,isError=value.isNotBlank()&&(value.toLongOrNull()?.let{it<0||it>remaining||it>1_000_000L}?:true),keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
       }
+     }
+     // Compact single-handed quantity controls; the keyboard remains available for bulk quantities.
+     val current=if(value.isBlank())0L else value.toLongOrNull()
+     val upper=remaining.coerceAtMost(1_000_000L)
+     val validQuantity=current!=null&&current>=0L&&current<=upper
+     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+      OutlinedButton({current?.let{qty[id]=(it-1L).toString()}},enabled=available&&validQuantity&&(current?:0L)>0L,modifier=Modifier.size(48.dp).semantics{contentDescription="Retirer une portion : "+x.optString("name")}.testTag("grillad.basket.minus."+id),contentPadding=PaddingValues(0.dp)){Text("−",style=MaterialTheme.typography.titleLarge)}
+      OutlinedTextField(value,{qty[id]=it},label={Text("Quantité")},modifier=Modifier.weight(1f).testTag("grillad.basket.qty."+id),enabled=available,singleLine=true,isError=value.isNotBlank()&&!validQuantity,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(keyboardType=androidx.compose.ui.text.input.KeyboardType.Number))
+      OutlinedButton({current?.let{qty[id]=(it+1L).toString()}},enabled=available&&validQuantity&&(current?:0L)<upper,modifier=Modifier.size(48.dp).semantics{contentDescription="Ajouter une portion : "+x.optString("name")}.testTag("grillad.basket.plus."+id),contentPadding=PaddingValues(0.dp)){Text("+",style=MaterialTheme.typography.titleLarge)}
      }
      HorizontalDivider()
     }}
