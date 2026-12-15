@@ -98,7 +98,8 @@ internal fun grilladOrganizationContext(site:JSONObject?,session:JSONObject?,pil
  }
  if(editing)Dialog(onDismissRequest={if(!loading)defer()},properties=DialogProperties(usePlatformDefaultWidth=false,dismissOnBackPress=!loading,dismissOnClickOutside=false)){
   Surface(Modifier.fillMaxSize().safeDrawingPadding().testTag("grillad.organization.setup"),color=MaterialTheme.colorScheme.surface){
-   Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+   Column(Modifier.fillMaxSize()){
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     GrilladSectionTitle("Comment travaillez-vous ?")
     Text("Choisissez votre expérience. Votre organisation évoluera avec les points et les collaborateurs réellement autorisés.")
     context.modes.forEach{m->
@@ -109,7 +110,9 @@ internal fun grilladOrganizationContext(site:JSONObject?,session:JSONObject?,pil
     if(!context.complete)Text("Organisation en cours de vérification.")
     if(message.isNotBlank())Text(message)
     Button({save(selectedMode)},enabled=enabled&&!loading&&!uncertain&&permitted(selectedMode),modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("grillad.organization.confirm")){Text("Confirmer mon organisation")}
-    TextButton({defer()},enabled=!loading,modifier=Modifier.fillMaxWidth().testTag("grillad.organization.defer")){Text("Plus tard")}
+    }
+    HorizontalDivider()
+    TextButton({defer()},enabled=!loading,modifier=Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp).heightIn(min=48.dp).testTag("grillad.organization.defer")){Text("Plus tard")}
    }
   }
  }
