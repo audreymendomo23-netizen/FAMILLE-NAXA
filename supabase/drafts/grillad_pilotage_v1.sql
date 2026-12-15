@@ -36,7 +36,7 @@ begin
  return v||jsonb_build_object('sites',detail,'network',p_network,'from',p_from,'to',p_to,'generated_at',now(),'basis','confirmed_server_only','cash_assumption','cash_candidate_only');
 end $$;
 create function grillad_private.pilotage_status(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
-declare r text;plan text;v jsonb;service jsonb;candidates jsonb:='[]'::jsonb;site_directory jsonb:='[]'::jsonb;service_revisions jsonb:='[]'::jsonb;central_requests jsonb:='[]'::jsonb;
+declare r text;plan text;v jsonb;service jsonb;candidates jsonb:='[]'::jsonb;site_directory jsonb:='[]'::jsonb;service_revisions jsonb:='[]'::jsonb;central_requests jsonb:='[]'::jsonb;organization_structure jsonb;active_sites integer;authorized_sites integer;collaborators integer;
 begin
  r:=grillad_private.scope(p_org,p_site);
  select p.code into plan from famille_core.subscriptions s join famille_core.plans p on p.id=s.plan_id and p.app_id=s.app_id join famille_core.applications a on a.id=s.app_id where a.code='grillad' and s.organization_id=p_org and ((s.status='active' and (s.starts_at is null or s.starts_at<=now()) and (s.ends_at is null or s.ends_at>=now())) or (s.status='past_due' and s.grace_until>=now())) and p.status='active' and p.code in ('grillad_access_month','grillad_access_year','grillad_premium_month','grillad_premium_year') limit 1;
@@ -52,8 +52,24 @@ begin
   where m.organization_id=p_org and m.app_id=famille_core.current_app_id() and m.status='active' and m.user_id<>auth.uid()
   and not exists(select 1 from famille_core.role_assignments ra where ra.membership_id=m.id and ra.role_code='owner' and ra.status='active')
   and exists(select 1 from famille_private.account_app_access g where g.user_id=m.user_id and g.app_code='grillad' and g.organization_id=p_org and g.status='active' and g.starts_at<=now() and (g.ends_at is null or g.ends_at>now()));
+  -- Return organization-wide facts only if the owner can access every active site.
+  -- A restricted owner does not receive the count or people of inaccessible outlets.
+  select count(*) into active_sites from grillad_private.enabled_sites where org=p_org and enabled;
+  select count(*) into authorized_sites from jsonb_array_elements(site_directory) j where j->>'enabled'='true';
+  if active_sites>0 and authorized_sites=active_sites then
+   select count(distinct m.user_id) into collaborators
+   from famille_core.memberships m join famille_core.role_assignments ra on ra.membership_id=m.id and ra.app_id=m.app_id and ra.organization_id=m.organization_id
+   join grillad_private.enabled_sites e on e.org=m.organization_id and e.site=ra.location_id and e.enabled
+   where m.organization_id=p_org and m.app_id=famille_core.current_app_id() and m.status='active'
+     and m.user_id<>auth.uid() and ra.role_code in ('manager','seller') and ra.status='active' and ra.starts_at<=now() and (ra.expires_at is null or ra.expires_at>now())
+     and exists(select 1 from famille_core.client_app_access ca where ca.user_id=m.user_id and ca.app_id=m.app_id and ca.status='granted')
+     and exists(select 1 from famille_private.account_app_access g where g.user_id=m.user_id and g.app_code='grillad' and g.organization_id=p_org and (g.location_id is null or g.location_id=e.site) and g.status='active' and g.starts_at<=now() and (g.ends_at is null or g.ends_at>now()));
+   organization_structure:=jsonb_build_object('complete',true,'active_sites',active_sites,'active_collaborators',collaborators);
+  else
+   organization_structure:=jsonb_build_object('complete',false);
+  end if;
  end if;
- return jsonb_build_object('role',r,'plan',plan,'service',service,'service_revisions',service_revisions,'central_requests',central_requests,'team_candidates',candidates,'site_directory',site_directory,'network_allowed',r='owner' and coalesce((select centralized from grillad_private.pilotage_policy where org=p_org),false),'team',v);
+ return jsonb_build_object('organization_structure',organization_structure,'role',r,'plan',plan,'service',service,'service_revisions',service_revisions,'central_requests',central_requests,'team_candidates',candidates,'site_directory',site_directory,'network_allowed',r='owner' and coalesce((select centralized from grillad_private.pilotage_policy where org=p_org),false),'team',v);
 end $$;
 create function public.grillad_report(p_org uuid,p_site uuid,p_from date,p_to date,p_network boolean,p_family text,p_actor uuid,p_item uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select grillad_private.report(p_org,p_site,p_from,p_to,p_network,p_family,p_actor,p_item)$$;
 create function public.grillad_pilotage_status(p_org uuid,p_site uuid) returns jsonb language sql stable security invoker set search_path=pg_catalog as $$select grillad_private.pilotage_status(p_org,p_site)$$;
