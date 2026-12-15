@@ -499,5 +499,16 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "CA" -> if(locale=="en")"Revenue" else key
  "Réf." -> if(locale=="en")"Ref." else key
  "Préparations suggérées" -> if(locale=="en")"Suggested preparations" else key
+ "Payée en espèces" -> if(locale=="en")"Paid in cash" else key
+ "Justificatif" -> if(locale=="en")"Supporting document" else key
+ "Suspendre le point" -> if(locale=="en")"Suspend location" else key
+ "Réactiver le point" -> if(locale=="en")"Reactivate location" else key
+ "Passer au mode indépendant" -> if(locale=="en")"Switch to independent mode" else key
+ "Passer au mode centralisé" -> if(locale=="en")"Switch to centralized mode" else key
+ "Dès" -> if(locale=="en")"From" else key
+ "Historique des modifications" -> if(locale=="en")"Change history" else key
+ "Aucune modification planifiée." -> if(locale=="en")"No scheduled changes." else key
+ "En attente" -> if(locale=="en")"Pending" else key
+ "Remise" -> if(locale=="en")"Handed over" else key
  else -> key
 }
