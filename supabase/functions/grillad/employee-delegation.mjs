@@ -11,7 +11,7 @@ export function validateDelegation(input,authority){
  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).sort().join(',')!=='event,name,phone,role,sites')throw Error('INVALID_EMPLOYEE');
  if(!uuid.test(input.event??'')||typeof input.name!=='string'||input.name.trim().length<2||input.name.trim().length>100||/[\x00-\x1f\x7f]/.test(input.name)||typeof input.phone!=='string'||!phone.test(input.phone))throw Error('INVALID_EMPLOYEE');
  if(!employeeTypes(authority.plan).includes(input.role))throw Error('ROLE_NOT_ENTITLED');
- if(!Array.isArray(input.sites)||!input.sites.length||new Set(input.sites).size!==input.sites.length||input.sites.some(s=>!uuid.test(s)||!authority.sites.includes(s)))throw Error('SITE_DENIED');
+ if(!Array.isArray(input.sites)||!input.sites.length||new Set(input.sites.map(s=>typeof s==='string'?s.toLowerCase():s)).size!==input.sites.length||input.sites.some(s=>!uuid.test(s)||!authority.sites.includes(s)))throw Error('SITE_DENIED');
  if(plans[authority.plan]==='access'&&input.sites.length!==1)throw Error('SITE_DENIED');
  return {event:input.event,actor:authority.actor,org:authority.org,name:input.name.trim(),phone:input.phone,role:input.role,sites:[...input.sites].sort()};
 }
@@ -21,7 +21,7 @@ export async function delegateEmployee(input,authority,provider,context){
  // The provider MUST recheck authority, reserve this exact event durably, and issue through Identity V2.
  // This module never retries an uncertain privileged operation.
  const receipt=await provider.issue(command,context);
- if(!receipt||receipt.event!==command.event||receipt.org!==command.org||receipt.role!==command.role||!uuid.test(receipt.user??'')||receipt.user===command.actor||!['activation_pending','active'].includes(receipt.status)||!Array.isArray(receipt.sites)||JSON.stringify([...receipt.sites].sort())!==JSON.stringify(command.sites))throw Error('DELEGATION_REVIEW_REQUIRED');
+ if(!receipt||receipt.event!==command.event||receipt.org!==command.org||receipt.role!==command.role||!uuid.test(receipt.user??'')||receipt.user.toLowerCase()===command.actor.toLowerCase()||!['activation_pending','active'].includes(receipt.status)||!Array.isArray(receipt.sites)||JSON.stringify([...receipt.sites].sort())!==JSON.stringify(command.sites))throw Error('DELEGATION_REVIEW_REQUIRED');
  const out={event:receipt.event,org:receipt.org,role:receipt.role,user:receipt.user,status:receipt.status,sites:command.sites};
  // Return only the one-time delivery fields, never arbitrary provider properties or tokens.
  if(receipt.delivery!=null){
