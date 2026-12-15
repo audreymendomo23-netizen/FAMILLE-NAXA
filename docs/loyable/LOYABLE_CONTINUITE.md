@@ -1,5 +1,13 @@
 # CONTRAT DE CONTINUITÉ LOYABLE — point d'entrée obligatoire (06/12/2026)
 
+## Relève Android précommerciale — 15/12/2026 (Douala)
+
+**Candidat qualifié partiellement :** `ad323c564cdfd9e35a810b0a96af1b2a05cc1355` sur `work/loyable-android-precommercial`. [Campagne 49532497294](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49532497294) : compilation réussie et **11/12 scénarios sur émulateur API 35**. Cette relève prime sur les relevés historiques 9/12 et 10/12.
+
+- Le candidat `1ddc10f` a clarifié les échéances et soldes, l’encaissement bailleur, la déclaration locataire et les filtres Marketplace. Les soldes, la distinction déclaration/paiement confirmé et les deux accueils passent sur le dernier candidat. Les scripts rouvrent les filtres après application et utilisent le retour d’en-tête sans défilement.
+- **Réserve CI unique :** le retour prédictif Marketplace, pas la recherche ou les accueils. Le témoin tactile au centre n’est pas reçu (`centre_delivered=false`) ; la progression et la validation du geste ne parviennent pas au test. D’abord prouver une entrée tactile reçue, puis vérifier progression, annulation et validation sans affaiblir les protections de la fenêtre ni les assertions. La cause applicative n’est pas établie.
+- **Refonte non terminée :** compléter les parcours et leur qualification visuelle et interactive selon le [registre des 108 écrans et états](qualification/android-screen-register.md). Les 12 scénarios ne certifient pas l’ensemble des planches. Aucun nouvel APK final signé, test physique ou déploiement établi pour ce candidat.
+
 ## Relève Android précommerciale — 14/12/2026, 23 h 59 (Douala)
 
 **Candidat évalué :** `ac43f7025cbc10e80792df8fb255cff8a935b828`, branche `work/loyable-android-precommercial`. [Campagne GitHub 49411695343](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49411695343) : compilation réussie, **10/12 scénarios instrumentés**. La version n’est pas qualifiée pour livraison commerciale.
