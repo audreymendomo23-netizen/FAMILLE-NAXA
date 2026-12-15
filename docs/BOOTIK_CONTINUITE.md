@@ -1,5 +1,11 @@
 # BOOTIK — Document de continuité V1.1
 
+## 15/12/2026 à 23 h 37 (Douala) — Recettes Android connectées étendues validées
+
+[Campagne 49663912072](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49663912072), candidat `06e5e08` : **6/6**. Le [job connecté](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49663912072/job/152971261140) confirme quatre parcours Android sur base isolée : preuve du livreur, consultation de l’ancienne pièce interne, affichage de la copie papier, refus partiel et émission du BR sur la seule quantité acceptée. Trois scénarios HTTP et le contrôle des neuf tables protégées passent. La photo de test est déposée par la fixture ; ni le sélecteur photo Android, ni un téléphone ou une imprimante physiques n’ont été qualifiés ici. My NAXA actif, sans nouvelle création de compte réel pour la recette.
+
+Cloudflare annonce une [préversion pour le commit testé](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/runs/152971430032). Ce résultat ne confirme pas la version du site de production. Aucune publication de production lancée dans cette veille ; identifiant et SHA canoniques à vérifier avec l’accès Cloudflare.
+
 ## 15/12/2026 à 23 h 27 (Douala) — Supabase mis à jour, publication Pages suspendue
 
 - **Qualification.** Le [rejeu initial](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49659752762/job/152961130432) est terminé et vert : 5 contrats de transport, 3 scénarios HTTP, 2 écrans connectés et protections des 9 tables. Les deux nouveaux scénarios connectés sont poussés sur `e404abab` ([CI 49662326479](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49662326479), verdict en attente) : refus et émission du BR sur la quantité acceptée, puis consultation d’une copie papier existante. Cela ne valide pas l’import de photo par le sélecteur Android, une imprimante ou un téléphone physique.
