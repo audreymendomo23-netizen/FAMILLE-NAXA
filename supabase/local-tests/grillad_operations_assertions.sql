@@ -208,6 +208,13 @@ do $test$ declare e uuid:=current_setting('grillad.test.first_partner')::uuid;ot
  if public.grillad_market_request(repeat('6',64),e,'status',q,null)->>'id' is distinct from q::text then raise exception 'same table status failed';end if;
  if not public.grillad_connect_table_label(e,repeat('6',64),repeat('4',64),'Table renumérotée') then raise exception 'table relabel failed';end if;
  perform set_config('grillad.test.composed_order',q::text,true);
+ -- Two portions with different amounts of the same garnish, one order line per SKU.
+ l:=jsonb_build_array(jsonb_build_object('item',i,'qty',2,'variant_revision',1,'attributes','{"type":"Poulet","cuisson":"Braisé"}'::jsonb,'quoted_price',1000,'garnish_revision',1,'garnish_groups',jsonb_build_array(jsonb_build_object('qty',1,'sides',jsonb_build_array(jsonb_build_object('item',sup,'qty',1))),jsonb_build_object('qty',1,'sides',jsonb_build_array(jsonb_build_object('item',sup,'qty',2))))),jsonb_build_object('item',sup,'qty',3,'quoted_price',500));
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_set(l,'{1,qty}','2'));raise exception 'unallocated stock accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.grillad_market_request(repeat('6',64),e,'submit',gen_random_uuid(),jsonb_set(l,'{0,garnish_groups,1,sides}','[]'));raise exception 'missing second garnish accepted';exception when invalid_parameter_value then null;end;
+ q:=gen_random_uuid();v:=public.grillad_market_request(repeat('6',64),e,'submit',q,l);
+ if v->>'total' is distinct from '3500' or public.grillad_market_request(repeat('6',64),e,'submit',q,l)->>'id' is distinct from q::text then raise exception 'QR group total/replay';end if;
+ perform set_config('grillad.test.multi_qr_order',q::text,true);
  if not public.grillad_connect_pair_set(e,repeat('6',64),op,repeat('4',64),false) then raise exception 'first pair revoke';end if;
  if jsonb_array_length(public.grillad_market_list(repeat('6',64))->'partners')<>1 then raise exception 'revocation affected other partner';end if;
  if jsonb_array_length(public.grillad_market_request(repeat('6',64),other,'catalog',null,null)->'items')<>0 then raise exception 'cross-partner items leaked';end if;
@@ -226,6 +233,16 @@ do $test$ declare o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=curr
 end $test$;
 reset role;
 select 'GARNISH_QR_PREPARATION_ASSERTIONS_PASS';
+set role authenticated;
+do $test$ declare v jsonb;o uuid:=current_setting('grillad.test.org')::uuid;s uuid:=current_setting('grillad.test.site')::uuid;begin
+ select x into v from jsonb_array_elements(public.grillad_connect_list(o,s)->'orders') x where x->>'id'=current_setting('grillad.test.multi_qr_order');
+ if jsonb_array_length(v->'compositions') is distinct from 2 or v->'compositions'->0->'allocations'->0->>'qty' is distinct from '1' or v->'compositions'->1->'allocations'->0->>'qty' is distinct from '2' or v->>'total' is distinct from '3500' then raise exception 'QR multi preparation allocation %',v;end if;
+end $test$;
+reset role;
+-- Remove this isolated submitted fixture before legacy queue-cardinality tests.
+delete from grillad_private.connect_lines where order_id=current_setting('grillad.test.multi_qr_order')::uuid;
+delete from grillad_private.connect_orders where id=current_setting('grillad.test.multi_qr_order')::uuid and status='submitted';
+select 'GARNISH_QR_MULTI_GROUP_ASSERTIONS_PASS';
 -- Dashboard and Connect notification policy share the same scoped orders and stable notice IDs.
 set role authenticated;
 select set_config('request.jwt.claim.sub','c1000000-0000-0000-0000-000000000001',true);
