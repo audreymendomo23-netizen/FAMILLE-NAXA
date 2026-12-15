@@ -232,6 +232,53 @@ end $fn$;
 create function public.grillad_connect_table_label(p_link uuid,p_table text,p_proof text,p_label text) returns boolean language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.connect_table_label(p_link,p_table,p_proof,p_label)$fn$;
 revoke all on function grillad_private.connect_table_label(uuid,text,text,text),public.grillad_connect_table_label(uuid,text,text,text) from public,anon,authenticated;
 grant execute on function grillad_private.connect_table_label(uuid,text,text,text),public.grillad_connect_table_label(uuid,text,text,text) to service_role;
+
+-- Explicit owner-configured target from submission to readiness; no invented default or retroactive deadline.
+create table grillad_private.connect_deadline_versions(
+ org uuid not null,site uuid not null,revision integer not null check(revision>0),minutes integer check(minutes between 1 and 240),
+ changed_by uuid not null,changed_at timestamptz not null default now(),
+ primary key(org,site,revision),foreign key(org,site) references grillad_private.enabled_sites(org,site)
+);
+alter table grillad_private.connect_deadline_versions enable row level security;
+revoke all on grillad_private.connect_deadline_versions from public,anon,authenticated;
+alter table grillad_private.connect_orders add column deadline_at timestamptz, add column deadline_revision integer,
+ add constraint connect_deadline_version_fk foreign key(org,site,deadline_revision) references grillad_private.connect_deadline_versions(org,site,revision),
+ add constraint connect_deadline_shape check(deadline_at is null or (deadline_revision is not null and deadline_at>created_at));
+create function grillad_private.connect_deadline_policy(p_org uuid,p_site uuid,p_revision integer default null,p_minutes integer default null) returns jsonb
+language plpgsql security definer set search_path=pg_catalog as $fn$
+declare r text;v grillad_private.connect_deadline_versions%rowtype;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if coalesce(r,'') not in ('owner','manager') then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+ if p_revision is not null then
+  if r<>'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  if p_revision<0 or p_revision>=2147483647 or (p_minutes is not null and p_minutes not between 1 and 240) then raise exception 'GRILLAD_DEADLINE_INPUT' using errcode='22023';end if;
+  perform pg_advisory_xact_lock(hashtextextended(p_org::text||':'||p_site::text,0));
+  if grillad_private.scope(p_org,p_site) is distinct from 'owner' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
+  select * into v from grillad_private.connect_deadline_versions where org=p_org and site=p_site order by revision desc limit 1;
+  if coalesce(v.revision,0)<>p_revision then raise exception 'GRILLAD_DEADLINE_CONFLICT' using errcode='40001';end if;
+  insert into grillad_private.connect_deadline_versions(org,site,revision,minutes,changed_by) values(p_org,p_site,p_revision+1,p_minutes,auth.uid()) returning * into v;
+ else
+  if p_minutes is not null then raise exception 'GRILLAD_DEADLINE_INPUT' using errcode='22023';end if;
+  select * into v from grillad_private.connect_deadline_versions where org=p_org and site=p_site order by revision desc limit 1;
+ end if;
+ return jsonb_build_object('revision',coalesce(v.revision,0),'minutes',v.minutes,'enabled',v.minutes is not null,'prospective_only',true);
+end $fn$;
+create function public.grillad_connect_deadline_policy(p_org uuid,p_site uuid,p_revision integer default null,p_minutes integer default null) returns jsonb
+language sql security invoker set search_path=pg_catalog as $fn$select grillad_private.connect_deadline_policy(p_org,p_site,p_revision,p_minutes)$fn$;
+revoke all on function grillad_private.connect_deadline_policy(uuid,uuid,integer,integer),public.grillad_connect_deadline_policy(uuid,uuid,integer,integer) from public,anon,authenticated;
+grant execute on function grillad_private.connect_deadline_policy(uuid,uuid,integer,integer),public.grillad_connect_deadline_policy(uuid,uuid,integer,integer) to authenticated;
+create function grillad_private.connect_freeze_deadline() returns trigger language plpgsql security definer set search_path=pg_catalog as $fn$
+declare v grillad_private.connect_deadline_versions%rowtype;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(new.org::text||':'||new.site::text,0));
+ select * into v from grillad_private.connect_deadline_versions where org=new.org and site=new.site order by revision desc limit 1;
+ new.deadline_revision:=v.revision;
+ new.deadline_at:=case when v.minutes is not null then new.created_at+make_interval(mins=>v.minutes) else null end;
+ return new;
+end $fn$;
+revoke all on function grillad_private.connect_freeze_deadline() from public,anon,authenticated;
+create trigger connect_freeze_deadline before insert on grillad_private.connect_orders for each row execute function grillad_private.connect_freeze_deadline();
 -- Manager/owner preparation view uses stored order metadata, not current compatibility rules.
 create or replace function grillad_private.connect_list(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
 declare r text;v jsonb;links jsonb;summary jsonb;partners jsonb;lo timestamptz:=date_trunc('day',now() at time zone 'Africa/Douala') at time zone 'Africa/Douala';hi timestamptz;
@@ -240,12 +287,12 @@ begin
  r:=grillad_private.scope(p_org,p_site);
  if r='seller' then raise exception 'GRILLAD_ROLE' using errcode='42501';end if;
  select coalesce(jsonb_agg(to_jsonb(x) order by case when x.status in ('submitted','accepted','preparing','ready') then 0 else 1 end,case when x.status in ('submitted','accepted','preparing','ready') then x.created_at end asc,x.created_at desc),'[]'::jsonb) into v from (
- select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,o.origin_table_label as table_label,(o.origin_table_ref is not null) as table_verified,greatest(0,floor(extract(epoch from (now()-o.created_at))/60))::bigint as elapsed_minutes,case when o.status in ('accepted','preparing','ready') then greatest(0,floor(extract(epoch from (now()-o.updated_at))/60))::bigint else null end as status_minutes,
+ select o.id,o.status,o.total,o.created_at,o.updated_at,o.link,z.name as partner_name,o.origin_table_label as table_label,(o.origin_table_ref is not null) as table_verified,greatest(0,floor(extract(epoch from (now()-o.created_at))/60))::bigint as elapsed_minutes,case when o.status in ('accepted','preparing','ready') then greatest(0,floor(extract(epoch from (now()-o.updated_at))/60))::bigint else null end as status_minutes,o.deadline_at,o.deadline_revision,(o.status in ('submitted','accepted','preparing') and o.deadline_at is not null and o.deadline_at<=now()) as overdue,case when o.status in ('submitted','accepted','preparing') and o.deadline_at is not null and o.deadline_at<=now() then floor(extract(epoch from (now()-o.deadline_at))/60)::bigint else null end as overdue_minutes,
  (select coalesce(jsonb_agg(jsonb_build_object('primary_item',m->>'item','revision',m->'garnish_revision','sides',m->'garnish_sides') order by m->>'item'),'[]'::jsonb) from jsonb_array_elements(o.request) m where m?'garnish_revision' and jsonb_typeof(m->'garnish_sides')='array') compositions,(select coalesce(jsonb_agg(jsonb_build_object('item',c.item,'name',i.name,'qty',c.qty,'price',c.price,'attributes',coalesce((select x->'attributes' from jsonb_array_elements(o.request) x where x->>'item'=c.item::text limit 1),'{}'::jsonb))),'[]'::jsonb) from grillad_private.connect_lines c join grillad_private.items i on i.id=c.item where c.order_id=o.id) lines
  from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site order by case when o.status in ('submitted','accepted','preparing','ready') then 0 else 1 end, case when o.status in ('submitted','accepted','preparing','ready') then o.created_at end asc,o.created_at desc limit 100) x;
  if r='owner' then select coalesce(jsonb_agg(jsonb_build_object('id',l.id,'partner',z.name,'enabled',l.enabled,'available',grillad_private.connect_active(l.id),'grillad_approved',l.grillad_approved,'zipple_approved',l.zipple_approved,'expires_at',l.expires_at,'items',coalesce((select jsonb_agg(c.item order by c.item) from grillad_private.connect_catalog c where c.link=l.id),'[]'::jsonb)) order by z.name,l.id),'[]'::jsonb) into links from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site;end if;
  -- Queue counts use the complete point, independent of the 100-row display.
- select jsonb_build_object('submitted',count(*) filter(where status='submitted'),'accepted',count(*) filter(where status='accepted'),'preparing',count(*) filter(where status='preparing'),'ready',count(*) filter(where status='ready'),'pending_value',coalesce(sum(total) filter(where status in ('submitted','accepted','preparing','ready')),0),'oldest_pending_at',min(created_at) filter(where status='submitted')) into summary from grillad_private.connect_orders where org=p_org and site=p_site;
+ select jsonb_build_object('submitted',count(*) filter(where status='submitted'),'accepted',count(*) filter(where status='accepted'),'preparing',count(*) filter(where status='preparing'),'ready',count(*) filter(where status='ready'),'pending_value',coalesce(sum(total) filter(where status in ('submitted','accepted','preparing','ready')),0),'oldest_pending_at',min(created_at) filter(where status='submitted'),'overdue',count(*) filter(where status in ('submitted','accepted','preparing') and deadline_at<=now())) into summary from grillad_private.connect_orders where org=p_org and site=p_site;
  -- Confirmed receipts are counted once by order, never by line and never as ZIPPLE revenue.
  select summary||jsonb_build_object('confirmed_today',count(*),'receipts_today',coalesce(sum(c.amount),0)) into summary from grillad_private.cash_receipts c join grillad_private.connect_orders o on o.id=c.id and o.org=c.org and o.site=c.site where c.org=p_org and c.site=p_site and c.source='connect' and c.reversed_at is null and c.recorded_at>=lo and c.recorded_at<hi and o.status='handed';
  select coalesce(jsonb_agg(to_jsonb(p) order by p.receipts_today desc,p.partner_name,p.link),'[]'::jsonb) into partners from (
@@ -254,5 +301,35 @@ begin
  (select coalesce(sum(c.amount),0) from grillad_private.cash_receipts c join grillad_private.connect_orders o on o.id=c.id and o.org=c.org and o.site=c.site where o.link=l.id and c.org=p_org and c.site=p_site and c.source='connect' and c.reversed_at is null and c.recorded_at>=lo and c.recorded_at<hi and o.status='handed') receipts_today
  from grillad_private.connect_links l join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where l.org=p_org and l.site=p_site) p;
  return jsonb_build_object('available',exists(select 1 from grillad_private.connect_links l where org=p_org and site=p_site and grillad_private.connect_active(l.id)),'orders',v,'links',coalesce(links,'[]'::jsonb),'summary',summary,'partners',partners);
+end $$;
+create or replace function grillad_private.notice_feed(p_org uuid,p_site uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $$
+declare r text;u uuid:=auth.uid();out jsonb;preferences jsonb;security_events jsonb:='[]'::jsonb;
+begin
+ r:=grillad_private.scope(p_org,p_site);
+ if r in ('owner','manager') then security_events:=coalesce(grillad_private.security_list(p_org,p_site)->'incidents','[]'::jsonb);end if;
+ with all_events as (
+ select 'event:'||e.id as id,case when action in ('sell','sell_basket') then 'sales' when action in ('prepare','adjust_stock') then 'stock' else 'cash' end as category,
+ case when action in ('sell','sell_basket') then 'Vente confirmée' when action='prepare' then 'Préparation enregistrée' when action='adjust_stock' then 'Ajustement de stock enregistré' when action='cancel_expense' then 'Dépense annulée' when action='cash_recount_request' then 'Demande de recomptage enregistrée' when action='cash_recount_decide' then 'Décision de recomptage enregistrée' when action='close_cash' then 'Clôture de caisse enregistrée' else 'Dépense enregistrée' end as text,e.created_at at
+ from grillad_private.events e where org=p_org and site=p_site and action in ('sell','sell_basket','prepare','adjust_stock','close_cash','expense','cancel_expense','cash_recount_request','cash_recount_decide') and (r<>'seller' or (e.actor=u and action in ('sell','sell_basket','prepare')))
+ union all select 'zero-stock:'||i.id||':'||(now() at time zone 'Africa/Douala')::date,'stock','Article sans quantité disponible',((now() at time zone 'Africa/Douala')::date::timestamp at time zone 'Africa/Douala') from grillad_private.items i where i.org=p_org and i.site=p_site and i.active and i.prepared>0 and i.prepared-i.sold-i.connect_reserved=0 and r<>'seller'
+ union all select 'cash-gap:'||c.id,'cash','Écart de caisse à examiner',c.closed_at from grillad_private.cash c where c.org=p_org and c.site=p_site and c.closed_at is not null and c.counted<>c.expected and r<>'seller'
+ union all select 'target:'||t.day,'target','Objectif de chiffre d’affaires atteint',t.day::timestamp at time zone 'Africa/Douala' from grillad_private.targets t where t.org=p_org and t.site=p_site and t.amount>0 and t.day=(now() at time zone 'Africa/Douala')::date and r<>'seller' and (select coalesce(sum(s.total),0) from grillad_private.sales s where s.org=p_org and s.site=p_site and s.cancelled_at is null and (s.created_at at time zone 'Africa/Douala')::date=t.day)>=t.amount
+ union all select 'subscription:'||s.id||':'||s.ends_at::date,'subscription','Abonnement proche de son échéance',s.ends_at-interval '3 days' from famille_core.subscriptions s join famille_core.applications a on a.id=s.app_id where s.organization_id=p_org and a.code='grillad' and s.status='active' and s.ends_at between now() and now()+interval '3 days' and r='owner'
+ union all select 'daily:'||service_day,'daily','Point journalier disponible',max(generated_at) from grillad_private.daily_summary where org=p_org and site=p_site and r<>'seller' group by service_day
+ union all select 'attendance:'||a.id,'attendance','Pointage confirmé',a.received_at from grillad_private.attendance a where org=p_org and site=p_site and (r<>'seller' or a.actor=u)
+ union all select 'correction:'||c.id,'attendance','Régularisation de pointage demandée',c.requested_at from grillad_private.attendance_corrections c where c.org=p_org and c.site=p_site and (r<>'seller' or c.requester=u)
+ union all select 'decision:'||c.id,'attendance',case when c.status='approved' then 'Régularisation approuvée' else 'Régularisation refusée' end,c.decided_at from grillad_private.attendance_corrections c where c.org=p_org and c.site=p_site and c.status<>'pending' and (r<>'seller' or c.requester=u)
+ union all select 'missing-arrival:'||m.id,'attendance','Arrivée manquante déclarée',m.requested_at from grillad_private.missing_arrivals m where m.org=p_org and m.site=p_site and (r<>'seller' or m.requester=u)
+ union all select 'missing-arrival-decision:'||m.id,'attendance','Décision arrivée manquante',m.decided_at from grillad_private.missing_arrivals m where m.org=p_org and m.site=p_site and m.status<>'pending' and (r<>'seller' or m.requester=u)
+ union all select 'missing:'||m.id,'attendance','Départ manquant déclaré',m.requested_at from grillad_private.missing_departures m where m.org=p_org and m.site=p_site and (r<>'seller' or m.requester=u)
+ union all select 'missing-decision:'||m.id,'attendance',case when m.status='approved' then 'Départ manuel approuvé' else 'Départ manuel refusé' end,m.decided_at from grillad_private.missing_departures m where m.org=p_org and m.site=p_site and m.status<>'pending' and (r<>'seller' or m.requester=u)
+ union all select 'connect:'||o.id,'connect','Commande GRILLAD Connect reçue',o.created_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller'
+ union all select 'connect:'||h.order_id||':'||h.event,'connect',case h.status when 'accepted' then 'Commande Connect acceptée' when 'preparing' then 'Commande Connect en préparation' when 'ready' then 'Commande Connect prête' when 'handed' then 'Commande Connect remise' when 'refused' then 'Commande Connect refusée' when 'cancelled' then 'Commande Connect annulée' else 'Statut GRILLAD Connect actualisé' end,h.created_at from grillad_private.connect_history h join grillad_private.connect_orders o on o.id=h.order_id where o.org=p_org and o.site=p_site and r<>'seller'
+ union all select 'connect:'||o.id||':overdue','connect','Commande Connect en retard',o.deadline_at from grillad_private.connect_orders o where o.org=p_org and o.site=p_site and r<>'seller' and o.status in ('submitted','accepted','preparing') and o.deadline_at<=now()
+ union all select 'security:'||(i->>'id'),'security','Incident de sécurité signalé',(i->>'observed_at')::timestamptz from jsonb_array_elements(security_events) i where r<>'seller'
+ ),recent as(select e.* from all_events e left join grillad_private.notice_preference p on p.org=p_org and p.site=p_site and p.actor=u and p.category=e.category where coalesce(p.enabled,true) order by e.at desc,e.id limit 100)
+ select coalesce(jsonb_agg((jsonb_build_object('id',e.id,'category',e.category,'text',e.text,'at',e.at,'read',rr.read_at is not null)||case when e.category='connect' then coalesce((select jsonb_build_object('order_id',o.id,'partner_name',z.name,'destination','ZIPPLE Connect') from grillad_private.connect_orders o join grillad_private.connect_links l on l.id=o.link and l.org=o.org and l.site=o.site join famille_core.locations z on z.id=l.zipple_site and z.organization_id=l.zipple_org where o.org=p_org and o.site=p_site and o.id::text=split_part(e.id,':',2) limit 1),'{}'::jsonb) else '{}'::jsonb end) order by e.at desc,e.id),'[]'::jsonb) into out from recent e left join grillad_private.notice_read rr on rr.org=p_org and rr.site=p_site and rr.actor=u and rr.notice_id=e.id;
+ select coalesce(jsonb_object_agg(category,enabled),'{}'::jsonb) into preferences from grillad_private.notice_preference where org=p_org and site=p_site and actor=u;
+ return jsonb_build_object('items',out,'preferences',preferences);
 end $$;
 commit;
