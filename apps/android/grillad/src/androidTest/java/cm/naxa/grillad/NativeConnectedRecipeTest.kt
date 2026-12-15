@@ -229,10 +229,28 @@ class NativeConnectedRecipeTest {
    ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.identifier").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.password").fetchSemanticsNodes().size==1}
    ui.waitForIdle()
    stage("ROLE_LOGIN_FORM_READY_"+phase)
+   val landscape=ui.onAllNodesWithTag("grillad.auth.landscape.form").fetchSemanticsNodes().isNotEmpty()
+   val scrollTag="grillad.auth.landscape.scroll"
+   if(landscape)assertEquals(1,ui.onAllNodesWithTag(scrollTag).fetchSemanticsNodes().size)
    // The real identifier field must transfer focus via the keyboard Next action.
    // Wait for viewport placement after IME resize; do not replace text in a hidden field.
    identifier.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
    identifier.performTextReplacement(account.getString("phone"))
+   if(landscape){
+    // Require the real keyboard and a usable scroll viewport before transferring focus.
+    ui.waitUntil(10000){
+     var visible=false
+     ui.activityRule.scenario.onActivity{activity->
+      val insets=androidx.core.view.ViewCompat.getRootWindowInsets(activity.window.decorView)
+      visible=insets!=null&&insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+     }
+     visible
+    }
+    ui.waitForIdle()
+    assertEquals(1,ui.onAllNodesWithTag(scrollTag).fetchSemanticsNodes().size)
+    identifier.assertIsFocused()
+    stage("AUTH_LANDSCAPE_IME_OPEN_"+phase)
+   }
    identifier.performImeAction()
    ui.waitUntil(10000){
     ui.onAllNodes(hasTestTag("grillad.auth.password") and isFocused()).fetchSemanticsNodes().size==1
@@ -258,6 +276,14 @@ class NativeConnectedRecipeTest {
    }
    ui.waitForIdle()
    stage("ROLE_LOGIN_KEYBOARD_CLOSED_"+phase)
+   if(landscape){
+    assertEquals(1,ui.onAllNodesWithTag(scrollTag).fetchSemanticsNodes().size)
+    assertEquals(1,ui.onAllNodesWithTag("grillad.auth.identifier").fetchSemanticsNodes().size)
+    assertEquals(1,ui.onAllNodesWithTag("grillad.auth.password").fetchSemanticsNodes().size)
+    check(identifier.fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Identifier lost on IME close: "+phase}
+    check(secret.fetchSemanticsNode().config[editable].length==account.getString("password").length){"Password lost on IME close: "+phase}
+    stage("AUTH_LANDSCAPE_INPUTS_RETAINED_"+phase)
+   }
    optIn.performScrollTo().assertIsDisplayed().assertIsEnabled()
    val toggle=androidx.compose.ui.semantics.SemanticsProperties.ToggleableState
    val desired=if(rememberForOffline)androidx.compose.ui.state.ToggleableState.On else androidx.compose.ui.state.ToggleableState.Off
