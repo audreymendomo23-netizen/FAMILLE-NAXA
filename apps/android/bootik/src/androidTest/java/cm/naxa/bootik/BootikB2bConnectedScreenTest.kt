@@ -1,12 +1,10 @@
 package cm.naxa.bootik
 
-import android.content.ContentValues
-import android.graphics.Bitmap
-import android.graphics.Color
-import android.os.Build
-import android.os.Environment
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Process
 import android.os.SystemClock
-import android.provider.MediaStore
+import android.provider.DocumentsContract
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -27,7 +25,6 @@ import org.junit.runner.RunWith
 import java.net.URL
 import java.security.KeyStore
 import java.security.cert.CertificateFactory
-import java.util.UUID
 import java.util.regex.Pattern
 import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
@@ -137,32 +134,14 @@ class BootikB2bConnectedScreenTest {
  }
  @Test fun retailerDepositsPaperViaSystemDocumentPicker(){
   check(args.getString("bootikB2bConnected")=="1")
-  check(Build.VERSION.SDK_INT>=29){"Connected fixture requires MediaStore Downloads (API 29+)"}
   val instrumentation=InstrumentationRegistry.getInstrumentation()
   val context=instrumentation.targetContext
-  val resolver=context.contentResolver
   val device=UiDevice.getInstance(instrumentation)
-  val basename="bootik-synthetic-proof-"+UUID.randomUUID().toString().take(12)
-  val fixture=requireNotNull(resolver.insert(
-   MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
-   ContentValues().apply{
-    put(MediaStore.MediaColumns.DISPLAY_NAME,"$basename.png")
-    put(MediaStore.MediaColumns.MIME_TYPE,"image/png")
-    put(MediaStore.MediaColumns.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/")
-    put(MediaStore.MediaColumns.IS_PENDING,1)
-   }
-  )){"Could not prepare synthetic Android Downloads fixture"}
-  try{
-   val bitmap=Bitmap.createBitmap(24,16,Bitmap.Config.ARGB_8888)
-   try{
-    bitmap.eraseColor(Color.WHITE)
-    for(x in 4..19)bitmap.setPixel(x,7,Color.BLUE)
-    requireNotNull(resolver.openOutputStream(fixture,"w")).use{
-     check(bitmap.compress(Bitmap.CompressFormat.PNG,100,it)){"Could not encode synthetic PNG"}
-    }
-   }finally{bitmap.recycle()}
-   check(resolver.update(fixture,ContentValues().apply{put(MediaStore.MediaColumns.IS_PENDING,0)},null,null)==1)
-   open(false)
+  val uri=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.PROOF)
+  fun hasPickerGrant()=context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
+   Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED
+  check(!hasPickerGrant()){"App must not have access to the synthetic proof before choosing it"}
+  open(false)
    tagged("bootik-logistics-load")
    tagged("bootik-logistics-open-bc")
    rule.onNodeWithTag("bootik-logistics-unsigned").assertExists()
@@ -174,21 +153,24 @@ class BootikB2bConnectedScreenTest {
    check(device.wait(Until.hasObject(By.pkg(documentsUi).depth(0)),10000)){"Android system document picker did not open"}
    val pkg=requireNotNull(device.currentPackageName)
    check(documentsUi.matcher(pkg).matches()){"Expected the system DocumentsUI package"}
-   val file=By.pkg(pkg).text(Pattern.compile(Pattern.quote(basename)+"(?:\\.png)?"))
-   val downloads=By.pkg(pkg).text("Downloads")
-   if(!clickPickerNode(device,file,3500)){
-    val openRoots=By.pkg(pkg).desc("Show roots")
-    if(device.hasObject(openRoots)){
-     check(clickPickerNode(device,openRoots,4000)){"DocumentsUI roots menu unavailable on the CI emulator"}
-     device.waitForIdle(1500)
-    }
-    check(clickPickerNode(device,downloads,8000)){"DocumentsUI Downloads root unavailable"}
+   val fixtureSource=By.pkg(pkg).text(BootikPickerFixtureProvider.TITLE)
+   val fixtureName=BootikPickerFixtureProvider.FILENAME
+   val file=By.pkg(pkg).text(fixtureName)
+   val description=By.pkg(pkg).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
+   val openRoots=By.pkg(pkg).desc("Show roots")
+   if(!device.hasObject(fixtureSource)){
+    check(clickPickerNode(device,openRoots,5000)){"DocumentsUI roots menu unavailable on the CI emulator"}
     device.waitForIdle(1500)
-    check(clickPickerNode(device,file,10000)){"Synthetic PNG not selectable in the system document picker"}
+   }
+   check(clickPickerNode(device,fixtureSource,10000)){"OS chooser did not list the instrumentation-only source"}
+   device.waitForIdle(1500)
+   check(clickPickerNode(device,file,8500)||clickPickerNode(device,description,3500)){
+    "OS chooser did not render the exact file from the instrumentation-only source"
    }
    check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
     "System picker did not return to BOOTIK"
    }
+   check(hasPickerGrant()){"System picker returned without the exact read grant"}
    tagged("bootik-paper-upload")
    rule.onNodeWithTag("bootik-paper-confirm").assertIsEnabled().performClick()
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-received").fetchSemanticsNodes().size==1}
@@ -198,7 +180,6 @@ class BootikB2bConnectedScreenTest {
    tagged("bootik-paper-read")
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-image").fetchSemanticsNodes().size==1}
    rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
-  }finally{resolver.delete(fixture,null,null)}
  }
 
 }

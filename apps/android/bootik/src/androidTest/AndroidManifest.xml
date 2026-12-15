@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Added to the instrumentation APK only. DocumentsUI grants a selected URI. -->
+        <provider
+            android:name="cm.naxa.bootik.BootikPickerFixtureProvider"
+            android:authorities="cm.naxa.bootik.test.picker-fixture"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+    </application>
+</manifest>
