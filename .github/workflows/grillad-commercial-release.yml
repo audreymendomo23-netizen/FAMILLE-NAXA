@@ -1,0 +1,196 @@
+name: GRILLAD — commercial release gate
+on:
+  push:
+    branches: [work/grillad-foundation-20261127]
+    paths:
+      - '.github/workflows/grillad-commercial-release.yml'
+      - 'apps/android/grillad/**'
+      - 'supabase/drafts/grillad*.sql'
+      - 'supabase/functions/grillad/**'
+  workflow_dispatch:
+    inputs:
+      build_commercial:
+        description: Build a private, signed commercial APK after all gates pass
+        type: boolean
+        default: false
+      candidate_sha:
+        description: Exact qualified technical commit
+        type: string
+        required: true
+      version_name:
+        description: Commercial version name
+        type: string
+        default: '1.0.0'
+      version_code:
+        description: Monotonically increasing version code
+        type: string
+        default: '2'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: grillad-commercial-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  hosted-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify hosted access controls and public read contracts without fixtures
+        env:
+          BASE: https://idupfjbkwjcavyisxteo.supabase.co
+          KEY: ${{ vars.GRILLAD_PUBLIC_KEY || secrets.GRILLAD_PUBLIC_KEY || 'sb_publishable_p-JoZRIngRG0U-4Gb1PnNw_RZirgbo3' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {randomBytes,randomUUID} from 'node:crypto';
+          const headers={apikey:process.env.KEY,'content-type':'application/json'};
+          const post=async(path,body,extra={})=>{
+            const r=await fetch(process.env.BASE+path,{method:'POST',headers:{...headers,...extra},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(15000)});
+            const data=await r.json().catch(()=>null);
+            return {status:r.status,data};
+          };
+          const gateway='/functions/v1/grillad';
+          for(const action of ['workspace','monthly_goal','commission_statement','sell_garnish_basket','garnish_rules','connect_page']){
+            const r=await post(gateway,{action});
+            assert.equal(r.status,401,'Expected unauthenticated rejection for '+action);
+          }
+          const r=await post(gateway,{action:'market_list',table:randomBytes(32).toString('hex')});
+          assert.equal(r.status,200,'Market read transport unavailable');
+          assert.deepEqual(r.data?.result?.partners,[],'Unbound token must expose no partners');
+          const menu=await post(gateway,{action:'menu_public_read',slug:randomUUID()});
+          assert.equal(menu.status,403,'Unpublished menu must be refused');
+          const cors=await post(gateway,{action:'workspace'},{origin:'https://untrusted.invalid'});
+          assert.equal(cors.status,403,'Untrusted origin must be refused');
+          const tick=await post('/rest/v1/rpc/grillad_goal_opening_tick',{p_limit:1});
+          assert.ok([401,403,404].includes(tick.status),'Anonymous role must not execute goal sweep');
+          console.log('GRILLAD_HOSTED_COMMERCIAL_CONTRACT_GUARDS_PASS');
+          NODE
+  signing-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify dedicated GrillaD key and approved fingerprint, without exporting an APK
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.GRILLAD_SIGNING_KEYSTORE_B64 }}
+          GRILLAD_SIGNING_STORE_PASSWORD: ${{ secrets.GRILLAD_SIGNING_STORE_PASSWORD }}
+          GRILLAD_SIGNING_KEY_ALIAS: ${{ secrets.GRILLAD_SIGNING_KEY_ALIAS }}
+          GRILLAD_SIGNING_KEY_PASSWORD: ${{ secrets.GRILLAD_SIGNING_KEY_PASSWORD }}
+          EXPECTED_SHA256: ${{ vars.GRILLAD_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          missing=()
+          for var in KEYSTORE_B64 GRILLAD_SIGNING_STORE_PASSWORD GRILLAD_SIGNING_KEY_ALIAS GRILLAD_SIGNING_KEY_PASSWORD EXPECTED_SHA256; do
+            [[ -n "${!var}" ]] || missing+=("$var")
+          done
+          if (( ${#missing[@]} )); then
+            printf 'GRILLAD_SIGNING_CONFIGURATION_MISSING: %s\n' "${missing[*]}"
+            exit 1
+          fi
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$tmp/grillad.p12"
+          unset KEYSTORE_B64
+          expected="$(printf '%s' "$EXPECTED_SHA256" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          [[ "$expected" =~ ^[A-F0-9]{64}$ ]]
+          actual="$(keytool -exportcert -rfc -keystore "$tmp/grillad.p12" -storepass:env GRILLAD_SIGNING_STORE_PASSWORD -alias "$GRILLAD_SIGNING_KEY_ALIAS" | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          test "$actual" = "$expected"
+          printf 'GrillaD signing preflight\n' > "$tmp/proof.txt"
+          jar --create --file "$tmp/proof.jar" -C "$tmp" proof.txt
+          jarsigner -keystore "$tmp/grillad.p12" -storepass:env GRILLAD_SIGNING_STORE_PASSWORD -keypass:env GRILLAD_SIGNING_KEY_PASSWORD "$tmp/proof.jar" "$GRILLAD_SIGNING_KEY_ALIAS" >/dev/null
+          jarsigner -verify "$tmp/proof.jar" >/dev/null
+          echo 'GRILLAD_COMMERCIAL_SIGNER_PREFLIGHT_PASS'
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_commercial == true && github.ref == 'refs/heads/work/grillad-foundation-20261127'
+    needs: [hosted-contract, signing-readiness]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: grillad-signing
+    steps:
+      - name: Require private distribution and exact successful qualification runs
+        env:
+          SOURCE: ${{ inputs.candidate_sha }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$PRIVATE_REPO" = true || { echo 'GRILLAD_PRIVATE_DISTRIBUTION_REQUIRED'; exit 1; }
+          [[ "$SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          for workflow in grillad-foundation.yml grillad-android-connected.yml grillad-android-navigation3.yml grillad-android-device.yml grillad-firebase.yml grillad-local-real.yml grillad-naxa-replay.yml; do
+            result="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$SOURCE&branch=work%2Fgrillad-foundation-20261127&per_page=20" --jq '.workflow_runs | sort_by(.created_at) | last | .conclusion // "missing"')"
+            test "$result" = success || { echo "GRILLAD_QUALIFICATION_GATE: $workflow $result"; exit 1; }
+          done
+          echo 'GRILLAD_EXACT_REVISION_QUALIFICATION_PASS'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Build commercial release and verify its exact signature
+        shell: bash
+        env:
+          GRILLAD_COMMERCIAL_RELEASE: '1'
+          GRILLAD_DISTRIBUTION: '1'
+          GRILLAD_QUALIFIED_SHA: ${{ inputs.candidate_sha }}
+          GRILLAD_RELEASE_VERSION_NAME: ${{ inputs.version_name }}
+          GRILLAD_RELEASE_VERSION_CODE: ${{ inputs.version_code }}
+          GRILLAD_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/grillad
+          GRILLAD_PUBLIC_KEY: ${{ vars.GRILLAD_PUBLIC_KEY || secrets.GRILLAD_PUBLIC_KEY || 'sb_publishable_p-JoZRIngRG0U-4Gb1PnNw_RZirgbo3' }}
+          GRILLAD_FIREBASE_PROJECT: ${{ vars.GRILLAD_FIREBASE_PROJECT || secrets.GRILLAD_FIREBASE_PROJECT }}
+          GRILLAD_FIREBASE_SENDER: ${{ vars.GRILLAD_FIREBASE_SENDER || secrets.GRILLAD_FIREBASE_SENDER }}
+          GRILLAD_FIREBASE_APP_ID: ${{ vars.GRILLAD_FIREBASE_APP_ID || secrets.GRILLAD_FIREBASE_APP_ID }}
+          GRILLAD_FIREBASE_API_KEY: ${{ vars.GRILLAD_FIREBASE_API_KEY || secrets.GRILLAD_FIREBASE_API_KEY }}
+          KEYSTORE_B64: ${{ secrets.GRILLAD_SIGNING_KEYSTORE_B64 }}
+          GRILLAD_SIGNING_STORE_PASSWORD: ${{ secrets.GRILLAD_SIGNING_STORE_PASSWORD }}
+          GRILLAD_SIGNING_KEY_ALIAS: ${{ secrets.GRILLAD_SIGNING_KEY_ALIAS }}
+          GRILLAD_SIGNING_KEY_PASSWORD: ${{ secrets.GRILLAD_SIGNING_KEY_PASSWORD }}
+          EXPECTED_SHA256: ${{ vars.GRILLAD_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GRILLAD_QUALIFIED_SHA"
+          git merge-base --is-ancestor "$GRILLAD_QUALIFIED_SHA" origin/work/grillad-foundation-20261127
+          export GRILLAD_SIGNING_STORE_FILE="$RUNNER_TEMP/grillad-commercial.p12"
+          trap 'rm -f "$GRILLAD_SIGNING_STORE_FILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$GRILLAD_SIGNING_STORE_FILE"
+          unset KEYSTORE_B64
+          gradle --no-daemon -p apps/android/grillad-navigation3 :grillad:assembleRelease
+          apk=apps/android/grillad/build/outputs/apk/release/grillad-release.apk
+          test -s "$apk"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" verify --print-certs "$apk" > "$RUNNER_TEMP/grillad-cert.txt"
+          expected="$(printf '%s' "$EXPECTED_SHA256" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          actual="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/grillad-cert.txt" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          [[ "$expected" =~ ^[A-F0-9]{64}$ && "$actual" == "$expected" ]]
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/grillad-badging.txt"
+          grep -F "package: name='cm.naxa.grillad' versionCode='$GRILLAD_RELEASE_VERSION_CODE' versionName='$GRILLAD_RELEASE_VERSION_NAME'" "$RUNNER_TEMP/grillad-badging.txt"
+          if grep -q 'application-debuggable' "$RUNNER_TEMP/grillad-badging.txt"; then echo 'GRILLAD_DEBUGGABLE_RELEASE_REFUSED'; exit 1; fi
+          mkdir -p commercial-delivery
+          cp "$apk" commercial-delivery/GRILLAD-commercial.apk
+          (cd commercial-delivery && sha256sum GRILLAD-commercial.apk > SHA256SUMS.txt)
+          printf 'Source: %s\nVersion: %s (%s)\nCertificate SHA256: %s\n' "$GRILLAD_QUALIFIED_SHA" "$GRILLAD_RELEASE_VERSION_NAME" "$GRILLAD_RELEASE_VERSION_CODE" "$actual" > commercial-delivery/RELEASE-PROOF.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GRILLAD-commercial-signed-${{ inputs.candidate_sha }}
+          path: commercial-delivery/
+          if-no-files-found: error
+          retention-days: 7
