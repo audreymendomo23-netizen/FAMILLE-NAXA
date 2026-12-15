@@ -229,8 +229,20 @@ class NativeConnectedRecipeTest {
    ui.waitUntil(30000){ui.onAllNodesWithTag("grillad.auth.liquid.login").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.identifier").fetchSemanticsNodes().size==1&&ui.onAllNodesWithTag("grillad.auth.password").fetchSemanticsNodes().size==1}
    ui.waitForIdle()
    stage("ROLE_LOGIN_FORM_READY_"+phase)
-   identifier.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("phone"))
-   secret.performScrollTo().assertIsDisplayed().assertIsEnabled().performTextReplacement(account.getString("password"))
+   // The real identifier field must transfer focus via the keyboard Next action.
+   // Wait for viewport placement after IME resize; do not replace text in a hidden field.
+   identifier.performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+   identifier.performTextReplacement(account.getString("phone"))
+   identifier.performImeAction()
+   ui.waitUntil(10000){
+    ui.onAllNodes(hasTestTag("grillad.auth.password") and isFocused()).fetchSemanticsNodes().size==1
+   }
+   ui.waitForIdle()
+   secret.performScrollTo()
+   ui.waitUntil(10000){secret.isDisplayed()}
+   secret.assertIsDisplayed().assertIsEnabled().assertIsFocused()
+   stage("ROLE_LOGIN_PASSWORD_READY_"+phase)
+   secret.performTextReplacement(account.getString("password"))
    ui.waitForIdle()
    val editable=androidx.compose.ui.semantics.SemanticsProperties.EditableText
    check(identifier.fetchSemanticsNode().config[editable].length==account.getString("phone").length){"Identifier input not retained: "+phase}
