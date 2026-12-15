@@ -7,7 +7,7 @@ const env={ASSETS:{fetch:()=>new Response('static')}};
 const request=(route,body={app_id:'BOOTIK'},headers={})=>new Request(base+'/bootik-api/'+route,{method:'POST',headers:{Origin:base,'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
 test('exact origin, no cookies or privileged headers forwarded',async()=>{
  let calls=0;
- const handler=makeHandler(async(url,opts)=>{calls++;assert.equal(url,upstream+'/login');assert.equal(opts.headers.Authorization,'Bearer '+'a'.repeat(64));assert.equal(Object.hasOwn(opts.headers,'Origin'),false);assert.equal(Object.hasOwn(opts.headers,'Cookie'),false);assert.equal(Object.hasOwn(opts.headers,'apikey'),false);assert.equal(opts.redirect,'error');return Response.json({ok:true},{headers:{'Set-Cookie':'private=1'}})});
+ const handler=makeHandler(async(url,opts)=>{calls++;assert.equal(url,upstream+'/login');assert.equal(opts.headers.Authorization,'Bearer '+'a'.repeat(64));assert.equal(Object.hasOwn(opts.headers,'Origin'),false);assert.equal(Object.hasOwn(opts.headers,'Cookie'),false);assert.equal(Object.hasOwn(opts.headers,'apikey'),false);assert.equal(opts.redirect,'manual');return Response.json({ok:true},{headers:{'Set-Cookie':'private=1'}})});
  const res=await handler(request('login',{app_id:'BOOTIK',identifier:'fixture',password:'synthetic'},{Authorization:'Bearer '+'a'.repeat(64),Cookie:'fixture=1',apikey:'not-forwarded'}),env);
  assert.equal(res.status,200);assert.equal(res.headers.get('set-cookie'),null);assert.equal(res.headers.get('cache-control'),'no-store');assert.equal(calls,1);
 });
@@ -29,4 +29,17 @@ test('Workers accepts the exact active gateway transport and rejects unknown ver
   assert.equal(res.status,status);
   if(status===200)assert.equal((await res.json()).transport,transport);
  }
+});
+
+test('both proxy paths refuse redirects without replay or a Location response',async()=>{
+ const calls=[];
+ const handler=makeHandler(async(url,opts)=>{calls.push([url,opts]);return Response.redirect('https://redirect.invalid/secret',307)});
+ const health=await handler(new Request(base+'/bootik-api/healthz'),env);
+ const login=await handler(request('login'),env);
+ assert.equal(health.status,503);
+ assert.equal(login.status,502);
+ assert.equal(health.headers.get('location'),null);
+ assert.equal(login.headers.get('location'),null);
+ assert.deepEqual(calls.map(([url])=>url),[upstream+'/healthz',upstream+'/login']);
+ for(const [,opts] of calls){assert.equal(opts.redirect,'manual');assert.equal(opts.headers['Cache-Control'],'no-cache, no-store');assert.equal(Object.hasOwn(opts,'cache'),false)}
 });
