@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 
@@ -24,14 +25,15 @@ import org.json.JSONObject
   Surface(Modifier.fillMaxWidth(),shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.primaryContainer,contentColor=MaterialTheme.colorScheme.onPrimaryContainer){
    Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
     Text(item.optString("name"),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.testTag("grillad.commerce.detail.title"))
-    Text(grilladQuantityLabel(item,"price").let{if(it=="—")it else "$it F"},style=MaterialTheme.typography.titleLarge,modifier=Modifier.testTag("grillad.commerce.detail.price").semantics{contentDescription=tr("Prix")})
+    val priceText=grilladQuantityLabel(item,"price").let{if(it=="—")it else "$it F"}
+    Text(priceText,style=MaterialTheme.typography.titleLarge,modifier=Modifier.testTag("grillad.commerce.detail.price").semantics{contentDescription=tr("Prix")+" : "+priceText})
    }
   }
   val resize=if(motion)Modifier.animateContentSize(tween(280))else Modifier
   Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center){
    GrilladMenuPhoto(item.optString("name"),tr,resize.fillMaxWidth(if(expanded)1f else .86f),photoModifier=photoModifier,heroHeight=if(grilladReference(item.optString("name"))!=null)grilladEditorialHeroHeight(detail=true)else null)
   }
-  if(grilladReference(item.optString("name"))!=null)TextButton({expanded=!expanded},modifier=Modifier.fillMaxWidth().testTag("grillad.commerce.detail.photo")){Text(tr(if(expanded)"Réduire la photo" else "Agrandir la photo"))}
+  if(grilladReference(item.optString("name"))!=null)TextButton({expanded=!expanded},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("grillad.commerce.detail.photo").semantics{stateDescription=tr(if(expanded)"Photo agrandie" else "Photo réduite")}){Text(tr(if(expanded)"Réduire la photo" else "Agrandir la photo"))}
   GrilladAdaptiveMetrics(listOf(tr("Préparé") to grilladQuantityLabel(item,"prepared"),tr("Vendu") to grilladQuantityLabel(item,"sold"),tr("Restant") to grilladQuantityLabel(item,"remaining")))
   Button(onClose,modifier=Modifier.fillMaxWidth().heightIn(min=56.dp)){Text(tr("Retour"))}
  }
