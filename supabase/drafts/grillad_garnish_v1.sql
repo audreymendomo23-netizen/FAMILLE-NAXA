@@ -280,6 +280,18 @@ end $fn$;
 revoke all on function grillad_private.connect_freeze_deadline() from public,anon,authenticated;
 create trigger connect_freeze_deadline before insert on grillad_private.connect_orders for each row execute function grillad_private.connect_freeze_deadline();
 
+-- Trusted provisioning contract: bind table and verified label atomically through existing bilateral service.
+create function public.grillad_connect_provision_table(p_link uuid,p_zipple_hash text,p_operator uuid,p_proof text,p_label text) returns boolean
+language plpgsql security invoker set search_path=pg_catalog as $fn$
+begin
+ if p_label is null or length(btrim(p_label)) not between 1 and 80 or p_label ~ '[[:cntrl:]]' then raise exception 'GRILLAD_TABLE_LABEL' using errcode='22023';end if;
+ perform pg_advisory_xact_lock(hashtextextended('grillad-pair:'||p_zipple_hash,0));
+ if not grillad_private.connect_pair_set(p_link,p_zipple_hash,p_operator,p_proof,true) then raise exception 'GRILLAD_PAIR_DENIED' using errcode='42501';end if;
+ return grillad_private.connect_table_label(p_link,p_zipple_hash,p_proof,p_label);
+end $fn$;
+revoke all on function public.grillad_connect_provision_table(uuid,text,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.grillad_connect_provision_table(uuid,text,uuid,text,text) to service_role;
+
 -- C01: unify the duo QR with market routing and reject table-bound orders on legacy direct routes.
 create or replace function grillad_private.connect_pair_check(p_hash text,p_zipple_hash text) returns jsonb language plpgsql stable security definer set search_path=pg_catalog as $fn$
 declare l grillad_private.connect_links%rowtype;
