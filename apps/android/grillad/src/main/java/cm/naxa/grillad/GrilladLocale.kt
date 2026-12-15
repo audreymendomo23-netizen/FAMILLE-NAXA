@@ -625,5 +625,11 @@ internal fun grilladLabel(key:String,locale:String):String=if(locale!="en"&&loca
  "Commande Connect remise" -> if(locale=="en")"Connect order handed over" else key
  "Commande Connect refusée" -> if(locale=="en")"Connect order refused" else key
  "Commande Connect annulée" -> if(locale=="en")"Connect order cancelled" else key
+ "Table" -> if(locale=="en")"Table" else key
+ "Table QR vérifiée — libellé indisponible" -> if(locale=="en")"Verified QR table — label unavailable" else key
+ "Table non identifiée" -> if(locale=="en")"Table not identified" else key
+ "Temps depuis réception" -> if(locale=="en")"Time since receipt" else key
+ "Temps dans le statut actuel" -> if(locale=="en")"Time in current status" else key
+ "Toutes les commandes" -> if(locale=="en")"All orders" else key
  else -> key
 }
