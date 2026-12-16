@@ -172,17 +172,35 @@ class BootikB2bConnectedScreenTest {
 
    // Exercise the actual ACTION_OPEN_DOCUMENT activity; never inject or stub its result URI.
    val documentsUi=Pattern.compile("com\\.(?:android|google\\.android)\\.documentsui")
-   check(device.wait(Until.hasObject(By.pkg(documentsUi).depth(0)),10000)){"Android system document picker did not open"}
-   val pkg=requireNotNull(device.currentPackageName)
-   check(documentsUi.matcher(pkg).matches()){"Expected the system DocumentsUI package"}
+   val resolver=By.clazz("com.android.internal.app.ResolverActivity")
+   fun isDocumentsUiForeground()=device.currentPackageName?.let{documentsUi.matcher(it).matches()}==true
+   fun isResolverForeground()=device.currentPackageName=="com.android.intentresolver" ||
+    device.currentPackageName=="com.google.android.intentresolver" ||
+    (device.currentPackageName=="android" && device.hasObject(resolver))
+   val deadline=android.os.SystemClock.uptimeMillis()+15_000L
+   var pkg:String?=null
+   while(android.os.SystemClock.uptimeMillis()<deadline){
+    val foreground=device.currentPackageName
+    if(foreground!=null&&documentsUi.matcher(foreground).matches()&&device.hasObject(By.pkg(foreground))){
+     pkg=foreground
+     break
+    }
+    android.os.SystemClock.sleep(200)
+   }
+   val pickerPackage=checkNotNull(pkg){
+    "Android system document picker not ready: foreground_documentsui=${isDocumentsUiForeground()}; "+
+     "foreground_bootik=${device.currentPackageName==context.packageName}; "+
+     "foreground_resolver=${isResolverForeground()}; accessible_documentsui=${device.hasObject(By.pkg(documentsUi))}; "+
+     diagnostics()
+   }
    val fixtureName=BootikPickerFixtureProvider.FILENAME
-   val file=By.pkg(pkg).text(fixtureName)
-   val description=By.pkg(pkg).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
+   val file=By.pkg(pickerPackage).text(fixtureName)
+   val description=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
    fun selectExactFile()=clickPickerNode(device,file,4000)||clickPickerNode(device,description,3000)
    if(!selectExactFile()){
     // Some system picker builds ignore the initial location. Use only chooser controls, after they settle.
-    val source=By.pkg(pkg).text(BootikPickerFixtureProvider.TITLE)
-    val roots=By.pkg(pkg).desc("Show roots")
+    val source=By.pkg(pickerPackage).text(BootikPickerFixtureProvider.TITLE)
+    val roots=By.pkg(pickerPackage).desc("Show roots")
     device.waitForIdle(1500)
     if(!device.hasObject(source)){
      check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling (${diagnostics()})"}
