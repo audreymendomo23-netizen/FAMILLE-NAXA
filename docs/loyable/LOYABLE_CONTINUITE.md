@@ -1,5 +1,9 @@
 # CONTRAT DE CONTINUITÉ LOYABLE — point d'entrée obligatoire (06/12/2026)
 
+## 16/12/2026 à 01 h 17 (Douala) — Verdict du test décisif Marketplace
+
+Le [job émulateur API 35, tentative 2](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834/job/153028368478) sur `86b4fab` arrive à **11/12** après compilation réussie. Sur la fenêtre témoin, le toucher est reçu (`centre_delivered=true`). En revanche le balayage de bord de contrôle ne produit ni progression ni validation système (`system_progress=false system_commit=false`), et l'assertion de précontrôle arrête la recette avant l'ouverture de la fiche Marketplace. L'injection d'un tap Android est donc vérifiée ; le chemin de retour prédictif système de l'émulateur reste non qualifié hors fiche. Aucun défaut de la fiche ni succès du retour protégé n'est démontré. Pas de modification du code produit, de signature, de publication ni d'essai physique.
+
 ## Relève Android précommerciale — 15/12/2026 (Douala)
 
 **Candidat qualifié partiellement :** `ad323c564cdfd9e35a810b0a96af1b2a05cc1355` sur `work/loyable-android-precommercial`. [Campagne 49532497294](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49532497294) : compilation réussie et **11/12 scénarios sur émulateur API 35**. Cette relève prime sur les relevés historiques 9/12 et 10/12.
