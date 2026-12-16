@@ -1,14 +1,18 @@
 package cm.naxa.bootik
 
+import android.app.Activity
 import android.database.MatrixCursor
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
+import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Path
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
+import android.util.Log
 import java.io.File
 import java.io.FileNotFoundException
 
@@ -24,6 +28,7 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
  override fun onCreate()=true
 
  override fun queryRoots(projection:Array<out String>?):MatrixCursor{
+  Log.i("BootikPickerFixture","queryRoots=true")
   val columns=projection?:arrayOf(Root.COLUMN_ROOT_ID,Root.COLUMN_DOCUMENT_ID,Root.COLUMN_TITLE,Root.COLUMN_FLAGS,Root.COLUMN_MIME_TYPES)
   return cursor(columns,mapOf(Root.COLUMN_ROOT_ID to ROOT_DIR,Root.COLUMN_DOCUMENT_ID to ROOT_DIR,
    Root.COLUMN_TITLE to TITLE,Root.COLUMN_FLAGS to Root.FLAG_LOCAL_ONLY,Root.COLUMN_MIME_TYPES to "image/png"))
@@ -79,5 +84,14 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
   if(documentId!=PROOF||mode!="r")throw FileNotFoundException()
   signal?.throwIfCanceled()
   return ParcelFileDescriptor.open(proofFile(),ParcelFileDescriptor.MODE_READ_ONLY)
+ }
+}
+
+/** Launchable by the CI shell only; ordinary component lifecycle, no URI grant or file transfer. */
+class BootikPickerFixtureActivationActivity : Activity() {
+ override fun onCreate(savedInstanceState:Bundle?){
+  super.onCreate(savedInstanceState)
+  contentResolver.notifyChange(DocumentsContract.buildRootsUri(BootikPickerFixtureProvider.AUTHORITY),null)
+  finish()
  }
 }

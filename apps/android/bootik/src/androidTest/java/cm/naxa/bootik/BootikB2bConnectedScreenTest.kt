@@ -141,11 +141,23 @@ class BootikB2bConnectedScreenTest {
   val instrumentation=InstrumentationRegistry.getInstrumentation()
   val context=instrumentation.targetContext
   val device=UiDevice.getInstance(instrumentation)
-  val testPackage=device.executeShellCommand("dumpsys package cm.naxa.bootik.test")
-  val registered=testPackage.contains(BootikPickerFixtureProvider.AUTHORITY)
-  val packageStopped=Regex("stopped=(true|false)").find(testPackage)?.groupValues?.get(1)
-  println("BOOTIK_PICKER_FIXTURE registered=$registered fixture_package_stopped=$packageStopped")
-  check(registered){"Synthetic read-only DocumentsProvider is not registered in the installed test APK"}
+  fun fixturePackageState()=device.executeShellCommand("dumpsys package cm.naxa.bootik.test")
+  fun stopped(state:String)=Regex("stopped=(true|false)").find(state)?.groupValues?.get(1)
+  fun queriedRoots()=device.executeShellCommand("logcat -d -s BootikPickerFixture:I '*:S'").contains("queryRoots=true")
+  val initialState=fixturePackageState()
+  val registered=initialState.contains(BootikPickerFixtureProvider.AUTHORITY)
+  val initialStopped=stopped(initialState)
+  var activated=false
+  var finalStopped=initialStopped
+  fun diagnostics()="registered=$registered; stopped_before=$initialStopped; stopped_after=$finalStopped; activated=$activated; query_roots_seen=${queriedRoots()}"
+  check(registered){"Synthetic DocumentsProvider not registered (${diagnostics()})"}
+  if(initialStopped=="true"){
+   val result=device.executeShellCommand("am start -W -n cm.naxa.bootik.test/cm.naxa.bootik.BootikPickerFixtureActivationActivity")
+   activated=result.contains("Status: ok")
+   finalStopped=stopped(fixturePackageState())
+   check(activated&&finalStopped=="false"){"Ordinary fixture Activity did not clear stopped state (${diagnostics()})"}
+   device.waitForIdle(1500)
+  }
   val uri=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.PROOF)
   fun hasPickerGrant()=context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
    Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED
@@ -173,12 +185,12 @@ class BootikB2bConnectedScreenTest {
     val roots=By.pkg(pkg).desc("Show roots")
     device.waitForIdle(1500)
     if(!device.hasObject(source)){
-     check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling"}
+     check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling (${diagnostics()})"}
      device.waitForIdle(1500)
     }
-    check(clickPickerNode(device,source,10000)){"Registered test-only source is not listed in the Android system roots"}
+    check(clickPickerNode(device,source,10000)){"Registered test-only source is not listed in the Android system roots (${diagnostics()})"}
     device.waitForIdle(1500)
-    check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable"}
+    check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable (${diagnostics()})"}
    }
    check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
     "System picker did not return to BOOTIK"

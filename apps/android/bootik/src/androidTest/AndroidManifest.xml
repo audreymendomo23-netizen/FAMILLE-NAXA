@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <!-- Added to the instrumentation APK only. DocumentsUI grants a selected URI. -->
+        <!-- Added to the instrumentation APK only. No launcher or public app entry. -->
+        <activity
+            android:name="cm.naxa.bootik.BootikPickerFixtureActivationActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:permission="android.permission.DUMP" />
+        <!-- DocumentsUI grants a selected URI. -->
         <provider
             android:name="cm.naxa.bootik.BootikPickerFixtureProvider"
             android:authorities="cm.naxa.bootik.test.picker-fixture"
