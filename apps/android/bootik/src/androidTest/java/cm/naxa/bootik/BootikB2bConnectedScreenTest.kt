@@ -141,6 +141,11 @@ class BootikB2bConnectedScreenTest {
   val instrumentation=InstrumentationRegistry.getInstrumentation()
   val context=instrumentation.targetContext
   val device=UiDevice.getInstance(instrumentation)
+  val testPackage=device.executeShellCommand("dumpsys package cm.naxa.bootik.test")
+  val registered=testPackage.contains(BootikPickerFixtureProvider.AUTHORITY)
+  val packageStopped=Regex("stopped=(true|false)").find(testPackage)?.groupValues?.get(1)
+  println("BOOTIK_PICKER_FIXTURE registered=$registered fixture_package_stopped=$packageStopped")
+  check(registered){"Synthetic read-only DocumentsProvider is not registered in the installed test APK"}
   val uri=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.PROOF)
   fun hasPickerGrant()=context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
    Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED
@@ -161,11 +166,19 @@ class BootikB2bConnectedScreenTest {
    val fixtureName=BootikPickerFixtureProvider.FILENAME
    val file=By.pkg(pkg).text(fixtureName)
    val description=By.pkg(pkg).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
-   check(clickPickerNode(device,file,8500)||clickPickerNode(device,description,3500)){
-    // Only synthetic/path-control visibility, never a full accessibility dump.
-    val syntheticSourceVisible=device.hasObject(By.pkg(pkg).text(BootikPickerFixtureProvider.TITLE))
-    val rootsControlVisible=device.hasObject(By.pkg(pkg).desc("Show roots"))
-    "Exact synthetic file missing from OS initial folder. Fixture source visible=$syntheticSourceVisible; roots control visible=$rootsControlVisible"
+   fun selectExactFile()=clickPickerNode(device,file,4000)||clickPickerNode(device,description,3000)
+   if(!selectExactFile()){
+    // Some system picker builds ignore the initial location. Use only chooser controls, after they settle.
+    val source=By.pkg(pkg).text(BootikPickerFixtureProvider.TITLE)
+    val roots=By.pkg(pkg).desc("Show roots")
+    device.waitForIdle(1500)
+    if(!device.hasObject(source)){
+     check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling"}
+     device.waitForIdle(1500)
+    }
+    check(clickPickerNode(device,source,10000)){"Registered test-only source is not listed in the Android system roots"}
+    device.waitForIdle(1500)
+    check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable"}
    }
    check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
     "System picker did not return to BOOTIK"
