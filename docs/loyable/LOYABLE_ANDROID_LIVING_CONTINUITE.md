@@ -1,5 +1,9 @@
 # LOYABLE Android — Living Experience (07/12/2026)
 
+## 16/12/2026 à 01 h 17 (Douala) — Verdict du test décisif Marketplace
+
+Le [job émulateur API 35, tentative 2](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834/job/153028368478) sur `86b4fab` arrive à **11/12** après compilation réussie. Sur la fenêtre témoin, le toucher est reçu (`centre_delivered=true`). En revanche le balayage de bord de contrôle ne produit ni progression ni validation système (`system_progress=false system_commit=false`), et l'assertion de précontrôle arrête la recette avant l'ouverture de la fiche Marketplace. L'injection d'un tap Android est donc vérifiée ; le chemin de retour prédictif système de l'émulateur reste non qualifié hors fiche. Aucun défaut de la fiche ni succès du retour protégé n'est démontré. Pas de modification du code produit, de signature, de publication ni d'essai physique.
+
 ## 16/12/2026 (Douala) — Test décisif du retour Android Marketplace
 
 **Verdict de l’essai : non exécuté.** [Job Android 153010440704](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834/job/153010440704) arrêté pendant la résolution des dépendances : HTTP 429 sur les deux hôtes Maven Central officiels, y compris après la relance bornée. Le job émulateur dépendant a été ignoré. Aucun signal tactile ni aucun verdict nouveau sur le produit ; ni assertions ni protection de la fiche modifiées. Réessayer une fois sur le même SHA après un délai, sans contourner la limitation réseau.
