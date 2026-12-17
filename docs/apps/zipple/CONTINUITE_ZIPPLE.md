@@ -1,3 +1,8 @@
+## 18/12/2026 — Firebase validé depuis Supabase production, sans envoi
+
+- La configuration Edge `ZIPPLE_FCM_SERVICE_ACCOUNT_JSON` du projet ZippLe répond : échange OAuth et requête FCM HTTP v1 en mode `validate_only` acceptés depuis Supabase production. Aucun jeton appareil ou donnée de commande envoyé ; aucune notification livrée. Le contrôle temporaire est refermé (réponse 410 et vérification JWT rétablie).
+- Recette de livraison réelle non lancée : zéro pilote, appareil enrôlé et commande en file ; aucun site actif identifié comme test par son libellé et aucune tâche automatique d’envoi active. Pour l’étape suivante, identifier un site dédié et un Android pilote ; ne pas utiliser les comptes ou appareils commerciaux par défaut.
+
 ## 18/12/2026 — Serveur d’envoi des commandes ZippLe raccordé
 
 - La fonction Supabase `zipple-order-push` v1 est déployée en production, code contrôlé identique au [candidat testé](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50179207723/job/154747347556). La passerelle exige un JWT ; l’inscription utilise en plus la session ZippLe via `x-zipple-session`, et le déclenchement est réservé au serveur. Le worker n’envoie qu’au jeton associé par la file à la commande pilote. Pas de nouvelle tentative automatique si l’issue de l’envoi est incertaine.
