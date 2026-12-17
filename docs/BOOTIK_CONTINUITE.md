@@ -1,5 +1,10 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 — Recette isolée des notifications de commande réussie
+
+[GitHub Actions 50062058881](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50062058881/job/154335108221), candidat `4b6a6545` : contrat FCM sans réseau, migration sur schéma candidat complet, droits des RPC et RLS forcée, fenêtre pilote, exclusion des commandes et appareils non autorisés, déduplication, bail, révocation et typage Deno validés. L’échec de syntaxe de la première passe (50061779210) est remplacé par ce résultat. Aucun déploiement, aucun envoi FCM ni changement en production. Restent la validation du compte de service dans Firebase sans diffusion, puis le pilote physique ciblé.
+
+
 ## 17/12/2026 — Envoi FCM sur changement de commande, candidat de recette
 
 Sur [le candidat 7ed8c4d4](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/7ed8c4d41a582eceb6f9f6886fd6efaa0eee7265), opt-in Android, association au compte par session opaque, file transactionnelle au changement d’état, double vérification du périmètre du destinataire et envoi FCM HTTP v1 avec vérification sans diffusion. Sept assertions en mémoire sur le contrat d’envoi passent (erreurs temporaires, jeton invalide, message générique et identifiant de notification stable). La migration, la compilation de cette révision, l’accès aux secrets et la réception de bout en bout n’ont pas été exécutés. Aucun déploiement, aucun envoi réel. Le lien direct vers le détail de commande n’est pas compris ; l’alerte ouvre BOOTIK.
