@@ -1,0 +1,60 @@
+name: ZippLe hosted order push worker contract
+on:
+  push:
+    branches: [work/zipple-order-push-20261217]
+    paths:
+      - '.github/workflows/zipple-hosted-order-push.yml'
+      - 'supabase/functions/zipple-order-push/**'
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Verify dispatcher with synthetic requests and no production network
+        run: |
+          node --experimental-strip-types --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {makeZippleOrderPush} from "./supabase/functions/zipple-order-push/index.ts";
+          const config={SUPABASE_URL:"https://idupfjbkwjcavyisxteo.supabase.co",SUPABASE_SERVICE_ROLE_KEY:"synthetic-db-key",ZIPPLE_PUSH_CRON_SECRET:"synthetic-cron-key"};
+          const access="a".repeat(64), token="synthetic_FCM_device_token", event="10000000-0000-4000-8000-000000000001";
+          const calls=[];let fcmStatus=200;let oauthFail=false;
+          const network=async(input,options)=>{
+            const url=new URL(input);const body=JSON.parse(options.body);calls.push([url.pathname,body]);
+            assert.equal(options.redirect,"error");
+            if(url.pathname.endsWith("/zp_order_push_register"))return Response.json(body.p_access_hash!==access && /^[0-9a-f]{64}$/.test(body.p_access_hash));
+            if(url.pathname.endsWith("/zp_order_push_claim"))return Response.json([{event_id:event,device_token:token}]);
+            if(url.pathname.endsWith("/zp_order_push_finish"))return Response.json(true);
+            assert.equal(url.hostname,"fcm.googleapis.com");
+            assert.equal(url.pathname,"/v1/projects/zipple-44457/messages:send");
+            assert.equal(body.message.token,token);assert.equal(body.validate_only,false);
+            return new Response("{}",{status:fcmStatus});
+          };
+          const handler=makeZippleOrderPush({env:k=>config[k],network,oauth:async()=>{if(oauthFail)throw Error("synthetic OAuth failure");return "synthetic_oauth_token_FCM";}});
+          const call=(action,headers={},body)=>handler(new Request("https://fixture.invalid/function?action="+action,{method:"POST",headers,body:body===undefined?undefined:JSON.stringify(body)}));
+          const cron={"x-zipple-push-cron":"synthetic-cron-key"};
+          assert.equal((await call("dispatch",cron)).status,503);assert.equal(calls.length,0);
+          config.ZIPPLE_ORDER_PUSH_ENABLED="true";
+          assert.equal((await call("register",{authorization:"Bearer "+access},{token})).status,401);
+          assert.equal((await call("dispatch",{})).status,401);
+          assert.equal((await call("dispatch",cron)).status,503);assert.equal(calls.length,0);
+          assert.equal((await call("register",{"x-zipple-session":access},{token})).status,200);
+          config.ZIPPLE_ORDER_PUSH_DISPATCH_ENABLED="true";oauthFail=true;
+          assert.equal((await call("dispatch",cron)).status,503);assert.equal(calls.length,1);
+          oauthFail=false;
+          let result=await (await call("dispatch",cron)).json();assert.deepEqual(result,{claimed:1,result:"accepted"});
+          assert.deepEqual(calls.at(-1)[1],{p_event:event,p_result:"accepted"});
+          fcmStatus=429;
+          result=await (await call("dispatch",cron)).json();assert.deepEqual(result,{claimed:1,result:"unknown"});
+          assert.deepEqual(calls.at(-1)[1],{p_event:event,p_result:"unknown"});
+          assert.equal(calls.filter(([url])=>url.endsWith("/messages:send")).length,2);
+          assert.equal(JSON.stringify(result).includes(token),false);
+          console.log("ZIPPLE_ORDER_PUSH_WORKER_AUTH_GATES_AND_DISPATCH_PASS");
+          JS
