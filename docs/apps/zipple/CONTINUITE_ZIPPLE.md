@@ -1,5 +1,12 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 17/12/2026 — Signature Android et priorité Firebase
+
+**🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50053792526/job/154306706138). Le job `signing-readiness` a vérifié le certificat SHA-256 et la signature d’un fichier de test. Workflow manuel sur `main` (commit `cc3d6bf`). Le déploiement Web/PWA antérieur n’est pas une preuve de diffusion d’APK ; le propriétaire confirme l’absence d’APK commercial distribué. Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
+
+**Firebase avant l’APK commercial.** Sur cette branche, le module `apps/android/zipple` vérifié ne déclare ni Firebase Messaging dans Gradle ni service Android de réception FCM dans le manifeste. Confirmer ou enregistrer l’application `cm.naxa.zipple` dans Firebase, puis raccorder le SDK, les jetons et les notifications Android. Configurer l’identité d’envoi HTTP v1 côté serveur et valider sans diffusion générale, puis sur un téléphone de test. Aucun changement de production dans cette passe.
+
+
 ## Publication Web sur décision propriétaire — 11/12/2026
 - Mandat explicite : « Déploie en pproduction la derniere version de l'application avec toutes les corrections et les imperfections actuelles ». Publication Web/PWA ZIPPLE uniquement du SHA exact bdd1f5825abdf482b727d79e8568f9e37c13a47f, sans attester clôture Alpha ou commerciale. Dernières recettes terminées : démo Android 3/3 ; Alpha SDK36 bloquée par Maven HTTP 429 ; métier 11/13 (Web poste grillades fraîcheur offline, Android RH Approuvé), studio 2/3 (quantité panier). Les anciens points synchronisation et Mon profil ont été franchis. Aucun changement du code produit, backend, migration, droits ou flags ; aucune signature commerciale Android.
 - Workflow dédié .github/workflows/zipple-owner-release-20261211.yml, reprend publication Bleu Nuit & Agrume : autorisation exceptionnelle uniquement pour l'exigence de réussite métier intégrale ; vérification SHA et campagnes terminées, contrôle projet Pages exact/compte/source/ascendance, build avec les deux endpoints ZIPPLE et validation anti-secrets, contrôle concurrence avant déploiement, vérification SHA public et octets actifs, smoke hébergé après publication. Ne pas modifier les autres workflows ni fusionner main. Résultat à constater via GitHub avant d'annoncer une publication effective. Ne pas confondre Web publié et intégration backend ou APK commercial qualifiés.
