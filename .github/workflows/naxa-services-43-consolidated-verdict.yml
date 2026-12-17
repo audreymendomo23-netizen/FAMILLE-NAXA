@@ -1,0 +1,70 @@
+name: NAXA Services — consolidated, exact verdict for all 43 criteria
+on:
+  push:
+    branches: [work/naxa-services-completion-20261120]
+    paths: ['.github/workflows/naxa-services-43-consolidated-verdict.yml']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Terminal NAXA Services 43-criteria run ID
+        required: true
+        default: '50086171028'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summarize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Collect all 43 terminal outcomes without treating physical checks as passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id || '50086171028' }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFile} from 'node:child_process';
+          import {promisify} from 'node:util';
+          import fs from 'node:fs';
+          const call=promisify(execFile),repo=process.env.GITHUB_REPOSITORY,id=process.env.RUN_ID;
+          const gh=async (...args)=>(await call("gh",args,{encoding:"utf8",maxBuffer:8*1024*1024,timeout:25000})).stdout;
+          if(repo!=="audreymendomo23-netizen/FAMILLE-NAXA" || !/^\d+$/.test(id))throw Error("unapproved source");
+          const run=JSON.parse(await gh("api","repos/"+repo+"/actions/runs/"+id));
+          if(run.head_branch!=="work/naxa-services-completion-20261120" || run.path!==".github/workflows/naxa-services-individual-qualification.yml")throw Error("unexpected run type");
+          if(run.status!=="completed")throw Error("qualification matrix still running");
+          const registry=JSON.parse(fs.readFileSync("docs/naxa-services/NAXA_SERVICES_GLOBAL_QUALIFICATION_2026-11-27.json","utf8"));
+          const {jobs}=JSON.parse(await gh("api","repos/"+repo+"/actions/runs/"+id+"/jobs?per_page=100&filter=latest"));
+          const ids=registry.items.map(x=>x.id);
+          if(ids.length!==43||new Set(ids).size!==43)throw Error("invalid checklist");
+          const valid=new Set(["PASS_SCOPED","PARTIAL_PROOF","PROOF_PENDING","BLOCKED_EXTERNAL","BLOCKED_DEVELOPMENT","FAILED_OR_UNVERIFIED","UNVERIFIED"]);
+          const hasPhysicalComponent=new Set(["B1-07","B2-05","B3-08","B4-06","B5-05","B6-03","B6-05","B6-07"]);
+          const rows=[];
+          for(let index=0;index<43;index+=6)rows.push(...await Promise.all(registry.items.slice(index,index+6).map(async item=>{
+            const match=jobs.filter(job=>job.name===item.id && job.head_sha===run.head_sha);
+            let verdict="UNVERIFIED"; let jobId=null;
+            if(match.length===1){
+              const j=match[0]; jobId=j.id;
+              try {
+                const lines=(await gh("api","--allow-escape-sequences","repos/"+repo+"/actions/jobs/"+j.id+"/logs")).split("\n");
+                const possibilities=lines.map(x=>x.replace(/^\d{4}-\d{2}-\d{2}T\S+Z\s*/,"").trim().split(/\s+/))
+                 .filter(p=>p.length===2&&p[0]===item.id&&valid.has(p[1]));
+                if(possibilities.length===1 && (possibilities[0][1]==="PASS_SCOPED")===(j.conclusion==="success"))verdict=possibilities[0][1];
+              }catch{}
+            }
+            return {id:item.id,title:item.title,jobId,verdict,hasPhysicalComponent:hasPhysicalComponent.has(item.id)};
+          })));
+          const counts={};
+          for(const row of rows)counts[row.verdict]=(counts[row.verdict]??0)+1;
+          const lines=["## NAXA Services — verdict des 43","", "Run source: "+id+" · SHA: "+run.head_sha,"",JSON.stringify(counts),"","Un test physique est un contrôle distinct et n’est pas déclaré réussi par cette lecture. Un critère mixte garde ses prérequis internes.","","| Critère | Verdict | Appareil requis dans une partie du périmètre |","|---|---|---|",...rows.map(r=>"| "+r.id+" "+r.title.replaceAll("|","/")+" | "+r.verdict+" | "+(r.hasPhysicalComponent?"Oui, selon la partie":"Non classé physique seul")+" |")];
+          console.log("NAXA_SERVICES_43_VERDICT "+JSON.stringify(counts));
+          console.log("NAXA_SERVICES_43_ITEMS "+rows.map(r=>r.id+":"+r.verdict).join(" "));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");
+          if(counts.UNVERIFIED)process.exitCode=1;
+          NODE
