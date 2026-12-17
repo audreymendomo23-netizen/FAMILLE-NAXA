@@ -1,5 +1,12 @@
 # NAXA SERVICES — document de continuité dédié
 
+## 17/12/2026 — Configuration de signature Android validée
+
+**🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48788054217/job/154287608444). Le job `release-readiness` a réussi à la relance : les réglages requis sont présents et le certificat du coffre correspond à l’empreinte approuvée. Cette preuve remplace les échecs historiques de référence manquante ; elle ne signe pas d’APK. Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
+
+La compilation du candidat commercial, sa remise en privé et le test d’installation restent séparés de ce contrôle.
+
+
 ## POLITIQUE ANDROID — CANAL RC — Préversion finale — NAXA SERVICES
 
 **Mandat fondateur — 07/12/2026 — lecture obligatoire par toute IA avant toute action.**
