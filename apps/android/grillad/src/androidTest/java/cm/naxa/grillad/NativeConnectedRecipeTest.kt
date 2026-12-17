@@ -308,13 +308,18 @@ class NativeConnectedRecipeTest {
    stage("ROLE_LOGIN_INPUTS_READY_"+phase)
    assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
    ui.waitForIdle()
-   val dockPresent=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
-   // Do not trust a transient isDisplayed snapshot after the keyboard/opt-in layout changes.
-   // A scrollable form must reveal the real CTA; a docked CTA must work without scrolling.
-   if(!dockPresent)login.performScrollTo()
-   ui.waitUntil(10000){login.isDisplayed()}
-   ui.waitForIdle()
-   assertEquals(1,ui.onAllNodesWithTag("grillad.auth.submit").fetchSemanticsNodes().size)
+   fun dockVisible()=ui.onAllNodesWithTag("grillad.auth.landscape.dock").fetchSemanticsNodes().isNotEmpty()
+   // IME and opt-in can reflow the viewport after the first visibility check.
+   // For a scrollable form, re-reveal the real button if the final frame clipped it.
+   if(!dockVisible())login.performScrollTo()
+   var stableObservations=0
+   ui.waitUntil(15000){
+    if(login.isDisplayed()&&ui.onAllNodes(hasTestTag("grillad.auth.submit") and isEnabled()).fetchSemanticsNodes().size==1)
+     stableObservations++ else stableObservations=0
+    stableObservations>=3
+   }
+   val dockPresent=dockVisible()
+   if(!dockPresent&&!login.isDisplayed())login.performScrollTo()
    login.assertIsDisplayed().assertIsEnabled()
    stage("ROLE_LOGIN_CTA_READY_"+phase)
    login.performClick()
