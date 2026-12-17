@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c8438a2ae3a27cde69bf64fd994c1e1d6b4bc369
+          ref: 7ed8c4d41a582eceb6f9f6886fd6efaa0eee7265
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -36,7 +36,7 @@ jobs:
         if: github.event.repository.private == true
         uses: actions/upload-artifact@v4
         with:
-          name: bootik-firebase-pilot-c8438a2a
+          name: bootik-firebase-pilot-7ed8c4d4
           path: apps/android/bootik/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 3
