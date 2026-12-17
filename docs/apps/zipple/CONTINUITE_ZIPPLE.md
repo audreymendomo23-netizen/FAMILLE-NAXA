@@ -1,3 +1,9 @@
+## 18/12/2026 — Recette positive de mise en file sur le site dédié
+
+- **Réussi côté base hébergée** : sur « Pilote FCM - test uniquement », le déclencheur a mis en file la seule commande autorisée. La seconde commande, sans autorisation, n’a créé aucun événement. La session de qualification a été associée au seul appareil simulé ; le serveur a réclamé l’événement une seule fois et refusé une seconde clôture. Marqueur : `ZIPPLE_HOSTED_POSITIVE_QUEUE_SINGLE_TARGET_PASS`.
+- Compte de test, session, jeton non routable et commandes à zéro ont été créés uniquement dans la transaction de recette, puis annulés. Contrôle indépendant après annulation : zéro membre, pilote, appareil, commande ou événement conservé dans le périmètre contrôlé. Aucun changement de configuration, aucun appel FCM ni aucune notification envoyée dans cette recette.
+- **Reste à prouver** : une commande dédiée effectivement transmise par la fonction Edge à FCM, puis affichée sur un Android pilote enrôlé, avec le même identifiant d’événement. La preuve antérieure sur Android jetable était isolée de la base de production. Ne pas ouvrir l’envoi global et ne pas cibler de clients.
+
 ## 18/12/2026 — Premier test du site pilote en production
 
 - Contrôle négatif **réussi** : une commande fictive à zéro, sur le site de test dédié uniquement, est bien passée par le déclencheur de mise en file. Faute de pilote autorisé, aucun événement n’a été créé. Test sous transaction annulée, sans modifier le compteur réel. Après annulation : zéro commande conservée, zéro appareil enrôlé, zéro pilote et zéro événement en attente.
