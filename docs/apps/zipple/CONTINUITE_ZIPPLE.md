@@ -1,3 +1,9 @@
+## 18/12/2026 — Requalification métier ZippLe relancée en parallèle
+
+- Candidat commun `46044414b2f049fa0051d7b9f33ba1734a84d7f7`, branche de refonte. GitHub confirme les cinq campagnes démarrées ou mises en file : [ZIPPLE business — real local Supabase](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50183699195) · [ZIPPLE ALPHA — isolated SDK 36 and Navigation 3 qualification](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50183698713) · [ZIPPLE Bulk 6 P1/P2 — authenticated boundaries and collaboration](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50183698690) · [ZIPPLE Bulk 5 P2 — isolated Web PWA durability](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50183698699) · [ZIPPLE refonte — isolated guest studio qualification](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50183698678).
+- Cible : 13/13 suites exécutées, synthèse des 179 critères, preuve de décision RH Android, fraîcheur hors ligne du poste et quantité de panier Snack Builder. Les derniers points précis du candidat publié étaient le clic RH « Approuvé », l’indicateur d’horloge du poste qui n’est pas devenu périmé, et l’ajout d’Eau minérale qui a laissé le compteur à zéro. Ne pas traiter ces symptômes comme confirmation sur le nouveau candidat avant son verdict.
+- Premiers résultats non définitifs. Aucun déploiement ZippLe déclenché par cette campagne de test ; réception Android hébergée reportée au test physique groupé. Suivi des résultats et reprise des écarts via GitHub Actions.
+
 ## 18/12/2026 — Décision : réception Android reportée au test physique groupé
 
 - Le propriétaire reporte l’enrôlement et le dépôt du jeton à la séance groupée. Aucune action requise de sa part maintenant. Conserver le site isolé et ne déclencher aucun envoi à ce stade. Le contrôle positif de la file hébergée reste acquis.
