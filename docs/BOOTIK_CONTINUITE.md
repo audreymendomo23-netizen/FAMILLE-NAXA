@@ -1,5 +1,12 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 — Pilote Android Firebase câblé, envoi métier non raccordé
+
+Le propriétaire a renseigné les quatre variables clientes du projet Firebase BootiK. Le [pilote Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/c8438a2ae3a27cde69bf64fd994c1e1d6b4bc369) est isolé de la production : diagnostic activable uniquement en debug, permission Android, canal de test et jeton copiable sans journalisation. Le [workflow manuel de qualification](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/workflows/bootik-firebase-pilot.yml) épingle cette révision et ne remet pas d’APK si le dépôt est public. Premier run, remise privée du pilote et réception sur téléphone non attestés. Aucun push envoyé ni APK commercial généré.
+
+La notification de commande doit encore être raccordée à l’état métier confirmé côté serveur, à un registre de jetons authentifiés et à une ouverture de dossier soumise aux droits. Les opérations de commande et la production existantes n’ont pas été modifiées.
+
+
 ## 17/12/2026 — Signature Android et priorité Firebase
 
 **🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50052622766/job/154302691363). Le job `signing-readiness` a vérifié que le certificat du coffre correspond à l’empreinte approuvée et que la clé privée signe un fichier de test. Workflow manuel sur `main` (commit `7b6774f`). Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
