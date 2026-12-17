@@ -72,6 +72,8 @@ declare f bootik.bk_trade_fulfillment%rowtype; o bootik.bk_trade_orders%rowtype;
 begin
   if new.status not in ('waiting_supplier_approval','confirmed','supplier_rejected','shipped','delivered') then return null; end if;
   if tg_op='UPDATE' and old.status=new.status then return null; end if;
+  -- Never run the notification joins for a customer order outside the pilot.
+  if not exists(select 1 from bootik.bk_order_push_pilot p where p.order_id=new.id and p.expires_at>now()) then return null; end if;
   -- This trigger is deferred: the fulfillment (with both exact sites) may be written after the order insert.
   select * into o from bootik.bk_trade_orders where id=new.id and status=new.status;
   if not found then return null; end if;
