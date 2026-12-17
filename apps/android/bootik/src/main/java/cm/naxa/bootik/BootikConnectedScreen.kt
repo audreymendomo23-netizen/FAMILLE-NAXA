@@ -79,6 +79,7 @@ import org.json.JSONObject
  Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()){
  if(workspaceReady&&current!=null)BootikWorkspaceHeader(current,site,networkOnline,route){scope.launch{drawer.open()}}
  Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal=16.dp,vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+ if(workspaceReady&&current!=null&&route=="overview")BootikOrderPushOptIn(current)
  if(!workspaceReady)Text("BOOTIK • Connexion et services",style=MaterialTheme.typography.headlineSmall)
  if(!networkOnline)Text("Hors connexion : les opérations admissibles sont mises en attente locale. Consultez Stock et achats pour les synchroniser après reconnexion. Aucun paiement externe confirmé.",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium,modifier=Modifier.testTag("network-offline"))
  LaunchedEffect(current?.token){

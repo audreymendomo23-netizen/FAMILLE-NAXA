@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -6,6 +8,11 @@ plugins {
 }
 
 val bootikFcmPilot = providers.gradleProperty("bootikFirebasePilot").orNull == "true"
+val bootikFcmOrders = providers.gradleProperty("bootikFirebaseOrders").orNull == "true"
+val bootikPushUrl = if (bootikFcmOrders) providers.environmentVariable("BOOTIK_PUSH_URL").orElse("").get() else ""
+require(!bootikFcmOrders || Regex("https://[a-z0-9]+[.]supabase[.]co/functions/v1/bootik-order-push").matches(bootikPushUrl)) {
+    "BOOTIK_PUSH_URL absent ou invalide"
+}
 val bootikFcmPatterns = mapOf(
     "BOOTIK_FIREBASE_PROJECT" to Regex("bootik-819ae"),
     "BOOTIK_FIREBASE_SENDER" to Regex("446470673837"),
@@ -13,7 +20,7 @@ val bootikFcmPatterns = mapOf(
     "BOOTIK_FIREBASE_API_KEY" to Regex("AIza[A-Za-z0-9_-]{20,80}")
 )
 val bootikFcmConfig = bootikFcmPatterns.mapValues { (name, expected) ->
-    if (!bootikFcmPilot) "" else {
+    if (!bootikFcmPilot && !bootikFcmOrders) "" else {
         val value = providers.environmentVariable(name).orElse("").get()
         require(expected.matches(value)) { "Configuration Firebase BootiK absente ou incohérente : " + name }
         value
@@ -33,6 +40,11 @@ android {
         buildConfigField("String", "BOOTIK_API_URL", "\"$apiUrl\"")
         buildConfigField("boolean", "BOOTIK_B2B_DOCUMENT_PREVIEW", (providers.gradleProperty("bootikB2bDocumentPreview").orNull == "true").toString())
         buildConfigField("boolean", "BOOTIK_FIREBASE_PILOT", bootikFcmPilot.toString())
+        buildConfigField("boolean", "BOOTIK_FIREBASE_ORDERS", bootikFcmOrders.toString())
+        buildConfigField("String", "BOOTIK_PUSH_URL", "\"$bootikPushUrl\"")
+        require(!bootikFcmOrders || URI(apiUrl).host == URI(bootikPushUrl).host) {
+            "Le push doit utiliser le même projet Supabase que le serveur BOOTIK"
+        }
         bootikFcmConfig.forEach { (name, value) -> buildConfigField("String", name, "\"$value\"") }
         versionCode = 1
         versionName = "0.1.0"

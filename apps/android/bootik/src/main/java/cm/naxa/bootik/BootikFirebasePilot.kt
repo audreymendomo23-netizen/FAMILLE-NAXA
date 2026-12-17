@@ -36,9 +36,10 @@ import com.google.firebase.messaging.RemoteMessage
 internal object BootikFirebasePilot {
     const val CHANNEL = "bootik_firebase_pilot"
     val enabled: Boolean get() = BuildConfig.DEBUG && BuildConfig.BOOTIK_FIREBASE_PILOT
+    val ordersEnabled: Boolean get() = BuildConfig.BOOTIK_FIREBASE_ORDERS
 
     fun initialize(context: Context): Boolean {
-        if (!enabled) return false
+        if (!enabled && !ordersEnabled) return false
         val app = context.applicationContext
         val initialized = try {
             val existing = FirebaseApp.getApps(app).firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
@@ -62,6 +63,9 @@ internal object BootikFirebasePilot {
         if (initialized) {
             app.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
                 NotificationChannel(CHANNEL, "Tests de notification BOOTIK", NotificationManager.IMPORTANCE_DEFAULT)
+            )
+            if (ordersEnabled) app.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+                NotificationChannel("bootik_orders", "Commandes BOOTIK", NotificationManager.IMPORTANCE_DEFAULT)
             )
         }
         return initialized
@@ -109,7 +113,7 @@ internal fun BootikFirebasePilotPanel() {
 
 class BootikFirebasePilotService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
-        if (!BootikFirebasePilot.enabled || message.notification == null || !BootikFirebasePilot.initialize(this)) return
+        if ((!BootikFirebasePilot.enabled && !BootikFirebasePilot.ordersEnabled) || message.notification == null || !BootikFirebasePilot.initialize(this)) return
         val manager = getSystemService(NotificationManager::class.java) ?: return
         if (!manager.areNotificationsEnabled()) return
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -119,10 +123,11 @@ class BootikFirebasePilotService : FirebaseMessagingService() {
             this, 6801, Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        val notification = Notification.Builder(this, BootikFirebasePilot.CHANNEL)
+        val orderPush = BootikFirebasePilot.ordersEnabled && message.notification?.channelId == "bootik_orders"
+        val notification = Notification.Builder(this, if (orderPush) "bootik_orders" else BootikFirebasePilot.CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("BOOTIK")
-            .setContentText("Notification de test Firebase reçue.")
+            .setContentText(if (orderPush) "Une commande a été mise à jour. Ouvrez BOOTIK pour la consulter." else "Notification de test Firebase reçue.")
             .setContentIntent(launch)
             .setAutoCancel(true)
             .build()
