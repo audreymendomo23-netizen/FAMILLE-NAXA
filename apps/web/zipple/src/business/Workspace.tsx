@@ -71,21 +71,26 @@ export function BusinessWorkspace({experienceCandidate=false,collaborationCandid
  const canManage=role==="promoteur"||role==="manager",roles:string[]=Array.isArray(data?.operation_roles)?data.operation_roles.filter((r:unknown):r is string=>typeof r==="string"):[],canFloor=canManage||roles.includes("floor"),canTables=canFloor||roles.includes("server"),canCash=canManage||roles.includes("cashier"),canServe=canTables,disabled=busy||!online||(!canManage&&!roles.length);
  const mode=data?.mode, snack=mode?.space==="snack_bar", restaurant=mode?.space==="restaurant", barEnabled=restaurant&&mode?.bar_enabled===true;
  const modeName=snack?t("Snack-Bar","Snack bar"):restaurant?(barEnabled?t("Restaurant-Bar","Restaurant & bar"):t("Restaurant","Restaurant")):t("Mode à configurer","Mode to configure");
- const [capabilities,SetCapabilities]=useState<ExperienceCapabilities>(emptyCapabilities);
+ const [capabilityEvidence,SetCapabilityEvidence]=useState<{scope:string;value:ExperienceCapabilities}|null>(null);
+ const capabilityScope=JSON.stringify([scopeKey,role,site,token]);
+ const capabilities=capabilityEvidence?.scope===capabilityScope
+  ? online?capabilityEvidence.value:{...emptyCapabilities,station:tab==="station"&&capabilityEvidence.value.station}
+  : emptyCapabilities;
  useEffect(()=>{
-  SetCapabilities(emptyCapabilities);
-  if(role!=="staff"||!online)return;
+  if(role!=="staff"||!online||!authorized())return;
   let live=true,timer:number|undefined;
   async function refresh(){
    const [station,mission]=await Promise.allSettled([call("station_snapshot"),mode?.space!=="snack_bar"?call("connection_snapshot",{page:"missions"}):Promise.resolve(null)]);
    if(!live)return;
+   if(!authorized()){SetCapabilityEvidence(null);return}
+   if(!navigator.onLine)return;
    const s=station.status==="fulfilled"?station.value:null,m=mission.status==="fulfilled"?mission.value:null;
    const posts=Array.isArray(s?.posts)?s.posts.filter((p:unknown):p is string=>typeof p==="string"):[];
-   SetCapabilities({posts,station:posts.length>0||(Array.isArray(s?.items)&&s.items.length>0)||(Array.isArray(s?.lines)&&s.lines.length>0),courier:courierEvidence(mode?.space,m)});
+   SetCapabilityEvidence({scope:capabilityScope,value:{posts,station:posts.length>0||(Array.isArray(s?.items)&&s.items.length>0)||(Array.isArray(s?.lines)&&s.lines.length>0),courier:courierEvidence(mode?.space,m)}});
    timer=window.setTimeout(refresh,15000);
   }
   void refresh();return()=>{live=false;if(timer!==undefined)window.clearTimeout(timer)};
- },[role,site,token,online,mode?.space]);
+ },[capabilityScope,online,mode?.space]);
  const allowed=(id:string)=>experienceAccess(role,roles,mode?.space,capabilities,id,portalPages.some(p=>p.id===id&&(!p.manager||canManage)),commercePages.some(p=>p.id===id));
  useEffect(()=>{if(!allowed(tab))T("home")},[tab,role,roles.join(","),mode?.space,capabilities]);
  const orderKey=React.useRef(crypto.randomUUID()),quoteKey=React.useRef(crypto.randomUUID());

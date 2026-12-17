@@ -123,8 +123,20 @@ class Bulk2LiveDeviceTest {
    assertEquals("conflict",dao.get(eventId)?.state);assertEquals("queued",dao.get(nextEventId)?.state)
   }}
   go("Opérations en attente")
-  input("Motif de l’abandon","Stock actualisé, comptage à refaire")
-  click("Abandonner après vérification");awaitText("Revue confirmée.")
+  step("enter reason for the exact queued conflict"){
+   val reason="Stock actualisé, comptage à refaire"
+   val matcher=hasTestTag("zipple-review-reason-"+eventId) and hasSetTextAction()
+   compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+   compose.onNode(matcher).performScrollTo().performTextReplacement(reason)
+   compose.onNode(matcher).assert(hasText(reason))
+  }
+  step("discard the exact verified queued conflict"){
+   val matcher=hasTestTag("zipple-review-discard-"+eventId) and hasText("Abandonner après vérification",substring=false) and hasClickAction() and isEnabled()
+   compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+   compose.onNode(matcher).performScrollTo();compose.waitForIdle()
+   compose.onNode(matcher).assertIsDisplayed().performClick()
+  }
+  awaitText("Revue confirmée.")
   step("ERP native Room review unblocks ordered queue"){runBlocking{
    repeat(120){if(dao.get(nextEventId)?.state=="acknowledged")return@repeat;delay(250)}
    assertEquals("reviewed",dao.get(eventId)?.state);assertEquals("acknowledged",dao.get(nextEventId)?.state)

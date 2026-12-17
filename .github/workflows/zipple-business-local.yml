@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [web-workspaces, web-operations, web-guest-offline, wave1-business, wave2-business, wave3-business, wave4-business, android-native, api-1, api-2, api-3, api-4, api-5]
+        suite: ${{ fromJSON(github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted]') && '["web-operations","android-native"]' || '["web-workspaces","web-operations","web-guest-offline","wave1-business","wave2-business","wave3-business","wave4-business","android-native","api-1","api-2","api-3","api-4","api-5"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -320,7 +320,8 @@ jobs:
   recovery-evidence:
     name: ZIPPLE recovery — individual same-SHA evidence report (not closure)
     needs: [local-business]
-    if: ${{ always() }}
+    # A targeted run is not a 179-criterion verdict; a normal push still aggregates everything.
+    if: ${{ always() && !(github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted]')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
