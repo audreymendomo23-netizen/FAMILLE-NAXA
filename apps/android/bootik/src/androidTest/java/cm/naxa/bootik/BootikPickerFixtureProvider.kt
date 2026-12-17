@@ -29,9 +29,12 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
 
  override fun queryRoots(projection:Array<out String>?):MatrixCursor{
   Log.i("BootikPickerFixture","queryRoots=true")
-  val columns=projection?:arrayOf(Root.COLUMN_ROOT_ID,Root.COLUMN_DOCUMENT_ID,Root.COLUMN_TITLE,Root.COLUMN_FLAGS,Root.COLUMN_MIME_TYPES)
+  val columns=projection?:arrayOf(Root.COLUMN_ROOT_ID,Root.COLUMN_DOCUMENT_ID,Root.COLUMN_TITLE,
+   Root.COLUMN_SUMMARY,Root.COLUMN_ICON,Root.COLUMN_FLAGS,Root.COLUMN_MIME_TYPES,Root.COLUMN_AVAILABLE_BYTES)
   return cursor(columns,mapOf(Root.COLUMN_ROOT_ID to ROOT_DIR,Root.COLUMN_DOCUMENT_ID to ROOT_DIR,
-   Root.COLUMN_TITLE to TITLE,Root.COLUMN_FLAGS to Root.FLAG_LOCAL_ONLY,Root.COLUMN_MIME_TYPES to "image/png"))
+   Root.COLUMN_TITLE to TITLE,Root.COLUMN_SUMMARY to "Synthetic proof image",
+   Root.COLUMN_ICON to android.R.drawable.ic_menu_gallery,Root.COLUMN_AVAILABLE_BYTES to -1L,
+   Root.COLUMN_FLAGS to (Root.FLAG_LOCAL_ONLY or Root.FLAG_SUPPORTS_IS_CHILD),Root.COLUMN_MIME_TYPES to "image/*"))
  }
 
  override fun queryDocument(documentId:String,projection:Array<out String>?)=
@@ -41,6 +44,9 @@ class BootikPickerFixtureProvider : DocumentsProvider() {
   if(parentDocumentId!=ROOT_DIR)throw FileNotFoundException()
   return documentCursor(PROOF,projection)
  }
+
+ override fun isChildDocument(parentDocumentId:String,documentId:String):Boolean =
+  parentDocumentId==ROOT_DIR && documentId==PROOF
 
  override fun findDocumentPath(parentDocumentId:String?,childDocumentId:String):Path{
   if(parentDocumentId!=null&&parentDocumentId!=ROOT_DIR)throw FileNotFoundException()
