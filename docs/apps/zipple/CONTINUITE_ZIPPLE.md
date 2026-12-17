@@ -1,3 +1,8 @@
+## 18/12/2026 — Enrôlement de l’Android pilote autorisé
+
+- Périmètre retenu : APK pilote Android déjà remis, projet Firebase ZippLe, site interne « Pilote FCM - test uniquement », un seul appareil. Le site est actif ; l’enrôlement n’est pas encore réalisé et aucun envoi n’a été effectué.
+- Le pilote permet de copier son jeton de test. Transmission par un secret temporaire Edge Supabase, jamais dans GitHub, le chat ou les traces. Reprise après dépôt : vérifier uniquement la présence, rattacher le jeton à un compte et à une session de qualification dédiés, borner l’autorisation à une seule référence et à dix minutes, vérifier la réception corrélée puis fermer le pilote et retirer le secret temporaire. Aucune ouverture de la diffusion générale.
+
 ## 18/12/2026 — Précontrôle de la réception réelle sur Android (00 h 23, Douala)
 
 - Site interne actif. Contrôle juste avant exécution : **0 compte de test éligible, 0 pilote actif, 0 appareil enrôlé**. Le passage positif hébergé précédent reste validé pour la file ; la [preuve de réception sur Android jetable](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50091619364/job/154446540000) reste une preuve sur base isolée et ne remplace pas la recette hébergée.
