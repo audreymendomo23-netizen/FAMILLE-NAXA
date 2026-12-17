@@ -2180,6 +2180,8 @@ jobs:
             const scoped=await fixture('SUBORDINATE','multi_site_network');
             const [otherSite]=await rest('ns_sites',{org_id:scoped.org.id,code:'OTHER',name:'Other site'});
             const [post]=await rest('ns_workstations',{org_id:scoped.org.id,site_id:scoped.site.id,code:'LOCALPOST',name:'Assigned post',kind:'cashier'});
+            const [sibling]=await rest('ns_workstations',{org_id:scoped.org.id,site_id:scoped.site.id,code:'SIBPOST',name:'Unassigned sibling',kind:'cashier'});
+            const [foreignPost]=await rest('ns_workstations',{org_id:scoped.org.id,site_id:otherSite.id,code:'FOREIGNPOST',name:'Other site post',kind:'cashier'});
             for(const entry of [{role:'site_manager',scope:'site'},{role:'workstation_manager',scope:'workstation'},{role:'cashier',scope:'workstation'}]){
               const email='ns-scope-'+randomUUID()+'@example.test',password='Qa7!'+randomBytes(18).toString('hex');
               const user=await success(base+'/auth/v1/admin/users',{email,password,email_confirm:true,app_metadata:{app_code:'naxa-services'}});
@@ -2195,10 +2197,27 @@ jobs:
               const rights=await act('subscription_access',{},signed.data.access_token);
               assert.equal(rights.status,200);assert.equal(rights.data.offline_scope,null);
               const cross=await json(base+'/rest/v1/ns_sites?select=id&id=eq.'+otherSite.id,undefined,signed.data.access_token,anon,'GET');
+
               assert.ok(cross.status===200&&Array.isArray(cross.data)&&cross.data.length===0||cross.status===403,'foreign site denied');
+              const assigned=await json(base+'/rest/v1/ns_workstations?select=id&id=in.('+[post.id,sibling.id,foreignPost.id].join(',')+')',
+                undefined,signed.data.access_token,anon,'GET');
+              assert.equal(assigned.status,200,'positive workstation read');
+              assert.deepEqual(assigned.data.map(row=>row.id).sort(),(narrow?[post.id]:[post.id,sibling.id]).sort(),
+                'real workstation read set must omit foreign site and respect assigned post');
+              const name='NS-replay-'+entry.role;
+              const patch=(id)=>json(base+'/rest/v1/ns_workstations?id=eq.'+id,{name},signed.data.access_token,anon,'PATCH');
+              const own=await patch(post.id), foreign=await patch(foreignPost.id);
+              assert.ok([200,204,403].includes(own.status),'unexpected own write status');
+              assert.ok([200,204,403].includes(foreign.status),'unexpected foreign write status');
+              const rows=await success(base+'/rest/v1/ns_workstations?select=id,name&id=in.('+[post.id,foreignPost.id].join(',')+')',
+                undefined,admin,admin,'GET');
+              const persisted=new Map(rows.map(row=>[row.id,row.name]));
+              assert.equal(persisted.get(post.id),narrow?'NS-replay-site_manager':name,'only authorized site manager may rename test workstation');
+              assert.equal(persisted.get(foreignPost.id),'Other site post','foreign-site write never persisted');
               await act('logout',{device},signed.data.access_token);
             }
             pass('real subordinate roles: no organization offline grant, no widening workstation scope, foreign site denied');
+            pass('B1_WORKSTATION_ISOLATION_REAL_PASS assigned and sibling reads, authorized site writes, foreign site immutable');
 
             const intent=await act('subscription_create',{plan_code:'ACCESS',months:1,channel:'mtn_momo'},a.access_token);
             assert.equal(intent.status,200);assert.equal(intent.data.subscription_result.status,'pending');assert.ok(intent.data.subscription_result.amount_xaf>0);
