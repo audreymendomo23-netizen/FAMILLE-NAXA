@@ -1,5 +1,9 @@
 # LOYABLE Android — Living Experience (07/12/2026)
 
+## 17/12/2026 · Contre-audit préalable au test physique groupé
+
+Le témoin système n’a pas observé de back prédictif à gauche ni à droite avant d’atteindre Marketplace. Le banc avec écran tactile virtuel est en validation ; la compilation seule est verte. Le bouton retour peut servir de témoin fonctionnel distinct, pas de preuve gestuelle. La revue screen-by-screen et l’APK final restent ouverts. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**
+
 ## 16/12/2026 à 01 h 17 (Douala) — Verdict du test décisif Marketplace
 
 Le [job émulateur API 35, tentative 2](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49675432834/job/153028368478) sur `86b4fab` arrive à **11/12** après compilation réussie. Sur la fenêtre témoin, le toucher est reçu (`centre_delivered=true`). En revanche le balayage de bord de contrôle ne produit ni progression ni validation système (`system_progress=false system_commit=false`), et l'assertion de précontrôle arrête la recette avant l'ouverture de la fiche Marketplace. L'injection d'un tap Android est donc vérifiée ; le chemin de retour prédictif système de l'émulateur reste non qualifié hors fiche. Aucun défaut de la fiche ni succès du retour protégé n'est démontré. Pas de modification du code produit, de signature, de publication ni d'essai physique.
