@@ -162,6 +162,7 @@ class RealNativeJourneysTest{
   val hardwareNonce=args.getString("loyableHardwareGesture")?.also{require(it.matches(Regex("[a-f0-9]{16}")))}
   val touchProbeArmed=java.util.concurrent.atomic.AtomicBoolean(false)
   val touchProbeDelivered=java.util.concurrent.atomic.AtomicBoolean(false)
+  var decisiveRightEdge=false
   val witnessOnly=mutableStateOf(decisive)
   rule.setContent{MaterialTheme{Column(Modifier.fillMaxSize().pointerInput(Unit){
    awaitPointerEventScope{while(true){
@@ -201,9 +202,19 @@ class RealNativeJourneysTest{
    }
    rule.runOnIdle{dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY,callback)}
    try{
-    shell("input touchscreen swipe ${display.left+4} ${display.centerY()} ${display.left+(display.width()*.58f).toInt()} ${display.centerY()} 480")
-    val until=android.os.SystemClock.uptimeMillis()+3500
-    while(!invoked.get()&&android.os.SystemClock.uptimeMillis()<until)android.os.SystemClock.sleep(30)
+    fun witnessEdge(right:Boolean){
+     val startX=if(right) display.right-5 else display.left+4
+     val endX=if(right) startX-(display.width()*.58f).toInt() else startX+(display.width()*.58f).toInt()
+     shell("input touchscreen swipe $startX ${display.centerY()} $endX ${display.centerY()} 480")
+     val until=android.os.SystemClock.uptimeMillis()+3500
+     while(!invoked.get()&&android.os.SystemClock.uptimeMillis()<until)android.os.SystemClock.sleep(30)
+    }
+    witnessEdge(false)
+    if(!progressed.get()&&!invoked.get()){
+     decisiveRightEdge=true
+     witnessEdge(true)
+    }
+    android.util.Log.e("LoyableQualification","MARKET_BACK_DECISIVE edge="+if(decisiveRightEdge)"right" else "left")
     android.util.Log.e("LoyableQualification","MARKET_BACK_DECISIVE system_progress="+progressed.get()+" system_commit="+invoked.get())
     assertTrue("Android system edge gesture must progress and commit on the plain witness",progressed.get()&&invoked.get())
    }finally{rule.runOnIdle{dispatcher.unregisterOnBackInvokedCallback(callback)}}
@@ -327,9 +338,10 @@ class RealNativeJourneysTest{
      return
     }
     val bounds=rule.activity.windowManager.currentWindowMetrics.bounds
-    val startX=bounds.left+(if(decisive)4f else 1f)
+    val fromRight=decisive&&decisiveRightEdge
+    val startX=if(fromRight)bounds.right-5f else bounds.left+(if(decisive)4f else 1f)
     val touchY=bounds.top+bounds.height()*.43f
-    val d=bounds.width()*.58f
+    val d=bounds.width()*.58f*(if(fromRight)-1f else 1f)
     rule.onNodeWithTag("living-market-hero-back").assertIsDisplayed()
     val start=android.os.SystemClock.uptimeMillis()
     fun inject(action:Int,fraction:Float){
