@@ -64,14 +64,18 @@ class NativeConnectedRecipeTest {
    // Android Back may first close only a focused system PIN keyboard.
    // Prefer the system's cancel action, then allow one further Back while
    // the credential screen still owns the window. Never back out of the app.
-   val device=androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-   val systemPackage=automation.rootInActiveWindow?.packageName?.toString().orEmpty()
-   val cancel=device.findObject(androidx.test.uiautomator.By.pkg(systemPackage).text(java.util.regex.Pattern.compile("(?i)^(cancel|annuler)$")))
-   if(cancel!=null)cancel.click() else{
-    device.pressBack()
+   val root=automation.rootInActiveWindow
+   val cancel=listOf("Cancel","Annuler").asSequence()
+     .flatMap { label -> root?.findAccessibilityNodeInfosByText(label).orEmpty().asSequence() }
+     .firstOrNull { node -> node.isVisibleToUser && node.isEnabled && node.isClickable &&
+       (node.text?.toString()?.trim()?.lowercase() in setOf("cancel","annuler") ||
+        node.contentDescription?.toString()?.trim()?.lowercase() in setOf("cancel","annuler")) }
+   val cancelled=cancel?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)==true
+   if(!cancelled&&systemCredentialVisible()){
+    shell("input keyevent KEYCODE_BACK")
     val elapsed=android.os.SystemClock.elapsedRealtime()+2500
     while(systemCredentialVisible()&&android.os.SystemClock.elapsedRealtime()<elapsed)android.os.SystemClock.sleep(100)
-    if(systemCredentialVisible())device.pressBack()
+    if(systemCredentialVisible())shell("input keyevent KEYCODE_BACK")
    }
    waitForApp(20000){ui.onAllNodesWithTag("grillad.device.error").fetchSemanticsNodes().size==1}
    ui.onNodeWithTag("grillad.device.gate").assertExists()
