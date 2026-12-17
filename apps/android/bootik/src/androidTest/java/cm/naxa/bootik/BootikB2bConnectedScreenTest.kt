@@ -101,16 +101,33 @@ class BootikB2bConnectedScreenTest {
   open(false)
   tagged("bootik-logistics-load")
   tagged("bootik-discrepancy-open")
-  rule.onNodeWithTag("bootik-discrepancy-amount").performTextInput("1")
-  rule.onNodeWithTag("bootik-discrepancy-reason").performTextInput("Carton endommagé")
-  rule.onNodeWithTag("bootik-discrepancy-submit").assertIsEnabled().performClick()
+  rule.onNodeWithTag("bootik-discrepancy-amount").performScrollTo().performTextInput("1")
+  rule.onNodeWithTag("bootik-discrepancy-reason").performScrollTo().performTextInput("Carton endommagé")
+  // Finish editing through normal Android keyboard dismissal before the form leaves composition.
+  val device=UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+  if(device.executeShellCommand("dumpsys input_method").lineSequence().any {
+    it.trimStart().startsWith("mInputShown=true") || it.trimStart().startsWith("mShowRequested=true")
+  }) device.pressBack()
+  rule.waitForIdle()
+  tagged("bootik-discrepancy-submit")
   rule.waitUntil(15000){rule.onAllNodesWithText("Refus de réception enregistré.").fetchSemanticsNodes().size==1}
   rule.onNodeWithText("Quantité refusée : 1.000000").performScrollTo().assertIsDisplayed()
   tagged("bootik-logistics-issue-br")
   rule.onNodeWithText("Confirmer l’émission").assertIsEnabled().performClick()
-  rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-logistics-export").fetchSemanticsNodes().size==1}
+  rule.waitUntil(15000){
+   val node=rule.onAllNodes(hasTestTag("bootik-logistics-export") and isEnabled())
+   node.fetchSemanticsNodes().size==1
+  }
   rule.onNodeWithText("Bon de réception").assertIsDisplayed()
   rule.onNodeWithText("Document non fiscal").assertExists()
+  // Close the genuine preview and verify the refreshed list before ActivityScenario destroys the host.
+  rule.onNodeWithText("Fermer").assertIsEnabled().performClick()
+  rule.waitUntil(15000){
+   rule.onAllNodesWithTag("bootik-logistics-export").fetchSemanticsNodes().isEmpty() &&
+    rule.onAllNodesWithTag("bootik-logistics-open-br").fetchSemanticsNodes().size==1
+  }
+  rule.waitForIdle()
+  rule.onNodeWithTag("bootik-logistics-open-br").performScrollTo().assertIsDisplayed()
  }
  @Test fun retailerReadsUploadedPaperFromAuthorizedDocument(){
   open(false)
