@@ -1,5 +1,4 @@
 package cm.naxa.loyable
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
@@ -33,7 +32,7 @@ import com.google.zxing.common.HybridBinarizer
 
 @RunWith(AndroidJUnit4::class)
 class RealNativeJourneysTest{
- @get:Rule val rule=createAndroidComposeRule<ComponentActivity>()
+ @get:Rule val rule=createAndroidComposeRule<LoyableGestureQualificationActivity>()
  private fun pressSystemBack(){InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)}
  private val args get()=InstrumentationRegistry.getArguments()
  private fun fixture():JSONObject{
