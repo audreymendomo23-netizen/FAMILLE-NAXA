@@ -1,5 +1,12 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 — Envoi FCM sur changement de commande, candidat de recette
+
+Sur [le candidat 7ed8c4d4](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/7ed8c4d41a582eceb6f9f6886fd6efaa0eee7265), opt-in Android, association au compte par session opaque, file transactionnelle au changement d’état, double vérification du périmètre du destinataire et envoi FCM HTTP v1 avec vérification sans diffusion. Sept assertions en mémoire sur le contrat d’envoi passent (erreurs temporaires, jeton invalide, message générique et identifiant de notification stable). La migration, la compilation de cette révision, l’accès aux secrets et la réception de bout en bout n’ont pas été exécutés. Aucun déploiement, aucun envoi réel. Le lien direct vers le détail de commande n’est pas compris ; l’alerte ouvre BOOTIK.
+
+Voir [le guide de recette](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/7ed8c4d41a582eceb6f9f6886fd6efaa0eee7265/docs/bootik-n0/order-push.md). Les clés d’envoi et du worker restent strictement côté Edge ; seul le paramétrage client Android est intégré. L’expédition reste désactivée tant que la recette n’a pas validé les droits et les destinataires.
+
+
 ## 17/12/2026 — Pilote Android Firebase câblé, envoi métier non raccordé
 
 Le propriétaire a renseigné les quatre variables clientes du projet Firebase BootiK. Le [pilote Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/c8438a2ae3a27cde69bf64fd994c1e1d6b4bc369) est isolé de la production : diagnostic activable uniquement en debug, permission Android, canal de test et jeton copiable sans journalisation. Le [workflow manuel de qualification](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/workflows/bootik-firebase-pilot.yml) épingle cette révision et ne remet pas d’APK si le dépôt est public. Premier run, remise privée du pilote et réception sur téléphone non attestés. Aucun push envoyé ni APK commercial généré.
