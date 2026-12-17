@@ -1,3 +1,7 @@
+## 18/12/2026 — Site de qualification FCM dédié
+
+Créé sur demande du propriétaire : organisation de qualification distincte et site **Pilote FCM - test uniquement**, actifs, aucun droit public. Après création : zéro membre, zéro commande et zéro pilote autorisé sur ce site. Aucun compte commercial rattaché, aucun jeton Android enregistré, aucun annonceur automatique ni envoi Firebase déclenchés. Étape suivante : rattacher un compte de test et un seul Android pilote, puis exécuter une commande synthétique isolée.
+
 ## 18/12/2026 — Firebase validé depuis Supabase production, sans envoi
 
 - La configuration Edge `ZIPPLE_FCM_SERVICE_ACCOUNT_JSON` du projet ZippLe répond : échange OAuth et requête FCM HTTP v1 en mode `validate_only` acceptés depuis Supabase production. Aucun jeton appareil ou donnée de commande envoyé ; aucune notification livrée. Le contrôle temporaire est refermé (réponse 410 et vérification JWT rétablie).
