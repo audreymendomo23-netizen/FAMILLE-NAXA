@@ -33,8 +33,18 @@ class AttendanceRebootQualificationTest {
    "prepare" -> {create();val p=j.read()!!;checkPayload(p);assertTrue(j.replayable(p));assertEquals(j.boot(),p.getInt("boot"))}
    "verify" -> {
     val p=j.read()!!
-    try {checkPayload(p);assertTrue("OS must actually have rebooted",j.boot()>p.getInt("boot"));assertFalse("No retroactive validation after reboot",j.replayable(p));assertEquals(id,j.read()!!.getString("id"))}
-    finally{j.remove(id)}
+    try {
+     checkPayload(p)
+     assertTrue("OS must actually have rebooted",j.boot()>p.getInt("boot"))
+     assertFalse("No retroactive validation after reboot",j.replayable(p))
+     assertNull(AttendanceProofJournal(c,"qa-reboot-org","qa-reboot-member","qa-reboot-device","foreign-site","qa-reboot-post").read())
+     assertNull(AttendanceProofJournal(c,"qa-reboot-org","qa-reboot-member","qa-reboot-device","qa-reboot-site","foreign-post").read())
+     // An unconfirmed capture must not disappear behind a newer one after reboot.
+     val overwrite=runCatching { j.save(JSONObject(p.toString()).put("id","9592e671-410d-44fe-a42e-8e45443ac583")) }.exceptionOrNull()
+     assertTrue(overwrite is IllegalStateException)
+     assertEquals("ATTENDANCE_PENDING_EXISTS",overwrite?.message)
+     assertEquals(id,j.read()!!.getString("id"))
+    } finally{j.remove(id)}
     assertNull(j.read())
     // A fresh capture on the new boot is permitted locally; this is not server time/session evidence.
     val freshId="03e45512-a2a8-4e2c-b625-429cc783260d"
