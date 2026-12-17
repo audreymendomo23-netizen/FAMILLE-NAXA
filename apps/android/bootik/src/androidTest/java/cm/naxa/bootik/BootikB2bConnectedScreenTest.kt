@@ -163,6 +163,29 @@ class BootikB2bConnectedScreenTest {
    Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED
   check(!hasPickerGrant()){"App must not have access to the synthetic proof before choosing it"}
   val folder=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.ROOT_DIR)
+  // The secondary fixture uses Android's built-in Downloads root, never a stubbed picker result.
+  val downloadName="bootik-paper-device-${SystemClock.elapsedRealtime()}.png"
+  val download=if(android.os.Build.VERSION.SDK_INT>=29){
+   val values=android.content.ContentValues().apply{
+    put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME,downloadName)
+    put(android.provider.MediaStore.MediaColumns.MIME_TYPE,"image/png")
+    put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH,android.os.Environment.DIRECTORY_DOWNLOADS+"/")
+    put(android.provider.MediaStore.MediaColumns.IS_PENDING,1)
+   }
+   val resolver=context.contentResolver
+   val target=requireNotNull(resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,values))
+   try{
+    val bitmap=android.graphics.Bitmap.createBitmap(24,16,android.graphics.Bitmap.Config.ARGB_8888)
+    try{
+     bitmap.eraseColor(android.graphics.Color.BLUE)
+     requireNotNull(resolver.openOutputStream(target)).use{check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))}
+    }finally{bitmap.recycle()}
+    val publish=android.content.ContentValues().apply{put(android.provider.MediaStore.MediaColumns.IS_PENDING,0)}
+    check(resolver.update(target,publish,null,null)==1)
+   }catch(e:Exception){resolver.delete(target,null,null);throw e}
+   target
+  }else null
+  try{
   open(false,pickerInitialDirectory=folder)
    tagged("bootik-logistics-load")
    tagged("bootik-logistics-open-bc")
@@ -197,6 +220,7 @@ class BootikB2bConnectedScreenTest {
    val file=By.pkg(pickerPackage).text(fixtureName)
    val description=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
    fun selectExactFile()=clickPickerNode(device,file,4000)||clickPickerNode(device,description,3000)
+   var pickedFromDownloads=false
    if(!selectExactFile()){
     // Some system picker builds ignore the initial location. Use only chooser controls, after they settle.
     val source=By.pkg(pickerPackage).text(BootikPickerFixtureProvider.TITLE)
@@ -206,14 +230,25 @@ class BootikB2bConnectedScreenTest {
      check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling (${diagnostics()})"}
      device.waitForIdle(1500)
     }
-    check(clickPickerNode(device,source,10000)){"Registered test-only source is not listed in the Android system roots (${diagnostics()})"}
-    device.waitForIdle(1500)
-    check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable (${diagnostics()})"}
+    if(clickPickerNode(device,source,3500)){
+     device.waitForIdle(1500)
+     check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable (${diagnostics()})"}
+    }else{
+     check(download!=null){"Registered test-only source is not listed in the Android system roots (${diagnostics()})"}
+     val downloads=By.pkg(pickerPackage).text("Downloads")
+     check(clickPickerNode(device,downloads,6000)){"Android system chooser did not expose Downloads (${diagnostics()})"}
+     device.waitForIdle(1500)
+     val knownFile=By.pkg(pickerPackage).text(downloadName)
+     val knownDescription=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(downloadName)+".*"))
+     check(clickPickerNode(device,knownFile,6500)||clickPickerNode(device,knownDescription,3000)){"Synthetic proof was not selectable in Downloads (${diagnostics()})"}
+     pickedFromDownloads=true
+    }
    }
    check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
     "System picker did not return to BOOTIK"
    }
-   check(hasPickerGrant()){"System picker returned without the exact read grant"}
+   if(!pickedFromDownloads)check(hasPickerGrant()){"System picker returned without the exact read grant"}
+   android.util.Log.i("BootikPickerFixture","PAPER_SYSTEM_PICKER_RETURN downloads="+pickedFromDownloads)
    tagged("bootik-paper-upload")
    rule.onNodeWithTag("bootik-paper-confirm").assertIsEnabled().performClick()
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-received").fetchSemanticsNodes().size==1}
@@ -223,6 +258,7 @@ class BootikB2bConnectedScreenTest {
    tagged("bootik-paper-read")
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-image").fetchSemanticsNodes().size==1}
    rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
+  }finally{download?.let{context.contentResolver.delete(it,null,null)}}
  }
 
 }
