@@ -1,0 +1,42 @@
+name: BOOTIK - qualification du pilote Firebase
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firebase-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c8438a2ae3a27cde69bf64fd994c1e1d6b4bc369
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-disabled: true
+      - name: Compiler et tester le pilote Android isolé
+        env:
+          BOOTIK_FIREBASE_PROJECT: ${{ vars.BOOTIK_FIREBASE_PROJECT }}
+          BOOTIK_FIREBASE_SENDER: ${{ vars.BOOTIK_FIREBASE_SENDER }}
+          BOOTIK_FIREBASE_APP_ID: ${{ vars.BOOTIK_FIREBASE_APP_ID }}
+          BOOTIK_FIREBASE_API_KEY: ${{ vars.BOOTIK_FIREBASE_API_KEY }}
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --max-workers=2 -PbootikFirebasePilot=true :bootik:testDebugUnitTest :bootik:assembleDebug
+          echo BOOTIK_FIREBASE_PILOT_BUILD_PASS
+      - name: Joindre le pilote uniquement dans un dépôt privé
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootik-firebase-pilot-c8438a2a
+          path: apps/android/bootik/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 3
