@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NAXA Paiements",
-    "version": "0.1.3-alpha",
+    "version": "0.1.4-alpha",
     "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre d’approbation de 300 secondes et celle de paiement de 600 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
   },
   "security": [
@@ -15,7 +15,7 @@
       "post": {
         "operationId": "createPaymentRequest",
         "summary": "Créer le ticket",
-        "description": "Crée le ticket en attente et son code opaque, distinct de l’identifiant opérateur. Le code est visible immédiatement dans la portée du dossier ; aucune instruction de transfert avant autorisation. Ouvre la fenêtre de réponse du receveur : approval_by = requested_at + 300 s.",
+        "description": "Ouvre une demande avec un identifiant interne, sans code de paiement. Ouvre la fenêtre de réponse du receveur : approval_by = requested_at + 300 s.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -227,7 +227,7 @@
       "post": {
         "operationId": "approvePaymentRequest",
         "summary": "Autoriser le transfert",
-        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 600 s côté serveur. Un doublon ne prolonge pas le délai. L’accord doit parvenir au serveur avant approval_by ; refuser une décision tardive.",
+        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 600 s côté serveur. Un doublon ne prolonge pas le délai. L’accord doit parvenir au serveur avant approval_by ; refuser une décision tardive. Génère le code lors du premier accord serveur uniquement et le conserve lors des accords suivants.",
         "parameters": [
           {
             "name": "id",
@@ -348,7 +348,7 @@
       "post": {
         "operationId": "requestReauthorization",
         "summary": "Redemander l’autorisation",
-        "description": "Expire les instructions précédentes. Le même dossier revient en attente sans nouvelle fenêtre tant que le receveur n’a pas décidé. Refuse si une déclaration ou un crédit est déjà en cours de vérification. Possible après expiration de la réponse ou de la fenêtre de paiement, uniquement avant déclaration acceptée. Démarre une nouvelle fenêtre de réponse de 300 s, sur le même ticket.",
+        "description": "Expire les instructions précédentes. Le même dossier revient en attente sans nouvelle fenêtre tant que le receveur n’a pas décidé. Refuse si une déclaration ou un crédit est déjà en cours de vérification. Possible après expiration de la réponse ou de la fenêtre de paiement, uniquement avant déclaration acceptée. Démarre une nouvelle fenêtre de réponse de 300 s, sur le même ticket. Le code déjà émis ne change pas ; aucun code n’apparaît tant que le premier accord n’est pas donné. Refuser après confirmation ou annulation.",
         "parameters": [
           {
             "name": "id",
@@ -590,7 +590,7 @@
       "post": {
         "operationId": "confirmPayment",
         "summary": "Confirmer le crédit",
-        "description": "Action réservée à un receveur habilité ou service de rapprochement autorisé. evidence_id désigne une preuve du crédit vérifiée côté serveur. Consommation et publication atomique via journal/outbox : un règlement et un effet métier, même en concurrence.",
+        "description": "Action réservée à un receveur habilité ou service de rapprochement autorisé. evidence_id désigne une preuve du crédit vérifiée côté serveur. Consommation et publication atomique via journal/outbox : un règlement et un effet métier, même en concurrence. Marque le code comme consultable uniquement.",
         "parameters": [
           {
             "name": "id",
@@ -832,7 +832,7 @@
       "post": {
         "operationId": "lookupPaymentRequest",
         "summary": "Retrouver le paiement par code de ticket",
-        "description": "Recherche sans mutation (POST pour ne pas placer le code dans l’URL). Appliquer les droits du compte ou de la session invitée liée au ticket, une limite de débit et une réponse indistincte pour les codes hors périmètre. Valable malgré expiration ou réautorisation. Ne confirme ni paiement ni livraison.",
+        "description": "Recherche sans mutation (POST pour ne pas placer le code dans l’URL). Appliquer les droits du compte ou de la session invitée liée au ticket, une limite de débit et une réponse indistincte pour les codes hors périmètre. Valable malgré expiration ou réautorisation. Ne confirme ni paiement ni livraison. Le code reste consultable après confirmation ou annulation ; la réponse expose le statut mais pas de droit de payer.",
         "requestBody": {
           "required": true,
           "content": {
@@ -921,6 +921,127 @@
                 "schema": {
                   "$ref": "#/components/schemas/Error"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/payment-requests/{id}/cancel": {
+      "post": {
+        "operationId": "cancelPaymentRequest",
+        "summary": "Annuler la demande",
+        "description": "Acteur habilité, révision vérifiée et justification auditée. Annulable avant une déclaration acceptée, en l’absence de crédit connu. Ferme les instructions et l’usage du code émis, sans effacer la possibilité de consultation. En présence d’un transfert déclaré ou connu, passer en revue plutôt que supprimer le dossier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "État autorisé pour l’appelant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission insuffisante",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dossier inaccessible ou inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Concurrence, état incompatible ou référence déjà utilisée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Données incompatibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop de tentatives",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Indisponibilité temporaire",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Cancellation"
               }
             }
           }
@@ -1219,12 +1340,22 @@
           "ticket_code": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 128
+            "maxLength": 128,
+            "description": "Absent avant le premier accord du receveur ; ensuite immuable, y compris après expiration de la fenêtre, confirmation ou annulation."
           },
           "approval_by": {
             "type": "string",
             "format": "date-time",
             "description": "Date limite serveur pour la prise de décision sur la demande d’autorisation courante."
+          },
+          "ticket_code_status": {
+            "type": "string",
+            "enum": [
+              "not_issued",
+              "issued",
+              "lookup_only"
+            ],
+            "description": "not_issued avant accord ; issued après premier accord, sans préjuger de la validité de la fenêtre ni de l’unicité de déclaration ; lookup_only après confirmation ou annulation."
           }
         },
         "required": [
@@ -1234,7 +1365,7 @@
           "amount",
           "currency",
           "available_actions",
-          "ticket_code"
+          "ticket_code_status"
         ]
       },
       "Error": {
@@ -1274,6 +1405,25 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          }
+        }
+      },
+      "Cancellation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_revision",
+          "reason"
+        ],
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
           }
         }
       }
