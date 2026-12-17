@@ -1,5 +1,9 @@
 # GRILLAD — Continuité de construction
 
+## 17/12/2026 · Contre-audit préalable au test physique groupé
+
+Les dernières recettes instrumentées s’arrêtent à la compilation du test, qui référence UI Automator sans dépendance dans ce module. Cause distincte du retour d’annulation PIN observé avant le dernier changement et des fixtures hébergées absentes. Signature valide en précontrôle ; pas de nouvelle qualification de l’APK commercial. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**
+
 ## 17/12/2026 — Clé de signature Android validée
 
 **🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49657523022/job/154293531348). Le job `signing-readiness` a réussi à la relance : certificat de référence vérifié et signature de test réussie. Le contrôle `hosted-contract` est vert ; le job `release` a été ignoré. Les réglages Firebase existants sont conservés. Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
