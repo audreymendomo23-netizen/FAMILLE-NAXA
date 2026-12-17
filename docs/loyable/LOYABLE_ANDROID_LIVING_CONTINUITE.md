@@ -1,4 +1,11 @@
 # LOYABLE Android — Living Experience (07/12/2026)
+## 17/12/2026 · État du candidat hors geste prédictif
+
+[Campagne Android connectée](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50086450727/job/154422865306) : 12 scénarios réussis, notamment les deux captures des tableaux de bord, le retour Marketplace par bouton avec restauration de l’état, le support, le TOTP et la lecture de la copie chiffrée. Le seul scénario rouge de cette campagne est celui du geste système : le banc n’a pas observé le balayage témoin. La compilation est réussie. Ce résultat ne clôt pas la refonte.
+
+- **À notre charge avant le vert technique :** terminer et rattacher les preuves au [registre des 108 écrans ou états](qualification/android-screen-register.md), notamment baux et états des lieux, quittances et échéances, états vides/erreurs, QR/abonnement, interventions, profil et accès ; compléter contraste, grands textes, accessibilité, et preuves de mouvement là où elles manquent. Préparer l’APK final signé du candidat qualifié et contrôler le certificat. Un ancien APK ou un précontrôle ne remplace pas la preuve de cette version.
+- **À réserver au contrôle utilisateur final :** observations qui exigent un téléphone physique, dont le retour prédictif sur un Android réel si le banc reste incapable de valider le geste témoin. En vertu de la décision de Mayak, ces vérifications physiques ne bloquent pas le vert technique si leurs prérequis internes sont terminés. Elles restent non exécutées, sans équivalence avec une validation commerciale ou un déploiement.
+
 
 ## 17/12/2026 · Contre-audit préalable au test physique groupé
 
