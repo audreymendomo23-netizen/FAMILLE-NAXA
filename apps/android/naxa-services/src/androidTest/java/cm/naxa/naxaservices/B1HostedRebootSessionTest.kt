@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import cm.naxa.naxaservices.auth.AuthApi
 import cm.naxa.naxaservices.auth.AuthSession
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -62,6 +63,17 @@ class B1HostedRebootSessionTest {
     check(jwt.getString("session_id")!=old.getString("session_id")&&jwt.getLong("iat")>=old.getLong("iat"))
     val previous=j.read()!!
     check(previous.getString("id")==old.getString("id")&&!j.replayable(previous))
+    // Use only read-only queries. An unrelated site filter must not broaden the scope.
+    val org=UUID.fromString(a.organizationId)
+    val actualSite=UUID.fromString(site)
+    val otherSite=UUID.randomUUID()
+    val authorized=JSONArray(StaffRosterApi.call(session,
+       "ns_workstations?select=id,site_id&org_id=eq.$org&site_id=eq.$actualSite&limit=10"))
+    for(i in 0 until authorized.length())check(authorized.getJSONObject(i).getString("site_id")==site)
+    val unrelated=JSONArray(StaffRosterApi.call(session,
+       "ns_workstations?select=id,site_id&org_id=eq.$org&site_id=eq.$otherSite&limit=10"))
+    check(unrelated.length()==0)
+    android.util.Log.i("NaxaServicesB1","POSTBOOT_WORKSTATION_READ_FILTER_PASS")
     j.remove(old.getString("id"))
     val id=UUID.randomUUID().toString()
     j.save(JSONObject().put("id",id).put("occurred_ms",System.currentTimeMillis()).put("event","staff_clock_in").put("stage",JSONObject().put("latitude",4.05)).put("jpeg","synthetic-no-upload"))
