@@ -57,6 +57,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        BootikFirebasePilot.initialize(applicationContext)
         val database = Room.databaseBuilder(
             applicationContext,
             BootikLocalDatabase::class.java,
@@ -74,8 +75,18 @@ class MainActivity : ComponentActivity() {
                 var connected by remember { mutableStateOf(true) }
                 var startup by remember { mutableStateOf(savedInstanceState==null) }
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                    if (connected) BootikConnectedScreen(api,database.scoped()) { startup=false;connected = false }
-                    else Column(Modifier.safeDrawingPadding()) { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                    if (BootikFirebasePilot.enabled) {
+                        Column(Modifier.fillMaxSize()) {
+                            BootikFirebasePilotPanel()
+                            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
+                                if (connected) BootikConnectedScreen(api,database.scoped()) { startup=false;connected = false }
+                                else Column(Modifier.safeDrawingPadding()) { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                            }
+                        }
+                    } else {
+                        if (connected) BootikConnectedScreen(api,database.scoped()) { startup=false;connected = false }
+                        else Column(Modifier.safeDrawingPadding()) { Button(onClick = { connected = true }) { Text("Connexion BOOTIK") }; BootikSetupScreen(database = database) }
+                    }
                     if(startup) BootikStartup { startup=false }
                 }
             }

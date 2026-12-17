@@ -5,6 +5,21 @@ plugins {
     id("org.jetbrains.kotlin.kapt")
 }
 
+val bootikFcmPilot = providers.gradleProperty("bootikFirebasePilot").orNull == "true"
+val bootikFcmPatterns = mapOf(
+    "BOOTIK_FIREBASE_PROJECT" to Regex("bootik-819ae"),
+    "BOOTIK_FIREBASE_SENDER" to Regex("446470673837"),
+    "BOOTIK_FIREBASE_APP_ID" to Regex("1:446470673837:android:cab909507baf9a054cbd24"),
+    "BOOTIK_FIREBASE_API_KEY" to Regex("AIza[A-Za-z0-9_-]{20,80}")
+)
+val bootikFcmConfig = bootikFcmPatterns.mapValues { (name, expected) ->
+    if (!bootikFcmPilot) "" else {
+        val value = providers.environmentVariable(name).orElse("").get()
+        require(expected.matches(value)) { "Configuration Firebase BootiK absente ou incohérente : " + name }
+        value
+    }
+}
+
 android {
     namespace = "cm.naxa.bootik"
     compileSdk = 35
@@ -17,6 +32,8 @@ android {
         require(apiUrl.isEmpty() || (apiUrl.startsWith("https://") && apiUrl.none { it == '\"' || it == '\\' || it.isWhitespace() }))
         buildConfigField("String", "BOOTIK_API_URL", "\"$apiUrl\"")
         buildConfigField("boolean", "BOOTIK_B2B_DOCUMENT_PREVIEW", (providers.gradleProperty("bootikB2bDocumentPreview").orNull == "true").toString())
+        buildConfigField("boolean", "BOOTIK_FIREBASE_PILOT", bootikFcmPilot.toString())
+        bootikFcmConfig.forEach { (name, value) -> buildConfigField("String", name, "\"$value\"") }
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,6 +49,8 @@ android {
 }
 
 dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-messaging")
     implementation(platform("androidx.compose:compose-bom:2024.10.01"))
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.compose.ui:ui")
