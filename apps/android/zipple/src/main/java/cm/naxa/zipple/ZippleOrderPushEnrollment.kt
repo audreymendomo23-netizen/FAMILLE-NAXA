@@ -51,10 +51,17 @@ internal object ZippleOrderPushEnrollment {
                 connection.outputStream.use { it.write(wire) }
                 connection.responseCode == 200 &&
                     connection.inputStream.use { input ->
-                        val buffer = ByteArray(512)
-                        val count = input.read(buffer)
-                        count in 1..511 && input.read() == -1 &&
-                            JSONObject(String(buffer, 0, count, Charsets.UTF_8)).optBoolean("registered")
+                        val bytes = java.io.ByteArrayOutputStream()
+                        val chunk = ByteArray(256)
+                        var total = 0
+                        var count = input.read(chunk)
+                        while (count > 0 && total + count <= 512) {
+                            bytes.write(chunk,0,count)
+                            total += count
+                            count = input.read(chunk)
+                        }
+                        count == -1 && total > 0 &&
+                            JSONObject(String(bytes.toByteArray(), Charsets.UTF_8)).optBoolean("registered")
                     }
             } finally {
                 wire.fill(0)
