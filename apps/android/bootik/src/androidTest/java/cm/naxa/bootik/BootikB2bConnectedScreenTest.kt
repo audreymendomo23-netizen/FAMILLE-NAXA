@@ -244,11 +244,23 @@ class BootikB2bConnectedScreenTest {
      pickedFromDownloads=true
     }
    }
-   check(device.wait(Until.hasObject(By.pkg(context.packageName).depth(0)),10000)){
-    "System picker did not return to BOOTIK"
+   // The Compose host may be the test activity, not the target package at AX depth zero.
+   // Require the real result-derived preview, not a foreground package name as a proxy.
+   try{
+    rule.waitUntil(15000){
+     try{rule.onAllNodesWithTag("bootik-paper-upload").fetchSemanticsNodes().size==1}
+     catch(e:IllegalStateException){
+      if(e.message?.contains("No compose hierarchies found")==true)false else throw e
+     }
+    }
+   }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
+    val returned=!isDocumentsUiForeground()&&!isResolverForeground()
+    android.util.Log.e("BootikPickerFixture","PAPER_PICKER_CHECK returned="+returned+
+     " downloads="+pickedFromDownloads+" testProviderGrant="+(!pickedFromDownloads&&hasPickerGrant()))
+    throw e
    }
    if(!pickedFromDownloads)check(hasPickerGrant()){"System picker returned without the exact read grant"}
-   android.util.Log.i("BootikPickerFixture","PAPER_SYSTEM_PICKER_RETURN downloads="+pickedFromDownloads)
+   android.util.Log.i("BootikPickerFixture","PAPER_SYSTEM_PICKER_RETURN downloads="+pickedFromDownloads+" preview=true")
    tagged("bootik-paper-upload")
    rule.onNodeWithTag("bootik-paper-confirm").assertIsEnabled().performClick()
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-received").fetchSemanticsNodes().size==1}
