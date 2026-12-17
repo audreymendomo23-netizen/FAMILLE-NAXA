@@ -2204,6 +2204,16 @@ jobs:
               assert.equal(assigned.status,200,'positive workstation read');
               assert.deepEqual(assigned.data.map(row=>row.id).sort(),(narrow?[post.id]:[post.id,sibling.id]).sort(),
                 'real workstation read set must omit foreign site and respect assigned post');
+              // Count totals must obey the same scope as returned rows; a hidden row may not inflate a counter.
+              const counted=await fetch(base+'/rest/v1/ns_workstations?select=id&id=in.('+[post.id,sibling.id,foreignPost.id].join(',')+')&limit=1',{
+                headers:{apikey:anon,Authorization:'Bearer '+signed.data.access_token,Prefer:'count=exact'},
+              });
+              assert.ok([200,206].includes(counted.status),'workstation count request HTTP '+counted.status);
+              const countRange=counted.headers.get('content-range')||'';
+              assert.equal(countRange.split('/').at(-1),String(narrow?1:2),'exact count must exclude inaccessible workstations');
+              const page=await counted.json();
+              assert.equal(page.length,1,'limited page cannot replace exact count');
+              if(narrow)assert.equal(page[0].id,post.id,'narrow counter must describe the assigned workstation');
               const name='NS-replay-'+entry.role;
               const patch=(id)=>json(base+'/rest/v1/ns_workstations?id=eq.'+id,{name},signed.data.access_token,anon,'PATCH');
               const own=await patch(post.id), foreign=await patch(foreignPost.id);
@@ -2218,6 +2228,7 @@ jobs:
             }
             pass('real subordinate roles: no organization offline grant, no widening workstation scope, foreign site denied');
             pass('B1_WORKSTATION_ISOLATION_REAL_PASS assigned and sibling reads, authorized site writes, foreign site immutable');
+            pass('B1_WORKSTATION_SCOPED_COUNT_REAL_PASS exact totals exclude inaccessible rows even with limited page');
 
             const intent=await act('subscription_create',{plan_code:'ACCESS',months:1,channel:'mtn_momo'},a.access_token);
             assert.equal(intent.status,200);assert.equal(intent.data.subscription_result.status,'pending');assert.ok(intent.data.subscription_result.amount_xaf>0);
