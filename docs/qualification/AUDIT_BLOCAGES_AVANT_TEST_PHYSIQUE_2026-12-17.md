@@ -105,3 +105,16 @@ Relevé : **17 décembre 2026, vers 16 h 06, Douala (UTC+01)**. Applications : N
 | Test physique final | Unique fiche avec les six candidats et parcours restant à constater sur appareil. Tout échec logiciel connu doit être traité, ou explicitement exclu par le propriétaire avant remise. |
 
 Références techniques complémentaires : [SHA‑1 et identité Android](https://developers.google.com/android/guides/client-auth), [scope Drive limité au fichier](https://developers.google.com/android/reference/com/google/android/gms/common/Scopes), [sessions Supabase](https://supabase.com/docs/guides/auth/sessions). Ces documents interprètent les contrats techniques ; les preuves d'exécution restent les runs et captures ciblés ci-dessus.
+
+## Suivi d’exécution — 17 décembre 2026, 16 h 26 (Douala)
+
+| Application | Preuve nouvelle | Réserve conservée |
+|---|---|---|
+| NAXA+ | [DSF Normal et SMT](https://github.com/audreymendomo23-netizen/NAXA/actions/runs/50086340874/job/154420334017) : deux dossiers synthétiques validés. [Contrat Auth](https://github.com/audreymendomo23-netizen/NAXA/actions/runs/50086800396) : garde de révocation SQL/API validée en laboratoire. | Pas de soumission DGI ; pas de signal réel de révocation raccordé. Sonde J’IA sans clés dans GitHub Actions ; Drive OAuth du candidat signé non confirmé. |
+| GrillaD | [Navigation native](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50085471809) et [recette connectée Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50085471845) réussies. | [Recette hébergée](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50085472343) : références des comptes, installation Android et données de test Edge absentes. |
+| BootiK | [Recette précédente](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50085553309/job/154419014026) : lecture de la copie autorisée, refus partiel et bon de réception réussis. Détection de la fenêtre native corrigée dans le test ; [nouvelle campagne](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50088067447) déclenchée par le commit `7d9a7a55`. | La sélection et le dépôt via le vrai sélecteur restent soumis au verdict ; aucun résultat d’intention n’est simulé. |
+| ZippLe | [Inscription Android et laboratoire serveur](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50085990156) réussis. | Pas de preuve d’envoi lié à une commande ni de réception sur téléphone ; déploiement non engagé. |
+| Loyable | [Campagne Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50086450727) : compilation vérifiée, recette connectée en cours au relevé. | Ne pas assimiler le retour par bouton au geste prédictif Android. |
+| NAXA Services | [Recette poste après redémarrage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50086170601) et [vérification du candidat](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50086170578) en cours au relevé. | Ne pas assimiler lecture d’un site après redémarrage et couverture des droits de tous les profils. |
+
+Seule la recette BootiK dont le test a changé a été relancée lors de ce relevé. Pas de relecture de secrets, pas de déploiement, pas de test demandé à l’utilisateur.
