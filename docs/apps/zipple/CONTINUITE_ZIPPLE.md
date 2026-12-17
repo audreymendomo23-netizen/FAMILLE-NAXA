@@ -1,3 +1,9 @@
+## 18/12/2026 — Serveur d’envoi des commandes ZippLe raccordé
+
+- La fonction Supabase `zipple-order-push` v1 est déployée en production, code contrôlé identique au [candidat testé](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50179207723/job/154747347556). La passerelle exige un JWT ; l’inscription utilise en plus la session ZippLe via `x-zipple-session`, et le déclenchement est réservé au serveur. Le worker n’envoie qu’au jeton associé par la file à la commande pilote. Pas de nouvelle tentative automatique si l’issue de l’envoi est incertaine.
+- Vérification après déploiement : zéro pilote autorisé, zéro appareil enrôlé, zéro événement en file et aucune tâche automatique d’envoi active. Aucun appel de production à Firebase et aucune notification déclenchés dans cette passe. L’envoi automatique n’est pas déclaré actif.
+- Pour le pilote : vérifier la configuration Firebase côté serveur sans exposer les valeurs, choisir un site de test et une session Android pilote explicitement autorisés, enrôler cet appareil et traiter une seule commande synthétique manuellement avant d’envisager tout ordonnanceur. Vérifier réception et fermeture du pilote. Aucun changement Web ou APK.
+
 # Continuité ZIPPLE — 26 novembre 2026
 
 ## 17/12/2026 — Signature Android et priorité Firebase
