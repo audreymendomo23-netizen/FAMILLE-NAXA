@@ -86,7 +86,7 @@ internal fun ZippleFirebasePilotPanel() {
             ) {
                 permission.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else if (!ZippleFirebasePilot.initialize(context)) {
-                status = "Configuration Firebase BootiK indisponible."
+                status = "Configuration Firebase ZippLe indisponible."
             } else {
                 pending = true
                 FirebaseMessaging.getInstance().token.addOnCompleteListener { result ->
@@ -97,7 +97,7 @@ internal fun ZippleFirebasePilotPanel() {
                         val clipboard = context.getSystemService(ClipboardManager::class.java)
                         if (clipboard == null) status = "Presse-papiers indisponible."
                         else {
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Jeton de test Firebase BootiK", token))
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Jeton de test Firebase ZippLe", token))
                             status = "Jeton copié. Colle-le uniquement dans le test Firebase."
                         }
                     }
