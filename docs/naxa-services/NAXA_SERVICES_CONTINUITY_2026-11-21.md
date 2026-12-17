@@ -1,5 +1,9 @@
 # NAXA SERVICES — document de continuité dédié
 
+## 17/12/2026 · Contre-audit préalable au test physique groupé
+
+Socle Android/Auth 13/13, restauration chiffrée et preuve de nouvelle session après redémarrage réussies ; capture locale, pas de preuve d’écriture de présence. La matrice de 43 critères reste ouverte ; ne pas transformer la première page GitHub en total exhaustif. Prioriser la matrice rôle/site/poste/DAO et l’écriture avec reçu après réauthentification avant l’APK commercial. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**
+
 ## 17/12/2026 — Configuration de signature Android validée
 
 **🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/48788054217/job/154287608444). Le job `release-readiness` a réussi à la relance : les réglages requis sont présents et le certificat du coffre correspond à l’empreinte approuvée. Cette preuve remplace les échecs historiques de référence manquante ; elle ne signe pas d’APK. Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
