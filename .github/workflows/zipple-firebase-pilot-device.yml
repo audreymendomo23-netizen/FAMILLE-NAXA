@@ -2,7 +2,7 @@ name: ZIPPLE - préparation APK pilote Firebase
 on:
   push:
     branches: [work/zipple-firebase-pilot-20261217]
-    paths: [.github/workflows/zipple-firebase-pilot-device.yml]
+    paths: [.github/workflows/zipple-firebase-pilot-device.yml, apps/android/zipple/build.gradle.kts]
   workflow_dispatch:
 permissions:
   contents: read
