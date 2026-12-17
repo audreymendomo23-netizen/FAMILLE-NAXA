@@ -129,7 +129,9 @@ class RealNativeJourneysTest{
    rule.onNodeWithText("Service indisponible ou accès refusé. Aucune opération n’est confirmée.").assertDoesNotExist()
   }
  }
- @Test fun publicMarketplaceSearchPhotoContactAndReturn(){
+ @Test fun publicMarketplaceFunctionalBackAndState(){ marketSearchPhotoContactAndReturn(functionalOnly=true) }
+ @Test fun publicMarketplaceSearchPhotoContactAndReturn(){ marketSearchPhotoContactAndReturn(functionalOnly=false) }
+ private fun marketSearchPhotoContactAndReturn(functionalOnly:Boolean){
   val f=fixture();val api=api(f);val market=f.getJSONObject("market")
   val listing=market.getString("listing")
   val extra=market.getJSONArray("extra").getString(2)
@@ -137,7 +139,7 @@ class RealNativeJourneysTest{
   val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
   fun shell(command:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command))
    .bufferedReader().use{it.readText().trim()}
-  val decisive=args.getString("loyableDecisiveGesture")=="true"
+  val decisive=!functionalOnly&&args.getString("loyableDecisiveGesture")=="true"
   val windowScale=if(decisive)shell("settings get global window_animation_scale") else null
   val transitionScale=if(decisive)shell("settings get global transition_animation_scale") else null
   val oldScale=shell("settings get global animator_duration_scale")
@@ -159,7 +161,7 @@ class RealNativeJourneysTest{
    shell("settings put global enable_back_animation 1")
    assertEquals("The emulator must enable back animation","1",shell("settings get global enable_back_animation"))
   }
-  val hardwareNonce=args.getString("loyableHardwareGesture")?.also{require(it.matches(Regex("[a-f0-9]{16}")))}
+  val hardwareNonce=args.getString("loyableHardwareGesture")?.takeUnless{functionalOnly}?.also{require(it.matches(Regex("[a-f0-9]{16}")))}
   val touchProbeArmed=java.util.concurrent.atomic.AtomicBoolean(false)
   val touchProbeDelivered=java.util.concurrent.atomic.AtomicBoolean(false)
   var decisiveRightEdge=false
@@ -286,6 +288,10 @@ class RealNativeJourneysTest{
   rule.onNodeWithTag("living-market-hero-back").performScrollTo().performClick()
   card.assertIsDisplayed()
   assertEquals(before,scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value(),1f)
+  if(functionalOnly){
+   android.util.Log.e("LoyableQualification","MARKET_BUTTON_RETURN_STATE_PASS_SYSTEM_GESTURE_NOT_TESTED")
+   return
+  }
   fun systemEdgeSwipe(){
    val b=rule.activity.windowManager.currentWindowMetrics.bounds
    val y=b.top+(b.height()*.43f).toInt()
