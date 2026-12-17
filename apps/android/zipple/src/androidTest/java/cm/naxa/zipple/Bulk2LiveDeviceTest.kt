@@ -183,7 +183,21 @@ class Bulk2LiveDeviceTest {
   }
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_TABLE_QR_PASS")
   go("Salles et réservations")
-  input("Nom de la zone","Salle native test");click("Créer la zone");awaitText("Configuration enregistrée")
+  step("enter zone name and dismiss the keyboard"){
+   val match=hasTestTag("zipple-floor-zone-name") and hasSetTextAction() and isEnabled()
+   compose.waitUntil(30000){compose.onAllNodes(match).fetchSemanticsNodes().size==1}
+   val field=compose.onNode(match)
+   field.performScrollTo().performClick().performTextReplacement("Salle native test")
+   field.assert(hasText("Salle native test")).performImeAction()
+   compose.waitForIdle()
+  }
+  step("click visible floor zone creation"){
+   val match=hasTestTag("zipple-floor-zone-create") and hasText("Créer la zone",substring=false) and hasClickAction() and isEnabled()
+   compose.waitUntil(30000){compose.onAllNodes(match).fetchSemanticsNodes().size==1}
+   compose.onNode(match).performScrollTo();compose.waitForIdle()
+   compose.onNode(match).assertIsDisplayed().performClick()
+  }
+  awaitText("Configuration enregistrée")
   click("Table à configurer : —");click("Table QR native")
   click("Zone de la table : —");click("Salle native test")
   step("native seating capacity input"){val matcher=hasText("Nombre de places",substring=false) and hasSetTextAction();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo().performTextReplacement("6")}

@@ -4,6 +4,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -58,8 +63,11 @@ internal fun zippleBookingTime(value:String):String? = try {
     OutlinedButton(enabled=allowed,onClick={run{load()}}){Text(t("Actualiser les salles","Refresh rooms"))}
     val d=data
     if(manages){
-    OutlinedTextField(zoneName,{zoneName=it.take(80)},label={Text(t("Nom de la zone","Zone name"))},enabled=allowed&&d!=null,modifier=Modifier.fillMaxWidth())
-    Button(enabled=allowed&&d!=null&&zoneName.trim().isNotEmpty(),onClick={run{
+    val focusManager=LocalFocusManager.current
+    OutlinedTextField(zoneName,{zoneName=it.take(80)},label={Text(t("Nom de la zone","Zone name"))},enabled=allowed&&d!=null,
+        singleLine=true,keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),keyboardActions=KeyboardActions(onDone={focusManager.clearFocus()}),
+        modifier=Modifier.fillMaxWidth().testTag("zipple-floor-zone-name"))
+    Button(modifier=Modifier.testTag("zipple-floor-zone-create"),enabled=allowed&&d!=null&&zoneName.trim().isNotEmpty(),onClick={run{
         write("zone_add",JSONObject().put("name",zoneName.trim()));zoneName=""
     }}){Text(t("Créer la zone","Create zone"))}
     }
