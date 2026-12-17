@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NAXA Paiements",
-    "version": "0.1.0-alpha",
+    "version": "0.1.1-alpha",
     "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre de 180 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
   },
   "security": [
@@ -15,7 +15,7 @@
       "post": {
         "operationId": "createPaymentRequest",
         "summary": "Créer le ticket",
-        "description": "Crée la demande en attente et un code opaque distinct de l’identifiant opérateur. Pas d’instructions de paiement avant autorisation.",
+        "description": "Crée le ticket en attente et son code opaque, distinct de l’identifiant opérateur. Le code est visible immédiatement dans la portée du dossier ; aucune instruction de transfert avant autorisation.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -827,6 +827,105 @@
           }
         }
       }
+    },
+    "/v1/payment-requests/lookup": {
+      "post": {
+        "operationId": "lookupPaymentRequest",
+        "summary": "Retrouver le paiement par code de ticket",
+        "description": "Recherche sans mutation (POST pour ne pas placer le code dans l’URL). Appliquer les droits du compte ou de la session invitée liée au ticket, une limite de débit et une réponse indistincte pour les codes hors périmètre. Valable malgré expiration ou réautorisation. Ne confirme ni paiement ni livraison.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "État autorisé pour l’appelant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Request"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission insuffisante",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dossier inaccessible ou inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Concurrence, état incompatible ou référence déjà utilisée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Données incompatibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Trop de tentatives",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Indisponibilité temporaire",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1048,11 +1147,6 @@
             "minLength": 1,
             "maxLength": 128
           },
-          "ticket_code": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128
-          },
           "approved_at": {
             "type": "string",
             "format": "date-time"
@@ -1067,7 +1161,6 @@
           "destination",
           "destination_type",
           "beneficiary_name",
-          "ticket_code",
           "approved_at",
           "pay_by"
         ]
@@ -1122,6 +1215,11 @@
           },
           "instructions": {
             "$ref": "#/components/schemas/Instructions"
+          },
+          "ticket_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
           }
         },
         "required": [
@@ -1130,7 +1228,8 @@
           "status",
           "amount",
           "currency",
-          "available_actions"
+          "available_actions",
+          "ticket_code"
         ]
       },
       "Error": {
@@ -1158,6 +1257,20 @@
           "message",
           "correlation_id"
         ]
+      },
+      "Lookup": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticket_code"
+        ],
+        "properties": {
+          "ticket_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
       }
     }
   }
