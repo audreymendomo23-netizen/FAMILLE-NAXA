@@ -1,5 +1,12 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 17/12/2026 — Firebase Android ZippLe, contrôle serveur sans livraison
+
+**🟢 Firebase HTTP v1 validé : `FCM_VALIDATE_ONLY_PASS`, HTTP 200, `delivery:false`.** Le JSON du compte de service du projet `zipple-44457` a été utilisé depuis le coffre Supabase. Le diagnostic temporaire a été neutralisé. Aucune notification livrée, aucune clé exposée, et aucun déploiement métier.
+
+Le pilote Android de réception (`cm.naxa.zipple`) est sur une branche dédiée, sans envoi de commande ni publication d’APK. [Compilation du pilote](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50065245099). Le workflow ne remet l’APK dans le dépôt public que sous forme chiffrée. Réception physique et envoi automatique métier restent non qualifiés.
+
+
 ## 17/12/2026 — Signature Android et priorité Firebase
 
 **🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50053792526/job/154306706138). Le job `signing-readiness` a vérifié le certificat SHA-256 et la signature d’un fichier de test. Workflow manuel sur `main` (commit `cc3d6bf`). Le déploiement Web/PWA antérieur n’est pas une preuve de diffusion d’APK ; le propriétaire confirme l’absence d’APK commercial distribué. Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
