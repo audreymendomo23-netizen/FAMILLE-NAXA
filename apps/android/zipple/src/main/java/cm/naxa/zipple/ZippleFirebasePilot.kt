@@ -115,6 +115,11 @@ class ZippleFirebasePilotService : FirebaseMessagingService() {
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
+        // Correlate the visible Android notification with the private outbox event.
+        // Never display identifiers or untrusted provider-supplied text.
+        val orderTag = message.notification?.tag?.takeIf {
+            Regex("^zipple-order-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$").matches(it)
+        }
         val launch = PendingIntent.getActivity(
             this, 6801, Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -122,10 +127,14 @@ class ZippleFirebasePilotService : FirebaseMessagingService() {
         val notification = Notification.Builder(this, ZippleFirebasePilot.CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("ZIPPLE")
-            .setContentText("Notification de test Firebase reçue.")
+            .setContentText(if (orderTag != null) "Une nouvelle commande est disponible."
+                else "Notification de test Firebase reçue.")
             .setContentIntent(launch)
             .setAutoCancel(true)
             .build()
-        try { manager.notify(6801, notification) } catch (_: SecurityException) {}
+        try {
+            if (orderTag != null) manager.notify(orderTag, 0, notification)
+            else manager.notify(6801, notification)
+        } catch (_: SecurityException) {}
     }
 }
