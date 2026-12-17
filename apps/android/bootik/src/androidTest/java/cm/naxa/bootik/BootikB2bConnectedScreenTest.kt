@@ -11,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -159,31 +161,10 @@ class BootikB2bConnectedScreenTest {
   val instrumentation=InstrumentationRegistry.getInstrumentation()
   val context=instrumentation.targetContext
   val device=UiDevice.getInstance(instrumentation)
-  fun fixturePackageState()=device.executeShellCommand("dumpsys package cm.naxa.bootik.test")
-  fun stopped(state:String)=Regex("stopped=(true|false)").find(state)?.groupValues?.get(1)
-  fun queriedRoots()=device.executeShellCommand("logcat -d -s BootikPickerFixture:I '*:S'").contains("queryRoots=true")
-  val initialState=fixturePackageState()
-  val registered=initialState.contains(BootikPickerFixtureProvider.AUTHORITY)
-  val initialStopped=stopped(initialState)
-  var activated=false
-  var finalStopped=initialStopped
-  fun diagnostics()="registered=$registered; stopped_before=$initialStopped; stopped_after=$finalStopped; activated=$activated; query_roots_seen=${queriedRoots()}"
-  check(registered){"Synthetic DocumentsProvider not registered (${diagnostics()})"}
-  if(initialStopped=="true"){
-   val result=device.executeShellCommand("am start -W -n cm.naxa.bootik.test/cm.naxa.bootik.BootikPickerFixtureActivationActivity")
-   activated=result.contains("Status: ok")
-   finalStopped=stopped(fixturePackageState())
-   check(activated&&finalStopped=="false"){"Ordinary fixture Activity did not clear stopped state (${diagnostics()})"}
-   device.waitForIdle(1500)
-  }
-  val uri=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.PROOF)
-  fun hasPickerGrant()=context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
-   Intent.FLAG_GRANT_READ_URI_PERMISSION)==PackageManager.PERMISSION_GRANTED
-  check(!hasPickerGrant()){"App must not have access to the synthetic proof before choosing it"}
-  val folder=DocumentsContract.buildDocumentUri(BootikPickerFixtureProvider.AUTHORITY,BootikPickerFixtureProvider.ROOT_DIR)
-  // The secondary fixture uses Android's built-in Downloads root, never a stubbed picker result.
+  check(android.os.Build.VERSION.SDK_INT>=29){"Downloads fixture requires Android 10+"}
+  // Use a real, uniquely named PNG published in Android Downloads, not a test provider.
   val downloadName="bootik-paper-device-${SystemClock.elapsedRealtime()}.png"
-  val download=if(android.os.Build.VERSION.SDK_INT>=29){
+  val download=run {
    val values=android.content.ContentValues().apply{
     put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME,downloadName)
     put(android.provider.MediaStore.MediaColumns.MIME_TYPE,"image/png")
@@ -200,11 +181,16 @@ class BootikB2bConnectedScreenTest {
     }finally{bitmap.recycle()}
     val publish=android.content.ContentValues().apply{put(android.provider.MediaStore.MediaColumns.IS_PENDING,0)}
     check(resolver.update(target,publish,null,null)==1)
+    val verified=requireNotNull(resolver.openInputStream(target)).use {
+     requireNotNull(android.graphics.BitmapFactory.decodeStream(it))
+    }
+    try{check(verified.width==24&&verified.height==16){"Invalid Downloads fixture"}}
+    finally{verified.recycle()}
    }catch(e:Exception){resolver.delete(target,null,null);throw e}
    target
-  }else null
+  }
   try{
-  open(false,pickerInitialDirectory=folder)
+   open(false)
    tagged("bootik-logistics-load")
    tagged("bootik-logistics-open-bc")
    rule.onNodeWithTag("bootik-logistics-unsigned").assertExists()
@@ -243,56 +229,43 @@ class BootikB2bConnectedScreenTest {
     android.os.SystemClock.sleep(200)
    }
    val pickerPackage=checkNotNull(pkg){
-    "Android system document picker not ready: foreground_documentsui=${isDocumentsUiForeground()}; "+
-     "foreground_bootik=${device.currentPackageName==context.packageName}; "+
-     "foreground_resolver=${isResolverForeground()}; accessible_documentsui=${device.hasObject(By.pkg(documentsUi))}; "+
-     diagnostics()
+    "System document picker did not become ready: documentsUi=${isDocumentsUiForeground()}, resolver=${isResolverForeground()}"
    }
-   val fixtureName=BootikPickerFixtureProvider.FILENAME
-   val file=By.pkg(pickerPackage).text(fixtureName)
-   val description=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(fixtureName)+".*"))
-   fun selectExactFile()=clickPickerNode(device,file,4000)||clickPickerNode(device,description,3000)
-   var pickedFromDownloads=false
-   if(!selectExactFile()){
-    // Some system picker builds ignore the initial location. Use only chooser controls, after they settle.
-    val source=By.pkg(pickerPackage).text(BootikPickerFixtureProvider.TITLE)
-    val roots=By.pkg(pickerPackage).desc("Show roots")
-    device.waitForIdle(1500)
-    if(!device.hasObject(source)){
-     check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control after settling (${diagnostics()})"}
-     device.waitForIdle(1500)
+   val exact=By.pkg(pickerPackage).text(downloadName)
+   val description=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(downloadName)+".*"))
+   fun selectExact()=clickPickerNode(device,exact,3500)||clickPickerNode(device,description,2000)
+   if(!selectExact()){
+    val downloads=By.pkg(pickerPackage).text("Downloads")
+    if(!device.hasObject(downloads)){
+     val roots=By.pkg(pickerPackage).desc("Show roots")
+     check(clickPickerNode(device,roots,6000)){"System chooser did not expose the roots control"}
     }
-    if(clickPickerNode(device,source,3500)){
-     device.waitForIdle(1500)
-     check(selectExactFile()){"Android system source opened but the exact synthetic file is not selectable (${diagnostics()})"}
-    }else{
-     check(download!=null){"Registered test-only source is not listed in the Android system roots (${diagnostics()})"}
-     val downloads=By.pkg(pickerPackage).text("Downloads")
-     check(clickPickerNode(device,downloads,6000)){"Android system chooser did not expose Downloads (${diagnostics()})"}
-     device.waitForIdle(1500)
-     val knownFile=By.pkg(pickerPackage).text(downloadName)
-     val knownDescription=By.pkg(pickerPackage).desc(Pattern.compile(".*"+Pattern.quote(downloadName)+".*"))
-     check(clickPickerNode(device,knownFile,6500)||clickPickerNode(device,knownDescription,3000)){"Synthetic proof was not selectable in Downloads (${diagnostics()})"}
-     pickedFromDownloads=true
-    }
+    check(clickPickerNode(device,downloads,6000)){"System chooser did not expose Downloads"}
+    check(selectExact()){"The verified synthetic PNG was not selectable in Downloads"}
    }
-   // The Compose host may be the test activity, not the target package at AX depth zero.
-   // Require the real result-derived preview, not a foreground package name as a proxy.
+   // Use the real Activity result. Wait for either the application error or the upload CTA.
+   var prepared=false
+   var preparationError:String?=null
    try{
     rule.waitUntil(15000){
-     try{rule.onAllNodesWithTag("bootik-paper-upload").fetchSemanticsNodes().size==1}
-     catch(e:IllegalStateException){
+     try{
+      preparationError=rule.onAllNodesWithTag("bootik-paper-error").fetchSemanticsNodes()
+       .firstOrNull()?.config?.getOrNull(SemanticsProperties.Text)?.joinToString(" "){it.text}
+      prepared=rule.onAllNodesWithTag("bootik-paper-upload").fetchSemanticsNodes().size==1
+      prepared||preparationError!=null
+     }catch(e:IllegalStateException){
       if(e.message?.contains("No compose hierarchies found")==true)false else throw e
      }
     }
    }catch(e:androidx.compose.ui.test.ComposeTimeoutException){
-    val returned=!isDocumentsUiForeground()&&!isResolverForeground()
-    android.util.Log.e("BootikPickerFixture","PAPER_PICKER_CHECK returned="+returned+
-     " downloads="+pickedFromDownloads+" testProviderGrant="+(!pickedFromDownloads&&hasPickerGrant()))
-    throw e
+    val focus=windowManagerPickerPackage()!=null
+    val active=instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString()
+    val pickerActive=active!=null&&documentsUi.matcher(active).matches()
+    throw AssertionError("Verified PNG selected; no upload action or preparation error. "+
+     "pickerFocused=$focus, pickerActive=$pickerActive, resolver=${isResolverForeground()} "+
+     "(not enough evidence to assert an Activity result)",e)
    }
-   if(!pickedFromDownloads)check(hasPickerGrant()){"System picker returned without the exact read grant"}
-   android.util.Log.i("BootikPickerFixture","PAPER_SYSTEM_PICKER_RETURN downloads="+pickedFromDownloads+" preview=true")
+   check(prepared&&preparationError==null){"BOOTIK rejected the verified PNG before sending: $preparationError"}
    tagged("bootik-paper-upload")
    rule.onNodeWithTag("bootik-paper-confirm").assertIsEnabled().performClick()
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-received").fetchSemanticsNodes().size==1}
@@ -302,7 +275,7 @@ class BootikB2bConnectedScreenTest {
    tagged("bootik-paper-read")
    rule.waitUntil(15000){rule.onAllNodesWithTag("bootik-paper-image").fetchSemanticsNodes().size==1}
    rule.onNodeWithTag("bootik-paper-image").performScrollTo().assertIsDisplayed()
-  }finally{download?.let{context.contentResolver.delete(it,null,null)}}
+  }finally{context.contentResolver.delete(download,null,null)}
  }
 
 }
