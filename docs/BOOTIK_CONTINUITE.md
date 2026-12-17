@@ -1,5 +1,10 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 — Compte de service Firebase BootiK validé sans envoi
+
+**🟢 FCM HTTP v1 : `FCM_VALIDATE_ONLY_PASS`, HTTP 200, `delivery:false`.** Le compte de service du projet `bootik-819ae`, configuré dans le coffre des Edge Functions, a obtenu un jeton OAuth et Firebase a accepté une requête `validate_only:true`. Le diagnostic temporaire a été neutralisé immédiatement après le contrôle. Aucune notification livrée, aucun secret copié, aucune migration métier, aucun changement de commande et aucune activation d’envoi automatique en production. Restent la mise en place du pilote opérationnel strictement ciblé et la réception physique de bout en bout.
+
+
 ## 17/12/2026 — Recette isolée des notifications de commande réussie
 
 [GitHub Actions 50062058881](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50062058881/job/154335108221), candidat `4b6a6545` : contrat FCM sans réseau, migration sur schéma candidat complet, droits des RPC et RLS forcée, fenêtre pilote, exclusion des commandes et appareils non autorisés, déduplication, bail, révocation et typage Deno validés. L’échec de syntaxe de la première passe (50061779210) est remplacé par ce résultat. Aucun déploiement, aucun envoi FCM ni changement en production. Restent la validation du compte de service dans Firebase sans diffusion, puis le pilote physique ciblé.
