@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NAXA Paiements",
-    "version": "0.1.2-alpha",
-    "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre de 600 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
+    "version": "0.1.3-alpha",
+    "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre d’approbation de 300 secondes et celle de paiement de 600 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
   },
   "security": [
     {
@@ -15,7 +15,7 @@
       "post": {
         "operationId": "createPaymentRequest",
         "summary": "Créer le ticket",
-        "description": "Crée le ticket en attente et son code opaque, distinct de l’identifiant opérateur. Le code est visible immédiatement dans la portée du dossier ; aucune instruction de transfert avant autorisation.",
+        "description": "Crée le ticket en attente et son code opaque, distinct de l’identifiant opérateur. Le code est visible immédiatement dans la portée du dossier ; aucune instruction de transfert avant autorisation. Ouvre la fenêtre de réponse du receveur : approval_by = requested_at + 300 s.",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -227,7 +227,7 @@
       "post": {
         "operationId": "approvePaymentRequest",
         "summary": "Autoriser le transfert",
-        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 600 s côté serveur. Un doublon ne prolonge pas le délai.",
+        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 600 s côté serveur. Un doublon ne prolonge pas le délai. L’accord doit parvenir au serveur avant approval_by ; refuser une décision tardive.",
         "parameters": [
           {
             "name": "id",
@@ -348,7 +348,7 @@
       "post": {
         "operationId": "requestReauthorization",
         "summary": "Redemander l’autorisation",
-        "description": "Expire les instructions précédentes. Le même dossier revient en attente sans nouvelle fenêtre tant que le receveur n’a pas décidé. Refuse si une déclaration ou un crédit est déjà en cours de vérification.",
+        "description": "Expire les instructions précédentes. Le même dossier revient en attente sans nouvelle fenêtre tant que le receveur n’a pas décidé. Refuse si une déclaration ou un crédit est déjà en cours de vérification. Possible après expiration de la réponse ou de la fenêtre de paiement, uniquement avant déclaration acceptée. Démarre une nouvelle fenêtre de réponse de 300 s, sur le même ticket.",
         "parameters": [
           {
             "name": "id",
@@ -469,7 +469,7 @@
       "post": {
         "operationId": "declarePayment",
         "summary": "Déclarer un transfert",
-        "description": "Disponible après expiration. Un signal capte ou déclare la référence, ne confirme jamais. Horodatage opérateur absent ou hors fenêtre, incohérence ou doublon : pas d’accès provisoire automatique.",
+        "description": "Disponible après expiration. Un signal capte ou déclare la référence, ne confirme jamais. Horodatage opérateur absent ou hors fenêtre, incohérence ou doublon : pas d’accès provisoire automatique. Une seule déclaration par code de ticket : lier atomiquement la première acceptée, retourner la même déclaration lors d’une relance identique et refuser une deuxième déclaration distincte (409). Les justificatifs et réclamations complètent cette déclaration, ils ne la dupliquent pas.",
         "parameters": [
           {
             "name": "id",
@@ -1220,6 +1220,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 128
+          },
+          "approval_by": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date limite serveur pour la prise de décision sur la demande d’autorisation courante."
           }
         },
         "required": [
