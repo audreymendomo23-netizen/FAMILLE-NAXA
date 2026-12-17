@@ -99,6 +99,6 @@ for test in expected:
 print("Passed:",len(passed),"/",len(expected))
 print("Failed or interrupted:",failed)
 if failed: sys.exit(1)
-print("LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all twelve scenarios ran, none skipped")
+print(f"LOYABLE_NATIVE_REAL_JOURNEYS_PASS: all {len(expected)} scenarios ran, none skipped")
 PY
 exit "$status"
