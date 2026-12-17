@@ -32,7 +32,7 @@ jobs:
           BOOTIK_PUSH_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-order-push
         run: |
           set -euo pipefail
-          gradle --no-daemon --max-workers=2 -PbootikFirebasePilot=true -PbootikFirebaseOrders=true :bootik:testDebugUnitTest :bootik:assembleDebug
+          gradle --no-daemon --stacktrace --max-workers=2 -PbootikFirebasePilot=true -PbootikFirebaseOrders=true :bootik:testDebugUnitTest :bootik:assembleDebug
           apk=apps/android/bootik/build/outputs/apk/debug/bootik-debug.apk
           test -s "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
