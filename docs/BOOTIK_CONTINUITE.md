@@ -1,5 +1,12 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 — Signature Android et priorité Firebase
+
+**🟢 Contrôle de signature GitHub Actions réussi.** [Preuve](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50052622766/job/154302691363). Le job `signing-readiness` a vérifié que le certificat du coffre correspond à l’empreinte approuvée et que la clé privée signe un fichier de test. Workflow manuel sur `main` (commit `7b6774f`). Aucun APK commercial généré, installé ni publié par ce contrôle ; aucun secret consigné.
+
+**Firebase avant l’APK commercial.** Sur cette branche, aucune dépendance Firebase Messaging ni service Android de réception FCM n’a été repéré dans le module `apps/android/bootik` contrôlé. Confirmer ou enregistrer l’application Android `cm.naxa.bootik` dans Firebase, puis intégrer le SDK, le cycle de vie des jetons, le canal et la permission de notification. Configurer côté serveur l’identité d’envoi FCM HTTP v1 sans partager de clé privée ; vérifier sans envoi réel, puis qualifier une notification ciblée sur téléphone. Configuration seule ≠ réception validée. Aucun changement Cloudflare ni Supabase dans cette passe.
+
+
 ## 15/12/2026 à 23 h 37 (Douala) — Recettes Android connectées étendues validées
 
 [Campagne 49663912072](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49663912072), candidat `06e5e08` : **6/6**. Le [job connecté](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/49663912072/job/152971261140) confirme quatre parcours Android sur base isolée : preuve du livreur, consultation de l’ancienne pièce interne, affichage de la copie papier, refus partiel et émission du BR sur la seule quantité acceptée. Trois scénarios HTTP et le contrôle des neuf tables protégées passent. La photo de test est déposée par la fixture ; ni le sélecteur photo Android, ni un téléphone ou une imprimante physiques n’ont été qualifiés ici. My NAXA actif, sans nouvelle création de compte réel pour la recette.
