@@ -101,15 +101,16 @@ class BootikB2bConnectedScreenTest {
   open(false)
   tagged("bootik-logistics-load")
   tagged("bootik-discrepancy-open")
-  rule.onNodeWithTag("bootik-discrepancy-amount").performScrollTo().performTextInput("1")
-  rule.onNodeWithTag("bootik-discrepancy-reason").performScrollTo().performTextInput("Carton endommagé")
+  // The refusal form is already visible in a dialog, not in the parent scrolling list.
+  rule.onNodeWithTag("bootik-discrepancy-amount").assertIsDisplayed().performTextInput("1")
+  rule.onNodeWithTag("bootik-discrepancy-reason").assertIsDisplayed().performTextInput("Carton endommagé")
   // Finish editing through normal Android keyboard dismissal before the form leaves composition.
   val device=UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
   if(device.executeShellCommand("dumpsys input_method").lineSequence().any {
     it.trimStart().startsWith("mInputShown=true") || it.trimStart().startsWith("mShowRequested=true")
   }) device.pressBack()
   rule.waitForIdle()
-  tagged("bootik-discrepancy-submit")
+  rule.onNodeWithTag("bootik-discrepancy-submit").assertIsDisplayed().assertIsEnabled().performClick()
   rule.waitUntil(15000){rule.onAllNodesWithText("Refus de réception enregistré.").fetchSemanticsNodes().size==1}
   rule.onNodeWithText("Quantité refusée : 1.000000").performScrollTo().assertIsDisplayed()
   tagged("bootik-logistics-issue-br")
