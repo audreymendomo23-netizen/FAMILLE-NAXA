@@ -49,10 +49,19 @@ class NativeConnectedRecipeTest {
    assertTrue("Android credential window must remain foreground",systemCredentialVisible())
   }
   fun shell(command:String){android.os.ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).use{it.readBytes()}}
+  val appPackage=InstrumentationRegistry.getInstrumentation().targetContext.packageName
+  fun waitForApp(timeout:Long,ready:()->Boolean){
+   ui.waitUntil(timeout){
+    if(automation.rootInActiveWindow?.packageName?.toString()!=appPackage) false
+    else try{ready()}catch(e:IllegalStateException){
+     if(e.message?.contains("No compose hierarchies found")==true)false else throw e
+    }
+   }
+  }
   open()
   if(cancelFirst){
    shell("input keyevent KEYCODE_BACK")
-   ui.waitUntil(20000){ui.onAllNodesWithTag("grillad.device.error").fetchSemanticsNodes().size==1}
+   waitForApp(20000){ui.onAllNodesWithTag("grillad.device.error").fetchSemanticsNodes().size==1}
    ui.onNodeWithTag("grillad.device.gate").assertExists()
    ui.onNodeWithTag("grillad.workspace.content").assertDoesNotExist()
    ui.onNodeWithText("GRILLAD — Hors ligne").assertDoesNotExist()
@@ -64,18 +73,11 @@ class NativeConnectedRecipeTest {
   shell("input text 482619")
   shell("input keyevent KEYCODE_ENTER")
   stage("NATIVE_DEVICE_CREDENTIAL_SUBMITTED")
-  // The Android credential activity owns the foreground until the real result returns.
-  // A missing Compose hierarchy during that handoff is NOT a successful unlock.
-  val appPackage=InstrumentationRegistry.getInstrumentation().targetContext.packageName
-  ui.waitUntil(60000){
-   if(automation.rootInActiveWindow?.packageName?.toString()!=appPackage)false
-   else try{
-    ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().isEmpty()&&
-     (ui.onAllNodesWithTag("grillad.workspace.content").fetchSemanticsNodes().isNotEmpty()||
-      ui.onAllNodesWithText("GRILLAD — Hors ligne",substring=false).fetchSemanticsNodes().isNotEmpty())
-   }catch(e:IllegalStateException){
-    if(e.message?.contains("No compose hierarchies found")==true)false else throw e
-   }
+  // Do not query Compose while the real Android credential screen owns the window.
+  waitForApp(60000){
+   ui.onAllNodesWithTag("grillad.device.gate").fetchSemanticsNodes().isEmpty()&&
+    (ui.onAllNodesWithTag("grillad.workspace.content").fetchSemanticsNodes().isNotEmpty()||
+     ui.onAllNodesWithText("GRILLAD — Hors ligne",substring=false).fetchSemanticsNodes().isNotEmpty())
   }
   ui.onNodeWithTag("grillad.device.gate").assertDoesNotExist()
   ui.onNodeWithTag("grillad.device.error").assertDoesNotExist()
