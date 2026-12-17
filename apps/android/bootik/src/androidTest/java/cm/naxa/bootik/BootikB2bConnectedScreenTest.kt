@@ -196,15 +196,29 @@ class BootikB2bConnectedScreenTest {
    // Exercise the actual ACTION_OPEN_DOCUMENT activity; never inject or stub its result URI.
    val documentsUi=Pattern.compile("com\\.(?:android|google\\.android)\\.documentsui")
    val resolver=By.clazz("com.android.internal.app.ResolverActivity")
-   fun isDocumentsUiForeground()=device.currentPackageName?.let{documentsUi.matcher(it).matches()}==true
+   // UiDevice.currentPackageName is derived from accessibility events and can lag the
+   // actual window after an external Activity launch. Inspect the active UI or the
+   // focused Android window independently before deciding the chooser never opened.
+   fun currentPickerPackage():String?{
+    val active=instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString()
+    val eventPackage=device.currentPackageName
+    return sequenceOf(active,eventPackage)
+     .filterNotNull().firstOrNull{documentsUi.matcher(it).matches()}
+   }
+   val focusedDocumentsUi=Regex("""\b(com\.(?:android|google\.android)\.documentsui)/""")
+   fun windowManagerPickerPackage():String? =
+    device.executeShellCommand("dumpsys window windows").lineSequence()
+     .filter{it.contains("mCurrentFocus=")}
+     .mapNotNull{focusedDocumentsUi.find(it)?.groupValues?.get(1)}.firstOrNull()
+   fun isDocumentsUiForeground()=currentPickerPackage()!=null || windowManagerPickerPackage()!=null
    fun isResolverForeground()=device.currentPackageName=="com.android.intentresolver" ||
     device.currentPackageName=="com.google.android.intentresolver" ||
     (device.currentPackageName=="android" && device.hasObject(resolver))
    val deadline=android.os.SystemClock.uptimeMillis()+15_000L
    var pkg:String?=null
    while(android.os.SystemClock.uptimeMillis()<deadline){
-    val foreground=device.currentPackageName
-    if(foreground!=null&&documentsUi.matcher(foreground).matches()&&device.hasObject(By.pkg(foreground))){
+    val foreground=currentPickerPackage()?:windowManagerPickerPackage()
+    if(foreground!=null&&device.hasObject(By.pkg(foreground))){
      pkg=foreground
      break
     }
