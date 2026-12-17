@@ -2,7 +2,7 @@ name: BOOTIK - préparation APK pilote Firebase
 on:
   push:
     branches: [work/bootik-firebase-pilot-20261217]
-    paths: [.github/workflows/bootik-firebase-pilot-device.yml]
+    paths: [.github/workflows/bootik-firebase-pilot-device.yml, apps/android/bootik/build.gradle.kts]
   workflow_dispatch:
 permissions:
   contents: read
