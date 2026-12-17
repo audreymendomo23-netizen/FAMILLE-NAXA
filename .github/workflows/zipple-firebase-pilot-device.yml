@@ -1,0 +1,67 @@
+name: ZIPPLE - préparation APK pilote Firebase
+on:
+  push:
+    branches: [work/zipple-firebase-pilot-20261217]
+    paths: [.github/workflows/zipple-firebase-pilot-device.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Vérifier et construire uniquement le pilote Android
+        env:
+          ZIPPLE_FIREBASE_PROJECT: ${{ vars.ZIPPLE_FIREBASE_PROJECT }}
+          ZIPPLE_FIREBASE_SENDER: ${{ vars.ZIPPLE_FIREBASE_SENDER }}
+          ZIPPLE_FIREBASE_APP_ID: ${{ vars.ZIPPLE_FIREBASE_APP_ID }}
+          ZIPPLE_FIREBASE_API_KEY: ${{ vars.ZIPPLE_FIREBASE_API_KEY }}
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --stacktrace --max-workers=2 -PzippleFirebasePilot=true :zipple:testDebugUnitTest :zipple:assembleDebug
+          apk=apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          echo ZIPPLE_PILOT_ANDROID_BUILD_PASS
+      - name: Préparer une remise privée ou chiffrée de l’APK
+        id: delivery
+        env:
+          ZIPPLE_PILOT_DELIVERY_PASSWORD: ${{ secrets.ZIPPLE_PILOT_DELIVERY_PASSWORD }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          apk=apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+          install -d -m 700 "${RUNNER_TEMP}/zipple-pilot-delivery"
+          out="${RUNNER_TEMP}/zipple-pilot-delivery"
+          if [[ -n "$ZIPPLE_PILOT_DELIVERY_PASSWORD" ]]; then
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:ZIPPLE_PILOT_DELIVERY_PASSWORD -in "$apk" -out "$out/zipple-pilote.apk.enc"
+            (cd "$out" && sha256sum zipple-pilote.apk.enc > SHA256SUMS.txt)
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$PRIVATE_REPO" == true ]]; then
+            cp "$apk" "$out/zipple-pilote.apk"
+            (cd "$out" && sha256sum zipple-pilote.apk > SHA256SUMS.txt)
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "APK non exporté : l’archive publique doit être chiffrée"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.delivery.outputs.ready == 'true'
+        with:
+          name: zipple-pilote-android
+          path: ${{ runner.temp }}/zipple-pilot-delivery/
+          if-no-files-found: error
+          retention-days: 3

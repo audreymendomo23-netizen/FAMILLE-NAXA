@@ -49,7 +49,17 @@ import androidx.fragment.app.FragmentActivity
 import cm.naxa.core.security.BiometricGate
 import kotlinx.coroutines.launch
 class MainActivity:FragmentActivity(){
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();setContent{ZippleRoot()}}
+ override fun onCreate(savedInstanceState:Bundle?){
+  super.onCreate(savedInstanceState)
+  enableEdgeToEdge()
+  ZippleFirebasePilot.initialize(applicationContext)
+  setContent {
+   if (ZippleFirebasePilot.enabled) Column(Modifier.fillMaxSize()) {
+    ZippleFirebasePilotPanel()
+    Box(Modifier.weight(1f)) { ZippleRoot() }
+   } else ZippleRoot()
+  }
+ }
 }
 @Composable fun ZippleRoot(){
  var dark by remember { mutableStateOf(false) };var en by remember { mutableStateOf(false) }
