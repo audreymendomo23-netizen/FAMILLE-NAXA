@@ -1,0 +1,38 @@
+\set ON_ERROR_STOP on
+create role anon nologin;
+create role authenticated nologin;
+create role service_role nologin;
+create table public.zp_orders(id uuid primary key,request_id uuid,org_id uuid,site_id uuid,status text);
+create table public.zp_site_scopes(member_id uuid,org_id uuid,site_id uuid);
+create table public.zp_sites(id uuid,org_id uuid,active boolean);
+create table public.zp_members(id uuid,org_id uuid,role_code text,active boolean,reset_pending boolean);
+\ir ../../docs/apps/zipple/order-push.candidate.sql
+begin;
+insert into public.zp_members values('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','manager',true,false);
+insert into public.zp_sites values('00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000002',true);
+insert into public.zp_site_scopes values('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003');
+set constraints all immediate;
+insert into public.zp_orders values('00000000-0000-4000-8000-000000000010','00000000-0000-4000-8000-000000000011','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','received');
+do $$ begin
+ if exists(select 1 from zipple_push_private.order_outbox) then raise exception 'unscoped order queued'; end if;
+end $$;
+insert into zipple_push_private.pilot(request_id,org_id,site_id,recipient_id,expires_at)
+values('00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000001',now()+interval '2 hours');
+insert into public.zp_orders values
+ ('00000000-0000-4000-8000-000000000020','00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','received'),
+ ('00000000-0000-4000-8000-000000000030','00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000004','received'),
+ ('00000000-0000-4000-8000-000000000040','00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','cancelled');
+update public.zp_orders set status='preparing' where id='00000000-0000-4000-8000-000000000020';
+update public.zp_members set active=false;
+insert into public.zp_orders values('00000000-0000-4000-8000-000000000050','00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','received');
+do $$ begin
+ if (select count(*) from zipple_push_private.order_outbox)<>1
+ or not exists(select 1 from zipple_push_private.order_outbox
+    where order_id='00000000-0000-4000-8000-000000000020'
+    and recipient_id='00000000-0000-4000-8000-000000000001')
+ or has_table_privilege('authenticated','zipple_push_private.order_outbox','SELECT')
+ or has_table_privilege('anon','zipple_push_private.pilot','SELECT')
+ then raise exception 'private queue scope mismatch'; end if;
+end $$;
+rollback;
+select 'ZIPPLE_ORDER_PUSH_QUEUE_ISOLATED_PASS' as verdict;
