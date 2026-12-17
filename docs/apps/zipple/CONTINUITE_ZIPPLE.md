@@ -1,3 +1,9 @@
+## 18/12/2026 — Premier test du site pilote en production
+
+- Contrôle négatif **réussi** : une commande fictive à zéro, sur le site de test dédié uniquement, est bien passée par le déclencheur de mise en file. Faute de pilote autorisé, aucun événement n’a été créé. Test sous transaction annulée, sans modifier le compteur réel. Après annulation : zéro commande conservée, zéro appareil enrôlé, zéro pilote et zéro événement en attente.
+- Les opérations d’enrôlement et de traitement sont réservées au serveur, non exécutables par les rôles client et anonyme. Aucune notification réelle envoyée.
+- **Reste :** vérifier le cas positif avec un compte pilote, une session dédiée, un seul Android enrôlé et une seule commande autorisée. Cette passe ne valide pas la réception Android en production.
+
 ## 18/12/2026 — Site de qualification FCM dédié
 
 Créé sur demande du propriétaire : organisation de qualification distincte et site **Pilote FCM - test uniquement**, actifs, aucun droit public. Après création : zéro membre, zéro commande et zéro pilote autorisé sur ce site. Aucun compte commercial rattaché, aucun jeton Android enregistré, aucun annonceur automatique ni envoi Firebase déclenchés. Étape suivante : rattacher un compte de test et un seul Android pilote, puis exécuter une commande synthétique isolée.
