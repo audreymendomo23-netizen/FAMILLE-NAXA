@@ -1,5 +1,9 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 17/12/2026 · Contre-audit préalable au test physique groupé
+
+Le laboratoire du serveur de notification est vert (file, enrôlement, acquisition unique, FCM intercepté et typage), sans déploiement ni push. À qualifier : liaison Android au bon site et téléphone, commande jusqu’à réception et révocation. Les anciennes réserves RH, panier et synchro doivent être vérifiées sur le candidat final, sans réutiliser les résultats Web comme preuve Android. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**
+
 ## 17/12/2026 — Firebase Android ZippLe, contrôle serveur sans livraison
 
 **🟢 Firebase HTTP v1 validé : `FCM_VALIDATE_ONLY_PASS`, HTTP 200, `delivery:false`.** Le JSON du compte de service du projet `zipple-44457` a été utilisé depuis le coffre Supabase. Le diagnostic temporaire a été neutralisé. Aucune notification livrée, aucune clé exposée, et aucun déploiement métier.
