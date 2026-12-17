@@ -1,3 +1,8 @@
+## 18/12/2026 — Décision : réception Android reportée au test physique groupé
+
+- Le propriétaire reporte l’enrôlement et le dépôt du jeton à la séance groupée. Aucune action requise de sa part maintenant. Conserver le site isolé et ne déclencher aucun envoi à ce stade. Le contrôle positif de la file hébergée reste acquis.
+- Avant la séance : consolider les recettes métier du candidat et le contrôle Web après déploiement ; préparer et vérifier l’APK final signé. Pendant la séance : enrôler un seul Android et vérifier la réception corrélée d’une commande de qualification, sans diffusion aux clients.
+
 ## 18/12/2026 — Enrôlement de l’Android pilote autorisé
 
 - Périmètre retenu : APK pilote Android déjà remis, projet Firebase ZippLe, site interne « Pilote FCM - test uniquement », un seul appareil. Le site est actif ; l’enrôlement n’est pas encore réalisé et aucun envoi n’a été effectué.
