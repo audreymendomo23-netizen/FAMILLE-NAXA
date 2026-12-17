@@ -1,3 +1,9 @@
+## 18/12/2026 — Précontrôle de la réception réelle sur Android (00 h 23, Douala)
+
+- Site interne actif. Contrôle juste avant exécution : **0 compte de test éligible, 0 pilote actif, 0 appareil enrôlé**. Le passage positif hébergé précédent reste validé pour la file ; la [preuve de réception sur Android jetable](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50091619364/job/154446540000) reste une preuve sur base isolée et ne remplace pas la recette hébergée.
+- Critère d'acceptation de la prochaine recette : sur le site interne, lier un compte de test et une seule installation Android, autoriser une unique commande synthétique, vérifier que la fonction Edge soumet l'événement correspondant à FCM, puis constater **une seule notification avec le même identifiant** sur cet Android. L’acceptation FCM seule ne prouve pas l’affichage. Fermer l’autorisation et vérifier la fin du pilote ; ne pas activer de diffusion générale.
+- Verdict de cette passe : **précontrôle exécuté, envoi non lancé faute d’appareil enrôlé**. Ne pas substituer un appareil commercial et ne pas transmettre de jeton ni mot de passe dans la conversation.
+
 ## 18/12/2026 — Recette positive de mise en file sur le site dédié
 
 - **Réussi côté base hébergée** : sur « Pilote FCM - test uniquement », le déclencheur a mis en file la seule commande autorisée. La seconde commande, sans autorisation, n’a créé aucun événement. La session de qualification a été associée au seul appareil simulé ; le serveur a réclamé l’événement une seule fois et refusé une seconde clôture. Marqueur : `ZIPPLE_HOSTED_POSITIVE_QUEUE_SINGLE_TARGET_PASS`.
