@@ -31,3 +31,30 @@ jobs:
         run: node --test scripts/zipple/order-push-fcm.test.mjs
       - name: Typecheck the actual Edge dispatcher without credentials
         run: npx --yes deno@2.1.4 check supabase/functions/zipple-order-push/index.ts
+
+  android-enrollment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Compile pilot enrollment and run Android unit tests without publishing
+        env:
+          ZIPPLE_FIREBASE_PROJECT: ${{ vars.ZIPPLE_FIREBASE_PROJECT }}
+          ZIPPLE_FIREBASE_SENDER: ${{ vars.ZIPPLE_FIREBASE_SENDER }}
+          ZIPPLE_FIREBASE_APP_ID: ${{ vars.ZIPPLE_FIREBASE_APP_ID }}
+          ZIPPLE_FIREBASE_API_KEY: ${{ vars.ZIPPLE_FIREBASE_API_KEY }}
+        run: >-
+          gradle --no-daemon --stacktrace --max-workers=2 -PzippleFirebasePilot=true
+          -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          :zipple:testDebugUnitTest :zipple:assembleDebug
