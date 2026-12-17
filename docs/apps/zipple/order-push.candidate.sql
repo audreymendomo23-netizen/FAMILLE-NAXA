@@ -46,7 +46,7 @@ begin
     and exists (select 1 from public.zp_orders o
       where (o.id,o.org_id,o.site_id,o.request_id)=(new.id,new.org_id,new.site_id,new.request_id)
       and o.status='received')
-  on conflict(order_id) do nothing;
+  on conflict do nothing;
   return null;
 end $$;
 revoke all on function zipple_push_private.queue_received_order() from public,anon,authenticated,service_role;
