@@ -17,7 +17,7 @@ cleanup(){
 }
 trap cleanup EXIT
 status=0
-tests=(architectureManagerAssociateRealJourneys b5OwnerPagesRealJourneys billingRealOwnerInteractions centralOperatorRealTotpProvisionAndRecovery propertyRealOwnerJourney publicMarketplaceSearchPhotoContactAndReturn tenantUniversalAccountAndMembership photoDetailNativeWindow livingOwnerDashboardCapture livingTenantDashboardCapture supportNativeTicketLifecycle encryptedCopyReadOnlyAndResponsive)
+tests=(architectureManagerAssociateRealJourneys b5OwnerPagesRealJourneys billingRealOwnerInteractions centralOperatorRealTotpProvisionAndRecovery propertyRealOwnerJourney publicMarketplaceFunctionalBackAndState publicMarketplaceSearchPhotoContactAndReturn tenantUniversalAccountAndMembership photoDetailNativeWindow livingOwnerDashboardCapture livingTenantDashboardCapture supportNativeTicketLifecycle encryptedCopyReadOnlyAndResponsive)
 for test in "${tests[@]}"; do
   cls=RealNativeJourneysTest
   if [[ "$test" == encryptedCopyReadOnlyAndResponsive ]]; then cls=OfflineResponsiveTest; fi
@@ -66,7 +66,7 @@ python3 - "$logs" "${tests[@]}" <<'PY' || status=1
 import pathlib,re,sys
 root=pathlib.Path(sys.argv[1])
 expected=sys.argv[2:]
-assert len(expected)==12 and len(set(expected))==12
+assert len(expected)==13 and len(set(expected))==13
 passed=[]
 failed=[]
 for test in expected:
