@@ -119,6 +119,11 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Actual Compose and HTTPS Auth journeys
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # ADB touchscreen transport reached the app but not SystemUI on either edge.
+          # Reuse the virtual touchscreen driver; Android still must report progress,
+          # cancellation and commit from the real Marketplace screen.
+          LOYABLE_MARKET_LEGACY_PROBE: '1'
         with:
           api-level: 35
           arch: x86_64
