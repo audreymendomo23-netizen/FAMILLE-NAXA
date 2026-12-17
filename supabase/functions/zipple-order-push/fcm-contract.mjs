@@ -29,7 +29,7 @@ export async function sendZippleOrder({target,serviceProject,accessToken,validat
   const request = zippleOrderMessage(target,{validateOnly,dispatchEnabled});
   const res = await fetchImpl("https://fcm.googleapis.com/v1/projects/"+zippleProject+"/messages:send",{
     method:"POST",headers:{authorization:"Bearer "+accessToken,"content-type":"application/json"},
-    body:JSON.stringify(request),signal:AbortSignal.timeout(8000)
+    body:JSON.stringify(request),signal:AbortSignal.timeout(8000),redirect:"error"
   });
   // Never return the token, event information, provider body or OAuth credentials.
   return {accepted:res.ok,status:res.status,deliveryAttempted:!validateOnly};
