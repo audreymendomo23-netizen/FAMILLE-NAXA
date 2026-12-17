@@ -1,5 +1,9 @@
 # BOOTIK — Document de continuité V1.1
 
+## 17/12/2026 · Contre-audit préalable au test physique groupé
+
+Firebase : file de recette verte et fonction Edge en production, sans déclencheur installé ni envoi. Documents : le dernier essai du sélecteur atteint le clic mais échoue à constater le retour à BOOTIK ; ne pas réimputer cet échec au PNG, au RPC 130 ou au serveur. My NAXA : fixture de recette distincte du parcours hébergé. Priorité au test discriminant résultat SAF / reprise / dépôt / relecture. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**
+
 ## 17/12/2026 — Compte de service Firebase BootiK validé sans envoi
 
 **🟢 FCM HTTP v1 : `FCM_VALIDATE_ONLY_PASS`, HTTP 200, `delivery:false`.** Le compte de service du projet `bootik-819ae`, configuré dans le coffre des Edge Functions, a obtenu un jeton OAuth et Firebase a accepté une requête `validate_only:true`. Le diagnostic temporaire a été neutralisé immédiatement après le contrôle. Aucune notification livrée, aucun secret copié, aucune migration métier, aucun changement de commande et aucune activation d’envoi automatique en production. Restent la mise en place du pilote opérationnel strictement ciblé et la réception physique de bout en bout.
