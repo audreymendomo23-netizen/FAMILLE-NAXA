@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "NAXA Paiements",
-    "version": "0.1.1-alpha",
-    "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre de 180 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
+    "version": "0.1.2-alpha",
+    "description": "Contrat de conception non déployé. Ce lot couvre le ticket, l’autorisation du receveur, la fenêtre de 600 secondes, la déclaration, la confirmation sur preuve et la réclamation. Ne débite ni ne détient des fonds."
   },
   "security": [
     {
@@ -227,7 +227,7 @@
       "post": {
         "operationId": "approvePaymentRequest",
         "summary": "Autoriser le transfert",
-        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 180 s côté serveur. Un doublon ne prolonge pas le délai.",
+        "description": "Receveur ou suppléant habilité. Enregistre la destination figée et pay_by = approved_at + 600 s côté serveur. Un doublon ne prolonge pas le délai.",
         "parameters": [
           {
             "name": "id",
