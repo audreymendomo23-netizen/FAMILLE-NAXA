@@ -1,0 +1,39 @@
+name: BOOTIK - contrôle de signature Android
+on:
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  signing-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier le certificat et la clé privée sans générer d’APK
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.BOOTIK_SIGNING_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.BOOTIK_SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.BOOTIK_SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.BOOTIK_SIGNING_KEY_PASSWORD }}
+          EXPECTED_SHA: ${{ vars.BOOTIK_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          for name in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD EXPECTED_SHA; do
+            [[ -n "${!name}" ]] || { echo "Entrée manquante : $name"; exit 1; }
+          done
+          [[ "$EXPECTED_SHA" =~ ^[[:xdigit:]]{64}$ ]] || { echo 'Empreinte SHA-256 invalide'; exit 1; }
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$work/bootik.p12"
+          unset KEYSTORE_B64
+          keytool -exportcert -storetype PKCS12 -keystore "$work/bootik.p12" \
+            -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" -file "$work/bootik.cer"
+          actual="$(sha256sum "$work/bootik.cer" | cut -d ' ' -f 1)"
+          [[ "$actual" == "${EXPECTED_SHA,,}" ]] || { echo 'Le certificat ne correspond pas à l’empreinte'; exit 1; }
+          printf 'Test BootiK\n' > "$work/proof.txt"
+          jar --create --file "$work/proof.jar" -C "$work" proof.txt
+          jarsigner -storetype PKCS12 -keystore "$work/bootik.p12" \
+            -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD "$work/proof.jar" "$KEY_ALIAS"
+          jarsigner -verify "$work/proof.jar"
+          echo BOOTIK_SIGNING_PREFLIGHT_PASS
