@@ -47,3 +47,8 @@ Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si 
 - f987729e : 4/5 campagnes vertes, 9/13 suites métier vertes, quatre suites rouges (3 Web et Android). Rapport 179 effectivement produit mais gate rouge. Aucun réemploi de SHA ancien comme preuve du nouveau.
 - Reprendre uniquement recettes historiques : shell Web par profil, destinations dans détails, accès profil via en-tête, titres FR/EN ; ouvrir explicitement commandes/postes au lieu de supposer une page initiale. Contrôles négatifs sur le DOM même replié ; pas de click forcé ni injection de navigation. Hors connexion : texte courant et revalidation menu réel avant reprise. Android : navigation drawer réelle, vérification paneTitle, nouvelle nomenclature ERP, revue et profil, contrôle réel préalable du split_snapshot (caisse et trois commandes), trace HTTP sans données personnelles. Aucun changement au moteur métier ni droits.
 - Les assertions SQL, montants, unicité, révocation, stock, idempotence, assertions de paiement, markers historiques restent. Qualification intégrale sur SHA commun requise ; aucun GO commercial avant fermeture complète.
+
+
+## 18/12/2026 — Requalification métier simultanée
+
+Relance des recettes existantes sur le même SHA, sur des environnements de test isolés : matrice complète 13 suites, rapport 179, RH Android, fraîcheur hors ligne du poste, panier Snack Builder et contrôles associés. Ne compter aucun job ignoré dans les réussites. Aucun déploiement, notification ou test physique dans cette passe. Verdict à relever dans les résultats du SHA de ce déclenchement.
