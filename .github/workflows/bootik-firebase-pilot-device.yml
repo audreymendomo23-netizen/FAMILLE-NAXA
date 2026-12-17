@@ -1,0 +1,68 @@
+name: BOOTIK - préparation APK pilote Firebase
+on:
+  push:
+    branches: [work/bootik-firebase-pilot-20261217]
+    paths: [.github/workflows/bootik-firebase-pilot-device.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Vérifier et construire uniquement le pilote Android
+        env:
+          BOOTIK_FIREBASE_PROJECT: ${{ vars.BOOTIK_FIREBASE_PROJECT }}
+          BOOTIK_FIREBASE_SENDER: ${{ vars.BOOTIK_FIREBASE_SENDER }}
+          BOOTIK_FIREBASE_APP_ID: ${{ vars.BOOTIK_FIREBASE_APP_ID }}
+          BOOTIK_FIREBASE_API_KEY: ${{ vars.BOOTIK_FIREBASE_API_KEY }}
+          BOOTIK_PUSH_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/bootik-order-push
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --max-workers=2 -PbootikFirebasePilot=true -PbootikFirebaseOrders=true :bootik:testDebugUnitTest :bootik:assembleDebug
+          apk=apps/android/bootik/build/outputs/apk/debug/bootik-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          echo BOOTIK_PILOT_ANDROID_BUILD_PASS
+      - name: Préparer une remise privée ou chiffrée de l’APK
+        id: delivery
+        env:
+          BOOTIK_PILOT_DELIVERY_PASSWORD: ${{ secrets.BOOTIK_PILOT_DELIVERY_PASSWORD }}
+          PRIVATE_REPO: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          apk=apps/android/bootik/build/outputs/apk/debug/bootik-debug.apk
+          install -d -m 700 "${RUNNER_TEMP}/bootik-pilot-delivery"
+          out="${RUNNER_TEMP}/bootik-pilot-delivery"
+          if [[ -n "$BOOTIK_PILOT_DELIVERY_PASSWORD" ]]; then
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BOOTIK_PILOT_DELIVERY_PASSWORD -in "$apk" -out "$out/bootik-pilote.apk.enc"
+            (cd "$out" && sha256sum bootik-pilote.apk.enc > SHA256SUMS.txt)
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$PRIVATE_REPO" == true ]]; then
+            cp "$apk" "$out/bootik-pilote.apk"
+            (cd "$out" && sha256sum bootik-pilote.apk > SHA256SUMS.txt)
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "APK non exporté : l’archive publique doit être chiffrée"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.delivery.outputs.ready == 'true'
+        with:
+          name: bootik-pilote-android
+          path: ${{ runner.temp }}/bootik-pilot-delivery/
+          if-no-files-found: error
+          retention-days: 3
