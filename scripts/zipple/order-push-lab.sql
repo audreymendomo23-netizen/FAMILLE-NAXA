@@ -29,13 +29,13 @@ insert into public.zp_sessions values
  ('00000000-0000-4000-8000-000000000056','00000000-0000-4000-8000-000000000001',repeat('b',64),now()+interval '1 hour',false);
 update zipple_push_private.pilot set device_session_id='00000000-0000-4000-8000-000000000055',
  token_sha256=encode(sha256(convert_to('synthetic_test_device_token','UTF8')),'hex');
-do $ begin
+do $$ begin
  if has_function_privilege('authenticated','public.zp_order_push_claim()','EXECUTE')
  or has_function_privilege('anon','public.zp_order_push_register(text,text)','EXECUTE')
  then raise exception 'push RPC exposed'; end if;
-end $;
+end $$;
 set role service_role;
-do $
+do $$
 declare first_claim record;
 begin
  if public.zp_order_push_register(repeat('b',64),'synthetic_test_device_token')
@@ -48,7 +48,7 @@ begin
  if exists(select 1 from public.zp_order_push_claim()) then raise exception 'duplicate dispatch';end if;
  if not public.zp_order_push_finish(first_claim.event_id,'accepted') then raise exception 'failure to record outcome';end if;
  if public.zp_order_push_finish(first_claim.event_id,'unknown') then raise exception 'terminal status rewritten';end if;
-end $;
+end $$;
 reset role;
 update public.zp_orders set status='preparing' where id='00000000-0000-4000-8000-000000000020';
 update public.zp_members set active=false;
