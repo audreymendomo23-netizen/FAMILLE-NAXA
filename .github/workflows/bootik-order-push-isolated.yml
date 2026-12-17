@@ -1,0 +1,49 @@
+name: BOOTIK - recette isolée de l’envoi FCM
+on:
+  push:
+    branches: [work/bootik-firebase-pilot-20261217]
+    paths:
+      - '.github/workflows/bootik-order-push-isolated.yml'
+      - 'docs/bootik-n0/order-push*.sql'
+      - 'docs/bootik-n0/order-push-fcm.test.mjs'
+      - 'supabase/functions/bootik-order-push/**'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier le contrat FCM sans appels réseau
+        run: node --test docs/bootik-n0/order-push-fcm.test.mjs
+      - name: Exécuter migration, réception ciblée, révocation et droits en PostgreSQL isolé
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          pg() { psql -h localhost -U postgres -v ON_ERROR_STOP=1 "$@"; }
+          pg -c 'create role anon; create role authenticated; create role service_role nologin bypassrls;'
+          createdb -h localhost -U postgres bootik_candidate
+          pg -d bootik_candidate -c 'create schema auth; create table auth.users(id uuid primary key);'
+          node docs/bootik-n0/build-production-candidate.mjs > "$RUNNER_TEMP/bootik-candidate.sql"
+          pg -d bootik_candidate -f "$RUNNER_TEMP/bootik-candidate.sql" -f docs/bootik-n0/order-push.candidate.sql
+          createdb -h localhost -U postgres bootik_scope_fixture
+          pg -d bootik_scope_fixture -f docs/bootik-n0/order-push.fixture.sql -f docs/bootik-n0/order-push.candidate.sql -f docs/bootik-n0/order-push.assertions.sql
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.5.6
+      - name: Vérifier le typage de la fonction d’envoi (aucun réseau FCM)
+        run: deno check supabase/functions/bootik-order-push/index.ts
