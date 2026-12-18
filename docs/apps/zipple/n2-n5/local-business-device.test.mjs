@@ -69,7 +69,8 @@ test("native Android disposable GoTrue/Edge: "+selected,async()=>{
  }
  assert.equal(Number(await scalar("select count(*) from zp_cash_tenders t join zp_cash_receipts r on r.id=t.receipt_id where r.order_id=$1",[mixedOrder.id])),3);
  assert.equal(Number(await scalar("select sum(t.amount_xaf) from zp_cash_tenders t join zp_cash_receipts r on r.id=t.receipt_id where r.order_id=$1",[mixedOrder.id])),1000);
- const closed=await ok("cash_close",{cash_id:cash,counted_xaf:5900});assert.equal(closed.variance_xaf,0);
+ const counted=selected==="all"?5900:4900; // opening 100 + split 3800 + multi-tender 1000; full journey adds grouped cash 1000
+ const closed=await ok("cash_close",{cash_id:cash,counted_xaf:counted});assert.equal(closed.expected_xaf,counted);assert.equal(closed.variance_xaf,0);
  console.log("ZIPPLE_BULK2_ANDROID_REAL_EDGE_SPLIT_QUANTITY_AMOUNT_AND_CASH_PASS");
  }
  if(check("erp")){

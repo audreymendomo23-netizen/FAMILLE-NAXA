@@ -164,7 +164,11 @@ class Bulk2LiveDeviceTest {
    assertEquals("Profil ERP natif",profile.getJSONObject("profile").getString("display_name"))
    assertEquals("699123456",profile.getJSONObject("profile").getString("phone"))
   }}
-  if(segment=="profile"){click("Déconnexion");awaitText("Se connecter")}
+  if(segment=="profile"){step("sign out from native profile"){
+    val matcher=hasTestTag("zipple-profile-sign-out") and hasClickAction() and isEnabled()
+    compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+    val node=compose.onNode(matcher);if(!node.isDisplayed())node.performScrollTo();compose.waitForIdle();node.assertIsDisplayed().performClick();compose.waitForIdle()
+   };awaitText("Se connecter")}
   }
   exercise("support"){
   go("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
@@ -362,7 +366,11 @@ class Bulk2LiveDeviceTest {
   assertEquals("all selected segments must run",if(segment=="all")allSegments else listOf(segment),completed)
   if(segment=="all"){
    android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_BULK45_NATIVE_WORKSPACES_PASS")
-   go("Mon profil");click("Déconnexion");awaitText("Se connecter")
+   go("Mon profil");step("sign out from native profile"){
+    val matcher=hasTestTag("zipple-profile-sign-out") and hasClickAction() and isEnabled()
+    compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+    val node=compose.onNode(matcher);if(!node.isDisplayed())node.performScrollTo();compose.waitForIdle();node.assertIsDisplayed().performClick();compose.waitForIdle()
+   };awaitText("Se connecter")
   }
  }
 }
