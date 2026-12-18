@@ -195,7 +195,23 @@ class Bulk2LiveDeviceTest {
    };awaitText("Se connecter")}
   }
   exercise("support"){
-  go("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
+  go("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer")
+  try {
+   awaitText("Ticket ERP natif · Ouvert")
+  } catch (failure: AssertionError) {
+   val ticketRecorded=runCatching {
+    runBlocking {
+     val tickets=business.call(session,site,"workspace_snapshot",body("page" to "tickets")) as JSONObject
+     tickets.rows("rows").any{it.optString("title")=="Ticket ERP natif"}
+    }
+   }.fold({it.toString()},{"unknown"})
+   val createVisible=runCatching {
+    compose.onAllNodes(hasText("Créer",substring=false) and hasClickAction() and isEnabled())
+     .fetchSemanticsNodes().size
+   }.getOrDefault(-1)
+   android.util.Log.e("ZIPPLE_BULK2_TEST","SUPPORT_TIMEOUT ticket_recorded="+ticketRecorded+" enabled_create_nodes="+createVisible)
+   throw failure
+  }
   click("Ouvrir le dossier");input("Message ou observation","Réponse native");click("Envoyer");awaitText("Opération enregistrée")
   click("En cours");awaitText("Ticket ERP natif · En cours");click("Terminé");awaitText("Ticket ERP natif · Terminé")
   go("Notifications");awaitText("Ticket ERP natif · Nouveau");click("Filtrer les notifications : Toutes");click("Lues");step("unread ticket excluded"){compose.onNodeWithText("Ticket ERP natif · Nouveau",substring=false).assertDoesNotExist()};click("Filtrer les notifications : Lues");click("Non lues");awaitText("Ticket ERP natif · Nouveau")
