@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 286 64" role="img" aria-label="NAXA RH">
+  <title>NAXA RH</title>
+  <path fill="#095449" d="M0 0h64v64H0z"/>
+  <path fill="#FFDF00" d="M13 13h12v12H13zm26 0h12v12H39zM13 31h12l7 8 7-8h12v20H39V42l-7 8-7-8v9H13z"/>
+  <path fill="currentColor" d="M82 15h6l18 23V15h7v34h-6L89 27v22h-7zm50 0h7l15 34h-8l-3-8h-15l-3 8h-8zm8 20-5-12-5 12zm17-20h9l8 11 8-11h8l-12 17 13 17h-9l-9-12-9 12h-8l13-18zm51 0h7l15 34h-8l-3-8h-15l-3 8h-8zm8 20-5-12-5 12z"/>
+  <path fill="#258979" d="M236 17h2v30h-2z"/>
+  <path fill="currentColor" fill-rule="evenodd" d="M244 19h10c5 0 8 3 8 7 0 3-2 6-5 7l6 12h-5l-6-11h-4v11h-4zm4 4v7h6c2 0 4-1 4-4 0-2-2-3-4-3zm19-4h4v10h10V19h4v26h-4V33h-10v12h-4z"/>
+</svg>

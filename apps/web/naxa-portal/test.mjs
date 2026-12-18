@@ -179,15 +179,17 @@ test('public pages have no copy about AI authorship or AI product features in an
 });
 
 test('NAXA RH has a localized fiche and catalogue listing, without an app link, APK or price', async()=>{
- for(const [prefix,status] of [['','En préparation'],['/en','In preparation'],['/ar','قيد الإعداد']]){
+ for(const prefix of ['', '/en', '/ar']){
   const target=prefix+'/solutions/naxa-rh/';
   const detail=await readFile(file(target),'utf8');
-  assert.match(detail,/<h1>NAXA RH<\/h1>/);
-  assert.ok(detail.includes(status));
+  assert.match(detail,/<h1><span class="rh-sr-only">NAXA RH<\/span><svg[^>]+class="rh-wordmark"/);
+  assert.doesNotMatch(detail,/En préparation|In preparation|قيد الإعداد/i);
   assert.doesNotMatch(detail,/id="product-pricing"|\.apk["?]|>Télécharger Android<|>Download for Android</i);
   for(const route of [prefix+'/',prefix+'/solutions/',prefix+'/applications/',prefix+'/metiers/entreprise/']){
    const html=await readFile(file(route),'utf8');
    assert.ok(html.includes('href="'+target+'"'),route);
+   assert.match(html,/class="rh-mark"/,route);
+   assert.doesNotMatch(html,/En préparation|In preparation|قيد الإعداد/i,route);
   }
  }
 });

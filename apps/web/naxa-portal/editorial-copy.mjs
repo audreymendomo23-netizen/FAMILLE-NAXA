@@ -149,7 +149,7 @@ const jobs = [
 for(const [source,fr,en,ar] of jobs)copy.set(source,{fr,en,ar});
 const hr = [
  ['Un espace pour suivre les équipes, de l’embauche à la gestion du personnel.','Un espace pour suivre les équipes, de l’embauche à la gestion du personnel.','A workspace for managing teams, from hiring through day-to-day HR.','مساحة لمتابعة الفرق، من التوظيف إلى إدارة شؤون الموظفين.'],
- ['En préparation','En préparation','In preparation','قيد الإعداد'],
+ ['Informations et contact','Informations et contact','Information and contact','معلومات واتصال'],
  ['Découvrir NAXA RH','Découvrir NAXA RH','Explore NAXA RH','تعرّف على NAXA RH'],
  ['Aucun accès public ni téléchargement pour le moment.','Aucun accès public ni téléchargement pour le moment.','There is no public access or download at this stage.','لا يتوفر الوصول العام أو التنزيل في هذه المرحلة.'],
  ['Parler de vos besoins RH','Parler de vos besoins RH','Talk to us about your HR needs','حدّثنا عن احتياجات الموارد البشرية لديك'],

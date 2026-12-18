@@ -238,18 +238,25 @@ page('/exploration/','NAXA — L’ambition prend forme','Des solutions numériq
 /* Video reference, isolated preview: no changes to the existing V1 home. */
 const rhName='NAXA RH';
 const rhDescription='Un espace pour suivre les équipes, de l’embauche à la gestion du personnel.';
-const rhStatus='En préparation';
+const rhLogo=await readFile(path.join(root,'media','naxa-rh-logo.svg'),'utf8');
+await copyFile(path.join(root,'media','naxa-rh-logo.svg'),path.join(dist,'media','naxa-rh-logo.svg'));
+function rhMark(full=false){
+ const svg=rhLogo
+  .replace('role="img" aria-label="NAXA RH"','class="'+(full?'rh-wordmark':'rh-mark')+'" aria-hidden="true" focusable="false"')
+  .replace('<title>NAXA RH</title>','');
+ return full?svg:svg.replace('viewBox="0 0 286 64"','viewBox="0 0 64 64"');
+}
 const rhHref='/solutions/naxa-rh/';
 function rhSolutionRow(){
  return '<li class="solution-story rh-listing" data-sector="entreprise" data-search="NAXA RH ressources humaines personnel équipe recrutement contrats congés paie organisations الموارد البشرية التوظيف الإجازات إدارة الموظفين human resources staff recruitment leave">'+
-   '<div class="story-copy"><p class="rh-kicker">'+rhStatus+'</p><h2>'+A(rhHref,rhName)+'</h2><p>'+rhDescription+'</p>'+A(rhHref,'Découvrir NAXA RH','editorial-link')+'</div></li>';
+   '<div class="story-copy">'+rhMark()+'<h2>'+A(rhHref,rhName)+'</h2><p>'+rhDescription+'</p>'+A(rhHref,'Découvrir NAXA RH','editorial-link')+'</div></li>';
 }
 function rhAppRow(){
- return '<li class="access-row rh-listing"><div class="access-copy"><h2>'+rhName+'</h2><p>'+rhDescription+'</p>'+A(rhHref,'Voir la fiche','editorial-link')+
-   '</div><div class="access-controls"><p class="access-status">'+rhStatus+'</p><p>Aucun accès public ni téléchargement pour le moment.</p></div></li>';
+ return '<li class="access-row rh-listing"><div class="access-copy">'+rhMark()+'<h2>'+rhName+'</h2><p>'+rhDescription+'</p>'+A(rhHref,'Voir la fiche','editorial-link')+
+   '</div><div class="access-controls"><p class="access-status">Informations et contact</p></div></li>';
 }
 page(rhHref,rhName,rhDescription,
- '<header class="rh-intro"><p class="rh-kicker">'+rhStatus+'</p><h1>'+rhName+'</h1><p class="lede">'+rhDescription+'</p>'+A('/contact/','Parler de vos besoins RH','action')+'</header>'+
+ '<header class="rh-intro"><h1><span class="rh-sr-only">'+rhName+'</span>'+rhMark(true)+'</h1><p class="lede">'+rhDescription+'</p>'+A('/contact/','Parler de vos besoins RH','action')+'</header>'+
  section('Le personnel, au quotidien','<p>Le projet prévoit de réunir les dossiers du personnel, les contrats, les présences et les congés. L’objectif : retrouver les informations dont une équipe RH a besoin sans multiplier les fichiers.</p>')+
  section('Du recrutement à l’arrivée dans l’équipe','<p>Un raccordement à JOBLY est prévu pour préparer l’arrivée des candidats retenus. Ce raccordement n’est pas encore disponible.</p>')+
  section('Disponibilité','<p>Aucun accès public ni téléchargement pour le moment.</p>'+A('/applications/','Consulter les autres applications','editorial-link')));
@@ -266,7 +273,7 @@ function videoReference(){
  '<section class="vr-light vr-gallery"><div class="vr-section-heading"><h2>Des technologies qui prennent vie</h2>'+A('/solutions/','Explorer toutes les solutions','vr-link')+'</div><div class="vr-projects">'+projectOrder.slice(0,4).map(tile).join('')+'</div><div class="vr-center">'+A('/solutions/','Nos solutions','vr-pill')+'</div></section>'+
  '<section class="vr-dark vr-process"><div class="vr-section-heading"><h2>De l’idée à la réalisation.</h2></div><p class="vr-manifesto">Commerce. Immobilier. Santé. Éducation. Finance. Sécurité. Restauration. Hôtellerie. Services. Communication.</p><div class="vr-center">'+A('/composer/','Choisir mon activité','vr-pill')+'</div></section>'+
  '<section class="vr-light vr-vision"><div class="vr-vision-art vr-art-left" aria-hidden="true">'+image('naxa',deviceScreens.has('naxa'))+'</div><div class="vr-vision-copy"><div class="vr-vision-brand">'+corporateLogo()+'</div><h2>La technologie au service de vos ambitions.</h2><p>Du soin à l’emploi, de la finance au commerce, NAXA développe des solutions qui répondent aux besoins du quotidien et accompagnent la transformation numérique du continent.</p>'+A('/groupe/','Qui sommes-nous ?','vr-link')+'</div><div class="vr-vision-art vr-art-right" aria-hidden="true">'+image('jobly',false)+'</div></section>'+
- '<section class="vr-red vr-portfolio"><div class="vr-portfolio-copy"><h2>15 solutions.<br>Une même ambition.</h2>'+A('/applications/','Explorer les applications','vr-pill')+A('/exploration/','Explorer NAXA','vr-link')+'</div><div class="vr-mosaic">'+projectOrder.map(tile).join('')+'</div><p class="vr-next-product">'+A(rhHref,rhName)+' <span>'+rhStatus+'</span></p></section>'+
+ '<section class="vr-red vr-portfolio"><div class="vr-portfolio-copy"><h2>15 solutions.<br>Une même ambition.</h2>'+A('/applications/','Explorer les applications','vr-pill')+A('/exploration/','Explorer NAXA','vr-link')+'</div><div class="vr-mosaic">'+projectOrder.map(tile).join('')+'</div><p class="vr-next-product">'+rhMark()+A(rhHref,rhName)+'</p></section>'+
  '</div>';
 }
 page('/','NAXA — L’ambition prend forme','Des solutions numériques conçues pour les réalités de votre métier.',videoReference());
