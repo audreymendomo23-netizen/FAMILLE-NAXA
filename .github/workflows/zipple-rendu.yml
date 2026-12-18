@@ -1,0 +1,46 @@
+name: ZIPPLE · Contrôle du rendu natif
+on:
+  push:
+    branches: [work/zipple-immersion-20261218]
+    paths: ['.github/workflows/zipple-rendu.yml','docs/apps/zipple/recette3d/**']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: cp docs/apps/zipple/recette3d/DiningDeviceTest.kt apps/android/zipple/src/androidTest/java/cm/naxa/zipple/
+      - name: Build and test Android candidate (no deployment)
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:assembleDebugAndroidTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: false
+          script: bash docs/apps/zipple/recette3d/device.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-rendu-android35
+          path: proof/
+          retention-days: 7

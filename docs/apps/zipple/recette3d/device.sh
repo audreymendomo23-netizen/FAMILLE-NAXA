@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p proof
+adb install -r apps/android/zipple/build/outputs/apk/debug/zipple-debug.apk
+adb install -r apps/android/zipple/build/outputs/apk/androidTest/debug/zipple-debug-androidTest.apk
+adb shell wm size 720x1440
+adb shell wm density 320
+adb shell am start -W -n cm.naxa.zipple/.MainActivity
+sleep 3
+adb exec-out screencap -p > proof/connexion.png
+adb shell am force-stop cm.naxa.zipple
+adb shell screenrecord --time-limit 60 --bit-rate 3500000 /sdcard/studio.mp4 > proof/record.log 2>&1 &
+rec=$!
+finish(){
+ adb shell pkill -2 screenrecord || true
+ wait "$rec" || true
+ adb pull /sdcard/studio.mp4 proof/ || true
+ adb shell dumpsys gfxinfo cm.naxa.zipple >proof/frames.txt || true
+ adb logcat -d -s AndroidRuntime:E >proof/runtime.txt || true
+ for name in commande perspective rotation dessus zoom retour sombre;do
+   adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
+ done
+}
+trap finish EXIT
+adb shell am instrument -w -r -e class cm.naxa.zipple.DiningDeviceTest,cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/result.txt
+grep -Eq 'OK \([0-9]+ tests?\)' proof/result.txt
