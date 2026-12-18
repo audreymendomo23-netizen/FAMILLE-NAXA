@@ -38,6 +38,7 @@ jobs:
           node-version: '22'
       - run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
       - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - run: python3 docs/apps/zipple/immersion/verify-models.py
       - name: Guest composer contract tests
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'

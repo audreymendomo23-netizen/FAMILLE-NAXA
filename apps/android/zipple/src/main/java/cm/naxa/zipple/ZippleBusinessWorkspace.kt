@@ -452,11 +452,14 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canOrderWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
                 val items=current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
+                val library=rememberDiningLibrary()
                 val visibleItems=items.filter{i->listOf("name","category","post").any{i.optString(it).contains(menuSearch.trim(),ignoreCase=true)}}
                 if(visibleItems.isEmpty())Text(tr("Aucun produit correspondant.","No matching product."))
                 visibleItems.forEach{i->
                     val id=i.optString("id")
                     key(id){
+                        val itemName=i.optString("name")
+                        remember(library,itemName){library?.model(itemName)}?.let{model->DiningPreview(itemName,model,en)}
                         DiningQuantity(i.optString("name"),i.optString("price_xaf").toLongOrNull(),cart[id]?:0,
                             minOf(1000,i.optInt("available_qty")),canOrderDraft,en){next->persistCart(cart+(id to next))}
                     }

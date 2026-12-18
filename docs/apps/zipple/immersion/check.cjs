@@ -11,6 +11,7 @@ const fs=require('node:fs')
  await p.evaluate(()=>document.fonts.ready)
  fs.mkdirSync('zipple-browser-proof/design',{recursive:true})
  const ids=await p.evaluate(()=>rows.map(x=>x.id))
+ assert.equal(new Set(ids).size,ids.length)
  for (const width of [320,390]){
  await p.setViewportSize({width,height:820})
  for(const id of ids){

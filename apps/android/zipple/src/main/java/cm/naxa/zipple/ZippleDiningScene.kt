@@ -1,0 +1,226 @@
+package cm.naxa.zipple
+
+import android.app.ActivityManager
+import android.content.Context
+import android.opengl.GLES20.*
+import android.opengl.GLSurfaceView
+import android.opengl.Matrix
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import java.io.DataInputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.FloatBuffer
+import java.security.MessageDigest
+import java.text.Normalizer
+import java.util.zip.GZIPInputStream
+import javax.microedition.khronos.egl.EGLConfig
+import javax.microedition.khronos.opengles.GL10
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+// Only the identity of a local illustration crosses the rendering boundary.
+internal data class DiningModel(val key:String,val digest:String)
+internal class DiningLibrary(private val entries:Map<String,DiningModel>){
+    fun model(name:String):DiningModel?{
+        val normalized=Normalizer.normalize(name,Normalizer.Form.NFD)
+            .replace(Regex("[\\u0300-\\u036f]"),"").lowercase().replace("œ","oe")
+            .replace(Regex("[^a-z0-9]+")," ").trim()
+        return entries[normalized]
+    }
+}
+
+@Composable internal fun rememberDiningLibrary():DiningLibrary? {
+    val app=LocalContext.current.applicationContext
+    val library by produceState<DiningLibrary?>(null,app){
+        value=withContext(Dispatchers.IO){
+            runCatching {
+                val manager=app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                require(manager.deviceConfigurationInfo.reqGlEsVersion>=0x20000 && !manager.isLowRamDevice)
+                val root=JSONObject(app.assets.open("dining/models.json").bufferedReader().use{it.readText()})
+                val models=root.rows("assets").associate{it.getString("key") to it.getString("sha256")}
+                val aliases=root.getJSONObject("catalog")
+                DiningLibrary(aliases.keys().asSequence().associateWith{label->
+                    val key=aliases.getString(label)
+                    require(key.matches(Regex("[a-z-]+")))
+                    DiningModel(key,models.getValue(key))
+                })
+            }.getOrNull()
+        }
+    }
+    return library
+}
+
+private fun geometry(context:Context,model:DiningModel):FloatBuffer {
+    val bytes=context.assets.open("dining/"+model.key+".gz").use{it.readBytes()}
+    val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+    require(sha==model.digest)
+    return DataInputStream(GZIPInputStream(bytes.inputStream())).use{input->
+        val count=input.readUnsignedShort()
+        val size=input.readUnsignedShort()
+        require(count>3 && size in 3..60000 && size%3==0)
+        val points=FloatArray(count*6){if(it%6<3)input.readShort()/16000f else input.readUnsignedByte()/255f}
+        val out=ByteBuffer.allocateDirect(size*9*4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+        repeat(size/3){
+            val a=input.readUnsignedShort()*6
+            val b=input.readUnsignedShort()*6
+            val c=input.readUnsignedShort()*6
+            val x=points[b]-points[a];val y=points[b+1]-points[a+1];val z=points[b+2]-points[a+2]
+            val u=points[c]-points[a];val v=points[c+1]-points[a+1];val w=points[c+2]-points[a+2]
+            val nx=y*w-z*v;val ny=z*u-x*w;val nz=x*v-y*u
+            if(nx*nx+ny*ny+nz*nz>1e-16f){
+                for(i in intArrayOf(a,b,c))out.put(points,i,6).put(nx).put(ny).put(nz)
+            }
+        }
+        require(out.position()>0 && input.read()==-1)
+        out.flip()
+        out
+    }
+}
+
+private data class Camera(val angle:Float=0f,val pitch:Float=32f,val zoom:Float=1f)
+private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Unit):GLSurfaceView.Renderer {
+    @Volatile var camera=Camera()
+    private var program=0
+    private val projection=FloatArray(16)
+    private val world=FloatArray(16)
+    private val mvp=FloatArray(16)
+    private val status=IntArray(1)
+    private var transform=0
+    private var rotation=0
+    private fun shader(kind:Int,code:String):Int {
+        val id=glCreateShader(kind)
+        glShaderSource(id,code);glCompileShader(id);glGetShaderiv(id,GL_COMPILE_STATUS,status,0)
+        check(status[0]!=0)
+        return id
+    }
+    override fun onSurfaceCreated(gl:GL10?,config:EGLConfig?){
+        try{
+            program=glCreateProgram()
+            val vs=shader(GL_VERTEX_SHADER,"""
+                attribute vec3 pos; attribute vec3 pigment; attribute vec3 normal;
+                uniform mat4 mvp; uniform mat4 world; varying vec3 tint;
+                void main(){
+                  vec3 n=normalize(mat3(world)*normal);
+                  float light=abs(dot(n,normalize(vec3(-0.4,0.8,0.55))));
+                  float shine=pow(abs(dot(n,normalize(vec3(-0.3,0.4,1.0)))),18.);
+                  tint=pigment*(0.50+0.62*light)+vec3(0.11*shine);
+                  gl_Position=mvp*vec4(pos,1.);
+                }
+            """)
+            val fs=shader(GL_FRAGMENT_SHADER,"precision mediump float; varying vec3 tint; void main(){gl_FragColor=vec4(tint,1.);}")
+            glAttachShader(program,vs);glAttachShader(program,fs)
+            glLinkProgram(program);glDeleteShader(vs);glDeleteShader(fs)
+            glGetProgramiv(program,GL_LINK_STATUS,status,0);check(status[0]!=0)
+            glUseProgram(program);glEnable(GL_DEPTH_TEST)
+            transform=glGetUniformLocation(program,"mvp");rotation=glGetUniformLocation(program,"world")
+            val buffer=IntArray(1)
+            glGenBuffers(1,buffer,0);glBindBuffer(GL_ARRAY_BUFFER,buffer[0])
+            mesh.position(0);glBufferData(GL_ARRAY_BUFFER,mesh.limit()*4,mesh,GL_STATIC_DRAW)
+            listOf("pos","pigment","normal").forEachIndexed{i,name->
+                val loc=glGetAttribLocation(program,name)
+                glEnableVertexAttribArray(loc);glVertexAttribPointer(loc,3,GL_FLOAT,false,36,12*i)
+            }
+            check(glGetError()==GL_NO_ERROR)
+        }catch(_:Exception){program=0;fail()}
+    }
+    override fun onSurfaceChanged(gl:GL10?,w:Int,h:Int){
+        glViewport(0,0,w,h)
+        Matrix.perspectiveM(projection,0,43f,w.coerceAtLeast(1).toFloat()/h.coerceAtLeast(1),.1f,10f)
+    }
+    override fun onDrawFrame(gl:GL10?){
+        if(program==0)return
+        val pose=camera
+        glClearColor(.97f,.98f,1f,1f);glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT)
+        Matrix.setIdentityM(world,0)
+        Matrix.translateM(world,0,0f,0f,-2.15f/pose.zoom)
+        Matrix.rotateM(world,0,pose.pitch,1f,0f,0f)
+        Matrix.rotateM(world,0,pose.angle,0f,1f,0f)
+        Matrix.translateM(world,0,0f,-.16f,0f)
+        Matrix.multiplyMM(mvp,0,projection,0,world,0)
+        glUniformMatrix4fv(transform,1,false,mvp,0);glUniformMatrix4fv(rotation,1,false,world,0)
+        glDrawArrays(GL_TRIANGLES,0,mesh.limit()/9)
+        if(glGetError()!=GL_NO_ERROR){program=0;fail()}
+    }
+}
+
+private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView(ctx){
+    private val scene=DishRenderer(mesh){post{fail()}}
+    private var x=0f
+    private var y=0f
+    private val pinch=ScaleGestureDetector(ctx,object:ScaleGestureDetector.SimpleOnScaleGestureListener(){
+        override fun onScale(detector:ScaleGestureDetector):Boolean{move(scale=detector.scaleFactor);return true}
+    })
+    init {
+        setEGLContextClientVersion(2)
+        setRenderer(scene)
+        renderMode=RENDERMODE_WHEN_DIRTY
+    }
+    fun move(turn:Float=0f,tilt:Float=0f,scale:Float=1f,top:Boolean=false,reset:Boolean=false){
+        val p=scene.camera
+        scene.camera=if(reset)Camera() else Camera((p.angle+turn)%360f,if(top)90f else (p.pitch+tilt).coerceIn(5f,90f),(p.zoom*scale).coerceIn(.7f,1.65f))
+        requestRender()
+    }
+    override fun onTouchEvent(e:MotionEvent):Boolean{
+        pinch.onTouchEvent(e)
+        when(e.actionMasked){
+            MotionEvent.ACTION_DOWN -> parent?.requestDisallowInterceptTouchEvent(true)
+            MotionEvent.ACTION_MOVE -> if(e.pointerCount==1)move((e.x-x)*.48f,(e.y-y)*.32f)
+            MotionEvent.ACTION_UP,MotionEvent.ACTION_CANCEL -> parent?.requestDisallowInterceptTouchEvent(false)
+        }
+        val index=if(e.actionMasked==MotionEvent.ACTION_POINTER_UP&&e.actionIndex==0&&e.pointerCount>1)1 else 0
+        x=e.getX(index);y=e.getY(index)
+        return true
+    }
+}
+
+@Composable internal fun DiningPreview(name:String,model:DiningModel,en:Boolean){
+    val ctx=LocalContext.current
+    var show by remember(model,name){mutableStateOf(false)}
+    TextButton(onClick={show=true}){Text(if(en)"Illustrative 3D view" else "Aperçu 3D illustratif")}
+    if(!show)return
+    Dialog(onDismissRequest={show=false}){
+        var failed by remember{mutableStateOf(false)}
+        var view by remember{mutableStateOf<DishView?>(null)}
+        val mesh by produceState<FloatBuffer?>(null,model){
+            val result=withContext(Dispatchers.IO){runCatching{geometry(ctx,model)}.getOrNull()}
+            value=result;failed=result==null
+        }
+        Surface(shape=MaterialTheme.shapes.extraLarge){
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+                Text(name,style=MaterialTheme.typography.titleLarge)
+                Text(if(en)"Illustration only. Actual serving may differ." else "Illustration uniquement. La portion servie peut différer.")
+                val ready=mesh
+                when{
+                    failed->Text(if(en)"3D unavailable" else "Vue 3D indisponible")
+                    ready==null->LinearProgressIndicator(Modifier.fillMaxWidth())
+                    else->{
+                        AndroidView(factory={c->DishView(c,ready){failed=true}.also{view=it}},modifier=Modifier.fillMaxWidth().aspectRatio(1.12f))
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){
+                            TextButton(onClick={view?.move(turn=-30f)}){Text(if(en)"Left" else "Gauche")}
+                            TextButton(onClick={view?.move(turn=30f)}){Text(if(en)"Right" else "Droite")}
+                            TextButton(onClick={view?.move(top=true)}){Text(if(en)"Top" else "Dessus")}
+                        }
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){
+                            TextButton(onClick={view?.move(scale=.85f)}){Text("Zoom −")}
+                            TextButton(onClick={view?.move(scale=1.15f)}){Text("Zoom +")}
+                        }
+                        TextButton(onClick={view?.move(reset=true)}){Text(if(en)"Reset" else "Recentrer")}
+                    }
+                }
+                Button(onClick={show=false},modifier=Modifier.fillMaxWidth()){Text(if(en)"Back to menu" else "Retour à la carte")}
+            }
+        }
+    }
+}

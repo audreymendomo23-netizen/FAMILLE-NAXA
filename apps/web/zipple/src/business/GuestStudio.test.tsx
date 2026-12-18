@@ -168,7 +168,11 @@ test("native role controls use scoped cashier/order grants without relaxing mana
  const cash=source.slice(source.indexOf('"cash"->{'),source.indexOf('"billing"->{'));
  assert.match(cash,/enabled=canCashWrite/);assert.doesNotMatch(cash,/enabled=canWrite/);
  const orders=source.slice(source.indexOf("val current=snapshot"));
- assert.match(orders,/enabled=canOrderDraft&&count>0/);
+ const controls=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleDiningTheme.kt","utf8");
+ assert.match(orders,/DiningQuantity\([^]*?minOf\(1000,i.optInt\("available_qty"\)\),canOrderDraft,en\)\{next->persistCart/);
+ assert.match(controls,/enabled=enabled&&\(if\(delta<0\)count>0 else count<limit\)/);
+ assert.match(controls,/step\(-1,minus\)/);
+ assert.match(controls,/step\(1,plus\)/);
  assert.match(orders,/Button\(enabled=canOrderWrite&&selected\.isNotEmpty\(\)/);
  assert.match(source,/val canWrite=canManage/);
 });
@@ -281,18 +285,23 @@ test("organizer recovery is restricted to management and retains the normal admi
  assert.match(native,/api.call\(session,site,"collaboration_recover",body\)==true/);
 });
 
-test("Android ALPHA keeps Material You primary and a role-scoped responsive home",()=>{
+test("Android keeps institutional colors in both themes and a role-scoped responsive home",()=>{
  const root=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/MainActivity.kt","utf8");
- assert.match(root,/MaterialTheme\(colorScheme=zippleExperienceColors\(context,dark\)\)/);
- assert.match(root,/SDK_INT>=31/);
- assert.match(root,/if\(dark\)dynamicDarkColorScheme\(context\)else dynamicLightColorScheme\(context\)/);
+ const theme=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleDiningTheme.kt","utf8");
+ assert.match(root,/MaterialTheme\(colorScheme=DiningInk.scheme\(dark\),typography=diningType\)/);
+ assert.match(theme,/val night = Color\(0xFF0E224D\)/);
+ assert.match(theme,/val sale = Color\(0xFFF56202\)/);
+ assert.match(theme,/if \(dark\) darkColorScheme\(/);
+ assert.match(theme,/lightColorScheme\(\s*primary=night,onPrimary=white/);
+ assert.doesNotMatch(theme,/dynamic(Light|Dark)ColorScheme\(/);
  const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
  const policy=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNavigationPolicy.kt","utf8");
  assert.match(native,/val projection=zippleNavigationProjection\(destinations.map\{it.id\},priority\)/);
  assert.match(policy,/distinct\(\)\.filter \{ it in allowed && it != ZippleRoute.PROFILE \}\.take\(4\)/);
  assert.match(native,/val primary=projection.primary.mapNotNull/);
  assert.match(native,/val essentials=primary\.filter/);
- assert.match(native,/if\(maxWidth<320.dp\)/);
+ assert.match(native,/FlowRow\(Modifier.fillMaxWidth\(\),horizontalArrangement=Arrangement.spacedBy\(12.dp\)\)\{\s*essentials.filter/);
+ assert.match(native,/val quick=essentials.firstOrNull/);
  assert.match(native,/when\(zippleSafeRoute\(renderRoute,projection.allowed\).id\)/);
  assert.match(policy,/requested.takeIf \{ it in allowed \} \?: ZippleRoute.HOME/);
  assert.match(native,/secondary\.forEach/);

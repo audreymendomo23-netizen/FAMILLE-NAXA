@@ -1,0 +1,225 @@
+{
+  "source": "DiningModels.ts",
+  "type": "procedural illustration",
+  "catalog": {
+    "ndole": "ndole",
+    "ndole a la camerounaise": "ndole",
+    "eru": "eru",
+    "okok": "eru",
+    "mbongo tchobi": "mbongo",
+    "mbongo": "mbongo",
+    "koki": "koki",
+    "kondre": "kondre",
+    "poulet dg": "poulet-dg",
+    "poisson braise": "fish",
+    "poisson grille": "fish",
+    "poisson": "fish",
+    "poulet braise": "chicken",
+    "poulet grille": "chicken",
+    "poulet": "chicken",
+    "porc braise": "pork",
+    "porc grille": "pork",
+    "soya": "soya",
+    "brochettes de boeuf": "soya",
+    "brochette de boeuf": "soya",
+    "boeuf": "beef",
+    "viande de boeuf": "beef",
+    "crevettes": "shrimp",
+    "crevette": "shrimp",
+    "plantains": "plantain",
+    "plantains murs": "plantain",
+    "plantain mur": "plantain",
+    "plantains frits": "plantain",
+    "plantains verts": "plantain",
+    "riz": "rice",
+    "riz blanc": "rice",
+    "miondo": "miondo",
+    "baton de manioc": "manioc",
+    "manioc": "manioc",
+    "bobolo": "manioc",
+    "frites": "fries",
+    "sauce maison": "sauce",
+    "piment": "sauce",
+    "sauce pimentee": "sauce",
+    "laitue": "lettuce",
+    "lettuce": "lettuce",
+    "chou": "cabbage",
+    "cabbage": "cabbage",
+    "tomate": "tomato",
+    "tomates": "tomato",
+    "tomato": "tomato",
+    "concombre": "cucumber",
+    "concombres": "cucumber",
+    "cucumber": "cucumber",
+    "carotte": "carrot",
+    "carottes": "carrot",
+    "carrot": "carrot",
+    "avocat": "avocado",
+    "avocado": "avocado",
+    "oeuf": "egg",
+    "œuf": "egg",
+    "egg": "egg",
+    "mais": "corn",
+    "corn": "corn",
+    "fromage": "cheese",
+    "cheese": "cheese",
+    "olive": "olive",
+    "olives": "olive",
+    "thon": "tuna",
+    "tuna": "tuna",
+    "vinaigrette": "dressing",
+    "mayonnaise": "dressing"
+  },
+  "assets": [
+    {
+      "key": "ndole",
+      "triangles": 5760,
+      "sha256": "ff09662deecb943a1bc03592f7e721a6bcecf03f0f5e5612ae3ac18e564f9006"
+    },
+    {
+      "key": "eru",
+      "triangles": 5760,
+      "sha256": "ff09662deecb943a1bc03592f7e721a6bcecf03f0f5e5612ae3ac18e564f9006"
+    },
+    {
+      "key": "mbongo",
+      "triangles": 5760,
+      "sha256": "8c1fb8a5cf8b8ee9668f0ac9e7731ac097910b0b22b782e6412791d8bc51b019"
+    },
+    {
+      "key": "koki",
+      "triangles": 5760,
+      "sha256": "4d51fef1d5e99ba5d93a0f8347b212817301c2d49ca2318c5fceba1cbb258d6b"
+    },
+    {
+      "key": "kondre",
+      "triangles": 5760,
+      "sha256": "b07d51c57b479597011d2026679092dcb9d9a02e11764ce12bf4cf2b222dd4a3"
+    },
+    {
+      "key": "poulet-dg",
+      "triangles": 5760,
+      "sha256": "b07d51c57b479597011d2026679092dcb9d9a02e11764ce12bf4cf2b222dd4a3"
+    },
+    {
+      "key": "fish",
+      "triangles": 2592,
+      "sha256": "40a6ce560adab7fa4e4337933b15503090ad7bbdab0b93b490d02349a708a4e9"
+    },
+    {
+      "key": "chicken",
+      "triangles": 1440,
+      "sha256": "19423890f54928cf244c1c57f4dfa24898462fd737a688cc5b29c277c25085b0"
+    },
+    {
+      "key": "pork",
+      "triangles": 1440,
+      "sha256": "ccbdfb03579a80d74e43297c8999998ccf26e8f36e9bc7a60ecb2dbac54280eb"
+    },
+    {
+      "key": "soya",
+      "triangles": 2016,
+      "sha256": "fdc2b71df272723b826d4ee8f67803d9a2509df93b2d75d22754e67134c27098"
+    },
+    {
+      "key": "beef",
+      "triangles": 1440,
+      "sha256": "ccbdfb03579a80d74e43297c8999998ccf26e8f36e9bc7a60ecb2dbac54280eb"
+    },
+    {
+      "key": "shrimp",
+      "triangles": 5184,
+      "sha256": "41f237d1ef62cae7c257496bd102058acfdf760a00a42e86b348363d8cb4bf41"
+    },
+    {
+      "key": "plantain",
+      "triangles": 1440,
+      "sha256": "448d1fc0aca8b0565af5d4cc32dffd9585f2f40ea02bd18589216e3f20a10e29"
+    },
+    {
+      "key": "rice",
+      "triangles": 8928,
+      "sha256": "a895a74b7e6bdd5221f679dc00eebf57b75527e656861ccc90ca9fbcc01f81ac"
+    },
+    {
+      "key": "miondo",
+      "triangles": 1152,
+      "sha256": "71154456ca51c639c6dc6d33cfe02fe44ba080d25c6076c0cb821382f20a16d3"
+    },
+    {
+      "key": "manioc",
+      "triangles": 1152,
+      "sha256": "e74840edeba6cd8b0b93c7cc873fb1c08b6b944077f638a5b940d9b39146a997"
+    },
+    {
+      "key": "fries",
+      "triangles": 2880,
+      "sha256": "951ccf86d4869ec200ef779e378d7610c72ff69e08de756c2d07c795f17b09f3"
+    },
+    {
+      "key": "sauce",
+      "triangles": 200,
+      "sha256": "81cce3b5f88e3a1b59459361eb75d9f584bf27d5c0a696fa0e2f69394172895b"
+    },
+    {
+      "key": "lettuce",
+      "triangles": 224,
+      "sha256": "5354cc356cc63bde99ad8f0e7c411f989a0a7f2674e78bc353716fe2ec8f68d0"
+    },
+    {
+      "key": "cabbage",
+      "triangles": 224,
+      "sha256": "e188f311dd0bb755a4e19a373d281b0bafe8413aed5d8abee26d4efe94bbbc1d"
+    },
+    {
+      "key": "tomato",
+      "triangles": 2304,
+      "sha256": "f59d4a7a13c17a586ddd0c689aa49a1ca33e4c7dc8523921c2659b1180aca7dc"
+    },
+    {
+      "key": "cucumber",
+      "triangles": 2304,
+      "sha256": "b978389be8250df962a41a6c55608423b967fc81d1bf49b7b76c03c4bd6892e3"
+    },
+    {
+      "key": "carrot",
+      "triangles": 1728,
+      "sha256": "d57c6f6210147c9895f5eb7157e717853e697d625d562c5ce0d68980e4eff79f"
+    },
+    {
+      "key": "avocado",
+      "triangles": 1152,
+      "sha256": "f2aaea2aa98c262f793ba9b3bb93a4bb93c65214255961d11a834d430d06f2ad"
+    },
+    {
+      "key": "egg",
+      "triangles": 1152,
+      "sha256": "ff8b31ba4c17ceb867d5332ce3ed816a0498914ba467fa6e357b565719460e2d"
+    },
+    {
+      "key": "corn",
+      "triangles": 2880,
+      "sha256": "48f0ce73400a0d1b38cbad34aa10c67859c50a942d3442221399118ad095e4ae"
+    },
+    {
+      "key": "cheese",
+      "triangles": 1440,
+      "sha256": "d16654aab190b35b49ecba3f5e3c90b59106cb6c7447e0bd52b98c9b17291c0f"
+    },
+    {
+      "key": "olive",
+      "triangles": 1440,
+      "sha256": "939c2112b321fcbfa2a8f6f4916232c31b9c6fdcb799e9c162a8c574e3adeff8"
+    },
+    {
+      "key": "tuna",
+      "triangles": 1440,
+      "sha256": "6c130ce149f935bb18b59d3009eec5116f344ddbaf2be1c35bbf01709b81c215"
+    },
+    {
+      "key": "dressing",
+      "triangles": 200,
+      "sha256": "1f418b849c6de8c28caf4a45a94bb8d7bd4d039924bfcac5bd92c2859dbbf1a7"
+    }
+  ]
+}
