@@ -160,7 +160,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
      if(landscapeLogin&&availableHeight<260.dp){
       // When IME reduces the usable window, compact decorative media before controls.
       // The original photo and transition are restored when the available height grows.
-      if(availableHeight>=140.dp)Box(Modifier.fillMaxWidth().heightIn(max=(availableHeight*.24f).coerceIn(32.dp,72.dp))){GrilladAuthPhoto(tr("Grillade sur braises"),::tr)}
+      // In a short landscape viewport the controls take precedence over the decorative photo.
       GrilladBrandMark(light=MaterialTheme.colorScheme.surface.luminance()<0.5f,compact=true)
       Text(tr("Accès professionnel GRILLAD"),style=MaterialTheme.typography.bodyMedium)
      }else GrilladAuthHero(tr("Accès professionnel GRILLAD"),tr("Grillade sur braises"),::tr)
@@ -247,11 +247,12 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
  val rail=grilladUsesRail(maxWidth.value,fontScale)
  // Capture the BoxWithConstraints width before entering nested DSL-marked scopes.
  val largeFontColumns=if(maxWidth>=640.dp)4 else 2
- val constrainedHeader=maxHeight<520.dp||fontScale>1.3f
+ val workspaceImeVisible=WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current)>0
+ val constrainedHeader=maxHeight<520.dp||fontScale>1.3f||workspaceImeVisible
  val landscapeCompact=maxHeight<520.dp&&maxWidth>=540.dp&&fontScale<=1.3f
- val headerMaxHeight=maxHeight*(if(landscapeCompact).40f else .52f)
+ val headerMaxHeight=maxHeight*(if(workspaceImeVisible).20f else if(landscapeCompact).40f else .52f)
  Scaffold(bottomBar={
-  if(!rail&&fontScale>1.3f)Surface(color=MaterialTheme.colorScheme.surface,tonalElevation=3.dp){
+  if(!workspaceImeVisible&&!rail&&fontScale>1.3f)Surface(color=MaterialTheme.colorScheme.surface,tonalElevation=3.dp){
    Column(Modifier.fillMaxWidth().navigationBarsPadding().testTag("grillad.navigation.large-font").padding(horizontal=8.dp,vertical=2.dp),verticalArrangement=Arrangement.spacedBy(2.dp)){
     groups.entries.chunked(largeFontColumns).forEach{line->
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -259,7 +260,7 @@ internal fun bounds(period:String):Pair<String,String>{val d=LocalDate.parse(day
      }
     }
    }
-  }else if(!rail)NavigationBar(modifier=Modifier.testTag("grillad.navigation.bottom"),containerColor=MaterialTheme.colorScheme.surface){groups.forEach{(g,p)->NavigationBarItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladTabMotion(group==g){GrilladBetaTabIcon(g)}},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}
+  }else if(!workspaceImeVisible&&!rail)NavigationBar(modifier=Modifier.testTag("grillad.navigation.bottom"),containerColor=MaterialTheme.colorScheme.surface){groups.forEach{(g,p)->NavigationBarItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladTabMotion(group==g){GrilladBetaTabIcon(g)}},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}
  }){insets->
  Row(Modifier.fillMaxSize().padding(insets)){
  if(rail)NavigationRail(Modifier.fillMaxHeight().testTag("grillad.navigation.rail"),containerColor=MaterialTheme.colorScheme.surface){groups.forEach{(g,p)->NavigationRailItem(selected=group==g,onClick={navigate(p.first())},enabled=!busy,modifier=Modifier.testTag("grillad.navigation.tab."+g).semantics{contentDescription=tr(g)},icon={GrilladTabMotion(group==g){GrilladBetaTabIcon(g)}},label={Text(tr(g),maxLines=2,textAlign=androidx.compose.ui.text.style.TextAlign.Center)})}}

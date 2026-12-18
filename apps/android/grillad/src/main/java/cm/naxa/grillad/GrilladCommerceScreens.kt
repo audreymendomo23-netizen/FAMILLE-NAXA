@@ -105,7 +105,7 @@ internal fun grilladEditorialParallax(scrollPx:Float,heightPx:Float):Float =
  val grid:@Composable (@Composable (String)->Modifier)->Unit={photoModifier->
   Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
    GrilladSectionTitle(tr("Choisir un article"),compact=true)
-   OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().bringIntoViewRequester(searchAnchor).testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus(force=true);keyboard?.hide();clearEpoch++}){Text(tr("Effacer"))}})
+   OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth().bringIntoViewRequester(searchAnchor).testTag("grillad.commerce.search"),singleLine=true,label={Text(tr("Rechercher un article"))},keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(imeAction=androidx.compose.ui.text.input.ImeAction.Search),keyboardActions=androidx.compose.foundation.text.KeyboardActions(onSearch={focus.clearFocus(force=true);keyboard?.hide();clearEpoch++}),trailingIcon={if(query.isNotEmpty())TextButton({query="";focus.clearFocus(force=true);keyboard?.hide();clearEpoch++}){Text(tr("Effacer"))}})
    Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
     FilterChip(filter==null,{filter=null},label={Text(tr("Tous"))})
     families.forEach{f->FilterChip(filter==f,{filter=f},label={Text(tr(f))})}

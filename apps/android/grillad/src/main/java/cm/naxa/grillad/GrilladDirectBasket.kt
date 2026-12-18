@@ -131,10 +131,11 @@ internal class GrilladBasketDraftState{
      val remaining=x.optLong("remaining",-1)
      val value=qty[id].orEmpty()
      Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-      GrilladMenuPhoto(x.optString("name"),{it},Modifier.width(76.dp))
+      GrilladMenuPhoto(x.optString("name"),{it},Modifier.width(76.dp),showAttribution=false)
       Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)){
        Text(x.optString("name"),style=MaterialTheme.typography.titleMedium)
        Text(x.optString("price")+" F · "+grilladQuantityLabel(x,"remaining")+" disponibles",style=MaterialTheme.typography.bodyMedium)
+       grilladReference(x.optString("name"))?.let{ref->Text("Référence illustrative · "+ref.credit,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
       }
      }
      // Compact single-handed quantity controls; the keyboard remains available for bulk quantities.

@@ -547,8 +547,20 @@ class NativeConnectedRecipeTest {
    node.config.contains(tag)&&node.config[tag].startsWith("grillad.commerce.card.detail.")
   })
   ui.waitUntil(15000){seededDetail.fetchSemanticsNodes().size==1}
+  // Search is a keyboard action, not a mutation. Keep the typed query and reveal a real result.
+  ui.onNodeWithTag("grillad.commerce.search").performImeAction()
+  ui.waitUntil(10000){
+   var hidden=false
+   ui.activityRule.scenario.onActivity{activity->
+    val insets=androidx.core.view.ViewCompat.getRootWindowInsets(activity.window.decorView)
+    hidden=insets!=null&&!insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime())
+   };hidden
+  }
+  ui.onNodeWithTag("grillad.commerce.search").assert(hasText("Poulet braisé",substring=true))
+  seededDetail[0].performScrollTo().assertIsDisplayed()
   captureAuth("grillad-workspace-product-search-seeded.png")
-  seededDetail[0].performScrollTo().performClick()
+  stage("COMMERCE_SEARCH_IME_RESULT_PASS")
+  seededDetail[0].performClick()
   ui.onNodeWithTag("grillad.commerce.detail.close").performScrollTo().assertIsDisplayed()
   ui.onNodeWithTag("grillad.commerce.detail.photo").performScrollTo().assertIsDisplayed()
   captureAuth("grillad-workspace-product-photo.png")

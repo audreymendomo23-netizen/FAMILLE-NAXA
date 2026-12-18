@@ -1,5 +1,9 @@
 # GRILLAD — Continuité de construction
 
+## 18/12/2026 — Reprise UI/UX et clôture sur preuves
+
+Contrôle terminal du SHA 1d8766fd : 7/8 campagnes réussies, foundation 16/16, Native et Nav3 isolés verts (navigation, authentification sans PIN applicatif, panier, déverrouillage Android et synchronisation), signature précontrôlée verte ; Replay hébergé bloqué sur configuration. Réception réelle de l'artefact 17130769510 : 20 captures inspectées, vidéo et framestats présents ; 90/102 frames janky à chaud, réception artistique et physique non closes. Correctifs ciblés clavier/recherche, login paysage et crédit photographique du panier intégrés en candidat Android ; CI du delta et réception requises. [Preuves, réserves et décisions du 18/12](GRILLAD_CLOTURE_2026-12-18.md). Aucun changement serveur ou autre application ; APK commercial non généré. Ne pas déclarer vert global.
+
 ## 17/12/2026 · Contre-audit préalable au test physique groupé
 
 Les dernières recettes instrumentées s’arrêtent à la compilation du test, qui référence UI Automator sans dépendance dans ce module. Cause distincte du retour d’annulation PIN observé avant le dernier changement et des fixtures hébergées absentes. Signature valide en précontrôle ; pas de nouvelle qualification de l’APK commercial. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**

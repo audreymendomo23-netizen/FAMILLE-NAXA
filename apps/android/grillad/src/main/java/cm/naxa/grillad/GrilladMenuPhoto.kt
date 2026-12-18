@@ -22,7 +22,7 @@ private val grilladReferencePhotos=mapOf(
  "Omelette" to GrilladReference(R.drawable.grillad_menu_omelette,"Gaurav Dhwaj Khadka · CC-BY-SA-4.0","https://commons.wikimedia.org/wiki/File:Omelette_1.jpg","https://creativecommons.org/licenses/by-sa/4.0/")
 )
 internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstOrNull{grilladSearchKey(it.key)==grilladSearchKey(name)}?.value
-@Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String,modifier:Modifier=Modifier.width(88.dp),photoModifier:Modifier=Modifier,heroHeight:Dp?=null){
+@Composable internal fun GrilladMenuPhoto(name:String,tr:(String)->String,modifier:Modifier=Modifier.width(88.dp),photoModifier:Modifier=Modifier,heroHeight:Dp?=null,showAttribution:Boolean=true){
  val ref=grilladReference(name)
  val photoSize=if(heroHeight==null)Modifier.fillMaxWidth().aspectRatio(1.25f)else Modifier.fillMaxWidth().height(heroHeight)
  Column(modifier,horizontalAlignment=Alignment.CenterHorizontally){
@@ -32,8 +32,10 @@ internal fun grilladReference(name:String)=grilladReferencePhotos.entries.firstO
    Surface(photoSize,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surfaceContainerHigh){
     Image(painterResource(ref.res),contentDescription=name+" · "+tr("Photo illustrative"),modifier=Modifier.fillMaxSize().then(photoModifier),contentScale=ContentScale.Fit)
    }
-   Text(tr("Référence illustrative"),modifier=Modifier.fillMaxWidth().padding(top=4.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
-   Text(ref.credit,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+   if(showAttribution){
+    Text(tr("Référence illustrative"),modifier=Modifier.fillMaxWidth().padding(top=4.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+    Text(ref.credit,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+   }
   }else Surface(photoSize,shape=MaterialTheme.shapes.medium,color=MaterialTheme.colorScheme.surfaceContainerHigh){
    Box(Modifier.fillMaxSize().padding(8.dp),contentAlignment=Alignment.Center){Text(tr("Photo indisponible"),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant,textAlign=androidx.compose.ui.text.style.TextAlign.Center)}
   }
