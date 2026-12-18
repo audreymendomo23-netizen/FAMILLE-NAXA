@@ -1,3 +1,8 @@
+## 18/12/2026 — Android segmenté : 7/9, correctif de saisie
+
+- [Deuxième passe](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50195019007) : profil, support, RH, ERP, additions, livraison et fidélité réussis. Caisse arrêtée avant authentification sur « Se connecter » ; tables arrêtées au bouton « Créer un point de commande ». Aucun verdict métier sur ces deux lots lors de cette passe.
+- Nouveau candidat `ed840635caf4f1839c540e5c531477a31b261f03` : action clavier Terminé pour libérer les formulaires sur les deux écrans, puis ciblage et contrôle de visibilité des vrais boutons. [Nouvelle passe](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50199286523) sur les neuf segments, pas de campagne globale tant que le verrou reste rouge. Aucun effet en production.
+
 ## 18/12/2026 — Premier verdict segmenté et nouvelle passe Android
 
 - [Premier passage Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50189666848) : 0/9 officiellement, dont 7 suites qui ont terminé leurs assertions Android et SQL puis ont été rejetées par la collecte, qui attendait les preuves de la campagne complète. Les deux autres : profil bien enregistré et relu, mais action Déconnexion non résolue par le sélecteur de texte ; caisse avec écart de 1 000 FCFA car le montant de la recette intégrée incluait déjà les additions groupées du segment distinct.
