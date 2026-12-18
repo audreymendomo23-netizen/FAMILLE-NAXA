@@ -1,3 +1,9 @@
+## 18/12/2026 — Premier verdict segmenté et nouvelle passe Android
+
+- [Premier passage Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50189666848) : 0/9 officiellement, dont 7 suites qui ont terminé leurs assertions Android et SQL puis ont été rejetées par la collecte, qui attendait les preuves de la campagne complète. Les deux autres : profil bien enregistré et relu, mais action Déconnexion non résolue par le sélecteur de texte ; caisse avec écart de 1 000 FCFA car le montant de la recette intégrée incluait déjà les additions groupées du segment distinct.
+- Candidat `6f968b7738f20e8901cf1491447a8c2a01826221` : preuve par segment enregistrée seulement après les assertions réelles ; collecte intégrée inchangée ; sélection de la déconnexion native par identifiant stable ; montant attendu et écart nul vérifiés séparément pour caisse seule et parcours intégré.
+- [Seconde passe, neuf recettes](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50195019007) en cours. Aucune nouvelle recette globale, aucun déploiement. Le verrou exige les neuf succès sur ce même commit.
+
 ## 18/12/2026 — Neuf recettes Android indépendantes avant relance globale
 
 - Nouveau candidat `1f6d38b8fa1df119d1b7e4617462824661117e3a`, branche de recette `work/zipple-android-segments-20261218`, [campagne segmentée 50189666848](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50189666848). Neuf jobs parallèles : caisse, ERP/revue hors ligne, Profil, support/notifications internes, RH, salles/réservations, transfert/additions, fidélité/QR, livraison. Chaque job dispose de son propre environnement local, compte, émulateur et données. Les tests UI et les vérifications serveur/SQL sont conservés ; un marqueur du segment exact est requis pour obtenir un succès. L’ancien parcours intégré reste disponible.
