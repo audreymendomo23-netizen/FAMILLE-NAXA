@@ -34,6 +34,14 @@ class Bulk2LiveDeviceTest {
   fun awaitText(text:String)=step("await "+text){compose.waitUntil(30000){compose.onAllNodesWithText(text,substring=false).fetchSemanticsNodes().isNotEmpty()}}
   fun click(text:String)=step("click "+text){val matcher=hasText(text,substring=false) and hasClickAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};val node=compose.onNode(matcher);if(!node.isDisplayed())node.performScrollTo();compose.waitForIdle();node.assertIsDisplayed().performClick();compose.waitForIdle()}
   fun input(text:String,value:String)=step("input "+text){val matcher=hasText(text,substring=false) and hasSetTextAction();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextInput(value);compose.waitForIdle()}
+  fun finishFieldAndClick(fieldTag:String,buttonTag:String,buttonLabel:String)=step("submit "+buttonLabel){
+   compose.onNodeWithTag(fieldTag).performImeAction()
+   compose.waitForIdle()
+   val matcher=hasTestTag(buttonTag) and hasText(buttonLabel,substring=false) and hasClickAction() and isEnabled()
+   compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}
+   val node=compose.onNode(matcher);node.performScrollTo();compose.waitForIdle()
+   node.assertIsDisplayed().performClick();compose.waitForIdle()
+  }
   // Drive the actual drawer instead of clicking a composed but off-screen destination.
   fun go(label:String){
    if(label=="Commandes"){click(label)}else{
@@ -46,7 +54,7 @@ class Bulk2LiveDeviceTest {
    }
    step("route "+label){val pane=SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.PaneTitle,if(label=="Mon profil")"Profil" else label);compose.waitUntil(30000){compose.onAllNodes(pane).fetchSemanticsNodes().isNotEmpty()}}
   }
-  input("Identifiant",login);input("Mot de passe",password);click("Se connecter")
+  input("Identifiant",login);input("Mot de passe",password);finishFieldAndClick("zipple-login-password","zipple-login-submit","Se connecter")
   awaitText("Configurer votre code local");input("PIN","1234");click("Continuer")
   val session=checkNotNull(ZippleSyncSession.current);val site=session.sites.single().id
   val business=ZippleBusiness(BuildConfig.ZIPPLE_BUSINESS_API_URL,true)
@@ -198,7 +206,7 @@ class Bulk2LiveDeviceTest {
   go("ZIPPLE Intelligence");awaitText("Analyse explicable, sans assistant génératif connecté.")
   }
   exercise("rooms"){
-  go("Tables");input("Nom de la table ou du point","Table QR native");click("Créer un point de commande")
+  go("Tables");input("Nom de la table ou du point","Table QR native");finishFieldAndClick("zipple-order-point-label","zipple-order-point-create","Créer un point de commande")
   step("native order QR creation and rotation"){
    val matcher=hasContentDescription("QR de commande",substring=false)
    compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1}

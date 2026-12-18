@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
@@ -372,8 +374,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             if(canManage){
                 val snack=snapshot?.optJSONObject("mode")?.optString("space")=="snack_bar"
                 if(snack)Row{Checkbox(checked=pickup,onCheckedChange={pickup=it},enabled=canWrite);Text(tr("Comptoir / retrait","Counter / pickup"))}
-                OutlinedTextField(tableLabel,{tableLabel=it.take(80)},label={Text(tr("Nom de la table ou du point","Table or pickup label"))},enabled=canWrite)
-                Button(enabled=canWrite&&snapshot?.optJSONObject("mode")!=null&&tableLabel.trim().isNotEmpty(),onClick={run{
+                OutlinedTextField(tableLabel,{tableLabel=it.take(80)},label={Text(tr("Nom de la table ou du point","Table or pickup label"))},enabled=canWrite,singleLine=true,keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),keyboardActions=KeyboardActions(onDone={focusManager.clearFocus()}),modifier=Modifier.testTag("zipple-order-point-label"))
+                Button(modifier=Modifier.testTag("zipple-order-point-create"),enabled=canWrite&&snapshot?.optJSONObject("mode")!=null&&tableLabel.trim().isNotEmpty(),onClick={run{
                     val result=api.call(session,site,if(snack&&pickup)"pickup_create" else "table_create",JSONObject().put("label",tableLabel.trim())) as JSONObject
                     tableQr=result.getString("id") to requireNotNull(zippleTableLink(result.getString("qr")))
                     tableLabel="";load()
