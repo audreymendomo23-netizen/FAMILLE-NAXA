@@ -52,3 +52,8 @@ Décision initiale : NO GO commercial jusqu'à vérification de chaque gate. Si 
 ## 18/12/2026 — Requalification métier simultanée
 
 Relance des recettes existantes sur le même SHA, sur des environnements de test isolés : matrice complète 13 suites, rapport 179, RH Android, fraîcheur hors ligne du poste, panier Snack Builder et contrôles associés. Ne compter aucun job ignoré dans les réussites. Aucun déploiement, notification ou test physique dans cette passe. Verdict à relever dans les résultats du SHA de ce déclenchement.
+
+
+## 18/12/2026 — Relance globale demandée en parallèle
+
+Lancer les 13 suites et la synthèse des 179 critères avec les quatre campagnes associées sur ce même candidat ; aucun mode ciblé. Le poste Web a passé sa recette ciblée ; le dernier Android a validé la revue Room, puis a échoué sur « profile edit », avant la création de zone. Conserver les preuves par scénario, sans transformer ce blocage d'exécution en verdict sur les étapes non atteintes. Aucun déploiement ni test physique dans cette campagne.
