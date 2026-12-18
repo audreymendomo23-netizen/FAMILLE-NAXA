@@ -1,3 +1,8 @@
+## 18/12/2026, 04 h 12 — Android intégré : deuxième arrêt, différent du premier
+
+- [Tentative 2](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50207561084/job/154857063583) : 12/13. Le clic « Créer » est signalé exécuté, mais « Ticket ERP natif · Ouvert » n’apparaît pas. Le premier essai avait franchi ce point et s’était arrêté plus tard sur « Objectifs ». Ni régression Support ni cause commune démontrée.
+- Candidat de diagnostic `133e00fb` : la recette instrumente le timeout via un snapshot du ticket et le nombre de boutons « Créer » actifs, sans exposer les données ni neutraliser l’assertion. [Recettes segmentées](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50215451715) lancées. La globale n’est pas relancée avant un nouveau 9/9 et son verrou sur ce SHA. Pas de production.
+
 ## 18/12/2026, 03 h 42 — Globale : 12/13, Android intégré relancé à commit constant
 
 - [Campagne globale](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50207561084), tentative 1 : 12 suites réussies ; [Android intégré](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50207561084/job/154843890619) s’arrête dans la séquence RH, au clic « Objectifs » avec une exception de synchronisation Espresso. « Plannings » a passé et RH reste vert en isolation sur le même SHA. Pas de défaut métier confirmé ni d’agrégation 179 validée.
