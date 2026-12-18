@@ -45,3 +45,14 @@ Réception individuelle 227 intentions/40 compléments B11 et toutes variantes, 
   - [50256643120](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643120) GRILLAD — commercial release gate : completed/success
   - [50256643162](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643162) GRILLAD — isolated real Auth E2E (local, public runner) : in_progress/non conclu
 - Gate : hosted-contract et signing-readiness réussies, release ignorée ; aucun APK commercial produit. Hosted Replay : échec préflight connu, ne pas réexécuter sans configuration. Les six autres campagnes du delta se poursuivent. Aucun PASS du delta déduit des résultats du parent.
+
+## Relevé de qualification suivant du candidat technique 766eb057
+- [50256643244](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643244) GRILLAD — Navigation 3 isolated Android qualification : in_progress
+- [50256643361](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643361) GRILLAD — Android native connected isolated E2E : in_progress
+- [50256643117](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643117) GRILLAD — hosted Replay E2E (dedicated fixtures only) : failure
+- [50256643194](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643194) GRILLAD — construction locale et qualification : in_progress
+- [50256643120](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643120) GRILLAD — commercial release gate : success
+- [50256643187](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643187) GRILLAD — Firebase Android configured build : success
+- [50256643306](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643306) GRILLAD — Android virtual device smoke : success
+- [50256643162](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50256643162) GRILLAD — isolated real Auth E2E (local, public runner) : success
+Foundation : 15/16 jobs réussis au relevé, seul Android build/tests en cours. Web business-connected 35/35 (job 155004759000) ; lifecycle 155004758885 a attesté QR garnitures, Connect, journal et règlement de commissions, gel objectif, offres/planning/enveloppes et fixe/primes ; backup 155004758950 a attesté GRILLAD_COMMERCIAL_BACKUP_RESTORE_ASSERTIONS_PASS. Contrat Drive : backup_data export v3 et validateArchiveScope v1/v2/v3, donc les quatre nouvelles relations commerciales ne sont pas incluses dans le format portable ; restauration Drive complète non résolue. Ne pas présenter l'essai PostgreSQL comme preuve Drive. Aucun changement fonctionnel supplémentaire ni déploiement dans cette passe. 
