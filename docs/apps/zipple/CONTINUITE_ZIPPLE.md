@@ -1,3 +1,8 @@
+## 18/12/2026, 03 h 42 — Globale : 12/13, Android intégré relancé à commit constant
+
+- [Campagne globale](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50207561084), tentative 1 : 12 suites réussies ; [Android intégré](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50207561084/job/154843890619) s’arrête dans la séquence RH, au clic « Objectifs » avec une exception de synchronisation Espresso. « Plannings » a passé et RH reste vert en isolation sur le même SHA. Pas de défaut métier confirmé ni d’agrégation 179 validée.
+- Relance des jobs en échec sur `2588ed57`, sans modifier le code ni les assertions. SDK 36, studio invité et démo isolée passent. Production inchangée.
+
 ## 18/12/2026, 03 h 12 — Android segmenté : 9/9 et verrou validés
 
 - [Seconde tentative sur `2588ed57`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962) : caisse, ERP, profil, support, RH, salles, additions, fidélité et livraison réussis sur le même commit. [Verrou des neuf lots](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962/job/154833304251) au vert. Le rapport de rattrapage ignoré ne compte pas.
