@@ -16,7 +16,7 @@ finish(){
  wait "$rec" || true
  adb pull /sdcard/studio.mp4 proof/ || true
  adb shell dumpsys gfxinfo cm.naxa.zipple >proof/frames.txt || true
- adb logcat -d -s AndroidRuntime:E >proof/runtime.txt || true
+ adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
  for name in commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
  done

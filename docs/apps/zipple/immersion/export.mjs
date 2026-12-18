@@ -33,7 +33,7 @@ for(const [key,labels] of Object.entries(lib.aliases)){
  }
  for(const i of indices){bytes.writeUInt16BE(i,offset);offset+=2}
  const blob=gzipSync(bytes,{level:9})
- writeFileSync(dir+'/'+key+'.gz',blob)
+ writeFileSync(dir+'/'+key+'.zmesh',blob)
  assets.push({key,triangles:indices.length/3,sha256:createHash('sha256').update(blob).digest('hex')})
  for(const label of labels)if(lib.illustrativeModel(label)===key)catalog[label]=key
 }

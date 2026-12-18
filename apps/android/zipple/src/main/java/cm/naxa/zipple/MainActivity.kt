@@ -132,7 +132,7 @@ class MainActivity:FragmentActivity(){
  if(session==null)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Start){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")}}
  if(session==null){
  Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
-  Image(painterResource(R.drawable.zipple_startup_logo),contentDescription="ZIPPLE",contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.62f).heightIn(max=92.dp))
+  Image(painterResource(R.drawable.zipple_startup_logo),contentDescription="ZIPPLE",contentScale=ContentScale.Fit,modifier=Modifier.fillMaxWidth(.5f).heightIn(max=72.dp))
   ZippleLoginHero(en)
  }
  }
@@ -208,11 +208,7 @@ internal object ZippleStartupTimeline{
  }
 }
 @Composable private fun ZippleLoginHero(en:Boolean){
- val phrases=if(en)listOf("Access your professional workspace","Every service, a unique experience","Your business at your fingertips","From counter to table")else listOf("Accéder à votre espace professionnel","Chaque service, une expérience unique","Votre établissement, à portée de main","Du comptoir à la table")
- var index by remember(en){mutableIntStateOf(0)}
- LaunchedEffect(en){if(android.animation.ValueAnimator.areAnimatorsEnabled())while(true){kotlinx.coroutines.delay(6000);index=(index+1)%phrases.size}}
- Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().aspectRatio(2.8f).clip(RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
- Crossfade(index,animationSpec=tween(if(android.animation.ValueAnimator.areAnimatorsEnabled())600 else 0),label="zipple-login-phrase"){i->Text(phrases[i],style=MaterialTheme.typography.titleMedium,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())}
+ Text(if(en)"Professional sign-in" else "Connexion professionnelle",style=MaterialTheme.typography.headlineSmall,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
 }
 
 @Composable internal fun zippleHeroPhoto():Int {

@@ -63,9 +63,9 @@ internal class DiningLibrary(private val entries:Map<String,DiningModel>){
 }
 
 private fun geometry(context:Context,model:DiningModel):FloatBuffer {
-    val bytes=context.assets.open("dining/"+model.key+".gz").use{it.readBytes()}
+    val bytes=context.assets.open("dining/"+model.key+".zmesh").use{it.readBytes()}
     val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
-    require(sha==model.digest)
+    require(sha==model.digest){"Unexpected geometry digest"}
     return DataInputStream(GZIPInputStream(bytes.inputStream())).use{input->
         val count=input.readUnsignedShort()
         val size=input.readUnsignedShort()
@@ -102,27 +102,28 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
     private fun shader(kind:Int,code:String):Int {
         val id=glCreateShader(kind)
         glShaderSource(id,code);glCompileShader(id);glGetShaderiv(id,GL_COMPILE_STATUS,status,0)
-        check(status[0]!=0)
+        check(status[0]!=0){glGetShaderInfoLog(id)}
         return id
     }
     override fun onSurfaceCreated(gl:GL10?,config:EGLConfig?){
         try{
+            glGetError() // discard any pre-existing EGL initialization error
             program=glCreateProgram()
             val vs=shader(GL_VERTEX_SHADER,"""
                 attribute vec3 pos; attribute vec3 pigment; attribute vec3 normal;
-                uniform mat4 mvp; uniform mat4 world; varying vec3 tint;
+                uniform mat4 mvp; uniform mat4 world; varying mediump vec3 tint;
                 void main(){
-                  vec3 n=normalize(mat3(world)*normal);
+                  vec3 n=normalize((world*vec4(normal,0.)).xyz);
                   float light=abs(dot(n,normalize(vec3(-0.4,0.8,0.55))));
                   float shine=pow(abs(dot(n,normalize(vec3(-0.3,0.4,1.0)))),18.);
                   tint=pigment*(0.50+0.62*light)+vec3(0.11*shine);
                   gl_Position=mvp*vec4(pos,1.);
                 }
             """)
-            val fs=shader(GL_FRAGMENT_SHADER,"precision mediump float; varying vec3 tint; void main(){gl_FragColor=vec4(tint,1.);}")
+            val fs=shader(GL_FRAGMENT_SHADER,"precision mediump float; varying mediump vec3 tint; void main(){gl_FragColor=vec4(tint,1.);}")
             glAttachShader(program,vs);glAttachShader(program,fs)
             glLinkProgram(program);glDeleteShader(vs);glDeleteShader(fs)
-            glGetProgramiv(program,GL_LINK_STATUS,status,0);check(status[0]!=0)
+            glGetProgramiv(program,GL_LINK_STATUS,status,0);check(status[0]!=0){glGetProgramInfoLog(program)}
             glUseProgram(program);glEnable(GL_DEPTH_TEST)
             transform=glGetUniformLocation(program,"mvp");rotation=glGetUniformLocation(program,"world")
             val buffer=IntArray(1)
@@ -133,7 +134,7 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
                 glEnableVertexAttribArray(loc);glVertexAttribPointer(loc,3,GL_FLOAT,false,36,12*i)
             }
             check(glGetError()==GL_NO_ERROR)
-        }catch(_:Exception){program=0;fail()}
+        }catch(e:Exception){android.util.Log.e("ZippleGL","Surface unavailable",e);program=0;fail()}
     }
     override fun onSurfaceChanged(gl:GL10?,w:Int,h:Int){
         glViewport(0,0,w,h)
@@ -142,6 +143,7 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
     override fun onDrawFrame(gl:GL10?){
         if(program==0)return
         val pose=camera
+        glUseProgram(program)
         glClearColor(.97f,.98f,1f,1f);glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT)
         Matrix.setIdentityM(world,0)
         Matrix.translateM(world,0,0f,0f,-2.15f/pose.zoom)
@@ -151,7 +153,8 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
         Matrix.multiplyMM(mvp,0,projection,0,world,0)
         glUniformMatrix4fv(transform,1,false,mvp,0);glUniformMatrix4fv(rotation,1,false,world,0)
         glDrawArrays(GL_TRIANGLES,0,mesh.limit()/9)
-        if(glGetError()!=GL_NO_ERROR){program=0;fail()}
+        val error=glGetError()
+        if(error!=GL_NO_ERROR){android.util.Log.e("ZippleGL","Draw error $error");program=0;fail()}
     }
 }
 
@@ -194,7 +197,7 @@ private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView
         var failed by remember{mutableStateOf(false)}
         var view by remember{mutableStateOf<DishView?>(null)}
         val mesh by produceState<FloatBuffer?>(null,model){
-            val result=withContext(Dispatchers.IO){runCatching{geometry(ctx,model)}.getOrNull()}
+            val result=withContext(Dispatchers.IO){runCatching{geometry(ctx,model)}.onFailure{android.util.Log.e("ZippleGL","Geometry unavailable",it)}.getOrNull()}
             value=result;failed=result==null
         }
         Surface(shape=MaterialTheme.shapes.extraLarge){

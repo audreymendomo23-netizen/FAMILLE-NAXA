@@ -10,7 +10,7 @@ for item in index["assets"]:
     key = item["key"]
     assert key not in keys
     keys.add(key)
-    data = (root / (key + ".gz")).read_bytes()
+    data = (root / (key + ".zmesh")).read_bytes()
     assert hashlib.sha256(data).hexdigest() == item["sha256"]
     raw = gzip.decompress(data)
     n, m = struct.unpack_from(">HH", raw)
