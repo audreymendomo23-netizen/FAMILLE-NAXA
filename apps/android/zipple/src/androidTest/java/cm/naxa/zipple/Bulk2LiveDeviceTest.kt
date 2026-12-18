@@ -21,6 +21,11 @@ class Bulk2LiveDeviceTest {
  @get:Rule val compose=createAndroidComposeRule<MainActivity>()
  @Test fun nativeSharedBillPersistsEachPayment(){
   val args=InstrumentationRegistry.getArguments()
+  val segment=args.getString("zippleNativeCase")?:"all"
+  val allSegments=listOf("cash","erp","profile","support","hr","rooms","bills","loyalty","delivery")
+  require(segment=="all"||segment in allSegments)
+  val completed=mutableListOf<String>()
+  fun exercise(name:String,body:()->Unit){if(segment=="all"||segment==name){body();completed.add(name);android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_SEGMENT_PASS "+name)}}
   assumeTrue("Dedicated disposable business recipe",args.getString("zippleBulk2Local")=="1")
   assertEquals("https://127.0.0.1:4443/zipple-business",BuildConfig.ZIPPLE_BUSINESS_API_URL)
   val password=requireNotNull(args.getString("zippleFixturePassword"));val login=requireNotNull(args.getString("zippleFixtureLogin"))
@@ -43,6 +48,13 @@ class Bulk2LiveDeviceTest {
   }
   input("Identifiant",login);input("Mot de passe",password);click("Se connecter")
   awaitText("Configurer votre code local");input("PIN","1234");click("Continuer")
+  val session=checkNotNull(ZippleSyncSession.current);val site=session.sites.single().id
+  val business=ZippleBusiness(BuildConfig.ZIPPLE_BUSINESS_API_URL,true)
+  fun body(vararg fields:Pair<String,Any?>)=JSONObject().also{j->fields.forEach{(k,v)->j.put(k,v?:JSONObject.NULL)}}
+  fun uid()=UUID.randomUUID().toString()
+  val ctx=InstrumentationRegistry.getInstrumentation().targetContext
+  val dao=OfflineQueueDb.get(ctx).events()
+  exercise("cash"){
   go("Addition fractionnée");awaitText("Actualiser les additions")
   click("Caisse principale");click("#"+itemNo+" · 3000 FCFA")
   input("Personne ou groupe","Personne A");input("Assiette native · 3 · 1000 FCFA","1")
@@ -60,17 +72,13 @@ class Bulk2LiveDeviceTest {
   click("Confirmer le règlement partiel reçu");awaitText("Règlement confirmé — solde : 0 FCFA")
   click("#"+mixedNo+" · 1000 FCFA");click("Paiement complet multi-moyens")
   input("Montant du règlement 1","200");input("Montant du règlement 2","300");click("Ajouter un règlement");input("Montant du règlement 3","500");click("Confirmer le paiement complet reçu");awaitText("Règlement confirmé — solde : 0 FCFA")
-  // Reuse the same authenticated UI/session and local Edge stack from Bulk 2.
+  }
+  exercise("erp"){
+  // Shared authenticated UI/session and local Edge stack.
   go("Gestion de l’activité")
   input("Nom","Fournisseur ERP natif")
   input("Délai en jours","30")
   click("Confirmer");awaitText("Opération confirmée")
-  val session=checkNotNull(ZippleSyncSession.current);val site=session.sites.single().id
-  val business=ZippleBusiness(BuildConfig.ZIPPLE_BUSINESS_API_URL,true)
-  fun body(vararg fields:Pair<String,Any?>)=JSONObject().also{j->fields.forEach{(k,v)->j.put(k,v?:JSONObject.NULL)}}
-  fun uid()=UUID.randomUUID().toString()
-  val ctx=InstrumentationRegistry.getInstrumentation().targetContext
-  val dao=OfflineQueueDb.get(ctx).events()
   lateinit var eventId:String;lateinit var nextEventId:String
   step("ERP live procurement, recipe, production, ledger and evidence"){runBlocking{
    suspend fun api(action:String,vararg fields:Pair<String,Any?>)=business.call(session,site,action,body(*fields))
@@ -145,14 +153,30 @@ class Bulk2LiveDeviceTest {
   }}
   // Re-enter the formerly crashing route and assert the durable reviewed record.
   go("Gestion de l’activité");go("Opérations en attente");click("Traitées");awaitText("Revue enregistrée : Stock actualisé, comptage à refaire")
+  }
+  exercise("profile"){
   // Actual Compose UI and persisted Edge response, not a mock view.
   go("Mon profil")
   step("profile edit"){val matcher=hasTestTag("zipple-profile-display-name") and hasSetTextAction() and isEnabled();compose.waitUntil(30000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};compose.onNode(matcher).performScrollTo();compose.waitForIdle();compose.onNode(matcher).performTextReplacement("Profil ERP natif");compose.waitForIdle()}
   input("Téléphone professionnel","699123456");click("Enregistrer le profil");awaitText("Opération enregistrée")
+  step("persisted native profile"){runBlocking{
+   val profile=business.call(session,site,"workspace_snapshot",body("page" to "profile")) as JSONObject
+   assertEquals("Profil ERP natif",profile.getJSONObject("profile").getString("display_name"))
+   assertEquals("699123456",profile.getJSONObject("profile").getString("phone"))
+  }}
+  if(segment=="profile"){click("Déconnexion");awaitText("Se connecter")}
+  }
+  exercise("support"){
   go("Support professionnel");input("Intitulé","Ticket ERP natif");input("Description","Demande interne native");click("Catégorie : —");click("Technique");click("Créer");awaitText("Ticket ERP natif · Ouvert")
   click("Ouvrir le dossier");input("Message ou observation","Réponse native");click("Envoyer");awaitText("Opération enregistrée")
   click("En cours");awaitText("Ticket ERP natif · En cours");click("Terminé");awaitText("Ticket ERP natif · Terminé")
   go("Notifications");awaitText("Ticket ERP natif · Nouveau");click("Filtrer les notifications : Toutes");click("Lues");step("unread ticket excluded"){compose.onNodeWithText("Ticket ERP natif · Nouveau",substring=false).assertDoesNotExist()};click("Filtrer les notifications : Lues");click("Non lues");awaitText("Ticket ERP natif · Nouveau")
+  step("persisted native support ticket"){runBlocking{
+   val tickets=business.call(session,site,"workspace_snapshot",body("page" to "tickets")) as JSONObject
+   assertTrue(tickets.rows("rows").any{it.optString("title")=="Ticket ERP natif"&&it.optString("state")=="done"})
+  }}
+  }
+  exercise("hr"){
   go("Équipe");awaitText("Employé : —");input("Rechercher un employé","aucun-employe-qa-xyz");awaitText("Aucun employé correspondant.");step("clear team search"){val matcher=hasText("Rechercher un employé",substring=false) and hasSetTextAction();compose.onNode(matcher).performScrollTo().performTextClearance()};awaitText("Employé : —")
   go("Plannings");awaitText("Historique")
   go("Objectifs");awaitText("Historique")
@@ -168,9 +192,8 @@ class Bulk2LiveDeviceTest {
   click("Réinitialiser les filtres")
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_QA_CASE_PARTIAL B5-005 B5-007 NATIVE_HR_FILTERS_PASS")
   go("ZIPPLE Intelligence");awaitText("Analyse explicable, sans assistant génératif connecté.")
-  step("create native loyalty fixture through Edge"){runBlocking{
-   business.call(session,site,"customer_add",body("name" to "Client QR natif","phone" to ""))
-  }}
+  }
+  exercise("rooms"){
   go("Tables");input("Nom de la table ou du point","Table QR native");click("Créer un point de commande")
   step("native order QR creation and rotation"){
    val matcher=hasContentDescription("QR de commande",substring=false)
@@ -243,6 +266,8 @@ class Bulk2LiveDeviceTest {
    assertFalse("completed waiting entry must disappear",rooms.rows("waitlist").any{it.optString("guest_name")=="Installation native"})
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_FLOOR_RESERVATIONS_WAITLIST_PASS")
+  }
+  exercise("bills"){
   var firstNumber="";var secondNumber=""
   step("prepare two served table bills through real Edge"){runBlocking{
     val source=(business.call(session,site,"table_create",body("label" to "Addition source native")) as JSONObject).getString("id")
@@ -274,6 +299,11 @@ class Bulk2LiveDeviceTest {
     }
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_TABLE_BILL_TRANSFER_AND_GROUP_PASS")
+  }
+  exercise("loyalty"){
+  step("create native loyalty fixture through Edge"){runBlocking{
+   business.call(session,site,"customer_add",body("name" to "Client QR natif","phone" to ""))
+  }}
   go("Fidélité et parrainage");awaitText("Points non monétaires ; avantages sur commande ultérieure réglée.")
   click("Client : —");click("Client QR natif")
   click("Générer la carte de fidélité");awaitText("Opération enregistrée")
@@ -311,6 +341,8 @@ class Bulk2LiveDeviceTest {
   }}
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_QR_PNG_SHARE_CONTRACT_PASS")
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_NATIVE_LOYALTY_QR_DISPLAY_PASS")
+  }
+  exercise("delivery"){
   go("Livraison Restaurant");awaitText("Préparation des zones et livreurs ; commande externe non activée.")
   input("Nom de zone","Zone ERP native");input("Périmètre et consignes","Secteur test");input("Frais FCFA","500");click("Enregistrer la zone");awaitText("Opération enregistrée")
   click("Modifier la zone : Zone ERP native")
@@ -321,17 +353,16 @@ class Bulk2LiveDeviceTest {
   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_QA_CASE_PARTIAL B4-017 NATIVE_ZONE_AND_COURIER_PASS")
   go("NAXA SECURITY et partenaires");awaitText("Demande enregistrée localement ; aucun flux vidéo ou accès externe ouvert.")
   step("actual native workspace persistence"){runBlocking{
-   val profile=business.call(session,site,"workspace_snapshot",body("page" to "profile")) as JSONObject
-   assertEquals("Profil ERP natif",profile.getJSONObject("profile").getString("display_name"))
-   val tickets=business.call(session,site,"workspace_snapshot",body("page" to "tickets")) as JSONObject
-   assertTrue(tickets.rows("rows").any{it.optString("title")=="Ticket ERP natif"&&it.optString("state")=="done"})
    val delivery=business.call(session,site,"connection_snapshot",body("page" to "delivery")) as JSONObject
    assertTrue(delivery.rows("zones").any{it.optString("label")=="Zone ERP native"&&it.optInt("fee_xaf")==750&&!it.optBoolean("active")})
    assertFalse(delivery.optBoolean("service_active"))
    assertFalse(delivery.rows("members").single{it.optString("id")==session.member}.optBoolean("enabled"))
   }}
-  android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_BULK45_NATIVE_WORKSPACES_PASS")
-  go("Mon profil");click("Déconnexion")
-  awaitText("Se connecter")
+  }
+  assertEquals("all selected segments must run",if(segment=="all")allSegments else listOf(segment),completed)
+  if(segment=="all"){
+   android.util.Log.i("ZIPPLE_BULK2_TEST","ZIPPLE_BULK45_NATIVE_WORKSPACES_PASS")
+   go("Mon profil");click("Déconnexion");awaitText("Se connecter")
+  }
  }
 }

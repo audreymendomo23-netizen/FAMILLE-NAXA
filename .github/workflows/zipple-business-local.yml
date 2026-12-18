@@ -1,7 +1,7 @@
 name: ZIPPLE business — real local Supabase
 on:
   push:
-    branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207, work/zipple-refonte-experiences-metier-20261208]
+    branches: [work/zipple-completion-20261126, work/zipple-release-reconciliation-20261207, work/zipple-refonte-experiences-metier-20261208, work/zipple-android-segments-20261218]
     paths:
       - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - "docs/apps/zipple/BULK_GLOBAL_REQUALIFICATION.md"
@@ -40,11 +40,11 @@ jobs:
           retention-days: 14
   local-business:
     needs: [qa-plan]
-    name: Local business — ${{ matrix.suite }}
+    name: Local business — ${{ matrix.suite }}${{ matrix.native_case && format(' / {0}', matrix.native_case) || '' }}
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON(github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted-android]') && '["android-native"]' || github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted]') && '["web-operations","android-native"]' || '["web-workspaces","web-operations","web-guest-offline","wave1-business","wave2-business","wave3-business","wave4-business","android-native","api-1","api-2","api-3","api-4","api-5"]') }}
+        include: ${{ fromJSON(github.ref == 'refs/heads/work/zipple-android-segments-20261218' && '[{"suite":"android-native","native_case":"cash"},{"suite":"android-native","native_case":"erp"},{"suite":"android-native","native_case":"profile"},{"suite":"android-native","native_case":"support"},{"suite":"android-native","native_case":"hr"},{"suite":"android-native","native_case":"rooms"},{"suite":"android-native","native_case":"bills"},{"suite":"android-native","native_case":"loyalty"},{"suite":"android-native","native_case":"delivery"}]' || github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted-android]') && '[{"suite":"android-native","native_case":""}]' || github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && contains(github.event.head_commit.message || '', '[zipple-targeted]') && '[{"suite":"web-operations","native_case":""},{"suite":"android-native","native_case":""}]' || '[{"suite":"web-workspaces","native_case":""},{"suite":"web-operations","native_case":""},{"suite":"web-guest-offline","native_case":""},{"suite":"wave1-business","native_case":""},{"suite":"wave2-business","native_case":""},{"suite":"wave3-business","native_case":""},{"suite":"wave4-business","native_case":""},{"suite":"android-native","native_case":""},{"suite":"api-1","native_case":""},{"suite":"api-2","native_case":""},{"suite":"api-3","native_case":""},{"suite":"api-4","native_case":""},{"suite":"api-5","native_case":""}]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -271,6 +271,8 @@ jobs:
       - name: Native Android 35 — actual local GoTrue, Edge and split payment
         if: matrix.suite == 'android-native'
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZIPPLE_NATIVE_CASE: ${{ matrix.native_case || 'all' }}
         with:
           api-level: 35
           arch: x86_64
@@ -288,7 +290,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: zipple-workspace-evidence-${{ matrix.suite }}
+          name: zipple-workspace-evidence-${{ matrix.suite }}${{ matrix.native_case && format('-{0}', matrix.native_case) || '' }}
           path: ${{ runner.temp }}/zipple-workspace-evidence/
           if-no-files-found: warn
           overwrite: true
@@ -297,7 +299,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: zipple-workspace-diagnostics-${{ matrix.suite }}-attempt-${{ github.run_attempt }}
+          name: zipple-workspace-diagnostics-${{ matrix.suite }}${{ matrix.native_case && format('-{0}', matrix.native_case) || '' }}-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/zipple-workspace-evidence/
           if-no-files-found: warn
           retention-days: 7
@@ -305,7 +307,7 @@ jobs:
         if: ${{ always() && matrix.suite == 'android-native' }}
         uses: actions/upload-artifact@v4
         with:
-          name: zipple-native-bulk2-reports-attempt-${{ github.run_attempt }}
+          name: zipple-native-bulk2-reports${{ matrix.native_case && format('-{0}', matrix.native_case) || '' }}-attempt-${{ github.run_attempt }}
           path: |
             apps/android/zipple/build/outputs/androidTest-results/connected/
             apps/android/zipple/build/reports/androidTests/connected/
@@ -321,7 +323,7 @@ jobs:
     name: ZIPPLE recovery — individual same-SHA evidence report (not closure)
     needs: [local-business]
     # A targeted run is not a 179-criterion verdict; a normal push still aggregates everything.
-    if: ${{ always() && !(github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && (contains(github.event.head_commit.message || '', '[zipple-targeted]') || contains(github.event.head_commit.message || '', '[zipple-targeted-android]'))) }}
+    if: ${{ always() && github.ref != 'refs/heads/work/zipple-android-segments-20261218' && !(github.ref == 'refs/heads/work/zipple-refonte-experiences-metier-20261208' && (contains(github.event.head_commit.message || '', '[zipple-targeted]') || contains(github.event.head_commit.message || '', '[zipple-targeted-android]'))) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -341,3 +343,14 @@ jobs:
           name: zipple-recovery-evidence
           path: zipple-recovery-evidence.json
           if-no-files-found: error
+
+  android-segment-gate:
+    name: ZIPPLE Android — all nine isolated recipes
+    needs: [local-business]
+    if: ${{ always() && github.ref == 'refs/heads/work/zipple-android-segments-20261218' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the full nine-segment matrix to pass
+        env:
+          MATRIX_RESULT: ${{ needs.local-business.result }}
+        run: test "$MATRIX_RESULT" = success
