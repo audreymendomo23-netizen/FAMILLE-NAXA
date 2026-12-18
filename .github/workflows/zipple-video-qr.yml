@@ -1,0 +1,41 @@
+name: ZIPPLE · Caméra et repli QR
+on:
+  push:
+    branches: [work/zipple-immersion-20261218]
+    paths: ['.github/workflows/zipple-video-qr.yml','docs/apps/zipple/recette-qr/**']
+permissions:
+  contents: read
+jobs:
+  guest-studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - name: Build only (no deployment)
+        run: node scripts/zipple/cloudflare-pages-build.mjs
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+
+      - name: Real isolated Chromium demo at six viewport sizes
+        run: |
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          (cd apps/web/zipple && ../../../node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 --strictPort) > /tmp/zipple-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node docs/apps/zipple/recette-qr/camera.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-camera-qr
+          path: preuve-qr/
+          retention-days: 7
