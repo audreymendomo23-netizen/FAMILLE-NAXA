@@ -8,8 +8,8 @@ export function mountBrandCarousel({lang,reduced}){
   const id='brand-track-'+index;track.id=id;track.classList.add('brand-track');
   const controls=document.createElement('div');controls.className='brand-controls';
   const button=(label,text)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',label);b.setAttribute('aria-controls',id);controls.append(b);return b;};
-  const previous=button(L('Solution précédente','Previous solution'),'←');
-  const next=button(L('Solution suivante','Next solution'),'→');
+  const previous=button(L('Solution précédente','Previous solution'),lang==='ar'?'السابق':en?'Previous':'Précédent');
+  const next=button(L('Solution suivante','Next solution'),lang==='ar'?'التالي':en?'Next':'Suivant');
   track.before(controls);
   let hover=false,focused=false,visible=false,timer=null;
   const blocked=()=>reduced.matches||document.documentElement.classList.contains('motion-paused');
