@@ -162,3 +162,7 @@ main.zp-guest-experience .zp-mast .brand{height:54px;width:86px;object-fit:conta
  @keyframes zp-sheet-enter{from{transform:translateY(35%);opacity:0}to{transform:none;opacity:1}}
 }
 @media(max-height:490px){.zp-guest-experience .zp-guest-menu .zp-guest-total{position:static}}
+.zp-guest-experience .zp-grillad-partner{padding:16px 0;border-block:1px solid #cbd5e1;text-align:start;display:grid;gap:8px}
+.zp-guest-experience .zp-grillad-partner h3{font-size:1.25rem;margin:0;color:#0e224d}
+.zp-guest-experience .zp-grillad-partner p{margin:0;color:#40516b}
+.zp-guest-experience .zp-grillad-partner :is(a,button){display:block;background:white;border:2px solid #0e224d;color:#0e224d;padding:12px 14px;border-radius:24px;font-weight:700;text-align:center;min-height:48px}

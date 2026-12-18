@@ -43,7 +43,7 @@ jobs:
         run: |
           node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
           node --test /tmp/zipple-guest-studio.cjs
-          node --test docs/apps/zipple/n2-n5/refonte-partner-boundary.test.mjs
+          node --test docs/apps/zipple/n2-n5/{business-gateway,grillad-ticket,refonte-partner-boundary}.test.mjs
       - name: Verify approved pinned reference photography (offline)
         run: |
           python3 - <<'PY'

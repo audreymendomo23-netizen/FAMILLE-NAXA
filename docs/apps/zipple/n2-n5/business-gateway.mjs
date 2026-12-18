@@ -81,7 +81,7 @@ function parsePayerSms(raw, channel) {
   };
 }
 const collaborationActions=new Set(["collaboration_participants","collaboration_revoke","collaboration_review_list","collaboration_review_release","collaboration_intent_prepare","collaboration_intent_resume","collaboration_intent_list","collaboration_recover","collaboration_collection_status","collaboration_collection_history","guest_collaboration_bill","collaboration_bill","collaboration_collect","guest_collaboration_admission","guest_collaboration_select","collaboration_activate","collaboration_approve"]);
-const publicActions=new Set(["guest_design","guest_menu_photo","guest_collaboration_bill","guest_collaboration_admission","guest_collaboration_select","guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
+const publicActions=new Set(["guest_grillad_ticket","guest_design","guest_menu_photo","guest_collaboration_bill","guest_collaboration_admission","guest_collaboration_select","guest_open","guest_menu","guest_order_create","guest_order_read","guest_receipt","guest_feedback","guest_served","guest_post_feedback","guest_support_read","guest_support_create","guest_loyalty_attach","guest_delivery_payment"]);
 // Accept only bounded JPEG avatar bytes; clients re-encode to a square, stripping source metadata.
 // Never accept an external URL, SVG, caller-selected member, or arbitrary image format.
 function cutoutPng(v){
@@ -161,6 +161,18 @@ export function createBusinessGateway({rpc,origins,allowGuestOpen=false,allowCol
     }
     const bearer=req.headers.get("authorization")??"";if(!bearer.startsWith("Guest ")||!hex.test(bearer.slice(6)))return result(401,{error:"DENIED"});
     const p_guest_hash=await digest(bearer.slice(6));let value;
+    // C01 bridge: only a live ZIPPLE guest session and explicit consent can issue an independent partner ticket.
+    // No ZIPPLE QR, guest credential, table ID or customer details are returned to GrillaD.
+    if(action==="guest_grillad_ticket"){
+     if(!allowGuestOpen)return result(503,{error:"GUEST_OPEN_NOT_CONFIGURED"});
+     if(b.consent!==true||Object.keys(b).some(k=>!["app_id","consent"].includes(k)))invalid();
+     let issued;try{issued=await rpc("grillad_zipple_issue_ticket",{p_guest_hash})}catch(e){
+      if(["GRILLAD_PAIR_DENIED","GRILLAD_PARTNER_UNAVAILABLE","GRILLAD_TICKET_LIMIT"].includes(String(e?.message??"")))return result(403,{error:"PARTNER_UNAVAILABLE"});
+      throw e;
+     }
+     if(!issued||typeof issued.ticket!=="string"||!hex.test(issued.ticket)||issued.ticket===bearer.slice(6)||typeof issued.expires_at!=="string"||!Number.isFinite(Date.parse(issued.expires_at))||Date.parse(issued.expires_at)<=Date.now()||Date.parse(issued.expires_at)>Date.now()+16*60*1000||!Number.isSafeInteger(issued.partner_count)||issued.partner_count<1)return result(503,{error:"PARTNER_UNAVAILABLE"});
+     return result(200,{data:{url:"https://grillad.pages.dev/#table="+issued.ticket,expires_at:issued.expires_at,partner_count:issued.partner_count}});
+    }
     if(action==="guest_collaboration_bill"){
      if(!allowGuestOpen||!allowCollaborationCandidate)return result(403,{error:"DENIED"});
      if(Object.keys(b).sort().join(",")!=="app_id")invalid();
