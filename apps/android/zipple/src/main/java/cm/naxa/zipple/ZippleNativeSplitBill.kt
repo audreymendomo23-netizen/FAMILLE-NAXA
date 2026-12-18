@@ -1,5 +1,12 @@
 package cm.naxa.zipple
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -12,6 +19,9 @@ private data class NativeTender(val method:String="cash",val amount:String="",va
 
 @Composable internal fun ZippleNativeSplitBill(api:ZippleBusiness,session:Session,site:String,en:Boolean){
  val tr:(String,String)->String={fr,eng->if(en)eng else fr};val scope=rememberCoroutineScope()
+ val focusManager=LocalFocusManager.current
+ val done=KeyboardActions(onDone={focusManager.clearFocus()})
+ val numeric=KeyboardOptions(keyboardType=KeyboardType.Number,imeAction=ImeAction.Done)
  val context=LocalContext.current;val vault=remember(context){SessionVault(context)};val pendingScope=session.organization+":"+session.member+":"+site
  val restored=remember(pendingScope){runCatching{vault.loadPendingSplit(pendingScope)?.also{JSONObject(it.first)}}};val restoredBody=remember(pendingScope){restored.getOrNull()?.first?.let{JSONObject(it)}}
  var d by remember{mutableStateOf<JSONObject?>(null)};var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf("")}
@@ -35,7 +45,7 @@ private data class NativeTender(val method:String="cash",val amount:String="",va
    val methods=listOf("cash","mtn_momo","orange_money","bank","card")
    tenders.forEachIndexed{i,x->
     key(i){var open by remember{mutableStateOf(false)};Box{OutlinedButton(enabled=!busy,onClick={open=true}){Text(tr("Moyen du règlement ","Payment method ")+(i+1)+" : "+x.method)};DropdownMenu(expanded=open,onDismissRequest={open=false}){methods.forEach{m->DropdownMenuItem(text={Text(m)},onClick={open=false;tenders=tenders.mapIndexed{j,y->if(j==i)y.copy(method=m,reference="")else y}})}}}
-     OutlinedTextField(x.amount,{v->tenders=tenders.mapIndexed{j,y->if(j==i)y.copy(amount=v.filter(Char::isDigit).take(10))else y}},label={Text(tr("Montant du règlement ","Payment amount ")+(i+1))})
+     OutlinedTextField(x.amount,{v->tenders=tenders.mapIndexed{j,y->if(j==i)y.copy(amount=v.filter(Char::isDigit).take(10))else y}},label={Text(tr("Montant du règlement ","Payment amount ")+(i+1))},singleLine=true,keyboardOptions=numeric,keyboardActions=done,modifier=Modifier.testTag("zipple-split-tender-"+(i+1)))
      if(x.method!="cash")OutlinedTextField(x.reference,{v->tenders=tenders.mapIndexed{j,y->if(j==i)y.copy(reference=v.take(160))else y}},label={Text(tr("Référence du règlement ","Payment reference ")+(i+1))})
      if(tenders.size>2)OutlinedButton(enabled=!busy,onClick={tenders=tenders.filterIndexed{j,_->j!=i}}){Text(tr("Retirer le règlement ","Remove payment ")+(i+1))}
     }
@@ -46,10 +56,10 @@ private data class NativeTender(val method:String="cash",val amount:String="",va
    Text(tr("Total des règlements","Payment total")+" : "+total+" FCFA")
    Button(enabled=!busy&&restored.isSuccess&&pending==null&&cash.isNotBlank()&&active.isNull("split_mode")&&valid,onClick={run{val arr=JSONArray();tenders.forEach{x->arr.put(JSONObject().put("method",x.method).put("amount_xaf",x.amount.toLong()).put("reference",if(x.method=="cash")JSONObject.NULL else x.reference.trim()))};val body=JSONObject().put("cash_id",cash).put("order_id",order).put("tenders",arr).put("local_action","cash_record_mixed");val p=body.toString() to UUID.randomUUID().toString();vault.savePendingSplit(pendingScope,p.first,p.second);pending=p;send(p)}}){Text(tr("Confirmer le paiement complet reçu","Confirm complete payment received"))}
   }else{
-  OutlinedTextField(payer,{payer=it.take(80)},label={Text(tr("Personne ou groupe","Person or group"))})
+  OutlinedTextField(payer,{payer=it.take(80)},label={Text(tr("Personne ou groupe","Person or group"))},singleLine=true,keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),keyboardActions=done,modifier=Modifier.testTag("zipple-split-payer"))
   val lines=active.rows("lines")
-  if(effective=="items")lines.forEach{l->val n=l.optInt("line_no");OutlinedTextField(qty[n].orEmpty(),{v->qty=qty+(n to v.filter(Char::isDigit).take(4))},label={Text(l.optString("name")+" · "+l.optInt("remaining_qty")+" · "+l.optLong("price_xaf")+" FCFA")})}
-  else OutlinedTextField(amount,{amount=it.filter(Char::isDigit).take(10)},label={Text(tr("Montant partiel FCFA","Partial amount XAF"))})
+  if(effective=="items")lines.forEach{l->val n=l.optInt("line_no");OutlinedTextField(qty[n].orEmpty(),{v->qty=qty+(n to v.filter(Char::isDigit).take(4))},label={Text(l.optString("name")+" · "+l.optInt("remaining_qty")+" · "+l.optLong("price_xaf")+" FCFA")},singleLine=true,keyboardOptions=numeric,keyboardActions=done,modifier=Modifier.testTag("zipple-split-qty-"+n))}
+  else OutlinedTextField(amount,{amount=it.filter(Char::isDigit).take(10)},label={Text(tr("Montant partiel FCFA","Partial amount XAF"))},singleLine=true,keyboardOptions=numeric,keyboardActions=done,modifier=Modifier.testTag("zipple-split-amount"))
   val validQty=lines.all{l->(qty[l.optInt("line_no")]?.toIntOrNull()?:0) in 0..l.optInt("remaining_qty")}
   val total=if(effective=="items")lines.sumOf{l->(qty[l.optInt("line_no")]?.toLongOrNull()?:0L)*l.optLong("price_xaf")}else amount.toLongOrNull()?:0L
   Text(tr("Part sélectionnée","Selected share")+" : "+total+" FCFA")
