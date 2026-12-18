@@ -129,3 +129,6 @@ main.zp-guest-experience>article{max-width:760px;background:#fff;border:0;box-sh
  .zp-guest-experience .zp-scene-hero{animation:zp-reveal .35s ease-out}
  @keyframes zp-reveal{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+.zp-guest-experience .zp-immersive .zp-scene-notice{color:#fff;margin:0;font-size:.9rem;text-align:start}
+.zp-guest-experience .zp-guest-studio .zp-chef-progress progress{accent-color:#0e224d}
+.zp-guest-experience .zp-guest-studio .zp-chef-modes button[aria-pressed=true]{background:#0e224d;color:white}

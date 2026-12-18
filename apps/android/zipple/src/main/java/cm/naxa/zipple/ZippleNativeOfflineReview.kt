@@ -32,8 +32,10 @@ private data class OfflineReviewSnapshot(val rows:List<JSONObject> = emptyList()
  Text(tr("Une opération refusée reste dans l’historique. Vérifiez les données avant de recréer une opération.","Rejected operations remain in history. Verify data before creating a replacement."))
  OutlinedButton(enabled=!busy,onClick={run{load()}}){Text(tr("Actualiser les conflits","Refresh conflicts"))}
  Text(blocked.size.toString()+" "+tr("conflits locaux","local conflicts")+" · "+rows.count{it.isNull("reviewed_at")}+" "+tr("revues serveur en attente","pending server reviews"))
- Text(tr("État de revue","Review status"));listOf("pending" to tr("À traiter","Pending"),"reviewed" to tr("Traitées","Reviewed"),"all" to tr("Toutes","All")).forEach{(k,label)->OutlinedButton(onClick={filter=k},enabled=filter!=k){Text(label)}}
- Text(tr("Type d’opération","Operation type"));listOf("all" to tr("Tous","All"),"produce" to tr("Production","Production"),"count_lot" to tr("Comptage de stock","Stock count"),"lot_receive" to tr("Réception de lot","Batch receipt"),"expense_record" to tr("Dépense","Expense")).forEach{(k,label)->OutlinedButton(onClick={action=k},enabled=action!=k){Text(label)}}
+ Text(tr("État de revue","Review status"))
+ DiningFilterRail(listOf("pending" to tr("À traiter","Pending"),"reviewed" to tr("Traitées","Reviewed"),"all" to tr("Toutes","All")),filter){filter=it}
+ Text(tr("Type d’opération","Operation type"))
+ DiningFilterRail(listOf("all" to tr("Tous","All"),"produce" to tr("Production","Production"),"count_lot" to tr("Comptage de stock","Stock count"),"lot_receive" to tr("Réception de lot","Batch receipt"),"expense_record" to tr("Dépense","Expense")),action){action=it}
  val visible=rows.filter{r->(filter=="all"||(if(filter=="reviewed")!r.isNull("reviewed_at") else r.isNull("reviewed_at")||blocked.any{it.eventId==r.optString("event_id")}))&&(action=="all"||r.optString("action")==action)}
  if(visible.isEmpty())Text(tr("Aucune opération correspondante.","No matching operation."))
  visible.forEach{row->val id=row.getString("event_id");val reviewed=!row.isNull("reviewed_at");val event=blocked.find{it.eventId==id};val why=reasons[id].orEmpty()

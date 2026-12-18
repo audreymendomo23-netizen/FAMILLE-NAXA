@@ -1,4 +1,5 @@
 package cm.naxa.zipple
+import androidx.compose.animation.core.animateFloat
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -135,6 +136,64 @@ internal val diningType = Typography().run {
                 }
                 Text(sizes[i].toString(),style=MaterialTheme.typography.titleLarge)
             }
+        }
+    }
+}
+
+@Composable internal fun DiningRating(row:org.json.JSONObject,en:Boolean) {
+    val label=row.optString("post_label",row.optString("post"))
+    val count=row.optString("review_count").toIntOrNull()
+    val pct=row.optString("satisfaction_pct").toFloatOrNull()?.takeIf{it in 0f..100f}
+    val average=row.optString("average_rating").toDoubleOrNull()?.takeIf{it in 0.0..5.0}
+    Column(Modifier.fillMaxWidth().padding(vertical=8.dp).semantics(mergeDescendants=true){},verticalArrangement=Arrangement.spacedBy(6.dp)){
+        Text(label,style=MaterialTheme.typography.titleMedium)
+        Text(listOfNotNull(average?.let{"$it / 5"},count?.let{if(en)"$it reviews" else "$it avis"}).joinToString(" · ").ifBlank{"—"})
+        if(count==null||count<10||!row.optBoolean("sufficient_sample")){
+            Text(if(en)"Insufficient sample" else "Échantillon insuffisant")
+        }else if(pct!=null){
+            val ratio by androidx.compose.animation.core.animateFloatAsState(pct/100f,tween(280),label="rating")
+            Text(if(en)"Satisfaction · $pct%" else "Satisfaction · $pct %",style=MaterialTheme.typography.titleLarge)
+            LinearProgressIndicator(progress={ratio},modifier=Modifier.fillMaxWidth().clearAndSetSemantics{},color=MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun DiningTables(tables:List<org.json.JSONObject>,en:Boolean,chosen:String,enabled:Boolean,select:(org.json.JSONObject)->Unit){
+    if(tables.isEmpty()){
+        Text(if(en)"No tables in this room" else "Aucune table dans cette salle")
+        return
+    }
+    FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
+        tables.forEach{table->
+            val active=table.optString("id")==chosen
+            val seats=table.optString("seats").toIntOrNull()
+            Surface(onClick={select(table)},enabled=enabled,shape=RoundedCornerShape(18.dp),
+                color=if(active)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                modifier=Modifier.widthIn(min=100.dp,max=200.dp).heightIn(min=80.dp).semantics{selected=active}){
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+                    Text((if(active)"✓ " else "")+table.optString("label"),style=MaterialTheme.typography.titleMedium)
+                    if(seats!=null)Text(if(en)"$seats seats" else "$seats places",style=MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable internal fun DiningLoading(en:Boolean){
+    val transition=androidx.compose.animation.core.rememberInfiniteTransition(label="loading")
+    val shimmer by transition.animateFloat(initialValue=-1f,targetValue=1f,
+        animationSpec=androidx.compose.animation.core.infiniteRepeatable(tween(1500,easing=androidx.compose.animation.core.LinearEasing)),label="shine")
+    val surface=MaterialTheme.colorScheme.surfaceVariant
+    val highlight=MaterialTheme.colorScheme.surface
+    val label=if(en)"Loading" else "Chargement"
+    Canvas(Modifier.fillMaxWidth().height(132.dp).semantics{contentDescription=label}){
+        val shift=shimmer*size.width
+        val brush=androidx.compose.ui.graphics.Brush.linearGradient(listOf(surface,highlight,surface),
+            androidx.compose.ui.geometry.Offset(shift,0f),androidx.compose.ui.geometry.Offset(shift+size.width*.55f,size.height))
+        repeat(3){i->
+            drawRoundRect(brush,androidx.compose.ui.geometry.Offset(0f,i*44.dp.toPx()),
+                androidx.compose.ui.geometry.Size(size.width*(1f-i*.16f),32.dp.toPx()),androidx.compose.ui.geometry.CornerRadius(10.dp.toPx()))
         }
     }
 }

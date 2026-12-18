@@ -74,6 +74,17 @@ internal fun zippleBookingTime(value:String):String? = try {
     val tables=d?.rows("tables").orEmpty().filter{it.optString("kind")!="pickup"}
     val zones=d?.rows("zones").orEmpty()
     val selected=tables.find{it.optString("id")==tableId}
+    if(d!=null){
+        var area by remember(site){mutableStateOf("")}
+        val currentArea=area.takeIf{a->zones.any{it.optString("id")==a}}.orEmpty()
+        Text(t("Tables par zone","Tables by area"),style=MaterialTheme.typography.titleLarge)
+        if(zones.isNotEmpty())DiningFilterRail(listOf("" to t("Toutes","All"))+zones.map{it.optString("id") to it.optString("name")},currentArea,allowed){area=it}
+        DiningTables(tables.filter{currentArea.isBlank()||it.optString("zone_id")==currentArea},en,tableId,allowed){x->
+            tableId=x.getString("id")
+            zoneId=if(x.isNull("zone_id"))"" else x.optString("zone_id")
+            seats=x.optInt("seats",4).toString()
+        }
+    }
     FloorChoice(t("Table à configurer","Table to configure"),tables.map{it.optString("id") to it.optString("label")},tableId,allowed){id->
         val x=tables.first{it.optString("id")==id};tableId=id;zoneId=if(x.isNull("zone_id"))"" else x.optString("zone_id");seats=x.optInt("seats",4).toString()
     }

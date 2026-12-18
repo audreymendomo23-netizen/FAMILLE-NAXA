@@ -77,7 +77,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     }
     val online=rememberZippleConnectivity()
     var snapshotVerified by remember(draftScope,session.token,online){mutableStateOf(false)}
-    suspend fun load(){try{val result=api.call(session,site,"snapshot") as? JSONObject;require(session.permits(site));snapshot=result;snapshotVerified=result?.optJSONObject("mode")!=null}catch(c:CancellationException){throw c}catch(e:Exception){snapshotVerified=false;if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}}
+    var initialLoad by remember(draftScope,session.token,online){mutableStateOf(online)}
+    suspend fun load(){try{val result=api.call(session,site,"snapshot") as? JSONObject;require(session.permits(site));snapshot=result;snapshotVerified=result?.optJSONObject("mode")!=null}catch(c:CancellationException){throw c}catch(e:Exception){snapshotVerified=false;if(!canManage||(e is ZippleHttpException&&e.status in listOf(401,403)))snapshot=null;throw e}finally{initialLoad=false}}
     suspend fun loadErp(){erp=api.call(session,site,"erp_snapshot") as? JSONObject}
     fun run(block:suspend ()->Unit){if(!online){message=tr("Connexion requise pour confirmer","Connection required for confirmation");return};if(busy||!session.permits(site))return;busy=true;message="";scope.launch{
         try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}
@@ -397,11 +398,11 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             }else{
                 Text(tr("Caisse ouverte","Cash session open"))
                 if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCash(api,session,site,snapshot?.rows("tables").orEmpty(),cash,en,canCashWrite){load()}}
-                Text(tr("Règlement déjà reçu, aucun débit API.","Payment already received, no API charge."))
-                listOf("cash","mtn_momo","orange_money","bank","card").forEach{method->OutlinedButton(enabled=canCashWrite,onClick={cashMethod=method;cashRef=""}){Text((if(cashMethod==method)"✓ " else "")+method)}}
+                Text(tr("Enregistrez uniquement un règlement reçu. Aucun débit ne sera effectué.","Record only a payment already received. No money will be debited."))
+                DiningFilterRail(listOf("cash" to tr("Espèces","Cash"),"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money","bank" to tr("Banque","Bank"),"card" to tr("Carte","Card")),cashMethod,canCashWrite){method->cashMethod=method;cashRef=""}
                 if(cashMethod!="cash")OutlinedTextField(cashRef,{cashRef=it.take(160)},label={Text(tr("Référence","Reference"))})
                 val payable=snapshot?.rows("orders").orEmpty().filter{it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))}
-                Text(tr("Commandes à encaisser","Orders awaiting payment")+" : "+payable.size+" · "+payable.sumOf{it.optLong("total_xaf")}+" FCFA")
+                DiningAmount(tr("Commandes à encaisser","Orders awaiting payment")+" · "+payable.size,if(payable.all{it.optString("total_xaf").toLongOrNull()!=null})payable.sumOf{it.optLong("total_xaf")} else null)
                 OutlinedTextField(cashSearch,{cashSearch=it.take(100)},label={Text(tr("Rechercher une commande à encaisser","Search order to collect"))},modifier=Modifier.fillMaxWidth())
                 val visible=payable.filter{it.optString("number").contains(cashSearch.trim(),ignoreCase=true)||it.optString("id").contains(cashSearch.trim(),ignoreCase=true)}
                 if(visible.isEmpty())Text(tr("Aucune commande correspondante.","No matching order."))
@@ -442,7 +443,8 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }
         else->{
             val current=snapshot
-            if(current==null){Text(tr("Droits métier non confirmés. Consultez Abonnement.","Business rights unconfirmed. See Subscription."))}
+            if(current==null&&initialLoad&&online&&message.isBlank()){if(android.animation.ValueAnimator.areAnimatorsEnabled())DiningLoading(en) else Text(tr("Chargement","Loading"))}
+            else if(current==null){Text(tr("Droits métier non confirmés. Consultez Abonnement.","Business rights unconfirmed. See Subscription."))}
             else if(current.isNull("mode")){Text(tr("Configurer l'établissement sur le Web.","Configure the site on Web."))}
             else{
                 Text(tr("Nouvelle commande","New order"),style=MaterialTheme.typography.titleMedium)

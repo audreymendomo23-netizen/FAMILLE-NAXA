@@ -39,10 +39,15 @@ internal fun ZippleNativeServicePerformance(api:ZippleBusiness,session:Session,s
  var error by remember{mutableStateOf("")}
  var busy by remember{mutableStateOf(false)}
  val scope=rememberCoroutineScope()
- Text(tr("Performance du service","Service performance"))
- OutlinedTextField(value=start,onValueChange={start=it;result=null},label={Text(tr("Début AAAA-MM-JJ","Start YYYY-MM-DD"))})
- OutlinedTextField(value=end,onValueChange={end=it;result=null},label={Text(tr("Fin AAAA-MM-JJ","End YYYY-MM-DD"))})
+ Text(tr("Performance du service","Service performance"),style=MaterialTheme.typography.headlineSmall)
+ val ranges=listOf(today,today.minusDays(6),today.withDayOfMonth(1))
+ val period=if(end==today.toString())ranges.indexOfFirst{it.toString()==start}.toString() else ""
+ DiningFilterRail(listOf("0" to tr("Jour","Day"),"1" to tr("7 jours","7 days"),"2" to tr("Mois en cours","This month")),period,!busy){
+     start=ranges[it.toInt()].toString();end=today.toString();result=null
+ }
+ OutlinedTextField(enabled=!busy,value=start,onValueChange={start=it;result=null},label={Text(tr("Début AAAA-MM-JJ","Start YYYY-MM-DD"))})
+ OutlinedTextField(enabled=!busy,value=end,onValueChange={end=it;result=null},label={Text(tr("Fin AAAA-MM-JJ","End YYYY-MM-DD"))})
  Button(enabled=!busy,onClick={busy=true;error="";scope.launch{try{result=api.call(session,site,"pilotage",JSONObject().put("start",start).put("end",end)) as? JSONObject}catch(c:CancellationException){throw c}catch(_:Exception){error=tr("Période ou opération non confirmée","Period or operation unconfirmed")}finally{busy=false}}}){Text(tr("Calculer","Calculate"))}
- result?.let{r->Text(tr("Satisfaction par poste","Satisfaction by station"));Text(tr("Notes de 4 ou 5 sur 5. Moins de 10 avis : échantillon insuffisant.","Ratings of 4 or 5 out of 5. Fewer than 10 reviews: insufficient sample."));if(r.rows("post_feedback").isEmpty())Text(tr("Aucun avis par poste.","No station reviews."));r.rows("post_feedback").forEach{x->Text(x.optString("post_label",x.optString("post"))+" · "+x.optString("average_rating")+"/5 · "+x.optInt("review_count")+" "+tr("avis","reviews")+" · "+x.optString("satisfaction_pct")+"%");if(!x.optBoolean("sufficient_sample"))Text(tr("Échantillon insuffisant","Insufficient sample"))};r.rows("service_team").forEach{x->Text(x.optString("login_id")+" · "+x.optInt("completed_orders")+" "+tr("commandes servies (participation)","served orders (participation)")+" · "+x.optInt("handed_lines")+" "+tr("lignes remises","lines handed over"))};Text(tr("Les volumes ne constituent pas un classement.","Counts are not a ranking."))}
+ result?.let{r->Text(tr("Satisfaction par poste","Satisfaction by station"));Text(tr("Notes de 4 ou 5 sur 5. Moins de 10 avis : échantillon insuffisant.","Ratings of 4 or 5 out of 5. Fewer than 10 reviews: insufficient sample."));if(r.rows("post_feedback").isEmpty())Text(tr("Aucun avis par poste.","No station reviews."));r.rows("post_feedback").forEach{x->DiningRating(x,en)};r.rows("service_team").forEach{x->Text(x.optString("login_id")+" · "+x.optInt("completed_orders")+" "+tr("commandes servies (participation)","served orders (participation)")+" · "+x.optInt("handed_lines")+" "+tr("lignes remises","lines handed over"))};Text(tr("Les volumes ne constituent pas un classement.","Counts are not a ranking."))}
  if(error.isNotBlank())Text(error)
 }

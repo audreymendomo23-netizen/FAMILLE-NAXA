@@ -41,7 +41,7 @@ import org.json.JSONArray
     }
     bill?.let{b->
         Text(tr("Total : ","Total: ")+b.optLong("total_xaf")+" FCFA")
-        Text(tr("Reste à régler : ","Outstanding: ")+b.optLong("unpaid_xaf")+" FCFA")
+        DiningAmount(tr("Reste à régler","Outstanding"),b.optString("unpaid_xaf").toLongOrNull())
         val orders=b.rows("orders")
         val payable=orders.filter{it.optString("status")=="served"&&it.optString("payment_status")=="unpaid"&&!it.optBoolean("settled")}
         orders.forEach{o->
@@ -69,7 +69,7 @@ import org.json.JSONArray
         }
         if(canCash&&cash.isNotBlank()){
             val amount=payable.filter{it.optString("id") in selected}.sumOf{it.optLong("total_xaf")}
-            Text(tr("Total sélectionné : ","Selected total: ")+amount+" FCFA")
+            DiningAmount(tr("Total sélectionné","Selected total"),amount.toLong())
             FloorChoice(tr("Moyen reçu","Payment received"),listOf("cash","mtn_momo","orange_money","bank","card").map{it to it},method,enabled){method=it;reference=""}
             if(method!="cash")OutlinedTextField(reference,{reference=it.take(160)},label={Text(tr("Référence externe","External reference"))},enabled=enabled)
             Button(enabled=enabled&&selected.isNotEmpty()&&amount in 1L..2147483647L&&payable.count{it.optString("id") in selected}==selected.size&&(method=="cash"||reference.trim().length>=4),onClick={run{
