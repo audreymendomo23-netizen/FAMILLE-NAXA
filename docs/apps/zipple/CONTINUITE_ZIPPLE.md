@@ -1,3 +1,8 @@
+## 18/12/2026 — Requalification complète relancée sans attendre
+
+- Candidat `8d064a542690a4f445a45d4cddc31d6c7cba6726` : [matrice des 13 suites et agrégation des 179](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50188626358). Les quatre campagnes associées sont également confirmées par GitHub sur ce même SHA : `50188626583`, `50188626417`, `50188626305`, `50188626353`. Pas de filtre de ciblage ni déploiement ZippLe.
+- La [relance Android précédente](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50187315678/job/154775417307) a de nouveau confirmé la revue Room ; elle a atteint la page « Mon profil », mais son champ de modification n'est pas devenu utilisable dans le délai du test. La création de zone est plus loin et n'a pas été atteinte sur cette tentative. Le nouveau passage permettra de distinguer le défaut reproductible d'un écart intermittent, sans perdre les autres preuves.
+
 ## 18/12/2026 — Poste Web confirmé ; nouveau point Android isolé
 
 - Sur `25751606`, [opérations Web vertes](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50185839751/job/154770425113), avec marqueur de resynchronisation hors ligne. Sur [Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50185839751/job/154770425143), revue du conflit confirmée, reprise Room ordonnée validée, approbation RH franchie. Nouvel arrêt au clic « Créer la zone » après saisie du nom, avant preuve d'appel serveur. Cause probable : visibilité du bouton avec le clavier ouvert ; pas de preuve d'un rejet métier.
