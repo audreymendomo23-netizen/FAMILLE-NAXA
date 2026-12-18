@@ -1,3 +1,9 @@
+## 18/12/2026 — Android 8/9, reprise de la saisie caisse
+
+- [Échec caisse](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50199286523/job/154816324523) après connexion, ouverture de la caisse, choix de l’addition et saisie du nom. Réponse snapshot HTTP 200. Arrêt en environ deux secondes pendant la saisie de la quantité initiale, avant envoi du règlement ; le détail de l’exception Compose n’est pas publié par le runner. Les huit autres lots sont verts.
+- Candidat `2588ed57697dee40159cf01c1405375cbf59baa7` : champs de caisse adressés par identifiant stable, valeur saisie vérifiée, fin de saisie native avant passage au champ ou bouton suivant. Validation serveur, contrôles de solde et absence de doublon conservés. Un échec ultérieur expose le type de l’erreur sans données de session.
+- [Relance des neuf recettes](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962). Pas de recette globale avant 9/9 et verrou vert sur ce même SHA. Aucun changement en production.
+
 ## 18/12/2026 — Android segmenté : 7/9, correctif de saisie
 
 - [Deuxième passe](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50195019007) : profil, support, RH, ERP, additions, livraison et fidélité réussis. Caisse arrêtée avant authentification sur « Se connecter » ; tables arrêtées au bouton « Créer un point de commande ». Aucun verdict métier sur ces deux lots lors de cette passe.
