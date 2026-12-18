@@ -1,3 +1,8 @@
+## 18/12/2026 — Neuf recettes Android indépendantes avant relance globale
+
+- Nouveau candidat `1f6d38b8fa1df119d1b7e4617462824661117e3a`, branche de recette `work/zipple-android-segments-20261218`, [campagne segmentée 50189666848](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50189666848). Neuf jobs parallèles : caisse, ERP/revue hors ligne, Profil, support/notifications internes, RH, salles/réservations, transfert/additions, fidélité/QR, livraison. Chaque job dispose de son propre environnement local, compte, émulateur et données. Les tests UI et les vérifications serveur/SQL sont conservés ; un marqueur du segment exact est requis pour obtenir un succès. L’ancien parcours intégré reste disponible.
+- Ne lancer aucune nouvelle qualification globale avant les neuf succès et le contrôle final Android sur le même SHA. Le run global 50188626358 était déjà lancé avant cette consigne et ne constitue pas le verdict du découpage. Aucun changement du code produit ou déploiement dans cette passe.
+
 ## 18/12/2026 — Analyse transversale des échecs Android métier
 
 Six arrêts confirmés dans les journaux de la même longue recette : caisse principale (149227416198), entrée Mon profil par le menu (149241086983), clic Approuvé RH (150007614661), abandon après vérification (154763060020), Créer la zone (154770425143), puis édition de Mon profil après navigation réussie (154775417307). Ne pas confondre les deux arrêts Profil. Sur 154770425143, caisse, revue Room et reprise de file, profil et approbations RH ont été franchis avant l'arrêt de zone. 154775417307 confirme de nouveau la revue Room et atteint la page Profil, mais n'atteint pas la zone. Il ne permet pas de conclure sur le correctif zone.
