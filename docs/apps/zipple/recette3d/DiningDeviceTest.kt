@@ -3,7 +3,9 @@ package cm.naxa.zipple
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
@@ -22,15 +24,21 @@ class DiningDeviceTest {
         val device=InstrumentationRegistry.getInstrumentation()
         val shot=checkNotNull(device.uiAutomation.takeScreenshot())
         File(device.targetContext.filesDir,"$name.png").outputStream().use{shot.compress(Bitmap.CompressFormat.PNG,100,it)}
-        return shot
+        if(name=="commande"||name=="sombre")return shot
+        // Compare only the center of the rendering surface, excluding controls and status bars.
+        val w=shot.width
+        val h=shot.height
+        val crop=Bitmap.createBitmap(shot,w/4,h*29/100,w/2,h*17/100)
+        File(device.targetContext.filesDir,"mesh-$name.png").outputStream().use{crop.compress(Bitmap.CompressFormat.PNG,100,it)}
+        return crop
     }
     @Test fun volumeAndDraftAreIndependent(){
         val qty=mutableIntStateOf(0)
         val dark=mutableStateOf(false)
         ui.setContent{
             MaterialTheme(colorScheme=DiningInk.scheme(dark.value),typography=diningType){
-                Surface{
-                    Column{
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(16.dp)){
                         Text("Catalogue de test",style=MaterialTheme.typography.headlineLarge)
                         val library=rememberDiningLibrary()
                         library?.model("Ndolé")?.let{DiningPreview("Ndolé",it,false)}
@@ -56,7 +64,7 @@ class DiningDeviceTest {
         ui.onNodeWithText("Zoom +").performClick()
         assertFalse(top.sameAs(photo("zoom")))
         ui.onNodeWithText("Recentrer").performClick()
-        photo("retour")
+        assertTrue(initial.sameAs(photo("retour")))
         ui.onNodeWithText("Retour à la carte").performClick()
         ui.runOnIdle{assertEquals(1,qty.intValue);dark.value=true}
         photo("sombre")

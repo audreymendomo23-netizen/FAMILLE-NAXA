@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -62,6 +63,34 @@ internal class DiningLibrary(private val entries:Map<String,DiningModel>){
     return library
 }
 
+// A surface of revolution for the porcelain, independent of the ordered product.
+private val rim = arrayOf(
+    0f to -.024f,.31f to -.024f,.49f to -.023f,.56f to -.017f,
+    .62f to .005f,.69f to .052f,.735f to .068f,.749f to .064f,
+    .75f to .053f,.72f to .025f,.57f to -.058f,.39f to -.083f,0f to -.084f
+)
+private const val slices=72
+private fun porcelain(out:FloatBuffer){
+    for(r in 1 until rim.size){
+        val dr=rim[r].first-rim[r-1].first
+        val dy=rim[r].second-rim[r-1].second
+        fun put(index:Int,j:Int){
+            val angle=j*2*Math.PI/slices
+            val c=kotlin.math.cos(angle).toFloat()
+            val s=kotlin.math.sin(angle).toFloat()
+            val (radius,height)=rim[index]
+            // Negative red is reserved for the dish material, never a product.
+            out.put(radius*c).put(height).put(radius*s)
+            out.put(-1f).put(radius).put(height)
+            out.put(-dy*c).put(dr).put(-dy*s)
+        }
+        for(j in 0 until slices){
+            put(r-1,j);put(r,j);put(r,j+1)
+            put(r-1,j);put(r,j+1);put(r-1,j+1)
+        }
+    }
+}
+
 private fun geometry(context:Context,model:DiningModel):FloatBuffer {
     val bytes=context.assets.open("dining/"+model.key+".zmesh").use{it.readBytes()}
     val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
@@ -71,7 +100,7 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
         val size=input.readUnsignedShort()
         require(count>3 && size in 3..60000 && size%3==0)
         val points=FloatArray(count*6){if(it%6<3)input.readShort()/16000f else input.readUnsignedByte()/255f}
-        val out=ByteBuffer.allocateDirect(size*9*4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+        val out=ByteBuffer.allocateDirect((size+(rim.size-1)*slices*6)*9*4).order(ByteOrder.nativeOrder()).asFloatBuffer()
         repeat(size/3){
             val a=input.readUnsignedShort()*6
             val b=input.readUnsignedShort()*6
@@ -84,6 +113,7 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
             }
         }
         require(out.position()>0 && input.read()==-1)
+        porcelain(out)
         out.flip()
         out
     }
@@ -111,16 +141,44 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
             program=glCreateProgram()
             val vs=shader(GL_VERTEX_SHADER,"""
                 attribute vec3 pos; attribute vec3 pigment; attribute vec3 normal;
-                uniform mat4 mvp; uniform mat4 world; varying mediump vec3 tint;
+                uniform mat4 mvp; uniform mat4 world;
+                varying mediump vec3 tint;
+                varying mediump vec3 localPoint;
+                varying mediump float plate;
                 void main(){
                   vec3 n=normalize((world*vec4(normal,0.)).xyz);
                   float light=abs(dot(n,normalize(vec3(-0.4,0.8,0.55))));
                   float shine=pow(abs(dot(n,normalize(vec3(-0.3,0.4,1.0)))),18.);
-                  tint=pigment*(0.50+0.62*light)+vec3(0.11*shine);
+                  localPoint=pos;
+                  plate=step(pigment.r,-0.5);
+                  tint=pigment*(0.63+0.62*light)+vec3(0.12*shine);
+                  if(plate>0.5){
+                    float contact=smoothstep(.23,.61,pigment.g);
+                    tint=vec3(.99,.97,.92)*(.77+.23*contact)*(.86+.15*light)+.09*shine;
+                    if(pigment.g>.70&&pigment.g<.725)tint=vec3(.12,.23,.39);
+                  }
                   gl_Position=mvp*vec4(pos,1.);
                 }
             """)
-            val fs=shader(GL_FRAGMENT_SHADER,"precision mediump float; varying mediump vec3 tint; void main(){gl_FragColor=vec4(tint,1.);}")
+            val fs=shader(GL_FRAGMENT_SHADER,"""
+                precision mediump float;
+                varying mediump vec3 tint;
+                varying mediump vec3 localPoint;
+                varying mediump float plate;
+                float grain(vec3 p){
+                  vec3 q=fract(floor(p)*vec3(.1031,.11369,.13787));
+                  q+=dot(q,q.yzx+3.17);
+                  return fract((q.x+q.y)*q.z);
+                }
+                void main(){
+                  vec3 rgb=tint;
+                  if(plate<0.5){
+                    float textureValue=.6*grain(localPoint*86.)+.4*grain(localPoint*157.);
+                    rgb*=.76+.48*textureValue;
+                  }
+                  gl_FragColor=vec4(rgb,1.);
+                }
+            """)
             glAttachShader(program,vs);glAttachShader(program,fs)
             glLinkProgram(program);glDeleteShader(vs);glDeleteShader(fs)
             glGetProgramiv(program,GL_LINK_STATUS,status,0);check(status[0]!=0){glGetProgramInfoLog(program)}
@@ -144,12 +202,12 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
         if(program==0)return
         val pose=camera
         glUseProgram(program)
-        glClearColor(.97f,.98f,1f,1f);glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT)
+        glClearColor(.90f,.93f,.98f,1f);glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT)
         Matrix.setIdentityM(world,0)
         Matrix.translateM(world,0,0f,0f,-2.15f/pose.zoom)
         Matrix.rotateM(world,0,pose.pitch,1f,0f,0f)
         Matrix.rotateM(world,0,pose.angle,0f,1f,0f)
-        Matrix.translateM(world,0,0f,-.16f,0f)
+        Matrix.translateM(world,0,0f,-.09f,0f)
         Matrix.multiplyMM(mvp,0,projection,0,world,0)
         glUniformMatrix4fv(transform,1,false,mvp,0);glUniformMatrix4fv(rotation,1,false,world,0)
         glDrawArrays(GL_TRIANGLES,0,mesh.limit()/9)
@@ -209,7 +267,7 @@ private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView
                     failed->Text(if(en)"3D unavailable" else "Vue 3D indisponible")
                     ready==null->LinearProgressIndicator(Modifier.fillMaxWidth())
                     else->{
-                        AndroidView(factory={c->DishView(c,ready){failed=true}.also{view=it}},modifier=Modifier.fillMaxWidth().aspectRatio(1.12f))
+                        AndroidView(factory={c->DishView(c,ready){failed=true}.also{view=it}},modifier=Modifier.fillMaxWidth().aspectRatio(1.12f).testTag("dining-volume"))
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){
                             TextButton(onClick={view?.move(turn=-30f)}){Text(if(en)"Left" else "Gauche")}
                             TextButton(onClick={view?.move(turn=30f)}){Text(if(en)"Right" else "Droite")}
