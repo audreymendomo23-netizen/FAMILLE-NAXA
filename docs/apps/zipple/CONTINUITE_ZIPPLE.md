@@ -1,5 +1,42 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 18/12/2026 · Refonte immersive ZIPPLE — qualification ouverte
+
+Branche `work/zipple-immersion-20261218`, issue de `133e00fb`. Cette passe porte sur la présentation Android et l'accès QR. Aucune fusion dans main, migration distante, diffusion d'APK, publication ou transaction réelle. Les preuves antérieures restent rattachées à leurs candidats.
+
+### Décisions et points de reprise
+
+- [Analyse des vidéos et des branches](qualification-immersive/DECISIONS.md), [registre des parcours](immersion/parcours.csv), [études individuelles](immersion/index.html), [états](qualification-immersive/etats.csv), [recettes](qualification-immersive/recettes.csv).
+- 33 destinations Compose identifiées, 69 opérations de gestion et 24 études complémentaires. Les six variantes génériques par étude n'épuisent pas les états de permissions, de formulaires et de transactions. Vérifier notamment les transferts de matières et de préparations, qui ont des noms d'actions proches.
+- Palette institutionnelle, Manrope sous OFL, entrée professionnelle, accès rapide, filtres, portions, stocks affichés, postes de production, sélecteur de salle par zone, caisse, additions, satisfaction et revue hors connexion. Le sélecteur de tables ne reconstitue pas la géométrie d'une salle. Les droits sont ceux du candidat d'origine.
+- [Ressources photo](immersion/ressources.csv) et [illustrations volumiques](qualification-immersive/modeles.csv). La scène native GLES 2 utilise les illustrations procédurales ZIPPLE pour 67 libellés normalisés. Elle est optionnelle dans le catalogue professionnel et n'émet aucune commande. Ce n'est pas une validation de la fidélité des plats. Les boissons de marque ne sont pas modélisées par défaut.
+- Carte QR, volet de panier, options et retour à la ligne, rotation, zoom, vue de dessus pour les scènes compatibles, séparation, réassemblage et repli. Les composants ne disposent pas tous d'un visuel. Le plafond préexistant de six références de scène demeure. Une sortie de scène ne doit ni envoyer ni confirmer une opération.
+- Le ticket GrillaD reprend le travail de `68562e00`, sans écraser la passerelle ZIPPLE plus récente. Le contrôle de consentement limite les entrées et sépare les identifiants. La route est raccordée dans le code de la passerelle de référence. Vérifier l'activation effective de la RPC, les droits Premium et la disponibilité du partenaire sur l'environnement autorisé avant toute promotion.
+
+### Résultats rattachés à la révision
+
+- [Revue initiale](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50313148636) et [contrôle après séparation des deux avoirs](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50314368677). Deux assertions historiques vérifiaient le style imposé par Material You et la position de la condition de quantité. Les nouvelles assertions contrôlent la charte de marque, la projection des droits et les deux bornes du compteur. Les tests métier restent actifs.
+- [Premier échec émulateur](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50314590632). Le repli était affiché à la place de la scène. Après changement du conditionnement des maillages et des shaders, [quatre tests Android 35 réussis](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50315859060) sur `2d0f69c9`. Le déclencheur exact du premier repli n'a pas été isolé. Le relevé gfxinfo postérieur à la fermeture du processus ne mesure pas la fluidité.
+- [Vidéo QR](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50315859149) sur `2d0f69c9`. La démo de deux assiettes vérifie le prix par ligne et le total de 8 400 FCFA, les options et la conservation du panier jusqu'à la perte forcée du contexte. Les pixels réassemblés et recentrés correspondent respectivement aux captures de dessus et de départ. Aucun prix de démonstration n'est inscrit comme tarif commercial.
+- [Passerelle, QR et compilation](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50316246513) sur `f965dd7c`. Les 31 tests locaux de passerelle et de séparation sont passés. La passerelle de test ne donne pas de preuve de l'état hébergé.
+- [Analyse des projections](qualification-immersive/projections.csv). Les 30 maillages sont non coplanaires, avec quatre projections différentes et un retour à la projection initiale. Le contrôle géométrique retrouve 79 796 faces non dégénérées sur 80 912 triangles source. Le chargeur ignore les faces sans surface. Cette mesure sur CPU ne renseigne pas sur les fréquences GPU.
+
+### Dernier candidat produit d19887b8
+
+- [Android et QR](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50317132803) réussis. Les 55 tests du studio et 31 tests de passerelle ont réussi. Le paquet de 83 références a passé les contrôles. Les [quatre scans génériques](qualification-immersive/scans.csv) et leurs textures correspondent aux huit empreintes attendues.
+- Les 126 captures des études ont 126 empreintes différentes. Le contrôle de débordement a parcouru six variantes sur 320 et 390 pixels. Les 174 captures navigateur, dont 88 vues professionnelles sur fixtures, sont distinctes des maquettes. Ne pas interpréter le résultat comme une validation esthétique.
+- [Android 35 et vidéo](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50317132763) réussis, 4 tests. La scène illustrative de ndolé a maintenant une assiette volumétrique et un grain de surface. La rotation, la vue de dessus et le zoom changent les pixels de la zone 3D hors boutons. Le recentrage donne exactement l'image initiale. Le compteur est conservé au retour. Le résultat ne démontre pas que la forme du ndolé est commercialement fidèle. Aucun relevé gfxinfo exploitable après la sortie du processus.
+- Arrêt précis de la passe sur les trois tâches réussies, sans validation indépendante finale. Conserver ce candidat pour la comparaison visuelle et les essais physiques. Le changement documentaire suivant n'altère pas le produit.
+
+### Réserves de clôture
+
+1. Faire qualifier indépendamment les maquettes par parcours avant extension. Vérifier les claviers, le retour, les très grands caractères, TalkBack, le thème sombre et la conservation des formulaires. Les maquettes génériques et les écrans de démo n'ont pas valeur d'approbation.
+2. Vérifier configuration Solo, Équipe et Multisite, habilitations, séparation Restaurant, Restaurant-Bar et Snack-Bar, caisse et postes simultanés sur comptes autorisés. Rapprocher les modifications de la branche de notifications avant fusion. Navigation 3 et transitions partagées ne sont pas qualifiées sur le candidat SDK 35.
+3. Raccorder et contrôler le parcours invité Android de bout en bout, les six scènes, le niveau Ultra et le mode Lite. Obtenir les références autorisées des établissements pour chaque plat, portion, contenant et variante. Aucun modèle générique n'est à présenter comme scan.
+4. Exécuter les recettes interactives connectées, notamment les règlements partagés, la reprise d'envoi et l'isolation GrillaD. Vérifier les preuves de droits, le hors ligne et les refus serveur.
+5. Qualifier appareils physiques, mémoire, chauffe, temps d'ouverture et fréquence réelle, puis comparer les rendus filmés aux maquettes. La clôture globale demeure ouverte.
+
+
 ## 17/12/2026 · Contre-audit préalable au test physique groupé
 
 Le laboratoire du serveur de notification est vert (file, enrôlement, acquisition unique, FCM intercepté et typage), sans déploiement ni push. À qualifier : liaison Android au bon site et téléphone, commande jusqu’à réception et révocation. Les anciennes réserves RH, panier et synchro doivent être vérifiées sur le candidat final, sans réutiliser les résultats Web comme preuve Android. [Audit par blocage : causes, contradictions, correctifs proposés et tests de passage](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/blob/10560ef28da1defec1c1a0dcf9b309b4bd678cfb/docs/qualification/AUDIT_BLOCAGES_AVANT_TEST_PHYSIQUE_2026-12-17.md). **Documentation seulement : aucun correctif produit, aucune relance et aucun changement de production.**

@@ -47,7 +47,7 @@ Le cœur liquide n'est pertinent qu'en présence d'un favori persistant. Les ani
 
 ## Moteurs de rendu
 
-Le rendu QR reste WebGL. Les scènes réutilisent les buffers et les protections contre la perte du contexte. Le catalogue contient 83 références illustratives. Les quatre noms autorisés de scans observés sont croissant, pomme, mangue et citron. Cette liste ne démontre ni la présence des fichiers texture et maillage ni une correspondance commerciale. Le chemin de repli doit laisser la commande possible.
+Le rendu QR reste WebGL. Les scènes réutilisent les buffers et les protections contre la perte du contexte. Le catalogue contient 83 références illustratives. Les quatre noms autorisés de scans observés sont croissant, pomme, mangue et citron. Le contrôle des quatre maillages et des quatre textures retrouve les huit empreintes SHA-256 du manifeste. Les textures font 768 × 768 pixels. Ce sont des références génériques ambientCG sous CC0, sans correspondance commerciale certifiée. Le chemin de repli doit laisser la commande possible.
 
 Pour Android, OpenGL ES 2 sur GLSurfaceView évite une dépendance supplémentaire et utilise les mêmes coordonnées et couleurs de la bibliothèque procédurale interne. Le maillage est indexé, compressé sans nouvelle compression photographique et chargé à la demande. Le contrôle SHA-256 précède le décodage. La caméra utilise une matrice de perspective. Les objets ne déclenchent aucune transaction. Le plafond est de 60 000 indices par fichier. Les appareils signalés à faible mémoire conservent la saisie classique.
 
@@ -60,3 +60,10 @@ La première revue de connexion a montré deux photographies identiques et a mot
 Les rapports de contraste calculés sont de 15,50 pour le blanc sur bleu nuit, 5,60 pour le texte #101828 sur orange et 13,40 pour le bleu nuit sur glacier. Les variantes du registre sont des cibles de conception. Les mesures de contraste sur photographie, TalkBack, les changements de police, les petits téléphones et le mode sombre exigent encore des vérifications en situation.
 
 La matrice de 222 recettes croise six univers et 37 contrôles. Une preuve de démo ne valide aucune vente réelle. La recette partenaire exige deux établissements, au moins deux vendeurs, les refus et l'expiration du ticket, le contrôle Premium, la séparation des montants, les annulations et une reprise sans doublon. Le serveur déployé et sa fonction de délivrance de ticket n'ont pas été modifiés.
+
+
+## Revue des modèles
+
+Le [registre des scans](scans.csv) distingue les 2 996 triangles des quatre scans de la bibliothèque de modèles procéduraux. Les coordonnées, indices et empreintes ont été contrôlés. La vérification numérique de la caméra est reproduite avec `python3 docs/apps/zipple/qualification-immersive/volumes.py`. Elle ne certifie pas la finition visuelle.
+
+Pour les transferts, les quatre étapes de demande, décision, expédition et réception avaient initialement les mêmes intitulés sur les matières et les préparations. L'index les distingue à présent. Le contrôle de quantité sur Android s'effectue dans un composant isolé. La rotation du ndolé illustre une transformation géométrique. La texture et le relief du véritable plat restent à acquérir et à faire valider par l'établissement.
