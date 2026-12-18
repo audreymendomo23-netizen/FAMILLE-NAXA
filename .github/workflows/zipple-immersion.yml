@@ -1,0 +1,119 @@
+name: ZIPPLE · Immersion Android et QR
+on:
+  push:
+    branches: [work/zipple-immersion-20261218]
+    paths:
+      - 'docs/apps/zipple/immersion/**'
+      - '.github/workflows/zipple-immersion.yml'
+      - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
+      - 'apps/web/zipple/**'
+      - 'scripts/zipple/build-dining-reference.py'
+      - 'apps/android/zipple/**'
+      - 'docs/apps/zipple/n2-n5/refonte-site-design*'
+      - 'docs/apps/zipple/n2-n5/refonte-own-preferences*'
+      - 'docs/apps/zipple/n2-n5/refonte-experience-context*'
+      - 'docs/apps/zipple/n2-n5/refonte-guest-browser.test.mjs'
+      - 'docs/apps/zipple/n2-n5/refonte-partner-boundary.test.mjs'
+      - 'docs/apps/zipple/n2-n5/refonte-table-collaboration*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-settlement*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-admission*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy*'
+      - 'docs/apps/zipple/n2-n5/refonte-collaboration-recovery*'
+      - 'docs/apps/zipple/n2-n5/business-gateway*.mjs'
+      - '.github/workflows/zipple-refonte-guest-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest-studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/apps/zipple/n1/prepare-ci-npm.mjs web
+      - run: bash docs/apps/zipple/n1/ci-npm-install.sh workspace @famille/zipple-web
+      - name: Guest composer contract tests
+        run: |
+          node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/GuestStudio.test.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-guest-studio.cjs"})'
+          node --test /tmp/zipple-guest-studio.cjs
+          node --test docs/apps/zipple/n2-n5/refonte-partner-boundary.test.mjs
+      - name: Verify approved pinned reference photography (offline)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, hashlib
+          root = pathlib.Path('apps/web/zipple')
+          out = root / 'public/zipple-dining'
+          approved = json.loads((root/'src/business/dining-reference-catalog.json').read_text())['references']
+          rows = json.loads((out/'index.json').read_text())['references']
+          expected = {r['id']:r for r in approved}
+          assert len(rows) == len(expected) == len(approved)
+          assert {r['id'] for r in rows} == set(expected)
+          for row in rows:
+              item = expected[row['id']]
+              assert all(row[k] == item[k] for k in ('file','author','license','aliases'))
+              sha = row['sha256']
+              assert re.fullmatch(r'[0-9a-f]{64}', sha)
+              name = row['id'] + '-' + sha[:16] + '.webp'
+              assert row['path'] == '/zipple-dining/' + name
+              data = (out/name).read_bytes()
+              assert 0 < len(data) == row['bytes'] <= 350000
+              assert hashlib.sha256(data).hexdigest() == sha
+              assert data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+          print(f'{len(rows)} approved local photos verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-dining-photo-pack
+          path: apps/web/zipple/public/zipple-dining/
+          if-no-files-found: warn
+      - name: Build only (no deployment)
+        run: node scripts/zipple/cloudflare-pages-build.mjs
+        env:
+          VITE_ZIPPLE_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1
+          VITE_ZIPPLE_BUSINESS_API_URL: https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+
+      - name: Real isolated Chromium demo at six viewport sizes
+        run: |
+          bash docs/apps/zipple/n1/ci-npm-install.sh tools playwright@1.51.1
+          node "$RUNNER_TEMP/zipple-ci-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          (cd apps/web/zipple && ../../../node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 --strictPort) > /tmp/zipple-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node -e 'require("esbuild").buildSync({entryPoints:["apps/web/zipple/src/business/ExperienceVisualFixture.tsx"],bundle:true,platform:"node",format:"cjs",loader:{".css":"empty"},outfile:"/tmp/zipple-experience-visual.cjs"})'
+          node /tmp/zipple-experience-visual.cjs
+          node docs/apps/zipple/immersion/check.cjs
+          node docs/apps/zipple/n2-n5/refonte-guest-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zipple-qr-browser-proof
+          path: zipple-browser-proof/
+          if-no-files-found: warn
+          retention-days: 7
+
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and test Android candidate (no deployment)
+        run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
