@@ -4,7 +4,10 @@ import {illustrativeModel,makeModel,modelIsFood,type ModelKey} from "./DiningMod
 import {loadApprovedScans,loadDiningScan,scanSourceFor} from "./DiningScanMesh";
 export type SceneCard={id:string;name:string;photo:string|null;cutout?:string|null;referencePath?:string|null;model?:ModelKey|null};
 type V=[number,number,number];type C=[number,number,number];
-const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y+uLift,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;float y=.88*p.y-.475*p.z;float z=.475*p.y+.88*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
+const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uPitch;uniform float uSpread;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y+uLift,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;
+p.xz+=vec2(uSpread,0.);
+float y=cos(uPitch)*p.y-sin(uPitch)*p.z;
+float z=sin(uPitch)*p.y+cos(uPitch)*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55*cos(uPitch)/.88)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
 const shaderFS=`precision mediump float;uniform sampler2D uTex;uniform vec3 uColor;uniform float uPhoto;uniform float uGloss;uniform float uGrain;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 n=normalize(vNormal);vec3 l=normalize(vec3(-.55,.95,.65));float diffuse=abs(dot(n,l));float rim=pow(max(0.,1.-abs(n.z)),3.);float highlight=pow(max(0.,abs(dot(n,normalize(l+vec3(0.,.35,1.))))),22.)*uGloss;float noise=(hash(floor(vWorld*92.))-.5)*uGrain;vec3 base=max(vec3(.01),uColor+noise);float fill=.24*max(0.,dot(n,normalize(vec3(.8,.45,-.3))));float bounce=.12*max(0.,n.y);vec3 lit=base*(.32+.63*diffuse+fill+bounce)+vec3(1.,.91,.72)*highlight*.55+vec3(.68,.82,1.)*rim*.075;lit=pow(max(lit,vec3(0.)),vec3(.85));vec4 tex=texture2D(uTex,vUV);if(uPhoto>.5&&tex.a<.12)discard;vec3 scanLight=tex.rgb*clamp(.76+.30*diffuse+.10*fill+.07*bounce,.78,1.12)+vec3(.99,.96,.87)*highlight*.045;vec3 finalColor=uPhoto>1.5?scanLight:uPhoto>.5?tex.rgb:lit;gl_FragColor=vec4(finalColor,uPhoto>.5?tex.a:1.);}`;
 export function sceneSlots(count:number,mode:string):V[]{
  const n=Math.min(6,Math.max(0,count));return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):mode==="grill"?[Math.cos(i*2*Math.PI/n)*1.05,.49,Math.sin(i*2*Math.PI/n)*.78] as V:[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
@@ -30,7 +33,7 @@ export function scenePalette(mode:string):{background:C;table:C}{
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
- let disposed=false,angle=0,zoom=1,lift=0,frame=0,renderFrame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let pitch=.495,spread=0;let disposed=false,angle=0,zoom=1,lift=0,frame=0,renderFrame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  const shaders:WebGLShader[]=[],textures:WebGLTexture[]=[],buffers:WebGLBuffer[]=[],images:HTMLImageElement[]=[];let program:WebGLProgram|null=null;
  const destroy=()=>{if(disposed)return;disposed=true;scanAbort.abort();for(const url of scanUrls)URL.revokeObjectURL(url);scanUrls.clear();cancelAnimationFrame(frame);cancelAnimationFrame(renderFrame);resizeObserver?.disconnect();canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
  let resizeObserver:ResizeObserver|undefined;
@@ -40,6 +43,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  function compile(type:number,source:string){const sh=gl.createShader(type);if(!sh)throw Error("SHADER");shaders.push(sh);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error("SHADER");return sh;}
  program=gl.createProgram();if(!program)throw Error("PROGRAM");gl.attachShader(program,compile(gl.VERTEX_SHADER,shaderVS));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,shaderFS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("PROGRAM");gl.useProgram(program);
  const position=gl.getAttribLocation(program,"aPosition"),uv=gl.getAttribLocation(program,"aUV"),normal=gl.getAttribLocation(program,"aNormal");
+ const uPitch=gl.getUniformLocation(program,"uPitch"),uSpread=gl.getUniformLocation(program,"uSpread");
  const uAngle=gl.getUniformLocation(program,"uAngle"),uZoom=gl.getUniformLocation(program,"uZoom"),uAspect=gl.getUniformLocation(program,"uAspect"),uColor=gl.getUniformLocation(program,"uColor"),uPhoto=gl.getUniformLocation(program,"uPhoto"),uTex=gl.getUniformLocation(program,"uTex"),uGloss=gl.getUniformLocation(program,"uGloss"),uGrain=gl.getUniformLocation(program,"uGrain"),uLift=gl.getUniformLocation(program,"uLift");
  const buffer=gl.createBuffer();if(!buffer)throw Error("BUFFER");buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(uv);gl.enableVertexAttribArray(normal);
  gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -81,9 +85,12 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  recording=false;
  function render(){
   if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);
+  gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);gl.uniform1f(uPitch,pitch);gl.uniform1f(uSpread,0);
   for(const m of stage)draw(m.vertices,m.color,undefined,m.gloss,m.grain);
-  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad")){const h=mode==="salad"?.25:mode==="chef"?.12:.32,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
+  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];
+    gl.uniform1f(uLift,lift+spread*(i%3)*.32);
+    gl.uniform1f(uSpread,spread*((i%3)-1)*.34);
+    const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad")){const h=mode==="salad"?.25:mode==="chef"?.12:.32,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
   canvas.dataset.gpuGeometryBytes=String(cachedBytes);canvas.dataset.gpuUploads=String(uploads-before);canvas.dataset.drawCalls=String(drawCalls);canvas.dataset.frameCount=String(++frameCount);canvas.dataset.cpuRenderMs=String(Math.round((performance.now()-start)*100)/100);
  }
  function requestRender(){if(disposed||renderFrame||frame)return;renderFrame=requestAnimationFrame(()=>{renderFrame=0;render()})}
@@ -123,6 +130,9 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  });
  function animateArrival(){if(reduced||!cards.length){render();return}const start=performance.now();const tick=(now:number)=>{if(disposed)return;const p=Math.min(1,(now-start)/280);lift=.25*(1-p)**3;render();if(p<1)frame=requestAnimationFrame(tick);else{lift=0;frame=0}};frame=requestAnimationFrame(tick)}
  animateArrival();
- return {draw:(a:number,z:number)=>{angle=Number.isFinite(a)?a%360:0;zoom=Number.isFinite(z)?Math.min(1.4,Math.max(.7,z)):1;requestRender()},dispose:destroy};
+ return {draw:(a:number,z:number,elevation=.495,separation=0)=>{
+   pitch=Number.isFinite(elevation)?Math.min(Math.PI/2,Math.max(.16,elevation)):.495;
+   spread=Number.isFinite(separation)?Math.min(1,Math.max(0,separation)):0;
+   angle=Number.isFinite(a)?a%360:0;zoom=Number.isFinite(z)?Math.min(1.4,Math.max(.7,z)):1;requestRender()},dispose:destroy};
  }catch(e){destroy();throw e}
 }

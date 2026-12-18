@@ -41,10 +41,12 @@ import java.time.Instant
  OutlinedButton(enabled=!busy,onClick={run{load();if(configuration)loadConfig()}}){Text(tr("Actualiser les postes","Refresh stations"))}
  val lines=data?.rows("lines").orEmpty();fun station(l:JSONObject)=l.optString("substation_label").takeUnless{it.isBlank()||it=="null"}?:l.optString("post")
  if(data!=null){
- Text(tr("Reçues","Received")+" · "+lines.count{it.optString("state")=="received"}+" / "+tr("En préparation","Preparing")+" · "+lines.count{it.optString("state")=="preparing"}+" / "+tr("Prêtes","Ready")+" · "+lines.count{it.optString("state")=="ready"})
+ DiningStationCounts(lines,en){filter=it}
  OutlinedTextField(search,{search=it.take(100)},label={Text(tr("Rechercher une préparation","Search preparation"))},modifier=Modifier.fillMaxWidth())
- Text(tr("État de préparation","Preparation status"));listOf("active" to tr("Actives","Active"),"all" to tr("Toutes","All"),"received" to tr("Reçues","Received"),"preparing" to tr("En préparation","Preparing"),"ready" to tr("Prêtes","Ready"),"served" to tr("Servies","Served")).forEach{(k,label)->OutlinedButton(onClick={filter=k},enabled=filter!=k){Text(label)}}
- Text(tr("Poste de préparation","Preparation station"));(listOf("all" to tr("Tous","All"))+lines.map{station(it)}.filter{it.isNotBlank()}.distinct().map{it to it}).forEach{(k,label)->OutlinedButton(onClick={postFilter=k},enabled=postFilter!=k){Text(label)}}
+ Text(tr("État de préparation","Preparation status"))
+ DiningFilterRail(listOf("active" to tr("Actives","Active"),"all" to tr("Toutes","All"),"received" to tr("Reçues","Received"),"preparing" to tr("En préparation","Preparing"),"ready" to tr("Prêtes","Ready"),"served" to tr("Servies","Served")),filter){filter=it}
+ Text(tr("Poste de préparation","Preparation station"))
+ DiningFilterRail((listOf("all" to tr("Tous","All"))+lines.map{station(it)}.filter{it.isNotBlank()}.distinct().map{it to it}),postFilter){postFilter=it}
  OutlinedButton(onClick={search="";filter="active";postFilter="all"}){Text(tr("Réinitialiser les filtres","Reset filters"))}
  }
  val visible=lines.filter{l->val state=l.optString("state");(filter=="all"||(if(filter=="active")state in listOf("received","preparing","ready") else state==filter))&&(postFilter=="all"||station(l)==postFilter)&&listOf("number","name").any{l.optString(it).contains(search.trim(),ignoreCase=true)}}

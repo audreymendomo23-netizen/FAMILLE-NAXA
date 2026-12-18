@@ -39,7 +39,7 @@ private data class NativeTender(val method:String="cash",val amount:String="",va
  d?.rows("cash_sessions")?.forEach{c->OutlinedButton(enabled=!busy,onClick={cash=c.optString("id")}){Text((if(cash==c.optString("id"))"✓ " else "")+c.optString("label"))}}
  d?.rows("orders")?.forEach{o->OutlinedButton(enabled=!busy,onClick={order=o.optString("id");qty=emptyMap();amount="";result=null}){Text((if(order==o.optString("id"))"✓ " else "")+"#"+o.optString("number")+" · "+o.optLong("balance_xaf")+" FCFA")}}
  if(active!=null){
-  Text(tr("Reste à régler","Outstanding")+" : "+active.optLong("balance_xaf")+" FCFA")
+  DiningAmount(tr("Reste à régler","Outstanding"),active.optString("balance_xaf").toLongOrNull())
   if(active.isNull("split_mode"))listOf("items","amount","mixed").forEach{m->OutlinedButton(enabled=!busy,onClick={mode=m}){Text((if(mode==m)"✓ " else "")+when(m){"items"->tr("Articles et quantités","Items and quantities");"amount"->tr("Montant libre","Amount");else->tr("Paiement complet multi-moyens","Complete multi-method payment")})}}
   if(effective=="mixed"){
    val methods=listOf("cash","mtn_momo","orange_money","bank","card")
@@ -53,7 +53,7 @@ private data class NativeTender(val method:String="cash",val amount:String="",va
    OutlinedButton(enabled=!busy&&tenders.size<5,onClick={tenders=tenders+NativeTender()}){Text(tr("Ajouter un règlement","Add payment"))}
    val total=tenders.sumOf{it.amount.toLongOrNull()?:0L};val refs=tenders.filter{it.method!="cash"}.map{it.method+":"+it.reference.trim()}
    val valid=tenders.size in 2..5&&tenders.all{x->x.amount.toLongOrNull()?.let{it in 1..2147483647L}==true&&(x.method=="cash"||x.reference.trim().length>=4)}&&refs.distinct().size==refs.size&&total==active.optLong("total_xaf")
-   Text(tr("Total des règlements","Payment total")+" : "+total+" FCFA")
+   DiningAmount(tr("Total des règlements","Payment total"),total.toLong())
    Button(enabled=!busy&&restored.isSuccess&&pending==null&&cash.isNotBlank()&&active.isNull("split_mode")&&valid,onClick={run{val arr=JSONArray();tenders.forEach{x->arr.put(JSONObject().put("method",x.method).put("amount_xaf",x.amount.toLong()).put("reference",if(x.method=="cash")JSONObject.NULL else x.reference.trim()))};val body=JSONObject().put("cash_id",cash).put("order_id",order).put("tenders",arr).put("local_action","cash_record_mixed");val p=body.toString() to UUID.randomUUID().toString();vault.savePendingSplit(pendingScope,p.first,p.second);pending=p;send(p)}}){Text(tr("Confirmer le paiement complet reçu","Confirm complete payment received"))}
   }else{
   OutlinedTextField(payer,{payer=it.take(80)},label={Text(tr("Personne ou groupe","Person or group"))},singleLine=true,keyboardOptions=KeyboardOptions(imeAction=ImeAction.Done),keyboardActions=done,modifier=Modifier.testTag("zipple-split-payer"))

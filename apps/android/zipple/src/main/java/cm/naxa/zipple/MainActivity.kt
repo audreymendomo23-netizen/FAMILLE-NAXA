@@ -87,7 +87,7 @@ class MainActivity:FragmentActivity(){
  val panelWidth=if(session!=null&&unlocked)1000.dp else 570.dp
  val outerPadding=if(screenWidth<360)8.dp else 18.dp
  val innerPadding=if(screenWidth<360)12.dp else 24.dp
- val navy=Color(0xFF142744);val orange=Color(0xFFC1490A)
+
  val current=session
  LaunchedEffect(current?.member){biometricEnabled=current?.member?.let{biometricPrefs.enabled(it)}?:false;unlockedByPin=false}
  LaunchedEffect(current,unlocked){ZippleSyncSession.current=if(unlocked)current else null;if(unlocked&&current!=null)ZippleSyncSession.schedule(context)}
@@ -105,7 +105,7 @@ class MainActivity:FragmentActivity(){
    TextButton(onClick={signOut(current)}){Text(tr("Déconnexion","Sign out"))}
   }
  }
- MaterialTheme(colorScheme=zippleExperienceColors(context,dark)){
+ MaterialTheme(colorScheme=DiningInk.scheme(dark),typography=diningType){
  Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background){
  Box(Modifier.fillMaxSize().clipToBounds()){
  Box(Modifier.fillMaxSize().drawWithContent{themeContent.record{this@drawWithContent.drawContent()};drawLayer(themeContent)}){
@@ -124,9 +124,10 @@ class MainActivity:FragmentActivity(){
    }
   }
  }else{
- Image(painterResource(R.drawable.zipple_restaurant_bar),contentDescription=null,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxSize(),alpha=if(dark)0.62f else 1f)
- Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(horizontal=outerPadding).padding(top=88.dp,bottom=if(unlocked)88.dp else outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center){
- Surface(modifier=Modifier.widthIn(max=panelWidth).fillMaxWidth(),shape=RoundedCornerShape(13.dp),color=MaterialTheme.colorScheme.surface.copy(alpha=if(dark)0.94f else 0.88f),tonalElevation=0.dp){
+ val coverHeight=(LocalConfiguration.current.screenHeightDp*.36f).dp.coerceIn(110.dp,360.dp)
+ Image(painterResource(zippleHeroPhoto()),contentDescription=null,contentScale=ContentScale.Crop,modifier=Modifier.fillMaxWidth().height(coverHeight),alpha=if(dark)0.72f else 1f)
+ Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(top=coverHeight-64.dp,bottom=outerPadding),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Top){
+ Surface(modifier=Modifier.widthIn(max=panelWidth).fillMaxWidth(),shape=RoundedCornerShape(topStart=32.dp,topEnd=32.dp),color=MaterialTheme.colorScheme.surface,tonalElevation=0.dp){
  Column(Modifier.padding(innerPadding),verticalArrangement=Arrangement.spacedBy(14.dp)){
  if(session==null)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Start){TextButton(onClick={en=!en}){Text(if(en)"FR" else "EN")}}
  if(session==null){
@@ -182,7 +183,8 @@ class MainActivity:FragmentActivity(){
    }else if(themeJob?.isActive!=true)dark=!dark
   }
  }
- if(splash)ZippleSplash{ splash=false }
+ LaunchedEffect(busy,online){if(!busy||!online)splash=false}
+ if(splash&&busy)ZippleSplash{ splash=false }
  }
  }
  }
@@ -217,10 +219,3 @@ internal object ZippleStartupTimeline{
  val context=LocalContext.current
  return remember(context){context.resources.getIdentifier("zipple_hero_hd","drawable",context.packageName).takeIf{it!=0}?:R.drawable.zipple_restaurant_bar}
 }
-
-/** Android ALPHA visual mandate: Material You takes precedence, branded fallback for API 26–30. */
-@Composable internal fun zippleExperienceColors(context:android.content.Context,dark:Boolean):ColorScheme =
- if(android.os.Build.VERSION.SDK_INT>=31){
-  if(dark)dynamicDarkColorScheme(context)else dynamicLightColorScheme(context)
- }else if(dark)darkColorScheme(primary=Color(0xFFFFAB72),secondary=Color(0xFFC1490A),background=Color(0xFF0B1629),surface=Color(0xFF172B46))
- else lightColorScheme(primary=Color(0xFFC1490A),secondary=Color(0xFF142744),background=Color(0xFFE4EBF2),surface=Color(0xFFF9FAFC),onPrimary=Color.White)

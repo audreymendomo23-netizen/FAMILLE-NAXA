@@ -262,12 +262,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             val workspaceScroll=remember(renderRoute,session.member,site,session.token){androidx.compose.foundation.ScrollState(0)}
             val routeLabel=destinations.firstOrNull{it.id==renderRoute.id}?.label?:tr("Accueil","Home")
             Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { val frame=zippleMotionFrame(entrance.value,backMotion.value,!ZIPPLE_NAV3_HOST&&android.animation.ValueAnimator.areAnimatorsEnabled());alpha=frame.alpha;scaleX=frame.scale;scaleY=frame.scale;translationY=frame.offsetDp.dp.toPx() }.semantics { paneTitle=routeLabel }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-    Card(colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),modifier=Modifier.fillMaxWidth()){
-        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
-            if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().heightIn(min=84.dp,max=144.dp).aspectRatio(3f).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
-            Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else if(confirmedContext?.space=="snack_bar")"Snack-Bar" else if(confirmedContext?.space=="restaurant")"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(title,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
-            Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Surface(color=MaterialTheme.colorScheme.surface,modifier=Modifier.fillMaxWidth()){
+        Column(Modifier.padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp*.31f).dp.coerceIn(110.dp,320.dp)).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
+            Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else if(confirmedContext?.space=="snack_bar")"Snack-Bar" else if(confirmedContext?.space=="restaurant")"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurface)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(if(tab=="home")title else routeLabel,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onSurface,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
+            Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurface)
         }
     }
     if(focusOptions.size>1){
@@ -303,25 +303,21 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 specialistHeading!=null->specialistHeading.second
                 else->tr("Consultez vos informations et tâches attribuées.","Find your information and assigned tasks.")
             })
-            // Bento hierarchy, driven only by already authorized destinations.
-            val essentials=primary.filter{it.id!="home"&&it.id!="profile"}.take(3)
-            essentials.firstOrNull()?.let{d->
-                Card(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=96.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)){
-                    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(tr("À portée de main","At your fingertips"),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer);ZippleDestinationIcon(d.id,true)}
-                        Text(d.label,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
-                    }
+            val essentials=primary.filter{it.id!="home"&&it.id!="profile"}
+            val quick=essentials.firstOrNull{it.id=="orders"&&activeFocus in listOf("","service")}?:essentials.firstOrNull()
+            quick?.let{d->
+                val sale=d.id=="orders"
+                Button(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=58.dp),
+                    colors=if(sale)ButtonDefaults.buttonColors(containerColor=DiningInk.sale,contentColor=DiningInk.ink) else ButtonDefaults.buttonColors()){
+                    Text(if(sale)tr("Nouvelle commande","New order") else d.label,style=MaterialTheme.typography.titleMedium)
                 }
             }
-            BoxWithConstraints(Modifier.fillMaxWidth()){
-                val remaining=essentials.drop(1)
-                if(maxWidth<320.dp){
-                    Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=80.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){ZippleDestinationIcon(d.id,false);Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
-                    }
-                }else{
-                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                        remaining.forEach{d->OutlinedCard(onClick=d.action,modifier=Modifier.weight(1f).heightIn(min=96.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){ZippleDestinationIcon(d.id,false);Text(d.label,style=MaterialTheme.typography.titleMedium)}}}
+            FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){
+                essentials.filter{it.id!=quick?.id}.forEach{d->
+                    OutlinedButton(onClick=d.action,modifier=Modifier.heightIn(min=48.dp)){
+                        ZippleDestinationIcon(d.id,false)
+                        Spacer(Modifier.width(8.dp))
+                        Text(d.label)
                     }
                 }
             }
@@ -452,25 +448,24 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 Text(tr("Nouvelle commande","New order"),style=MaterialTheme.typography.titleMedium)
                 if(!online)Text(tr("Panier local : prix et stock à vérifier à la reconnexion.","Local basket: prices and stock must be checked on reconnect."))
                 if(draftUncertain){Text(tr("Commande précédente à vérifier avec le personnel. Aucun renvoi automatique.","Previous order requires staff verification. No automatic resend."));OutlinedButton(enabled=online&&!busy&&session.permits(site),onClick={try{draftVault.clearOrderDraft(draftScope);cart=emptyMap();orderKey=UUID.randomUUID().toString();tableSession="";draftUncertain=false}catch(_:Exception){message=tr("Brouillon non effacé","Draft not cleared")}}){Text(tr("Après vérification, abandonner le brouillon","After verification, discard draft"))}}
-                listOf("counter","takeaway","table").forEach{c->OutlinedButton(enabled=canOrderDraft,onClick={persistCart(cart,c);tableSession=""}){Text((if(channel==c)"✓ " else "")+when(c){"counter"->tr("Comptoir","Counter");"takeaway"->tr("À emporter","Takeaway");else->tr("À table","Table")})}}
+                DiningFilterRail(listOf("counter" to tr("Comptoir","Counter"),"takeaway" to tr("À emporter","Takeaway"),"table" to tr("À table","Table")),channel,canOrderDraft){c->persistCart(cart,c);tableSession=""}
                 if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canOrderWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
                 val items=current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
                 val visibleItems=items.filter{i->listOf("name","category","post").any{i.optString(it).contains(menuSearch.trim(),ignoreCase=true)}}
                 if(visibleItems.isEmpty())Text(tr("Aucun produit correspondant.","No matching product."))
                 visibleItems.forEach{i->
-                    val id=i.optString("id");val count=cart[id]?:0;Text(i.optString("name")+" · "+i.optLong("price_xaf")+" FCFA")
-                    FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-                        OutlinedButton(enabled=canOrderDraft&&count>0,onClick={persistCart(cart+(id to (count-1)))}){Text("−")}
-                        Text(count.toString(),modifier=Modifier.padding(top=14.dp))
-                        OutlinedButton(enabled=canOrderDraft&&count<minOf(1000,i.optInt("available_qty")),onClick={persistCart(cart+(id to (count+1)))}){Text("+")}
+                    val id=i.optString("id")
+                    key(id){
+                        DiningQuantity(i.optString("name"),i.optString("price_xaf").toLongOrNull(),cart[id]?:0,
+                            minOf(1000,i.optInt("available_qty")),canOrderDraft,en){next->persistCart(cart+(id to next))}
                     }
                 }
                 val selected=items.filter{(cart[it.optString("id")]?:0)>0}
                 val unavailable=cart.keys.filter{id->items.none{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}
                 unavailable.forEach{id->Text(tr("Un article du brouillon est indisponible ou sa quantité a changé.","A draft item is unavailable or its quantity has changed."));OutlinedButton(enabled=canOrderDraft,onClick={persistCart(cart-id)}){Text(tr("Retirer l’article indisponible","Remove unavailable item"))}}
                 if(selected.isNotEmpty()){Text(tr("Récapitulatif du panier","Cart summary"));selected.forEach{i->val id=i.optString("id");Text(i.optString("name")+" × "+(cart[id]?:0)+" · "+(i.optLong("price_xaf")*(cart[id]?:0))+" FCFA")};OutlinedButton(enabled=canOrderDraft,onClick={persistCart(emptyMap())}){Text(tr("Vider le panier","Clear cart"))}}
-                Text(tr("Total indicatif","Estimated total")+" : "+selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)}+" FCFA")
+                DiningAmount(tr("Total indicatif","Estimated total"),if(unavailable.isEmpty()&&selected.all{it.optString("price_xaf").toLongOrNull()!=null})selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)} else null)
                 Button(enabled=canOrderWrite&&selected.isNotEmpty()&&cart.keys.all{id->items.any{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}&&(channel!="table"||tableSession.isNotBlank()),onClick={run{
                     require(ZippleSyncSession.current===session&&session.permits(site));draftVault.saveOrderDraft(draftScope,ZippleOrderDraftPolicy.encode(ZippleOrderDraft(cart,channel,orderKey,System.currentTimeMillis(),true)));draftUncertain=true
                     val lines=JSONArray();selected.forEach{val id=it.optString("id");lines.put(JSONObject().put("item_id",id).put("qty",cart[id]))}
