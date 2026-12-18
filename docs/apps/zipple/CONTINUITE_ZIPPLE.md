@@ -1,3 +1,8 @@
+## 18/12/2026 — Caisse Android validée ; contrôle ERP relancé
+
+- [Android sur `2588ed57`](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962) : huit lots verts, dont la [caisse](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962/job/154823438380), avec les règlements fractionnés et le contrôle SQL de non-duplication. Le [lot ERP](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201385962/job/154823438288) s’est arrêté à l’attente du code local après l’appui sur « Se connecter », sans atteindre les contrôles ERP. Les huit autres lots et la passe précédente franchissaient ce point. Relance des seuls jobs en échec sur le même SHA, sans modification ni assertion assouplie. Recette globale encore bloquée.
+- Recettes complémentaires : [Web hors ligne](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201962811) et [droits/collaboration](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50201962768) vertes. Elles utilisent les mêmes sources applicatives, avec deux filtres CI adaptés sur une branche QA. Aucune production touchée.
+
 ## 18/12/2026 — Android 8/9, reprise de la saisie caisse
 
 - [Échec caisse](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50199286523/job/154816324523) après connexion, ouverture de la caisse, choix de l’addition et saisie du nom. Réponse snapshot HTTP 200. Arrêt en environ deux secondes pendant la saisie de la quantité initiale, avant envoi du règlement ; le détail de l’exception Compose n’est pas publié par le runner. Les huit autres lots sont verts.
