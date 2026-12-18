@@ -1,7 +1,7 @@
 name: ZIPPLE Bulk 5 P2 — isolated Web PWA durability
 on:
   push:
-    branches: [work/zipple-refonte-experiences-metier-20261208]
+    branches: [work/zipple-refonte-experiences-metier-20261208, qa/zipple-web-collaboration-20261218]
     paths:
       - 'docs/apps/zipple/BULK6_FINAL_GATE.md'
       - 'apps/web/zipple/src/guest-offline.ts'
