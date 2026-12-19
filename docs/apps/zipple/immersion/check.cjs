@@ -37,6 +37,22 @@ const fs=require('node:fs')
    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
    await p.locator('article').screenshot({path:'zipple-browser-proof/design/service-'+i+'.png'})
  }
+ const views=['navigation','navigation-nuit','recherche','recherche-vide','operations','operations-vide','postes-restaurant','postes-snack','postes-bar','postes-attente']
+ for(const width of [320,360,412]){
+   await p.setViewportSize({width,height:800})
+   for(const view of views){
+     await p.goto('file://'+__dirname+'/navigation.html?view='+view+'#'+view)
+     await p.evaluate(()=>document.fonts.ready)
+     const state=await p.evaluate(()=>({overflow:document.body.scrollWidth>innerWidth,text:document.querySelector('main').innerText}))
+     assert(!state.overflow && state.text.length>20,view+' '+width)
+     if(view.startsWith('postes-')){
+       assert.equal(state.text.includes('Bar'),view==='postes-bar')
+       assert.equal(state.text.includes('Comptoir'),view==='postes-snack')
+     }
+     if(width===360)await p.screenshot({path:'zipple-browser-proof/design/'+view+'.png',fullPage:true})
+   }
+ }
+ console.log(views.length,'professional studies at three widths')
  console.log(ids.length,'studies',errors)
  assert.deepEqual(errors,[])
  }finally{await browser.close()}

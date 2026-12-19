@@ -1,0 +1,56 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZIPPLE · Études de navigation professionnelle</title>
+<style>
+@font-face{font-family:M;src:url(../../../../apps/android/zipple/src/main/res/font/manrope_regular.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(../../../../apps/android/zipple/src/main/res/font/manrope_bold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#e8effa;font:15px M,sans-serif;color:#101828}
+main{margin:auto;max-width:430px;min-height:100svh;padding:38px 18px 24px;display:flex;flex-direction:column;background:#fff;--navy:#0e224d;--tint:#e8effa;--base:white;--light:#40516b}
+.night{--navy:#bdd2ff;--tint:#20385b;--base:#0d1b33;--light:#d2dfef;background:var(--base);color:white}
+h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px;margin:10px 0 24px}h2{font-size:24px;margin:4px 0 18px}h3{font-size:17px}
+header,nav,.row,section{display:flex;align-items:center;gap:12px}header{letter-spacing:2px;font-weight:bold;color:var(--navy);margin:0 6px 18px}header:before{content:"";width:9px;height:9px;background:#f56202;border-radius:50%}
+svg{height:22px;width:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.row{min-height:56px;padding:0 14px;border-radius:40px;color:var(--navy);font-weight:700;font-size:14px}
+.row span:last-child{margin-left:auto}.selected{background:var(--tint)}.child{margin-left:12px;font-weight:400}
+.search{border:1px solid #64748b;border-radius:36px;display:flex;gap:12px;align-items:center;min-height:56px;padding:0 17px;color:var(--light);margin-bottom:16px}
+.search b{margin-left:auto;font-size:13px;color:var(--navy)}
+small{display:block;margin:8px 12px 12px;font-size:13px;font-weight:bold;color:var(--light)}
+nav{margin:auto -12px 0;justify-content:space-around;padding-top:20px;gap:0}
+nav div{display:grid;gap:5px;place-items:center;width:25%;font-size:12px;color:var(--navy)}
+nav i{display:grid;place-items:center;width:60px;height:32px;border-radius:30px}
+.active{background:var(--navy);color:var(--base)}
+.sheet{background:linear-gradient(#697282,#525c72);padding:0;justify-content:flex-end}
+aside{background:#fff;border-radius:28px 28px 0 0;padding:12px 20px 40px;min-height:48svh}
+aside:before{display:block;content:"";background:#64748b;width:38px;height:4px;border-radius:9px;margin:0 auto 28px}
+aside small{margin:12px 0 4px}aside h3{padding-bottom:16px;border-bottom:1px solid #e8effa}
+section{gap:4px;flex-wrap:wrap;margin:0 0 24px}section b{padding:12px 14px;border-radius:26px;background:var(--tint);font-size:13px}
+section b:first-child{background:var(--navy);color:var(--base)}p{line-height:1.6;color:var(--light);margin:4px 0 14px}
+</style>
+<main></main>
+<script>
+const target=document.querySelector("main"), page=location.hash.slice(1)
+const paths={
+ home:'M3 11L12 3l9 8v10H3Z M9 21V13h6v8',orders:'M5 3h14v19l-4-2-3 2-3-2-4 2Z M9 8h6M9 13h5',
+ prep:'M2 19h20M4 16a8 8 0 0 1 16 0ZM12 8V5M10 5h4',cash:'M2 5h20v14H2Z M2 10h20M6 15h3',
+ table:'M3 6h18v9H3ZM6 15v5m12-5v5',people:'M14 21a6 6 0 0 0-12 0M8 4a4 4 0 1 0 .01 0M15 5a4 4 0 0 1 0 7m2 3q5 0 5 6',
+ find:'M16 16l6 6M10 2a8 8 0 1 0 .01 0',help:'M2 4h20v13H9l-5 4v-4H2ZM7 9h10M7 13h6'}
+const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const search=q=>'<div class="search">'+icon('find')+(q||'Rechercher un espace')+(q?'<b>Effacer</b>':'')+'</div>'
+const row=(k,title,state='',symbol='')=>'<div class="row '+state+'">'+icon(k)+title+'<span>'+symbol+'</span></div>'
+const bar=active=>'<nav>'+['Accueil','Commandes','Prépa.','Caisse'].map((t,i)=>'<div><i class="'+(i===active?'active':'')+'">'+icon(['home','orders','prep','cash'][i])+'</i>'+t+'</div>').join('')+'</nav>'
+let content='<header>ZIPPLE</header>'
+if(page==='navigation-nuit')target.className='night'
+if(page.startsWith('operations')){
+ target.className='sheet'
+ content='<aside><h2>Opérations</h2>'+search(page.endsWith('vide')?'xyz':'receptionner')+
+ (page.endsWith('vide')?'<p>Aucune opération correspondante.</p>':'<small>Contrôles ERP</small><h3>Contrôler et réceptionner</h3><small>Achats et inventaires</small><h3>Réceptionner une commande</h3><small>Transferts de matières</small><h3>Réceptionner le transfert</h3>')+'</aside>'
+}else if(page.startsWith('recherche')){
+ content+=search('equipe')+(page.endsWith('vide')?'<p>Aucun résultat</p>':'<small>Équipe et présence</small>'+row('people','Planning','child'))+bar(2)
+}else if(page.startsWith('postes')){
+ content+='<h1>Préparation</h1><section><b>Sous-postes</b><b>Tickets</b><b>Disponibilités</b></section><p>Nom du sous-poste</p><div class="search"></div>'+
+ (page.endsWith('attente')?'<p>Actualisez l’établissement pour vérifier les postes.</p>':'<section><b>'+(page.endsWith('snack')?'Comptoir':'Cuisine')+'</b>'+(page.endsWith('bar')?'<b>Bar</b>':'')+'</section>')+'<p>Capacité simultanée</p><div class="search">1</div>'+bar(2)
+}else{
+ content+=search('')+row('table','Service et commandes','selected','−')+row('table','Tables','child')+row('help','Assistance commandes','child')+
+ row('cash','Caisse et justificatifs','','+')+row('people','Équipe et présence','','+')+row('help','Compte et assistance','','+')+bar(page.endsWith('nuit')?1:-1)
+}
+target.innerHTML=content
+</script></html>
