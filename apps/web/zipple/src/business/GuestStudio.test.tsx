@@ -612,7 +612,9 @@ test("Library photographs do not replace a 3D illustration and venue photography
 
 test("Distinct leafy dishes, seared grill items and fried plantains use bounded volumetric meshes",()=>{
  assert.notDeepEqual(makeModel("ndole")[0].v,makeModel("eru")[0].v)
- for(const k of ["ndole","eru","plantain","sauce","chicken","fish"] as const){
+ assert.notDeepEqual(makeModel("beef")[0].v,makeModel("pork")[0].v)
+ assert.notDeepEqual(makeModel("kondre")[1].v,makeModel("poulet-dg")[1].v)
+ for(const k of ["ndole","eru","plantain","sauce","chicken","fish","beef","pork","kondre","poulet-dg"] as const){
   const meshes=makeModel(k)
   const data=meshes.flatMap(m=>m.v)
   for(let axis=0;axis<3;axis++){

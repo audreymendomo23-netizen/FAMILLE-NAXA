@@ -134,6 +134,30 @@ class DiningDeviceTest {
         ui.runOnIdle{assertEquals("b",chosen);assertEquals("test",points.last().getString("session_id"))}
         photo("points")
     }
+    @Test fun compareFourDishes(){
+        val lines=listOf("Kondré","Poulet DG","Porc braisé","Boeuf").map{it to 1}
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(12.dp)){
+                        Text("Mon panier · Test",style=MaterialTheme.typography.headlineSmall)
+                        BasketScenes(lines,false)
+                    }
+                }
+            }
+        }
+        val link="Voir le plateau en 3D"
+        ui.waitUntil(10000){ui.onAllNodesWithText(link).fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Certains articles",substring=true).assertDoesNotExist()
+        ui.onNodeWithText(link).performClick()
+        ui.waitUntil(10000){ui.onAllNodesWithText("Vue éclatée").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Vue éclatée").performScrollTo()
+        val initial=photo("plats")
+        ui.onNodeWithText("Droite").performClick()
+        assertFalse(initial.sameAs(photo("plats-tour")))
+        ui.onNodeWithText("Retour au panier").performScrollTo().performClick()
+    }
+
     @Test fun trayUsesOnlyKnownModelsAndKeepsQuantities(){
         val lines=listOf("Ndolé" to 2,"Plantains" to 1,"Sans modèle" to 1)
         ui.setContent{

@@ -80,12 +80,50 @@ function leafyDish(x:number,y:number,z:number,coarse:boolean):Mesh[]{
  return result
 }
 
+// Rounded cuts with uneven edges. Illustration only, independent of portions and recipes.
+function cuts(k:"kondre"|"poulet-dg"|"pork"|"beef",x:number,y:number,z:number):Mesh[]{
+ const out:Mesh[]=[]
+ const cut=(cx:number,cy:number,cz:number,w:number,h:number,d:number,yaw:number,color:RGB,seed:number)=>{
+  const v:number[]=[], c=Math.cos(yaw),s=Math.sin(yaw)
+  const round=(t:number)=>Math.sign(t)*Math.pow(Math.abs(t),.64)
+  const at=(i:number,j:number):Vec=>{
+   if(j===0||j===8)return [x+cx,y+cy+(j===0?h:-h),z+cz]
+   const a=(i%18)*Math.PI/9,b=j*Math.PI/8
+   const r=round(Math.sin(b))*(1+.09*Math.cos(5*a+seed)+.047*Math.sin(3*b+7*a))
+   const u=w*r*round(Math.cos(a)),t=d*r*round(Math.sin(a))*(1+.18*Math.cos(a+seed))
+   return [x+cx+c*u-s*t,y+cy+h*(round(Math.cos(b))+.085*r*Math.cos(a*4+seed)),z+cz+s*u+c*t]
+  }
+  for(let j=0;j<8;j++)for(let i=0;i<18;i++){
+   const a=at(i,j),b=at(i+1,j),c1=at(i+1,j+1),d1=at(i,j+1)
+   if(j!==0)tri(v,a,b,c1)
+   if(j!==7)tri(v,a,c1,d1)
+  }
+  out.push({v,color,gloss:k==="kondre"?.38:.24,grain:.6})
+ }
+ if(k==="beef"){
+  cut(0,.106,0,.47,.102,.272,-.32,[.354,.147,.067],1)
+  for(let i=-2;i<=2;i++)cut(i*.13,.195,-i*.04,.015,.012,.18,.25,[.18,.074,.037],i)
+ }else if(k==="pork"){
+  for(let i=0;i<3;i++)cut(.035*Math.sin(i*4),.097+i*.009,(i-1)*.214,.42-i*.04,.089,.119,.14-i*.13,brown[i],i+3)
+ }else{
+  const dg=k==="poulet-dg"
+  const palette:RGB[]=dg?[[.65,.26,.086],[.46,.152,.049],[.79,.37,.118]]:[[.27,.15,.09],[.36,.213,.12],[.3,.17,.09]]
+  out.push(ellipsoid(x,y+.057,z,.5,.053,.387,palette[1],5,.38,.41))
+  const count=dg?10:6
+  for(let i=0;i<count;i++){
+   const a=i*2.4,r=.36*Math.sqrt(i/count)
+   cut(r*Math.cos(a),.15+.12*(1-i/count),.8*r*Math.sin(a),dg?.131:.175,dg?.091:.113,dg?.096:.104,a+.74,palette[i%3],i)
+  }
+ }
+ return out
+}
 export function makeModel(k:ModelKey,x=0,y=0,z=0):Mesh[]{
  const out:Mesh[]=[];const e=(dx:number,dy:number,dz:number,sx:number,sy:number,sz:number,color:RGB,seed=0,grain=.35,gloss=.15,tilt=0)=>out.push(ellipsoid(x+dx,y+dy,z+dz,sx,sy,sz,color,seed,grain,gloss,tilt));
  const swirl=(n:number,col:RGB[],sx:number,sy:number,sz:number)=>{for(let i=0;i<n;i++){const a=i*2.399963,r=.38*Math.sqrt((i+.5)/n);e(r*Math.cos(a),sy*.8+(i%4)*.012,r*Math.sin(a),sx,sy,sz,col[i%col.length],i,.52,.1,a)}};
  switch(k){
  case"ndole":case"eru":return leafyDish(x,y,z,k==="eru");
- case"mbongo":case"koki":case"kondre":case"poulet-dg":{const pal=k==="koki"?gold:k==="mbongo"?[[.17,.11,.07],[.28,.16,.10]] as RGB[]:brown;e(0,.10,0,.54,.15,.39,pal[0],3,.6,.2);swirl(19,pal,.16,.064,.10);break;}
+ case"kondre":case"poulet-dg":case"pork":case"beef":return cuts(k,x,y,z);
+ case"mbongo":case"koki":{const pal=k==="koki"?gold:k==="mbongo"?[[.17,.11,.07],[.28,.16,.10]] as RGB[]:brown;e(0,.10,0,.54,.15,.39,pal[0],3,.6,.2);swirl(19,pal,.16,.064,.10);break;}
  case"fish":{
   e(-.04,.133,0,.5,.13,.206,[.53,.276,.109],1,.52,.28)
   e(-.431,.121,0,.143,.104,.153,[.38,.172,.069],2,.48)
@@ -117,7 +155,7 @@ export function makeModel(k:ModelKey,x=0,y=0,z=0):Mesh[]{
   for(let j=-2;j<=2;j++)e(j*.078,.39-.006*j*j,0,.011,.009,.094,[.29,.091,.026],j,.33,.08,.31)
   break
  }
- case"pork":case"beef":case"soya":for(let i=0;i<(k==="soya"?6:5);i++)e((i-2.5)*.16,.12,(i%2)*.10-.05,.11,.11,.12,brown[i%3],i,.64,.28,.3*i);if(k==="soya")e(0,.04,0,.65,.025,.024,[.69,.52,.30],0,.12,.05);break;
+ case"soya":for(let i=0;i<6;i++)e((i-2.5)*.16,.12,(i%2)*.10-.05,.11,.11,.12,brown[i%3],i,.64,.28,.3*i);e(0,.04,0,.65,.025,.024,[.69,.52,.30],0,.12,.05);break;
  case"shrimp":for(let j=0;j<3;j++)for(let i=0;i<6;i++){const a=i*.54;e((j-1)*.29+.10*Math.cos(a),.085,.1*Math.sin(a)+(j%2)*.08,.064,.065,.064,[.91-i*.035,.43+i*.035,.25+i*.045],i,.25,.3)}break;
  case"plantain":return plantains(x,y,z);
  case"rice":e(0,.10,0,.36,.16,.31,[.9,.86,.72],1,.25,.1);swirl(30,[[.98,.95,.85],[.88,.84,.74]],.07,.026,.025);break;

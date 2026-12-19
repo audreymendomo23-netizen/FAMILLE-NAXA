@@ -93,13 +93,13 @@
     },
     {
       "key": "kondre",
-      "triangles": 5760,
-      "sha256": "b07d51c57b479597011d2026679092dcb9d9a02e11764ce12bf4cf2b222dd4a3"
+      "triangles": 1800,
+      "sha256": "03d266076778a6273565347a1d2519ecd2622f2360b96b3f49ee56c941125ecb"
     },
     {
       "key": "poulet-dg",
-      "triangles": 5760,
-      "sha256": "b07d51c57b479597011d2026679092dcb9d9a02e11764ce12bf4cf2b222dd4a3"
+      "triangles": 2808,
+      "sha256": "c4072f5715ea8510b387a6e43831d7325a041a21caaa89c62a3125af1eea8045"
     },
     {
       "key": "fish",
@@ -113,8 +113,8 @@
     },
     {
       "key": "pork",
-      "triangles": 1440,
-      "sha256": "ccbdfb03579a80d74e43297c8999998ccf26e8f36e9bc7a60ecb2dbac54280eb"
+      "triangles": 756,
+      "sha256": "96bc8d5394aeb0e92ce44e2d17a547ed477024e598fced6179d4708947df2a0a"
     },
     {
       "key": "soya",
@@ -123,8 +123,8 @@
     },
     {
       "key": "beef",
-      "triangles": 1440,
-      "sha256": "ccbdfb03579a80d74e43297c8999998ccf26e8f36e9bc7a60ecb2dbac54280eb"
+      "triangles": 1512,
+      "sha256": "3d807dfae90bbe92022cd9ac0ea6d450c1eb8c60c2b5b3e6437155fc10b1e245"
     },
     {
       "key": "shrimp",

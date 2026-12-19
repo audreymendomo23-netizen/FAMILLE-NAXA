@@ -22,6 +22,7 @@ for item in index["assets"]:
     for axis in range(3):
         assert len({p[axis] for p in points}) > 2
     triangles += m // 3
+assert len({a["sha256"] for a in index["assets"]}) == len(keys), "Duplicate illustration"
 assert set(index["catalog"].values()) == keys
 assert keys.isdisjoint({"wine", "water", "champagne", "whisky", "beer", "soda", "juice"})
 print(len(keys), "illustrations,", triangles, "triangles,", len(index["catalog"]), "aliases")
