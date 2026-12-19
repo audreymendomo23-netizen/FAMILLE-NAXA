@@ -293,6 +293,34 @@ class ProfessionalDirectoryTest{
         capture("paiement")
         ui.runOnIdle{assertEquals(0,calls)}
     }
+    @Test fun accountantReadAndReceipt(){
+        assertTrue(runCatching{pdfProof("not a pdf".toByteArray())}.isFailure)
+        assertEquals(64,pdfProof("%PDF-test".toByteArray()).length)
+        val accountant=Session("test","accountant","org","Test","staff",listOf(Site("A","Test")),Long.MAX_VALUE)
+        var reads=0
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(16.dp).verticalScroll(rememberScrollState())){
+                        DsfPanel(accountant,"A",false,accountant=true){action,body->
+                            assertEquals("dsf_receipt",action)
+                            assertEquals("Normal",body.getString("regime"))
+                            assertFalse(body.has("pdf"))
+                            reads++
+                            org.json.JSONObject().put("revision",0).put("writable",false)
+                        }
+                    }
+                }
+            }
+        }
+        ui.waitUntil(10000){ui.onAllNodes(hasText("Actualiser le suivi des accusés") and isEnabled()).fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Actualiser le suivi des accusés").performScrollTo().performClick()
+        ui.onNodeWithText("Choisir un accusé PDF").performScrollTo()
+        ui.onNodeWithText("Enregistrer cette révision").assertDoesNotExist()
+        ui.runOnIdle{assertEquals(1,reads)}
+        capture("comptable")
+    }
+
     @Test fun fiscalScopeAndOriginals(){
         val owner=Session("test","owner","org","Test","promoteur",listOf(Site("A","Test")),Long.MAX_VALUE)
         assertTrue(canPrepareDsf(owner,"A"))

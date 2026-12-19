@@ -72,7 +72,9 @@ internal fun zippleSpecialistHeading(role:String,en:Boolean):Pair<String,String>
      roleLabels.filterKeys{allowed(it)}.forEach{(r,label)->OutlinedButton(enabled=!busy,onClick={role=r}){Text((if(role==r)"✓ " else "")+label)}}
      Button(enabled=!busy&&d.rows("members").any{it.optString("id")==member}&&allowed(role),onClick={grant(member,role,true)}){Text(t("Attribuer","Assign"))}
     }
-    d.rows("grants").forEach{g->val id=g.optString("member_id");val r=g.optString("role");if(r in roleLabels&&(r!="sales"||d.optString("space")=="restaurant")){Text((d.rows("members").firstOrNull{it.optString("id")==id}?.optString("label")?:id)+" · "+roleLabels[r]);OutlinedButton(enabled=!busy,onClick={grant(id,r,false)}){Text(t("Retirer cette affectation","Revoke assignment"))}}}
+    d.rows("grants").forEach{g->val id=g.optString("member_id");val r=g.optString("role");if(r in roleLabels&&(r!="sales"||d.optString("space")=="restaurant")){Text((d.rows("members").firstOrNull{it.optString("id")==id}?.optString("label")?:id)+" · "+roleLabels[r]);OutlinedButton(enabled=!busy,onClick={grant(id,r,false)}){Text(t("Retirer cette affectation","Revoke assignment"))}
+     if(r=="accountant"&&session.role=="promoteur")key(site,session.token,id){DsfAccess(id,en){body->api.call(session,site,"dsf_access",body)}}
+    }}
     ZippleSpecialistCounts(api,session,site,en,true);ZippleSpecialistReceipts(api,session,site,en,true)
     if(d.optString("space")=="restaurant")key(session.member,session.token,site){ZippleSalesRead(api,session,site,en,true)}
     ZippleFinanceRead(api,session,site,en,true)
@@ -91,7 +93,12 @@ internal fun zippleSpecialistHeading(role:String,en:Boolean):Pair<String,String>
      Text(roleLabels.getValue(r),style=MaterialTheme.typography.titleLarge)
      Text(zippleSpecialistHeading(r,en).second,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
      HorizontalDivider()
-     if(r=="accountant"){ZippleFinanceRead(api,session,site,en)}else if(r=="sales"){key(session.member,session.token,site){ZippleSalesRead(api,session,site,en,false)}}else if(r=="stock"){
+     if(r=="accountant")key(session.token,site,r){
+      var fiscal by remember{mutableStateOf(false)}
+      DiningFilterRail(listOf("balance" to t("Journaux","Journals"),"dsf" to "DSF"),if(fiscal)"dsf" else "balance"){fiscal=it=="dsf"}
+      if(fiscal)DsfPanel(session,site,en,accountant=true){action,body->api.call(session,site,action,body)}
+      else ZippleFinanceRead(api,session,site,en)
+     }else if(r=="sales"){key(session.member,session.token,site){ZippleSalesRead(api,session,site,en,false)}}else if(r=="stock"){
       Text(d.rows("stock").size.toString()+" "+t("articles dans votre périmètre","items in your scope"),style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
       if(d.rows("stock").isEmpty())Text(t("Aucun article enregistré.","No stock items recorded."))
       d.rows("stock").forEach{x->Text(x.optString("name"),style=MaterialTheme.typography.titleMedium);Text((x.optLong("available_milli")/1000.0).toString()+" "+x.optString("unit")+" · "+if(x.optLong("available_milli")<=x.optLong("reorder_milli"))t("Au seuil","At threshold")else t("Disponible","Available"))}
