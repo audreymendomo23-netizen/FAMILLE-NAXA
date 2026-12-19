@@ -625,3 +625,15 @@ test("Distinct leafy dishes, seared grill items and fried plantains use bounded 
   assert.ok(meshes.every(m=>m.color.every(v=>v>=0&&v<=1)))
  }
 })
+
+import {sceneMediaLabel} from "./ImmersivePreview";
+test("venue photos and cutouts override illustrative scans and models",()=>{
+ const card={id:"a",name:"Mangue",photo:null,referencePath:"example.webp"};
+ const assets=["3DMango001"];
+ assert.equal(sceneMediaLabel(card,false,assets,false),"Photo illustrative");
+ assert.equal(sceneMediaLabel(card,true,[],false),"Photo illustrative");
+ assert.equal(sceneMediaLabel(card,true,assets,false),"Scan 3D illustratif");
+ assert.equal(sceneMediaLabel({...card,cutout:"venue"},true,assets,false),"Photo de l’établissement · 2D");
+ assert.equal(sceneMediaLabel({...card,photo:"venue"},true,assets,true),"Venue photo · 2D");
+ assert.equal(sceneMediaLabel({...card,referencePath:null},false,assets,true),"No image");
+});

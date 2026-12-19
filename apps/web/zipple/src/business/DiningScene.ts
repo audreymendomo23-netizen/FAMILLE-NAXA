@@ -63,10 +63,21 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20);gl.uniform1i(uTex,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  const blank=gl.createTexture();if(!blank)throw Error("TEXTURE");textures.push(blank);gl.bindTexture(gl.TEXTURE_2D,blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  const photos=new Map<string,{texture:WebGLTexture;width:number;height:number}>();
- const meshCache=new Map<number[],{buffer:WebGLBuffer;count:number}>();let cachedBytes=0,uploads=0,drawCalls=0,frameCount=0;const quadCache=new Map<string,number[]>();type StageDraw={vertices:number[];color:C;gloss:number;grain:number};const stage:StageDraw[]=[];let recording=false;const scans=new Map<string,{vertices:number[];texture:WebGLTexture;asset:string}>();
+ const meshCache=new Map<number[],{buffer:WebGLBuffer;count:number}>();let cachedBytes=0,uploads=0,drawCalls=0,frameCount=0;const quadCache=new Map<string,number[]>();type StageDraw={vertices:number[];color:C;gloss:number;grain:number};const stage:StageDraw[]=[];const materials=new Map<string,StageDraw>();let recording=false;const scans=new Map<string,{vertices:number[];texture:WebGLTexture;asset:string}>();
  function bindGeometry(b:WebGLBuffer){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(position,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,32,12);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,32,20)}
  function draw(vertices:number[],color:C,texture?:WebGLTexture,gloss=.1,grain=.03,scan=false){
-  if(recording){stage.push({vertices,color,gloss,grain});return}
+  if(recording){
+   // Only the opaque static set shares transforms. Products keep their own poses.
+   const key=[...color,gloss,grain].join("|");
+   let group=materials.get(key);
+   if(!group){
+    group={vertices:[],color,gloss,grain};
+    materials.set(key,group);
+    stage.push(group);
+   }
+   for(const v of vertices)group.vertices.push(v);
+   return
+  }
   let cached=meshCache.get(vertices);if(!cached){const data=new Float32Array(vertices.length/5*8);let cursor=0;
    for(let i=0;i<vertices.length;i+=15){const ax=vertices[i+5]-vertices[i],ay=vertices[i+6]-vertices[i+1],az=vertices[i+7]-vertices[i+2],bx=vertices[i+10]-vertices[i],by=vertices[i+11]-vertices[i+1],bz=vertices[i+12]-vertices[i+2];const nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,len=Math.hypot(nx,ny,nz)||1;
     for(let j=0;j<3;j++){for(let k=0;k<5;k++)data[cursor++]=vertices[i+j*5+k];data[cursor++]=nx/len;data[cursor++]=ny/len;data[cursor++]=nz/len}}
@@ -104,7 +115,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
     }
   }
   else{const cold=mode==="cold"||mode==="juice",color:C=cold?[.33,.48,.58]:[.39,.23,.14];box(0,1,-.92,3.65,2.15,.14,color);for(const y of [.18,1.23,2.18])box(0,y,-.4,3.65,.09,1.12,color);for(const x of [-1.8,1.8])box(x,1,-.4,.12,2.22,1.12,color)}
- recording=false;
+ recording=false;materials.clear();
  function render(){
   if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);gl.uniform1f(uPitch,pitch);gl.uniform1f(uSpread,0);
