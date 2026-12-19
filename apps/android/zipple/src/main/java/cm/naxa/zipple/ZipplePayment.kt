@@ -154,7 +154,17 @@ internal fun receiptReference(raw:String,method:String,amount:Long):String?{
                         check(session.permits(site))
                         withContext(Dispatchers.IO){vault.saveFinance(id,data.toString())}
                         pending=data
-                        record(if(data.has("tenders"))"cash_record_mixed" else "cash_record",data)
+                        try{
+                            record(if(data.has("tenders"))"cash_record_mixed" else "cash_record",data)
+                        }catch(rejected:ZippleHttpException){
+                            // Only a definite payload rejection permits correction. Keep ambiguous retries frozen.
+                            if(rejected.status==400){
+                                withContext(NonCancellable+Dispatchers.IO){vault.clearFinance(id)}
+                                request=UUID.randomUUID().toString()
+                                pending=null
+                            }
+                            throw rejected
+                        }
                         withContext(NonCancellable+Dispatchers.IO){vault.clearFinance(id)}
                         close()
                     }

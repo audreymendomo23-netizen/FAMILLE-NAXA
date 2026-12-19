@@ -102,6 +102,11 @@ private fun porcelain(out:FloatBuffer){
     }
 }
 
+// Same porcelain for every dish. Generate once on the geometry worker, then copy in bulk.
+private val plateVertices by lazy {
+    FloatArray((rim.size-1)*slices*6*9).also{porcelain(FloatBuffer.wrap(it))}
+}
+
 // Only immutable, packaged illustration buffers are eligible. Never cache order data.
 internal object DiningGeometry {
     private const val limit=4*1024*1024
@@ -120,12 +125,13 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
     val bytes=context.assets.open("dining/"+model.key+".zmesh").use{it.readBytes()}
     val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
     require(sha==model.digest){"Unexpected geometry digest"}
-    return DataInputStream(GZIPInputStream(bytes.inputStream())).use{input->
+    return DataInputStream(GZIPInputStream(bytes.inputStream(),16384).buffered(32768)).use{input->
         val count=input.readUnsignedShort()
         val size=input.readUnsignedShort()
         require(count>3 && size in 3..60000 && size%3==0)
         val points=FloatArray(count*6){if(it%6<3)input.readShort()/16000f else input.readUnsignedByte()/255f}
-        val out=ByteBuffer.allocateDirect((size+(rim.size-1)*slices*6)*9*4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+        // Avoid one native buffer write per component and unused space for degenerate faces.
+        val out=FloatBuffer.allocate(size*9)
         repeat(size/3){
             val a=input.readUnsignedShort()*6
             val b=input.readUnsignedShort()*6
@@ -140,9 +146,11 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
             }
         }
         require(out.position()>0 && input.read()==-1)
-        porcelain(out)
-        out.flip()
-        out
+        val plate=plateVertices
+        val packed=ByteBuffer.allocateDirect((out.position()+plate.size)*4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+        packed.put(out.array(),0,out.position()).put(plate)
+        packed.flip()
+        packed.asReadOnlyBuffer()
     }
 }
 

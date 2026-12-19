@@ -223,6 +223,8 @@ class ServiceTimingTest {
         val start=System.nanoTime()
         val cold=DiningGeometry.load(ctx,model)
         val first=System.nanoTime()-start
+        assertTrue(cold.isReadOnly)
+        assertTrue(cold.isDirect)
         val timings=List(20){
             val t=System.nanoTime()
             val copy=DiningGeometry.load(ctx,model)
@@ -233,6 +235,7 @@ class ServiceTimingTest {
             elapsed
         }
         val size=DiningGeometry.bytes()
+        assertEquals(cold.limit()*4,size)
         assertTrue(size in 1..4194304)
         DiningGeometry.clear()
         assertEquals(0,DiningGeometry.bytes())
