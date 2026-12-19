@@ -1,0 +1,5 @@
+Relevé HWUI,Images,Saccadées,Part en %,Médiane ms,P90 ms,P95 ms,P99 ms
+navigation.txt,318,48,15.09,21,32,48,150
+frames-sombre.txt,198,105,53.03,32,65,125,700
+frames-recompose.txt,394,224,56.85,32,65,105,400
+frames-tickets.txt,590,292,49.49,32,65,133,300

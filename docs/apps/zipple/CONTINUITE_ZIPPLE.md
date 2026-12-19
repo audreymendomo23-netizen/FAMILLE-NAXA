@@ -1,5 +1,16 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 19/12/2026 · Navigation, volumes, DSF et paiement · qualification partielle
+
+Reprise sur `1933ac27` puis `51700011`. Candidat d’application [6b6aef08](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/commit/6b6aef081697cdcbf30e9e5baf2064537b1b0548). [Bilan](qualification-immersive/QUALIFICATION-DSF-PAIEMENT-20261219.md) · [Parcours et limites](qualification-immersive/parcours-finance.csv) · [Classeurs](qualification-immersive/classeurs.csv) · [Volumes](qualification-immersive/evolution-modeles.csv) · [Mesures](qualification-immersive/fluidite-6b6aef08.csv).
+
+- Navigation professionnelle, recherche des actions autorisées, vues par configuration, correction du retour après saisie et mesure hors enregistrement. Dix modèles différenciés, décompression par blocs et cache borné. Écart résiduel sur le rendu des portions commerciales et la qualification physique.
+- Modèles DSF Normal et SMT repris de NAXA+, dossier par site, exercice, membre et régime, navigation vers le portail. Registre PDF à révisions, consultation promoteur et écriture du comptable explicitement délégué. Aucune élévation des droits comptables généraux.
+- Encaissement simple et mixte, lecture locale sur consentement d’un SMS copié, reprise de tentative chiffrée. Livraison QR avec rapprochement puis validation caisse. L’abonnement demeure au devis. Aucune confirmation opérateur ou transmission fiscale réelle.
+- [CI isolée](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50476116186) réussie sur les trois tâches. 60 + 33 contrôles, dont 28 contrôles de passerelle également exécutés sous PostgreSQL. [Rendu Android](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50476116208) détaillé dans le bilan.
+- Pas de fusion, de migration hébergée ni de publication. Le registre exige le schéma et la passerelle du candidat sur le même environnement. Les scénarios filmés sont isolés. Le vert global reste ouvert, notamment sur appareil physique, en session métier et sur l’équivalence des annexes fiscales.
+
+
 ## 19/12/2026 · Service Android et six univers QR · qualification ouverte
 
 Reprise de `43573e97` sur `work/zipple-immersion-20261218`. Candidat d’interface `f7fe8497`. [Bilan et contre-audit](qualification-immersive/SERVICE-20261219.md) · [Vues](qualification-immersive/service.csv) · [Matrice des contrôles](qualification-immersive/recettes.csv) · [Études](immersion/service.html) · [Comparateur](qualification-immersive/controle-rendu.py).

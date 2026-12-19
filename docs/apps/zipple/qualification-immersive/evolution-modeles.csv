@@ -1,0 +1,11 @@
+Modèle,Triangles avant,Triangles après,Octets avant,Octets après,Variation,Nature,Validation établissement
+beef,1440,1512,10782,11899,1117,Illustration procédurale,Non établie
+chicken,1440,4032,11369,31116,19747,Illustration procédurale,Non établie
+eru,5760,3040,45200,22859,-22341,Illustration procédurale,Non établie
+fish,2592,2424,19273,18110,-1163,Illustration procédurale,Non établie
+kondre,5760,1800,45231,14651,-30580,Illustration procédurale,Non établie
+ndole,5760,4256,45200,32059,-13141,Illustration procédurale,Non établie
+plantain,1440,1215,10935,12143,1208,Illustration procédurale,Non établie
+pork,1440,756,10782,6009,-4773,Illustration procédurale,Non établie
+poulet-dg,5760,2808,45231,22311,-22920,Illustration procédurale,Non établie
+sauce,200,896,1025,5123,4098,Illustration procédurale,Non établie

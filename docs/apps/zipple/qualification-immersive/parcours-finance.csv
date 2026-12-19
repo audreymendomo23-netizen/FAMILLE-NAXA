@@ -1,0 +1,14 @@
+Écran,Profil,Intention,Présentation,Action,Données et garde,Preuve,Limite
+Navigation,Personnel habilité,Trouver le bon poste,"4 raccourcis au plus, tiroir et recherche",Choisir une destination,Projection du compte actif et du site,navigation.png et navigation-nuit.png,Contrôle sur émulateur
+Réception,Responsable habilité,Retrouver une action,Feuille modale et filtre sans accents,Choisir une réception,Actions filtrées avant recherche,operations.png,Pas de livraison réelle
+DSF du promoteur,Promoteur,Préparer les données,Exercice et régime puis synthèse,Charger les écritures,"ledger_statement, site actif",dsf.png,Montants à reporter dans le classeur
+Délégation,Promoteur,Autoriser la saisie des accusés,Dialogue sur une affectation existante,Activer ou retirer le droit,dsf_access et affectation comptable active,PostgreSQL et passerelle,Interface de délégation à qualifier en session réelle
+DSF du comptable,Comptable affecté,Examiner la balance,Solde par compte et annotations,Relire le classeur,accountant_workspace limité au site,comptable.png,Pas de modification du grand livre
+Classeur,Comptable ou promoteur,Préparer un fichier,Choix Normal ou SMT,Exporter puis choisir le fichier complété,Empreinte des originaux et contrôle structurel,classeurs.csv,Pas de validation fiscale ni de recalcul Excel
+Portail,Comptable ou promoteur,Consulter les déclarations,Navigateur externe,Ouvrir le portail,Aucune donnée de session dans le lien,Contrôle du lien dans le code,Aucun dépôt effectué
+Accusé,Comptable délégué,Conserver une empreinte,Choix du PDF et attestation explicite,Enregistrer la révision,Version attendue et deux empreintes,PostgreSQL isolé,Pas de preuve de dépôt officiel
+Comparaison,Promoteur ou comptable,Comparer le PDF,Empreinte locale,Choisir un PDF,Accès site et version courante,Test du format et de la limite,Cette comparaison ne vérifie pas la signature
+Caisse,Personnel habilité,Encaisser une commande servie,"Total, moyens et affectation",Confirmer la somme reçue,"cash_record ou cash_record_mixed, preuve locale chiffrée de la tentative",paiement.png,Pas de virement effectué
+SMS marchand,Caisse,Reprendre une référence,Champ temporaire et consentement,Comparer au montant,Analyse locale Orange Money ou MTN MoMo,Test de formats synthétiques,Expéditeur non authentifié
+Livraison,Client QR,Déclarer et suivre le paiement,Étapes et état actif,Transmettre la preuve puis vérifier,guest_delivery_payment et rapprochement serveur,paiement-*.png,Scénario isolé
+Abonnement,Promoteur,Obtenir le montant,Offre et période et opérateur,Demander le devis,quote et montant du serveur,Compilation,Activation opérateur non établie
