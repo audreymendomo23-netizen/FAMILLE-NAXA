@@ -14,7 +14,7 @@ for file in geometry navigation; do
  adb exec-out run-as cm.naxa.zipple cat files/$file.txt >proof/$file.txt
 done
 grep -Eq 'OK \([0-9]+ tests?\)' proof/timing-result.txt
-adb shell screenrecord --time-limit 100 --bit-rate 3500000 /sdcard/studio.mp4 > proof/record.log 2>&1 &
+adb shell screenrecord --time-limit 160 --bit-rate 3500000 /sdcard/studio.mp4 > proof/record.log 2>&1 &
 rec=$!
 finish(){
  adb shell pkill -2 screenrecord || true
@@ -24,7 +24,7 @@ finish(){
    adb exec-out run-as cm.naxa.zipple cat files/frames-$scene.txt >proof/frames-$scene.txt || true
  done
  adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
- for name in plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
+ for name in dsf plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
  done
 }

@@ -372,7 +372,12 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "support"->{key(session.member,site){ZippleNativeOrderSupport(api,session,site,en)}}
         "pilotage"->{key(session.member,site){ZippleNativeServicePerformance(api,session,site,en)}}
         "documents"->{key(session.member,site){ZippleNativeDocuments(api,session,site,en)}}
-        "bulk3","credit"->{if(canManage)key(session.member,site,session.token,session.role,tab){ZippleNativeBulk3(api,session,site,en,if(tab=="credit")"credit" else "purchases")}}
+        "bulk3","credit"->{if(canManage)key(session.member,site,session.token,session.role,tab){
+            var fiscal by remember{mutableStateOf(false)}
+            if(tab=="bulk3"&&canPrepareDsf(session,site))DiningFilterRail(listOf("manage" to tr("Gestion","Management"),"dsf" to "DSF"),if(fiscal)"dsf" else "manage"){fiscal=it=="dsf"}
+            if(fiscal)DsfPanel(session,site,en){action,body->api.call(session,site,action,body)}
+            else ZippleNativeBulk3(api,session,site,en,if(tab=="credit")"credit" else "purchases")
+        }}
         "erp_write","crm"->{key(session.member,site,tab){ZippleNativeErp(api,session,site,en,tab)}}
         "tables"->{
             val points=snapshot?.rows("tables").orEmpty()

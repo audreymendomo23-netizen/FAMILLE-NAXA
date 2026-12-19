@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
@@ -263,6 +265,35 @@ class ProfessionalDirectoryTest{
             checkNotNull(d.uiAutomation.takeScreenshot()).compress(Bitmap.CompressFormat.PNG,100,it)
         }
     }
+    @Test fun fiscalScopeAndOriginals(){
+        val owner=Session("test","owner","org","Test","promoteur",listOf(Site("A","Test")),Long.MAX_VALUE)
+        assertTrue(canPrepareDsf(owner,"A"))
+        assertFalse(canPrepareDsf(owner,"B"))
+        assertFalse(canPrepareDsf(owner.copy(role="manager"),"A"))
+        assertFalse(canPrepareDsf(owner.copy(expiresAt=1L),"A"))
+        assertNotEquals(financeKey(owner,"A","Normal"),financeKey(owner,"B","Normal"))
+        assertNotEquals(financeKey(owner,"A","Normal"),financeKey(owner,"A","SMT"))
+        val ctx=InstrumentationRegistry.getInstrumentation().targetContext
+        for((regime,count) in listOf("Normal" to 74,"SMT" to 28)){
+            val original=dsfOriginal(ctx,regime)
+            assertEquals(count,inspectWorkbook(original).names.size)
+            assertTrue(runCatching{dsfReview(original,original)}.isFailure)
+        }
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(16.dp).verticalScroll(rememberScrollState())){
+                        DsfPanel(owner,"A",false){_,_->error("no server")}
+                    }
+                }
+            }
+        }
+        ui.onNodeWithText("SMT").performClick()
+        ui.onNodeWithText("Enregistrer le modèle vierge").performScrollTo().assertExists()
+        capture("dsf")
+        ui.onNodeWithText("Consulter mes déclarations DGI").performScrollTo().assertExists()
+        ui.onNodeWithText("Conserver la référence").assertDoesNotExist()
+    }
     @Test fun routesAndPermissions(){
         val all=ZippleRoute.entries.map{it to it.id}
         assertEquals(all.size,serviceDirectory(all,"",false).values.flatten().distinct().size)
@@ -302,9 +333,10 @@ class ProfessionalDirectoryTest{
         ui.onNodeWithTag("open-planning").assertDoesNotExist()
         ui.onNodeWithText("Aucun résultat").assertExists()
         ui.onNodeWithTag("service-search").performTextClearance()
-        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 111").close()
-        SystemClock.sleep(300)
-        ui.onNodeWithTag("area-MONEY").performScrollTo().performClick()
+        ui.onNodeWithTag("service-search").performImeAction()
+        ui.waitForIdle()
+        ui.onNodeWithTag("service-directory").performScrollToNode(hasTestTag("area-MONEY"))
+        ui.onNodeWithTag("area-MONEY").performClick()
         ui.onNodeWithTag("open-table_bill").assertExists()
         ui.onNodeWithTag("open-billing").assertDoesNotExist()
     }

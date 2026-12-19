@@ -22,6 +22,18 @@ class SessionVault(context: Context) {
     fun loadPendingSplit(scope:String):Pair<String,String>?{val value=pendingPayments.getString(scope,null)?:return null;val envelope=org.json.JSONObject(checkNotNull(decrypt(value)));check(envelope.getString("scope")==scope);return envelope.getString("body") to envelope.getString("request")}
     fun clearPendingSplit(scope:String){check(pendingPayments.edit().remove(scope).commit())}
 
+    private val dossiers=context.getSharedPreferences("zipple_finance_v1", Context.MODE_PRIVATE)
+    internal fun saveFinance(key:String,body:String){
+        val record=org.json.JSONObject().put("key",key).put("body",body)
+        check(dossiers.edit().putString(key,encrypt(record.toString())).commit())
+    }
+    internal fun readFinance(key:String):String?{
+        val value=dossiers.getString(key,null)?:return null
+        val record=org.json.JSONObject(checkNotNull(decrypt(value)))
+        check(record.getString("key")==key)
+        return record.getString("body")
+    }
+    internal fun clearFinance(key:String){check(dossiers.edit().remove(key).commit())}
     private val orderDrafts=context.getSharedPreferences("zipple_secure_order_drafts",Context.MODE_PRIVATE)
     internal fun saveOrderDraft(scope:String,body:String){check(orderDrafts.edit().putString(scope,encrypt(org.json.JSONObject().put("scope",scope).put("body",body).toString())).commit())}
     internal fun loadOrderDraft(scope:String):String?{val value=orderDrafts.getString(scope,null)?:return null;val row=org.json.JSONObject(checkNotNull(decrypt(value)));check(row.getString("scope")==scope);return row.getString("body")}

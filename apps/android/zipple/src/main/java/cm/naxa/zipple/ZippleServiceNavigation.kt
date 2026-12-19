@@ -54,11 +54,11 @@ internal fun serviceDirectory(links:List<Pair<ZippleRoute,String>>,query:String,
     val groups=remember(links,query,en){serviceDirectory(links,query,en)}
     Column(Modifier.fillMaxSize().padding(horizontal=14.dp)){
         Text("ZIPPLE",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(12.dp))
-        OutlinedTextField(query,{query=it.take(80)},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("service-search"),
+        OutlinedTextField(query,{query=it.take(80)},singleLine=true,keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(imeAction=androidx.compose.ui.text.input.ImeAction.Done),modifier=Modifier.fillMaxWidth().testTag("service-search"),
             shape=MaterialTheme.shapes.extraLarge,label={Text(if(en)"Find a workspace" else "Rechercher un espace")},
             trailingIcon={if(query.isNotEmpty())TextButton(onClick={query=""}){Text(if(en)"Clear" else "Effacer")}})
         key(query.trim()){
-            LazyColumn(Modifier.fillMaxWidth().weight(1f),contentPadding=PaddingValues(vertical=12.dp)){
+            LazyColumn(Modifier.fillMaxWidth().weight(1f).testTag("service-directory"),contentPadding=PaddingValues(vertical=12.dp)){
                 if(query.isBlank())item("account"){account()}
                 if(groups.isEmpty())item{Text(if(en)"No matches" else "Aucun résultat",Modifier.padding(16.dp))}
                 groups.forEach{(area,entries)->
