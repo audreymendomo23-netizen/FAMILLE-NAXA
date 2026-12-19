@@ -1,5 +1,9 @@
 package cm.naxa.zipple
 
+import androidx.activity.compose.setContent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
+import android.view.MotionEvent
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
@@ -490,5 +494,73 @@ class ZippleUiReview {
         ui.runOnIdle{large=false}
         ui.onNodeWithText("Panier · 12").performClick().assertIsSelected()
         ui.runOnIdle{assertEquals(2,actions)}
+    }
+}
+
+// No Compose test rule here. Let Choreographer present intermediate frames on the device clock.
+class ServiceTouchTest {
+    @Test fun serviceOnDisplayClock(){
+        val driver=InstrumentationRegistry.getInstrumentation()
+        fun shell(cmd:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(
+            driver.uiAutomation.executeShellCommand(cmd)).bufferedReader().use{it.readText()}
+        val bounds=java.util.concurrent.atomic.AtomicReference<androidx.compose.ui.geometry.Rect>()
+        val positioned=java.util.concurrent.CountDownLatch(1)
+        val actions=java.util.concurrent.atomic.AtomicInteger()
+        var page by mutableStateOf("menu")
+        androidx.test.core.app.ActivityScenario.launch(ComponentActivity::class.java).use{scenario->
+            scenario.onActivity{activity->
+                activity.setContent{
+                    MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                        Surface(Modifier.fillMaxSize()){
+                            Column(Modifier.safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+                                Box(Modifier.fillMaxWidth().onGloballyPositioned{
+                                    bounds.set(it.boundsInWindow())
+                                    positioned.countDown()
+                                }){
+                                    ServiceSwitch(page,1,false){page=it;actions.incrementAndGet()}
+                                }
+                                when(page){
+                                    "menu"-> DiningQuantity("Ndolé",null,1,4,true,false){}
+                                    "cart"-> DiningAmount("Total indicatif",null)
+                                    else-> LineProgress("Ndolé","preparing",false)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            assertTrue(positioned.await(8,java.util.concurrent.TimeUnit.SECONDS))
+            driver.waitForIdleSync()
+            fun cycle(){
+                for((index,destination) in listOf(1 to "cart",2 to "tickets",0 to "menu")){
+                    val rect=checkNotNull(bounds.get())
+                    val start=SystemClock.uptimeMillis()
+                    val before=actions.get()
+                    for(type in listOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP)){
+                        scenario.onActivity{activity->
+                            val rtl=activity.window.decorView.layoutDirection==android.view.View.LAYOUT_DIRECTION_RTL
+                            val x=rect.left+rect.width*((if(rtl)2-index else index)+.5f)/3f
+                            val event=MotionEvent.obtain(start,SystemClock.uptimeMillis(),type,x,rect.center.y,0)
+                            event.source=android.view.InputDevice.SOURCE_TOUCHSCREEN
+                            try{activity.dispatchTouchEvent(event)}finally{event.recycle()}
+                        }
+                        if(type==MotionEvent.ACTION_DOWN)SystemClock.sleep(55)
+                    }
+                    SystemClock.sleep(430)
+                    scenario.onActivity{
+                        assertEquals(destination,page)
+                        assertEquals(before+1,actions.get())
+                    }
+                }
+            }
+            cycle()
+            repeat(3){run->
+                shell("dumpsys gfxinfo cm.naxa.zipple reset")
+                repeat(4){cycle()}
+                val report=shell("dumpsys gfxinfo cm.naxa.zipple framestats")
+                File(driver.targetContext.filesDir,"touch-$run.txt").writeText(report)
+                assertTrue(report.contains("Total frames rendered:"))
+            }
+        }
     }
 }
