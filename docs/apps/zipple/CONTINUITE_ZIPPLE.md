@@ -1,5 +1,14 @@
 # Continuité ZIPPLE — 26 novembre 2026
 
+## 19/12/2026 · Service Android et six univers QR · qualification ouverte
+
+Reprise de `43573e97` sur `work/zipple-immersion-20261218`. Candidat d’interface `f7fe8497`. [Bilan et contre-audit](qualification-immersive/SERVICE-20261219.md) · [Vues](qualification-immersive/service.csv) · [Matrice des contrôles](qualification-immersive/recettes.csv) · [Études](immersion/service.html) · [Comparateur](qualification-immersive/controle-rendu.py).
+
+- `fd3aa187` sépare carte, panier et tickets, ajoute les compteurs et le plateau QR. Le premier test a détecté la commande de vue supérieure absente.
+- `0c896bbc` corrige cette commande et rattache les options à la table, distingue sélection et ouverture d’un point et sépare la clôture de caisse. `74cc81bb` ajoute le plateau multi-articles GLES au panier pro. `d7c2e262` filme les six univers. Les séquences révèlent des photos génériques occupant la place de volumes. `f7fe8497` corrige la sélection et mesure les volumes de produits indépendamment du décor.
+- [Android et navigateur](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50432526110) réussis, 59 + 31 contrôles, 83 photos vérifiées. [QR mobile simulé](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50432525732) réussi, 40 observations partielles sur 222 entrées. Sept tests [Android 35](https://github.com/audreymendomo23-netizen/FAMILLE-NAXA/actions/runs/50432389006) réussis avec instrumentation `70fb91a5`. 251 images saccadées sur 580 pendant la campagne enregistrée. Isoler le rendu sur appareils physiques sans capture avant de conclure.
+- Reste ouvert notamment le parcours client natif intégral, la fidélité des modèles, la couverture exhaustive des états et profils, la recette réelle multi-établissements, GrillaD Premium, caisse et paiements mixtes, ainsi que le contre-audit indépendant. Aucune promotion en production.
+
 ## 18/12/2026 · Refonte immersive ZIPPLE — qualification ouverte
 
 Branche `work/zipple-immersion-20261218`, issue de `133e00fb`. Cette passe porte sur la présentation Android et l'accès QR. Aucune fusion dans main, migration distante, diffusion d'APK, publication ou transaction réelle. Les preuves antérieures restent rattachées à leurs candidats.
