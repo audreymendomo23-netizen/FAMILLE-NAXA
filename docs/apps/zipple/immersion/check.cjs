@@ -53,6 +53,60 @@ const fs=require('node:fs')
    }
  }
  console.log(views.length,'professional studies at three widths')
+ const delivery=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'})
+ delivery.on('pageerror',err=>errors.push(err.message))
+ const bundle=require('esbuild').buildSync({stdin:{
+  resolveDir:process.cwd(),loader:'tsx',contents:`
+   import React from 'react'
+   import {createRoot} from 'react-dom/client'
+   import {DeliveryMobileMoney} from './apps/web/zipple/src/business/DeliveryPublic'
+   const root=createRoot(document.getElementById('payment'))
+   window.calls=[]
+   const call=async(action,b)=>{
+     window.calls.push(b.operation)
+     if(action!=='guest_delivery_payment'||b.order_id!=='demo')throw Error()
+     if(b.operation==='options')return {data:{channels:['orange_money','mtn_momo']}}
+     if(b.operation==='intent')return {data:{channel:b.channel,id:'intent',amount_xaf:1500,merchant_code:'TEST'}}
+     if(b.operation==='declare'&&b.consent&&b.intent_id==='intent')return {data:{status:'waiting_for_merchant_sms'}}
+     if(b.operation==='status')return {data:{status:'financially_confirmed_waiting_pos'}}
+     throw Error()
+   }
+   window.showPayment=status=>root.render(<DeliveryMobileMoney request={{id:'demo',payment_status:status}} en={false} call={call}/>)
+   window.showPayment('unpaid')
+  `},bundle:true,platform:'browser',write:false,loader:{'.css':'empty'},define:{'import.meta.env':'{}'}})
+ await delivery.setContent('<meta charset="utf-8"><main data-view="delivery-guest"><p>ZIPPLE · Essai de livraison</p><div id="payment"></div></main>')
+ await delivery.addStyleTag({path:'apps/web/zipple/src/business/delivery-payment.css'})
+ await delivery.addScriptTag({content:bundle.outputFiles[0].text})
+ delivery.setDefaultTimeout(8000)
+ const snap=async name=>{
+   assert(await delivery.evaluate(()=>document.body.scrollWidth<=innerWidth))
+   await delivery.screenshot({path:'zipple-browser-proof/'+name+'.png',fullPage:true})
+ }
+ await delivery.getByText('Orange Money',{exact:true}).waitFor()
+ await snap('paiement-choix')
+ await delivery.getByText('MTN MoMo',{exact:true}).click()
+ await delivery.locator('textarea').fill('Message de test uniquement')
+ const send=delivery.getByText('Transmettre la preuve')
+ assert(await send.isDisabled())
+ const checkbox=delivery.getByRole('checkbox')
+ await checkbox.check()
+ await delivery.locator('textarea').fill('Message corrigé de test uniquement')
+ assert(await send.isDisabled())
+ await checkbox.check()
+ await snap('paiement-consentement')
+ await send.click()
+ await delivery.locator('[role=status]').filter({hasText:'Déclaration reçue'}).waitFor()
+ assert.equal(await delivery.locator('textarea').count(),0)
+ await snap('paiement-attente')
+ await delivery.getByText('Vérifier le rapprochement').click()
+ await delivery.locator('[role=status]').filter({hasText:'Deux preuves'}).waitFor()
+ assert.equal(await delivery.getByText('Paiement Mobile Money confirmé').count(),0)
+ await snap('paiement-caisse')
+ assert.deepEqual(await delivery.evaluate(()=>window.calls),['options','intent','declare','status'])
+ await delivery.evaluate(()=>window.showPayment('mobile_money_confirmed'))
+ await delivery.getByText('Paiement Mobile Money confirmé').waitFor()
+ await snap('paiement-confirme')
+ await delivery.close()
  console.log(ids.length,'studies',errors)
  assert.deepEqual(errors,[])
  }finally{await browser.close()}

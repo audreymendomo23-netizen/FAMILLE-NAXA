@@ -319,3 +319,26 @@ test("durable collaboration review and released intent are explicit conflicts wi
   assert.equal(response.status,expected.status);assert.deepEqual(await response.json(),{error:expected.error});
  }
 });
+
+test("ZIPPLE delivery consent, isolated request, interrupted reconciliation and POS handoff",async()=>{
+ const calls=[];
+ const handler=createBusinessGateway({origins:[origin],allowGuestOpen:true,rpc:async(name,args)=>{
+   calls.push({name,args});
+   if(name==="zp_delivery_guest_payment")return {status:args.p_action==="declare"?"declaration_received":"waiting_for_merchant_sms"};
+   if(calls.length===2)throw Error("offline");
+   return {status:"financially_confirmed_waiting_pos"};
+ }});
+ const order_id=randomUUID(),intent_id=randomUUID();
+ const body={delivery:true,order_id,intent_id,channel:"mtn_momo",operation:"declare",sms:mtnDebit("1500","2026-12-03 12:30:45")};
+ const send=data=>handler(request("guest_delivery_payment",data,"Guest "+raw));
+ assert.notEqual((await send(body)).status,200);
+ assert.equal(calls.length,0);
+ const response=await send({...body,consent:true});
+ assert.equal((await response.json()).data.status,"declaration_received");
+ assert.equal(calls[0].args.p_public_request,order_id);
+ assert.equal(calls[0].args.p_payload.intent_id,intent_id);
+ assert.ok(!JSON.stringify(calls).includes(body.sms));
+ const follow=await send({delivery:true,order_id,operation:"status"});
+ assert.equal((await follow.json()).data.status,"financially_confirmed_waiting_pos");
+ assert.equal(calls.filter(x=>x.args.p_action==="declare").length,1);
+});

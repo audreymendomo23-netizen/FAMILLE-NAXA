@@ -1,0 +1,22 @@
+[data-view="delivery-guest"] .delivery-payment {
+  --surface:#fff; --ink:#0e224d; --muted:#40516b; --tint:#e8effa;
+  display:grid; gap:14px; color:var(--ink);background:var(--surface);
+  font-family:Manrope,system-ui,sans-serif;overflow-wrap:anywhere;
+  padding:clamp(12px,4vw,26px);border-radius:24px;
+}
+.delivery-payment :is(h3,p,ol){margin:0}
+.delivery-payment strong{font-size:clamp(1.25rem,5vw,1.8rem);font-variant-numeric:tabular-nums}
+.delivery-payment ol{padding:0 0 0 1.4rem;color:var(--muted)}
+.delivery-payment li{padding:.6rem;border-inline-start:3px solid var(--tint)}
+.delivery-payment li[aria-current]{border-color:#f56202;color:var(--ink);font-weight:700;background:var(--tint)}
+.delivery-payment button{min-height:48px;color:var(--surface);background:var(--ink);border-radius:24px;font:inherit;font-weight:700}
+.delivery-payment button:disabled{background:var(--tint);color:var(--muted)}
+.delivery-payment textarea{width:100%;box-sizing:border-box;min-height:100px;padding:12px;background:var(--surface);color:var(--ink);border:1px solid #64748b;border-radius:16px}
+.delivery-payment label{display:block;min-height:48px}
+.delivery-payment input[type=checkbox]{width:24px;height:24px;vertical-align:middle;accent-color:var(--ink)}
+.delivery-payment :focus-visible{outline:3px solid #3478d4;outline-offset:3px}
+.delivery-payment [role=status]:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .delivery-payment li{transition:background-color .18s,border-color .18s}
+ .delivery-payment button:active{transform:scale(.98)}
+}
