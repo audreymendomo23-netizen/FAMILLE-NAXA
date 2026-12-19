@@ -364,7 +364,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         }}
         "hr","tickets","notifications","team","planning","objectives","training","incidents","intelligence"->{key(session.member,site,tab){ZipplePortalWorkspace(api,session,site,en,tab,onLanguage){next->when(next){"station"->navigate("stations");"erp"->if(canManage)navigate("bulk3");"cash"->if(canCash)navigate("cash");"crm","billing"->if(canManage)navigate(next);else->if(portalPages.any{it.id==next&&(!it.manager||canManage)})navigate(next)}}}}
         "split"->{if(canCash)key(session.member,site){ZippleNativeSplitBill(api,session,site,en)}}
-        "stations"->{key(session.member,site){ZippleNativeStations(api,session,site,en)}}
+        "stations"->{key(session.member,site,session.token,session.role){ZippleNativeStations(api,session,site,en,if(snapshotVerified)snapshot?.optJSONObject("mode") else null)}}
         "floor"->{if(canFloor)key(session.member,site){ZippleNativeFloor(api,session,site,en,snapshot?.optJSONObject("mode")?.optString("space")=="restaurant",canFloor,canManage)}}
         "table_bill"->{if(canTable||canCash)key(session.member,site){ZippleNativeTableBill(api,session,site,en,canFloor||canCash,canCash)}}
         "offline_review"->{key(session.member,site){ZippleNativeOfflineReview(api,session,site,en)}}
@@ -372,7 +372,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "support"->{key(session.member,site){ZippleNativeOrderSupport(api,session,site,en)}}
         "pilotage"->{key(session.member,site){ZippleNativeServicePerformance(api,session,site,en)}}
         "documents"->{key(session.member,site){ZippleNativeDocuments(api,session,site,en)}}
-        "bulk3","credit"->{if(canManage)key(session.member,site,tab){ZippleNativeBulk3(api,session,site,en,if(tab=="credit")"credit" else "purchases")}}
+        "bulk3","credit"->{if(canManage)key(session.member,site,session.token,session.role,tab){ZippleNativeBulk3(api,session,site,en,if(tab=="credit")"credit" else "purchases")}}
         "erp_write","crm"->{key(session.member,site,tab){ZippleNativeErp(api,session,site,en,tab)}}
         "tables"->{
             val points=snapshot?.rows("tables").orEmpty()

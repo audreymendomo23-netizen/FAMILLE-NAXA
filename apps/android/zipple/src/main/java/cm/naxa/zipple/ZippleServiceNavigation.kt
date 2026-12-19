@@ -31,7 +31,7 @@ internal fun ZippleRoute.area()=when(this){
 }
 
 private val marks=Regex("\\p{M}+")
-private fun foldNavigation(s:String)=Normalizer.normalize(s.trim(),Normalizer.Form.NFD)
+internal fun foldNavigation(s:String)=Normalizer.normalize(s.trim(),Normalizer.Form.NFD)
     .replace(marks,"").lowercase()
 
 internal fun serviceDirectory(links:List<Pair<ZippleRoute,String>>,query:String,en:Boolean):Map<ServiceArea,List<Pair<ZippleRoute,String>>>{

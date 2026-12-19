@@ -304,7 +304,12 @@ test("Android keeps institutional colors in both themes and a role-scoped respon
  assert.match(native,/val quick=essentials.firstOrNull/);
  assert.match(native,/when\(zippleSafeRoute\(renderRoute,projection.allowed\).id\)/);
  assert.match(policy,/requested.takeIf \{ it in allowed \} \?: ZippleRoute.HOME/);
- assert.match(native,/secondary\.forEach/);
+ const drawer=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleServiceNavigation.kt","utf8");
+ assert.match(native,/ServiceDirectory\(secondary\.mapNotNull/);
+ assert.match(native,/if\(key in currentAllowed\)secondary.firstOrNull/);
+ assert.match(drawer,/links.distinctBy\{it.first\}.filter/);
+ assert.match(drawer,/items\(entries,key=/);
+ assert.match(drawer,/onClick=\{open\(key\)\}/);
 });
 
 test("dining universes use published posts or explicit category and preserve all items",()=>{
@@ -325,7 +330,11 @@ test("Android bounded drawer and bottom navigation preserve site and account con
  for(const control of ["Synchroniser","Verrouiller","Déconnexion","Établissement autorisé"])assert.ok(root.includes(control));
  const native=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleBusinessWorkspace.kt","utf8");
  assert.match(native,/ModalNavigationDrawer\(drawerState=drawerState/);
- assert.match(native,/NavigationBarItem\(selected=tab==d.id,onClick=d.action/);
+ const bar=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleServiceNavigation.kt","utf8");
+ assert.match(native,/ProfessionalBar\(primary.mapNotNull/);
+ assert.match(native,/if\(key in currentAllowed\)\{[\s\S]*primary.firstOrNull\{it.id==key.id\}/);
+ assert.match(bar,/val active=current==key/);
+ assert.match(bar,/NavigationBarItem\(selected=active,onClick=\{open\(key\)\}/);
  assert.match(native,/accountControls\(\)/);
  assert.match(native,/PredictiveBackHandler\(enabled=!ZIPPLE_NAV3_HOST&&zippleShouldHandleBack\(route,drawerState.isOpen\)\)/);
  const policy=readRegressionSource("apps/android/zipple/src/main/java/cm/naxa/zipple/ZippleNavigationPolicy.kt","utf8");

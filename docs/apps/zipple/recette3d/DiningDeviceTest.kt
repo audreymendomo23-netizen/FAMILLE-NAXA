@@ -277,4 +277,40 @@ class ProfessionalDirectoryTest{
         ui.onNodeWithTag("open-table_bill").assertExists()
         ui.onNodeWithTag("open-billing").assertDoesNotExist()
     }
+    @Test fun operationRightsAndStationModes(){
+        val snack=org.json.JSONObject().put("space","snack_bar").put("bar_enabled",true)
+        val dining=org.json.JSONObject().put("space","restaurant")
+        assertEquals(listOf("snack"),stationParents(snack))
+        assertEquals(listOf("kitchen"),stationParents(dining))
+        assertEquals(listOf("kitchen","bar"),stationParents(dining.put("bar_enabled",true)))
+        assertTrue(stationParents(null).isEmpty())
+        assertTrue(operationLinks("server",false).isEmpty())
+        for(en in listOf(false,true)){
+            val owner=operationLinks("promoteur",en)
+            val manager=operationLinks("manager",en)
+            assertEquals(69,owner.size)
+            assertEquals(69,owner.map{it.group to it.index}.distinct().size)
+            assertTrue(manager.none{it.group=="tax"||it.group=="ledger"})
+            for(group in bulk3Groups){
+                val expected=group.forms.filter{!group.owner&&!it.owner}.map{if(en)it.en else it.fr}
+                assertEquals(expected,manager.filter{it.group==group.id}.map{it.title})
+            }
+        }
+        var pick by mutableStateOf<OperationLink?>(null)
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(12.dp)){
+                        OperationPicker("manager",false,true){pick=it}
+                    }
+                }
+            }
+        }
+        ui.onNodeWithText("Rechercher une opération").performClick()
+        ui.onNode(hasSetTextAction()).performTextInput("receptionner")
+        ui.onNodeWithText("Réceptionner une commande").assertExists()
+        capture("operations")
+        ui.onNodeWithText("Réceptionner une commande").performClick()
+        ui.runOnIdle{assertEquals("purchases",pick?.group)}
+    }
 }

@@ -1,4 +1,6 @@
 package cm.naxa.zipple
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -181,15 +183,32 @@ internal fun bulk3Body(form:NA,data:ND,values:Map<String,String>,repeated:List<M
  var data by remember{mutableStateOf(ND(emptyMap()))};var values by remember{mutableStateOf<Map<String,String>>(emptyMap())};var busy by remember{mutableStateOf(false)};var loaded by remember{mutableStateOf(false)};var message by remember{mutableStateOf("")};var result by remember{mutableStateOf<JSONObject?>(null)}
  val group=groups.firstOrNull{it.id==groupId}?:groups.first()
  val forms=group.forms.filter{!it.owner||role=="promoteur"};val form=forms.getOrNull(formIndex)?:forms.first()
- var repeated by remember(group.id,formIndex){mutableStateOf(List(form.minRows){emptyMap<String,String>()})}
+ // Keep unsent fields in memory only while this authorized workspace is mounted.
+ val drafts=remember(role,allowed){mutableMapOf<Pair<String,Int>,Pair<Map<String,String>,List<Map<String,String>>>>()}
+ var repeated by remember{mutableStateOf(List(form.minRows){emptyMap<String,String>()})}
+ fun selectOperation(id:String,index:Int){
+  if(busy||!allowed||id==group.id&&index==formIndex)return
+  val target=groups.firstOrNull{it.id==id}?:return
+  val next=target.forms.filter{!it.owner||role=="promoteur"}.getOrNull(index)?:return
+  val original=group.id to formIndex
+  if(values.isNotEmpty()||repeated.any{it.isNotEmpty()}||repeated.size!=form.minRows)drafts[original]=values to repeated
+  else drafts.remove(original)
+  if(group.id!=id){data=ND(emptyMap());loaded=false}
+  groupId=id;formIndex=index
+  val prior=drafts.remove(id to index)
+  values=prior?.first?:emptyMap()
+  repeated=prior?.second?:List(next.minRows){emptyMap()}
+  result=null;message=""
+ }
  val keys=remember{RequestKeys()}
  suspend fun refresh(){val map=mutableMapOf<String,JSONObject>();for(action in group.loads)map[action]=call(action,JSONObject()) as? JSONObject?:error("DATA_UNAVAILABLE");data=ND(map);loaded=true}
  fun run(block:suspend()->Unit){if(busy||!allowed)return;busy=true;message="";scope.launch{try{block()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Opération non confirmée","Operation unconfirmed")}finally{busy=false}}}
  LaunchedEffect(group.id){data=ND(emptyMap());loaded=false;result=null;try{refresh()}catch(c:CancellationException){throw c}catch(_:Exception){message=tr("Données indisponibles","Data unavailable")}}
  Text(tr("Gestion des stocks et finances","Inventory and finance management"),style=MaterialTheme.typography.titleLarge)
- BulkChoice(tr("Espace","Workspace"),groups.map{it.id to tr(it.fr,it.en)},group.id,{groupId=it;formIndex=0;values=emptyMap()},!busy)
+ OperationPicker(role,en,allowed&&!busy){selectOperation(it.group,it.index)}
+ BulkChoice(tr("Espace","Workspace"),groups.map{it.id to tr(it.fr,it.en)},group.id,{selectOperation(it,0)},!busy&&allowed)
  OutlinedButton(enabled=allowed&&!busy,onClick={run{refresh()}}){Text(tr("Actualiser les données","Refresh data"))}
- BulkChoice(tr("Action","Action"),forms.mapIndexed{i,a->i.toString() to tr(a.fr,a.en)},forms.indexOf(form).toString(),{formIndex=it.toInt();values=emptyMap();result=null},!busy)
+ BulkChoice(tr("Action","Action"),forms.mapIndexed{i,a->i.toString() to tr(a.fr,a.en)},forms.indexOf(form).toString(),{selectOperation(group.id,it.toInt())},!busy&&allowed)
  Text(tr(form.fr,form.en),style=MaterialTheme.typography.titleMedium)
  for(f in form.fields.filter{it.visible(values)}){
   key(group.id,formIndex,f.key){
@@ -213,9 +232,9 @@ internal fun bulk3Body(form:NA,data:ND,values:Map<String,String>,repeated:List<M
   }
   OutlinedButton(enabled=!busy&&repeated.size<form.maxRows,onClick={repeated=repeated+listOf(emptyMap())}){Text(tr("Ajouter une ligne","Add line"))}
  }
- val body=runCatching{bulk3Body(form,data,values,repeated)}.getOrNull()
+ val body=remember(form,data,values,repeated){runCatching{bulk3Body(form,data,values,repeated)}.getOrNull()}
  Button(enabled=allowed&&loaded&&!busy&&body!=null,onClick={run{
-   val payload=requireNotNull(body);val response=call(form.action,keys.apply(form.action,payload));keys.confirmed(form.action)
+   val payload=bulk3Body(form,data,values,repeated);val response=call(form.action,keys.apply(form.action,payload));keys.confirmed(form.action)
    result=response as? JSONObject;values=emptyMap();repeated=List(form.minRows){emptyMap()};message=tr("Opération confirmée","Operation confirmed")
    try{refresh()}catch(c:CancellationException){throw c}catch(_:Exception){loaded=false;message=tr("Opération confirmée ; actualisation requise","Operation confirmed; refresh required")}
  }}){Text(tr("Confirmer","Confirm"))}
@@ -255,4 +274,49 @@ internal fun bulk3Body(form:NA,data:ND,values:Map<String,String>,repeated:List<M
   payments.forEach{Text(it.optLong("amount_xaf").toString()+" FCFA · "+it.optString("method")+" · "+it.optString("created_at")+" · "+it.optString("reference").takeUnless{v->v=="null"}.orEmpty())}
  }
  for((ds,arr,label) in group.summaries){if(group.id=="credit"&&arr=="payments")continue;val rows=data.rows(ds,arr);if(rows.isNotEmpty()){HorizontalDivider(Modifier.padding(vertical=6.dp));rows.take(40).forEach{x->Text(display(x,label)+" · "+x.optString("state").takeUnless{it=="null"}.orEmpty())}}}
+}
+
+internal data class OperationLink(val group:String,val index:Int,val title:String,val area:String)
+internal fun operationLinks(role:String,en:Boolean):List<OperationLink> =
+ if(role !in setOf("promoteur","manager"))emptyList() else bulk3Groups.filter{!it.owner||role=="promoteur"}.flatMap{group->
+  group.forms.filter{!it.owner||role=="promoteur"}.mapIndexed{i,form->
+   OperationLink(group.id,i,if(en)form.en else form.fr,if(en)group.en else group.fr)
+  }
+ }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable internal fun OperationPicker(role:String,en:Boolean,enabled:Boolean,onChoose:(OperationLink)->Unit){
+ var open by remember(role,en){mutableStateOf(false)}
+ OutlinedButton(onClick={open=true},enabled=enabled,modifier=Modifier.fillMaxWidth().heightIn(min=52.dp)){
+  Text(if(en)"Find an operation" else "Rechercher une opération")
+ }
+ if(!open)return
+ val links=remember(role,en){operationLinks(role,en)}
+ var query by remember{mutableStateOf("")}
+ val matches=remember(links,query){
+  val words=foldNavigation(query).split(' ').filter{it.isNotBlank()}
+  links.filter{entry->
+   val content=foldNavigation(entry.area+" "+entry.title)
+   words.all{it in content}
+  }
+ }
+ ModalBottomSheet(onDismissRequest={open=false},sheetState=rememberModalBottomSheetState(skipPartiallyExpanded=true)){
+  Column(Modifier.fillMaxWidth().padding(horizontal=18.dp).imePadding(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+   Text(if(en)"Operations" else "Opérations",style=MaterialTheme.typography.headlineSmall)
+   OutlinedTextField(query,{query=it.take(96)},label={Text(if(en)"Search by task" else "Rechercher une tâche")},
+    modifier=Modifier.fillMaxWidth(),singleLine=true)
+   if(matches.isEmpty())Text(if(en)"No matching operation." else "Aucune opération correspondante.")
+   LazyColumn(Modifier.fillMaxWidth().weight(1f,fill=false)){
+    items(matches,key={it.group+"-"+it.index}){entry->
+     Surface(onClick={if(enabled){open=false;onChoose(entry)}},enabled=enabled,modifier=Modifier.fillMaxWidth()){
+      Column(Modifier.padding(vertical=12.dp)){
+       Text(entry.area,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
+       Text(entry.title,style=MaterialTheme.typography.titleMedium)
+      }
+     }
+     HorizontalDivider()
+    }
+   }
+  }
+ }
 }
