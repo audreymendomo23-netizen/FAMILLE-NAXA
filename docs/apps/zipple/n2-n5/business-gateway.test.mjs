@@ -342,3 +342,23 @@ test("ZIPPLE delivery consent, isolated request, interrupted reconciliation and 
  assert.equal((await follow.json()).data.status,"financially_confirmed_waiting_pos");
  assert.equal(calls.filter(x=>x.args.p_action==="declare").length,1);
 });
+
+test("DSF uses caller scope, feature guard, two hashes and revision without attachments",async()=>{
+ const calls=[];
+ const rpc=async(name,args)=>{calls.push({name,args});return {revision:1}};
+ const off=createBusinessGateway({origins:[origin],rpc});
+ const on=createBusinessGateway({origins:[origin],rpc,allowExperienceCandidate:true});
+ const read={site_id:site,year:2025,regime:"Normal"};
+ const write={...read,expected:0,pdf:"a".repeat(64),workbook:"b".repeat(64)};
+ assert.equal((await off(request("dsf_receipt",read))).status,403);
+ for(const invalid of [{...write,expected:-1},{...read,org_id:site},{...write,pdf:"%PDF"},{...write,regime:"Other"},{...write,pdf:write.workbook}]){
+   assert.equal((await on(request("dsf_receipt",invalid))).status,400);
+ }
+ assert.equal(calls.length,0);
+ for(const body of [read,write])assert.equal((await on(request("dsf_receipt",body))).status,200);
+ assert.equal(calls[0].args.p_pdf,null);
+ assert.equal(calls[1].args.p_access,digest);
+ assert.equal(calls[1].args.p_site,site);
+ assert.equal((await on(request("dsf_access",{site_id:site,member_id:randomUUID(),enabled:true}))).status,200);
+ assert.equal(calls[2].name,"zp_dsf_access");
+});

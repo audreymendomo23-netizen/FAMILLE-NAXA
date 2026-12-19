@@ -259,4 +259,5 @@ jobs:
           export PGDATABASE=zipple_collab_cash
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-site-design.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context-dsf.sql
           psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.test.sql

@@ -118,3 +118,123 @@ jobs:
       - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build and test Android candidate (no deployment)
         run: bash docs/apps/zipple/n1/gradle-ci-retry.sh --no-daemon --init-script docs/apps/zipple/n1/zipple-zxing-mirror.init.gradle :zipple:testDebugUnitTest :zipple:assembleDebug -PZIPPLE_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-n1 -PZIPPLE_BUSINESS_API_URL=https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/zipple-business
+  dsf-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: isolated-test-only
+          POSTGRES_DB: zipple_profile
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated-test-only
+      PGDATABASE: zipple_profile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Gateway contract tests
+        run: node --test docs/apps/zipple/n2-n5/business-gateway.test.mjs
+      - name: Initialize disposable database
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon nologin;
+          create role authenticated nologin;
+          create role service_role nologin bypassrls;
+          create schema auth;
+          create table auth.users(id uuid primary key);
+          SQL
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n1/backend/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-own-preferences.sql
+      - name: Real collaboration settlement using existing migration chain
+        run: |
+          psql -v ON_ERROR_STOP=1 -c 'create database zipple_collab_cash'
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -c 'create schema auth; create table auth.users(id uuid primary key);'
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n1/backend/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/schema.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/operations.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/inventory-finance.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/procurement.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/customer-service.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/transfers.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/containers.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/pilotage.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk1-boundary.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-core.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-formulas.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-group-pay.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-choices-pricing.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-queue.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk2-operational-roles.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-cash.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-prepared-transfer.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-credit.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-table-collaboration.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-settlement.test.sql
+
+      - name: Staff approved guest admission on existing migration chain
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-admission.test.sql
+
+      - name: Guest collaborative bill and receipt isolation
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-braise.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-offline.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-documents.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-ledger-split.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-outflows.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-expiry.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-inventory-gains.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-direct-sale.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-financial-statements.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-weighted-preparation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-treasury-reconciliation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-commercial-notes.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-intermediates.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-purchase-consolidation.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-controls.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-supplier-returns.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk3-tax.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-5-workspaces.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk4-commerce.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/bulk5-hr.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/guest-receipt.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-guest-bill.test.sql
+
+      - name: Historical payment paths and collaborative policy
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-payment-policy.test.sql
+
+      - name: Organizer recovery, committed history and refund reconciliation
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-collaboration-recovery.test.sql
+
+      - name: Independent professional context and role scope
+        run: |
+          export PGDATABASE=zipple_collab_cash
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-site-design.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context-dsf.sql
+          psql -v ON_ERROR_STOP=1 -f docs/apps/zipple/n2-n5/refonte-experience-context.test.sql

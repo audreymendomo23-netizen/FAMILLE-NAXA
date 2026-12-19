@@ -129,11 +129,28 @@ begin
  begin
   begin perform public.zp_accountant_workspace(repeat('b',64),s,today,today);raise exception 'UNGRANTED_ACCOUNTANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
   perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','accountant',true);
+  declare writer uuid:='32000000-0000-0000-0000-000000000002'; a text:=repeat('a',64); b text:=repeat('b',64); k text;
+  begin
+   foreach k in array array['Normal','SMT'] loop
+    begin perform public.zp_dsf_receipt(b,s,2025,k,0,repeat('1',64),repeat('2',64));raise exception 'NON_DELEGATED';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+    perform public.zp_dsf_access(a,s,writer,true);
+    if public.zp_dsf_receipt(b,s,2025,k,0,repeat('1',64),repeat('2',64))->>'revision' is distinct from '1' then raise exception 'DSF_WRITE';end if;
+    if public.zp_dsf_receipt(b,s,2025,k,0,repeat('1',64),repeat('2',64))->>'revision' is distinct from '1' then raise exception 'DSF_RETRY';end if;
+    begin perform public.zp_dsf_receipt(b,s,2025,k,0,repeat('1',64),repeat('3',64));raise exception 'CONFLICT';exception when others then if sqlerrm<>'DSF_REVISION_CONFLICT' then raise;end if;end;
+    perform public.zp_dsf_receipt(b,s,2025,k,1,repeat('1',64),repeat('3',64));
+    if public.zp_dsf_receipt(a,s,2025,k,null,null,null)->>'revision' is distinct from '2' then raise exception 'DSF_READ';end if;
+    begin perform public.zp_dsf_receipt(a,s,2025,k,2,repeat('1',64),repeat('4',64));raise exception 'OWNER_WRITE';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
+    perform public.zp_dsf_access(a,s,writer,false);
+   end loop;
+   perform public.zp_dsf_access(a,s,writer,true);
+   raise notice 'ZIPPLE_DSF_NORMAL_SMT_REVISIONS_OK';
+  end;
   if public.zp_accountant_workspace(repeat('b',64),s,today,today)->>'entry_count' is distinct from '0' then raise exception 'ACCOUNTANT_SCOPE';end if;
   begin perform public.zp_ledger_snapshot(repeat('b',64),s);raise exception 'LEDGER_OWNER_ELEVATION';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
   begin perform public.zp_experience_multisite(repeat('b',64),s,today,today);raise exception 'MULTISITE_STAFF';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
   if jsonb_array_length(public.zp_experience_multisite(repeat('a',64),s,today,today)->'sites')<>1 then raise exception 'MULTISITE_SCOPE';end if;
   perform public.zp_specialist_grant(repeat('a',64),s,'32000000-0000-0000-0000-000000000002','accountant',false);
+  if exists(select from public.zp_dsf_writers where site_id=s) then raise exception 'STALE_DSF';end if;
   begin perform public.zp_accountant_workspace(repeat('b',64),s,today,today);raise exception 'REVOKED_ACCOUNTANT';exception when others then if sqlerrm<>'DENIED' then raise;end if;end;
  end;
 
