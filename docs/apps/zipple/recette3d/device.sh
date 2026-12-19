@@ -24,10 +24,10 @@ finish(){
    adb exec-out run-as cm.naxa.zipple cat files/frames-$scene.txt >proof/frames-$scene.txt || true
  done
  adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
- for name in comptable paiement dsf plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
+ for name in compact-carte compact-tickets compact-nuit comptable paiement dsf plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
  done
 }
 trap finish EXIT
-adb shell am instrument -w -r -e class cm.naxa.zipple.DiningDeviceTest,cm.naxa.zipple.ZippleRouteHostInstrumentedTest,cm.naxa.zipple.ProfessionalDirectoryTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/result.txt
+adb shell am instrument -w -r -e class cm.naxa.zipple.DiningDeviceTest,cm.naxa.zipple.ZippleRouteHostInstrumentedTest,cm.naxa.zipple.ProfessionalDirectoryTest,cm.naxa.zipple.ZippleUiReview cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/result.txt
 grep -Eq 'OK \([0-9]+ tests?\)' proof/result.txt

@@ -123,3 +123,14 @@ internal fun serviceDirectory(links:List<Pair<ZippleRoute,String>>,query:String,
     }
 }
 }
+
+internal data class MenuEntry(val item:org.json.JSONObject,val normalized:String)
+internal fun menuIndex(items:List<org.json.JSONObject>)=items.map{item->
+    MenuEntry(item,foldNavigation(listOf("name","category","post").joinToString(" "){item.optString(it).takeUnless{v->v=="null"}.orEmpty()}))
+}
+internal fun menuMatches(index:List<MenuEntry>,search:String,category:String):List<org.json.JSONObject>{
+    val words=foldNavigation(search).split(' ').filter{it.isNotBlank()}
+    return index.asSequence().filter{entry->
+        (category.isBlank()||entry.item.optString("category")==category)&&words.all{it in entry.normalized}
+    }.map{it.item}.toList()
+}

@@ -239,6 +239,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             throw c
         }
     }
+    var catalogWindow by remember(session.token,session.member,site,category,menuSearch){mutableStateOf(12)}
     val scrolls=remember(session.member,site,session.token,projection.allowed){mutableMapOf<String,androidx.compose.foundation.ScrollState>()}
     ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=drawerState.isOpen,drawerContent={
         ModalDrawerSheet(windowInsets=WindowInsets(0,0,0,0)){
@@ -284,7 +285,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     Surface(color=MaterialTheme.colorScheme.surface,modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab!="orders"){
-            if(tab=="home")ServiceCover(title,en)
+            if(tab=="home")VenueCover(api,session,site,online,title,en)
             Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else if(confirmedContext?.space=="snack_bar")"Snack-Bar" else if(confirmedContext?.space=="restaurant")"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurface)
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(if(tab=="home"){if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline")}else routeLabel,style=if(tab=="home")MaterialTheme.typography.labelLarge else MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onSurface,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
             if(tab!="home")Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurface)
@@ -516,8 +517,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 if(message.isNotBlank())Text(message,Modifier.semantics{liveRegion=LiveRegionMode.Polite})
                 if(servicePage=="tickets"&&!online)Text(tr("Hors connexion · tickets non actualisés","Offline · tickets may be outdated"))
                 val items=remember(current){current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}}
-                val selected=items.filter{(cart[it.optString("id")]?:0)>0}
-                val unavailable=cart.keys.filter{id->items.none{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}
+                val selected=remember(items,cart){items.filter{(cart[it.optString("id")]?:0)>0}}
+                val stocks=remember(items){items.associate{it.optString("id") to it.optInt("available_qty")}}
+                val unavailable=remember(stocks,cart){cart.keys.filter{id->id !in stocks||(cart[id]?:0)>stocks.getValue(id)}}
                 val estimate=if(unavailable.isEmpty()&&selected.all{it.optString("price_xaf").toLongOrNull()!=null})selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)} else null
                 if(servicePage!="tickets"){
                 Text(if(servicePage=="cart")tr("Mon panier","My basket") else tr("Nouvelle commande","New order"),style=MaterialTheme.typography.titleMedium)
@@ -531,9 +533,17 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 if(categories.size>1)DiningFilterRail(listOf("" to tr("Tout","All"))+categories.map{it to it},activeCategory){category=it}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
                 val library=rememberDiningLibrary()
-                val visibleItems=items.filter{i->(categories.size<2||activeCategory.isEmpty()||i.optString("category")==activeCategory)&&listOf("name","category","post").any{i.optString(it).contains(menuSearch.trim(),ignoreCase=true)}}
-                if(visibleItems.isEmpty())Text(tr("Aucun produit correspondant.","No matching product."))
-                visibleItems.forEach{i->
+                val searchIndex=remember(items){menuIndex(items)}
+                val visibleItems=remember(searchIndex,menuSearch,activeCategory){
+                    menuMatches(searchIndex,menuSearch,if(categories.size<2)"" else activeCategory)
+                }
+                if(visibleItems.isEmpty()){
+                    Text(tr("Aucun produit correspondant.","No matching product."))
+                    if(menuSearch.isNotEmpty()||activeCategory.isNotEmpty())TextButton(onClick={menuSearch="";category=""}){
+                        Text(tr("Voir toute la carte","Show full menu"))
+                    }
+                }
+                visibleItems.take(catalogWindow).forEach{i->
                     val id=i.optString("id")
                     key(id){
                         val itemName=i.optString("name")
@@ -541,6 +551,9 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                         DiningQuantity(i.optString("name"),i.optString("price_xaf").toLongOrNull(),cart[id]?:0,
                             minOf(1000,i.optInt("available_qty")),canOrderDraft,en){next->persistCart(cart+(id to next))}
                     }
+                }
+                if(visibleItems.size>catalogWindow)OutlinedButton(onClick={catalogWindow+=12},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+                    Text(tr("Voir la suite","Show more")+" · "+catalogWindow+" / "+visibleItems.size)
                 }
                 if(cart.isNotEmpty())Button(onClick={servicePage="cart"},modifier=Modifier.fillMaxWidth().heightIn(min=56.dp),
                     colors=ButtonDefaults.buttonColors(containerColor=DiningInk.sale,contentColor=DiningInk.ink)){

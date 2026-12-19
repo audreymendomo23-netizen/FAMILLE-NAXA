@@ -436,3 +436,59 @@ class ProfessionalDirectoryTest{
         ui.runOnIdle{assertEquals("purchases",pick?.group)}
     }
 }
+
+class ZippleUiReview {
+    @get:Rule val ui=createAndroidComposeRule<ComponentActivity>()
+    @Test fun compactServiceAndSearch(){
+        val items=List(97){i->org.json.JSONObject().put("id",i.toString()).put("name","Ndolé $i").put("category",if(i%2==0)"Plats" else "Entrées").put("post","Cuisine chaude")}
+        val index=menuIndex(items)
+        assertEquals(items,menuMatches(index,"",""))
+        assertEquals(49,menuMatches(index,"chaude ndole","Plats").size)
+        assertEquals(0,menuMatches(index,"introuvable","").size)
+        assertEquals(listOf("95"),menuMatches(index,"95 ndolé","Entrées").map{it.getString("id")})
+        assertNull(venuePhoto("broken"))
+        assertNull(venuePhoto("A".repeat(349529)))
+        var state by mutableStateOf("menu")
+        var night by mutableStateOf(false)
+        var large by mutableStateOf(true)
+        var actions=0
+        ui.setContent{
+            val density=androidx.compose.ui.platform.LocalDensity.current
+            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density,if(large)1.5f else 1f)){
+                MaterialTheme(colorScheme=DiningInk.scheme(night),typography=diningType){
+                    Surface(Modifier.fillMaxSize()){
+                        Column(Modifier.safeDrawingPadding().widthIn(max=320.dp).verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+                            Text("Service · Test",style=MaterialTheme.typography.headlineSmall)
+                            ServiceSwitch(state,12,false){state=it;actions++}
+                            if(state=="tickets"){
+                                LineProgress("Ndolé","ready",false)
+                                LineProgress("Plantains","preparing",false)
+                                LineProgress("Poisson braisé","received",false)
+                            }else{
+                                DiningQuantity("Poisson braisé",null,1,2,true,false){}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        fun capture(label:String){
+            ui.waitForIdle()
+            SystemClock.sleep(400)
+            val driver=InstrumentationRegistry.getInstrumentation()
+            val shot=checkNotNull(driver.uiAutomation.takeScreenshot())
+            File(driver.targetContext.filesDir,"$label.png").outputStream().use{shot.compress(Bitmap.CompressFormat.PNG,100,it)}
+        }
+        ui.onNodeWithText("Carte").assertIsSelected()
+        capture("compact-carte")
+        ui.onNodeWithText("Tickets").performClick().assertIsSelected()
+        ui.onNodeWithText("Tickets").performClick()
+        ui.runOnIdle{assertEquals(1,actions)}
+        capture("compact-tickets")
+        ui.runOnIdle{night=true}
+        capture("compact-nuit")
+        ui.runOnIdle{large=false}
+        ui.onNodeWithText("Panier · 12").performClick().assertIsSelected()
+        ui.runOnIdle{assertEquals(2,actions)}
+    }
+}

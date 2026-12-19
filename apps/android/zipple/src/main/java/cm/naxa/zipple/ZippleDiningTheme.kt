@@ -1,5 +1,18 @@
 package cm.naxa.zipple
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
 import androidx.compose.animation.core.animateFloat
 
 import androidx.compose.animation.animateColorAsState
@@ -186,13 +199,13 @@ internal val diningType = Typography().run {
 
 @Composable internal fun DiningLoading(en:Boolean){
     val transition=androidx.compose.animation.core.rememberInfiniteTransition(label="loading")
-    val shimmer by transition.animateFloat(initialValue=-1f,targetValue=1f,
+    val shimmer by transition.animateFloat(initialValue=0f,targetValue=1f,
         animationSpec=androidx.compose.animation.core.infiniteRepeatable(tween(1500,easing=androidx.compose.animation.core.LinearEasing)),label="shine")
     val surface=MaterialTheme.colorScheme.surfaceVariant
     val highlight=MaterialTheme.colorScheme.surface
     val label=if(en)"Loading" else "Chargement"
     Canvas(Modifier.fillMaxWidth().height(132.dp).semantics{contentDescription=label}){
-        val shift=shimmer*size.width
+        val shift=(shimmer*1.55f-.55f)*size.width
         val brush=androidx.compose.ui.graphics.Brush.linearGradient(listOf(surface,highlight,surface),
             androidx.compose.ui.geometry.Offset(shift,0f),androidx.compose.ui.geometry.Offset(shift+size.width*.55f,size.height))
         repeat(3){i->
@@ -208,20 +221,31 @@ internal val diningType = Typography().run {
         "cart" to (if(en)"Basket" else "Panier")+if(count>0)" · $count" else "",
         "tickets" to "Tickets")
     val index=options.indexOfFirst{it.first==page}.coerceAtLeast(0)
-    val left by androidx.compose.animation.core.animateFloatAsState(index.toFloat(),tween(220),label="service")
-    BoxWithConstraints(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant,RoundedCornerShape(28.dp)).padding(4.dp)){
-        val cell=maxWidth/3
-        Box(Modifier.matchParentSize()){
-            Box(Modifier.offset{IntOffset((cell*left).roundToPx(),0)}.width(cell).fillMaxHeight().background(MaterialTheme.colorScheme.surface,RoundedCornerShape(24.dp)))
-        }
-        Row(Modifier.fillMaxWidth()){
-            options.forEach{(id,label)->
-                Box(Modifier.weight(1f).heightIn(min=48.dp).semantics{selected=page==id}
-                    .clickable(role=Role.Tab){if(page!=id){haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove);change(id)}}
-                    .padding(4.dp),contentAlignment=Alignment.Center){
-                    Text(label,style=MaterialTheme.typography.labelLarge,textAlign=androidx.compose.ui.text.style.TextAlign.Center,
-                        color=if(page==id)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+    val position by androidx.compose.animation.core.animateFloatAsState(index.toFloat(),tween(190),label="service")
+    val track=MaterialTheme.colorScheme.surfaceVariant
+    val pill=MaterialTheme.colorScheme.surface
+    val large=LocalDensity.current.fontScale>=1.35f
+    val interaction=remember{List(3){androidx.compose.foundation.interaction.MutableInteractionSource()}}
+    // Only the drawing layer reads the animation. No subcomposition or text layout during travel.
+    Row(Modifier.fillMaxWidth().selectableGroup().drawBehind{
+        val corner=CornerRadius(26.dp.toPx())
+        drawRoundRect(track,cornerRadius=corner)
+        val inset=4.dp.toPx()
+        val cell=(size.width-2*inset)/3f
+        val at=if(layoutDirection==LayoutDirection.Rtl)2f-position else position
+        val stretch=cell*.075f*kotlin.math.sin(Math.PI*(at%1f)).toFloat()
+        val x=(inset+at*cell-stretch).coerceAtLeast(inset)
+        val right=(inset+(at+1)*cell+stretch).coerceAtMost(size.width-inset)
+        drawRoundRect(pill,Offset(x,inset),Size(right-x,size.height-2*inset),CornerRadius(22.dp.toPx()))
+    }.padding(4.dp),verticalAlignment=Alignment.CenterVertically){
+        options.forEachIndexed{i,(id,label)->
+            val active=id==page
+            Box(Modifier.weight(1f).heightIn(min=48.dp)
+                .selectable(selected=active,role=Role.Tab,interactionSource=interaction[i],indication=null){
+                    if(!active){haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove);change(id)}
+                }.padding(horizontal=2.dp,vertical=6.dp),contentAlignment=Alignment.Center){
+                Text(label,style=if(large)MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                    textAlign=TextAlign.Center,color=if(active)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -249,29 +273,71 @@ internal val diningType = Typography().run {
 }
 
 @Composable internal fun LineProgress(name:String,state:String,en:Boolean){
-    val stages=listOf("received","preparing","ready","served")
-    val index=stages.indexOf(state)
-    val labels=if(en)listOf("Received","Preparing","Ready","Served") else listOf("Reçu","En préparation","Prêt","Servi")
-    val colors=listOf(DiningInk.pending,DiningInk.info,DiningInk.confirmed,MaterialTheme.colorScheme.primary)
+    val index=when(state){"received"->0;"preparing"->1;"ready"->2;"served"->3;else->-1}
+    val status=when(index){
+        0->if(en)"Received" else "Reçu"
+        1->if(en)"Preparing" else "En préparation"
+        2->if(en)"Ready" else "Prêt"
+        3->if(en)"Served" else "Servi"
+        else->state
+    }
+    val tint=when(index){0->DiningInk.pending;1->DiningInk.info;2->DiningInk.confirmed;else->MaterialTheme.colorScheme.primary}
+    val base=MaterialTheme.colorScheme.surfaceVariant
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants=true){},verticalArrangement=Arrangement.spacedBy(6.dp)){
         Text(name,style=MaterialTheme.typography.titleMedium)
-        Text(labels.getOrNull(index)?:state,style=MaterialTheme.typography.labelLarge)
-        if(index>=0)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)){
-            stages.indices.forEach{i->
-                val tint by animateColorAsState(if(i<=index)colors[index] else MaterialTheme.colorScheme.surfaceVariant,tween(210),label="line")
-                Spacer(Modifier.weight(1f).height(6.dp).background(tint,RoundedCornerShape(4.dp)))
+        Text(status,style=MaterialTheme.typography.labelLarge)
+        if(index>=0){
+            val progress by androidx.compose.animation.core.animateFloatAsState(index+1f,tween(180),label="line")
+            Canvas(Modifier.fillMaxWidth().height(6.dp)){
+                val gap=5.dp.toPx()
+                val segment=(size.width-gap*3)/4
+                if(segment<=0)return@Canvas
+                val corner=CornerRadius(size.height/2)
+                repeat(4){i->
+                    val start=Offset(i*(gap+segment),0f)
+                    val fill=(progress-i).coerceIn(0f,1f)
+                    if(fill<1)drawRoundRect(base,start,Size(segment,size.height),corner)
+                    if(fill>0)drawRoundRect(tint,start,Size(segment*fill,size.height),corner)
+                }
             }
         }
     }
 }
 
-@Composable internal fun ServiceCover(title:String,en:Boolean){
+internal fun venuePhoto(encoded:String):ImageBitmap? {
+    if(encoded.length !in 24..349528)return null
+    val raw=try{android.util.Base64.decode(encoded,android.util.Base64.NO_WRAP)}catch(_:IllegalArgumentException){return null}
+    if(raw.size !in 16..262144)return null
+    val bounds=android.graphics.BitmapFactory.Options().apply{inJustDecodeBounds=true}
+    android.graphics.BitmapFactory.decodeByteArray(raw,0,raw.size,bounds)
+    if(bounds.outMimeType!="image/jpeg"||bounds.outWidth !in 1..768||bounds.outHeight !in 1..432)return null
+    return android.graphics.BitmapFactory.decodeByteArray(raw,0,raw.size)?.asImageBitmap()
+}
+
+@Composable internal fun VenueCover(api:ZippleBusiness,session:Session,site:String,online:Boolean,title:String,en:Boolean){
+    key(session.token,site,session.member,session.role){
+        var image by remember{mutableStateOf<ImageBitmap?>(null)}
+        val permitted=session.permits(site)
+        LaunchedEffect(online,permitted){
+            if(!permitted||!online){image=null;return@LaunchedEffect}
+            image=try{
+                val projection=api.call(session,site,"site_design_read") as? org.json.JSONObject
+                val encoded=projection?.optString("cover").orEmpty()
+                withContext(Dispatchers.Default){venuePhoto(encoded)}.takeIf{session.permits(site)}
+            }catch(cancel:CancellationException){throw cancel}catch(_:Exception){null}
+        }
+        ServiceCover(title,en,image.takeIf{permitted&&online})
+    }
+}
+
+@Composable internal fun ServiceCover(title:String,en:Boolean,photo:ImageBitmap?=null){
     val height=(androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp*.32f).dp.coerceIn(140.dp,350.dp)
     Box(Modifier.fillMaxWidth().heightIn(min=height).clip(RoundedCornerShape(26.dp)),contentAlignment=Alignment.BottomStart){
-        Image(androidx.compose.ui.res.painterResource(zippleHeroPhoto()),null,Modifier.matchParentSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
+        if(photo!=null)Image(photo,null,Modifier.matchParentSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
+        else Image(androidx.compose.ui.res.painterResource(zippleHeroPhoto()),null,Modifier.matchParentSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
         Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent,DiningInk.night.copy(alpha=.96f)))))
         Column(Modifier.padding(18.dp)){
-            Text(if(en)"Illustrative photo" else "Photo d’ambiance",style=MaterialTheme.typography.labelSmall,color=DiningInk.ice)
+            Text(if(photo==null){if(en)"Illustrative photo" else "Photo d’ambiance"}else if(en)"Venue photo" else "Photo de l’établissement",style=MaterialTheme.typography.labelSmall,color=DiningInk.ice)
             Text(title,style=MaterialTheme.typography.headlineMedium,color=Color.White)
         }
     }
