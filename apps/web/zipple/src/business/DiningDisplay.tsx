@@ -18,7 +18,7 @@ export function DiningDisplay({universe,family,en,items=[],media,onChoose}:{univ
  </section>
 }
 
-type Entry=SceneItem & {price_xaf?:number;variant?:string;sale_unit?:string;quantity?:number}
+type Entry=SceneItem & {price_xaf?:number;variant?:string;sale_unit?:string;quantity?:number;options?:SceneItem[]}
 export function galleryPage(items:Entry[],index:number){
  const pages=Math.max(1,Math.ceil(items.length/6))
  const current=Math.max(0,Math.min(pages-1,index))
@@ -44,7 +44,12 @@ function Gallery({mode,items,media,en,onChoose}:{mode:string;items:Entry[];media
  </>
 }
 
-export function TableReview({items,media,en}:{items:Entry[];media?:SceneMedia;en:boolean}){
+export function tableContents(items:Entry[]){
+ const seen=new Set<string>()
+ return items.flatMap(item=>[item,...(item.options??[]).filter(o=>o.available===true)])
+   .filter(item=>!seen.has(item.id)&&seen.add(item.id))
+}
+export function TableReview({items,media,en,onEdit}:{items:Entry[];media?:SceneMedia;en:boolean;onEdit?:(id:string)=>void}){
  const [open,setOpen]=React.useState(false)
  if(!items.length)return null
  return <div className="zp-table-review">
@@ -52,8 +57,11 @@ export function TableReview({items,media,en}:{items:Entry[];media?:SceneMedia;en
     {open?(en?"Hide table":"Masquer la table"):(en?"View my table":"Voir ma table")}
    </button>
    {open&&<>
-    <p>{en?"One view per item. Quantities and options below.":"Une vue par article. Quantités et options ci-dessous."}</p>
-    <Gallery mode="table" items={items} media={media} en={en}/>
+    <p>{en?"One preview per reference. See quantities below.":"Un aperçu par référence. Quantités détaillées ci-dessous."}</p>
+    <Gallery mode="table" items={tableContents(items)} media={media} en={en}/>
+    <div className="zp-tray-edit">{items.map(item=><button type="button" key={item.id} disabled={!onEdit} onClick={()=>onEdit?.(item.id)}>
+      {item.quantity} × {item.name} {item.variant} · {en?"Edit":"Modifier"}
+    </button>)}</div>
    </>}
  </div>
 }

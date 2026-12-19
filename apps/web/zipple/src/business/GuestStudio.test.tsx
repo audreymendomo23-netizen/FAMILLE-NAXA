@@ -584,3 +584,11 @@ test("Each of the six settings keeps bounded, distinct 3D positions",()=>{
  }
  assert.deepEqual(sceneSlots(1,"table"),[[0,.39,0]])
 })
+import {tableContents} from "./DiningDisplay";
+test("The table shows only chosen available components and never changes the basket",()=>{
+ const chosen={id:"c",name:"Plantains",available:true}
+ const items=[{id:"a",name:"Assiette",quantity:2,options:[chosen,{id:"z",name:"Frites",available:false}]},{id:"b",name:"Plat",quantity:1,options:[chosen]}]
+ const initial=JSON.stringify(items)
+ assert.deepEqual(tableContents(items).map(i=>i.id),["a","c","b"])
+ assert.equal(JSON.stringify(items),initial)
+})

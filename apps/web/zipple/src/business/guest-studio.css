@@ -190,3 +190,8 @@ main.zp-guest-experience .zp-mast .brand{height:54px;width:86px;object-fit:conta
  .zp-editorial .zp-scene-hero,.zp-table-review .zp-immersive{animation:zp-dish-enter .32s ease-out}
  @keyframes zp-dish-enter{from{opacity:0;transform:translateY(8px) scale(.98)}}
 }
+.zp-tray-edit{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity}
+.zp-tray-edit button{flex:none;max-width:90%;scroll-snap-align:start;overflow-wrap:anywhere}
+.zp-guest-experience .zp-check>header{position:sticky;top:-20px;z-index:3;background:white;padding:12px 0;border-bottom:1px solid #e8effa}
+.zp-guest-experience .zp-check{scroll-padding-top:86px}
+.zp-guest-experience .zp-check .zp-immersive-toolbar button{min-width:48px}

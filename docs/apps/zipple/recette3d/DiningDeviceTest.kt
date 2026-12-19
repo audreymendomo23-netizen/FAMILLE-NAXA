@@ -105,4 +105,26 @@ class DiningDeviceTest {
         ui.onNodeWithText("Panier · 1").assertExists()
         assertEquals(1,portions)
     }
+    @Test fun tableFocusDoesNotOpenASession(){
+        val points=listOf(org.json.JSONObject().put("id","a").put("label","Terrasse"),
+            org.json.JSONObject().put("id","b").put("label","Salle").put("session_id","test"))
+        var chosen by mutableStateOf("")
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+                        ServiceCover("Espace service",false)
+                        ServicePulse("Tables ouvertes",1,2,"Sur 2 tables")
+                        ServicePoints(points,chosen,false){chosen=it}
+                    }
+                }
+            }
+        }
+        photo("accueil")
+        ui.onNodeWithText("Terrasse").performClick()
+        ui.runOnIdle{assertEquals("a",chosen);assertFalse(points.first().has("session_id"))}
+        ui.onNodeWithText("Salle").performClick()
+        ui.runOnIdle{assertEquals("b",chosen);assertEquals("test",points.last().getString("session_id"))}
+        photo("points")
+    }
 }

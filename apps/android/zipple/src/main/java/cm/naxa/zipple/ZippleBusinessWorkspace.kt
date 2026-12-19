@@ -275,10 +275,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     Surface(color=MaterialTheme.colorScheme.surface,modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(vertical=4.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(tab!="orders"){
-            if(tab=="home")Image(painterResource(zippleHeroPhoto()),null,Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp*.31f).dp.coerceIn(110.dp,320.dp)).clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),contentScale=ContentScale.Crop)
+            if(tab=="home")ServiceCover(title,en)
             Text(if(isSnack)"Snack-Bar" else if(knownMode){if(snapshot?.optJSONObject("mode")?.optBoolean("bar_enabled")==true)"Restaurant-Bar" else "Restaurant"} else if(assignedCourier)"Restaurant" else if(confirmedContext?.space=="snack_bar")"Snack-Bar" else if(confirmedContext?.space=="restaurant")"Restaurant" else "ZIPPLE",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurface)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(if(tab=="home")title else routeLabel,style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onSurface,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
-            Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurface)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Text(if(tab=="home"){if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline")}else routeLabel,style=if(tab=="home")MaterialTheme.typography.labelLarge else MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.onSurface,modifier=Modifier.weight(1f));TextButton(onClick={navigate("profile")}){val photo=remember(preferences.photo){runCatching{zippleProfileImage(preferences.photo)}.getOrNull()};DisposableEffect(photo){onDispose{photo?.recycle()}};if(photo!=null)androidx.compose.foundation.Image(photo.asImageBitmap(),null,Modifier.size(32.dp).clip(androidx.compose.foundation.shape.CircleShape),contentScale=androidx.compose.ui.layout.ContentScale.Crop);Text(tr("Mon profil","My profile"))}}
+            if(tab!="home")Text(if(online)tr("Connecté","Connected")else tr("Hors connexion","Offline"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurface)
             }
         }
     }
@@ -300,7 +300,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 ServicePulse(tr("Tables ouvertes","Open tables"),open,places.size,tr("Sur ","Out of ")+places.size+tr(" tables"," tables"))
             }
             if(specialistFirst)ZippleSpecialistWorkspace(api,session,site,en,online){dashboardContext=it}
-            Text(tr("Votre service aujourd’hui","Your service today"),style=MaterialTheme.typography.titleLarge)
+            Text(tr("Votre service","Your shift"),style=MaterialTheme.typography.headlineMedium)
             Text(when{
                 activeFocus=="service"->tr("Retrouvez vos tables et les demandes des clients.","Find your tables and customer requests.")
                 activeFocus=="cash"->tr("Retrouvez les encaissements et additions.","Find payments and bills.")
@@ -366,10 +366,18 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         "bulk3","credit"->{if(canManage)key(session.member,site,tab){ZippleNativeBulk3(api,session,site,en,if(tab=="credit")"credit" else "purchases")}}
         "erp_write","crm"->{key(session.member,site,tab){ZippleNativeErp(api,session,site,en,tab)}}
         "tables"->{
-            Text(tr("Tables et sessions","Tables and sessions"))
-            snapshot?.rows("tables")?.forEach{x->
+            val points=snapshot?.rows("tables").orEmpty()
+            var selectedPoint by remember(session.member,site,session.token){mutableStateOf("")}
+            val currentPoint=points.firstOrNull{it.optString("id")==selectedPoint}
+            if(snapshot==null&&busy)DiningLoading(en)
+            else if(snapshot!=null&&points.isEmpty())Text(tr("Aucun point de commande.","No order points."))
+            if(points.isNotEmpty()){
+                Text(tr("Choisir un point","Choose an order point"),style=MaterialTheme.typography.titleMedium)
+                ServicePoints(points,currentPoint?.optString("id").orEmpty(),en){selectedPoint=it}
+            }
+            currentPoint?.let{x->
                 val active=x.optString("session_id").takeIf{it.isNotBlank()&&it!="null"}
-                Text(x.optString("label")+" · "+if(active!=null)tr("Ouverte","Open")else tr("Libre","Free"))
+                Text(x.optString("label")+" · "+if(active!=null)tr("Session ouverte","Session open")else tr("Sans session","No session"),style=MaterialTheme.typography.titleLarge)
                 OutlinedButton(enabled=canTable&&online&&!busy&&session.permits(site),onClick={run{
                     if(active==null)api.call(session,site,"table_open",JSONObject().put("table_id",x.optString("id")))
                     else api.call(session,site,"table_close",JSONObject().put("table_session_id",active))
@@ -391,7 +399,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 Button(modifier=Modifier.testTag("zipple-order-point-create"),enabled=canWrite&&snapshot?.optJSONObject("mode")!=null&&tableLabel.trim().isNotEmpty(),onClick={run{
                     val result=api.call(session,site,if(snack&&pickup)"pickup_create" else "table_create",JSONObject().put("label",tableLabel.trim())) as JSONObject
                     tableQr=result.getString("id") to requireNotNull(zippleTableLink(result.getString("qr")))
-                    tableLabel="";load()
+                    selectedPoint=result.getString("id");tableLabel="";load()
                 }}){Text(tr("Créer un point de commande","Create order point"))}
                 tableQr?.let{(id,link)->
                     if(snapshot?.rows("tables")?.any{it.optString("id")==id}==true){
@@ -404,33 +412,42 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             }
         }
         "cash"->{
-            Text(tr("Caisse et clôture","Cash session and closing"))
+            var cashView by remember(session.member,site,session.token){mutableStateOf("payments")}
+            val cashModes=listOf("payments" to tr("Règlements","Payments"))+
+                (if(collaborationCandidate&&canCash)listOf("groups" to tr("Groupes","Groups")) else emptyList())+
+                listOf("closing" to tr("Clôture","Closing"))
+            val activeCash=if(cashModes.any{it.first==cashView})cashView else "payments"
+            val cash=snapshot?.optJSONObject("cash_session")?.optString("id").orEmpty()
+            if(cash.isNotBlank())DiningFilterRail(cashModes,activeCash){cashView=it}
+            if(cash.isBlank()||activeCash=="groups"){
             if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCashHistory(api,session,site,en,online&&!busy&&session.permits(site))}
             if(collaborationCandidate&&canCash&&session.role in listOf("promoteur","manager"))key(session.member,site,session.token){ZippleCollaborativeReview(api,session,site,en,online&&!busy&&session.permits(site))}
-            val cash=snapshot?.optJSONObject("cash_session")?.optString("id").orEmpty()
+            }
             if(cash.isBlank()){
                 OutlinedTextField(opening,{opening=it.filter(Char::isDigit).take(10)},label={Text(tr("Fond initial FCFA","Opening cash XAF"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
                 Button(enabled=canCashWrite&&opening.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{api.call(session,site,"cash_open",JSONObject().put("opening_xaf",opening.toLong()));load()}}){Text(tr("Ouvrir la caisse","Open cash session"))}
-            }else{
-                Text(tr("Caisse ouverte","Cash session open"))
+            }else if(activeCash=="groups"){
                 if(collaborationCandidate&&canCash)key(session.member,site,session.token){ZippleCollaborativeCash(api,session,site,snapshot?.rows("tables").orEmpty(),cash,en,canCashWrite){load()}}
+            }else if(activeCash=="payments"){
+                val payable=snapshot?.rows("orders").orEmpty().filter{it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))}
+                DiningAmount(tr("Commandes à encaisser","Orders awaiting payment")+" · "+payable.size,if(payable.all{it.optString("total_xaf").toLongOrNull()!=null})payable.sumOf{it.optLong("total_xaf")} else null)
                 Text(tr("Enregistrez uniquement un règlement reçu. Aucun débit ne sera effectué.","Record only a payment already received. No money will be debited."))
                 DiningFilterRail(listOf("cash" to tr("Espèces","Cash"),"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money","bank" to tr("Banque","Bank"),"card" to tr("Carte","Card")),cashMethod,canCashWrite){method->cashMethod=method;cashRef=""}
                 if(cashMethod!="cash")OutlinedTextField(cashRef,{cashRef=it.take(160)},label={Text(tr("Référence","Reference"))})
-                val payable=snapshot?.rows("orders").orEmpty().filter{it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))}
-                DiningAmount(tr("Commandes à encaisser","Orders awaiting payment")+" · "+payable.size,if(payable.all{it.optString("total_xaf").toLongOrNull()!=null})payable.sumOf{it.optLong("total_xaf")} else null)
                 OutlinedTextField(cashSearch,{cashSearch=it.take(100)},label={Text(tr("Rechercher une commande à encaisser","Search order to collect"))},modifier=Modifier.fillMaxWidth())
                 val visible=payable.filter{it.optString("number").contains(cashSearch.trim(),ignoreCase=true)||it.optString("id").contains(cashSearch.trim(),ignoreCase=true)}
                 if(visible.isEmpty())Text(tr("Aucune commande correspondante.","No matching order."))
                 visible.forEach{o->
                     val oid=o.optString("id")
-                    Text("#"+o.optString("number")+" · "+o.optLong("total_xaf")+" FCFA")
+                    Text("#"+o.optString("number")+" · "+o.optLong("total_xaf")+" FCFA",style=MaterialTheme.typography.titleLarge)
                     Button(enabled=canCashWrite&&(cashMethod=="cash"||cashRef.trim().length>=4),onClick={run{
                         val body=JSONObject().put("cash_id",cash).put("order_id",oid).put("method",cashMethod).put("amount_xaf",o.optLong("total_xaf")).put("reference",if(cashMethod=="cash")JSONObject.NULL else cashRef.trim())
                         val encoded=body.toString();val saved=settlementKeys[oid];val request=if(saved?.first==encoded)saved.second else UUID.randomUUID().toString().also{settlementKeys[oid]=encoded to it}
                         api.call(session,site,"cash_record",body.put("request_id",request));settlementKeys.remove(oid);cashRef="";load()
                     }}){Text(tr("Confirmer le règlement reçu","Confirm payment received"))}
                 }
+            }else{
+                Text(tr("Clôturer la caisse","Close the register"),style=MaterialTheme.typography.headlineSmall)
                 OutlinedTextField(counted,{counted=it.filter(Char::isDigit).take(10)},label={Text(tr("Espèces comptées","Counted cash"))},keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number))
                 Button(enabled=canCashWrite&&counted.toLongOrNull()?.let{it in 0..2147483647L}==true,onClick={run{closeResult=api.call(session,site,"cash_close",JSONObject().put("cash_id",cash).put("counted_xaf",counted.toLong())) as? JSONObject;load()}}){Text(tr("Clôturer","Close cash session"))}
             }

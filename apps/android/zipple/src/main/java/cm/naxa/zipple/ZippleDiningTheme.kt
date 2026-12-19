@@ -1,4 +1,5 @@
 package cm.naxa.zipple
+import androidx.compose.ui.draw.clip
 import androidx.compose.animation.core.animateFloat
 
 import androidx.compose.animation.animateColorAsState
@@ -256,6 +257,40 @@ internal val diningType = Typography().run {
             stages.indices.forEach{i->
                 val tint by animateColorAsState(if(i<=index)colors[index] else MaterialTheme.colorScheme.surfaceVariant,tween(210),label="line")
                 Spacer(Modifier.weight(1f).height(6.dp).background(tint,RoundedCornerShape(4.dp)))
+            }
+        }
+    }
+}
+
+@Composable internal fun ServiceCover(title:String,en:Boolean){
+    val height=(androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp*.32f).dp.coerceIn(140.dp,350.dp)
+    Box(Modifier.fillMaxWidth().heightIn(min=height).clip(RoundedCornerShape(26.dp)),contentAlignment=Alignment.BottomStart){
+        Image(androidx.compose.ui.res.painterResource(zippleHeroPhoto()),null,Modifier.matchParentSize(),contentScale=androidx.compose.ui.layout.ContentScale.Crop)
+        Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Transparent,DiningInk.night.copy(alpha=.96f)))))
+        Column(Modifier.padding(18.dp)){
+            Text(if(en)"Illustrative photo" else "Photo d’ambiance",style=MaterialTheme.typography.labelSmall,color=DiningInk.ice)
+            Text(title,style=MaterialTheme.typography.headlineMedium,color=Color.White)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun ServicePoints(points:List<org.json.JSONObject>,selectedId:String,en:Boolean,choose:(String)->Unit){
+    FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
+        points.forEach{point->
+            val open=point.optString("session_id").let{it.isNotBlank()&&it!="null"}
+            val id=point.optString("id")
+            val active=selectedId==id
+            Surface(onClick={choose(id)},shape=RoundedCornerShape(20.dp),
+                color=if(active)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                modifier=Modifier.widthIn(min=130.dp,max=190.dp).semantics{selected=active}){
+                Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)){
+                    Text(point.optString("label"),style=MaterialTheme.typography.titleMedium)
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(6.dp)){
+                        Spacer(Modifier.size(9.dp).background(if(open)DiningInk.pending else DiningInk.slate,RoundedCornerShape(9.dp)))
+                        Text(if(open){if(en)"Session open" else "Session ouverte"}else{if(en)"No session" else "Sans session"},style=MaterialTheme.typography.labelMedium)
+                    }
+                }
             }
         }
     }

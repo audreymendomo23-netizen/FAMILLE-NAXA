@@ -18,7 +18,7 @@ export function sceneSlots(count:number,mode:string):V[]{
      return [(i%cols-(width-1)/2)*1.12,mode==="grill"?.49:.39,n<=3?0:(row-.5)*1.04] as V
    })
  }
- return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):mode==="grill"?[Math.cos(i*2*Math.PI/n)*1.05,.49,Math.sin(i*2*Math.PI/n)*.78] as V:[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
+ return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
 }
 // Preserve actual image proportions within each display slot; never stretch a photographed dish.
 export function fitScenePhoto(width:number,height:number,maxWidth:number,maxHeight:number):[number,number]{
