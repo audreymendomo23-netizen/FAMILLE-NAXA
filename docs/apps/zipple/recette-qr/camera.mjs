@@ -99,6 +99,7 @@ try{
   const experiences=page.getByRole('group',{name:'Expériences de la carte'})
   const display=page.locator('.zp-dining-display .zp-immersive')
   const tour=[]
+  const geometryLog=[]
   const inspect=async(view,label)=>{
     const state=()=>page.locator('.zp-guest-total').allTextContents()
     const original=await state()
@@ -110,6 +111,7 @@ try{
       const stats=await c.evaluate(node=>({...node.dataset}))
       assert(+stats.drawCalls>0)
       assert(+stats.productVolumes>0,label+" lacks product geometry")
+      geometryLog.push({label,pose,volumes:Number(stats.productVolumes),planes:Number(stats.photoPlanes),calls:Number(stats.drawCalls),geometryBytes:Number(stats.gpuGeometryBytes)})
       tour.push({label,pose,stats})
       await page.screenshot({path:out+'/'+label+'-'+pose+'.png'})
       return c.screenshot()
@@ -158,6 +160,7 @@ try{
   await experiences.getByRole('button',{name:/Snack Builder · Comptoir/}).click()
   await inspect(display,'snack')
   await writeFile(out+'/univers.json',JSON.stringify(tour,null,2))
+  await writeFile(out+"/geometrie.json",JSON.stringify(geometryLog,null,2))
   assert.deepEqual(errors,[])
   await writeFile(out+'/mesures.json',JSON.stringify({renderer:'SwiftShader',mode:'demo',before,proof,errors},null,2))
  }finally{

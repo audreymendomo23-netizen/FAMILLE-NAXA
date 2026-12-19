@@ -73,13 +73,13 @@
   "assets": [
     {
       "key": "ndole",
-      "triangles": 5760,
-      "sha256": "ff09662deecb943a1bc03592f7e721a6bcecf03f0f5e5612ae3ac18e564f9006"
+      "triangles": 4256,
+      "sha256": "b62a3ef84b5294bd735de81751ef81ee1b13bae965184746e69c60e17da2aa4b"
     },
     {
       "key": "eru",
-      "triangles": 5760,
-      "sha256": "ff09662deecb943a1bc03592f7e721a6bcecf03f0f5e5612ae3ac18e564f9006"
+      "triangles": 3040,
+      "sha256": "66bbec6deb4ab96b60191040b192a2c51645653d5f5f8f8897ec776ff080f1ee"
     },
     {
       "key": "mbongo",
@@ -103,13 +103,13 @@
     },
     {
       "key": "fish",
-      "triangles": 2592,
-      "sha256": "40a6ce560adab7fa4e4337933b15503090ad7bbdab0b93b490d02349a708a4e9"
+      "triangles": 2424,
+      "sha256": "112a2d1a12a261fac7b68cda1a466db41ea1a50d8e0c1204f01be0352b40c41c"
     },
     {
       "key": "chicken",
-      "triangles": 1440,
-      "sha256": "19423890f54928cf244c1c57f4dfa24898462fd737a688cc5b29c277c25085b0"
+      "triangles": 4032,
+      "sha256": "a61fbd092e1c9624400b2961b866ecd2201f86e0e0c1520464018c9416f9ecbd"
     },
     {
       "key": "pork",
@@ -133,8 +133,8 @@
     },
     {
       "key": "plantain",
-      "triangles": 1440,
-      "sha256": "448d1fc0aca8b0565af5d4cc32dffd9585f2f40ea02bd18589216e3f20a10e29"
+      "triangles": 1215,
+      "sha256": "cd615c810d8634911942b798b0ce372c9c0ed7588978ba36a372d20a297375d2"
     },
     {
       "key": "rice",
@@ -158,8 +158,8 @@
     },
     {
       "key": "sauce",
-      "triangles": 200,
-      "sha256": "81cce3b5f88e3a1b59459361eb75d9f584bf27d5c0a696fa0e2f69394172895b"
+      "triangles": 896,
+      "sha256": "45ea52c286139b91e76852fee1b4c91a7c6bd676e1eb022abfc9b62f290f1554"
     },
     {
       "key": "lettuce",

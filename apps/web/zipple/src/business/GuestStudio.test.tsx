@@ -600,3 +600,17 @@ test("Library photographs do not replace a 3D illustration and venue photography
  assert.equal(sceneIllustration({...item,cutout:"venue"}),null)
  assert.equal(sceneIllustration({...item,name:"Boisson de marque non référencée"}),null)
 })
+
+test("Distinct leafy dishes, seared grill items and fried plantains use bounded volumetric meshes",()=>{
+ assert.notDeepEqual(makeModel("ndole")[0].v,makeModel("eru")[0].v)
+ for(const k of ["ndole","eru","plantain","sauce","chicken","fish"] as const){
+  const meshes=makeModel(k)
+  const data=meshes.flatMap(m=>m.v)
+  for(let axis=0;axis<3;axis++){
+   const coords=data.filter((_,i)=>i%5===axis)
+   assert.ok(Math.max(...coords)-Math.min(...coords)>.07,k)
+  }
+  assert.ok(meshes.length<=16)
+  assert.ok(meshes.every(m=>m.color.every(v=>v>=0&&v<=1)))
+ }
+})
