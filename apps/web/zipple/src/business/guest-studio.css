@@ -195,3 +195,8 @@ main.zp-guest-experience .zp-mast .brand{height:54px;width:86px;object-fit:conta
 .zp-guest-experience .zp-check>header{position:sticky;top:-20px;z-index:3;background:white;padding:12px 0;border-bottom:1px solid #e8effa}
 .zp-guest-experience .zp-check{scroll-padding-top:86px}
 .zp-guest-experience .zp-check .zp-immersive-toolbar button{min-width:48px}
+
+.zp-inspect{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.zp-guest-experience .zp-inspect button,.zp-guest-experience .zp-photo-tray button{min-height:48px;border-radius:16px}
+.zp-guest-experience .zp-photo-tray button[aria-pressed=true]{background:#e8effa;color:#0e224d;outline:3px solid #f56202}
+.zp-guest-experience .zp-photo-tray button small{font-size:.8rem;line-height:1.35}

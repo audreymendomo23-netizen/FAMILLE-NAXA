@@ -4,7 +4,7 @@ import {illustrativeModel,makeModel,modelIsFood,type ModelKey} from "./DiningMod
 import {loadApprovedScans,loadDiningScan,scanSourceFor} from "./DiningScanMesh";
 export type SceneCard={id:string;name:string;photo:string|null;cutout?:string|null;referencePath?:string|null;model?:ModelKey|null};
 type V=[number,number,number];type C=[number,number,number];
-const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform float uPitch;uniform float uSpread;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec3 p=vec3(c*aPosition.x+s*aPosition.z,aPosition.y+uLift,-s*aPosition.x+c*aPosition.z);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;
+const shaderVS=`attribute vec3 aPosition;attribute vec2 aUV;attribute vec3 aNormal;uniform vec2 uTarget;uniform float uPitch;uniform float uSpread;uniform float uAngle;uniform float uZoom;uniform float uAspect;uniform float uLift;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){float c=cos(uAngle),s=sin(uAngle);vec2 delta=aPosition.xz-uTarget;vec3 p=vec3(c*delta.x+s*delta.y,aPosition.y+uLift,-s*delta.x+c*delta.y);vNormal=vec3(c*aNormal.x+s*aNormal.z,aNormal.y,-s*aNormal.x+c*aNormal.z);vWorld=aPosition;
 p.xz+=vec2(uSpread,0.);
 float y=cos(uPitch)*p.y-sin(uPitch)*p.z;
 float z=sin(uPitch)*p.y+cos(uPitch)*p.z;float d=6.4-z;gl_Position=vec4(p.x*3.0*uZoom/uAspect,(y-.55*cos(uPitch)/.88)*3.0*uZoom,d*.75-1.0,d);vUV=aUV;}`;
@@ -47,9 +47,10 @@ export function sceneIllustration(c:SceneCard){
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
  if(!gl)throw Error("WEBGL_UNAVAILABLE");
+ let targetX=0,targetZ=0,closeUp=0,focusFrame=0;
  let pitch=.495,spread=0;let disposed=false,angle=0,zoom=1,lift=0,frame=0,renderFrame=0;const scanAbort=new AbortController(),scanUrls=new Set<string>();canvas.dataset.scanCount="0";const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  const shaders:WebGLShader[]=[],textures:WebGLTexture[]=[],buffers:WebGLBuffer[]=[],images:HTMLImageElement[]=[];let program:WebGLProgram|null=null;
- const destroy=()=>{if(disposed)return;disposed=true;scanAbort.abort();for(const url of scanUrls)URL.revokeObjectURL(url);scanUrls.clear();cancelAnimationFrame(frame);cancelAnimationFrame(renderFrame);resizeObserver?.disconnect();canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
+ const destroy=()=>{if(disposed)return;disposed=true;scanAbort.abort();for(const url of scanUrls)URL.revokeObjectURL(url);scanUrls.clear();cancelAnimationFrame(frame);cancelAnimationFrame(focusFrame);cancelAnimationFrame(renderFrame);resizeObserver?.disconnect();canvas.removeEventListener("webglcontextlost",lost);for(const img of images){img.onload=null;img.onerror=null}for(const t of textures)gl.deleteTexture(t);for(const b of buffers)gl.deleteBuffer(b);for(const s of shaders)gl.deleteShader(s);if(program)gl.deleteProgram(program);};
  let resizeObserver:ResizeObserver|undefined;
  const lost=(event:Event)=>{event.preventDefault();destroy();onLost()};
  canvas.addEventListener("webglcontextlost",lost);
@@ -57,6 +58,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  function compile(type:number,source:string){const sh=gl.createShader(type);if(!sh)throw Error("SHADER");shaders.push(sh);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error("SHADER");return sh;}
  program=gl.createProgram();if(!program)throw Error("PROGRAM");gl.attachShader(program,compile(gl.VERTEX_SHADER,shaderVS));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,shaderFS));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("PROGRAM");gl.useProgram(program);
  const position=gl.getAttribLocation(program,"aPosition"),uv=gl.getAttribLocation(program,"aUV"),normal=gl.getAttribLocation(program,"aNormal");
+ const uTarget=gl.getUniformLocation(program,"uTarget");
  const uPitch=gl.getUniformLocation(program,"uPitch"),uSpread=gl.getUniformLocation(program,"uSpread");
  const uAngle=gl.getUniformLocation(program,"uAngle"),uZoom=gl.getUniformLocation(program,"uZoom"),uAspect=gl.getUniformLocation(program,"uAspect"),uColor=gl.getUniformLocation(program,"uColor"),uPhoto=gl.getUniformLocation(program,"uPhoto"),uTex=gl.getUniformLocation(program,"uTex"),uGloss=gl.getUniformLocation(program,"uGloss"),uGrain=gl.getUniformLocation(program,"uGrain"),uLift=gl.getUniformLocation(program,"uLift");
  const buffer=gl.createBuffer();if(!buffer)throw Error("BUFFER");buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(uv);gl.enableVertexAttribArray(normal);
@@ -118,7 +120,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  recording=false;materials.clear();
  function render(){
   if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);gl.uniform1f(uPitch,pitch);gl.uniform1f(uSpread,0);
+  gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform2f(uTarget,targetX,targetZ);gl.uniform1f(uZoom,zoom*(1+.22*closeUp));gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);gl.uniform1f(uPitch,pitch);gl.uniform1f(uSpread,0);
   for(const m of stage)draw(m.vertices,m.color,undefined,m.gloss,m.grain);
   let volumes=0,planes=0;gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];
     gl.uniform1f(uLift,lift+spread*(i%3)*.32);
@@ -165,7 +167,27 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  });
  function animateArrival(){if(reduced||!cards.length){render();return}const start=performance.now();const tick=(now:number)=>{if(disposed)return;const p=Math.min(1,(now-start)/280);lift=.25*(1-p)**3;render();if(p<1)frame=requestAnimationFrame(tick);else{lift=0;frame=0}};frame=requestAnimationFrame(tick)}
  animateArrival();
- return {draw:(a:number,z:number,elevation=.495,separation=0)=>{
+ function focus(id:string){
+   cancelAnimationFrame(focusFrame);
+   const index=cards.findIndex(c=>c.id===id);
+   const slot=slots[index];
+   const x=slot?.[0]??0,z=slot?.[2]??0,amount=slot?1:0;
+   const fromX=targetX,fromZ=targetZ,from=closeUp;
+   if(x===fromX&&z===fromZ&&amount===from)return;
+   const start=performance.now();
+   function move(now:number){
+     if(disposed)return;
+     const t=reduced?1:Math.min(1,Math.max(0,(now-start)/260));
+     const k=1-(1-t)**3;
+     targetX=t===1?x:fromX+(x-fromX)*k;
+     targetZ=t===1?z:fromZ+(z-fromZ)*k;
+     closeUp=t===1?amount:from+(amount-from)*k;
+     requestRender();
+     focusFrame=t<1?requestAnimationFrame(move):0
+   }
+   move(start)
+ }
+ return {focus,draw:(a:number,z:number,elevation=.495,separation=0)=>{
    pitch=Number.isFinite(elevation)?Math.min(Math.PI/2,Math.max(.16,elevation)):.495;
    spread=Number.isFinite(separation)?Math.min(1,Math.max(0,separation)):0;
    angle=Number.isFinite(a)?a%360:0;zoom=Number.isFinite(z)?Math.min(1.4,Math.max(.7,z)):1;requestRender()},dispose:destroy};
