@@ -15,7 +15,9 @@ finish(){
  adb shell pkill -2 screenrecord || true
  wait "$rec" || true
  adb pull /sdcard/studio.mp4 proof/ || true
- adb shell dumpsys gfxinfo cm.naxa.zipple >proof/frames.txt || true
+ for scene in tickets recompose sombre;do
+   adb exec-out run-as cm.naxa.zipple cat files/frames-$scene.txt >proof/frames-$scene.txt || true
+ done
  adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
  for name in mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true

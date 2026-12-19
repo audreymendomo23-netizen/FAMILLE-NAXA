@@ -24,6 +24,13 @@ class DiningDeviceTest {
         val device=InstrumentationRegistry.getInstrumentation()
         val shot=checkNotNull(device.uiAutomation.takeScreenshot())
         File(device.targetContext.filesDir,"$name.png").outputStream().use{shot.compress(Bitmap.CompressFormat.PNG,100,it)}
+        // Instrumentation exits before the host-side trap. Read HWUI while the app is alive.
+        if(name in listOf("tickets","recompose","sombre")){
+            val fd=device.uiAutomation.executeShellCommand("dumpsys gfxinfo cm.naxa.zipple framestats")
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).use{input->
+                File(device.targetContext.filesDir,"frames-$name.txt").outputStream().use{input.copyTo(it)}
+            }
+        }
         if(name=="commande"||name=="sombre")return shot
         // Compare only the center of the rendering surface, excluding controls and status bars.
         val w=shot.width
