@@ -24,7 +24,7 @@ finish(){
    adb exec-out run-as cm.naxa.zipple cat files/frames-$scene.txt >proof/frames-$scene.txt || true
  done
  adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
- for name in dsf plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
+ for name in paiement dsf plats plats-tour operations navigation navigation-nuit recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
  done
 }

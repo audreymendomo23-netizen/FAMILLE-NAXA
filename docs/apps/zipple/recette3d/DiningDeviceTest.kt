@@ -265,6 +265,34 @@ class ProfessionalDirectoryTest{
             checkNotNull(d.uiAutomation.takeScreenshot()).compress(Bitmap.CompressFormat.PNG,100,it)
         }
     }
+    @Test fun paymentConsentAndAmounts(){
+        val rows=listOf(Tender("cash","1200"),Tender("mtn_momo","800","ABCDE"))
+        val data=tenderBody("cash","order",2000,rows,"same")
+        assertEquals(2,data.getJSONArray("tenders").length())
+        assertEquals(data.toString(),tenderBody("cash","order",2000,rows,"same").toString())
+        for(invalid in listOf(rows.take(1),rows+rows,rows+Tender("bank","1","abcd"),rows.map{it.copy(reference="")},listOf(Tender("cash","2001")),listOf(Tender("card","-1","abcd")))){
+            assertTrue(runCatching{tenderBody("cash","order",2000,invalid,"id")}.isFailure)
+        }
+        val sms="Vous avez recu 1 200 FCFA de Test (600000000) sur votre compte Mobile Money a 2026-12-19 10:00:00. Financial Transaction ID: TEST-123"
+        assertEquals("TEST123",receiptReference(sms,"mtn_momo",1200))
+        assertNull(receiptReference(sms,"orange_money",1200))
+        assertNull(receiptReference(sms,"mtn_momo",1201))
+        assertNull(receiptReference(sms+" PIN","mtn_momo",1200))
+        val orange="Payment de 600000000 Test par 600000001 Test reussi. Informations detaillees: ID transaction: TEST.987, Montant transaction: 800 FCFA"
+        assertEquals("TEST987",receiptReference(orange,"orange_money",800))
+        val owner=Session("test","owner","org","Test","promoteur",listOf(Site("A","Test")),Long.MAX_VALUE)
+        var calls=0
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                SalePayment(owner,"A","cash","order","Test",2000,false,true,{}, {calls++}){_,_->error("No network")}
+            }
+        }
+        ui.waitUntil(10000){ui.onAllNodesWithText("Ajouter un moyen de paiement").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Ajouter un moyen de paiement").performScrollTo().performClick()
+        ui.onNodeWithText("Confirmer le règlement reçu").assertIsNotEnabled()
+        capture("paiement")
+        ui.runOnIdle{assertEquals(0,calls)}
+    }
     @Test fun fiscalScopeAndOriginals(){
         val owner=Session("test","owner","org","Test","promoteur",listOf(Site("A","Test")),Long.MAX_VALUE)
         assertTrue(canPrepareDsf(owner,"A"))

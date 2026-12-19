@@ -62,13 +62,13 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var cart by remember(session.member,site) { mutableStateOf<Map<String,Int>>(emptyMap()) }
     var menuSearch by remember(session.member,site){mutableStateOf("")};var orderSearch by remember(session.member,site){mutableStateOf("")};var cashSearch by remember(session.member,site){mutableStateOf("")};var stockSearch by remember(session.member,site){mutableStateOf("")};var lowOnly by remember(session.member,site,session.token){mutableStateOf(false)}
     var orderKey by remember { mutableStateOf(UUID.randomUUID().toString()) }
-    var quoteKey by remember { mutableStateOf(UUID.randomUUID().toString()) }
-    var plan by remember { mutableStateOf("ACCESS") }
-    var cadence by remember { mutableStateOf("monthly") }
-    var provider by remember { mutableStateOf("mtn_momo") }
-    var quoted by remember { mutableStateOf<JSONObject?>(null) }
-    var opening by remember { mutableStateOf("") };var counted by remember { mutableStateOf("") };var cashMethod by remember { mutableStateOf("cash") };var cashRef by remember { mutableStateOf("") };var closeResult by remember { mutableStateOf<JSONObject?>(null) }
-    val settlementKeys=remember { mutableMapOf<String,Pair<String,String>>() }
+    var quoteKey by remember(session.token,site,session.role) { mutableStateOf(UUID.randomUUID().toString()) }
+    var plan by remember(session.token,site,session.role) { mutableStateOf("ACCESS") }
+    var cadence by remember(session.token,site,session.role) { mutableStateOf("monthly") }
+    var provider by remember(session.token,site,session.role) { mutableStateOf("mtn_momo") }
+    var quoted by remember(session.token,site,session.role) { mutableStateOf<JSONObject?>(null) }
+    var opening by remember { mutableStateOf("") };var counted by remember { mutableStateOf("") };var closeResult by remember { mutableStateOf<JSONObject?>(null) }
+    var collecting by remember(session.token,site,tab){mutableStateOf<String?>(null)}
     var channel by remember { mutableStateOf("counter") };var tableSession by remember { mutableStateOf("") }
     var tableLabel by remember(session.member,site){mutableStateOf("")}
     var pickup by remember(session.member,site,session.token){mutableStateOf(false)}
@@ -446,19 +446,23 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 val payable=snapshot?.rows("orders").orEmpty().filter{it.optString("status")=="served"&&!it.optBoolean("settled",it.optBoolean("paid"))}
                 DiningAmount(tr("Commandes à encaisser","Orders awaiting payment")+" · "+payable.size,if(payable.all{it.optString("total_xaf").toLongOrNull()!=null})payable.sumOf{it.optLong("total_xaf")} else null)
                 Text(tr("Enregistrez uniquement un règlement reçu. Aucun débit ne sera effectué.","Record only a payment already received. No money will be debited."))
-                DiningFilterRail(listOf("cash" to tr("Espèces","Cash"),"mtn_momo" to "MTN MoMo","orange_money" to "Orange Money","bank" to tr("Banque","Bank"),"card" to tr("Carte","Card")),cashMethod,canCashWrite){method->cashMethod=method;cashRef=""}
-                if(cashMethod!="cash")OutlinedTextField(cashRef,{cashRef=it.take(160)},label={Text(tr("Référence","Reference"))})
                 OutlinedTextField(cashSearch,{cashSearch=it.take(100)},label={Text(tr("Rechercher une commande à encaisser","Search order to collect"))},modifier=Modifier.fillMaxWidth())
                 val visible=payable.filter{it.optString("number").contains(cashSearch.trim(),ignoreCase=true)||it.optString("id").contains(cashSearch.trim(),ignoreCase=true)}
                 if(visible.isEmpty())Text(tr("Aucune commande correspondante.","No matching order."))
                 visible.forEach{o->
                     val oid=o.optString("id")
                     Text("#"+o.optString("number")+" · "+o.optLong("total_xaf")+" FCFA",style=MaterialTheme.typography.titleLarge)
-                    Button(enabled=canCashWrite&&(cashMethod=="cash"||cashRef.trim().length>=4),onClick={run{
-                        val body=JSONObject().put("cash_id",cash).put("order_id",oid).put("method",cashMethod).put("amount_xaf",o.optLong("total_xaf")).put("reference",if(cashMethod=="cash")JSONObject.NULL else cashRef.trim())
-                        val encoded=body.toString();val saved=settlementKeys[oid];val request=if(saved?.first==encoded)saved.second else UUID.randomUUID().toString().also{settlementKeys[oid]=encoded to it}
-                        api.call(session,site,"cash_record",body.put("request_id",request));settlementKeys.remove(oid);cashRef="";load()
-                    }}){Text(tr("Confirmer le règlement reçu","Confirm payment received"))}
+                    val total=o.optString("total_xaf").toLongOrNull()
+                    Button(enabled=canCashWrite&&snapshotVerified&&total!=null&&total>0&&oid.isNotBlank(),
+                        onClick={collecting=oid}){Text(tr("Encaisser","Collect payment"))}
+                }
+                val selected=payable.singleOrNull{it.optString("id")==collecting}
+                val due=selected?.optString("total_xaf")?.toLongOrNull()
+                if(selected!=null&&due!=null&&due>0)key(session.token,site,cash,collecting,due){
+                    SalePayment(session,site,cash,selected.getString("id"),selected.optString("number"),due,en,
+                        canCashWrite&&snapshotVerified,{collecting=null},{block->run{block();load()}}){action,body->
+                        checkNotNull(api.call(session,site,action,body))
+                    }
                 }
             }else{
                 Text(tr("Clôturer la caisse","Close the register"),style=MaterialTheme.typography.headlineSmall)
@@ -468,12 +472,24 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             closeResult?.let{Text(tr("Écart de caisse","Cash variance")+" : "+it.optLong("variance_xaf")+" FCFA")}
         }
         "billing"->{
-            Text(tr("Offre et période","Plan and period"))
-            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("ACCESS","PREMIUM").forEach{p->OutlinedButton(onClick={plan=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(plan==p)"✓ " else "")+p)}}}
-            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("monthly","annual").forEach{c->OutlinedButton(onClick={cadence=c;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(cadence==c)"✓ " else "")+if(c=="monthly")tr("Mensuel","Monthly")else tr("Annuel","Annual"))}}}
-            FlowRow(horizontalArrangement=Arrangement.spacedBy(6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){listOf("mtn_momo","orange_money").forEach{p->OutlinedButton(onClick={provider=p;quoteKey=UUID.randomUUID().toString();quoted=null}){Text((if(provider==p)"✓ " else "")+if(p=="mtn_momo")"MTN" else "Orange")}}}
-            Button(enabled=!busy&&session.role=="promoteur",onClick={run{quoted=api.call(session,site,"quote",JSONObject().put("plan",plan).put("cadence",cadence).put("provider",provider).put("request_id",quoteKey)) as? JSONObject}}){Text(tr("Devis serveur","Server quote"))}
-            quoted?.let{Text(it.optLong("amount_xaf").toString()+" FCFA");Text(tr("Intention en attente : aucun débit effectué.","Pending intent: no charge made."))}
+            Text(tr("Abonnement","Subscription"),style=MaterialTheme.typography.headlineMedium)
+            if(session.role=="promoteur"){
+                fun resetQuote(){quoteKey=UUID.randomUUID().toString();quoted=null}
+                Text(tr("Offre et période","Plan and period"))
+                DiningFilterRail(listOf("ACCESS" to "ACCESS","PREMIUM" to "PREMIUM"),plan,!busy){if(it!=plan){plan=it;resetQuote()}}
+                DiningFilterRail(listOf("monthly" to tr("Mensuel","Monthly"),"annual" to tr("Annuel","Annual")),cadence,!busy){if(it!=cadence){cadence=it;resetQuote()}}
+                DiningFilterRail(listOf("mtn_momo" to "MTN MoMo","orange_money" to "Orange Money"),provider,!busy){if(it!=provider){provider=it;resetQuote()}}
+                Button(enabled=!busy&&online&&session.permits(site),onClick={run{
+                    val quote=api.call(session,site,"quote",JSONObject().put("plan",plan).put("cadence",cadence).put("provider",provider).put("request_id",quoteKey)) as JSONObject
+                    require(quote.optString("amount_xaf").toLongOrNull()?.let{it>=0}==true)
+                    quoted=quote
+                }}){Text(if(quoted==null)tr("Obtenir le montant","Get quote") else tr("Revoir le devis","Check quote"))}
+                quoted?.let{
+                    DiningAmount(tr("Montant du devis","Quote amount"),it.getLong("amount_xaf"))
+                    Text(tr("Devis en attente. Aucun débit ni activation.","Pending quote. No charge or activation."))
+                }
+            }else Text(tr("Le promoteur gère les souscriptions.","The owner manages subscriptions."))
+
         }
         "stock"->{
             Text(tr("Matières disponibles","Available ingredients"))
