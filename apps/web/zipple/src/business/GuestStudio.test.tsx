@@ -592,3 +592,11 @@ test("The table shows only chosen available components and never changes the bas
  assert.deepEqual(tableContents(items).map(i=>i.id),["a","c","b"])
  assert.equal(JSON.stringify(items),initial)
 })
+import {sceneIllustration} from "./DiningScene";
+test("Library photographs do not replace a 3D illustration and venue photography takes precedence",()=>{
+ const item={id:"f",name:"Poisson braisé",referencePath:"/zipple-dining/fish.webp",photo:null}
+ assert.equal(sceneIllustration(item),"fish")
+ assert.equal(sceneIllustration({...item,photo:"venue"}),null)
+ assert.equal(sceneIllustration({...item,cutout:"venue"}),null)
+ assert.equal(sceneIllustration({...item,name:"Boisson de marque non référencée"}),null)
+})

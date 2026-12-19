@@ -40,6 +40,9 @@ try{
   await tray.waitFor()
   await page.waitForTimeout(800)
   const sideTable=await tray.screenshot({path:out+"/table.png"})
+  const tableData=await tray.evaluate(c=>({...c.dataset}))
+  assert(+tableData.productVolumes>=2)
+  proof.push({label:"table",data:tableData})
   assert.match(await table.innerText(),/Plantains/)
   assert.match(await table.innerText(),/Sauce maison/)
   await button(table,"Vue de dessus").click()
@@ -66,6 +69,7 @@ try{
    assert.equal(await meal.inputValue(),'2')
    assert.equal(await total(),before)
    assert(+data.drawCalls>0)
+   assert(+data.productVolumes>0,"Missing chef geometry")
    proof.push({label,data})
    return img
   }
@@ -105,6 +109,7 @@ try{
       await page.waitForTimeout(700)
       const stats=await c.evaluate(node=>({...node.dataset}))
       assert(+stats.drawCalls>0)
+      assert(+stats.productVolumes>0,label+" lacks product geometry")
       tour.push({label,pose,stats})
       await page.screenshot({path:out+'/'+label+'-'+pose+'.png'})
       return c.screenshot()

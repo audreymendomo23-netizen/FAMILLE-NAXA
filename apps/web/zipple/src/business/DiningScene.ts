@@ -18,7 +18,7 @@ export function sceneSlots(count:number,mode:string):V[]{
      return [(i%cols-(width-1)/2)*1.12,mode==="grill"?.49:.39,n<=3?0:(row-.5)*1.04] as V
    })
  }
- return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):[(i%3-1)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
+ return Array.from({length:n},(_,i)=>mode==="salad"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*.76,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.65] as V):mode==="chef"?(i===0?[0,.49,0] as V:[Math.cos((i-1)*2*Math.PI/Math.max(1,n-1))*1.02,.49,Math.sin((i-1)*2*Math.PI/Math.max(1,n-1))*.79] as V):[(i%3-(Math.min(3,n-3*Math.floor(i/3))-1)/2)*1.12,.45+Math.floor(i/3)*1.05,-.45] as V);
 }
 // Preserve actual image proportions within each display slot; never stretch a photographed dish.
 export function fitScenePhoto(width:number,height:number,maxWidth:number,maxHeight:number):[number,number]{
@@ -38,6 +38,11 @@ export function scenePalette(mode:string):{background:C;table:C}{
  if(mode==="snack")return {background:[.14,.12,.10],table:[.35,.24,.15]};
  if(mode==="cold"||mode==="juice")return {background:[.085,.14,.20],table:[.22,.28,.33]};
  return {background:[.10,.11,.16],table:[.24,.17,.12]}
+}
+// A venue image is authoritative. A library photo belongs in the photo view
+// when an exact label has a volumetric illustration in the 3D view.
+export function sceneIllustration(c:SceneCard){
+ return c.photo||c.cutout?null:c.model??illustrativeModel(c.name)
 }
 export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:SceneCard[],onLost:()=>void,onScans?:(assets:string[])=>void){
  const gl=canvas.getContext("webgl",{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:"low-power"});
@@ -81,7 +86,7 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
  }
  function disc(radius:number,y:number,col:C){const data:number[]=[];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;data.push(0,y,0,0,0,Math.cos(a)*radius,y,Math.sin(a)*radius,0,0,Math.cos(b)*radius,y,Math.sin(b)*radius,0,0)}draw(data,col)}
  const slots=sceneSlots(cards.length,mode);
- const models=cards.slice(0,6).map((c,i)=>{const k=c.model??illustrativeModel(c.name);const [x,y,z]=slots[i];return k?makeModel(k,x,mode==="salad"?.20:mode==="chef"?.10:mode==="grill"?.26:y-.20,z):[]});
+ const models=cards.slice(0,6).map((c,i)=>{const k=sceneIllustration(c);const [x,y,z]=slots[i];return k?makeModel(k,x,mode==="salad"?.20:mode==="chef"?.10:mode==="grill"?.26:y-.20,z):[]});
  const palette=scenePalette(mode);
  recording=true;
   box(0,-.19,0,4.1,.25,2.9,palette.table);
@@ -104,15 +109,17 @@ export function createDiningScene(canvas:HTMLCanvasElement,mode:string,cards:Sce
   if(disposed||gl.isContextLost())return;const start=performance.now();drawCalls=0;const before=uploads;const [w,h]=sceneRasterSize(canvas.clientWidth);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   gl.viewport(0,0,w,h);gl.clearColor(...palette.background,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uAngle,angle*Math.PI/180);gl.uniform1f(uZoom,zoom);gl.uniform1f(uAspect,w/h);gl.uniform1f(uLift,0);gl.uniform1f(uPitch,pitch);gl.uniform1f(uSpread,0);
   for(const m of stage)draw(m.vertices,m.color,undefined,m.gloss,m.grain);
-  gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];
+  let volumes=0,planes=0;gl.uniform1f(uLift,lift);slots.forEach(([x,y,z],i)=>{const c=cards[i];
     gl.uniform1f(uLift,lift+spread*(i%3)*.32);
     gl.uniform1f(uSpread,spread*((i%3)-1)*.34);
-    const scan=scans.get(c.id);if(scan){draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length&&!(tex&&(c.cutout||c.photo||c.referencePath))){for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad"||mode==="table"||mode==="snack")){const h=mode==="salad"?.25:mode==="chef"?.12:mode==="grill"?.32:.20,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
+    const scan=scans.get(c.id);if(scan){volumes++;draw(scan.vertices,[1,1,1],scan.texture,.18,0,true);return}const photo=photos.get(c.id),tex=photo?.texture;if(models[i]?.length){volumes++;for(const mesh of models[i])draw(mesh.v,mesh.color,undefined,mesh.gloss,mesh.grain);return}if(!tex||!photo)return;planes++;if(c.cutout&&(mode==="chef"||mode==="grill"||mode==="salad"||mode==="table"||mode==="snack")){const h=mode==="salad"?.25:mode==="chef"?.12:mode==="grill"?.32:.20,[w,d]=fitScenePhoto(photo.width,photo.height,1.02,.80);quad([x-w/2,h,z+d/2],[x+w/2,h,z+d/2],[x+w/2,h,z-d/2],[x-w/2,h,z-d/2],[1,1,1],tex)}else{const [w,h]=fitScenePhoto(photo.width,photo.height,1.02,.61);if(!c.cutout)box(x,y-.08,z,1,.08,.66,[.28,.29,.29]);quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],[1,1,1],tex)}})
+  canvas.dataset.productVolumes=String(volumes);canvas.dataset.photoPlanes=String(planes);
   canvas.dataset.gpuGeometryBytes=String(cachedBytes);canvas.dataset.gpuUploads=String(uploads-before);canvas.dataset.drawCalls=String(drawCalls);canvas.dataset.frameCount=String(++frameCount);canvas.dataset.cpuRenderMs=String(Math.round((performance.now()-start)*100)/100);
  }
  function requestRender(){if(disposed||renderFrame||frame)return;renderFrame=requestAnimationFrame(()=>{renderFrame=0;render()})}
  if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(requestRender);resizeObserver.observe(canvas)}
  for(const card of cards.slice(0,6)){
+  if(sceneIllustration(card))continue
   const source=card.cutout?"data:image/png;base64,"+card.cutout:card.photo?"data:image/jpeg;base64,"+card.photo:card.referencePath&&localReferenceTexture(card.referencePath)?card.referencePath:null;
   if(!source||photos.has(card.id))continue;const img=new Image();images.push(img);
   img.onload=()=>{if(disposed||gl.isContextLost()||scans.has(card.id))return;let t:WebGLTexture|null=null;
