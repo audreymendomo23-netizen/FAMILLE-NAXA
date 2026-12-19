@@ -272,8 +272,9 @@ class ProfessionalDirectoryTest{
             ZippleRoute.STATIONS to "Préparation",ZippleRoute.CASH to "Caisse")
         var links by mutableStateOf(labels)
         var selected by mutableStateOf(ZippleRoute.HOME)
+        var night by mutableStateOf(false)
         ui.setContent{
-            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+            MaterialTheme(colorScheme=DiningInk.scheme(night),typography=diningType){
                 Surface(Modifier.fillMaxSize()){
                     Column(Modifier.safeDrawingPadding()){
                         Box(Modifier.weight(1f)){ServiceDirectory(links,selected,false,{selected=it}){}}
@@ -285,7 +286,13 @@ class ProfessionalDirectoryTest{
         ui.onNodeWithTag("area-SERVICE").performClick()
         ui.onNodeWithTag("open-tables").performClick()
         ui.runOnIdle{assertEquals(ZippleRoute.TABLES,selected)}
+        ui.onNodeWithTag("primary-orders").assertContentDescriptionEquals("Commandes")
         capture("navigation")
+        ui.runOnIdle{night=true}
+        ui.onNodeWithTag("primary-orders").performClick()
+        ui.runOnIdle{assertEquals(ZippleRoute.ORDERS,selected)}
+        capture("navigation-nuit")
+        ui.runOnIdle{night=false}
         ui.onNodeWithTag("primary-stations").performClick()
         ui.runOnIdle{assertEquals(ZippleRoute.STATIONS,selected)}
         ui.onNodeWithTag("service-search").performTextInput("equipe")

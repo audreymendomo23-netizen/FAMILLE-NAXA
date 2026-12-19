@@ -8,6 +8,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import java.text.Normalizer
 
 internal enum class ServiceArea(val fr:String,val en:String){
@@ -85,10 +88,16 @@ internal fun serviceDirectory(links:List<Pair<ZippleRoute,String>>,query:String,
 }
 
 @Composable internal fun ProfessionalBar(links:List<Pair<ZippleRoute,String>>,current:ZippleRoute,en:Boolean,open:(ZippleRoute)->Unit){
+    if(links.isEmpty())return
+    BoxWithConstraints(Modifier.fillMaxWidth()){
+    val cellWidth=maxWidth/links.size.toFloat()
     NavigationBar(windowInsets=WindowInsets(0,0,0,0),containerColor=MaterialTheme.colorScheme.surface){
         links.forEach{(key,label)->
             val active=current==key
             val short=when(key){
+                ZippleRoute.MISSIONS->if(en)"Delivery" else "Missions"
+                ZippleRoute.TEAM->if(en)"Team" else "Équipe"
+                ZippleRoute.ATTENDANCE->if(en)"Clock in" else "Pointage"
                 ZippleRoute.PILOTAGE->if(en)"Reports" else "Pilotage"
                 ZippleRoute.TABLE_BILL->if(en)"Bills" else "Additions"
                 ZippleRoute.SUPPORT->if(en)"Help" else "Demandes"
@@ -99,9 +108,18 @@ internal fun serviceDirectory(links:List<Pair<ZippleRoute,String>>,query:String,
             }
             NavigationBarItem(selected=active,onClick={open(key)},
                 icon={ZippleDestinationIcon(key.id,active)},
-                label={Text(short,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},
+                label={
+                    Text(short,maxLines=1,softWrap=false,
+                        style=MaterialTheme.typography.labelMedium,
+                        letterSpacing=0.sp,
+                        fontSize=if(cellWidth<86.dp&&short.length>=9)11.sp else 12.sp,
+                        overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier=Modifier.wrapContentWidth(unbounded=true).widthIn(max=(cellWidth-4.dp).coerceAtLeast(0.dp))
+                            .clearAndSetSemantics{contentDescription=label})
+                },
                 colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primary,selectedIconColor=MaterialTheme.colorScheme.onPrimary),
                 modifier=Modifier.testTag("primary-"+key.id))
         }
     }
+}
 }
