@@ -164,3 +164,117 @@ class DiningDeviceTest {
         ui.onNodeWithText("1 × Sans modèle").assertExists()
     }
 }
+
+// This test is run separately without screenrecord, screenshots or network.
+class ServiceTimingTest {
+    @get:Rule val ui=createAndroidComposeRule<ComponentActivity>()
+    @Test fun navigationAndGeometry(){
+        val device=InstrumentationRegistry.getInstrumentation()
+        val ctx=device.targetContext
+        fun shell(cmd:String)=android.os.ParcelFileDescriptor.AutoCloseInputStream(
+            device.uiAutomation.executeShellCommand(cmd)).bufferedReader().use{it.readText()}
+        var library by mutableStateOf<DiningLibrary?>(null)
+        var page by mutableStateOf("menu")
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                val lib=rememberDiningLibrary()
+                SideEffect{library=lib}
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+                        ServiceSwitch(page,1,false){page=it}
+                        when(page){
+                            "menu"-> DiningQuantity("Ndolé",null,1,4,true,false){}
+                            "cart"-> DiningAmount("Total indicatif",null)
+                            else-> LineProgress("Ndolé","preparing",false)
+                        }
+                    }
+                }
+            }
+        }
+        ui.waitUntil(10000){library!=null}
+        val model=checkNotNull(library?.model("Ndolé"))
+        DiningGeometry.clear()
+        val start=System.nanoTime()
+        val cold=DiningGeometry.load(ctx,model)
+        val first=System.nanoTime()-start
+        val timings=List(20){
+            val t=System.nanoTime()
+            val copy=DiningGeometry.load(ctx,model)
+            val elapsed=System.nanoTime()-t
+            assertEquals(cold.limit(),copy.limit())
+            copy.position(9)
+            assertEquals(0,cold.position())
+            elapsed
+        }
+        val size=DiningGeometry.bytes()
+        assertTrue(size in 1..4194304)
+        DiningGeometry.clear()
+        assertEquals(0,DiningGeometry.bytes())
+        File(ctx.filesDir,"geometry.txt").writeText("cold_ns=$first\nwarm_ns="+timings.joinToString(",")+"\nbytes=$size\n")
+        val labels=listOf("Panier · 1","Tickets","Carte")
+        fun cycle(){
+            labels.forEach{
+                ui.onNodeWithText(it).performClick()
+                ui.waitForIdle()
+                SystemClock.sleep(300)
+            }
+        }
+        cycle()
+        shell("dumpsys gfxinfo cm.naxa.zipple reset")
+        repeat(4){cycle()}
+        assertEquals("menu",page)
+        val report=shell("dumpsys gfxinfo cm.naxa.zipple framestats")
+        File(ctx.filesDir,"navigation.txt").writeText(report)
+        assertTrue(report.contains("Total frames rendered:"))
+    }
+}
+
+class ProfessionalDirectoryTest{
+    @get:Rule val ui=createAndroidComposeRule<ComponentActivity>()
+    private fun capture(name:String){
+        ui.waitForIdle()
+        SystemClock.sleep(400)
+        val d=InstrumentationRegistry.getInstrumentation()
+        File(d.targetContext.filesDir,"$name.png").outputStream().use{
+            checkNotNull(d.uiAutomation.takeScreenshot()).compress(Bitmap.CompressFormat.PNG,100,it)
+        }
+    }
+    @Test fun routesAndPermissions(){
+        val all=ZippleRoute.entries.map{it to it.id}
+        assertEquals(all.size,serviceDirectory(all,"",false).values.flatten().distinct().size)
+        val labels=listOf(ZippleRoute.TABLES to "Tables",ZippleRoute.TABLE_BILL to "Additions de table",
+            ZippleRoute.SUPPORT to "Assistance commandes",ZippleRoute.PLANNING to "Planning",ZippleRoute.TICKETS to "Mes demandes")
+        val primary=listOf(ZippleRoute.HOME to "Accueil",ZippleRoute.ORDERS to "Commandes",
+            ZippleRoute.STATIONS to "Préparation",ZippleRoute.CASH to "Caisse")
+        var links by mutableStateOf(labels)
+        var selected by mutableStateOf(ZippleRoute.HOME)
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding()){
+                        Box(Modifier.weight(1f)){ServiceDirectory(links,selected,false,{selected=it}){}}
+                        ProfessionalBar(primary,selected,false){selected=it}
+                    }
+                }
+            }
+        }
+        ui.onNodeWithTag("area-SERVICE").performClick()
+        ui.onNodeWithTag("open-tables").performClick()
+        ui.runOnIdle{assertEquals(ZippleRoute.TABLES,selected)}
+        capture("navigation")
+        ui.onNodeWithTag("primary-stations").performClick()
+        ui.runOnIdle{assertEquals(ZippleRoute.STATIONS,selected)}
+        ui.onNodeWithTag("service-search").performTextInput("equipe")
+        ui.onNodeWithTag("open-planning").assertExists()
+        capture("recherche")
+        ui.runOnIdle{links=links.filter{it.first!=ZippleRoute.PLANNING}}
+        ui.onNodeWithTag("open-planning").assertDoesNotExist()
+        ui.onNodeWithText("Aucun résultat").assertExists()
+        ui.onNodeWithTag("service-search").performTextClearance()
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("input keyevent 111").close()
+        SystemClock.sleep(300)
+        ui.onNodeWithTag("area-MONEY").performScrollTo().performClick()
+        ui.onNodeWithTag("open-table_bill").assertExists()
+        ui.onNodeWithTag("open-billing").assertDoesNotExist()
+    }
+}

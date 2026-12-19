@@ -133,7 +133,10 @@ internal val diningType = Typography().run {
                 verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
                 Text(label,Modifier.weight(1.2f),style=MaterialTheme.typography.labelLarge)
                 Box(Modifier.weight(1f)){
-                    Box(Modifier.fillMaxWidth(ratio.coerceIn(0f,1f)).height(10.dp).background(color,RoundedCornerShape(6.dp)))
+                    Canvas(Modifier.fillMaxWidth().height(10.dp)){
+                        drawRoundRect(color,size=androidx.compose.ui.geometry.Size(size.width*ratio.coerceIn(0f,1f),size.height),
+                            cornerRadius=androidx.compose.ui.geometry.CornerRadius(size.height/2))
+                    }
                 }
                 Text(sizes[i].toString(),style=MaterialTheme.typography.titleLarge)
             }
@@ -209,7 +212,7 @@ internal val diningType = Typography().run {
     BoxWithConstraints(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant,RoundedCornerShape(28.dp)).padding(4.dp)){
         val cell=maxWidth/3
         Box(Modifier.matchParentSize()){
-            Box(Modifier.offset(x=cell*left).width(cell).fillMaxHeight().background(MaterialTheme.colorScheme.surface,RoundedCornerShape(24.dp)))
+            Box(Modifier.offset{IntOffset((cell*left).roundToPx(),0)}.width(cell).fillMaxHeight().background(MaterialTheme.colorScheme.surface,RoundedCornerShape(24.dp)))
         }
         Row(Modifier.fillMaxWidth()){
             options.forEach{(id,label)->

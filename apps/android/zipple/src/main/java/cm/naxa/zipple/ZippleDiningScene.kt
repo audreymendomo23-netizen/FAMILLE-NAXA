@@ -44,6 +44,17 @@ internal class DiningLibrary(private val entries:Map<String,DiningModel>){
 
 @Composable internal fun rememberDiningLibrary():DiningLibrary? {
     val app=LocalContext.current.applicationContext
+    DisposableEffect(app){
+        val callbacks=object:android.content.ComponentCallbacks2{
+            override fun onConfigurationChanged(config:android.content.res.Configuration){}
+            override fun onLowMemory(){DiningGeometry.clear()}
+            override fun onTrimMemory(level:Int){
+                if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN||level==android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)DiningGeometry.clear()
+            }
+        }
+        app.registerComponentCallbacks(callbacks)
+        onDispose{app.unregisterComponentCallbacks(callbacks)}
+    }
     val library by produceState<DiningLibrary?>(null,app){
         value=withContext(Dispatchers.IO){
             runCatching {
@@ -91,6 +102,20 @@ private fun porcelain(out:FloatBuffer){
     }
 }
 
+// Only immutable, packaged illustration buffers are eligible. Never cache order data.
+internal object DiningGeometry {
+    private const val limit=4*1024*1024
+    private val cache=object:android.util.LruCache<DiningModel,FloatBuffer>(limit){
+        override fun sizeOf(key:DiningModel,value:FloatBuffer)=value.capacity()*4
+    }
+    @Synchronized fun load(context:Context,model:DiningModel):FloatBuffer{
+        val data=cache.get(model)?:geometry(context,model).also{cache.put(model,it)}
+        return data.duplicate()
+    }
+    fun clear()=cache.evictAll()
+    fun bytes()=cache.size()
+}
+
 private fun geometry(context:Context,model:DiningModel):FloatBuffer {
     val bytes=context.assets.open("dining/"+model.key+".zmesh").use{it.readBytes()}
     val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
@@ -109,7 +134,9 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
             val u=points[c]-points[a];val v=points[c+1]-points[a+1];val w=points[c+2]-points[a+2]
             val nx=y*w-z*v;val ny=z*u-x*w;val nz=x*v-y*u
             if(nx*nx+ny*ny+nz*nz>1e-16f){
-                for(i in intArrayOf(a,b,c))out.put(points,i,6).put(nx).put(ny).put(nz)
+                out.put(points,a,6).put(nx).put(ny).put(nz)
+                out.put(points,b,6).put(nx).put(ny).put(nz)
+                out.put(points,c,6).put(nx).put(ny).put(nz)
             }
         }
         require(out.position()>0 && input.read()==-1)
@@ -303,10 +330,19 @@ private class DishView(ctx:Context,mesh:List<FloatBuffer>,fail:()->Unit):GLSurfa
         var failed by remember{mutableStateOf(false)}
         var view by remember{mutableStateOf<DishView?>(null)}
         var apart by remember{mutableStateOf(false)}
-        val fraction by androidx.compose.animation.core.animateFloatAsState(if(apart)1f else 0f,androidx.compose.animation.core.tween(320),label="tray")
-        LaunchedEffect(view,fraction){view?.separate(fraction)}
+        val separation=remember{androidx.compose.animation.core.Animatable(0f)}
+        LaunchedEffect(view,apart){
+            val target=view?:return@LaunchedEffect
+            val next=if(apart)1f else 0f
+            if(!android.animation.ValueAnimator.areAnimatorsEnabled()){
+                separation.snapTo(next)
+                target.separate(next)
+            }else if(separation.value!=next){
+                separation.animateTo(next,androidx.compose.animation.core.tween(320)){target.separate(value)}
+            }
+        }
         val mesh by produceState<List<FloatBuffer>?>(null,models){
-            val result=withContext(Dispatchers.IO){runCatching{require(models.size in 1..6);val cache=mutableMapOf<DiningModel,FloatBuffer>();models.map{m->cache.getOrPut(m){geometry(ctx,m)}}}.onFailure{android.util.Log.e("ZippleGL","Geometry unavailable",it)}.getOrNull()}
+            val result=withContext(Dispatchers.IO){runCatching{require(models.size in 1..6);val cache=mutableMapOf<DiningModel,FloatBuffer>();models.map{m->cache.getOrPut(m){DiningGeometry.load(ctx.applicationContext,m)}}}.onFailure{android.util.Log.e("ZippleGL","Geometry unavailable",it)}.getOrNull()}
             value=result;failed=result==null
         }
         Surface(shape=MaterialTheme.shapes.extraLarge){

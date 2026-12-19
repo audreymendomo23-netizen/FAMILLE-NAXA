@@ -9,7 +9,12 @@ adb shell am start -W -n cm.naxa.zipple/.MainActivity
 sleep 3
 adb exec-out screencap -p > proof/connexion.png
 adb shell am force-stop cm.naxa.zipple
-adb shell screenrecord --time-limit 60 --bit-rate 3500000 /sdcard/studio.mp4 > proof/record.log 2>&1 &
+adb shell am instrument -w -r -e class cm.naxa.zipple.ServiceTimingTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/timing-result.txt
+for file in geometry navigation; do
+ adb exec-out run-as cm.naxa.zipple cat files/$file.txt >proof/$file.txt
+done
+grep -Eq 'OK \([0-9]+ tests?\)' proof/timing-result.txt
+adb shell screenrecord --time-limit 100 --bit-rate 3500000 /sdcard/studio.mp4 > proof/record.log 2>&1 &
 rec=$!
 finish(){
  adb shell pkill -2 screenrecord || true
@@ -19,10 +24,10 @@ finish(){
    adb exec-out run-as cm.naxa.zipple cat files/frames-$scene.txt >proof/frames-$scene.txt || true
  done
  adb logcat -d -s AndroidRuntime:E ZippleGL:E >proof/runtime.txt || true
- for name in mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
+ for name in navigation recherche mesh-perspective mesh-rotation mesh-dessus mesh-zoom mesh-retour plateau eclate recompose accueil points service panier tickets commande perspective rotation dessus zoom retour sombre;do
    adb exec-out run-as cm.naxa.zipple cat files/$name.png >proof/$name.png || true
  done
 }
 trap finish EXIT
-adb shell am instrument -w -r -e class cm.naxa.zipple.DiningDeviceTest,cm.naxa.zipple.ZippleRouteHostInstrumentedTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/result.txt
+adb shell am instrument -w -r -e class cm.naxa.zipple.DiningDeviceTest,cm.naxa.zipple.ZippleRouteHostInstrumentedTest,cm.naxa.zipple.ProfessionalDirectoryTest cm.naxa.zipple.test/androidx.test.runner.AndroidJUnitRunner |tee proof/result.txt
 grep -Eq 'OK \([0-9]+ tests?\)' proof/result.txt

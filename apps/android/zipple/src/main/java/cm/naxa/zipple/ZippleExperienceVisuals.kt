@@ -34,6 +34,11 @@ import androidx.compose.ui.unit.dp
    "pilotage"->{line(4f,20f,20f,20f);line(6f,16f,6f,12f);line(12f,16f,12f,8f);line(18f,16f,18f,4f)}
    "notifications"->{rect(7f,5f,10f,12f);line(5f,17f,19f,17f);line(10f,20f,14f,20f)}
    "support","tickets"->{rect(3f,4f,18f,13f);line(7f,17f,7f,21f);line(7f,21f,12f,17f);line(7f,9f,17f,9f);line(7f,13f,14f,13f)}
+   "stock","erp_write"->{rect(3f,6f,18f,15f);line(3f,10f,21f,10f);line(9f,14f,15f,14f);line(5f,3f,19f,3f)}
+   "team","planning","hr"->{circle(9f,8f,4f);circle(17f,9f,3f);line(3f,20f,3f,17f);line(3f,17f,7f,14f);line(7f,14f,12f,14f);line(12f,14f,15f,17f);line(15f,17f,15f,20f);line(17f,14f,21f,17f);line(21f,17f,21f,20f)}
+   "table_bill","split","documents","billing"->{rect(5f,3f,14f,18f);line(8f,7f,16f,7f);line(8f,11f,13f,11f);line(8f,16f,10f,16f);line(14f,16f,16f,16f)}
+   "floor"->{rect(3f,3f,18f,18f);line(11f,3f,11f,10f);line(11f,10f,15f,10f);line(3f,15f,9f,15f)}
+   "connections"->{circle(6f,12f,3f);circle(18f,6f,3f);circle(18f,18f,3f);line(9f,11f,15f,7f);line(9f,13f,15f,17f)}
    else->{rect(4f,4f,6f,6f);rect(14f,4f,6f,6f);rect(4f,14f,6f,6f);rect(14f,14f,6f,6f)}
   }
  }

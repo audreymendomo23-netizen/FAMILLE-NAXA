@@ -53,7 +53,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     var erp by remember(session.member,site,session.token) { mutableStateOf<JSONObject?>(null) }
     var route by remember(session.member,site,session.token) { mutableStateOf(ZippleRoute.HOME) }
     val tab=route.id
-    var servicePage by remember(session.member,site,session.token,tab){mutableStateOf("menu")}
+    var servicePage by remember(session.member,site,session.token){mutableStateOf("menu")}
     var category by remember(session.member,site,session.token){mutableStateOf("")}
     val focusManager=LocalFocusManager.current
     fun navigate(next:String){val key=ZippleRoute.parse(next)?:return;if(route!=key){focusManager.clearFocus();route=key}}
@@ -192,14 +192,14 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
     if(canManage)for(page in commercePages.filter{it.id!="delivery"||(knownMode&&!isSnack&&session.role=="promoteur")})add(page.id,if(en)page.en else page.fr){navigate(page.id)}
     val priority=when{
         activeFocus=="service"->listOf("home","orders","tables","support")
-        activeFocus=="cash"->listOf("home","cash","orders","attendance")
+        activeFocus=="cash"->listOf("home","cash","table_bill","orders")
         activeFocus=="stations"->listOf("home","stations","attendance","notifications")
         activeFocus=="missions"->listOf("home","missions","attendance","notifications")
         session.role=="promoteur"->listOf("home","pilotage","orders","stock")
         session.role=="manager"->listOf("home","orders","team","pilotage")
         canServe&&canCash->listOf("home","orders","tables","cash")
         canServe->listOf("home","orders","tables","support")
-        canCash->listOf("home","cash","orders","attendance")
+        canCash->listOf("home","cash","table_bill","orders")
         assignedStation&&assignedCourier->listOf("home","stations","missions","attendance")
         assignedStation->listOf("home","stations","attendance","notifications")
         assignedCourier->listOf("home","missions","attendance","notifications")
@@ -225,7 +225,10 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
         try {
             backMotion.snapTo(0f)
             events.collect { event -> backMotion.snapTo(zippleBackProgress(event.progress,android.animation.ValueAnimator.areAnimatorsEnabled())) }
-            if(zippleCanCommitBack(start,currentRoute,currentAllowed,drawerState.isOpen))navigate("home")
+            if(zippleCanCommitBack(start,currentRoute,currentAllowed,drawerState.isOpen)){
+                if(start==ZippleRoute.ORDERS&&servicePage!="menu"){servicePage="menu";backMotion.snapTo(0f)}
+                else navigate("home")
+            }
             else backMotion.snapTo(0f)
         } catch(c:CancellationException){
             // Only the current route can recover visually; cancellation never changes navigation.
@@ -236,16 +239,20 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             throw c
         }
     }
+    val scrolls=remember(session.member,site,session.token,projection.allowed){mutableMapOf<String,androidx.compose.foundation.ScrollState>()}
     ModalNavigationDrawer(drawerState=drawerState,gesturesEnabled=drawerState.isOpen,drawerContent={
         ModalDrawerSheet(windowInsets=WindowInsets(0,0,0,0)){
-            Column(Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-                Text("ZIPPLE",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(12.dp))
-                Text(tr("Mon compte","My account"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(horizontal=12.dp))
+            key(session.member,site,session.token,projection.allowed,drawerState.currentValue){
+                ServiceDirectory(secondary.mapNotNull{d->ZippleRoute.parse(d.id)?.let{it to d.label}},effectiveRoute,en,
+                    open={key->
+                        if(key in currentAllowed)secondary.firstOrNull{it.id==key.id}?.action?.invoke()
+                        focusManager.clearFocus()
+                        scope.launch{drawerState.close()}
+                    }){
                 if("profile" in allowedIds)NavigationDrawerItem(label={Text(tr("Mon profil","My profile"))},selected=tab=="profile",modifier=Modifier.testTag("zipple-drawer-profile"),onClick={navigate("profile");scope.launch{drawerState.close()}})
                 accountControls()
                 HorizontalDivider()
-                Text(tr("Autres espaces","More workspaces"),style=MaterialTheme.typography.labelLarge,modifier=Modifier.padding(12.dp))
-                secondary.forEach{d->NavigationDrawerItem(label={Text(d.label)},selected=tab==d.id,onClick={d.action();scope.launch{drawerState.close()}})}
+                }
             }
         }
     }){
@@ -261,15 +268,17 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             }
             },
             bottomBar={
-                NavigationBar(windowInsets=WindowInsets(0,0,0,0)){
-                    primary.forEach{d->NavigationBarItem(selected=tab==d.id,onClick=d.action,icon={ZippleDestinationIcon(d.id,tab==d.id)},label={Text(d.label,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)},alwaysShowLabel=true)}
+                ProfessionalBar(primary.mapNotNull{d->ZippleRoute.parse(d.id)?.let{it to d.label}},effectiveRoute,en){key->
+                    if(key in currentAllowed){
+                        if(key==ZippleRoute.ORDERS&&effectiveRoute==key)servicePage="menu"
+                        primary.firstOrNull{it.id==key.id}?.action?.invoke()
+                    }
                 }
             },
             floatingActionButton={if(onHelp!=null)SmallFloatingActionButton(onClick=onHelp){Text(tr("Aide","Help"),modifier=Modifier.padding(horizontal=8.dp))}}
         ){insets->
-            ZippleRouteHost(effectiveRoute,projection.allowed,drawerState.isOpen,{navigate("home")}){renderRoute->
-            val scrolls=remember(renderRoute,session.member,site,session.token){mutableMapOf<String,androidx.compose.foundation.ScrollState>()}
-            val workspaceScroll=scrolls.getOrPut(servicePage){androidx.compose.foundation.ScrollState(0)}
+            ZippleRouteHost(effectiveRoute,projection.allowed,drawerState.isOpen,{if(effectiveRoute==ZippleRoute.ORDERS&&servicePage!="menu")servicePage="menu" else navigate("home")}){renderRoute->
+            val workspaceScroll=scrolls.getOrPut(if(renderRoute==ZippleRoute.ORDERS)"orders/$servicePage" else renderRoute.id){androidx.compose.foundation.ScrollState(0)}
             val routeLabel=destinations.firstOrNull{it.id==renderRoute.id}?.label?:tr("Accueil","Home")
             Column(Modifier.fillMaxSize().padding(insets).graphicsLayer { val frame=zippleMotionFrame(entrance.value,backMotion.value,!ZIPPLE_NAV3_HOST&&android.animation.ValueAnimator.areAnimatorsEnabled());alpha=frame.alpha;scaleX=frame.scale;scaleY=frame.scale;translationY=frame.offsetDp.dp.toPx() }.semantics { paneTitle=routeLabel }.verticalScroll(workspaceScroll).padding(horizontal=12.dp).padding(bottom=if(onHelp!=null)80.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
     Surface(color=MaterialTheme.colorScheme.surface,modifier=Modifier.fillMaxWidth()){
@@ -324,7 +333,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             val quick=essentials.firstOrNull{it.id=="orders"&&activeFocus in listOf("","service")}?:essentials.firstOrNull()
             quick?.let{d->
                 val sale=d.id=="orders"
-                Button(onClick=d.action,modifier=Modifier.fillMaxWidth().heightIn(min=58.dp),
+                Button(onClick={if(sale)servicePage="menu";d.action()},modifier=Modifier.fillMaxWidth().heightIn(min=58.dp),
                     colors=if(sale)ButtonDefaults.buttonColors(containerColor=DiningInk.sale,contentColor=DiningInk.ink) else ButtonDefaults.buttonColors()){
                     Text(if(sale)tr("Nouvelle commande","New order") else d.label,style=MaterialTheme.typography.titleMedium)
                 }
@@ -485,7 +494,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
             else{
                 if(message.isNotBlank())Text(message,Modifier.semantics{liveRegion=LiveRegionMode.Polite})
                 if(servicePage=="tickets"&&!online)Text(tr("Hors connexion · tickets non actualisés","Offline · tickets may be outdated"))
-                val items=current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}
+                val items=remember(current){current.rows("items").filter{it.optBoolean("active")&&it.optInt("available_qty")>0}}
                 val selected=items.filter{(cart[it.optString("id")]?:0)>0}
                 val unavailable=cart.keys.filter{id->items.none{it.optString("id")==id&&(cart[id]?:0)<=it.optInt("available_qty")}}
                 val estimate=if(unavailable.isEmpty()&&selected.all{it.optString("price_xaf").toLongOrNull()!=null})selected.sumOf{it.optLong("price_xaf")*(cart[it.optString("id")]?:0)} else null
@@ -496,7 +505,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 DiningFilterRail(listOf("counter" to tr("Comptoir","Counter"),"takeaway" to tr("À emporter","Takeaway"),"table" to tr("À table","Table")),channel,canOrderDraft){c->persistCart(cart,c);tableSession=""}
                 if(channel=="table")current.rows("tables").filter{!it.isNull("session_id")&&it.optString("kind")!="pickup"}.forEach{x->val ts=x.optString("session_id");OutlinedButton(enabled=canOrderWrite,onClick={tableSession=ts;orderKey=UUID.randomUUID().toString()}){Text((if(tableSession==ts)"✓ " else "")+x.optString("label"))}}
                 if(servicePage=="menu"){
-                val categories=items.map{it.optString("category")}.filter{it.isNotBlank()&&it!="null"}.distinct()
+                val categories=remember(items){items.map{it.optString("category")}.filter{it.isNotBlank()&&it!="null"}.distinct()}
                 val activeCategory=category.takeIf{it in categories}.orEmpty()
                 if(categories.size>1)DiningFilterRail(listOf("" to tr("Tout","All"))+categories.map{it to it},activeCategory){category=it}
                 OutlinedTextField(menuSearch,{menuSearch=it.take(160)},label={Text(tr("Rechercher un produit","Search product"))},modifier=Modifier.fillMaxWidth())
