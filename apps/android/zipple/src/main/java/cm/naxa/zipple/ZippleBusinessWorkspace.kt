@@ -518,6 +518,7 @@ fun ZippleBusinessWorkspace(api:ZippleBusiness,session:Session,site:String,en:Bo
                 }
                 }else{
                 DiningAmount(tr("Total indicatif","Estimated total"),estimate)
+                BasketScenes(selected.map{it.optString("name") to (cart[it.optString("id")]?:0)},en)
                 if(cart.isEmpty())Text(tr("Votre panier est vide.","Your basket is empty."))
                 selected.forEach{i->
                     val id=i.optString("id")

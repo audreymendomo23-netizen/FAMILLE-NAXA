@@ -120,8 +120,9 @@ private fun geometry(context:Context,model:DiningModel):FloatBuffer {
 }
 
 private data class Camera(val angle:Float=0f,val pitch:Float=32f,val zoom:Float=1f)
-private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Unit):GLSurfaceView.Renderer {
+private class DishRenderer(private val meshes:List<FloatBuffer>,private val fail:()->Unit):GLSurfaceView.Renderer {
     @Volatile var camera=Camera()
+    @Volatile var separation=0f
     private var program=0
     private val projection=FloatArray(16)
     private val world=FloatArray(16)
@@ -186,7 +187,14 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
             transform=glGetUniformLocation(program,"mvp");rotation=glGetUniformLocation(program,"world")
             val buffer=IntArray(1)
             glGenBuffers(1,buffer,0);glBindBuffer(GL_ARRAY_BUFFER,buffer[0])
-            mesh.position(0);glBufferData(GL_ARRAY_BUFFER,mesh.limit()*4,mesh,GL_STATIC_DRAW)
+            val bytes=meshes.sumOf{it.limit()*4}
+            glBufferData(GL_ARRAY_BUFFER,bytes,null,GL_STATIC_DRAW)
+            var offset=0
+            for(mesh in meshes){
+                mesh.position(0)
+                glBufferSubData(GL_ARRAY_BUFFER,offset,mesh.limit()*4,mesh)
+                offset+=mesh.limit()*4
+            }
             listOf("pos","pigment","normal").forEachIndexed{i,name->
                 val loc=glGetAttribLocation(program,name)
                 glEnableVertexAttribArray(loc);glVertexAttribPointer(loc,3,GL_FLOAT,false,36,12*i)
@@ -203,20 +211,37 @@ private class DishRenderer(private val mesh:FloatBuffer,private val fail:()->Uni
         val pose=camera
         glUseProgram(program)
         glClearColor(.90f,.93f,.98f,1f);glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT)
-        Matrix.setIdentityM(world,0)
-        Matrix.translateM(world,0,0f,0f,-2.15f/pose.zoom)
-        Matrix.rotateM(world,0,pose.pitch,1f,0f,0f)
-        Matrix.rotateM(world,0,pose.angle,0f,1f,0f)
-        Matrix.translateM(world,0,0f,-.09f,0f)
-        Matrix.multiplyMM(mvp,0,projection,0,world,0)
-        glUniformMatrix4fv(transform,1,false,mvp,0);glUniformMatrix4fv(rotation,1,false,world,0)
-        glDrawArrays(GL_TRIANGLES,0,mesh.limit()/9)
+        val spread=separation
+        val n=meshes.size
+        var first=0
+        for(index in meshes.indices){
+            val mesh=meshes[index]
+            Matrix.setIdentityM(world,0)
+            Matrix.translateM(world,0,0f,0f,-2.15f/pose.zoom)
+            Matrix.rotateM(world,0,pose.pitch,1f,0f,0f)
+            Matrix.rotateM(world,0,pose.angle,0f,1f,0f)
+            if(n>1){
+                val cols=minOf(3,if(n==4)2 else n)
+                val row=index/cols
+                val width=minOf(cols,n-row*cols)
+                val x=(index%cols-(width-1)/2f)*1.65f
+                val z=if(n<=cols)0f else (row-.5f)*1.65f
+                val scale=if(cols==2).367f else .266f
+                Matrix.scaleM(world,0,scale,scale,scale)
+                Matrix.translateM(world,0,x*(1f+.13f*spread),spread*(index%cols)*.52f,z*(1f+.13f*spread))
+            }
+            Matrix.translateM(world,0,0f,-.09f,0f)
+            Matrix.multiplyMM(mvp,0,projection,0,world,0)
+            glUniformMatrix4fv(transform,1,false,mvp,0);glUniformMatrix4fv(rotation,1,false,world,0)
+            glDrawArrays(GL_TRIANGLES,first,mesh.limit()/9)
+            first+=mesh.limit()/9
+        }
         val error=glGetError()
         if(error!=GL_NO_ERROR){android.util.Log.e("ZippleGL","Draw error $error");program=0;fail()}
     }
 }
 
-private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView(ctx){
+private class DishView(ctx:Context,mesh:List<FloatBuffer>,fail:()->Unit):GLSurfaceView(ctx){
     private val scene=DishRenderer(mesh){post{fail()}}
     private var x=0f
     private var y=0f
@@ -227,6 +252,10 @@ private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView
         setEGLContextClientVersion(2)
         setRenderer(scene)
         renderMode=RENDERMODE_WHEN_DIRTY
+    }
+    fun separate(amount:Float){
+        scene.separation=amount.coerceIn(0f,1f)
+        requestRender()
     }
     fun move(turn:Float=0f,tilt:Float=0f,scale:Float=1f,top:Boolean=false,reset:Boolean=false){
         val p=scene.camera
@@ -247,21 +276,43 @@ private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView
 }
 
 @Composable internal fun DiningPreview(name:String,model:DiningModel,en:Boolean){
+    SceneWindow(name,listOf(model),en,false)
+}
+
+// Read-only projection. The cart remains the only owner of quantities and amounts.
+@Composable internal fun BasketScenes(lines:List<Pair<String,Int>>,en:Boolean){
+    if(lines.isEmpty())return
+    val library=rememberDiningLibrary()?:return
+    val mapped=remember(lines,library){lines.mapNotNull{(name,qty)->library.model(name)?.let{Triple(name,qty,it)}}}
+    if(mapped.isEmpty())return
+    val trays=mapped.chunked(6)
+    var page by remember(lines){mutableIntStateOf(0)}
+    if(trays.size>1)DiningFilterRail(trays.indices.map{it.toString() to (if(en)"Tray " else "Plateau ")+(it+1)},page.toString()){page=it.toInt()}
+    val tray=trays[page]
+    val label=tray.joinToString(" · "){(name,qty,_)->"$qty × $name"}
+    if(mapped.size<lines.size)Text(if(en)"Some items have no model. All items are listed below." else "Certains articles sont sans modèle. Le détail complet figure ci-dessous.")
+    key(tray){SceneWindow(label,tray.map{it.third},en,true)}
+}
+
+@Composable private fun SceneWindow(name:String,models:List<DiningModel>,en:Boolean,basket:Boolean){
     val ctx=LocalContext.current
-    var show by remember(model,name){mutableStateOf(false)}
-    TextButton(onClick={show=true}){Text(if(en)"Illustrative 3D view" else "Aperçu 3D illustratif")}
+    var show by remember(models,name){mutableStateOf(false)}
+    TextButton(onClick={show=true}){Text(if(basket){if(en)"View tray in 3D" else "Voir le plateau en 3D"}else if(en)"Illustrative 3D view" else "Aperçu 3D illustratif")}
     if(!show)return
     Dialog(onDismissRequest={show=false}){
         var failed by remember{mutableStateOf(false)}
         var view by remember{mutableStateOf<DishView?>(null)}
-        val mesh by produceState<FloatBuffer?>(null,model){
-            val result=withContext(Dispatchers.IO){runCatching{geometry(ctx,model)}.onFailure{android.util.Log.e("ZippleGL","Geometry unavailable",it)}.getOrNull()}
+        var apart by remember{mutableStateOf(false)}
+        val fraction by androidx.compose.animation.core.animateFloatAsState(if(apart)1f else 0f,androidx.compose.animation.core.tween(320),label="tray")
+        LaunchedEffect(view,fraction){view?.separate(fraction)}
+        val mesh by produceState<List<FloatBuffer>?>(null,models){
+            val result=withContext(Dispatchers.IO){runCatching{require(models.size in 1..6);val cache=mutableMapOf<DiningModel,FloatBuffer>();models.map{m->cache.getOrPut(m){geometry(ctx,m)}}}.onFailure{android.util.Log.e("ZippleGL","Geometry unavailable",it)}.getOrNull()}
             value=result;failed=result==null
         }
         Surface(shape=MaterialTheme.shapes.extraLarge){
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
                 Text(name,style=MaterialTheme.typography.titleLarge)
-                Text(if(en)"Illustration only. Actual serving may differ." else "Illustration uniquement. La portion servie peut différer.")
+                Text(if(basket){if(en)"One illustration per item, regardless of quantity." else "Une illustration par article, quelle que soit la quantité."}else if(en)"Illustration only. Actual serving may differ." else "Illustration uniquement. La portion servie peut différer.")
                 val ready=mesh
                 when{
                     failed->Text(if(en)"3D unavailable" else "Vue 3D indisponible")
@@ -277,10 +328,13 @@ private class DishView(ctx:Context,mesh:FloatBuffer,fail:()->Unit):GLSurfaceView
                             TextButton(onClick={view?.move(scale=.85f)}){Text("Zoom −")}
                             TextButton(onClick={view?.move(scale=1.15f)}){Text("Zoom +")}
                         }
-                        TextButton(onClick={view?.move(reset=true)}){Text(if(en)"Reset" else "Recentrer")}
+                        if(models.size>1)TextButton(onClick={apart=!apart}){
+                            Text(if(apart){if(en)"Assemble" else "Réassembler"}else if(en)"Exploded view" else "Vue éclatée")
+                        }
+                        TextButton(onClick={apart=false;view?.move(reset=true)}){Text(if(en)"Reset" else "Recentrer")}
                     }
                 }
-                Button(onClick={show=false},modifier=Modifier.fillMaxWidth()){Text(if(en)"Back to menu" else "Retour à la carte")}
+                Button(onClick={show=false},modifier=Modifier.fillMaxWidth()){Text(if(basket){if(en)"Back to basket" else "Retour au panier"}else if(en)"Back to menu" else "Retour à la carte")}
             }
         }
     }

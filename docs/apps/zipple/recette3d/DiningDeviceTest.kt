@@ -127,4 +127,33 @@ class DiningDeviceTest {
         ui.runOnIdle{assertEquals("b",chosen);assertEquals("test",points.last().getString("session_id"))}
         photo("points")
     }
+    @Test fun trayUsesOnlyKnownModelsAndKeepsQuantities(){
+        val lines=listOf("Ndolé" to 2,"Plantains" to 1,"Sans modèle" to 1)
+        ui.setContent{
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(12.dp)){
+                        Text("Mon panier · Test",style=MaterialTheme.typography.headlineSmall)
+                        BasketScenes(lines,false)
+                        lines.forEach{(name,qty)->Text("$qty × $name")}
+                    }
+                }
+            }
+        }
+        val link="Voir le plateau en 3D"
+        ui.waitUntil(10000){ui.onAllNodesWithText(link).fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText(link).performClick()
+        ui.waitUntil(10000){ui.onAllNodesWithText("Vue éclatée").fetchSemanticsNodes().isNotEmpty()}
+        ui.onNodeWithText("Droite").performClick()
+        ui.onNodeWithText("Vue éclatée").performScrollTo()
+        val tray=photo("plateau")
+        ui.onNodeWithText("Vue éclatée").performScrollTo().performClick()
+        val spread=photo("eclate")
+        assertFalse(tray.sameAs(spread))
+        ui.onNodeWithText("Réassembler").performClick()
+        assertTrue(tray.sameAs(photo("recompose")))
+        ui.onNodeWithText("Retour au panier").performScrollTo().performClick()
+        ui.onNodeWithText("2 × Ndolé").assertExists()
+        ui.onNodeWithText("1 × Sans modèle").assertExists()
+    }
 }
