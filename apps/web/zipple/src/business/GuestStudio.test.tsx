@@ -562,3 +562,25 @@ test("offline policy accepts exactly five existing ERP intent schemas and no cre
  for(const role of ["promoteur","manager","staff","unknown"])for(const permitted of [true,false])for(const current of [true,false])for(const blocked of [true,false])assert.equal(canQueueOfflineErp(role,permitted,current,blocked),["promoteur","manager"].includes(role)&&permitted&&current&&!blocked);
  assert.equal(canReadOfflineSnapshot("manager","erp_snapshot",{}),true);assert.equal(canReadOfflineSnapshot("staff","snapshot",{}),false);assert.equal(canReadOfflineSnapshot("unknown","snapshot",{}),false);assert.equal(canReadOfflineSnapshot("manager","snapshot",{site_id:"other"}),false);
 });
+
+import {galleryPage,TableReview} from "./DiningDisplay";
+test("Every menu entry is reachable across trays and the input is untouched",()=>{
+ const items=Array.from({length:14},(_,i)=>Object.freeze({id:String(i),name:"Article "+i,available:i!==8}))
+ const before=JSON.stringify(items)
+ assert.deepEqual([0,1,2].flatMap(n=>galleryPage(items,n).visible),items)
+ assert.equal(galleryPage(items,1).visible[2].available,false)
+ assert.equal(galleryPage(items.slice(0,2),2).current,0)
+ assert.equal(renderToStaticMarkup(<TableReview items={[]} en={false}/>),"")
+ assert.match(renderToStaticMarkup(<TableReview items={items} en={false}/>),/Voir ma table/)
+ assert.equal(JSON.stringify(items),before)
+})
+test("Each of the six settings keeps bounded, distinct 3D positions",()=>{
+ for(const mode of ["chef","snack","grill","salad","bar","table"]){
+  for(let n=1;n<=6;n++){
+   const slots=sceneSlots(n,mode)
+   assert.equal(new Set(slots.map(p=>p.join(","))).size,n)
+   assert.ok(slots.flat().every(Number.isFinite))
+  }
+ }
+ assert.deepEqual(sceneSlots(1,"table"),[[0,.39,0]])
+})

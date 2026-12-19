@@ -71,4 +71,38 @@ class DiningDeviceTest {
         ui.onNodeWithContentDescription("Retirer une portion · Ndolé").performClick().assertIsNotEnabled()
         ui.runOnIdle{assertEquals(0,qty.intValue)}
     }
+    @Test fun serviceNavigationKeepsDraft(){
+        var page by mutableStateOf("menu")
+        var portions by mutableIntStateOf(0)
+        ui.setContent {
+            MaterialTheme(colorScheme=DiningInk.scheme(false),typography=diningType){
+                Surface(Modifier.fillMaxSize()){
+                    Column(Modifier.safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(14.dp)){
+                        Text("Service · Test",style=MaterialTheme.typography.headlineMedium)
+                        ServiceSwitch(page,portions,false){page=it}
+                        when(page){
+                            "menu"-> ServicePulse("Tables ouvertes",2,5,"Sur 5 tables")
+                            "cart"-> DiningAmount("Total indicatif",null)
+                            "tickets"->{
+                                LineProgress("Ndolé","ready",false)
+                                LineProgress("Plantains","preparing",false)
+                            }
+                        }
+                        if(page!="tickets")DiningQuantity("Ndolé",null,portions,2,true,false){portions=it}
+                    }
+                }
+            }
+        }
+        ui.onNodeWithContentDescription("Ajouter une portion · Ndolé").performClick()
+        photo("service")
+        ui.onNodeWithText("Panier · 1").performClick()
+        ui.onNodeWithText("Total indicatif").assertExists()
+        photo("panier")
+        ui.onNodeWithText("Tickets").performClick()
+        ui.onNodeWithText("En préparation",useUnmergedTree=true).assertExists()
+        photo("tickets")
+        ui.onNodeWithText("Carte").performClick()
+        ui.onNodeWithText("Panier · 1").assertExists()
+        assertEquals(1,portions)
+    }
 }

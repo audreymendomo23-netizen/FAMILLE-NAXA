@@ -1,6 +1,6 @@
 import React from "react";
 import {ImmersivePreview,type SceneMedia} from "./ImmersivePreview";
-import {illustrativeModel} from "./DiningModels";
+import type {SceneItem} from "./ImmersivePreview";
 type Appearance="classic"|"visual"|"express";
 export function MenuAppearance({value,onChange,en}:{value:Appearance;onChange:(v:Appearance)=>void;en:boolean}){
  const options:[Appearance,string,string][]=[["classic","Carte classique","Classic menu"],["visual","Carte visuelle","Visual menu"],["express","Carte express","Quick menu"]];
@@ -12,5 +12,48 @@ export function DiningDisplay({universe,family,en,items=[],media,onChoose}:{univ
  const mode=universe==="bar"?family||"bar":universe;
  const copy:Record<string,[string,string,string,string]>={kitchen:["Atelier du chef","Chef’s studio","Composez votre assiette selon la carte.","Customize your plate using the menu."],grill:["Grillades · Grill Builder","Grills · Grill Builder","Choisissez votre grillade et les options proposées.","Choose your grill and available options."],salad:["Salad Builder","Salad Builder","Composez votre bol avec les ingrédients proposés par l’établissement.","Build your bowl with ingredients offered by the venue."],snack:["Comptoir snack","Snack counter","Composez votre snack avec les articles publiés.","Build your snack with published items."],bar:["Comptoir virtuel","Virtual bar","Explorez les boissons de l’établissement.","Explore the venue’s drinks."],cold:["Réfrigérateur","Refrigerator","Boissons fraîches et formats de la carte.","Cold drinks and published sizes."],juice:["Bar à jus","Juice bar","Découvrez les préparations proposées.","Explore the published juice selection."],wine:["Cave à vins et champagnes","Wine and champagne cellar","Explorez les références et formats disponibles.","Explore listed references and sizes."],spirits:["Bar à spiritueux","Spirits bar","Choisissez parmi les références de la carte.","Choose from the published selection."],other:["Autres boissons","Other drinks","Découvrez la sélection de l’établissement.","Explore the venue’s selection."]};
  const v=copy[mode];if(!v)return null;
- return <section className="zp-dining-display" data-display={mode} aria-label={t(v[0],v[1])}><div className="zp-display-art" aria-hidden="true"><i/><i/><i/></div><div><h2>{t(v[0],v[1])}</h2><p>{t(v[2],v[3])}</p><small>{t("Illustration d’ambiance","Illustrative setting")}</small></div>{items.length>0&&<ImmersivePreview mode={mode==="kitchen"?"chef":mode} items={items.map(i=>({...i,model:illustrativeModel(i.name)??(typeof i.subcategory==="string"?illustrativeModel(i.subcategory):null)??(typeof i.category==="string"?illustrativeModel(i.category):null)}))} media={media} en={en} onChoose={onChoose}/>}{items.length>0&&onChoose&&<div className="zp-display-shelf" role="group" aria-label={t("Choisir une référence de la carte","Choose a menu item")}>{items.slice(0,8).map(i=><button type="button" key={i.id} disabled={!i.available} onClick={()=>onChoose(i.id)}><strong>{i.name}</strong><span>{i.variant??i.sale_unit??""} · {i.price_xaf} FCFA</span></button>)}</div>}</section>
+ return <section className="zp-dining-display zp-editorial" data-display={mode} aria-label={t(v[0],v[1])}>
+   <header><h2>{t(v[0],v[1])}</h2><p>{t(v[2],v[3])}</p></header>
+   <Gallery key={JSON.stringify([mode,items.map(i=>i.id)])} mode={mode==="kitchen"?"chef":mode} items={items} media={media} en={en} onChoose={onChoose}/>
+ </section>
+}
+
+type Entry=SceneItem & {price_xaf?:number;variant?:string;sale_unit?:string;quantity?:number}
+export function galleryPage(items:Entry[],index:number){
+ const pages=Math.max(1,Math.ceil(items.length/6))
+ const current=Math.max(0,Math.min(pages-1,index))
+ return {pages,current,visible:items.slice(current*6,current*6+6)}
+}
+function Gallery({mode,items,media,en,onChoose}:{mode:string;items:Entry[];media?:SceneMedia;en:boolean;onChoose?:(id:string)=>void}){
+ const [index,setIndex]=React.useState(0)
+ const {pages,current,visible}=galleryPage(items,index)
+ if(!visible.length)return null
+ return <>
+   {pages>1&&<nav className="zp-pages" aria-label={en?"Browse items":"Parcourir les articles"}>
+    <button type="button" disabled={!current} onClick={()=>setIndex(current-1)}>{en?"Previous":"Précédent"}</button>
+    <span aria-live="polite">{current+1} / {pages}</span>
+    <button type="button" disabled={current+1>=pages} onClick={()=>setIndex(current+1)}>{en?"Next":"Suite"}</button>
+   </nav>}
+   <ImmersivePreview mode={mode} items={visible} media={media} en={en} onChoose={onChoose}/>
+   {onChoose&&<div className="zp-display-shelf" role="group" aria-label={en?"Choose a menu item":"Choisir une référence de la carte"}>
+    {visible.map(i=><button type="button" key={i.id} disabled={!i.available} onClick={()=>onChoose(i.id)}>
+     <strong>{i.name}</strong><span>{i.variant??i.sale_unit} {i.price_xaf!=null&&new Intl.NumberFormat("fr-CM").format(i.price_xaf)+" FCFA"}</span>
+     {!i.available&&<span>{en?"Unavailable":"Indisponible"}</span>}
+    </button>)}
+   </div>}
+ </>
+}
+
+export function TableReview({items,media,en}:{items:Entry[];media?:SceneMedia;en:boolean}){
+ const [open,setOpen]=React.useState(false)
+ if(!items.length)return null
+ return <div className="zp-table-review">
+   <button type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>
+    {open?(en?"Hide table":"Masquer la table"):(en?"View my table":"Voir ma table")}
+   </button>
+   {open&&<>
+    <p>{en?"One view per item. Quantities and options below.":"Une vue par article. Quantités et options ci-dessous."}</p>
+    <Gallery mode="table" items={items} media={media} en={en}/>
+   </>}
+ </div>
 }

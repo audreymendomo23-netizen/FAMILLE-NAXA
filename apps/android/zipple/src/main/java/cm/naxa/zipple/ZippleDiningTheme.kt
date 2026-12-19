@@ -197,3 +197,66 @@ internal val diningType = Typography().run {
         }
     }
 }
+
+@Composable internal fun ServiceSwitch(page:String,count:Int,en:Boolean,change:(String)->Unit){
+    val haptics=LocalHapticFeedback.current
+    val options=listOf("menu" to if(en)"Menu" else "Carte",
+        "cart" to (if(en)"Basket" else "Panier")+if(count>0)" · $count" else "",
+        "tickets" to "Tickets")
+    val index=options.indexOfFirst{it.first==page}.coerceAtLeast(0)
+    val left by androidx.compose.animation.core.animateFloatAsState(index.toFloat(),tween(220),label="service")
+    BoxWithConstraints(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant,RoundedCornerShape(28.dp)).padding(4.dp)){
+        val cell=maxWidth/3
+        Box(Modifier.matchParentSize()){
+            Box(Modifier.offset(x=cell*left).width(cell).fillMaxHeight().background(MaterialTheme.colorScheme.surface,RoundedCornerShape(24.dp)))
+        }
+        Row(Modifier.fillMaxWidth()){
+            options.forEach{(id,label)->
+                Box(Modifier.weight(1f).heightIn(min=48.dp).semantics{selected=page==id}
+                    .clickable(role=Role.Tab){if(page!=id){haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove);change(id)}}
+                    .padding(4.dp),contentAlignment=Alignment.Center){
+                    Text(label,style=MaterialTheme.typography.labelLarge,textAlign=androidx.compose.ui.text.style.TextAlign.Center,
+                        color=if(page==id)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable internal fun ServicePulse(label:String,part:Int,total:Int,detail:String){
+    if(total<=0||part !in 0..total)return
+    val fraction by androidx.compose.animation.core.animateFloatAsState(part.toFloat()/total,tween(280),label="activity")
+    Surface(Modifier.fillMaxWidth().semantics(mergeDescendants=true){},shape=RoundedCornerShape(26.dp),color=DiningInk.night,contentColor=Color.White){
+        Row(Modifier.padding(18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(18.dp)){
+            Box(Modifier.size(82.dp),contentAlignment=Alignment.Center){
+                Canvas(Modifier.fillMaxSize().padding(6.dp)){
+                    val ring=androidx.compose.ui.graphics.drawscope.Stroke(width=8.dp.toPx(),cap=androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawCircle(DiningInk.ice.copy(alpha=.2f),style=ring)
+                    drawArc(DiningInk.sale,-90f,360f*fraction,false,style=ring)
+                }
+                Text("$part",style=MaterialTheme.typography.headlineSmall)
+            }
+            Column(Modifier.weight(1f)){
+                Text(label,style=MaterialTheme.typography.titleMedium)
+                Text(detail,style=MaterialTheme.typography.bodyMedium,color=DiningInk.ice)
+            }
+        }
+    }
+}
+
+@Composable internal fun LineProgress(name:String,state:String,en:Boolean){
+    val stages=listOf("received","preparing","ready","served")
+    val index=stages.indexOf(state)
+    val labels=if(en)listOf("Received","Preparing","Ready","Served") else listOf("Reçu","En préparation","Prêt","Servi")
+    val colors=listOf(DiningInk.pending,DiningInk.info,DiningInk.confirmed,MaterialTheme.colorScheme.primary)
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants=true){},verticalArrangement=Arrangement.spacedBy(6.dp)){
+        Text(name,style=MaterialTheme.typography.titleMedium)
+        Text(labels.getOrNull(index)?:state,style=MaterialTheme.typography.labelLarge)
+        if(index>=0)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)){
+            stages.indices.forEach{i->
+                val tint by animateColorAsState(if(i<=index)colors[index] else MaterialTheme.colorScheme.surfaceVariant,tween(210),label="line")
+                Spacer(Modifier.weight(1f).height(6.dp).background(tint,RoundedCornerShape(4.dp)))
+            }
+        }
+    }
+}

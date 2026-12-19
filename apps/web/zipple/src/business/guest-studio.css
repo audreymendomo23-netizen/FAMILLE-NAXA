@@ -166,3 +166,27 @@ main.zp-guest-experience .zp-mast .brand{height:54px;width:86px;object-fit:conta
 .zp-guest-experience .zp-grillad-partner h3{font-size:1.25rem;margin:0;color:#0e224d}
 .zp-guest-experience .zp-grillad-partner p{margin:0;color:#40516b}
 .zp-guest-experience .zp-grillad-partner :is(a,button){display:block;background:white;border:2px solid #0e224d;color:#0e224d;padding:12px 14px;border-radius:24px;font-weight:700;text-align:center;min-height:48px}
+
+/* The venue image or the selected catalogue entry anchors the spread. */
+.zp-guest-experience .zp-editorial{display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:12px;background:white;color:#101828;text-align:start;border-radius:0;min-width:0}
+.zp-guest-experience .zp-editorial>header{display:block;padding:10px 2px}
+.zp-guest-experience .zp-editorial>header h2{font-size:clamp(1.55rem,6vw,2.35rem);letter-spacing:-.035em;line-height:1.15;color:#0e224d;margin:0}
+.zp-guest-experience .zp-editorial>header p{margin:8px 0 0;color:#41526c;font-size:1rem}
+.zp-guest-experience .zp-editorial .zp-display-shelf{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 12px;gap:10px;background:white;box-shadow:none;min-width:0}
+.zp-guest-experience .zp-editorial .zp-display-shelf button{flex:0 0 min(76%,212px);scroll-snap-align:start;min-height:76px;border:1px solid #bdcbe0;border-radius:18px;padding:12px 16px;color:#0e224d;background:#fff}
+.zp-guest-experience .zp-editorial .zp-display-shelf span{font-size:.94rem}
+.zp-guest-experience .zp-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.zp-guest-experience .zp-pages button,.zp-guest-experience .zp-table-review>button{width:auto;border:0;padding:10px 16px;min-height:48px;border-radius:26px;background:#e8effa;color:#0e224d}
+.zp-guest-experience .zp-table-review{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-block:16px}
+.zp-guest-experience .zp-check .zp-table-review .zp-immersive small{color:white}
+.zp-guest-experience .zp-check .zp-table-review .zp-immersive-toolbar button[aria-pressed=true]{color:#0e224d;background:white}
+.zp-guest-experience .zp-editorial .zp-scene-hero{width:100%;height:clamp(200px,36svh,460px);object-fit:contain}
+.zp-guest-experience .zp-editorial .zp-reference-photo{object-fit:cover;border-radius:18px}
+.zp-guest-experience .zp-immersive[data-scene=grill]{background:linear-gradient(155deg,#0e224d,#341c13)}
+.zp-guest-experience .zp-immersive[data-scene=salad]{background:linear-gradient(155deg,#0e224d,#10382d)}
+.zp-guest-experience .zp-immersive[data-scene=snack]{background:linear-gradient(155deg,#0e224d,#4c2c1d)}
+.zp-guest-experience .zp-immersive[data-scene=table]{background:linear-gradient(155deg,#0e224d,#233853)}
+@media(prefers-reduced-motion:no-preference){
+ .zp-editorial .zp-scene-hero,.zp-table-review .zp-immersive{animation:zp-dish-enter .32s ease-out}
+ @keyframes zp-dish-enter{from{opacity:0;transform:translateY(8px) scale(.98)}}
+}

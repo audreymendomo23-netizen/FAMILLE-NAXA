@@ -31,6 +31,12 @@ const fs=require('node:fs')
  }
  }
  }
+ await p.goto('file://'+__dirname+'/service.html')
+ for(let i=0;i<9;i++){
+   await p.evaluate(i=>render(i),i)
+   assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+   await p.locator('article').screenshot({path:'zipple-browser-proof/design/service-'+i+'.png'})
+ }
  console.log(ids.length,'studies',errors)
  assert.deepEqual(errors,[])
  }finally{await browser.close()}

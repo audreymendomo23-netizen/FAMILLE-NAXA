@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ZIPPLE · Service et découverte</title>
+<style>
+@font-face{font-family:M;src:url(../../../../apps/android/zipple/src/main/res/font/manrope_bold.ttf)}
+*{box-sizing:border-box}body{margin:auto;max-width:430px;font:15px M,sans-serif;color:#0e224d}
+article{padding:22px;min-height:780px;display:flex;flex-direction:column;gap:18px}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+header{font-size:13px;letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.2px}
+figure{margin:0;position:relative}img{object-fit:cover;width:100%;height:315px;border-radius:28px}figcaption{position:absolute;bottom:16px;left:12px;color:white;background:#0e224d;padding:7px 13px;border-radius:30px;font-size:12px}
+nav{background:#e8effa;border-radius:28px;padding:4px;justify-content:space-evenly}span,b,footer{padding:13px;border-radius:28px}b{background:white;box-shadow:0 3px 8px #0e224d24}section{border-bottom:1px solid #e8effa;padding:10px 0}footer{margin-top:auto;background:#0e224d;color:white;text-align:center;font-size:18px}strong{background:#f56202;color:#101828;padding:12px 20px;border-radius:28px}small{color:#455674}
+</style><article></article><script>
+const views=[
+['Atelier du chef','ndole','Ndolé','Composer mon assiette'],['Snack Builder','sandwich','Sandwich','Choisir mes options'],['Grill Builder','chicken-skewers','Brochettes de poulet','Choisir une portion'],['Salad Builder','mixed-salad','Salade composée','Composer mon bol'],['Comptoir virtuel','bissap','Bissap','Voir la boisson'],['Ma table','poulet-dg','Poulet DG','Revoir le panier'],
+['Nouvelle commande','ndole','Ndolé','Voir le panier'],['Mon panier','ndole','Ndolé','Envoyer en préparation'],['Tickets','ndole','Ndolé','Voir le ticket']]
+const photos=[{"id": "ndole", "path": "/zipple-dining/ndole-51979e71bbe46a6b.webp", "author": "Mbiappa William", "license": "CC0-1.0"}, {"id": "poulet-dg", "path": "/zipple-dining/poulet-dg-fd5910e87342e74b.webp", "author": "Affirebecca", "license": "CC-BY-SA-3.0"}, {"id": "bissap", "path": "/zipple-dining/bissap-2549e1cf7943e71b.webp", "author": "Noahalorwu", "license": "CC-BY-SA-4.0"}, {"id": "chicken-skewers", "path": "/zipple-dining/chicken-skewers-f89c76f17720fa25.webp", "author": "Beno\u00eet Prieur", "license": "CC0-1.0"}, {"id": "sandwich", "path": "/zipple-dining/sandwich-a8ec5d18c4c31ff0.webp", "author": "Revital Salomon", "license": "CC-BY-SA-4.0"}, {"id": "mixed-salad", "path": "/zipple-dining/mixed-salad-b4764c422b12a632.webp", "author": "GeoTrinity", "license": "CC-BY-SA-3.0"}]
+async function render(i){
+const [title,id,label,action]=views[i],pro=i>=6
+const ref=photos.find(r=>r.id===id)
+document.querySelector('article').innerHTML='<header>ZIPPLE <small>'+ (pro?'SERVICE':'CARTE')+'  /  ÉTUDE</small></header><h1>'+title+'</h1>'+
+(pro?'<nav>'+['Carte','Panier','Tickets'].map((v,j)=>j===i-6?'<b>'+v+'</b>':'<span>'+v+'</span>').join('')+'</nav>':'')+
+(i===8?'<h2>En préparation</h2><progress max="4" value="2"></progress>':'<figure><img alt="" src="../../../../apps/web/zipple/public'+ref.path+'"><figcaption>Illustration · '+ref.author+'</figcaption></figure>')+
+'<section><h2>'+label+'</h2>'+(pro?'<strong>−　1　+</strong>':'<b>Photo</b>')+'</section>'+
+(pro?'<section>Total indicatif <h2>— FCFA</h2></section>':'<nav><b>Perspective</b><span>Dessus</span><span>Zoom</span></nav>')+
+'<small>Étude de composition · '+ref.license+'</small><footer>'+action+'</footer>'
+await document.querySelector('img')?.decode();await document.fonts.ready
+}
+render(Number(location.hash.slice(1))||0)</script></html>
